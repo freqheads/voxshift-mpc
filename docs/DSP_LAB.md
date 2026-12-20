@@ -32,15 +32,15 @@ or existing experiment suite. This integration establishes shared tools for
 future work:
 
 ```sh
-dsp-lab probes focus-v1 build/probes --name tone_1000_-12
-dsp-lab compare build/probes/tone_1000_-12.wav build/probes/tone_1000_-12.wav \
+dsp-lab signal tone build/probes/tone.wav --frequency 1000 --level-db -12
+dsp-lab compare build/probes/tone.wav build/probes/tone.wav \
   --format float32 --output build/self-check.json
 ```
 
-The fixture profile name identifies its original stimulus definition; using it
-does not impose Focus's controls or DSP model on VoxShift. Future VoxShift
-experiments should keep their parameter mappings, native renderer adapters,
-hypotheses, and tolerances here while importing shared mechanisms from DSP Lab.
+Shared signals are parameterized and have no built-in VoxShift profile. Future
+VoxShift experiments and tests should keep their settings, named probe recipes,
+parameter mappings, hypotheses, and tolerances here while composing shared
+mechanisms from DSP Lab.
 For host capture, additionally install `python -m pip install 'pedalboard==0.9.26'`
 alongside the already pinned DSP Lab installation.
 
@@ -51,7 +51,7 @@ binary hashes, source commits, rate/block, reset, and latency behavior. Existing
 archived experiments remain associated with their original source revisions.
 Do not replace old evidence when upgrading the tooling.
 
-Common host, I/O, metrics, scheduling, provenance, or inspection improvements
+Reusable host, I/O, signal/metric primitives, scheduling, provenance, or inspection improvements
 belong in DSP Lab. Plugin DSP, parameter semantics, and acceptance criteria
 belong here. Validate a shared change, publish its commit, then update
 `requirements-dsp-lab.txt` and run the affected tests. The DSP Lab developer

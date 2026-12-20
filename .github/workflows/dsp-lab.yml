@@ -12,5 +12,5 @@ jobs:
           python-version: '3.11'
       - run: python -m pip install -r requirements-dsp-lab.txt
       - run: python -m dsp_lab --version
-      - run: dsp-lab probes focus-v1 build/probes --name tone_1000_-12
-      - run: dsp-lab compare build/probes/tone_1000_-12.wav build/probes/tone_1000_-12.wav --format float32 --output build/self-check.json
+      - run: dsp-lab signal tone build/probes/tone.wav --frequency 1000 --level-db -12
+      - run: dsp-lab compare build/probes/tone.wav build/probes/tone.wav --format float32 --output build/self-check.json
