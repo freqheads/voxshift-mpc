@@ -1,0 +1,45 @@
+#!/usr/bin/env python3
+"""Build and verify VoxShift; run from any directory. Python 3.9+."""
+import argparse
+import os
+import shutil
+from pathlib import Path
+import subprocess
+import sys
+
+root = Path(__file__).resolve().parent
+os.chdir(root)
+ap = argparse.ArgumentParser(description=__doc__)
+ap.add_argument('--native', action='store_true', help='Host tests only; produces no MPC ARM installer')
+args = ap.parse_args()
+os.environ.setdefault('ZIG_GLOBAL_CACHE_DIR', str(root / '.sdk-tools/zig-global'))
+os.environ.setdefault('ZIG_LOCAL_CACHE_DIR', str(root / '.sdk-tools/zig-local'))
+try:
+    import ziglang
+    os.environ.setdefault('ZIG', sys.executable)
+except ImportError:
+    pass
+project = Path('plugins/VoxShift')
+def run(*cmd):
+    subprocess.run([str(c) for c in cmd], check=True)
+
+run(sys.executable, project / 'scripts/generate_skin.py')
+cmd = [sys.executable, 'tools/build.py', project]
+if args.native:
+    cmd += ['--target', 'native', '--toolchain', 'gcc']
+elif sys.platform == 'darwin':
+    cmd += ['--native-toolchain', 'system']
+run(*cmd)
+host = Path('.sdk-tools/host_sim.exe' if os.name == 'nt' else '.sdk-tools/host_sim').resolve()
+suffix = '.dll' if os.name == 'nt' else ('.dylib' if sys.platform == 'darwin' else '.so')
+plugin = project / 'build/native' / ('voxshift' + suffix)
+run(host, plugin, 'test', '--seconds', '3', '--wav', project / 'build/host-test.wav')
+# verify_audio.py takes explicit host/library paths for portability.
+run(sys.executable, project / 'scripts/verify_audio.py', '--plugin', plugin, '--host', host)
+if args.native:
+    shutil.copytree(project / 'skins', project / 'build/FreqHeads - VST - VoxShift/Plugin Skins', dirs_exist_ok=True)
+run(sys.executable, 'tools/preview_ui.py', project)
+if not args.native:
+    run(sys.executable, 'tools/package.py', project)
+print('Native verification complete.' if args.native else 'MPC package built and host-verified; hardware test still required.')
+
