@@ -107,3 +107,8 @@ of the SDK; see `BRANDING.md`.
 Source recovery and current verification are documented in
 [the recovery record](docs/RECOVERY.md).
 
+
+The isolated-formant research continues in the
+[100-agent study](docs/FORMANT100_RESULTS.md), with
+[experiment API documentation](docs/FORMANT100_API.md). Experimental models are
+opt-in native builds; the released DSP and installed MPC plugin remain unchanged.
