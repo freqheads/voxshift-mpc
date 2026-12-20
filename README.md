@@ -44,7 +44,7 @@ The standalone installer now builds with ARM32 and ARM64 binaries:
 The native build passes 20 host checks, 25 audio checks and five harness tests.
 MPC hardware performance and compatibility remain untested.
 
-The [DSP Lab harness](docs/DSP_LAB.md) captures the installed Little AlterBoy and
+The [DSP Lab 1.0.0 harness](docs/DSP_LAB.md) captures the installed Little AlterBoy and
 the actual VoxShift library with identical inputs, checked controls, binary/input
 hashes and explicit timing. Captures show substantial sound differences; VoxShift
 has not been tuned to match Little AlterBoy. MPC insert effects do not receive MIDI.
