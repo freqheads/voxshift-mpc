@@ -30,11 +30,11 @@ project = Path('plugins/VoxShift')
 def run(*cmd):
     subprocess.run([str(c) for c in cmd], check=True)
 
-run(sys.executable, project / 'scripts/generate_skin.py')
+run(sys.executable, root / 'mpc-skin/scripts/generate_skin.py')
 previous_skins = project / 'build/FreqHeads - VST - VoxShift/Plugin Skins'
 if previous_skins.exists():
     shutil.rmtree(previous_skins)
-cmd = [sys.executable, 'tools/build.py', project]
+cmd = [sys.executable, 'scripts/build.py', project]
 if args.formant_model != 'original':
     model = {'minimum-phase': 1, 'psola': 2}[args.formant_model]
     cmd += ['--define', f'VOXSHIFT_EXPERIMENTAL_FORMANT={model}']
@@ -55,8 +55,8 @@ run(host, plugin, 'test', '--seconds', '3', '--wav', project / 'build/host-test.
 run(sys.executable, project / 'scripts/verify_audio.py', '--plugin', plugin, '--host', host)
 if args.native:
     shutil.copytree(project / 'skins', project / 'build/FreqHeads - VST - VoxShift/Plugin Skins', dirs_exist_ok=True)
-run(sys.executable, 'tools/preview_ui.py', project)
+run(sys.executable, 'mpc-skin/scripts/preview_ui.py', project)
 if not args.native:
-    run(sys.executable, 'tools/package.py', project)
+    run(sys.executable, 'scripts/package.py', project)
 print('Native verification complete.' if args.native else 'MPC package built and host-verified; hardware test still required.')
 

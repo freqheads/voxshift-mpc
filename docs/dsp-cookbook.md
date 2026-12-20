@@ -323,5 +323,5 @@ only use data you may redistribute and note its licence in the README.
 - [ ] `prepare()` allocates, `reset()` clears, `process()` does neither.
 - [ ] Effects read inputs before writing outputs (in place).
 - [ ] All-notes-off handled; no sound 1 s after it.
-- [ ] `tools/build.py <project>` then `host_sim <native> test` passes with no FAIL.
+- [ ] `scripts/build.py <project>` then `host_sim <native> test` passes with no FAIL.
 

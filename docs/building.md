@@ -5,7 +5,7 @@ The MPC runs Linux on ARM. You cross-compile two shared libraries from one sourc
 ## The one command
 
 ```
-python tools/build.py plugins/MyPlugin
+python scripts/build.py plugins/MyPlugin
 ```
 
 This:
@@ -20,9 +20,9 @@ Options: `--no-presets` (skip making `Presets/` from `presets/presets.json`), `-
 ### Desktop builds for the MPC software on your computer (`--desktop`)
 
 ```
-python tools/build.py plugins/MyPlugin --desktop                      # standalone MPCs + all four desktop platforms
-python tools/build.py plugins/MyPlugin --desktop --desktop-platforms this   # + only this computer (quicker)
-python tools/build.py plugins/MyPlugin --desktop --desktop-platforms macOS-arm64,windows-intel64
+python scripts/build.py plugins/MyPlugin --desktop                      # standalone MPCs + all four desktop platforms
+python scripts/build.py plugins/MyPlugin --desktop --desktop-platforms this   # + only this computer (quicker)
+python scripts/build.py plugins/MyPlugin --desktop --desktop-platforms macOS-arm64,windows-intel64
 ```
 
 Without `--desktop`, only the standalone (ARM Linux) libraries are built. With it, the same output folder also gets one library per desktop platform and `plugin.json` in that folder gains the matching keys:
@@ -38,7 +38,7 @@ The standalone MPCs ignore these keys, and the desktop software ignores `file32`
 
 **Any computer can build all of them.** The Zig toolchain is a cross compiler with the Windows (MinGW) and macOS system headers and libraries built in, so a Mac builds the Windows DLLs, Windows builds the macOS bundles, and so on, with no extra installs. (The `gcc` and `docker` toolchains have no desktop cross compilers; with them `--desktop` only builds this computer's own platform.) What a cross build cannot do is *run* the result: only the library for your own computer can be loaded in a host here to test it. See *Code signing* below for what signing is needed.
 
-To try the desktop build in the MPC software, use `python tools/mpc_local.py install plugins/MyPlugin` (see `docs/install-and-test.md`). The `.vst` bundle and `.dll` also work in other VST2 hosts (copy the bundle to `~/Library/Audio/Plug-Ins/VST/`, the DLL beside the host's VST2 plugins), but there is no touch UI there: the host shows its own parameter list.
+To try the desktop build in the MPC software, use `python scripts/mpc_local.py install plugins/MyPlugin` (see `docs/install-and-test.md`). The `.vst` bundle and `.dll` also work in other VST2 hosts (copy the bundle to `~/Library/Audio/Plug-Ins/VST/`, the DLL beside the host's VST2 plugins), but there is no touch UI there: the host shows its own parameter list.
 
 ### Code signing
 
@@ -50,7 +50,7 @@ To try the desktop build in the MPC software, use `python tools/mpc_local.py ins
 Options (with `--desktop`):
 
 ```
-python tools/signing.py                        # what certificates this computer has, and what the build would do
+python scripts/signing.py                        # what certificates this computer has, and what the build would do
 --mac-sign auto|adhoc|none|<certificate>       # default auto
 --notarize <profile>                           # with a Developer ID: notarize and staple (macOS only)
 --win-sign auto|none|<thumbprint>              # default auto (Windows only; uses signtool)
@@ -72,7 +72,7 @@ zig c++ -target arm-linux-gnueabihf.2.31 -mcpu=cortex_a17 \
   -std=c++17 -O2 -fPIC -shared -fvisibility=hidden -fvisibility-inlines-hidden \
   -ffunction-sections -fdata-sections -Wall -Wextra \
   -I<sdk>/framework -I<project>/src \
-  -Wl,--gc-sections -Wl,-s -Wl,--version-script=<sdk>/tools/exports.map \
+  -Wl,--gc-sections -Wl,-s -Wl,--version-script=<sdk>/scripts/exports.map \
   -o "<out>/VST/<slug>-arm32.so" <project>/src/*.cpp
 
 # 64-bit ARM (MPC Live III, MPC XL, later 64-bit products)
@@ -94,14 +94,14 @@ If you prefer GCC, Debian/Ubuntu packages work:
 
 ```
 sudo apt install g++-arm-linux-gnueabihf g++-aarch64-linux-gnu
-python tools/build.py plugins/MyPlugin --toolchain gcc
+python scripts/build.py plugins/MyPlugin --toolchain gcc
 ```
 
 Flags: `-march=armv7-a -mfpu=neon-vfpv4 -mfloat-abi=hard` for arm32, `-march=armv8-a` for arm64, plus `-static-libstdc++ -static-libgcc -fvisibility=hidden`. Use a distribution whose glibc is 2.39 or older (Debian 12 "bookworm", Ubuntu 22.04/24.04 are fine; Debian 13 and Ubuntu 24.10+ ship a newer glibc and the binaries will not load). The Arm GNU Toolchain 13.x releases also work with the same caveat.
 
 ## Toolchain: Docker / Podman
 
-`tools/docker/Dockerfile` builds a Debian bookworm image with both GNU cross compilers. `python tools/build.py plugins/MyPlugin --toolchain docker` runs the GCC build inside it.
+`scripts/docker/Dockerfile` builds a Debian bookworm image with both GNU cross compilers. `python scripts/build.py plugins/MyPlugin --toolchain docker` runs the GCC build inside it.
 
 ## Rules the validator enforces
 
@@ -111,7 +111,7 @@ Flags: `-march=armv7-a -mfpu=neon-vfpv4 -mfloat-abi=hard` for arm32, `-march=arm
 - Only `libc`, `libm`, `libpthread`, `libdl`, `librt`, `libgcc_s` and the dynamic loader as dependencies. A dynamic `libstdc++` dependency is a warning.
 - Highest required glibc symbol version ≤ 2.39 (warning above 2.36); `GLIBCXX` ≤ 3.4.32 if present.
 
-Run it by hand with `python tools/validate.py plugins/MyPlugin`.
+Run it by hand with `python scripts/validate.py plugins/MyPlugin`.
 
 ## Debug builds
 

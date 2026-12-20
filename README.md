@@ -6,7 +6,7 @@ dry/wet blend, output trim and bypass. Seven built-in programs include Deep Hous
 
 ## Current MPC skin
 
-![VoxShift 0.2.0 rendered from the installed concept-art skin](docs/images/voxshift-0.2.0-installed-mpc.png)
+![VoxShift 0.2.0 rendered from the installed concept-art skin](mpc-skin/previews/voxshift-0.2.0-installed-mpc.png)
 
 This preview is rendered from the skin files installed into MPC's desktop
 plugin folder, using the compiled plugin's Deep House control values. It is
@@ -22,9 +22,29 @@ concept's original materials and FreqHeads branding. See the
 <details>
 <summary>Original concept artwork</summary>
 
-![VoxShift original skin concept with FreqHeads logo](docs/images/voxshift-skin-concept.png)
+![VoxShift original skin concept with FreqHeads logo](mpc-skin/artwork-input/concept.png)
 
 </details>
+
+## Signal chain
+
+```mermaid
+flowchart LR
+    I[Stereo input] --> P[Pitch and formant processing]
+    P --> D[Drive and DC reduction]
+    D --> M[Dry/wet Mix]
+    I --> A[Latency-aligned dry signal]
+    A --> M
+    M --> G[Output gain]
+    G --> B[Bypass crossfade]
+    A --> B
+    B --> O[Stereo output and meters]
+```
+
+The processor uses an STFT pitch/formant engine. Transpose, Quantize and Robot
+select the pitch behavior; Link makes pitch changes also offset the formant
+control. Dry mixing and bypass use the aligned dry signal, matching the engine's
+reported 2,048-frame latency.
 
 ## Build
 
@@ -49,7 +69,7 @@ To build and install into MPC desktop on this computer:
 
 ```sh
 .venv/bin/python BUILD_VOXSHIFT.py --desktop
-.venv/bin/python tools/mpc_local.py install plugins/VoxShift
+.venv/bin/python scripts/mpc_local.py install plugins/VoxShift
 ```
 
 This installs the local desktop bundle and the same concept-art skin into

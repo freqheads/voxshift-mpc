@@ -716,7 +716,7 @@ public:
         return 0;
     }
 
-    // ----- SDK tools interface (used by tools/presets.py through tools/host-sim; the MPC never calls it) -----------
+    // ----- SDK tools interface (used by scripts/presets.py through scripts/host-sim; the MPC never calls it) -----------
     // effVendorSpecific with index kSdkToolsMagic:
     //   value 1: *(void**)ptr = a JSON description of the plugin and every parameter (id, kind, range, default, choices)
     //            and built-in program; returns its length in bytes.

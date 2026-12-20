@@ -15,7 +15,7 @@ the original chat's logo asset. See `BRANDING.md` for attribution.
 Fresh macOS native verification passed all 20 host checks and 25 audio checks.
 Skin preview generation reported zero problems. Current audio measurements are
 in `evidence/macos-native/audio-checks.json`; the current skin screenshot is
-`docs/images/voxshift-current-mpc.png`. Other files in `evidence/` retain the
+`mpc-skin/previews/voxshift-current-mpc.png`. Other files in `evidence/` retain the
 original cloud run's historical results, including its ARM toolchain limitation.
 
 The local Apple compiler needed its SDK C++ headers explicitly selected:
