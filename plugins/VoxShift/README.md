@@ -6,6 +6,11 @@ implementation with its own identity and UI. Its sound has not been matched to
 Little AlterBoy. The build produces a standalone installer with ARM32 and ARM64
 binaries and a functional branded skin. MPC hardware testing remains outstanding.
 
+![VoxShift 0.2.0 installed concept-art skin, rendered by the SDK](../../docs/images/voxshift-0.2.0-installed-mpc.png)
+
+The preview above is rendered from the installed skin files using actual Deep
+House preset values. It is an SDK render rather than an in-app screenshot.
+
 ## What it does
 
 Use it on a single clean vocal before reverb, delay or chorus. It changes melody
@@ -76,7 +81,8 @@ Prepare/reset allocate no dynamic DSP memory; all DSP buffers are fixed arrays.
 - MPC insert effects receive no MIDI, so MIDI melody control is not implemented.
 - There is no limiter. Use Output to maintain headroom, particularly when blending
   signals. Extreme input is bounded for DSP stability; ordinary audio is unaffected.
-- Only the MPC effect format is provided; there is no VST3/AU desktop product.
+- The MPC external effect format supports standalone hardware and MPC desktop.
+  There is no VST3/AU desktop product.
 
 ## Build and verify
 
@@ -117,7 +123,29 @@ fundamental preservation under formant movement, robot target, chromatic snappin
 formant direction, dry alignment, and identical rendering with 32/512-frame blocks.
 These are functional checks, not fidelity measurements against Soundtoys.
 
-## Installing after a successful ARM build
+## Installing in MPC desktop on this computer
+
+From the source root, after installing the build requirements into `.venv`:
+
+```sh
+.venv/bin/python BUILD_VOXSHIFT.py --desktop
+.venv/bin/python tools/mpc_local.py install plugins/VoxShift
+```
+
+The desktop option builds this computer's platform alongside both ARM targets.
+On macOS it creates a locally signed VST2 bundle without requiring a Developer ID
+certificate. Install the whole built folder with `mpc_local.py`, so the plugin
+manifest, binary and `Plugin Skins` stay together. Installing only the bare VST
+into a general DAW folder does not provide the MPC concept skin.
+
+The destination is `~/Documents/MPC 3/VST2 Plugins/FreqHeads - VST - VoxShift`.
+Use MPC desktop **3.10.2 or later**, then restart or choose Tools → Rescan
+'External' Plugins. Find VoxShift under External Plugins as an insert effect.
+The installer updates only VoxShift; it does not upgrade MPC itself or change
+an open project. The shareable ZIP still contains the standalone ARM build,
+since this local Mac signature is not a notarized distribution signature.
+
+## Installing on standalone MPC after a successful ARM build
 
 1. Extract the generated MPC installer ZIP.
 2. Copy its entire `FreqHeads - VST - VoxShift` folder into `VST2 Plugins` at the

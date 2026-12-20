@@ -43,6 +43,9 @@ still need verification on an actual MPC.
 
 Installer: `plugins/VoxShift/dist/voxshift-0.2.0-mpc.zip`.
 Interactive asset preview: `plugins/VoxShift/build/concept-preview/index.html`.
+The README's versioned [installed-skin preview](images/voxshift-0.2.0-installed-mpc.png)
+is rendered from `~/Documents/MPC 3/VST2 Plugins/FreqHeads - VST - VoxShift/Plugin Skins`
+with native Deep House readbacks. It is not an MPC application screenshot.
 Native-state PNGs: the `neutral`, `deep-house`, `robot` and `bypass` subfolders
 there. These PNGs use values read from the compiled native plugin after audio
 processing, rendered through the generated TUI tree. The browser preview edits

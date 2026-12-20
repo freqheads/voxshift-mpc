@@ -4,9 +4,14 @@ An experimental monophonic vocal transformer for MPC standalone: independent
 pitch/formant shifts, linked shifts, Transpose/Quantize/Robot modes, drive,
 dry/wet blend, output trim and bypass. Seven built-in programs include Deep House.
 
-## Skin direction
+## Current MPC skin
 
-![VoxShift premium skin concept with FreqHeads logo](docs/images/voxshift-skin-concept.png)
+![VoxShift 0.2.0 rendered from the installed concept-art skin](docs/images/voxshift-0.2.0-installed-mpc.png)
+
+This preview is rendered from the skin files installed into MPC's desktop
+plugin folder, using the compiled plugin's Deep House control values. It is
+an SDK render, not a screenshot captured inside MPC. Knob positions and meters
+follow live values; the original illustration's pointer poses are decorative.
 
 Version 0.2.0 builds the live MPC skin from this artwork: chrome knobs, moving
 violet/cyan arcs, numeric displays, Link/Bypass lamps, mode buttons, output fader,
@@ -14,7 +19,12 @@ stereo meters with peak hold and working preset arrows. The panel preserves the
 concept's original materials and FreqHeads branding. See the
 [skin implementation and previews](docs/CONCEPT_SKIN.md).
 
-![Current functional MPC skin](docs/images/voxshift-current-mpc.png)
+<details>
+<summary>Original concept artwork</summary>
+
+![VoxShift original skin concept with FreqHeads logo](docs/images/voxshift-skin-concept.png)
+
+</details>
 
 ## Build
 
@@ -34,6 +44,20 @@ python3 BUILD_VOXSHIFT.py --native
 See [the user guide](plugins/VoxShift/README.md) for controls, latency, CPU limits,
 installation instructions, and reference comparisons. The full build workflow
 is in `.github/workflows/voxshift.yml`.
+
+To build and install into MPC desktop on this computer:
+
+```sh
+.venv/bin/python BUILD_VOXSHIFT.py --desktop
+.venv/bin/python tools/mpc_local.py install plugins/VoxShift
+```
+
+This installs the local desktop bundle and the same concept-art skin into
+`~/Documents/MPC 3/VST2 Plugins/FreqHeads - VST - VoxShift`.
+MPC desktop **3.10.2 or later** is required for external plugins. Restart MPC
+or choose Tools → Rescan 'External' Plugins after installation. The standalone
+installer ZIP remains separate; locally signed desktop builds are installed
+directly from the build folder.
 
 ## Status
 

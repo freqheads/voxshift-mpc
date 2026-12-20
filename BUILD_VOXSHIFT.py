@@ -11,7 +11,10 @@ root = Path(__file__).resolve().parent
 os.chdir(root)
 ap = argparse.ArgumentParser(description=__doc__)
 ap.add_argument('--native', action='store_true', help='Host tests only; produces no MPC ARM installer')
+ap.add_argument('--desktop', action='store_true', help='Also build the MPC desktop plugin for this computer')
 args = ap.parse_args()
+if args.native and args.desktop:
+    ap.error('--desktop requires the full build; omit --native')
 os.environ.setdefault('ZIG_GLOBAL_CACHE_DIR', str(root / '.sdk-tools/zig-global'))
 os.environ.setdefault('ZIG_LOCAL_CACHE_DIR', str(root / '.sdk-tools/zig-local'))
 try:
@@ -32,6 +35,10 @@ if args.native:
     cmd += ['--target', 'native', '--toolchain', 'gcc']
 elif sys.platform == 'darwin':
     cmd += ['--native-toolchain', 'system']
+if args.desktop:
+    cmd += ['--desktop', '--desktop-platforms', 'this']
+    if sys.platform == 'darwin':
+        cmd += ['--mac-sign', 'adhoc']
 run(*cmd)
 host = Path('.sdk-tools/host_sim.exe' if os.name == 'nt' else '.sdk-tools/host_sim').resolve()
 suffix = '.dll' if os.name == 'nt' else ('.dylib' if sys.platform == 'darwin' else '.so')
