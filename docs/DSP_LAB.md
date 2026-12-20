@@ -2,8 +2,40 @@
 
 The harness loads the installed, normally licensed Little AlterBoy VST3 and the
 actual compiled VoxShift VST2 library. It does not compare a Python DSP model.
-DSP Lab supplies the loader, frozen probes, float32 I/O and subprocess transport,
+DSP Lab supplies the loader, generic signal primitives, float32 I/O and subprocess transport,
 hashing, JSON reports, temporary test workspaces and waveform measurements.
+
+The library now also supplies the shared browser checker. Run the generated
+concept preview through VoxShift's local assertions with:
+
+```sh
+.venv/bin/python plugins/VoxShift/scripts/preview_concept.py
+.venv/bin/python -m dsp_lab browser-check plugins/VoxShift/build/concept-preview/index.html \
+  --checks comparison/check_skin_preview.mjs --output measurements/ui-check-001
+```
+
+This requires Node.js 22+ and installed Chrome/Chromium. The suite keeps VoxShift
+selectors and expected presets here; launch, DevTools transport, drag/click,
+screenshots, timeouts and cleanup come from DSP Lab. Its browser guide and API
+reference are bundled with the shared skill. The frozen `focus-v1` fixture policy
+is now in `comparison/voxshift_fixtures.py`, preserved byte-for-byte when upgrading
+the shared package. DSP Lab owns generic primitives rather than named plugin
+profiles. Historical comparison evidence retains its original DSP Lab version.
+
+## Agent skill and shared APIs
+
+Use the maintained [DSP Lab skill](https://github.com/freqheads/dsp-lab/blob/2ff81fb8369221eb0c7c55c97692b8a3d3098142/SKILL.md)
+for both experiments and infrastructure development. It requires every reusable
+infrastructure component to live in DSP Lab, with plugin-specific adapters,
+fixtures, selectors and comparison objectives here. Its linked guides cover
+package builds, installation, API contracts and comparison policy. The local
+instruction snapshot is installed at `~/.codex/skills/dsp-lab`; invoke `$dsp-lab`.
+Installing that skill does not install the Python package.
+
+The [browser API reference](https://github.com/freqheads/dsp-lab/blob/2ff81fb8369221eb0c7c55c97692b8a3d3098142/docs/api/browser.md)
+documents Python and JavaScript calls, errors, cleanup, provenance and examples.
+This pin is published on [DSP Lab draft PR #1](https://github.com/freqheads/dsp-lab/pull/1).
+It is an exact development commit rather than a tagged release.
 
 ## Setup and run
 
@@ -54,12 +86,13 @@ All seven reference controls and all eight candidate controls are set explicitly
 Readback is checked after setting the controls. The reference adapter converts
 Pedalboard's boolean/enum `WeakTypeWrapper` objects to plain JSON values; this is
 why it uses DSP Lab's loader and I/O instead of the pinned `capture-effect`
-function, which cannot serialize those readbacks. The shared package is unchanged.
+function, which cannot serialize those readbacks.
 
 The five default probes are:
 
-- `focus-v1-tone_250_-12`, `focus-v1-burst`, `focus-v1-stereo`: DSP Lab's frozen
-  48 kHz samples, explicitly polyphase-resampled for runs at another sample rate.
+- `focus-v1-tone_250_-12`, `focus-v1-burst`, `focus-v1-stereo`: the frozen
+  48 kHz consumer samples from the original DSP Lab integration, now owned by
+  VoxShift and explicitly polyphase-resampled for runs at another sample rate.
 - `voxshift-v1-vowel-glide`: deterministic three-second harmonic vocal-like
   excitation with pitch movement. It is a synthetic diagnostic, not speech.
 - `voxshift-v1-silence`: one second of silence to check unintended output.
@@ -87,7 +120,7 @@ sonic equivalence, and no fidelity pass threshold is asserted.
 
 Provenance includes the exact source-file hashes, Git revision, DSP Lab revision,
 reference bundle hashes, candidate binary hash, input/output hashes, settings and
-readback, rate, block size, reset and timing policy. The five integration tests
+readback, rate, block size, reset and timing policy. The integration tests
 include comparison of the candidate adapter with the SDK host's output, allowing
 only its 16-bit export rounding, and a latency/impulse check on the real plugin.
 

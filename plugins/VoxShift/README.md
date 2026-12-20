@@ -1,4 +1,4 @@
-# FreqHeads VoxShift 0.1.0
+# FreqHeads VoxShift 0.2.0
 
 An experimental vocal pitch and formant effect for MPC standalone, inspired by
 the documented controls of Soundtoys Little AlterBoy. This is an original DSP
@@ -24,10 +24,13 @@ octave doubles or harmony layers useful in house production.
 | Mix | 0–100% wet | Blends processed audio with a latency-aligned dry path. |
 | Bypass | Off/On | Smoothly selects aligned dry audio, bypassing Output as well. Latency remains. |
 
-The VOICE page exposes all eight parameters beneath a VoxShift header and the
-original FreqHeads logo. Its first control row holds Pitch, Formant, Drive and
-Mix. Mode, Link, Output and Bypass occupy the next Q-Link group.
-Double-tap Mode to choose from its menu. All parameters are saved in projects.
+The VOICE page recreates the concept panel using its original artwork and live
+chrome knobs, violet/cyan arcs, numeric displays, Link/Bypass lights, three mode
+buttons, output fader and stereo peak meters. The preset arrows step through all
+seven programs, wrapping at each end. Double-tap the preset name for its menu.
+The top Q-Link row controls Pitch, Formant, Drive and Mix; the next row controls
+Output, Link, Mode and Bypass. Original audio parameter IDs and saved projects
+remain compatible. Meters reflect the actual stereo output, with a 250 ms release.
 
 Seven built-in programs: Neutral, Deep House, High Double, Dark Formant, Hard
 Tune, Robot C5 and Linked Tape. The names describe starting points, not matched
@@ -88,7 +91,7 @@ The pinned build requirements install Zig 0.13.0. The build compiles
 native, ARM32 and ARM64 libraries, validates the package, runs host tests and
 audio measurements, previews the UI, then creates:
 
-`plugins/VoxShift/dist/voxshift-0.1.0-mpc.zip`
+`plugins/VoxShift/dist/voxshift-0.2.0-mpc.zip`
 
 On macOS it uses Apple's system compiler and SDK headers for the native plugin
 and host simulator, with Zig cross-compiling the ARM targets. No install into

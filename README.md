@@ -8,13 +8,11 @@ dry/wet blend, output trim and bypass. Seven built-in programs include Deep Hous
 
 ![VoxShift premium skin concept with FreqHeads logo](docs/images/voxshift-skin-concept.png)
 
-This is the visual design concept. It establishes the brushed charcoal panel,
-machined controls, violet/cyan lighting, and FreqHeads branding. Its meters and
-preset strip are concept artwork, not implemented controls. The current functional
-MPC skin uses eight live SDK controls and the original FreqHeads logo, generated
-from `plugins/VoxShift/scripts/generate_skin.py`. It does not yet reproduce the
-concept's photorealistic controls or metering. The logo is included unchanged;
-the MPC scales it at runtime.
+Version 0.2.0 builds the live MPC skin from this artwork: chrome knobs, moving
+violet/cyan arcs, numeric displays, Link/Bypass lamps, mode buttons, output fader,
+stereo meters with peak hold and working preset arrows. The panel preserves the
+concept's original materials and FreqHeads branding. See the
+[skin implementation and previews](docs/CONCEPT_SKIN.md).
 
 ![Current functional MPC skin](docs/images/voxshift-current-mpc.png)
 
@@ -40,8 +38,8 @@ is in `.github/workflows/voxshift.yml`.
 ## Status
 
 The standalone installer now builds with ARM32 and ARM64 binaries:
-`plugins/VoxShift/dist/voxshift-0.1.0-mpc.zip`. Extract it and follow `INSTALL.txt`.
-The native build passes 20 host checks, 25 audio checks and five harness tests.
+`plugins/VoxShift/dist/voxshift-0.2.0-mpc.zip`. Extract it and follow `INSTALL.txt`.
+The native build passes 20 host checks, 25 audio checks and 14 integration tests.
 MPC hardware performance and compatibility remain untested.
 
 The [DSP Lab harness](docs/DSP_LAB.md) captures the installed Little AlterBoy and

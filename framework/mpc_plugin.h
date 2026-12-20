@@ -399,6 +399,9 @@ public:
     virtual void process(ProcessContext& ctx) = 0;
     // Optional: react immediately when a parameter changes (called from any thread; keep it trivial).
     virtual void parameterChanged(int index, float plainValue) { (void)index; (void)plainValue; }
+    // UI preset selectors can follow host program changes without replacing restored edits.
+    virtual void programChanged(int index) { (void)index; }
+    bool isRestoringState() const { return restoringState_.load(std::memory_order_acquire); }
     // Optional: extra state beyond parameters (sequencer patterns, sample data...).
     virtual void saveExtraState(std::vector<uint8_t>& out) { (void)out; }
     virtual void loadExtraState(const uint8_t* data, size_t size) { (void)data; (void)size; }
@@ -649,6 +652,11 @@ public:
     bool internalLoadState(const uint8_t* data, size_t size)
     {
         if (data == nullptr || size < 12 || std::memcmp(data, "MPCP", 4) != 0) return false;
+        struct RestoreScope {
+            std::atomic<bool>& flag;
+            explicit RestoreScope(std::atomic<bool>& f) : flag(f) { flag.store(true, std::memory_order_release); }
+            ~RestoreScope() { flag.store(false, std::memory_order_release); }
+        } restoreScope(restoringState_);
         size_t pos = 4;
         auto getU32 = [&](uint32_t& v) { if (pos + 4 > size) return false; v = 0; for (int i = 0; i < 4; ++i) v |= (uint32_t)data[pos + (size_t)i] << (8 * i); pos += 4; return true; };
         uint32_t version = 0, n = 0;
@@ -819,6 +827,7 @@ public:
         const uint8_t locked = mpeLockedGroups();
         for (int k = 0; k < numParams() && k < (int)p.plainValues.size(); ++k)
             if (!isMpeLocked(k, locked)) set(k, p.plainValues[(size_t)k]);
+        programChanged(i);
         stateLoadPending_.store(true, std::memory_order_release);
     }
 
@@ -896,6 +905,7 @@ protected:
     MpeParams mpe_;
     std::vector<uint8_t> mpeGroup_;   // per parameter: 0, kMpeGroupMidi or kMpeGroupPerf
     int currentProgram_ = 0;
+    std::atomic<bool> restoringState_{false};
     double sampleRate_ = 44100.0;
     int blockSize_ = 128;
     bool prepared_ = false;

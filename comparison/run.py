@@ -14,7 +14,7 @@ import sys
 
 import numpy as np
 from scipy.io import wavfile
-from dsp_lab import focus_fixtures
+import voxshift_fixtures as focus_fixtures
 from dsp_lab.audio import read_float32_stereo
 from dsp_lab.hosts import load_plugin, render_float32
 from dsp_lab.provenance import sha256, toolchain, write_json
@@ -152,7 +152,7 @@ def fixtures(rate, inputs):
 
 
 def source_identity():
-    paths = ['comparison/run.py', 'comparison/candidate_host.py',
+    paths = ['comparison/run.py', 'comparison/candidate_host.py', 'comparison/voxshift_fixtures.py',
              'plugins/VoxShift/src/VoiceEngine.h', 'plugins/VoxShift/src/VoxShift.cpp',
              'framework/mpc_plugin.h', 'framework/mpc_resources.h', 'framework/mpc_vst2_abi.h']
     return {'git_head': subprocess.check_output(['git', '-C', ROOT, 'rev-parse', 'HEAD'], text=True).strip(),

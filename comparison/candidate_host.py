@@ -40,7 +40,7 @@ PARAMETERS = [
 DEFAULTS = dict(Output=0, Pitch=0, Formant=0, Link=0, Mode=0, Drive=0, Mix=100, Bypass=0)
 
 
-def render(plugin, source, rate, block, controls):
+def render(plugin, source, rate, block, controls, *, program=0, telemetry=False):
     if set(controls) != set(DEFAULTS):
         raise ValueError('Every VoxShift control must be explicit')
     if rate <= 0 or block <= 0:
@@ -49,8 +49,12 @@ def render(plugin, source, rate, block, controls):
     if source.ndim != 2 or source.shape[1] != 2 or not len(source) or not np.isfinite(source).all():
         raise ValueError('Expected nonempty finite stereo audio')
 
+    meter_trace, rendered_frames = [], [0]
+
     @Dispatch
     def callback(effect, opcode, index, value, pointer, opt):
+        if telemetry and opcode == 0 and index in (8,9):
+            meter_trace.append({'frame': rendered_frames[0], 'parameter': index, 'value': float(opt)})
         if opcode == 1: return 2400
         if opcode == 16: return rate
         if opcode == 17: return max(128, block)
@@ -72,14 +76,16 @@ def render(plugin, source, rate, block, controls):
     active = False
     try:
         if (e.magic != 0x56737450 or e.uniqueID != 0x467A6852 or
-                (e.numInputs, e.numOutputs, e.numParams) != (2, 2, 8)):
-            raise ValueError('Expected the VoxShift stereo VST2 ABI and eight parameters')
+                (e.numInputs, e.numOutputs) != (2, 2) or e.numParams < 8):
+            raise ValueError('Expected the VoxShift stereo VST2 ABI and its original eight controls')
         # Match the SDK host's double-open identification, then resume once.
         for announced in (max(32, block), max(128, block)):
             dispatch(10, opt=rate)
             dispatch(11, value=announced)
             dispatch(0)
-        dispatch(2, value=0)
+        if not 0 <= program < e.numPrograms:
+            raise ValueError('Unknown program')
+        dispatch(2, value=program)
         readback = {}
         for index, (name, lower, upper) in enumerate(PARAMETERS):
             advertised = C.create_string_buffer(64)
@@ -110,14 +116,24 @@ def render(plugin, source, rate, block, controls):
             outs = pointers(*(x.ctypes.data_as(C.POINTER(C.c_float)) for x in result))
             e.processReplacing(effect, ins, outs, frames)
             output[start:start+frames] = result.T
+            rendered_frames[0] += frames
         if not np.isfinite(output).all():
             raise ValueError('Nonfinite candidate output')
+        snapshot = []
+        for index in range(e.numParams):
+            entry = {'index': index, 'normalized': float(e.getParameter(effect,index))}
+            for key, op in [('name',8),('display',7),('unit',6)]:
+                text = C.create_string_buffer(128)
+                dispatch(op,index=index,ptr=C.cast(text,C.c_void_p))
+                entry[key] = text.value.decode()
+            snapshot.append(entry)
         return output, {'settings': controls, 'readback': readback,
                         'reported_latency_samples': int(e.initialDelay), 'sample_rate': rate,
-                        'block_size': block, 'frames': len(source), 'program': 0,
+                        'block_size': block, 'frames': len(source), 'program': int(dispatch(3)),
                         'reset': 'fresh instance; controls before mains-on',
                         'host_latency_compensation': False, 'normalization': 'none',
-                        'plugin_sha256': sha256(plugin), 'dsp_lab': toolchain()}
+                        'plugin_sha256': sha256(plugin), 'dsp_lab': toolchain(),
+                        'ui_snapshot': snapshot, 'meter_trace': meter_trace}
     finally:
         if active:
             dispatch(72)

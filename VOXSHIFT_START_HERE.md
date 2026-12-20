@@ -2,10 +2,13 @@
 
 This archive contains working source and native test evidence for FreqHeads
 VoxShift, an experimental vocal pitch/formant effect inspired by Little AlterBoy.
-Build it to create `plugins/VoxShift/dist/voxshift-0.1.0-mpc.zip`, containing
+Build it to create `plugins/VoxShift/dist/voxshift-0.2.0-mpc.zip`, containing
 ARM32 and ARM64 libraries, presets and the branded skin. Follow `INSTALL.txt`
 inside that installer. It has not been sound-matched to Little AlterBoy or tested
 on MPC hardware.
+
+Version 0.2.0 implements the concept-art skin with live controls, output meters
+and preset navigation. See `docs/CONCEPT_SKIN.md` for details and previews.
 
 Start with `plugins/VoxShift/README.md` for controls, CPU/latency, builds,
 installation after building, and a reference-comparison workflow.
