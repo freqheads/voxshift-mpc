@@ -92,3 +92,9 @@ exactly from the retained WAVs, including raw and fixed-delay metrics. A fresh
 dry and Robot with the frozen tone probe. These checks establish integration
 and preserved measurement behavior; hardware and listening acceptance remain
 unverified. Historical 0.1.0 evidence retains its original revision and hashes.
+
+[The 0.2.0 evidence record](../evidence/concept-skin-0.2.0.json) includes artifact
+hashes and the validator's advisory warnings: six secondary numeric/preset hit
+areas are shorter than 48 pixels and two decoded knob atlases exceed the 12 MB
+per-image recommendation. The large primary knobs remain touch targets; atlas
+memory and small secondary targets still require hardware evaluation.
