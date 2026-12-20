@@ -1,15 +1,17 @@
-# VoxShift source prototype
+# VoxShift MPC plugin
 
 This archive contains working source and native test evidence for FreqHeads
 VoxShift, an experimental vocal pitch/formant effect inspired by Little AlterBoy.
-It does not contain MPC ARM binaries and cannot yet be installed on an MPC.
-It has not been sound-matched to Little AlterBoy or tested on MPC hardware.
+Build it to create `plugins/VoxShift/dist/voxshift-0.1.0-mpc.zip`, containing
+ARM32 and ARM64 libraries, presets and the branded skin. Follow `INSTALL.txt`
+inside that installer. It has not been sound-matched to Little AlterBoy or tested
+on MPC hardware.
 
 Start with `plugins/VoxShift/README.md` for controls, CPU/latency, builds,
 installation after building, and a reference-comparison workflow.
 
 ```sh
-python3 -m pip install -r requirements-voxshift.txt
+python3 -m pip install -r requirements-build.txt
 python3 BUILD_VOXSHIFT.py
 ```
 
@@ -20,3 +22,6 @@ required. `--native` runs host verification with a local GCC/Clang compiler.
 `evidence/` contains the native host report, functional audio measurements and
 a generated MPC screen preview from this delivery. The GitHub Actions workflow
 is provided for a reproducible build, but has not been executed remotely.
+
+See `docs/DSP_LAB.md` for automatic comparisons with the installed Little
+AlterBoy VST3, additional vocal inputs, provenance and local A/B listening.

@@ -1,0 +1,117 @@
+# Little AlterBoy comparison harness
+
+The harness loads the installed, normally licensed Little AlterBoy VST3 and the
+actual compiled VoxShift VST2 library. It does not compare a Python DSP model.
+DSP Lab supplies the loader, frozen probes, float32 I/O and subprocess transport,
+hashing, JSON reports, temporary test workspaces and waveform measurements.
+
+## Setup and run
+
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements-build.txt -r requirements-dsp-lab.txt
+.venv/bin/python BUILD_VOXSHIFT.py
+.venv/bin/python -m unittest discover -s tests -v
+.venv/bin/python comparison/run.py --output measurements/baseline-48000-128
+```
+
+DSP Lab is pinned to a published full commit. Audio-host licensing services must
+be accessible to the process. On a sandboxed agent, Little AlterBoy may need an
+approved process outside the sandbox to contact its normal iLok background
+service. No licensing changes or workaround are part of the harness.
+
+The default reference is
+`/Library/Audio/Plug-Ins/VST3/Soundtoys/LittleAlterBoy.vst3`.
+Override `--reference` or `--candidate` to use another installation/build.
+The candidate adapter accepts only VoxShift's expected UID, channel count,
+parameter order and readbacks. Every capture runs in a fresh process.
+
+Use a new output directory for every run. Failures preserve diagnostics and
+return a nonzero exit code; the harness never replaces an earlier capture.
+An HTML listening page, `summary.json`, individual manifests, raw float32 WAVs
+and per-case measurements are written under that directory. `measurements/` is
+ignored by Git. A listening page can be opened locally in a browser.
+
+## Experiment controls
+
+The default matrix has 14 settings across five probes (70 pairs). Settings cover
+neutral, octave up/down, formant ±3, linked -5, Quantize, Robot, Drive 25/50/100,
+50% octave doubling, dry and bypass. Output remains 0 dB because Little AlterBoy
+does not expose an output-trim parameter. This is a physical-control comparison,
+not a claim that the two implementations use the same transfer function.
+
+| VoxShift | Little AlterBoy host control | Mapping |
+| --- | --- | --- |
+| Pitch | `pitch_semitones` | semitones unchanged |
+| Formant | `formant_semitones` | semitones unchanged |
+| Drive | `drive` | percent / 10 (25% → 2.5 on its 0–10 scale) |
+| Mix | `mix` | percent unchanged |
+| Mode | `shiftmode` | Transpose / Quantize / Robot |
+| Link | `formantlink` | boolean |
+| Bypass | `bypass` | boolean |
+
+All seven reference controls and all eight candidate controls are set explicitly.
+Readback is checked after setting the controls. The reference adapter converts
+Pedalboard's boolean/enum `WeakTypeWrapper` objects to plain JSON values; this is
+why it uses DSP Lab's loader and I/O instead of the pinned `capture-effect`
+function, which cannot serialize those readbacks. The shared package is unchanged.
+
+The five default probes are:
+
+- `focus-v1-tone_250_-12`, `focus-v1-burst`, `focus-v1-stereo`: DSP Lab's frozen
+  48 kHz samples, explicitly polyphase-resampled for runs at another sample rate.
+- `voxshift-v1-vowel-glide`: deterministic three-second harmonic vocal-like
+  excitation with pitch movement. It is a synthetic diagnostic, not speech.
+- `voxshift-v1-silence`: one second of silence to check unintended output.
+
+Both plugins receive the same float32 samples, 250 ms of leading silence, and a
+one-second trailing silence. No warmup audio is discarded, and the tail remains
+in the measurements. The reference uses a fresh instance with `reset=False` so
+Pedalboard leaves timing uncompensated. The candidate follows the SDK's
+double-open lifecycle, sets program zero and all controls, then resumes once.
+
+## Timing and interpretation
+
+At each rate/block size a neutral impulse measures each plugin's peak delay.
+The harness saves both this delay and each host's reported latency. Reports show
+raw metrics and a second comparison using the neutral calibration's single fixed
+offset across all settings. Positive offset means VoxShift arrives later.
+No per-case cross-correlation, gain, polarity or level fitting is applied.
+
+The fixed offset isolates gross latency, but cannot align every frequency or
+model mode-dependent phase differences. For example, at 48 kHz the initial
+calibration measured Little AlterBoy at 2,419 samples while it reported 2,417;
+VoxShift measured and reported 2,048. A dry/bypassed reference can use a different
+internal path, so inspect raw captures too. Neither report establishes universal
+sonic equivalence, and no fidelity pass threshold is asserted.
+
+Provenance includes the exact source-file hashes, Git revision, DSP Lab revision,
+reference bundle hashes, candidate binary hash, input/output hashes, settings and
+readback, rate, block size, reset and timing policy. The five integration tests
+include comparison of the candidate adapter with the SDK host's output, allowing
+only its 16-bit export rounding, and a latency/impulse check on the real plugin.
+
+## Other rates, blocks and vocals
+
+```sh
+.venv/bin/python comparison/run.py --output measurements/check-44100-32 \
+  --rate 44100 --block 32 --cases neutral,dry,robot --probes voxshift-v1-vowel-glide
+.venv/bin/python comparison/run.py --output measurements/check-48000-512 \
+  --block 512 --cases neutral,dry,robot --probes voxshift-v1-vowel-glide
+.venv/bin/python comparison/run.py --output measurements/my-vocal \
+  --input /absolute/path/dry-vocal-48000-float32.wav --probes user-00
+```
+
+Additional `--input` arguments become `user-01`, `user-02`, and so on. Inputs must
+already be finite stereo float32 WAVs at the selected rate. Prepare excerpts,
+channel conversion and resampling explicitly, retaining the original input hash
+and conversion settings. The harness does not silently normalize or resample
+user recordings. Keep recordings and commercial-plugin binaries out of Git.
+
+The legacy `plugins/VoxShift/scripts/compare_reference.py` remains available for
+manual 16-bit exports. It performs fitted alignment/gain and uses different
+metrics; its results are not interchangeable with DSP Lab's unfitted metrics.
+
+Use `comparison/summarize.py --help` to export scalar-only evidence and optional
+same-rate repeat checks from complete local runs. The initial results and their
+scope are described in [the baseline report](COMPARISON_BASELINE.md).

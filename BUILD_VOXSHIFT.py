@@ -12,6 +12,13 @@ os.chdir(root)
 ap = argparse.ArgumentParser(description=__doc__)
 ap.add_argument('--native', action='store_true', help='Host tests only; produces no MPC ARM installer')
 args = ap.parse_args()
+os.environ.setdefault('ZIG_GLOBAL_CACHE_DIR', str(root / '.sdk-tools/zig-global'))
+os.environ.setdefault('ZIG_LOCAL_CACHE_DIR', str(root / '.sdk-tools/zig-local'))
+try:
+    import ziglang
+    os.environ.setdefault('ZIG', sys.executable)
+except ImportError:
+    pass
 project = Path('plugins/VoxShift')
 def run(*cmd):
     subprocess.run([str(c) for c in cmd], check=True)
@@ -20,6 +27,8 @@ run(sys.executable, project / 'scripts/generate_skin.py')
 cmd = [sys.executable, 'tools/build.py', project]
 if args.native:
     cmd += ['--target', 'native', '--toolchain', 'gcc']
+elif sys.platform == 'darwin':
+    cmd += ['--native-toolchain', 'system']
 run(*cmd)
 host = Path('.sdk-tools/host_sim.exe' if os.name == 'nt' else '.sdk-tools/host_sim').resolve()
 suffix = '.dll' if os.name == 'nt' else ('.dylib' if sys.platform == 'darwin' else '.so')

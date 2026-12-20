@@ -1,0 +1,141 @@
+"""Float32 adapter for the actual VoxShift VST2 library, in a fresh process.
+
+No reference-plugin ABI or DSP is implemented here. Reference hosting uses DSP Lab.
+"""
+import ctypes as C
+import json
+from pathlib import Path
+import sys
+
+import numpy as np
+from dsp_lab.provenance import sha256, toolchain, write_json
+
+
+class Effect(C.Structure):
+    pass
+
+
+EP = C.POINTER(Effect)
+Dispatch = C.CFUNCTYPE(C.c_ssize_t, EP, C.c_int32, C.c_int32, C.c_ssize_t, C.c_void_p, C.c_float)
+Process = C.CFUNCTYPE(None, EP, C.POINTER(C.POINTER(C.c_float)),
+                     C.POINTER(C.POINTER(C.c_float)), C.c_int32)
+Set = C.CFUNCTYPE(None, EP, C.c_int32, C.c_float)
+Get = C.CFUNCTYPE(C.c_float, EP, C.c_int32)
+Effect._fields_ = [
+    ('magic', C.c_int32), ('dispatcher', Dispatch), ('process', Process),
+    ('setParameter', Set), ('getParameter', Get),
+    ('numPrograms', C.c_int32), ('numParams', C.c_int32), ('numInputs', C.c_int32),
+    ('numOutputs', C.c_int32), ('flags', C.c_int32), ('resvd1', C.c_ssize_t),
+    ('resvd2', C.c_ssize_t), ('initialDelay', C.c_int32), ('realQualities', C.c_int32),
+    ('offQualities', C.c_int32), ('ioRatio', C.c_float), ('object', C.c_void_p),
+    ('user', C.c_void_p), ('uniqueID', C.c_int32), ('version', C.c_int32),
+    ('processReplacing', Process), ('processDoubleReplacing', C.c_void_p),
+    ('future', C.c_char * 56),
+]
+
+PARAMETERS = [
+    ('Output', -24, 12), ('Pitch', -12, 12), ('Formant', -12, 12),
+    ('Link', 0, 1), ('Mode', 0, 2), ('Drive', 0, 100), ('Mix', 0, 100), ('Bypass', 0, 1),
+]
+DEFAULTS = dict(Output=0, Pitch=0, Formant=0, Link=0, Mode=0, Drive=0, Mix=100, Bypass=0)
+
+
+def render(plugin, source, rate, block, controls):
+    if set(controls) != set(DEFAULTS):
+        raise ValueError('Every VoxShift control must be explicit')
+    if rate <= 0 or block <= 0:
+        raise ValueError('Positive sample rate and block size required')
+    source = np.asarray(source, dtype=np.float32)
+    if source.ndim != 2 or source.shape[1] != 2 or not len(source) or not np.isfinite(source).all():
+        raise ValueError('Expected nonempty finite stereo audio')
+
+    @Dispatch
+    def callback(effect, opcode, index, value, pointer, opt):
+        if opcode == 1: return 2400
+        if opcode == 16: return rate
+        if opcode == 17: return max(128, block)
+        if opcode in (13, 42): return 1  # IOChanged / updateDisplay
+        if opcode in (32, 33) and pointer:
+            C.memmove(pointer, b'MPC 3\0', 6)
+            return 1
+        if opcode == 34: return 0x0101
+        return 0
+
+    library = C.CDLL(str(Path(plugin).resolve()))
+    entry = library.VSTPluginMain
+    entry.argtypes, entry.restype = [Dispatch], EP
+    effect = entry(callback)
+    if not effect:
+        raise RuntimeError('VoxShift refused to load')
+    e = effect.contents
+    dispatch = lambda op, index=0, value=0, ptr=None, opt=0: e.dispatcher(effect, op, index, value, ptr, opt)
+    active = False
+    try:
+        if (e.magic != 0x56737450 or e.uniqueID != 0x467A6852 or
+                (e.numInputs, e.numOutputs, e.numParams) != (2, 2, 8)):
+            raise ValueError('Expected the VoxShift stereo VST2 ABI and eight parameters')
+        # Match the SDK host's double-open identification, then resume once.
+        for announced in (max(32, block), max(128, block)):
+            dispatch(10, opt=rate)
+            dispatch(11, value=announced)
+            dispatch(0)
+        dispatch(2, value=0)
+        readback = {}
+        for index, (name, lower, upper) in enumerate(PARAMETERS):
+            advertised = C.create_string_buffer(64)
+            dispatch(8, index=index, ptr=C.cast(advertised, C.c_void_p))
+            if advertised.value.decode() != name:
+                raise ValueError('Unexpected parameter order: ' + name)
+            value = float(controls[name])
+            if not np.isfinite(value) or not lower <= value <= upper:
+                raise ValueError('Out-of-range control: ' + name)
+            if name in ('Link', 'Mode', 'Bypass') and value != round(value):
+                raise ValueError('Discrete control requires an integer: ' + name)
+            raw = (value-lower)/(upper-lower)
+            e.setParameter(effect, index, raw)
+            actual = float(e.getParameter(effect, index))
+            if abs(actual-raw) > 1e-6:
+                raise ValueError('Parameter readback failed: ' + name)
+            readback[name] = {'normalized': actual, 'units': lower+actual*(upper-lower)}
+        dispatch(12, value=1)
+        active = True
+        dispatch(71)  # startProcess
+        output = np.empty_like(source)
+        pointers = C.POINTER(C.c_float) * 2
+        for start in range(0, len(source), block):
+            frames = min(block, len(source)-start)
+            planar = source[start:start+frames].T.copy()
+            result = np.zeros((2, frames), dtype=np.float32)
+            ins = pointers(*(x.ctypes.data_as(C.POINTER(C.c_float)) for x in planar))
+            outs = pointers(*(x.ctypes.data_as(C.POINTER(C.c_float)) for x in result))
+            e.processReplacing(effect, ins, outs, frames)
+            output[start:start+frames] = result.T
+        if not np.isfinite(output).all():
+            raise ValueError('Nonfinite candidate output')
+        return output, {'settings': controls, 'readback': readback,
+                        'reported_latency_samples': int(e.initialDelay), 'sample_rate': rate,
+                        'block_size': block, 'frames': len(source), 'program': 0,
+                        'reset': 'fresh instance; controls before mains-on',
+                        'host_latency_compensation': False, 'normalization': 'none',
+                        'plugin_sha256': sha256(plugin), 'dsp_lab': toolchain()}
+    finally:
+        if active:
+            dispatch(72)
+            dispatch(12, value=0)
+        dispatch(1)
+
+
+def main():
+    # Private worker protocol: config JSON path, manifest path, float32 stdin/stdout.
+    config = json.loads(Path(sys.argv[1]).read_text())
+    raw = sys.stdin.buffer.read()
+    if len(raw) % 8:
+        raise ValueError('Truncated interleaved stereo float32 input')
+    source = np.frombuffer(raw, dtype='<f4').reshape(-1, 2)
+    output, manifest = render(config['plugin'], source, config['rate'], config['block'], config['controls'])
+    write_json(sys.argv[2], manifest)
+    sys.stdout.buffer.write(output.astype('<f4').tobytes())
+
+
+if __name__ == '__main__':
+    main()

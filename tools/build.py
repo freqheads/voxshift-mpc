@@ -313,7 +313,13 @@ def find_system_cxx():
     for name in ("c++", "g++", "clang++"):
         p = shutil.which(name)
         if p:
-            return [p]
+            argv = [p]
+            if IS_MAC:
+                code, sdk = run(["xcrun", "--show-sdk-path"])
+                headers = os.path.join(sdk.strip(), "usr/include/c++/v1")
+                if code == 0 and os.path.isdir(headers):
+                    argv += ["-isystem", headers]
+            return argv
     return None
 
 
@@ -402,6 +408,9 @@ class Builder:
             self.system_cxx = find_system_cxx()
         elif self.toolchain == "gcc":
             self.system_cxx = find_system_cxx()
+        self.native_zig = self.toolchain == "zig" and args.native_toolchain != "system"
+        if not self.native_zig and not self.system_cxx:
+            self.system_cxx = find_system_cxx()
 
     # --- flag assembly ------------------------------------------------------
     def common_flags(self):
@@ -445,7 +454,7 @@ class Builder:
 
     def build_native(self, output):
         flags = self.common_flags()
-        if self.toolchain == "zig":
+        if self.native_zig:
             argv = self.zig + ["c++"] + flags + native_target_flags_for_zig() + ["-o", output] + self.sources
         else:
             if not self.system_cxx:
@@ -602,7 +611,7 @@ class Builder:
         log("  building host_sim (first use) -> %s" % exe)
         os.makedirs(SDK_TOOLS_DIR, exist_ok=True)
         flags = ["-std=c++17", "-O2", "-I" + FRAMEWORK_DIR, "-I" + os.path.dirname(HOST_SIM_SRC)]
-        if self.zig:
+        if self.native_zig:
             argv = self.zig + ["c++"] + flags + native_target_flags_for_zig() + ["-o", exe, HOST_SIM_SRC]
         elif self.system_cxx:
             argv = self.system_cxx + flags + ["-o", exe, HOST_SIM_SRC]
@@ -982,6 +991,8 @@ def parse_args(argv):
                          "signing certificate is installed; none; or a certificate (thumbprint or part of its subject)")
     ap.add_argument("--toolchain", choices=["zig", "gcc", "docker"], default="zig",
                     help="zig (default, downloads itself), gcc (system cross compilers), docker (tools/docker image)")
+    ap.add_argument("--native-toolchain", choices=["default", "system"], default="default",
+                    help="use the system C++ compiler for native plugin/host builds while retaining the ARM cross compiler")
     ap.add_argument("--debug", action="store_true", help="build with -O0 -g and keep symbols")
     ap.add_argument("--no-presets", action="store_true", help="do not make MPC preset files from presets/presets.json")
     ap.add_argument("--no-ui", action="store_true", help="do not generate Plugin Skins (skins/ is still copied if present)")

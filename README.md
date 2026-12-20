@@ -21,7 +21,7 @@ the MPC scales it at runtime.
 ## Build
 
 ```sh
-python3 -m pip install -r requirements-voxshift.txt
+python3 -m pip install -r requirements-build.txt
 python3 BUILD_VOXSHIFT.py
 ```
 
@@ -39,14 +39,17 @@ is in `.github/workflows/voxshift.yml`.
 
 ## Status
 
-Native verification passes 20 host checks and 25 audio checks, including a fresh
-macOS verification after source recovery. ARM binaries have not been built. MPC hardware compatibility,
-performance and a sound match to Little AlterBoy remain unverified. This project
-does not contain an MPC installer until the ARM build succeeds.
+The standalone installer now builds with ARM32 and ARM64 binaries:
+`plugins/VoxShift/dist/voxshift-0.1.0-mpc.zip`. Extract it and follow `INSTALL.txt`.
+The native build passes 20 host checks, 25 audio checks and five harness tests.
+MPC hardware performance and compatibility remain untested.
 
-Little AlterBoy is installed on the owner's Mac for future comparison renders.
-The source includes a render matrix and comparison tool; no reference captures
-have been made yet. MPC insert effects do not receive MIDI.
+The [DSP Lab harness](docs/DSP_LAB.md) captures the installed Little AlterBoy and
+the actual VoxShift library with identical inputs, checked controls, binary/input
+hashes and explicit timing. Captures show substantial sound differences; VoxShift
+has not been tuned to match Little AlterBoy. MPC insert effects do not receive MIDI.
+The [110-pair baseline](docs/COMPARISON_BASELINE.md) includes two real vocal
+excerpts, multiple sample rates/block sizes and byte-identical repeat checks.
 
 VoxShift source is MIT. Included SDK code is MIT with its attribution preserved;
 preview fonts are SIL OFL. See root `LICENSE`, `SDK_REVISION.txt`, and the plugin's

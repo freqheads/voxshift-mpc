@@ -2,7 +2,7 @@ name: Build VoxShift for MPC
 on:
   workflow_dispatch:
   push:
-    paths: ['plugins/VoxShift/**', 'framework/**', 'tools/**', 'BUILD_VOXSHIFT.py', '.github/workflows/voxshift.yml']
+    paths: ['plugins/VoxShift/**', 'framework/**', 'tools/**', 'comparison/**', 'tests/**', 'requirements-*.txt', 'BUILD_VOXSHIFT.py', '.github/workflows/voxshift.yml']
   pull_request:
 permissions:
   contents: read
@@ -14,10 +14,13 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m pip install -r requirements-voxshift.txt ziglang
+      - run: python -m pip install -r requirements-build.txt
       - run: python BUILD_VOXSHIFT.py
         env:
           ZIG: python
+      - run: python -m pip install -r requirements-dsp-lab.txt
+      - run: python -m unittest discover -s tests -v
+      - run: python -m dsp_lab check-no-audio --repo .
       - uses: actions/upload-artifact@v4
         with:
           name: VoxShift-MPC-standalone

@@ -3,8 +3,8 @@
 An experimental vocal pitch and formant effect for MPC standalone, inspired by
 the documented controls of Soundtoys Little AlterBoy. This is an original DSP
 implementation with its own identity and UI. Its sound has not been matched to
-Little AlterBoy, and the current deliverable is a source prototype, not an
-installable ARM release.
+Little AlterBoy. The build produces a standalone installer with ARM32 and ARM64
+binaries and a functional branded skin. MPC hardware testing remains outstanding.
 
 ## What it does
 
@@ -55,10 +55,11 @@ Prepare/reset allocate no dynamic DSP memory; all DSP buffers are fixed arrays.
 
 ## Current limits and fidelity status
 
-- The native plugin passes functional tests. ARM compilation has not completed
-  because this environment has no ARM compiler and its package index cannot
-  supply Zig. No MPC-installable binary is included in this source delivery.
-- No real MPC test or comparison capture from Little AlterBoy has been performed.
+- The native plugin passes functional tests, and both ARM targets compile and
+  pass package validation. Actual MPC hardware behavior remains untested.
+- Automated comparisons now capture the installed Little AlterBoy VST3 and the
+  actual VoxShift native library. They show substantial differences, not parity.
+  No real MPC test has been performed.
   Phase behavior, transients, formant accuracy, distortion and overall tone will differ.
 - Monophonic vocals are the intended input. Chords, reverb tails, breathy singing,
   noisy sources or opposite-phase stereo can confuse the shared pitch tracker.
@@ -79,15 +80,19 @@ Prepare/reset allocate no dynamic DSP memory; all DSP buffers are fixed arrays.
 The source archive includes the required MIT MPC SDK snapshot. In its root:
 
 ```sh
-python3 -m pip install -r requirements-voxshift.txt
+python3 -m pip install -r requirements-build.txt
 python3 BUILD_VOXSHIFT.py
 ```
 
-The default build obtains Zig in a private environment if needed and compiles
+The pinned build requirements install Zig 0.13.0. The build compiles
 native, ARM32 and ARM64 libraries, validates the package, runs host tests and
 audio measurements, previews the UI, then creates:
 
 `plugins/VoxShift/dist/voxshift-0.1.0-mpc.zip`
+
+On macOS it uses Apple's system compiler and SDK headers for the native plugin
+and host simulator, with Zig cross-compiling the ARM targets. No install into
+your DAW or MPC happens during the build.
 
 Do not rename a source ZIP to that installer name. If cross compilation fails,
 there is no usable standalone package. The GitHub workflow in
@@ -129,6 +134,12 @@ through its microSD card in SD Card Access mode after an ARM build. Sample suppo
 is also untested; its six knobs do not expose Link or Bypass.
 
 ## Comparing with Little AlterBoy
+
+For automatic captures of both installed plugins, use the
+[DSP Lab harness](../../docs/DSP_LAB.md). It records actual binaries, physical
+controls/readback, unfitted metrics and impulse-measured timing, and includes a
+local A/B listening page. The manual workflow below uses a separate legacy
+comparator with fitted alignment/gain.
 
 Use the same dry mono vocal, sample rate and export length for both processors.
 Export signed 16-bit PCM WAVs without dither for the included measurement tool.
