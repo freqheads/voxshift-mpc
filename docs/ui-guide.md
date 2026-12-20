@@ -1,6 +1,6 @@
 # Giving your plugin a touch UI (the easy way)
 
-Without any UI files, the MPC already gives your plugin a working screen: pages of 16 parameter sliders, hardware knobs mapped in order. That is enough to test a plugin. A real UI needs three things more: named pages, parameters grouped sensibly, and controls that look like what they do. The SDK's `ui.json` gives you those in a few lines; `tools/gen_ui.py` turns it into the MPC's own skin files (`Plugin Skins/TUI.json` and `Q-Links.json`), which `build.py` runs automatically.
+Without any UI files, the MPC already gives your plugin a working screen: pages of 16 parameter sliders, hardware knobs mapped in order. That is enough to test a plugin. A real UI needs three things more: named pages, parameters grouped sensibly, and controls that look like what they do. The SDK's `ui.json` gives you those in a few lines; `mpc-skin/scripts/gen_ui.py` turns it into the MPC's own skin files (`Plugin Skins/TUI.json` and `Q-Links.json`), which `build.py` runs automatically.
 
 For full control over the look (images, custom widgets, envelopes), read `ui-reference.md` and write the skin files yourself in `plugins/MyPlugin/skins/`; the build copies them verbatim and skips the generator.
 
@@ -72,10 +72,10 @@ How a UI should look and behave (touch target sizes, text sizes, contrast, the d
 | `polarity` | For `knob` and `fader`: `"auto"` (default), `"unipolar"` or `"bipolar"`. Bipolar strips fill from the centre. Auto picks bipolar when the parameter's default is the centre of its range and its value text reads as zero. |
 | `overlay` | What double-tap / Enter opens: `"knob"` (big knob editor, default) or `"menu"` (a list; the default for `switch`, and the right choice for any long choice list). |
 | `visibleWhen` | Show this control only while another parameter has a given value: `{"param": "Wave", "choice": "Square"}` or `{"param": "Sync", "index": 1}`. Works with choice and bool parameters. |
-| `kit` | The film-strip theme for `knob` / `fader` / `switch`: `"mpc-red"` (assumed when absent), `"amber"`, `"cyan"`, `"lime"`, `"violet"`, `"mono"`, or `{ "theme": "...", "accent": "AARRGGBB" }`. See `ui-kit/README.md` and `ui-kit/preview.png`. |
+| `kit` | The film-strip theme for `knob` / `fader` / `switch`: `"mpc-red"` (assumed when absent), `"amber"`, `"cyan"`, `"lime"`, `"violet"`, `"mono"`, or `{ "theme": "...", "accent": "AARRGGBB" }`. See `mpc-skin/ui-kit/README.md` and `mpc-skin/ui-kit/preview.png`. |
 | `style` | Optional ARGB colours: `background`, `accent` (focus ring; follows the kit colour unless set), `text`, `muted` (control names, default `ff9a9a9e`). `text` and `muted` need at least 4.5:1 contrast against `background`; the generator warns otherwise (`ui-design.md` 2.6). |
 | `qlinkGroups` | `"columns"` (default) or `"rows"`: whether a Q-Link group of four (and its on-screen rectangle) is a column or a row of the 4 × 4 grid. One setting for the whole plugin. |
-| `knobImage`, `knobFrames` | Optional: your own film-strip PNG from the project's `assets/` folder for `"knob"` widgets instead of the kit's. `tools/make_knob.py` can generate a plain one. |
+| `knobImage`, `knobFrames` | Optional: your own film-strip PNG from the project's `assets/` folder for `"knob"` widgets instead of the kit's. `mpc-skin/scripts/make_knob.py` can generate a plain one. |
 | `mpe` | Only for MPE instruments: where the generated MPE settings page goes. Leave it out for the defaults, or see "MPE settings page" below. |
 
 Every bool and choice parameter you reference is given discrete steps on the data wheel and the overlay, using the choice labels from your code.
@@ -105,7 +105,7 @@ current mode, a display that follows a value, or a looping animation. Each entry
 
 Pictures take no touches and do not move the Q-Link rectangles. Keep each strip modest: the MPC holds it
 decoded in memory (width x height x 4 bytes x frames), so stay under about 12 MB per strip (for example 12
-frames of 598 x 408). Draw them with your own tools, or in Python with `tools/skin_art.py` (gradients, glows,
+frames of 598 x 408). Draw them with your own tools, or in Python with `mpc-skin/scripts/skin_art.py` (gradients, glows,
 panels, line art and text in the MPC's font, supersampled, plus `film_strip()` and the slot geometry); the five
 showcase examples (`examples/Modal`, `Bloom`, `Cathedral`, `Sympathy`, `Orbit`) each draw theirs in `art.py`.
 
@@ -137,21 +137,21 @@ Rules of thumb:
 
 ## Looking at it without an MPC
 
-`python tools/preview_ui.py plugins/MyPlugin` draws each page of the built plugin to `plugins/MyPlugin/build/preview/` (1280 × 628 PNGs with the real fonts, kit graphics and default values), plus what the MPC desktop software shows. It lists problems such as text wider than its box. `--set "Wave=Saw"` draws the pages with a parameter changed, to check conditional controls. Needs Pillow.
+`python mpc-skin/scripts/preview_ui.py plugins/MyPlugin` draws each page of the built plugin to `plugins/MyPlugin/build/preview/` (1280 × 628 PNGs with the real fonts, kit graphics and default values), plus what the MPC desktop software shows. It lists problems such as text wider than its box. `--set "Wave=Saw"` draws the pages with a parameter changed, to check conditional controls. Needs Pillow.
 
 ## Regenerating
 
 `build.py` regenerates the skins on every full build unless `plugins/MyPlugin/skins/` exists. For a quick check without cross-compiling, run the generator directly:
 
 ```
-python tools/gen_ui.py --params plugins/MyPlugin/build/params.json --ui plugins/MyPlugin/ui.json --out "plugins/MyPlugin/build/<Manufacturer> - VST - <Name>/Plugin Skins" --kit-cache plugins/MyPlugin/build
+python mpc-skin/scripts/gen_ui.py --params plugins/MyPlugin/build/params.json --ui plugins/MyPlugin/ui.json --out "plugins/MyPlugin/build/<Manufacturer> - VST - <Name>/Plugin Skins" --kit-cache plugins/MyPlugin/build
 ```
 
 To go from generated to hand-written, copy `build/<folder>/Plugin Skins/` to `plugins/MyPlugin/skins/` and edit from there; the kit PNGs come with it.
 
 ## The Sounds mode tile and Track Edit icon
 
-Outside its own screen, an instrument appears as a tile in the MPC's Sounds mode browser and as an icon on the Main mode TRACK EDIT button. Give it both, in the same colours as this UI: `python tools/make_tile.py plugins/MyPlugin` draws them from `ui.json` into `plugins/MyPlugin/browser_images/`, which the build copies into `Plugin Skins/`. Guidelines and details: `plugin-images.md`.
+Outside its own screen, an instrument appears as a tile in the MPC's Sounds mode browser and as an icon on the Main mode TRACK EDIT button. Give it both, in the same colours as this UI: `python mpc-skin/scripts/make_tile.py plugins/MyPlugin` draws them from `ui.json` into `plugins/MyPlugin/browser_images/`, which the build copies into `Plugin Skins/`. Guidelines and details: `plugin-images.md`.
 
 ## In the MPC desktop software
 
@@ -205,10 +205,10 @@ The MPE page counts towards the limit of 32 pages. Their graphics (`mpe_*.png`) 
 and copied with the kit; nothing comes from the MPC firmware.
 
 In the desktop software, with no desktop layout, the MPE page appears as an extra panel to the right of its host
-page (see `desktop-gui.md`, section 1.1). A desktop layout made with `tools/gui_builder.py` shows the settings as a
+page (see `desktop-gui.md`, section 1.1). A desktop layout made with `mpc-skin/scripts/gui_builder.py` shows the settings as a
 pop-up instead (`mpe_button()` and `mpe_popup()`).
 
 ## What the generator cannot do
 
-Vertical faders, live displays (an envelope drawn from its values, a pattern that changes with two parameters; a picture can follow only one parameter), XY pads and sub-tabs of your own (the generator makes a sub-page only for the MPE settings). All are possible in the full format; see `ui-reference.md` and the hand-written section of `ui-kit/README.md`.
+Vertical faders, live displays (an envelope drawn from its values, a pattern that changes with two parameters; a picture can follow only one parameter), XY pads and sub-tabs of your own (the generator makes a sub-page only for the MPE settings). All are possible in the full format; see `ui-reference.md` and the hand-written section of `mpc-skin/ui-kit/README.md`.
 

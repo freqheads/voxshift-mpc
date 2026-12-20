@@ -85,7 +85,7 @@ The rules the MPC Sample follows:
 - **No mapping at all.** When `plugin.json` has neither `knobs` nor `shiftKnobs`, the knobs control parameters 0, 1 and 2, the SHIFT knobs parameters 3, 4 and 5, all labelled `Param 1` … `Param 6`. Parameter 0 is often master volume, so this is rarely what you want: always ship a mapping.
 - **Only one of the two keys.** If only `knobs` is present, the SHIFT knobs are all unassigned and the SHIFT indicator is hidden. If only `shiftKnobs` is present, the normal knobs are all unassigned.
 
-`tools/validate.py` checks all of this against the parameters the binary reports, and prints the mapping it resolved (`knob 1 -> [2] Time "350 ms"`) so an off-by-one shows up before the plugin reaches the device.
+`scripts/validate.py` checks all of this against the parameters the binary reports, and prints the mapping it resolved (`knob 1 -> [2] Time "350 ms"`) so an off-by-one shows up before the plugin reaches the device.
 
 ## Choosing the six parameters
 

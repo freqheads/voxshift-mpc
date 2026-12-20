@@ -6,7 +6,7 @@ implementation with its own identity and UI. Its sound has not been matched to
 Little AlterBoy. The build produces a standalone installer with ARM32 and ARM64
 binaries and a functional branded skin. MPC hardware testing remains outstanding.
 
-![VoxShift 0.2.0 installed concept-art skin, rendered by the SDK](../../docs/images/voxshift-0.2.0-installed-mpc.png)
+![VoxShift 0.2.0 installed concept-art skin, rendered by the SDK](../../mpc-skin/previews/voxshift-0.2.0-installed-mpc.png)
 
 The preview above is rendered from the installed skin files using actual Deep
 House preset values. It is an SDK render rather than an in-app screenshot.
@@ -129,7 +129,7 @@ From the source root, after installing the build requirements into `.venv`:
 
 ```sh
 .venv/bin/python BUILD_VOXSHIFT.py --desktop
-.venv/bin/python tools/mpc_local.py install plugins/VoxShift
+.venv/bin/python scripts/mpc_local.py install plugins/VoxShift
 ```
 
 The desktop option builds this computer's platform alongside both ARM targets.
@@ -209,7 +209,7 @@ consonants, vibrato, slides and held notes by ear as well.
 
 VoxShift DSP and project files: MIT, FreqHeads, 2026. MPC Plugin SDK framework,
 tools and UI kit: MIT, inMusic Software and SDK contributors; see the root LICENSE.
-Bundled preview fonts retain their SIL Open Font License files in `tools/fonts`.
+Bundled preview fonts retain their SIL Open Font License files in `mpc-skin/fonts`.
 The SDK revision is recorded in `SDK_REVISION.txt`.
 
 Reference behavior: https://www.soundtoys.com/wp-content/uploads/Little-AlterBoy-Manual.pdf

@@ -11,7 +11,7 @@ The library now also supplies the shared browser checker. Run the generated
 concept preview through VoxShift's local assertions with:
 
 ```sh
-.venv/bin/python plugins/VoxShift/scripts/preview_concept.py
+.venv/bin/python mpc-skin/scripts/preview_concept.py
 .venv/bin/python -m dsp_lab browser-check plugins/VoxShift/build/concept-preview/index.html \
   --checks comparison/check_skin_preview.mjs --output measurements/ui-check-001
 ```
@@ -160,3 +160,18 @@ scope are described in [the baseline report](COMPARISON_BASELINE.md).
 Use the pinned `requirements-dsp-lab.txt` with the same interpreter used for
 experiments. Shared infrastructure improvements belong in DSP Lab; VoxShift
 DSP, named fixture choices, policies and regression tests remain here.
+
+## Repository script paths
+
+Developer commands and helper sources live in `scripts/` (formerly `tools/`).
+Use the updated paths in the current build, tests and guides. Historical
+experiment reports and frozen source snapshots retain their acquisition-time
+paths; reproduce those snapshots at their recorded revision. External SDK
+checkouts keep their own directory layout.
+
+Skin generators, preview support, editable artwork and bundled fonts are grouped
+under [`mpc-skin/`](../mpc-skin/README.md). SDK-required project inputs and
+generated package skin folders retain their native layout.
+
+Run the skin-specific Python checks with
+`python -m unittest discover -s mpc-skin/tests -v` alongside the main test suite.

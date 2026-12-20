@@ -5,12 +5,12 @@ desktop software. The other UI guides cover how to write them:
 
 - `ui-guide.md`: the touch UI from `ui.json`, plus the widget heuristics.
 - `ui-reference.md`: the full skin format.
-- `desktop-gui.md`: desktop layouts and `tools/gui_builder.py`.
+- `desktop-gui.md`: desktop layouts and `mpc-skin/scripts/gui_builder.py`.
 
 Read this first when you design a new UI, or when someone describes a plugin and leaves the design to you.
 
-The SDK's generators already follow these rules: `tools/gen_ui.py` for the touch UI, `tools/gui_builder.py`
-for desktop layouts, and the UI kit. `tools/validate.py`, which every build runs, warns about the rules a
+The SDK's generators already follow these rules: `mpc-skin/scripts/gen_ui.py` for the touch UI, `mpc-skin/scripts/gui_builder.py`
+for desktop layouts, and the UI kit. `scripts/validate.py`, which every build runs, warns about the rules a
 skin file can show: text too small, touch controls too small, and colours with too little contrast in
 `ui.json`.
 
@@ -129,7 +129,7 @@ Never use the generic slider in a themed UI.
 
 ### 2.6 Colour
 
-When the plugin has no colours of its own, use the kit's palette (`ui-kit/`, `tools/make_ui_kit.py`):
+When the plugin has no colours of its own, use the kit's palette (`mpc-skin/ui-kit/`, `mpc-skin/scripts/make_ui_kit.py`):
 
 | Role | ARGB | Use |
 | --- | --- | --- |
@@ -265,7 +265,7 @@ Most plugins start as one sentence ("a tape delay with wow and flutter"). Turn i
 5. **Consider two or three layouts that differ in structure**, not just styling: one dense page against two
    focused ones, columns against rows. Pick one and say why in a line.
 6. **Build it at real size, with real names and realistic values**, never placeholder text: `ui.json` for the
-   touch UI, `gui_layout.py` for the desktop. Look at it with `tools/preview_ui.py`.
+   touch UI, `gui_layout.py` for the desktop. Look at it with `mpc-skin/scripts/preview_ui.py`.
 7. **Check it** against section 6, and tell the user any assumptions they should confirm.
 
 When the design is handed to someone else to build (a designer's mockup, or a spec for a hand-written skin),
