@@ -1,0 +1,2794 @@
+{
+  "run": "formant-psola-integrated-final",
+  "case_count": 42,
+  "sample_rate": 48000,
+  "block_size": 128,
+  "dsp_lab": {
+    "package": "freqheads-dsp-lab",
+    "version": "1.2.0.dev0",
+    "editable_install": true
+  },
+  "source": {
+    "git_head": "ad909e56495812a3b3d324b224fd07fc8a8815ab",
+    "files_sha256": {
+      "comparison/run.py": "4c5a0786cd8be548b0969c71909c0c9758808e645f54746fab7803d96a00fc04",
+      "comparison/candidate_host.py": "b639e40de64795f88c7ec93b3432dccd1492bf74d3890ea85263aebb91b83829",
+      "comparison/probe_recipes.py": "8501e292eafdd47bfc310b9a44c271e2c7a2433483b795c2c16a4e0f279004e4",
+      "plugins/VoxShift/src/VoiceEngine.h": "7df64e23fe4872d46b8ae2d7bc7080dc2904fd8e9b08ae096d639559b4556d27",
+      "plugins/VoxShift/src/VoxShift.cpp": "158f1a3b104015ebe899172797d2fa5c63932ab788e75181f4a1d7bf1e22cfb5",
+      "framework/mpc_plugin.h": "497bdd03a8967fe0d644f97ea2ec14598757b39b856f011df81c3b9a5961b461",
+      "framework/mpc_resources.h": "fe6e8a06d565d661bbde8c36e5bac1476f22662cc05279372950aa3864bbf19f",
+      "framework/mpc_vst2_abi.h": "92a6dd115535ed15f355790807543b48eeda5cb78a1918422ffae205b3ec786b",
+      "comparison/formant_study.py": "42e9e650a4092f2d79a922a0b026fbe23a5c50962d4ce466c91f87ae7f3b28d8"
+    }
+  },
+  "calibration": {
+    "measured_impulse_peak_delay_samples": {
+      "reference": 2419,
+      "candidate": 2048
+    },
+    "candidate_offset_frames": -371,
+    "reported_latency_samples": {
+      "reference": 2417,
+      "candidate": 2048
+    },
+    "policy": "one neutral impulse calibration fixed across all formant settings; no per-case fitting"
+  },
+  "policy": "fresh process/instance per candidate; Pitch=0, Drive=0, Mix=100, Link=0, Mode=Transpose, Output=0, Bypass=0; no gain, polarity or per-case delay fit; 250ms preroll + 1s tail retained",
+  "reference_plugin_sha256": {
+    "Contents/Info.plist": "dcf9a0392c3ceceac1ced12ebabc3d9989b20b76f42682105aa2e73cc454d51c",
+    "Contents/MacOS/LittleAlterBoy": "324d40e5e6106ab8c581aa7cf327e57a620e7fbb729385a386ed73e192446a75",
+    "Contents/PkgInfo": "1d49766a5ec12d77b2f2d9bcf481930525503a5591c98dfb33073708d8c1206b",
+    "Contents/PlugIns/__Pace_Eden/libWrapHelper.dylib": "cea0e65ab5b0a1a3c53dcf5b0279f65be11eb54dd9b7d976203efe00fe72483b",
+    "Contents/PlugIns/__Pace_Eden/libpacefusion_shared.dylib": "f36582086218eda4623dcc1d759727c9529637916ff57361e52bf018b70ff9cb",
+    "Contents/Resources/BlankAuthPopup.png": "e3fe6722e1b3c3007258bab8ea096619462992bc87fb7eacff0213d0c7de508f",
+    "Contents/Resources/CloseBar.png": "f5d10710ded9bfcaab7d01a5e8e01edd5d8a9def28fc0ea578ff994f5f3db0bf",
+    "Contents/Resources/Copper10_4x.png": "43bbc705ea96a648867e50fd408f3eb1300d3dee96db21fd6438fc61405da8e7",
+    "Contents/Resources/Copper12_4x.png": "7b2392867b657654df3c90cc45fdab9154df3a32e03ba5eeed11e9db6017146e",
+    "Contents/Resources/Corner_Resize_Icon_4x.png": "8893298bc72a55b67b15287a2c3525b7718cf355c5180d6d6ba835fc779b9137",
+    "Contents/Resources/DotMatrix12.png": "f895c80a7463de7f99d96c15e55f8aa67eeee76ce5dc2632f3a8e07534edbbd3",
+    "Contents/Resources/EffectRack_Shadow_Bottom_72dpi.png": "03411a7b5ea2c85001ffe21ad4bc35fb95e9201a4e7ed10fe8075c39d83a92f3",
+    "Contents/Resources/EffectRack_Shadow_Left_72dpi.png": "2f4c8370bc562520ff3afc82b2ceb74b488662ccbf6f0d9f68674910d28afba3",
+    "Contents/Resources/EffectRack_Shadow_Right_72dpi.png": "651bf0a08aa821fb43daa90133537632f30d8268a4301de7c5a42c2db36b3281",
+    "Contents/Resources/EffectRack_Shadow_Top_72dpi.png": "41b631099705d08ceccb7c9ae2b10237cdc322b5673bf72a97c9f0b0466cdfb4",
+    "Contents/Resources/GraySquareLEDButton32.png": "8ca2b19b46f840b301ee19981b9d8d34a4b8d67028d007e43643cb6fb71bc435",
+    "Contents/Resources/HelveticaNeueBold10_4x.png": "30650c28342315c0e8c11dc7e9000de004eb5ac944e95fda11541eb096294d56",
+    "Contents/Resources/HelveticaNeueBold11_4x.png": "098d006c6de013ea4fd816fa6cf900899ac72afac39e749c0d33dc474b0fb5e8",
+    "Contents/Resources/HelveticaNeueBold12_4x.png": "33456d416615221d918cd8e275a4cd6225abc4d57d65df3a8b4d909cd2756fd7",
+    "Contents/Resources/HelveticaNeueBold14_4x.png": "0278547110a0df0de5db52f1f1d3a4fc5c7df0749140009d106498803a05c320",
+    "Contents/Resources/HelveticaNeueBold18_4x.png": "ffb535893605c1ee1200f7be849133a5cdde5958d751f2d3bb9d1e2558a634bb",
+    "Contents/Resources/HelveticaNeueBold9_4x.png": "8aee540ff7d491157254f18ecae24fe9e7983763b23437ab8ebc83b2361d82d7",
+    "Contents/Resources/HelveticaNeueBoldExtended10_4x.png": "7fd18cec782dbe6432468968acbef99d24feaec0e00342e74ec387a5bc9a4960",
+    "Contents/Resources/HelveticaNeueBoldItalic12_4x.png": "7cf54e77409b2e49d63467f665843776e30f12f06e98ef01b6404ded24920f14",
+    "Contents/Resources/HelveticaNeueBoldItalic14_4x.png": "3d12bac0c9426c19d8fc8ceeeac2b230344b2810e9174305b9a7b975f6aa0289",
+    "Contents/Resources/HelveticaNeueMedium11_4x.png": "ebd83b0808ec89fb035f1ba9cfbc0b686c90a9f0eb132a5b342d2f87301a8fd1",
+    "Contents/Resources/HelveticaNeueRoman11_4x.png": "96016ff7a12ab212089b0e53df2b48ff7a401a5890e80d12c0580ac182593e4c",
+    "Contents/Resources/HelveticaNeueRoman12_4x.png": "66da787aad9a3eda8bd9aa3e43bd33efbccf192856f6b7396e3819188324fe86",
+    "Contents/Resources/HelveticaNeueRoman14_4x.png": "3f172aa09a18000d234e04c35c4892765b74ee14256930cb453b69ff1f047dcf",
+    "Contents/Resources/HelveticaNeueRoman18_4x.png": "56acc064947e63c89ba69f5d129c76d3732f25a7bf3dde709bbffd64c751c7bb",
+    "Contents/Resources/LedDisplay_bg.png": "870d970f9c47eaa472a6a4a31f05192cfa43a25cc95fec623337f036d426319e",
+    "Contents/Resources/LedDisplay_bg_20.png": "037270e32443dee45bdd88a0a8a5577f1a15be11b9130854c59e37d12865cf56",
+    "Contents/Resources/LittleAlterBoy_BG_72dpi.png": "9f9278f031f3786b4d32a76d65c9c6547ed45c2112b7b4033c12acec581eaa06",
+    "Contents/Resources/LittleAlterBoy_Splash_72dpi.png": "54856dfd06cfabc7c694aba46f5da890a79834336e73c60e35c688ef678fa17e",
+    "Contents/Resources/MagnifyButton_25x25_4x.png": "812fd42b9e97328f26c5752326c4a9b9d3226e400e1faabb8600468ddf1148b4",
+    "Contents/Resources/MenuButton_Bypass_25_4x.png": "04844c49e8f0fc119e251ef4249b8a9bba8fcaceaeef7805fd13e8a35275eef5",
+    "Contents/Resources/MenuButton_Compare_25_4x.png": "a43bc2277be48da18331255569a0e587992bee19c130d2174d02ce600589759c",
+    "Contents/Resources/MenuButton_List_25_4x.png": "80a8c5a0afe32c6a06d48d195ab30e533a09456da4e63389ea29cf27c4a60d2a",
+    "Contents/Resources/MenuButton_Next_25_4x.png": "3e6a2a0416e4a22b3732f0da120f21fe52512b75a107a3c8421d6172df4d81f7",
+    "Contents/Resources/MenuButton_Notify_25_Animated_4x.png": "0ba47b131c1feba2bfb72eccd79a95fab986cbb5cbee617999872406af6754e1",
+    "Contents/Resources/MenuButton_Previous_25_4x.png": "0a6d233e358470d1163eea781daeecd30ea3627bab1777e36fe52732fdf5d1cb",
+    "Contents/Resources/MenuButton_Redo_25.png": "f29492b434a3a187ed424f616434013c8e7214cb9deab9b407db74e86f170c75",
+    "Contents/Resources/MenuButton_Save_20.png": "69fbe98d4c4d1e2ed6cb07c084d2594dc00f8f05cb3cd02479a6686d5903c1e0",
+    "Contents/Resources/MenuButton_Save_25_4x.png": "9188c8370ba74b33acb04e66502f196abef3735bb887cde4cee243ef59b3ed55",
+    "Contents/Resources/MenuButton_Settings_25.png": "4cfc871eb5d30bb6793bfd39e9c8da3058a3af4c2f630a5cad25aac09b8642b3",
+    "Contents/Resources/MenuButton_Sidechain_Y25.png": "1988bcfe2b6ca75d242c891b13ac02edbf27994f7271dae4d9a85c8e32104f6f",
+    "Contents/Resources/MenuButton_Undo_25.png": "8041f49f722b3a8a8c3a9566c5726568814704f11c8f435bf9579d9225626c2e",
+    "Contents/Resources/MicroKnobMovie_61_1.png": "4c5b0965cf8c1b756fe99d3bdac7a354a938fff09b5416e3a78adf5562d37339",
+    "Contents/Resources/MicroKnobMovie_61_2.png": "8a7b125607379d4d0670afec39f7cbb0de2ae8cc9830d4b8caee79a2deb00444",
+    "Contents/Resources/MicroKnobMovie_61_3.png": "9ac3b561621d46f880c29c8a59ba683d48576f62eddbf2e1afb6e1d38ba8bbc0",
+    "Contents/Resources/MicroKnobMovie_61_4.png": "22c71d44dc7912aef5b35c1b8578522a9596f8372a312d7c4bfbb832442fb985",
+    "Contents/Resources/MicroShiftKnobMovie_Medium_DD_1.png": "2af2c1b1a909c025ce1d76fbb45430e5426feb3d134258c7acc07734d3c4e467",
+    "Contents/Resources/Popover_Nib_Bottom_2x.png": "6aeeba938a88ccb412294172703af32e62e264ab61e5a433a68967a4c30c1135",
+    "Contents/Resources/Popover_Nib_Left_2x.png": "2769651db3802bfc05ce2e6b437a4cabfd2a6e3d8912a962696b525f88da1169",
+    "Contents/Resources/Popover_Nib_Right_2x.png": "6a7db04b9ebcca7a3f65b99b9b17ff5f1df60576e409e2abcb69588534ff06db",
+    "Contents/Resources/Popover_Nib_Top_2x.png": "36780148e61ba012879b3cdbfc986a467a85870dfe9dfbd49b45b68829d5388d",
+    "Contents/Resources/Popover_Shadow_2x.png": "237564bc117d39ca65782598505129637cde59e3a786fd7f84e8c977d53baca7",
+    "Contents/Resources/PopupBackground.png": "dc6e170d9d732fd091643f0352644df2c72167edbae9cdc9b23b461672ae8ed8",
+    "Contents/Resources/Preset_Background.png": "5cdfc379223f68f65e6c736985d2c1342a356f78a2ad509722a4efea77e133ff",
+    "Contents/Resources/Preset_CheckMarkFolder_4x.png": "f7d076bfbcbd0d5ea574be2b8d77845c6c3241bd1838a55456b9839802a7a795",
+    "Contents/Resources/Preset_CheckMark_4x.png": "36de0ee1aa226e7544dc27f3b193d9887898456a31e259eb245539fba6f48643",
+    "Contents/Resources/Preset_DisplayBackground_72.png": "16cae42484800b0ae6930bed9f40c4df177c737155c31a1474ef011add8beabe",
+    "Contents/Resources/Preset_DisplayBackground_Rack_72.png": "f5fa2ef220f931008b9088c9fa189574f79958907ca631f79311af77484625bd",
+    "Contents/Resources/Preset_DisplayOverlay_72.png": "ce55a54355fd074cacd66b990fb9df42bb27162f42ea04820961dce6bba5c7ee",
+    "Contents/Resources/Preset_DisplayOverlay_Rack_72.png": "08f179761347791101c30f1c1bcc15921addadb8e88e7ff26ce5d482208e8e45",
+    "Contents/Resources/Preset_Folder_4x.png": "d673eb3e737f598e93b4f4d0f0284530b559a5aaad33fdb1c2676a9a7934b1d7",
+    "Contents/Resources/Preset_TriangleDown8.png": "8f0b5822f6512ac70ebfe1db697244d4357ad35abe61cc050e371ef928d28d28",
+    "Contents/Resources/Preset_TriangleRight8_4x.png": "3405d79a27c28638bf04708ce0f8c78de930f126fff6c0de02b85530bab22dca",
+    "Contents/Resources/Preset_TriangleUp8.png": "f8e2de9208b676e71c48b9dad5ef483b34d60cfe290fef10c1e4107a2206823f",
+    "Contents/Resources/PushButton_Red_20.png": "94015fa3505cd86135ee27638143a7efdb10654c3611b2c8ef33858a9765362a",
+    "Contents/Resources/Pushbutton_help_25.png": "e0468d3d874dda640ec1cfe2b356fd3d42884a113bef8764da7cd91267513d92",
+    "Contents/Resources/Rack_Left_2x.png": "f1a4d03ebeea82c57149abacf9f8a9eecb0d6801eaafff7a8711d5bfffeadb58",
+    "Contents/Resources/Rack_Rails_2x.png": "d43c6398e18ffec2e3caf6555c437138bf63960cd5f513b76a94bfae7ac64150",
+    "Contents/Resources/Rack_Right_2x.png": "f1e9c7363b40cb4982ed5c052c9a627eaf97edd19b772fb7223efd03864b3101",
+    "Contents/Resources/Rack_Shelf_Half_2x.png": "30f29d476575ef5666cccb632cafd2b8c2d7cb624d7c90d2befe81591f5717ea",
+    "Contents/Resources/Resize_Cursor_4x.png": "d88306e6b9f68a6c8cbf055b1adf629b0334366838f80a97b7fe0629235290ef",
+    "Contents/Resources/RetroHashmarks_Medium_4x.png": "39bd5ca10e397adbf344265a25e17efa0a0e28e05a47ac8598b9356f61187bc7",
+    "Contents/Resources/RetroKnob_Medium_4x.png": "8f179b45d8538f265a21a1c96cf4b004187179efb164ffa15df7c87484396de3",
+    "Contents/Resources/RetroNudgeButtons_Vertical_Small_4x.png": "0080e2b68315a0e97eea6b8f53f02a6af4c2a3af9d7b262c8bf55d2790e7ad97",
+    "Contents/Resources/TweakShadow_72dpi.png": "188271e4dd0d6b1602982a87b0b0e525809016f5d261605b45d335c69dea29e0",
+    "Contents/Resources/WM_BLACKPANEL_800x400_DARKER.png": "edb34a22f051ceb40f4ae4bfefc4c3fcdb1cbfcf335c16ce9d34b84f9da26446",
+    "Contents/Resources/__Pace_Eden/Experience/images/common/publisher_foot.png": "f4912305c2b5abec9902b06907e710c370b15d58e922534b5960d8f105cc9434",
+    "Contents/Resources/__Pace_Eden/Experience/images/common/publisher_top.png": "d1bd3c83f20cac41ea9254f2e74ba623646561963814a9092cb45812611a22e1",
+    "Contents/Resources/__Pace_Eden/Experience/images/common/wizard_body.png": "52590f8152fb79ce4eb6ee1705b2e956ea902a2eca832cd917a194126c08a569",
+    "Contents/Resources/__Pace_Eden/Experience/images/common/wizard_foot.png": "e0e61a65925144804e4157d9f055c7231ae79d8631736f2773c693b74aa791ca",
+    "Contents/Resources/__Pace_Eden/Experience/images/common/wizard_head.png": "69c630b9fe3f09a832d1849a4e8753015256e59f176bdac7f56fb4ba214f5187",
+    "Contents/Resources/__Pace_Eden/Experience/langs/common.xml": "aec75fa5f5efae9bfe96988ef34411e4394fd770eb855d3041510f2d0e7edce2",
+    "Contents/Resources/__Pace_Eden/Experience/langs/en-us.xml": "db6b6acb8c9b5f186baa6caffc6834a9a9134fcfc35bd2fe93586e8f25ce8202",
+    "Contents/Resources/__Pace_Eden/Wrapper/wraptool.winfo": "c1f99a75b76d049e20e9649db98f80cab71df8de06ee72b7b2f5c0b07ec4d43a",
+    "Contents/Resources/lcdFont_23.png": "fd64f4e82b687d85b4c72abf870b69bb7ebb1ba1a84d23e2a7cfb81574cb9973",
+    "Contents/Resources/lcdFont_small.png": "a072868be1fa7918519ef1dac9435ab76b40359416cb84cf4fb3bf663ef6f896",
+    "Contents/Resources/notifier_close_button.png": "2b8a93dd3222293655872747fbf7fbf3a54cf2a90bff23976fc3ffb826999d3b",
+    "Contents/Resources/notifier_down_button.png": "9eff5dc2fdb9e143672762a58cf0c925d17fe161dcaf582240e819278acca627",
+    "Contents/Resources/notifier_down_button_hover.png": "a02432a527cc68b279da7e1fd50a3d52b5d21f319603e48d0f0b1871107b1f10",
+    "Contents/Resources/notifier_news_icon.png": "7bd0a23020a1b600fae29b2bbd5edb47c647377d486b5e29b6242bc54a50e25a",
+    "Contents/Resources/notifier_patch_icon.png": "896da7cd3fd8685f20ed2367e964118af1b8e293b255d58bcc7a48a7869ba212",
+    "Contents/Resources/notifier_up_button.png": "76176c8cfbec34962c282cfb1151a4736f95ffe39a375f0837b0f592980211ea",
+    "Contents/Resources/notifier_up_button_hover.png": "c42b74a8c27775d3596bc985fb0269d814a7d8f4eb0d2eb4ecf6e1cae5a73716",
+    "Contents/Resources/notifier_update_icon.png": "f8a2519372418fab45bf7546792a9e6481f5ac75075ea11efd800f061d0f5465",
+    "Contents/_CodeSignature/CodeResources": "960272ea00e0ef216793bde00ab802a2588437b5d1d3faf674c8fea8b0f7a219",
+    "Contents/__Pace_Eden.bundle/Contents/Info.plist": "a88526052b860cc67055da9d815eaa1eac3c81a6333318e2a496bdd82eb6b74d",
+    "Contents/__Pace_Eden.bundle/Contents/MacOS/__Pace_Eden": "73cf01cfe04dc6d0dd7b84dcd9861b8843dc201bef296698f79718ed85cf4bbd",
+    "Contents/__Pace_Eden.bundle/Contents/Resources/Signatures/codesign.dsig": "e78f8436a631addc619e3ac6ae7546031137ed41d696df5e0cff816a870db8aa",
+    "Contents/__Pace_Eden.bundle/Contents/_CodeSignature/CodeResources": "24d748ca7ae5a6c63fd2b1a284b2846e3bfdba0b1c4d16a3047840c9fcbbe880",
+    "Icon\r": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "candidate_plugin_sha256": "3f018967382a2837eb31551f2a28128a3c94c6e14f3501b2b98058cfe3f44dce",
+  "rows": [
+    {
+      "id": "focus-v1-tone_250_-12/formant-m12",
+      "settings": {
+        "Output": 0,
+        "Pitch": 0,
+        "Formant": -12.0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "reference_readback": {
+        "pitch_semitones": 0.0,
+        "formant_semitones": -12.0,
+        "drive": 0.0,
+        "mix": 100.0,
+        "shiftmode": "Transpose",
+        "formantlink": false,
+        "bypass": false
+      },
+      "raw": {
+        "residual_rms_dbfs": -44.292614458600106,
+        "snr_db": -3.526366609254605,
+        "correlation": -0.051779707144118114,
+        "level_delta_db": 0.5755212904789957,
+        "spectral_magnitude_rmse_db": 3.5088884788353587,
+        "envelope_rmse": 0.005291016772389412
+      },
+      "fixed_delay": {
+        "residual_rms_dbfs": -44.3725226380261,
+        "snr_db": -3.4428203895677543,
+        "correlation": -0.031157404196189186,
+        "level_delta_db": 0.5797895270181499,
+        "spectral_magnitude_rmse_db": 3.734773310683061,
+        "envelope_rmse": 0.0032884879037737846
+      },
+      "reference_stats": {
+        "rms_dbfs": -47.8189810678547,
+        "peak_dbfs": -17.267698872796487,
+        "dc_per_channel": [
+          -0.0002620572049636394,
+          -0.0002620572049636394
+        ],
+        "clipped_samples": 0,
+        "silent": false
+      },
+      "candidate_stats": {
+        "rms_dbfs": -47.243459777375705,
+        "peak_dbfs": -18.672128035373575,
+        "dc_per_channel": [
+          -4.83477815578226e-05,
+          -4.83477815578226e-05
+        ],
+        "clipped_samples": 0,
+        "silent": false
+      },
+      "input_sha256": "f919a5f8676d15a5c7eda13006c05f6017117719e55fa1977677fb08da7cf74e",
+      "output_sha256": {
+        "reference": "2586b9c7ae10389504765de0ad9b41e7df89796b2982a32b9b9e16ae69b0204a",
+        "candidate": "4b2acc8cc379d057ec62ddf545e309181139edeb3d1323a3d51e40ff95896871"
+      }
+    },
+    {
+      "id": "focus-v1-tone_250_-12/formant-m6",
+      "settings": {
+        "Output": 0,
+        "Pitch": 0,
+        "Formant": -6.0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "reference_readback": {
+        "pitch_semitones": 0.0,
+        "formant_semitones": -6.0,
+        "drive": 0.0,
+        "mix": 100.0,
+        "shiftmode": "Transpose",
+        "formantlink": false,
+        "bypass": false
+      },
+      "raw": {
+        "residual_rms_dbfs": -35.21284331770589,
+        "snr_db": 15.657174809509943,
+        "correlation": 0.9886722822354963,
+        "level_delta_db": 0.4806722401133321,
+        "spectral_magnitude_rmse_db": 4.384388400008761,
+        "envelope_rmse": 0.011602754704654217
+      },
+      "fixed_delay": {
+        "residual_rms_dbfs": -26.479423720291496,
+        "snr_db": 6.931654011438622,
+        "correlation": 0.9056422627937538,
+        "level_delta_db": 0.4806790581980138,
+        "spectral_magnitude_rmse_db": 4.361133141328632,
+        "envelope_rmse": 0.009616713039577007
+      },
+      "reference_stats": {
+        "rms_dbfs": -19.555668508195946,
+        "peak_dbfs": -14.549319932050091,
+        "dc_per_channel": [
+          -0.00026144005823880434,
+          -0.00026144005823880434
+        ],
+        "clipped_samples": 0,
+        "silent": false
+      },
+      "candidate_stats": {
+        "rms_dbfs": -19.074996268082614,
+        "peak_dbfs": -14.482034563844353,
+        "dc_per_channel": [
+          -3.583267243811861e-05,
+          -3.583267243811861e-05
+        ],
+        "clipped_samples": 0,
+        "silent": false
+      },
+      "input_sha256": "f919a5f8676d15a5c7eda13006c05f6017117719e55fa1977677fb08da7cf74e",
+      "output_sha256": {
+        "reference": "e60250e88d8bb0cc9277ea4ac2342c0ebb9801731d60609ca4d084eecb36073d",
+        "candidate": "e4041e07ca7928ac052fe1c98e32743ef29928a9e143c47f4224385634ee31d6"
+      }
+    },
+    {
+      "id": "focus-v1-tone_250_-12/formant-m3",
+      "settings": {
+        "Output": 0,
+        "Pitch": 0,
+        "Formant": -3.0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "reference_readback": {
+        "pitch_semitones": 0.0,
+        "formant_semitones": -3.0,
+        "drive": 0.0,
+        "mix": 100.0,
+        "shiftmode": "Transpose",
+        "formantlink": false,
+        "bypass": false
+      },
+      "raw": {
+        "residual_rms_dbfs": -19.49385227141888,
+        "snr_db": 1.1867530054514905,
+        "correlation": 0.7061626284117427,
+        "level_delta_db": 1.6960513770600194,
+        "spectral_magnitude_rmse_db": 5.345154234244089,
+        "envelope_rmse": 0.028804343193769455
+      },
+      "fixed_delay": {
+        "residual_rms_dbfs": -24.924559103520018,
+        "snr_db": 6.6253608643386706,
+        "correlation": 0.9296645561056067,
+        "level_delta_db": 1.696056784979163,
+        "spectral_magnitude_rmse_db": 5.169398552573096,
+        "envelope_rmse": 0.02791402116417885
+      },
+      "reference_stats": {
+        "rms_dbfs": -18.30709926596739,
+        "peak_dbfs": -12.945317948966245,
+        "dc_per_channel": [
+          -0.0002613072283565998,
+          -0.0002613072283565998
+        ],
+        "clipped_samples": 0,
+        "silent": false
+      },
+      "candidate_stats": {
+        "rms_dbfs": -16.611047888907372,
+        "peak_dbfs": -11.788198033324484,
+        "dc_per_channel": [
+          -2.030137511610519e-05,
+          -2.030137511610519e-05
+        ],
+        "clipped_samples": 0,
+        "silent": false
+      },
+      "input_sha256": "f919a5f8676d15a5c7eda13006c05f6017117719e55fa1977677fb08da7cf74e",
+      "output_sha256": {
+        "reference": "821edfc3ee40f8d47b099bc1f608ea751dc68da81177c33e14c7ddeb525ccd87",
+        "candidate": "0bdce16d75d0e7cfbefd698f6d03583b54969479eb64950266c821bc173872ef"
+      }
+    },
+    {
+      "id": "focus-v1-tone_250_-12/formant-p0",
+      "settings": {
+        "Output": 0,
+        "Pitch": 0,
+        "Formant": 0.0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "reference_readback": {
+        "pitch_semitones": 0.0,
+        "formant_semitones": 0.0,
+        "drive": 0.0,
+        "mix": 100.0,
+        "shiftmode": "Transpose",
+        "formantlink": false,
+        "bypass": false
+      },
+      "raw": {
+        "residual_rms_dbfs": -21.902528517624166,
+        "snr_db": 2.696987522019909,
+        "correlation": 0.8507646304583965,
+        "level_delta_db": 2.6825650959244456,
+        "spectral_magnitude_rmse_db": 4.080317629062415,
+        "envelope_rmse": 0.04036587104201317
+      },
+      "fixed_delay": {
+        "residual_rms_dbfs": -27.356198222129837,
+        "snr_db": 8.158556824584796,
+        "correlation": 0.9919691225893509,
+        "level_delta_db": 2.682571060362765,
+        "spectral_magnitude_rmse_db": 3.763748047369649,
+        "envelope_rmse": 0.039723314344882965
+      },
+      "reference_stats": {
+        "rms_dbfs": -19.205540995604256,
+        "peak_dbfs": -14.221653169360945,
+        "dc_per_channel": [
+          -0.00026138738030567765,
+          -0.00026138738030567765
+        ],
+        "clipped_samples": 0,
+        "silent": false
+      },
+      "candidate_stats": {
+        "rms_dbfs": -16.52297589967981,
+        "peak_dbfs": -11.999998192209251,
+        "dc_per_channel": [
+          -1.4262721862931538e-12,
+          -1.4262721862931538e-12
+        ],
+        "clipped_samples": 0,
+        "silent": false
+      },
+      "input_sha256": "f919a5f8676d15a5c7eda13006c05f6017117719e55fa1977677fb08da7cf74e",
+      "output_sha256": {
+        "reference": "369e8ce15da08b4be318bdf594741a6f55ee2295f4cc9b87b7a2697b051aeed4",
+        "candidate": "4c6a979be791cf4c54e8139bbe41c142adad38f9073723928c190ba6be56dbb9"
+      }
+    },
+    {
+      "id": "focus-v1-tone_250_-12/formant-p3",
+      "settings": {
+        "Output": 0,
+        "Pitch": 0,
+        "Formant": 3.0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "reference_readback": {
+        "pitch_semitones": 0.0,
+        "formant_semitones": 3.0,
+        "drive": 0.0,
+        "mix": 100.0,
+        "shiftmode": "Transpose",
+        "formantlink": false,
+        "bypass": false
+      },
+      "raw": {
+        "residual_rms_dbfs": -18.63736372417494,
+        "snr_db": -2.1768006880599566,
+        "correlation": 0.49567392501467433,
+        "level_delta_db": 3.1821832925373386,
+        "spectral_magnitude_rmse_db": 6.592198853171515,
+        "envelope_rmse": 0.04140610247850418
+      },
+      "fixed_delay": {
+        "residual_rms_dbfs": -22.253138554988322,
+        "snr_db": 1.4468711719208178,
+        "correlation": 0.8194527530263775,
+        "level_delta_db": 3.182191865909033,
+        "spectral_magnitude_rmse_db": 6.442839946954134,
+        "envelope_rmse": 0.041006553918123245
+      },
+      "reference_stats": {
+        "rms_dbfs": -20.81416441223489,
+        "peak_dbfs": -14.513650148860613,
+        "dc_per_channel": [
+          -0.0002615350822452456,
+          -0.0002615350822452456
+        ],
+        "clipped_samples": 0,
+        "silent": false
+      },
+      "candidate_stats": {
+        "rms_dbfs": -17.631981119697553,
+        "peak_dbfs": -11.329719368940122,
+        "dc_per_channel": [
+          -1.231605165230576e-05,
+          -1.231605165230576e-05
+        ],
+        "clipped_samples": 0,
+        "silent": false
+      },
+      "input_sha256": "f919a5f8676d15a5c7eda13006c05f6017117719e55fa1977677fb08da7cf74e",
+      "output_sha256": {
+        "reference": "ea675521ceace7906261c6d7c897da4c436ba6248365af9a62743805830e534a",
+        "candidate": "e66f0abd92c311c9f84fea08eda6624e573d47fe9800c211ead28a3c0f39c09d"
+      }
+    },
+    {
+      "id": "focus-v1-tone_250_-12/formant-p6",
+      "settings": {
+        "Output": 0,
+        "Pitch": 0,
+        "Formant": 6.0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "reference_readback": {
+        "pitch_semitones": 0.0,
+        "formant_semitones": 6.0,
+        "drive": 0.0,
+        "mix": 100.0,
+        "shiftmode": "Transpose",
+        "formantlink": false,
+        "bypass": false
+      },
+      "raw": {
+        "residual_rms_dbfs": -19.01011830855117,
+        "snr_db": -2.6772720419596965,
+        "correlation": 0.4958277672178219,
+        "level_delta_db": 3.77173340927245,
+        "spectral_magnitude_rmse_db": 7.48738614088601,
+        "envelope_rmse": 0.04580644890666008
+      },
+      "fixed_delay": {
+        "residual_rms_dbfs": -23.270828697949128,
+        "snr_db": 1.5913331744378412,
+        "correlation": 0.871254967406875,
+        "level_delta_db": 3.7717440729601606,
+        "spectral_magnitude_rmse_db": 7.235093940455397,
+        "envelope_rmse": 0.04555699601769447
+      },
+      "reference_stats": {
+        "rms_dbfs": -21.687390350510867,
+        "peak_dbfs": -14.517089783109341,
+        "dc_per_channel": [
+          -0.00026157780666835606,
+          -0.00026157780666835606
+        ],
+        "clipped_samples": 0,
+        "silent": false
+      },
+      "candidate_stats": {
+        "rms_dbfs": -17.915656941238417,
+        "peak_dbfs": -10.370059856797072,
+        "dc_per_channel": [
+          -2.9280001399456523e-05,
+          -2.9280001399456523e-05
+        ],
+        "clipped_samples": 0,
+        "silent": false
+      },
+      "input_sha256": "f919a5f8676d15a5c7eda13006c05f6017117719e55fa1977677fb08da7cf74e",
+      "output_sha256": {
+        "reference": "5054bed80bc0592875b2e89b148aff6743e764ebca5da812e3102906f21bbdd9",
+        "candidate": "54cf625bf2f079b10bd69cebb87292768397aa409189b9404917ddb0c9aaaddd"
+      }
+    },
+    {
+      "id": "focus-v1-tone_250_-12/formant-p12",
+      "settings": {
+        "Output": 0,
+        "Pitch": 0,
+        "Formant": 12.0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "reference_readback": {
+        "pitch_semitones": 0.0,
+        "formant_semitones": 12.0,
+        "drive": 0.0,
+        "mix": 100.0,
+        "shiftmode": "Transpose",
+        "formantlink": false,
+        "bypass": false
+      },
+      "raw": {
+        "residual_rms_dbfs": -17.541208595482225,
+        "snr_db": -5.618950143928431,
+        "correlation": 0.2090585791992279,
+        "level_delta_db": 5.340105602961341,
+        "spectral_magnitude_rmse_db": 11.076433593539738,
+        "envelope_rmse": 0.05975980684161186
+      },
+      "fixed_delay": {
+        "residual_rms_dbfs": -18.705377120310715,
+        "snr_db": -4.4468910469734695,
+        "correlation": 0.442266412670035,
+        "level_delta_db": 5.340120548628711,
+        "spectral_magnitude_rmse_db": 10.930125497332499,
+        "envelope_rmse": 0.059649642556905746
+      },
+      "reference_stats": {
+        "rms_dbfs": -23.160158739410655,
+        "peak_dbfs": -14.519699499781789,
+        "dc_per_channel": [
+          -0.0002616794081404805,
+          -0.0002616794081404805
+        ],
+        "clipped_samples": 0,
+        "silent": false
+      },
+      "candidate_stats": {
+        "rms_dbfs": -17.820053136449314,
+        "peak_dbfs": -8.075468330606906,
+        "dc_per_channel": [
+          -6.594756541744573e-06,
+          -6.594756541744573e-06
+        ],
+        "clipped_samples": 0,
+        "silent": false
+      },
+      "input_sha256": "f919a5f8676d15a5c7eda13006c05f6017117719e55fa1977677fb08da7cf74e",
+      "output_sha256": {
+        "reference": "9483d4b7954f7f0477b427bac19d2f36f78ea2511bf8eed01b27153fa61062ed",
+        "candidate": "f93be8a66335c2c612cd050e1e92661f83093157ce5fa685132efbaff429b621"
+      }
+    },
+    {
+      "id": "focus-v1-burst/formant-m12",
+      "settings": {
+        "Output": 0,
+        "Pitch": 0,
+        "Formant": -12.0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "reference_readback": {
+        "pitch_semitones": 0.0,
+        "formant_semitones": -12.0,
+        "drive": 0.0,
+        "mix": 100.0,
+        "shiftmode": "Transpose",
+        "formantlink": false,
+        "bypass": false
+      },
+      "raw": {
+        "residual_rms_dbfs": -23.67067889333129,
+        "snr_db": -3.2902097475613026,
+        "correlation": -0.006406661461295588,
+        "level_delta_db": 0.4905893571237243,
+        "spectral_magnitude_rmse_db": 24.59375690966626,
+        "envelope_rmse": 0.01976609043776989
+      },
+      "fixed_delay": {
+        "residual_rms_dbfs": -23.709387241459265,
+        "snr_db": -3.2436308518687462,
+        "correlation": 0.004350452492924007,
+        "level_delta_db": 0.4906244467829559,
+        "spectral_magnitude_rmse_db": 24.581374564589147,
+        "envelope_rmse": 0.008592883124947548
+      },
+      "reference_stats": {
+        "rms_dbfs": -26.96088864089259,
+        "peak_dbfs": -5.078015209075427,
+        "dc_per_channel": [
+          -0.0002618459693621844,
+          -0.0002618459693621844
+        ],
+        "clipped_samples": 0,
+        "silent": false
+      },
+      "candidate_stats": {
+        "rms_dbfs": -26.470299283768867,
+        "peak_dbfs": -3.994664629538706,
+        "dc_per_channel": [
+          2.060816768789664e-05,
+          2.060816768789664e-05
+        ],
+        "clipped_samples": 0,
+        "silent": false
+      },
+      "input_sha256": "c412ab24d74dcb2811df74ebf11c7469475d349bb833b2d53e94d8c02b37bab6",
+      "output_sha256": {
+        "reference": "38da03b80092a7a608a69661c89578ef15258df217787069efe57f194fee70e6",
+        "candidate": "ba53304d510e1ffee02e93975c8f1561b2406d62ed126b67812de9e987be48cb"
+      }
+    },
+    {
+      "id": "focus-v1-burst/formant-m6",
+      "settings": {
+        "Output": 0,
+        "Pitch": 0,
+        "Formant": -6.0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "reference_readback": {
+        "pitch_semitones": 0.0,
+        "formant_semitones": -6.0,
+        "drive": 0.0,
+        "mix": 100.0,
+        "shiftmode": "Transpose",
+        "formantlink": false,
+        "bypass": false
+      },
+      "raw": {
+        "residual_rms_dbfs": -24.234657098732693,
+        "snr_db": -4.129340339428241,
+        "correlation": -0.004623006286606033,
+        "level_delta_db": 1.9761457438527792,
+        "spectral_magnitude_rmse_db": 16.089242019872216,
+        "envelope_rmse": 0.01884772814810276
+      },
+      "fixed_delay": {
+        "residual_rms_dbfs": -24.247707571791842,
+        "snr_db": -4.1084322329672505,
+        "correlation": 0.0003335913908651775,
+        "level_delta_db": 1.976193288600939,
+        "spectral_magnitude_rmse_db": 16.075849425489363,
+        "envelope_rmse": 0.010550281964242458
+      },
+      "reference_stats": {
+        "rms_dbfs": -28.363997438160933,
+        "peak_dbfs": -5.947857236719729,
+        "dc_per_channel": [
+          -0.0002618447761051357,
+          -0.0002618447761051357
+        ],
+        "clipped_samples": 0,
+        "silent": false
+      },
+      "candidate_stats": {
+        "rms_dbfs": -26.387851694308154,
+        "peak_dbfs": -4.197719436396932,
+        "dc_per_channel": [
+          2.1678133634850383e-05,
+          2.1678133634850383e-05
+        ],
+        "clipped_samples": 0,
+        "silent": false
+      },
+      "input_sha256": "c412ab24d74dcb2811df74ebf11c7469475d349bb833b2d53e94d8c02b37bab6",
+      "output_sha256": {
+        "reference": "ec561fe61b6d34de978d7f3d88a9926a3a8326c96b134210fee22055547949a2",
+        "candidate": "5dc6c6b3428cbc618dffdd118e5d1d73397d2c1507137a1955770ead9a202f50"
+      }
+    },
+    {
+      "id": "focus-v1-burst/formant-m3",
+      "settings": {
+        "Output": 0,
+        "Pitch": 0,
+        "Formant": -3.0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "reference_readback": {
+        "pitch_semitones": 0.0,
+        "formant_semitones": -3.0,
+        "drive": 0.0,
+        "mix": 100.0,
+        "shiftmode": "Transpose",
+        "formantlink": false,
+        "bypass": false
+      },
+      "raw": {
+        "residual_rms_dbfs": -24.519381318059136,
+        "snr_db": -4.534189939213175,
+        "correlation": 0.010229981799697904,
+        "level_delta_db": 2.7152256162510433,
+        "spectral_magnitude_rmse_db": 10.251823959605035,
+        "envelope_rmse": 0.019786816090345383
+      },
+      "fixed_delay": {
+        "residual_rms_dbfs": -24.545160817220285,
+        "snr_db": -4.500562091183172,
+        "correlation": 0.018253132280705756,
+        "level_delta_db": 2.7152818007679613,
+        "spectral_magnitude_rmse_db": 10.234099261938658,
+        "envelope_rmse": 0.01317659579217434
+      },
+      "reference_stats": {
+        "rms_dbfs": -29.053571257272313,
+        "peak_dbfs": -8.050683801267137,
+        "dc_per_channel": [
+          -0.00026184614398516715,
+          -0.00026184614398516715
+        ],
+        "clipped_samples": 0,
+        "silent": false
+      },
+      "candidate_stats": {
+        "rms_dbfs": -26.33834564102127,
+        "peak_dbfs": -4.393087330579387,
+        "dc_per_channel": [
+          2.208895602962002e-05,
+          2.208895602962002e-05
+        ],
+        "clipped_samples": 0,
+        "silent": false
+      },
+      "input_sha256": "c412ab24d74dcb2811df74ebf11c7469475d349bb833b2d53e94d8c02b37bab6",
+      "output_sha256": {
+        "reference": "f382ecd39c2d3a83562011550b2ba761ac285e10ced2d3fa586a277a999e1575",
+        "candidate": "35b24cc80d9f79094cf59f7e9e391bc07bbdb506b22cff30a9cbf20621f4108d"
+      }
+    },
+    {
+      "id": "focus-v1-burst/formant-p0",
+      "settings": {
+        "Output": 0,
+        "Pitch": 0,
+        "Formant": 0.0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "reference_readback": {
+        "pitch_semitones": 0.0,
+        "formant_semitones": 0.0,
+        "drive": 0.0,
+        "mix": 100.0,
+        "shiftmode": "Transpose",
+        "formantlink": false,
+        "bypass": false
+      },
+      "raw": {
+        "residual_rms_dbfs": -24.17835950697835,
+        "snr_db": -4.761240846396707,
+        "correlation": -0.006280501989858813,
+        "level_delta_db": 2.9566934119876365,
+        "spectral_magnitude_rmse_db": 6.092938508034547,
+        "envelope_rmse": 0.02092534862458706
+      },
+      "fixed_delay": {
+        "residual_rms_dbfs": -29.16919886601928,
+        "snr_db": 0.23744865345544983,
+        "correlation": 0.7216884092399962,
+        "level_delta_db": 2.9567490310159847,
+        "spectral_magnitude_rmse_db": 6.062456731816799,
+        "envelope_rmse": 0.014574200846254826
+      },
+      "reference_stats": {
+        "rms_dbfs": -28.939600353375056,
+        "peak_dbfs": -7.388249148506633,
+        "dc_per_channel": [
+          -0.0002618472499307245,
+          -0.0002618472499307245
+        ],
+        "clipped_samples": 0,
+        "silent": false
+      },
+      "candidate_stats": {
+        "rms_dbfs": -25.98290694138742,
+        "peak_dbfs": -3.975580643225179,
+        "dc_per_channel": [
+          6.730419408995658e-05,
+          6.730419408995658e-05
+        ],
+        "clipped_samples": 0,
+        "silent": false
+      },
+      "input_sha256": "c412ab24d74dcb2811df74ebf11c7469475d349bb833b2d53e94d8c02b37bab6",
+      "output_sha256": {
+        "reference": "b86329b90ee8b66b16bf76d6cd4be12f1721f64c3586c866948c81363112e442",
+        "candidate": "543b433b3b99e8d4113456bc2f5bb47b2eb30114fb629ec70554f546e2dbc24d"
+      }
+    },
+    {
+      "id": "focus-v1-burst/formant-p3",
+      "settings": {
+        "Output": 0,
+        "Pitch": 0,
+        "Formant": 3.0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "reference_readback": {
+        "pitch_semitones": 0.0,
+        "formant_semitones": 3.0,
+        "drive": 0.0,
+        "mix": 100.0,
+        "shiftmode": "Transpose",
+        "formantlink": false,
+        "bypass": false
+      },
+      "raw": {
+        "residual_rms_dbfs": -24.828495098251032,
+        "snr_db": -5.510639938047129,
+        "correlation": -0.005036294876812309,
+        "level_delta_db": 4.049674467126948,
+        "spectral_magnitude_rmse_db": 4.576697221945164,
+        "envelope_rmse": 0.02100192941725254
+      },
+      "fixed_delay": {
+        "residual_rms_dbfs": -24.796105313311475,
+        "snr_db": -5.535200804722409,
+        "correlation": -0.01134969322338273,
+        "level_delta_db": 4.049749754404438,
+        "spectral_magnitude_rmse_db": 4.574448409231648,
+        "envelope_rmse": 0.0182420052587986
+      },
+      "reference_stats": {
+        "rms_dbfs": -30.33913503629816,
+        "peak_dbfs": -7.375482112989512,
+        "dc_per_channel": [
+          -0.0002618434664327651,
+          -0.0002618434664327651
+        ],
+        "clipped_samples": 0,
+        "silent": false
+      },
+      "candidate_stats": {
+        "rms_dbfs": -26.28946056917121,
+        "peak_dbfs": -4.341611542252856,
+        "dc_per_channel": [
+          2.264440081489738e-05,
+          2.264440081489738e-05
+        ],
+        "clipped_samples": 0,
+        "silent": false
+      },
+      "input_sha256": "c412ab24d74dcb2811df74ebf11c7469475d349bb833b2d53e94d8c02b37bab6",
+      "output_sha256": {
+        "reference": "d4fa1b369801c2effb5a2c667164292c1d4e3df040e637d02bf33b847478e383",
+        "candidate": "dc17d3a984cac18b71befc29290dd185746b17383edb001ff7f8f9e6e1339b89"
+      }
+    },
+    {
+      "id": "focus-v1-burst/formant-p6",
+      "settings": {
+        "Output": 0,
+        "Pitch": 0,
+        "Formant": 6.0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "reference_readback": {
+        "pitch_semitones": 0.0,
+        "formant_semitones": 6.0,
+        "drive": 0.0,
+        "mix": 100.0,
+        "shiftmode": "Transpose",
+        "formantlink": false,
+        "bypass": false
+      },
+      "raw": {
+        "residual_rms_dbfs": -24.99502761675754,
+        "snr_db": -5.88634511308655,
+        "correlation": 0.0036329705669552637,
+        "level_delta_db": 4.609866538557945,
+        "spectral_magnitude_rmse_db": 5.331299240027383,
+        "envelope_rmse": 0.02192237600684166
+      },
+      "fixed_delay": {
+        "residual_rms_dbfs": -24.94052584577223,
+        "snr_db": -5.933027573536088,
+        "correlation": -0.008676159342416046,
+        "level_delta_db": 4.609953088051537,
+        "spectral_magnitude_rmse_db": 5.332956546056589,
+        "envelope_rmse": 0.02035435102880001
+      },
+      "reference_stats": {
+        "rms_dbfs": -30.881372729844095,
+        "peak_dbfs": -7.429913042829195,
+        "dc_per_channel": [
+          -0.0002618461730889976,
+          -0.0002618461730889976
+        ],
+        "clipped_samples": 0,
+        "silent": false
+      },
+      "candidate_stats": {
+        "rms_dbfs": -26.27150619128615,
+        "peak_dbfs": -4.385975714325466,
+        "dc_per_channel": [
+          2.2820846425020136e-05,
+          2.2820846425020136e-05
+        ],
+        "clipped_samples": 0,
+        "silent": false
+      },
+      "input_sha256": "c412ab24d74dcb2811df74ebf11c7469475d349bb833b2d53e94d8c02b37bab6",
+      "output_sha256": {
+        "reference": "b25eac7adb3278cd307acdcc49533f79f5e280298b4d124596747f48804ada5d",
+        "candidate": "e1b5b9f6fbf72e8d0743181b3fd21b4df8e6b5580f54337173898917b2faf93d"
+      }
+    },
+    {
+      "id": "focus-v1-burst/formant-p12",
+      "settings": {
+        "Output": 0,
+        "Pitch": 0,
+        "Formant": 12.0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "reference_readback": {
+        "pitch_semitones": 0.0,
+        "formant_semitones": 12.0,
+        "drive": 0.0,
+        "mix": 100.0,
+        "shiftmode": "Transpose",
+        "formantlink": false,
+        "bypass": false
+      },
+      "raw": {
+        "residual_rms_dbfs": -25.384210462765132,
+        "snr_db": -6.91629542564139,
+        "correlation": 0.009371699863298303,
+        "level_delta_db": 5.969782432171279,
+        "spectral_magnitude_rmse_db": 7.04467469836955,
+        "envelope_rmse": 0.024963539093732834
+      },
+      "fixed_delay": {
+        "residual_rms_dbfs": -25.368717623272534,
+        "snr_db": -6.924002661778779,
+        "correlation": 0.007203286789772877,
+        "level_delta_db": 5.969901802570732,
+        "spectral_magnitude_rmse_db": 7.039152604509517,
+        "envelope_rmse": 0.024588817730545998
+      },
+      "reference_stats": {
+        "rms_dbfs": -32.300505888406526,
+        "peak_dbfs": -7.524975894061498,
+        "dc_per_channel": [
+          -0.0002618459111545235,
+          -0.0002618459111545235
+        ],
+        "clipped_samples": 0,
+        "silent": false
+      },
+      "candidate_stats": {
+        "rms_dbfs": -26.330723456235248,
+        "peak_dbfs": -4.297526308855016,
+        "dc_per_channel": [
+          2.30939949688036e-05,
+          2.30939949688036e-05
+        ],
+        "clipped_samples": 0,
+        "silent": false
+      },
+      "input_sha256": "c412ab24d74dcb2811df74ebf11c7469475d349bb833b2d53e94d8c02b37bab6",
+      "output_sha256": {
+        "reference": "0f32acd70db1e8a192d926bef19f83ef9da086aad24cb124bd89ac09e8051af9",
+        "candidate": "dbab3ef3edc7240b9514dd123f8de34b4d907e6d57f95a50635d36a0d7dd1b57"
+      }
+    },
+    {
+      "id": "voxshift-v1-vowel-glide/formant-m12",
+      "settings": {
+        "Output": 0,
+        "Pitch": 0,
+        "Formant": -12.0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "reference_readback": {
+        "pitch_semitones": 0.0,
+        "formant_semitones": -12.0,
+        "drive": 0.0,
+        "mix": 100.0,
+        "shiftmode": "Transpose",
+        "formantlink": false,
+        "bypass": false
+      },
+      "raw": {
+        "residual_rms_dbfs": -20.264252831291316,
+        "snr_db": -2.642556324355029,
+        "correlation": 0.02338442308712704,
+        "level_delta_db": -0.5476240644801393,
+        "spectral_magnitude_rmse_db": 9.830585123543216,
+        "envelope_rmse": 0.009097646921873093
+      },
+      "fixed_delay": {
+        "residual_rms_dbfs": -22.174109571946275,
+        "snr_db": -0.7248071390658615,
+        "correlation": 0.3727263218408752,
+        "level_delta_db": -0.5476110975100852,
+        "spectral_magnitude_rmse_db": 9.793738095410177,
+        "envelope_rmse": 0.008128929883241653
+      },
+      "reference_stats": {
+        "rms_dbfs": -22.906809155646343,
+        "peak_dbfs": -13.83592834005226,
+        "dc_per_channel": [
+          -0.0002616993151605129,
+          -0.0002616993151605129
+        ],
+        "clipped_samples": 0,
+        "silent": false
+      },
+      "candidate_stats": {
+        "rms_dbfs": -23.454433220126482,
+        "peak_dbfs": -14.209549040185687,
+        "dc_per_channel": [
+          -5.930705810897052e-06,
+          -5.930705810897052e-06
+        ],
+        "clipped_samples": 0,
+        "silent": false
+      },
+      "input_sha256": "630536942940d4cf5b3303e8cc5b2bbe6e5b4122fb062efa02650b3fa47b74db",
+      "output_sha256": {
+        "reference": "86b6d3f5165b03882827faa1532e0ff3520eb17a72fc9540e16d20ac5c0ccb66",
+        "candidate": "35b25e69421fd5581188c6c680b23bdfcea13379af41d4054b051f5ab91cbdc7"
+      }
+    },
+    {
+      "id": "voxshift-v1-vowel-glide/formant-m6",
+      "settings": {
+        "Output": 0,
+        "Pitch": 0,
+        "Formant": -6.0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "reference_readback": {
+        "pitch_semitones": 0.0,
+        "formant_semitones": -6.0,
+        "drive": 0.0,
+        "mix": 100.0,
+        "shiftmode": "Transpose",
+        "formantlink": false,
+        "bypass": false
+      },
+      "raw": {
+        "residual_rms_dbfs": -22.01587213631734,
+        "snr_db": -2.6904522426098088,
+        "correlation": 0.008590789198073793,
+        "level_delta_db": -0.584582801431317,
+        "spectral_magnitude_rmse_db": 9.927473208231275,
+        "envelope_rmse": 0.0071956692263484
+      },
+      "fixed_delay": {
+        "residual_rms_dbfs": -25.1959937882974,
+        "snr_db": 0.49755382940352705,
+        "correlation": 0.525348575159734,
+        "level_delta_db": -0.5845620285050437,
+        "spectral_magnitude_rmse_db": 9.932042786764564,
+        "envelope_rmse": 0.005868225358426571
+      },
+      "reference_stats": {
+        "rms_dbfs": -24.706324378927146,
+        "peak_dbfs": -14.025308815603573,
+        "dc_per_channel": [
+          -0.0002617600839585066,
+          -0.0002617600839585066
+        ],
+        "clipped_samples": 0,
+        "silent": false
+      },
+      "candidate_stats": {
+        "rms_dbfs": -25.290907180358463,
+        "peak_dbfs": -15.015290109772542,
+        "dc_per_channel": [
+          -4.334624748025817e-07,
+          -4.334624748025817e-07
+        ],
+        "clipped_samples": 0,
+        "silent": false
+      },
+      "input_sha256": "630536942940d4cf5b3303e8cc5b2bbe6e5b4122fb062efa02650b3fa47b74db",
+      "output_sha256": {
+        "reference": "22dbc2cd6867e8e9e5a7afe04ff726d1f343b697bc7dabc81ed7149ad180ba41",
+        "candidate": "56ba620ed75112bca793e66549c7a6740ba0158c9aeb1b66880cb64616816e26"
+      }
+    },
+    {
+      "id": "voxshift-v1-vowel-glide/formant-m3",
+      "settings": {
+        "Output": 0,
+        "Pitch": 0,
+        "Formant": -3.0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "reference_readback": {
+        "pitch_semitones": 0.0,
+        "formant_semitones": -3.0,
+        "drive": 0.0,
+        "mix": 100.0,
+        "shiftmode": "Transpose",
+        "formantlink": false,
+        "bypass": false
+      },
+      "raw": {
+        "residual_rms_dbfs": -21.56329046329901,
+        "snr_db": -3.6353415505604856,
+        "correlation": 0.03925116311388804,
+        "level_delta_db": 1.4692018759667214,
+        "spectral_magnitude_rmse_db": 9.513790652361324,
+        "envelope_rmse": 0.01195153221487999
+      },
+      "fixed_delay": {
+        "residual_rms_dbfs": -21.409768461234574,
+        "snr_db": -3.7809806877628405,
+        "correlation": 0.006000481701284814,
+        "level_delta_db": 1.4692243131370546,
+        "spectral_magnitude_rmse_db": 9.514373544164975,
+        "envelope_rmse": 0.010973784141242504
+      },
+      "reference_stats": {
+        "rms_dbfs": -25.19863201385949,
+        "peak_dbfs": -12.90547159834788,
+        "dc_per_channel": [
+          -0.0002617846766952425,
+          -0.0002617846766952425
+        ],
+        "clipped_samples": 0,
+        "silent": false
+      },
+      "candidate_stats": {
+        "rms_dbfs": -23.72943013789277,
+        "peak_dbfs": -11.999787964849173,
+        "dc_per_channel": [
+          -2.9003454073972534e-06,
+          -2.9003454073972534e-06
+        ],
+        "clipped_samples": 0,
+        "silent": false
+      },
+      "input_sha256": "630536942940d4cf5b3303e8cc5b2bbe6e5b4122fb062efa02650b3fa47b74db",
+      "output_sha256": {
+        "reference": "c02dc1beea8f0eac041de65968f60f70cc9c071b6005383585142551f462aaf5",
+        "candidate": "24ae6fa7db97dffee974ff7cf7f7dd55fa09e4a616e2db4ad0de7c718b0df05e"
+      }
+    },
+    {
+      "id": "voxshift-v1-vowel-glide/formant-p0",
+      "settings": {
+        "Output": 0,
+        "Pitch": 0,
+        "Formant": 0.0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "reference_readback": {
+        "pitch_semitones": 0.0,
+        "formant_semitones": 0.0,
+        "drive": 0.0,
+        "mix": 100.0,
+        "shiftmode": "Transpose",
+        "formantlink": false,
+        "bypass": false
+      },
+      "raw": {
+        "residual_rms_dbfs": -21.40924097285773,
+        "snr_db": -4.353499903217527,
+        "correlation": 0.038362927788765766,
+        "level_delta_db": 2.621308464072598,
+        "spectral_magnitude_rmse_db": 8.778796439985918,
+        "envelope_rmse": 0.01924634352326393
+      },
+      "fixed_delay": {
+        "residual_rms_dbfs": -34.55646627875661,
+        "snr_db": 8.801604099485726,
+        "correlation": 0.9971619988010507,
+        "level_delta_db": 2.6213349154629633,
+        "spectral_magnitude_rmse_db": 8.766380729822995,
+        "envelope_rmse": 0.018201515078544617
+      },
+      "reference_stats": {
+        "rms_dbfs": -25.76274087607526,
+        "peak_dbfs": -13.784536873661626,
+        "dc_per_channel": [
+          -0.00026179812266491354,
+          -0.00026179812266491354
+        ],
+        "clipped_samples": 0,
+        "silent": false
+      },
+      "candidate_stats": {
+        "rms_dbfs": -23.14143241200266,
+        "peak_dbfs": -12.041198791120578,
+        "dc_per_channel": [
+          8.140263219047483e-08,
+          8.140263219047483e-08
+        ],
+        "clipped_samples": 0,
+        "silent": false
+      },
+      "input_sha256": "630536942940d4cf5b3303e8cc5b2bbe6e5b4122fb062efa02650b3fa47b74db",
+      "output_sha256": {
+        "reference": "2df5686fa1edfdfe142ea496dab4758a855c78f0084686f0c09f103a94dd40be",
+        "candidate": "8dfafb308fe43e2ed48ac8e6d33f9ab526fef016d6d1e2aa2ed3fab6da554b08"
+      }
+    },
+    {
+      "id": "voxshift-v1-vowel-glide/formant-p3",
+      "settings": {
+        "Output": 0,
+        "Pitch": 0,
+        "Formant": 3.0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "reference_readback": {
+        "pitch_semitones": 0.0,
+        "formant_semitones": 3.0,
+        "drive": 0.0,
+        "mix": 100.0,
+        "shiftmode": "Transpose",
+        "formantlink": false,
+        "bypass": false
+      },
+      "raw": {
+        "residual_rms_dbfs": -22.05989111403187,
+        "snr_db": -4.640007438193489,
+        "correlation": -0.024280709671624857,
+        "level_delta_db": 2.6594105456327846,
+        "spectral_magnitude_rmse_db": 7.050215628546412,
+        "envelope_rmse": 0.017599523067474365
+      },
+      "fixed_delay": {
+        "residual_rms_dbfs": -21.424087577393813,
+        "snr_db": -5.267938377738215,
+        "correlation": -0.19096216043667472,
+        "level_delta_db": 2.6594430885273965,
+        "spectral_magnitude_rmse_db": 7.041979200821237,
+        "envelope_rmse": 0.01705794408917427
+      },
+      "reference_stats": {
+        "rms_dbfs": -26.699898552225356,
+        "peak_dbfs": -13.866450251238348,
+        "dc_per_channel": [
+          -0.0002618276630528271,
+          -0.0002618276630528271
+        ],
+        "clipped_samples": 0,
+        "silent": false
+      },
+      "candidate_stats": {
+        "rms_dbfs": -24.04048800659257,
+        "peak_dbfs": -12.056131254363432,
+        "dc_per_channel": [
+          -6.784261472603248e-07,
+          -6.784261472603248e-07
+        ],
+        "clipped_samples": 0,
+        "silent": false
+      },
+      "input_sha256": "630536942940d4cf5b3303e8cc5b2bbe6e5b4122fb062efa02650b3fa47b74db",
+      "output_sha256": {
+        "reference": "03c83aab7e61a45d88cab4cb45c33d5956a10cd01ee0afdb42ed1e814561afb5",
+        "candidate": "acd1eaf29c68cfd0341deec38c1218efd1c34f49a3d2652c320eaf0309699402"
+      }
+    },
+    {
+      "id": "voxshift-v1-vowel-glide/formant-p6",
+      "settings": {
+        "Output": 0,
+        "Pitch": 0,
+        "Formant": 6.0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "reference_readback": {
+        "pitch_semitones": 0.0,
+        "formant_semitones": 6.0,
+        "drive": 0.0,
+        "mix": 100.0,
+        "shiftmode": "Transpose",
+        "formantlink": false,
+        "bypass": false
+      },
+      "raw": {
+        "residual_rms_dbfs": -23.571309250580885,
+        "snr_db": -3.8980700279896263,
+        "correlation": 0.02357702921585828,
+        "level_delta_db": 1.7943477247121642,
+        "spectral_magnitude_rmse_db": 9.071788785651467,
+        "envelope_rmse": 0.011467422358691692
+      },
+      "fixed_delay": {
+        "residual_rms_dbfs": -23.296680013340826,
+        "snr_db": -4.164832635944983,
+        "correlation": -0.03963029524687714,
+        "level_delta_db": 1.7943862985276127,
+        "spectral_magnitude_rmse_db": 9.066129052966915,
+        "envelope_rmse": 0.010982804000377655
+      },
+      "reference_stats": {
+        "rms_dbfs": -27.46937927857051,
+        "peak_dbfs": -13.850895001735918,
+        "dc_per_channel": [
+          -0.0002618417202029377,
+          -0.0002618417202029377
+        ],
+        "clipped_samples": 0,
+        "silent": false
+      },
+      "candidate_stats": {
+        "rms_dbfs": -25.675031553858346,
+        "peak_dbfs": -14.411394827050577,
+        "dc_per_channel": [
+          5.305484592099674e-06,
+          5.305484592099674e-06
+        ],
+        "clipped_samples": 0,
+        "silent": false
+      },
+      "input_sha256": "630536942940d4cf5b3303e8cc5b2bbe6e5b4122fb062efa02650b3fa47b74db",
+      "output_sha256": {
+        "reference": "45ce5e134e3066991ad500a38aafc3f61c37810ace332ff0046d58106379c0c2",
+        "candidate": "4589899fe2aad4c85b5e18658eab85203b21c4b9498bb29bd3f2a3258b1c0e33"
+      }
+    },
+    {
+      "id": "voxshift-v1-vowel-glide/formant-p12",
+      "settings": {
+        "Output": 0,
+        "Pitch": 0,
+        "Formant": 12.0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "reference_readback": {
+        "pitch_semitones": 0.0,
+        "formant_semitones": 12.0,
+        "drive": 0.0,
+        "mix": 100.0,
+        "shiftmode": "Transpose",
+        "formantlink": false,
+        "bypass": false
+      },
+      "raw": {
+        "residual_rms_dbfs": -22.358352158939606,
+        "snr_db": -6.6101080410909665,
+        "correlation": -0.00895506778820691,
+        "level_delta_db": 5.499587856125391,
+        "spectral_magnitude_rmse_db": 7.39824157361961,
+        "envelope_rmse": 0.03279098495841026
+      },
+      "fixed_delay": {
+        "residual_rms_dbfs": -22.45860009038828,
+        "snr_db": -6.502009273540378,
+        "correlation": 0.020954445682469094,
+        "level_delta_db": 5.499642083011299,
+        "spectral_magnitude_rmse_db": 7.397325728903251,
+        "envelope_rmse": 0.032993946224451065
+      },
+      "reference_stats": {
+        "rms_dbfs": -28.968460200030574,
+        "peak_dbfs": -13.835335734518704,
+        "dc_per_channel": [
+          -0.0002618438738863915,
+          -0.0002618438738863915
+        ],
+        "clipped_samples": 0,
+        "silent": false
+      },
+      "candidate_stats": {
+        "rms_dbfs": -23.468872343905183,
+        "peak_dbfs": -9.036600334771247,
+        "dc_per_channel": [
+          -3.608093174989335e-05,
+          -3.608093174989335e-05
+        ],
+        "clipped_samples": 0,
+        "silent": false
+      },
+      "input_sha256": "630536942940d4cf5b3303e8cc5b2bbe6e5b4122fb062efa02650b3fa47b74db",
+      "output_sha256": {
+        "reference": "b408235098cf9e601b7f70ae9ed4657771c7daef3f88160fc40aa63461809899",
+        "candidate": "43a24f58fa27e98624c1c22afef9a16f605c2a725156af53fef7f43dbd1bdb28"
+      }
+    },
+    {
+      "id": "user-00/formant-m12",
+      "settings": {
+        "Output": 0,
+        "Pitch": 0,
+        "Formant": -12.0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "reference_readback": {
+        "pitch_semitones": 0.0,
+        "formant_semitones": -12.0,
+        "drive": 0.0,
+        "mix": 100.0,
+        "shiftmode": "Transpose",
+        "formantlink": false,
+        "bypass": false
+      },
+      "raw": {
+        "residual_rms_dbfs": -27.737179300534237,
+        "snr_db": -0.11659690461619937,
+        "correlation": 0.4591473494066513,
+        "level_delta_db": -0.4727464743621894,
+        "spectral_magnitude_rmse_db": 3.0098163595886835,
+        "envelope_rmse": 0.009014164097607136
+      },
+      "fixed_delay": {
+        "residual_rms_dbfs": -25.880907534856803,
+        "snr_db": -1.9665052600343929,
+        "correlation": 0.17114117560781775,
+        "level_delta_db": -0.4727111195051883,
+        "spectral_magnitude_rmse_db": 3.0252418851074174,
+        "envelope_rmse": 0.007012299261987209
+      },
+      "reference_stats": {
+        "rms_dbfs": -27.85377620515044,
+        "peak_dbfs": -10.255211279415214,
+        "dc_per_channel": [
+          -0.0002119755808962509,
+          -0.00021197313617449254
+        ],
+        "clipped_samples": 0,
+        "silent": false
+      },
+      "candidate_stats": {
+        "rms_dbfs": -28.326522679512628,
+        "peak_dbfs": -11.178695939229762,
+        "dc_per_channel": [
+          -2.1137214645250424e-08,
+          -2.1877992750773956e-08
+        ],
+        "clipped_samples": 0,
+        "silent": false
+      },
+      "input_sha256": "98320a7aad20918ae0b2927dd8b2b39357b27c440ff839571bff4a21d708def3",
+      "output_sha256": {
+        "reference": "00a572aac4e7b799015c7bdf7b87979e87ef2711859880317108aac4f88ba3d2",
+        "candidate": "7fb7c02222067ec1aa41baf01d8c1a36304dbe2707315eeb7bae7cbb4e5fb9ea"
+      }
+    },
+    {
+      "id": "user-00/formant-m6",
+      "settings": {
+        "Output": 0,
+        "Pitch": 0,
+        "Formant": -6.0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "reference_readback": {
+        "pitch_semitones": 0.0,
+        "formant_semitones": -6.0,
+        "drive": 0.0,
+        "mix": 100.0,
+        "shiftmode": "Transpose",
+        "formantlink": false,
+        "bypass": false
+      },
+      "raw": {
+        "residual_rms_dbfs": -21.1250920532783,
+        "snr_db": -4.7104280630501645,
+        "correlation": -0.44604348980635083,
+        "level_delta_db": 0.19511444598140315,
+        "spectral_magnitude_rmse_db": 2.2573585836112477,
+        "envelope_rmse": 0.00719356257468462
+      },
+      "fixed_delay": {
+        "residual_rms_dbfs": -30.018346952546157,
+        "snr_db": 4.18920326266808,
+        "correlation": 0.8139180439207141,
+        "level_delta_db": 0.19513626908717896,
+        "spectral_magnitude_rmse_db": 2.282392504665337,
+        "envelope_rmse": 0.006204064469784498
+      },
+      "reference_stats": {
+        "rms_dbfs": -25.835520116328468,
+        "peak_dbfs": -10.776904954866634,
+        "dc_per_channel": [
+          -0.0002119688579114154,
+          -0.00021197482419665903
+        ],
+        "clipped_samples": 0,
+        "silent": false
+      },
+      "candidate_stats": {
+        "rms_dbfs": -25.640405670347064,
+        "peak_dbfs": -12.371508835944576,
+        "dc_per_channel": [
+          3.673320679808967e-05,
+          3.673303945106454e-05
+        ],
+        "clipped_samples": 0,
+        "silent": false
+      },
+      "input_sha256": "98320a7aad20918ae0b2927dd8b2b39357b27c440ff839571bff4a21d708def3",
+      "output_sha256": {
+        "reference": "40271d72f54b7f18f16ebacd4e26579bf689c3b22e4e33438d8f2bb38f87672c",
+        "candidate": "02fb60dc519c4bc369bf54bb9092959328f649c9d514dd98ad0915cca553199e"
+      }
+    },
+    {
+      "id": "user-00/formant-m3",
+      "settings": {
+        "Output": 0,
+        "Pitch": 0,
+        "Formant": -3.0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "reference_readback": {
+        "pitch_semitones": 0.0,
+        "formant_semitones": -3.0,
+        "drive": 0.0,
+        "mix": 100.0,
+        "shiftmode": "Transpose",
+        "formantlink": false,
+        "bypass": false
+      },
+      "raw": {
+        "residual_rms_dbfs": -20.289151462322042,
+        "snr_db": -5.421023582365395,
+        "correlation": -0.42844564902731885,
+        "level_delta_db": 1.61889299975131,
+        "spectral_magnitude_rmse_db": 2.6547015826633036,
+        "envelope_rmse": 0.012621789239346981
+      },
+      "fixed_delay": {
+        "residual_rms_dbfs": -28.164301481560706,
+        "snr_db": 2.4605038878363823,
+        "correlation": 0.7819290058455498,
+        "level_delta_db": 1.6189135678244426,
+        "spectral_magnitude_rmse_db": 2.621786542603503,
+        "envelope_rmse": 0.011804070323705673
+      },
+      "reference_stats": {
+        "rms_dbfs": -25.71017504468744,
+        "peak_dbfs": -12.074546900787082,
+        "dc_per_channel": [
+          -0.00021197173919063061,
+          -0.0002119759446941316
+        ],
+        "clipped_samples": 0,
+        "silent": false
+      },
+      "candidate_stats": {
+        "rms_dbfs": -24.09128204493613,
+        "peak_dbfs": -10.741553880918026,
+        "dc_per_channel": [
+          -4.246561275067506e-06,
+          -4.2471215238037985e-06
+        ],
+        "clipped_samples": 0,
+        "silent": false
+      },
+      "input_sha256": "98320a7aad20918ae0b2927dd8b2b39357b27c440ff839571bff4a21d708def3",
+      "output_sha256": {
+        "reference": "bb2417536f3027fade6feff197272421f29038f256d0cdf15fb0dd2ce352b78a",
+        "candidate": "1f90b904410a13d1988b8dea68f5d5e0e0f1ca03516e80cfa673c4e9de595430"
+      }
+    },
+    {
+      "id": "user-00/formant-p0",
+      "settings": {
+        "Output": 0,
+        "Pitch": 0,
+        "Formant": 0.0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "reference_readback": {
+        "pitch_semitones": 0.0,
+        "formant_semitones": 0.0,
+        "drive": 0.0,
+        "mix": 100.0,
+        "shiftmode": "Transpose",
+        "formantlink": false,
+        "bypass": false
+      },
+      "raw": {
+        "residual_rms_dbfs": -20.366322895440643,
+        "snr_db": -5.976336671531563,
+        "correlation": -0.3885014193309608,
+        "level_delta_db": 2.7668329174569166,
+        "spectral_magnitude_rmse_db": 2.59644467697096,
+        "envelope_rmse": 0.018664509057998657
+      },
+      "fixed_delay": {
+        "residual_rms_dbfs": -34.479117729580366,
+        "snr_db": 8.142831274597714,
+        "correlation": 0.9954036799467255,
+        "level_delta_db": 2.7668582727405813,
+        "spectral_magnitude_rmse_db": 2.571428506265607,
+        "envelope_rmse": 0.018133025616407394
+      },
+      "reference_stats": {
+        "rms_dbfs": -26.342659566972202,
+        "peak_dbfs": -11.703715925157281,
+        "dc_per_channel": [
+          -0.0002119712153216824,
+          -0.00021197297610342503
+        ],
+        "clipped_samples": 0,
+        "silent": false
+      },
+      "candidate_stats": {
+        "rms_dbfs": -23.575826649515285,
+        "peak_dbfs": -8.201343398228683,
+        "dc_per_channel": [
+          -2.6856563636101782e-05,
+          -2.6856980184675194e-05
+        ],
+        "clipped_samples": 0,
+        "silent": false
+      },
+      "input_sha256": "98320a7aad20918ae0b2927dd8b2b39357b27c440ff839571bff4a21d708def3",
+      "output_sha256": {
+        "reference": "472e2516b7dd319b9d6050e720483b80be21d525106da958e3bcf4471b09d444",
+        "candidate": "fcb73a46cfee11bd067080abee9e608a991be19ebe29eea32fcc074581bc0182"
+      }
+    },
+    {
+      "id": "user-00/formant-p3",
+      "settings": {
+        "Output": 0,
+        "Pitch": 0,
+        "Formant": 3.0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "reference_readback": {
+        "pitch_semitones": 0.0,
+        "formant_semitones": 3.0,
+        "drive": 0.0,
+        "mix": 100.0,
+        "shiftmode": "Transpose",
+        "formantlink": false,
+        "bypass": false
+      },
+      "raw": {
+        "residual_rms_dbfs": -21.986387126552476,
+        "snr_db": -5.680047009193214,
+        "correlation": -0.31237935310416454,
+        "level_delta_db": 2.6689643998302053,
+        "spectral_magnitude_rmse_db": 2.597534228253457,
+        "envelope_rmse": 0.01587405614554882
+      },
+      "fixed_delay": {
+        "residual_rms_dbfs": -26.30646225366087,
+        "snr_db": -1.3536066425843196,
+        "correlation": 0.5453783238347123,
+        "level_delta_db": 2.6689974814884643,
+        "spectral_magnitude_rmse_db": 2.6211903129924674,
+        "envelope_rmse": 0.01550908200442791
+      },
+      "reference_stats": {
+        "rms_dbfs": -27.66643413574569,
+        "peak_dbfs": -12.854818547393336,
+        "dc_per_channel": [
+          -0.00021197221940383315,
+          -0.00021197252499405295
+        ],
+        "clipped_samples": 0,
+        "silent": false
+      },
+      "candidate_stats": {
+        "rms_dbfs": -24.997469735915484,
+        "peak_dbfs": -8.085711660185746,
+        "dc_per_channel": [
+          -4.877331230090931e-05,
+          -4.8773832531878725e-05
+        ],
+        "clipped_samples": 0,
+        "silent": false
+      },
+      "input_sha256": "98320a7aad20918ae0b2927dd8b2b39357b27c440ff839571bff4a21d708def3",
+      "output_sha256": {
+        "reference": "14f2722b06fd9dd0dde616aba93fd0956024e2e22e2c02daf071686fc6fbc46f",
+        "candidate": "9c994f2d22252a40ba56afa92077055788cce86a101ce566bd2aa188b367dbaf"
+      }
+    },
+    {
+      "id": "user-00/formant-p6",
+      "settings": {
+        "Output": 0,
+        "Pitch": 0,
+        "Formant": 6.0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "reference_readback": {
+        "pitch_semitones": 0.0,
+        "formant_semitones": 6.0,
+        "drive": 0.0,
+        "mix": 100.0,
+        "shiftmode": "Transpose",
+        "formantlink": false,
+        "bypass": false
+      },
+      "raw": {
+        "residual_rms_dbfs": -22.412700864329477,
+        "snr_db": -6.04789761148718,
+        "correlation": -0.2511470589124633,
+        "level_delta_db": 3.557697815119081,
+        "spectral_magnitude_rmse_db": 3.521533653880905,
+        "envelope_rmse": 0.02006569877266884
+      },
+      "fixed_delay": {
+        "residual_rms_dbfs": -26.071837214943322,
+        "snr_db": -2.3824025903022132,
+        "correlation": 0.5105212502188026,
+        "level_delta_db": 3.557738142911081,
+        "spectral_magnitude_rmse_db": 3.5272522747666413,
+        "envelope_rmse": 0.019672272726893425
+      },
+      "reference_stats": {
+        "rms_dbfs": -28.460598475816653,
+        "peak_dbfs": -12.84439629817431,
+        "dc_per_channel": [
+          -0.0002119726996170357,
+          -0.00021197725436650217
+        ],
+        "clipped_samples": 0,
+        "silent": false
+      },
+      "candidate_stats": {
+        "rms_dbfs": -24.902900660697572,
+        "peak_dbfs": -7.712404281262771,
+        "dc_per_channel": [
+          3.2417424336017575e-06,
+          3.241894546590629e-06
+        ],
+        "clipped_samples": 0,
+        "silent": false
+      },
+      "input_sha256": "98320a7aad20918ae0b2927dd8b2b39357b27c440ff839571bff4a21d708def3",
+      "output_sha256": {
+        "reference": "44e82cba6d510c52553945c71c8ffe3f9630e1f3291ce1d2ce69b7699bdc2c94",
+        "candidate": "c2fd6bba33e2e80e59526b1c292c7c18b0de2b7d0565a4422bf7492dc7f49c62"
+      }
+    },
+    {
+      "id": "user-00/formant-p12",
+      "settings": {
+        "Output": 0,
+        "Pitch": 0,
+        "Formant": 12.0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "reference_readback": {
+        "pitch_semitones": 0.0,
+        "formant_semitones": 12.0,
+        "drive": 0.0,
+        "mix": 100.0,
+        "shiftmode": "Transpose",
+        "formantlink": false,
+        "bypass": false
+      },
+      "raw": {
+        "residual_rms_dbfs": -23.32317869347748,
+        "snr_db": -6.622390930194505,
+        "correlation": -0.09205360470547437,
+        "level_delta_db": 5.134830098832332,
+        "spectral_magnitude_rmse_db": 4.630059609382696,
+        "envelope_rmse": 0.026531178504228592
+      },
+      "fixed_delay": {
+        "residual_rms_dbfs": -22.968452006955488,
+        "snr_db": -6.970775863443636,
+        "correlation": -0.19827824066676125,
+        "level_delta_db": 5.1348867796460596,
+        "spectral_magnitude_rmse_db": 4.653614824769482,
+        "envelope_rmse": 0.02621365524828434
+      },
+      "reference_stats": {
+        "rms_dbfs": -29.945569623671986,
+        "peak_dbfs": -12.856017151933399,
+        "dc_per_channel": [
+          -0.000211971317185089,
+          -0.00021197288879193366
+        ],
+        "clipped_samples": 0,
+        "silent": false
+      },
+      "candidate_stats": {
+        "rms_dbfs": -24.810739524839654,
+        "peak_dbfs": -5.145620436577595,
+        "dc_per_channel": [
+          -4.804726268048398e-05,
+          -4.804765558219515e-05
+        ],
+        "clipped_samples": 0,
+        "silent": false
+      },
+      "input_sha256": "98320a7aad20918ae0b2927dd8b2b39357b27c440ff839571bff4a21d708def3",
+      "output_sha256": {
+        "reference": "d98f29a300184176a0e4f0f13d75bd2dba9b1b43fec80e2a40022670f981a59e",
+        "candidate": "e0e5353ea322742a78ac29e6b83215b070766aa0ea691d682c96e4122a7bf8e8"
+      }
+    },
+    {
+      "id": "focus-v1-stereo/formant-m12",
+      "settings": {
+        "Output": 0,
+        "Pitch": 0,
+        "Formant": -12.0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "reference_readback": {
+        "pitch_semitones": 0.0,
+        "formant_semitones": -12.0,
+        "drive": 0.0,
+        "mix": 100.0,
+        "shiftmode": "Transpose",
+        "formantlink": false,
+        "bypass": false
+      },
+      "raw": {
+        "residual_rms_dbfs": -13.161265575916508,
+        "snr_db": -0.40337043005677836,
+        "correlation": -0.13395910538467437,
+        "level_delta_db": -13.741154028076604,
+        "spectral_magnitude_rmse_db": 13.554039962877711,
+        "envelope_rmse": 0.2072513848543167
+      },
+      "fixed_delay": {
+        "residual_rms_dbfs": -13.614447982943458,
+        "snr_db": 0.05771673996482181,
+        "correlation": 0.1348922972366952,
+        "level_delta_db": -13.74115294994931,
+        "spectral_magnitude_rmse_db": 13.460238393191462,
+        "envelope_rmse": 0.2073165327310562
+      },
+      "reference_stats": {
+        "rms_dbfs": -13.564636005973288,
+        "peak_dbfs": -1.7406569519654074,
+        "dc_per_channel": [
+          -0.0002618623257149011,
+          -0.0002618551952764392
+        ],
+        "clipped_samples": 0,
+        "silent": false
+      },
+      "candidate_stats": {
+        "rms_dbfs": -27.305790034049892,
+        "peak_dbfs": 2.709026472806724,
+        "dc_per_channel": [
+          0.00018686900148168206,
+          -5.7540542002243455e-06
+        ],
+        "clipped_samples": 286,
+        "silent": false
+      },
+      "input_sha256": "89d0ef481cf91bc0d9fb189e0648bc9dc78adea64f08040d09581a6199d26961",
+      "output_sha256": {
+        "reference": "278a91a9a6213b3af6e8d47ce15a5ccfc9ba62805e33e962cfb3640b4636a1f5",
+        "candidate": "cf1a35255a2c2bacee34e47951fb53b32cbe4e9f9ce8e5c1126fa7954bd01499"
+      }
+    },
+    {
+      "id": "focus-v1-stereo/formant-m6",
+      "settings": {
+        "Output": 0,
+        "Pitch": 0,
+        "Formant": -6.0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "reference_readback": {
+        "pitch_semitones": 0.0,
+        "formant_semitones": -6.0,
+        "drive": 0.0,
+        "mix": 100.0,
+        "shiftmode": "Transpose",
+        "formantlink": false,
+        "bypass": false
+      },
+      "raw": {
+        "residual_rms_dbfs": -12.088818965202666,
+        "snr_db": -3.045566097463914,
+        "correlation": 0.23727228900830094,
+        "level_delta_db": 2.0961493063283196,
+        "spectral_magnitude_rmse_db": 9.135885476454076,
+        "envelope_rmse": 0.05826408788561821
+      },
+      "fixed_delay": {
+        "residual_rms_dbfs": -11.372059990589962,
+        "snr_db": -3.75442233590138,
+        "correlation": 0.09685621326363608,
+        "level_delta_db": 2.096151423024944,
+        "spectral_magnitude_rmse_db": 9.303005731953231,
+        "envelope_rmse": 0.0536470040678978
+      },
+      "reference_stats": {
+        "rms_dbfs": -15.13438506266658,
+        "peak_dbfs": -4.604269803905152,
+        "dc_per_channel": [
+          -0.000261839508311823,
+          -0.0002618413418531418
+        ],
+        "clipped_samples": 0,
+        "silent": false
+      },
+      "candidate_stats": {
+        "rms_dbfs": -13.03823575633826,
+        "peak_dbfs": 0.7173761115760114,
+        "dc_per_channel": [
+          4.977932621841319e-05,
+          2.1253854356473312e-05
+        ],
+        "clipped_samples": 16,
+        "silent": false
+      },
+      "input_sha256": "89d0ef481cf91bc0d9fb189e0648bc9dc78adea64f08040d09581a6199d26961",
+      "output_sha256": {
+        "reference": "05503d52719898c195c1ea2965c6f9a15df5c2d5314066209c260631bd6e3e7e",
+        "candidate": "dcef1142c4c60f1ed24073287a07b8a5bcc511efeab9109c5600217a72e1dd9e"
+      }
+    },
+    {
+      "id": "focus-v1-stereo/formant-m3",
+      "settings": {
+        "Output": 0,
+        "Pitch": 0,
+        "Formant": -3.0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "reference_readback": {
+        "pitch_semitones": 0.0,
+        "formant_semitones": -3.0,
+        "drive": 0.0,
+        "mix": 100.0,
+        "shiftmode": "Transpose",
+        "formantlink": false,
+        "bypass": false
+      },
+      "raw": {
+        "residual_rms_dbfs": -9.495056329742162,
+        "snr_db": -4.779455200804287,
+        "correlation": -0.49761159691842644,
+        "level_delta_db": 0.030291524912078316,
+        "spectral_magnitude_rmse_db": 10.692518828273643,
+        "envelope_rmse": 0.06703478842973709
+      },
+      "fixed_delay": {
+        "residual_rms_dbfs": -14.60299230466632,
+        "snr_db": 0.3363841437650455,
+        "correlation": 0.5388829491434581,
+        "level_delta_db": 0.030293352281701047,
+        "spectral_magnitude_rmse_db": 10.65880105234188,
+        "envelope_rmse": 0.06437022984027863
+      },
+      "reference_stats": {
+        "rms_dbfs": -14.27451153054645,
+        "peak_dbfs": -3.770083519565259,
+        "dc_per_channel": [
+          -0.0002618387225084007,
+          -0.000261836830759421
+        ],
+        "clipped_samples": 0,
+        "silent": false
+      },
+      "candidate_stats": {
+        "rms_dbfs": -14.244220005634372,
+        "peak_dbfs": -1.3054496206820025,
+        "dc_per_channel": [
+          3.6108824133407325e-05,
+          -6.482124717877014e-06
+        ],
+        "clipped_samples": 0,
+        "silent": false
+      },
+      "input_sha256": "89d0ef481cf91bc0d9fb189e0648bc9dc78adea64f08040d09581a6199d26961",
+      "output_sha256": {
+        "reference": "4bfcab470e08a9585121222050efbfe7d574514d638a9ca4493f1b1fa5437197",
+        "candidate": "a67af755668b1fe4d4e28a71fa4f85f5f639c9cfed8b33ff731eb9e3f63c4c1d"
+      }
+    },
+    {
+      "id": "focus-v1-stereo/formant-p0",
+      "settings": {
+        "Output": 0,
+        "Pitch": 0,
+        "Formant": 0.0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "reference_readback": {
+        "pitch_semitones": 0.0,
+        "formant_semitones": 0.0,
+        "drive": 0.0,
+        "mix": 100.0,
+        "shiftmode": "Transpose",
+        "formantlink": false,
+        "bypass": false
+      },
+      "raw": {
+        "residual_rms_dbfs": -9.349264259741894,
+        "snr_db": -5.91218480003389,
+        "correlation": -0.34368976144962077,
+        "level_delta_db": 2.8851456100665303,
+        "spectral_magnitude_rmse_db": 5.9977819769182785,
+        "envelope_rmse": 0.07132920622825623
+      },
+      "fixed_delay": {
+        "residual_rms_dbfs": -20.42272585390649,
+        "snr_db": 5.169180527413654,
+        "correlation": 0.9465834166927192,
+        "level_delta_db": 2.8851464905800377,
+        "spectral_magnitude_rmse_db": 6.0215892829904725,
+        "envelope_rmse": 0.06888829916715622
+      },
+      "reference_stats": {
+        "rms_dbfs": -15.261449059775785,
+        "peak_dbfs": -5.436370596177099,
+        "dc_per_channel": [
+          -0.00026184579473920166,
+          -0.00026184070156887174
+        ],
+        "clipped_samples": 0,
+        "silent": false
+      },
+      "candidate_stats": {
+        "rms_dbfs": -12.376303449709255,
+        "peak_dbfs": -3.0980371288376447,
+        "dc_per_channel": [
+          8.83968787057654e-10,
+          -2.569916057737487e-09
+        ],
+        "clipped_samples": 0,
+        "silent": false
+      },
+      "input_sha256": "89d0ef481cf91bc0d9fb189e0648bc9dc78adea64f08040d09581a6199d26961",
+      "output_sha256": {
+        "reference": "d5e6ee72868358bb8421d5b52838a933c3175665d4fc12ef2db285bcffd696ac",
+        "candidate": "291079614e61fcd03eec84571a68d1d1fa8b53ded6d8a829cc2bea2c455d68de"
+      }
+    },
+    {
+      "id": "focus-v1-stereo/formant-p3",
+      "settings": {
+        "Output": 0,
+        "Pitch": 0,
+        "Formant": 3.0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "reference_readback": {
+        "pitch_semitones": 0.0,
+        "formant_semitones": 3.0,
+        "drive": 0.0,
+        "mix": 100.0,
+        "shiftmode": "Transpose",
+        "formantlink": false,
+        "bypass": false
+      },
+      "raw": {
+        "residual_rms_dbfs": -10.445754445436965,
+        "snr_db": -6.279240992050671,
+        "correlation": -0.4750809230241381,
+        "level_delta_db": 2.8479322647230916,
+        "spectral_magnitude_rmse_db": 10.713475633052791,
+        "envelope_rmse": 0.0608171671628952
+      },
+      "fixed_delay": {
+        "residual_rms_dbfs": -13.899995755016267,
+        "snr_db": -2.817097982091501,
+        "correlation": 0.3651349864521721,
+        "level_delta_db": 2.847936518200756,
+        "spectral_magnitude_rmse_db": 10.795984909697665,
+        "envelope_rmse": 0.060553617775440216
+      },
+      "reference_stats": {
+        "rms_dbfs": -16.724995437487635,
+        "peak_dbfs": -5.351145640488748,
+        "dc_per_channel": [
+          -0.0002618436992634088,
+          -0.0002618394501041621
+        ],
+        "clipped_samples": 0,
+        "silent": false
+      },
+      "candidate_stats": {
+        "rms_dbfs": -13.877063172764544,
+        "peak_dbfs": 2.1033141186123623,
+        "dc_per_channel": [
+          -4.9570779083296657e-05,
+          -3.3235371574846795e-06
+        ],
+        "clipped_samples": 13,
+        "silent": false
+      },
+      "input_sha256": "89d0ef481cf91bc0d9fb189e0648bc9dc78adea64f08040d09581a6199d26961",
+      "output_sha256": {
+        "reference": "f3622a85ecc9397a0a185dbef1bfdb9cb225d07675912017e894ecf999677127",
+        "candidate": "6ad7da2b25ba14c66626376da630f66972bc630ad08625e3130390432e2e9e03"
+      }
+    },
+    {
+      "id": "focus-v1-stereo/formant-p6",
+      "settings": {
+        "Output": 0,
+        "Pitch": 0,
+        "Formant": 6.0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "reference_readback": {
+        "pitch_semitones": 0.0,
+        "formant_semitones": 6.0,
+        "drive": 0.0,
+        "mix": 100.0,
+        "shiftmode": "Transpose",
+        "formantlink": false,
+        "bypass": false
+      },
+      "raw": {
+        "residual_rms_dbfs": -10.865506231819388,
+        "snr_db": -6.902580443315335,
+        "correlation": -0.43905547735779676,
+        "level_delta_db": 3.996071958898092,
+        "spectral_magnitude_rmse_db": 9.985468871913831,
+        "envelope_rmse": 0.07830069959163666
+      },
+      "fixed_delay": {
+        "residual_rms_dbfs": -14.686442177321574,
+        "snr_db": -3.073743110662095,
+        "correlation": 0.4671784413781017,
+        "level_delta_db": 3.996075593501777,
+        "spectral_magnitude_rmse_db": 10.078442840350947,
+        "envelope_rmse": 0.07693758606910706
+      },
+      "reference_stats": {
+        "rms_dbfs": -17.768086675134725,
+        "peak_dbfs": -5.377357708871684,
+        "dc_per_channel": [
+          -0.0002618341241031885,
+          -0.0002618411963339895
+        ],
+        "clipped_samples": 0,
+        "silent": false
+      },
+      "candidate_stats": {
+        "rms_dbfs": -13.772014716236633,
+        "peak_dbfs": -1.5155320328312636,
+        "dc_per_channel": [
+          -0.0001535755436634645,
+          1.0892036698351149e-05
+        ],
+        "clipped_samples": 0,
+        "silent": false
+      },
+      "input_sha256": "89d0ef481cf91bc0d9fb189e0648bc9dc78adea64f08040d09581a6199d26961",
+      "output_sha256": {
+        "reference": "072d83af24435c849edc93c32557919a551a7e3342eab78db36c1720c472010e",
+        "candidate": "07c0c57d390dd00d3b23e031496110060c9b2d72c2465a9687da8132ec3ff104"
+      }
+    },
+    {
+      "id": "focus-v1-stereo/formant-p12",
+      "settings": {
+        "Output": 0,
+        "Pitch": 0,
+        "Formant": 12.0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "reference_readback": {
+        "pitch_semitones": 0.0,
+        "formant_semitones": 12.0,
+        "drive": 0.0,
+        "mix": 100.0,
+        "shiftmode": "Transpose",
+        "formantlink": false,
+        "bypass": false
+      },
+      "raw": {
+        "residual_rms_dbfs": -12.112128862319747,
+        "snr_db": -7.2213009071773016,
+        "correlation": -0.14664000318059772,
+        "level_delta_db": 5.692630502889195,
+        "spectral_magnitude_rmse_db": 10.285020600827895,
+        "envelope_rmse": 0.10395874083042145
+      },
+      "fixed_delay": {
+        "residual_rms_dbfs": -13.980170098978252,
+        "snr_db": -5.345360318183076,
+        "correlation": 0.3336221073561358,
+        "level_delta_db": 5.692636476202898,
+        "spectral_magnitude_rmse_db": 10.466238917263944,
+        "envelope_rmse": 0.1020747572183609
+      },
+      "reference_stats": {
+        "rms_dbfs": -19.333429769497048,
+        "peak_dbfs": -5.429823009831484,
+        "dc_per_channel": [
+          -0.00026184451417066157,
+          -0.00026184890884906054
+        ],
+        "clipped_samples": 0,
+        "silent": false
+      },
+      "candidate_stats": {
+        "rms_dbfs": -13.640799266607853,
+        "peak_dbfs": 2.996416373635478,
+        "dc_per_channel": [
+          -0.00010656789527274668,
+          6.737436706316657e-06
+        ],
+        "clipped_samples": 8,
+        "silent": false
+      },
+      "input_sha256": "89d0ef481cf91bc0d9fb189e0648bc9dc78adea64f08040d09581a6199d26961",
+      "output_sha256": {
+        "reference": "b62e3830fe21edad437be8596bc78e1ed79d947eb73d3eaf4b811b24468017cf",
+        "candidate": "2557d5ed3067763071705f850514548463cb67b6853e2ebac98ab64816861bd6"
+      }
+    },
+    {
+      "id": "user-01/formant-m12",
+      "settings": {
+        "Output": 0,
+        "Pitch": 0,
+        "Formant": -12.0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "reference_readback": {
+        "pitch_semitones": 0.0,
+        "formant_semitones": -12.0,
+        "drive": 0.0,
+        "mix": 100.0,
+        "shiftmode": "Transpose",
+        "formantlink": false,
+        "bypass": false
+      },
+      "raw": {
+        "residual_rms_dbfs": -28.33059723016396,
+        "snr_db": -2.5201746147383224,
+        "correlation": 0.08562688109065897,
+        "level_delta_db": -0.20537564698946653,
+        "spectral_magnitude_rmse_db": 3.7011155596480987,
+        "envelope_rmse": 0.005997376050800085
+      },
+      "fixed_delay": {
+        "residual_rms_dbfs": -28.280000731810123,
+        "snr_db": -2.564442367271153,
+        "correlation": 0.07626324074042956,
+        "level_delta_db": -0.20530568333443,
+        "spectral_magnitude_rmse_db": 3.7452618544963454,
+        "envelope_rmse": 0.003564601531252265
+      },
+      "reference_stats": {
+        "rms_dbfs": -30.850771844902283,
+        "peak_dbfs": -17.199424299221103,
+        "dc_per_channel": [
+          -0.00021196904708631337,
+          -0.0002119716227753088
+        ],
+        "clipped_samples": 0,
+        "silent": false
+      },
+      "candidate_stats": {
+        "rms_dbfs": -31.05614749189175,
+        "peak_dbfs": -16.986067030245614,
+        "dc_per_channel": [
+          -1.7920650861924514e-05,
+          -1.7937794837052934e-05
+        ],
+        "clipped_samples": 0,
+        "silent": false
+      },
+      "input_sha256": "2b24cc6181091b75607077b9c29e243aa10716efeed0774511cebd0e29232ff0",
+      "output_sha256": {
+        "reference": "51377dec30e54961531bb8683c13e1ce68e689a4ac1133eef3fa70d4395f94c6",
+        "candidate": "61b8127c91b48399eecff2c1a7cbdbc2f46a28d1b8019ce30e140444c1547459"
+      }
+    },
+    {
+      "id": "user-01/formant-m6",
+      "settings": {
+        "Output": 0,
+        "Pitch": 0,
+        "Formant": -6.0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "reference_readback": {
+        "pitch_semitones": 0.0,
+        "formant_semitones": -6.0,
+        "drive": 0.0,
+        "mix": 100.0,
+        "shiftmode": "Transpose",
+        "formantlink": false,
+        "bypass": false
+      },
+      "raw": {
+        "residual_rms_dbfs": -25.71226963264603,
+        "snr_db": -3.57144145976559,
+        "correlation": -0.11586902059587312,
+        "level_delta_db": 0.16855298151095965,
+        "spectral_magnitude_rmse_db": 3.012507433657774,
+        "envelope_rmse": 0.005941056180745363
+      },
+      "fixed_delay": {
+        "residual_rms_dbfs": -34.75098323547502,
+        "snr_db": 5.473622380523687,
+        "correlation": 0.861136239863332,
+        "level_delta_db": 0.1686009005301372,
+        "spectral_magnitude_rmse_db": 3.025184875429412,
+        "envelope_rmse": 0.004310892894864082
+      },
+      "reference_stats": {
+        "rms_dbfs": -29.283711092411618,
+        "peak_dbfs": -18.07660773931283,
+        "dc_per_channel": [
+          -0.00021196894522290677,
+          -0.0002119668642990291
+        ],
+        "clipped_samples": 0,
+        "silent": false
+      },
+      "candidate_stats": {
+        "rms_dbfs": -29.11515811090066,
+        "peak_dbfs": -17.107322325029294,
+        "dc_per_channel": [
+          -6.907776878506411e-06,
+          -6.83996950101573e-06
+        ],
+        "clipped_samples": 0,
+        "silent": false
+      },
+      "input_sha256": "2b24cc6181091b75607077b9c29e243aa10716efeed0774511cebd0e29232ff0",
+      "output_sha256": {
+        "reference": "67f4f963d02ee9eaa4dbead4ff5800627702075daff1a5a753122057900bd523",
+        "candidate": "9da11b53bfc66ee9d348f09c44afe64056500a950acd0a30b30e0f7bb88c0650"
+      }
+    },
+    {
+      "id": "user-01/formant-m3",
+      "settings": {
+        "Output": 0,
+        "Pitch": 0,
+        "Formant": -3.0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "reference_readback": {
+        "pitch_semitones": 0.0,
+        "formant_semitones": -3.0,
+        "drive": 0.0,
+        "mix": 100.0,
+        "shiftmode": "Transpose",
+        "formantlink": false,
+        "bypass": false
+      },
+      "raw": {
+        "residual_rms_dbfs": -25.18067648948298,
+        "snr_db": -3.4088013093584504,
+        "correlation": 0.1324998983378885,
+        "level_delta_db": 1.814956329178674,
+        "spectral_magnitude_rmse_db": 3.3107455572862823,
+        "envelope_rmse": 0.010336142033338547
+      },
+      "fixed_delay": {
+        "residual_rms_dbfs": -32.5373451764916,
+        "snr_db": 3.9542237126399926,
+        "correlation": 0.8586824606617823,
+        "level_delta_db": 1.8149974040070802,
+        "spectral_magnitude_rmse_db": 3.304109638673325,
+        "envelope_rmse": 0.009096694178879261
+      },
+      "reference_stats": {
+        "rms_dbfs": -28.589477798841433,
+        "peak_dbfs": -17.213045738632253,
+        "dc_per_channel": [
+          -0.0002119681885233149,
+          -0.00021197283058427274
+        ],
+        "clipped_samples": 0,
+        "silent": false
+      },
+      "candidate_stats": {
+        "rms_dbfs": -26.77452146966276,
+        "peak_dbfs": -15.172668215200812,
+        "dc_per_channel": [
+          -0.00010270112397847697,
+          -0.00010263698641210794
+        ],
+        "clipped_samples": 0,
+        "silent": false
+      },
+      "input_sha256": "2b24cc6181091b75607077b9c29e243aa10716efeed0774511cebd0e29232ff0",
+      "output_sha256": {
+        "reference": "79804848c387305b455d80f719d4478040cfebbcbc4cecc6f15523e423ac8222",
+        "candidate": "31034ad01e019cf77c98430ea014712965ae2baa88b12741b1917534ae6a66ec"
+      }
+    },
+    {
+      "id": "user-01/formant-p0",
+      "settings": {
+        "Output": 0,
+        "Pitch": 0,
+        "Formant": 0.0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "reference_readback": {
+        "pitch_semitones": 0.0,
+        "formant_semitones": 0.0,
+        "drive": 0.0,
+        "mix": 100.0,
+        "shiftmode": "Transpose",
+        "formantlink": false,
+        "bypass": false
+      },
+      "raw": {
+        "residual_rms_dbfs": -24.48853800607342,
+        "snr_db": -4.775716037428256,
+        "correlation": -0.06167786988559465,
+        "level_delta_db": 2.6386508264940076,
+        "spectral_magnitude_rmse_db": 3.1937970447002977,
+        "envelope_rmse": 0.013236137107014656
+      },
+      "fixed_delay": {
+        "residual_rms_dbfs": -37.69738812708607,
+        "snr_db": 8.439484208765117,
+        "correlation": 0.9936455427571994,
+        "level_delta_db": 2.6386989482594423,
+        "spectral_magnitude_rmse_db": 3.084930575546531,
+        "envelope_rmse": 0.012273904867470264
+      },
+      "reference_stats": {
+        "rms_dbfs": -29.264254043501676,
+        "peak_dbfs": -17.58634982246197,
+        "dc_per_channel": [
+          -0.00021196750458329916,
+          -0.00021196523448452353
+        ],
+        "clipped_samples": 0,
+        "silent": false
+      },
+      "candidate_stats": {
+        "rms_dbfs": -26.62560321700767,
+        "peak_dbfs": -14.349739641041614,
+        "dc_per_channel": [
+          -2.939415026048664e-05,
+          -2.9393746444839053e-05
+        ],
+        "clipped_samples": 0,
+        "silent": false
+      },
+      "input_sha256": "2b24cc6181091b75607077b9c29e243aa10716efeed0774511cebd0e29232ff0",
+      "output_sha256": {
+        "reference": "8b42b8f2d5103d08df0692e025d244b081a77ddbb3666baad3bbf976c3f26073",
+        "candidate": "999d903f035b584a543895070482c1bdd31df246245653ec27a0fd707e47a88f"
+      }
+    },
+    {
+      "id": "user-01/formant-p3",
+      "settings": {
+        "Output": 0,
+        "Pitch": 0,
+        "Formant": 3.0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "reference_readback": {
+        "pitch_semitones": 0.0,
+        "formant_semitones": 3.0,
+        "drive": 0.0,
+        "mix": 100.0,
+        "shiftmode": "Transpose",
+        "formantlink": false,
+        "bypass": false
+      },
+      "raw": {
+        "residual_rms_dbfs": -26.975318348107105,
+        "snr_db": -3.666597590428763,
+        "correlation": 0.21068418488637689,
+        "level_delta_db": 2.806604321348349,
+        "spectral_magnitude_rmse_db": 4.268629446729704,
+        "envelope_rmse": 0.01241386029869318
+      },
+      "fixed_delay": {
+        "residual_rms_dbfs": -28.90638808889892,
+        "snr_db": -1.7291952833253013,
+        "correlation": 0.5137028773010118,
+        "level_delta_db": 2.8066702700298727,
+        "spectral_magnitude_rmse_db": 4.217860417761613,
+        "envelope_rmse": 0.011677504517138004
+      },
+      "reference_stats": {
+        "rms_dbfs": -30.641915938535867,
+        "peak_dbfs": -17.730667526820255,
+        "dc_per_channel": [
+          -0.0002119732234859839,
+          -0.0002119743439834565
+        ],
+        "clipped_samples": 0,
+        "silent": false
+      },
+      "candidate_stats": {
+        "rms_dbfs": -27.835311617187518,
+        "peak_dbfs": -15.28462814089675,
+        "dc_per_channel": [
+          -8.144866296788678e-05,
+          -8.151165820891038e-05
+        ],
+        "clipped_samples": 0,
+        "silent": false
+      },
+      "input_sha256": "2b24cc6181091b75607077b9c29e243aa10716efeed0774511cebd0e29232ff0",
+      "output_sha256": {
+        "reference": "dce817c6bb0d25bcd665206b0d60cc597a1be94bdc967a0ebea379b68ab35cf9",
+        "candidate": "3d7757d21e4df72f3634b4d77b3fa0ab4c05cfeba437bcab6ec9708339635e68"
+      }
+    },
+    {
+      "id": "user-01/formant-p6",
+      "settings": {
+        "Output": 0,
+        "Pitch": 0,
+        "Formant": 6.0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "reference_readback": {
+        "pitch_semitones": 0.0,
+        "formant_semitones": 6.0,
+        "drive": 0.0,
+        "mix": 100.0,
+        "shiftmode": "Transpose",
+        "formantlink": false,
+        "bypass": false
+      },
+      "raw": {
+        "residual_rms_dbfs": -27.188209745553596,
+        "snr_db": -4.278029058629406,
+        "correlation": 0.11400082898023796,
+        "level_delta_db": 3.01123503937405,
+        "spectral_magnitude_rmse_db": 4.500709536128804,
+        "envelope_rmse": 0.012075232341885567
+      },
+      "fixed_delay": {
+        "residual_rms_dbfs": -28.21859131694431,
+        "snr_db": -3.2413287184463653,
+        "correlation": 0.3150478042816157,
+        "level_delta_db": 3.011314497422717,
+        "spectral_magnitude_rmse_db": 4.47284482453498,
+        "envelope_rmse": 0.011642561294138432
+      },
+      "reference_stats": {
+        "rms_dbfs": -31.466238804183003,
+        "peak_dbfs": -17.718634640230743,
+        "dc_per_channel": [
+          -0.00021196961461100727,
+          -0.00021196677698753774
+        ],
+        "clipped_samples": 0,
+        "silent": false
+      },
+      "candidate_stats": {
+        "rms_dbfs": -28.455003764808954,
+        "peak_dbfs": -14.852488350193987,
+        "dc_per_channel": [
+          2.714199035835918e-05,
+          2.713694266276434e-05
+        ],
+        "clipped_samples": 0,
+        "silent": false
+      },
+      "input_sha256": "2b24cc6181091b75607077b9c29e243aa10716efeed0774511cebd0e29232ff0",
+      "output_sha256": {
+        "reference": "9f10c6d1c00a5ce668ec5399b4c9e7823c9f874bc24062567a366652a14b70c4",
+        "candidate": "800aacd49a6f1b1dca5341896a553ff9b5ac32396266ea74d2dc52504518e419"
+      }
+    },
+    {
+      "id": "user-01/formant-p12",
+      "settings": {
+        "Output": 0,
+        "Pitch": 0,
+        "Formant": 12.0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "reference_readback": {
+        "pitch_semitones": 0.0,
+        "formant_semitones": 12.0,
+        "drive": 0.0,
+        "mix": 100.0,
+        "shiftmode": "Transpose",
+        "formantlink": false,
+        "bypass": false
+      },
+      "raw": {
+        "residual_rms_dbfs": -26.386224184797634,
+        "snr_db": -6.564612427479512,
+        "correlation": 0.0010725327591270168,
+        "level_delta_db": 5.487361220915183,
+        "spectral_magnitude_rmse_db": 6.149134240381819,
+        "envelope_rmse": 0.02041865885257721
+      },
+      "fixed_delay": {
+        "residual_rms_dbfs": -25.754757362352315,
+        "snr_db": -7.1897937884283225,
+        "correlation": -0.1855037446685226,
+        "level_delta_db": 5.487474238310718,
+        "spectral_magnitude_rmse_db": 6.129075909202834,
+        "envelope_rmse": 0.02021743915975094
+      },
+      "reference_stats": {
+        "rms_dbfs": -32.95083661227714,
+        "peak_dbfs": -17.746023413764966,
+        "dc_per_channel": [
+          -0.0002119718847097829,
+          -0.0002119740966008976
+        ],
+        "clipped_samples": 0,
+        "silent": false
+      },
+      "candidate_stats": {
+        "rms_dbfs": -27.46347539136196,
+        "peak_dbfs": -11.780953882922882,
+        "dc_per_channel": [
+          -0.00011283686762908474,
+          -0.0001128830699599348
+        ],
+        "clipped_samples": 0,
+        "silent": false
+      },
+      "input_sha256": "2b24cc6181091b75607077b9c29e243aa10716efeed0774511cebd0e29232ff0",
+      "output_sha256": {
+        "reference": "8d11eed069ca6da454cb4f0a0003448b63fd495bef61f14ad97aff6a3fe8834d",
+        "candidate": "4437a883d5db42a34882b391d604268d9627d874c60f5f3fac13446434ae7d6c"
+      }
+    }
+  ]
+}

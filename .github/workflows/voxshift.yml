@@ -7,6 +7,26 @@ on:
 permissions:
   contents: read
 jobs:
+  formant-research:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements-build.txt -r requirements-dsp-lab.txt
+      - name: Build isolated native models without producing experimental installers
+        run: |
+          mkdir -p .sdk-tools/formant-models
+          python BUILD_VOXSHIFT.py --native
+          cp plugins/VoxShift/build/native/voxshift.so .sdk-tools/formant-models/original.so
+          cp plugins/VoxShift/build/native/voxshift.so .sdk-tools/voxshift-formant-baseline.so
+          for model in minimum-phase psola; do
+            python BUILD_VOXSHIFT.py --native --formant-model "$model"
+            cp plugins/VoxShift/build/native/voxshift.so ".sdk-tools/formant-models/$model.so"
+          done
+          cp .sdk-tools/formant-models/original.so plugins/VoxShift/build/native/voxshift.so
+      - run: python -m unittest discover -s tests -p test_formant_experiments.py -v
   build:
     runs-on: ubuntu-24.04
     steps:

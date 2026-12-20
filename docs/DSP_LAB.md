@@ -39,6 +39,14 @@ documents Python and JavaScript calls, errors, cleanup, provenance and examples.
 This pin is published on [DSP Lab draft PR #1](https://github.com/freqheads/dsp-lab/pull/1).
 It is an exact development commit rather than a tagged release.
 
+This isolated research branch pins a newer exact development commit for
+[archived capture validation](https://github.com/freqheads/dsp-lab/blob/ca4c8fa5f8d2f7013cf8dde0d0cea7b80fafd634/docs/api/archive.md)
+and [blind listening preparation](https://github.com/freqheads/dsp-lab/blob/ca4c8fa5f8d2f7013cf8dde0d0cea7b80fafd634/docs/LISTENING.md).
+Those reusable mechanisms are reviewed in [DSP Lab PR #2](https://github.com/freqheads/dsp-lab/pull/2).
+VoxShift keeps the isolated-formant control matrix, case selection and conclusions
+in [FORMANT_STUDY.md](FORMANT_STUDY.md). Reference archives retain their original
+pin; validation does not rewrite them or imply sonic equivalence.
+
 ## Setup and run
 
 ```sh

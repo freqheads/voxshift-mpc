@@ -61,6 +61,12 @@ directly from the build folder.
 
 ## Status
 
+The [isolated formant research](docs/FORMANT_STUDY.md) contains the 20-agent
+investigation, optional native prototypes and scalar comparison evidence.
+Neither prototype matches LittleAlterBoy, so the default DSP and the working
+MPC installation retain the released algorithm. Reusable capture validation
+and blind listening preparation live in DSP Lab.
+
 The standalone installer now builds with ARM32 and ARM64 binaries:
 `plugins/VoxShift/dist/voxshift-0.2.0-mpc.zip`. Extract it and follow `INSTALL.txt`.
 The native build passes 20 host checks, 25 audio checks and 16 integration tests.
