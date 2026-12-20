@@ -12,9 +12,13 @@ os.chdir(root)
 ap = argparse.ArgumentParser(description=__doc__)
 ap.add_argument('--native', action='store_true', help='Host tests only; produces no MPC ARM installer')
 ap.add_argument('--desktop', action='store_true', help='Also build the MPC desktop plugin for this computer')
+ap.add_argument('--formant-model', choices=('original', 'minimum-phase', 'psola'), default='original',
+                help='Opt-in research DSP; experimental models require --native and are not packaged')
 args = ap.parse_args()
 if args.native and args.desktop:
     ap.error('--desktop requires the full build; omit --native')
+if args.formant_model != 'original' and not args.native:
+    ap.error('Experimental formant models require --native; no experimental MPC installer is produced')
 os.environ.setdefault('ZIG_GLOBAL_CACHE_DIR', str(root / '.sdk-tools/zig-global'))
 os.environ.setdefault('ZIG_LOCAL_CACHE_DIR', str(root / '.sdk-tools/zig-local'))
 try:
@@ -31,6 +35,9 @@ previous_skins = project / 'build/FreqHeads - VST - VoxShift/Plugin Skins'
 if previous_skins.exists():
     shutil.rmtree(previous_skins)
 cmd = [sys.executable, 'scripts/build.py', project]
+if args.formant_model != 'original':
+    model = {'minimum-phase': 1, 'psola': 2}[args.formant_model]
+    cmd += ['--define', f'VOXSHIFT_EXPERIMENTAL_FORMANT={model}']
 if args.native:
     cmd += ['--target', 'native', '--toolchain', 'gcc']
 elif sys.platform == 'darwin':

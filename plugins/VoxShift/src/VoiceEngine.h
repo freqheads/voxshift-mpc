@@ -1,10 +1,19 @@
 // Original VoxShift DSP. SPDX-License-Identifier: MIT
 // STFT pitch shifting, spectral-envelope compensation, identity phase locking, YIN.
 #pragma once
+// Research algorithms remain opt-in until reference and listening gates pass.
+// 0: released envelope path; 1: minimum-phase envelope; 2: voiced waveform grains.
+#ifndef VOXSHIFT_EXPERIMENTAL_FORMANT
+#define VOXSHIFT_EXPERIMENTAL_FORMANT 0
+#endif
+#if VOXSHIFT_EXPERIMENTAL_FORMANT < 0 || VOXSHIFT_EXPERIMENTAL_FORMANT > 2
+#error Unsupported VOXSHIFT_EXPERIMENTAL_FORMANT
+#endif
 #include <algorithm>
 #include <array>
 #include <cmath>
 #include <complex>
+#include <cstdint>
 namespace vox {
 constexpr float pi=3.14159265358979323846f;
 constexpr int N=2048,H=256,B=N/2+1;
@@ -76,6 +85,63 @@ class Engine {
     };
     std::array<Channel,2> ch_{};std::array<float,N> win_{};
     FFT fft_;Tracker tracker_;
+#if VOXSHIFT_EXPERIMENTAL_FORMANT == 2
+    // Experimental voiced-only pitch-synchronous waveform grains. This is an
+    // independent candidate, not a claim about the reference implementation.
+    static constexpr int History=16384, Marks=64;
+    struct Mark { double at=-1,period=200; };
+    std::array<std::array<float,History>,2> history_{};
+    std::array<std::array<Mark,Marks>,2> marks_{};
+    std::array<int,2> markIndex_{},markCount_{};
+    std::array<Tracker,2> grainTrackers_{};
+    std::int64_t clock_=0;
+    std::array<float,2> grainMix_{};
+    float historySample(int ch,double at)const{
+        auto i=static_cast<std::int64_t>(std::floor(at));
+        if(i<0||i+1>clock_||i<clock_-History+2)return 0;
+        float f=static_cast<float>(at-i);
+        return history_[ch][i%History]*(1-f)+history_[ch][(i+1)%History]*f;
+    }
+    void addMark(int ch,double at,double period){
+        marks_[ch][markIndex_[ch]]={at,period};markIndex_[ch]=(markIndex_[ch]+1)%Marks;
+        markCount_[ch]=std::min(Marks,markCount_[ch]+1);
+    }
+    void pitchMarks(int ch){
+        const auto& tracker=grainTrackers_[ch];
+        if(!tracker.voiced)return;
+        double period=sr_/std::max(65.f,tracker.hz);
+        double previous=markCount_[ch]?marks_[ch][(markIndex_[ch]+Marks-1)%Marks].at:-1;
+        // Never interpret overwritten ring-buffer samples as old pitch epochs.
+        // Re-seed after a long unvoiced gap instead of chasing stale marks.
+        if(previous>=0 && previous<clock_-History+2){
+            markIndex_[ch]=0;markCount_[ch]=0;previous=-1;
+        }
+        if(previous>=0&&clock_<previous+period*1.3)return;
+        double start=previous>=0?previous+period*.7:clock_-period;
+        double end=previous>=0?previous+period*1.3:clock_-1;
+        if(start<0||end>clock_)return;
+        double bestAt=start;float best=-100;
+        for(auto at=static_cast<std::int64_t>(std::ceil(start));at<=static_cast<std::int64_t>(end);++at){
+            float value=history_[ch][at%History];
+            if(value>best){best=value;bestAt=static_cast<double>(at);}
+        }
+        addMark(ch,bestAt,period);
+    }
+    float grainSample(int ch,float ratio)const{
+        const double delayed=static_cast<double>(clock_)-N;
+        float sum=0;
+        for(int i=0;i<markCount_[ch];++i){
+            const auto& mark=marks_[ch][i];
+            double distance=delayed-mark.at,u=ratio*distance/mark.period;
+            if(std::fabs(u)>=1)continue;
+            float w=.5f+.5f*std::cos(static_cast<float>(pi*u));
+            sum+=w*historySample(ch,mark.at+ratio*distance+1.0f*(ratio-1)*mark.period);
+        }
+        // Constant overlap-density compensation preserves the Hann taper;
+        // do not divide by instantaneous weights, which erases the pulse window.
+        return sum*std::pow(ratio,0.5f);
+    }
+#endif
     int pos_=0,outPos_=0,hop_=0;
     float sr_=44100,coef_=0.01f,frameCoef_=0.5f,dcCoef_=0.999f;
     float pitch_=0,formant_=0,mix_=1,gain_=1,drive_=0,bypass_=0;bool first_=true;
@@ -119,6 +185,26 @@ class Engine {
             }
             if(std::fabs(shift)<1.e-5f&&std::fabs(formant_)<1.e-5f)s.synth=s.spectrum;
             else{ s.synth[0]={s.synth[0].real(),0};s.synth[N/2]={s.synth[N/2].real(),0};for(int k=1;k<N/2;++k)s.synth[N-k]=std::conj(s.synth[k]);}
+#if VOXSHIFT_EXPERIMENTAL_FORMANT == 1
+            // Complex envelope candidate: preserve the measured magnitude ratio
+            // and derive its minimum-phase response by causal cepstral liftering.
+            // Research only: measured regressions prevent default activation.
+            if(c.mode==0 && std::fabs(shift)<1.e-5f && std::fabs(formant_)>=1.e-5f){
+                for(int k=0;k<B;++k){
+                    const float correction=bound(sample(s.env,k/fr)/std::max(1.e-5f,s.env[k]),0.05f,20);
+                    s.synth[k]={std::log(correction),0};
+                }
+                for(int k=1;k<N/2;++k)s.synth[N-k]=s.synth[k];
+                fft_.run(s.synth,true);
+                for(int q=1;q<N/2;++q)s.synth[q]*=2;
+                for(int q=N/2+1;q<N;++q)s.synth[q]={0,0};
+                fft_.run(s.synth);
+                for(int k=0;k<N;++k){
+                    const auto response=s.synth[k];
+                    s.synth[k]=s.spectrum[k]*std::polar(std::exp(bound(response.real(),-3.f,3.f)),response.imag());
+                }
+            }
+#endif
             fft_.run(s.synth,true);
             for(int j=0;j<N;++j)s.ola[(outPos_+j)%(N*2)]+=s.synth[j].real()*win_[j]/3;
         }
@@ -134,24 +220,55 @@ public:
     void prepare(float sr){
         sr_=bound(sr,8000,192000);coef_=1-std::exp(-1/(0.01f*sr_));frameCoef_=1-std::exp(-H/(0.01f*sr_));dcCoef_=std::exp(-2*pi*10/sr_);
         for(int j=0;j<N;++j)win_[j]=0.5f-0.5f*std::cos(2*pi*j/N);
-        tracker_.prepare(sr_);reset();
+        tracker_.prepare(sr_);
+#if VOXSHIFT_EXPERIMENTAL_FORMANT == 2
+        for(auto& tracker:grainTrackers_)tracker.prepare(sr_);
+#endif
+        reset();
     }
     void reset(const Controls& c=Controls{}){
         for(auto& s:ch_)s=Channel{};
         tracker_.reset();pos_=outPos_=hop_=0;first_=true;
+#if VOXSHIFT_EXPERIMENTAL_FORMANT == 2
+        for(auto& h:history_)h.fill(0);for(auto& channel:marks_)for(auto& m:channel)m=Mark{};
+        for(auto& tracker:grainTrackers_)tracker.reset();
+        clock_=0;markIndex_.fill(0);markCount_.fill(0);grainMix_.fill(0);
+#endif
         pitch_=c.pitch;formant_=c.formant+(c.link?c.pitch:0);mix_=c.mix;gain_=c.gain;drive_=c.drive;bypass_=c.bypass?1:0;
     }
     float trackedHz()const{return tracker_.hz;}bool voiced()const{return tracker_.voiced;}
     void tick(float left,float right,float& outL,float& outR,const Controls& c){
         left=std::isfinite(left)?bound(left,-8,8):0;right=std::isfinite(right)?bound(right,-8,8):0;
         tracker_.push((left+right)*0.5f);
+#if VOXSHIFT_EXPERIMENTAL_FORMANT == 2
+        history_[0][clock_%History]=left;history_[1][clock_%History]=right;
+        grainTrackers_[0].push(left);grainTrackers_[1].push(right);
+        pitchMarks(0);pitchMarks(1);
+        float ratio=std::pow(2.f,bound(formant_,-12,12)/12);
+        for(int ch=0;ch<2;++ch){
+            const auto& tracker=grainTrackers_[ch];
+            const float period=sr_/std::max(65.f,tracker.hz);
+            const float required=std::max(1.f/ratio+1.3f,std::fabs(ratio-1)*(1.f+1.f/ratio))*period;
+            const bool grainActive=std::fabs(c.pitch)<1.e-5f&&c.mode==0&&!c.link
+                &&std::fabs(c.formant)>1.e-5f&&tracker.voiced&&required<N&&markCount_[ch]>=3;
+            grainMix_[ch]+=coef_*((grainActive?1.f:0.f)-grainMix_[ch]);
+        }
+#endif
         mix_+=coef_*(c.mix-mix_);gain_+=coef_*(c.gain-gain_);drive_+=coef_*(c.drive-drive_);bypass_+=coef_*((c.bypass?1.f:0)-bypass_);
         const float in[2]={left,right};float out[2];
         for(int ch=0;ch<2;++ch){auto& s=ch_[ch];float dry=s.dry[pos_];s.dry[pos_]=in[ch];s.input[pos_]=in[ch];
-            float wet=s.ola[outPos_];s.ola[outPos_]=0;float driven=saturate(wet,drive_);
+            float wet=s.ola[outPos_];s.ola[outPos_]=0;
+#if VOXSHIFT_EXPERIMENTAL_FORMANT == 2
+            if(grainMix_[ch]>1.e-7f)wet+=(grainSample(ch,ratio)-wet)*grainMix_[ch];
+#endif
+            float driven=saturate(wet,drive_);
             float dc=driven-s.dcX+dcCoef_*s.dcY;s.dcX=driven;s.dcY=dc;wet+=(dc-wet)*drive_;
             float effect=(dry+(wet-dry)*mix_)*gain_;out[ch]=effect+(dry-effect)*bypass_;}
-        outL=out[0];outR=out[1];pos_=(pos_+1)%N;outPos_=(outPos_+1)%(N*2);if(++hop_==H){hop_=0;frame(c);}
+        outL=out[0];outR=out[1];
+#if VOXSHIFT_EXPERIMENTAL_FORMANT == 2
+        ++clock_;
+#endif
+        pos_=(pos_+1)%N;outPos_=(outPos_+1)%(N*2);if(++hop_==H){hop_=0;frame(c);}
     }
 };
 }
