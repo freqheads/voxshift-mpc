@@ -9,6 +9,23 @@
 #if VOXSHIFT_EXPERIMENTAL_FORMANT < 0 || VOXSHIFT_EXPERIMENTAL_FORMANT > 2
 #error Unsupported VOXSHIFT_EXPERIMENTAL_FORMANT
 #endif
+// Track A research grid: 4 epochs x 3 tapers x 3 supports x 2 kernels = 72.
+// These plugin-specific switches affect model 2 only; all-zero is frozen PSOLA.
+#ifndef F100_EPOCH
+#define F100_EPOCH 0
+#endif
+#ifndef F100_TAPER
+#define F100_TAPER 0
+#endif
+#ifndef F100_SUPPORT
+#define F100_SUPPORT 0
+#endif
+#ifndef F100_INTERPOLATION
+#define F100_INTERPOLATION 0
+#endif
+#if F100_EPOCH < 0 || F100_EPOCH > 3 || F100_TAPER < 0 || F100_TAPER > 2 || F100_SUPPORT < 0 || F100_SUPPORT > 2 || F100_INTERPOLATION < 0 || F100_INTERPOLATION > 1
+#error Unsupported F100 grain research variant
+#endif
 #include <algorithm>
 #include <array>
 #include <cmath>
@@ -96,11 +113,25 @@ class Engine {
     std::array<Tracker,2> grainTrackers_{};
     std::int64_t clock_=0;
     std::array<float,2> grainMix_{};
+#if F100_EPOCH >= 2
+    std::array<double,2> epochPhase_{};
+    std::array<bool,2> epochVoiced_{};
+#endif
     float historySample(int ch,double at)const{
         auto i=static_cast<std::int64_t>(std::floor(at));
+#if F100_INTERPOLATION == 1
+        // Four-point Catmull-Rom interpolation; reject reads without the full
+        // causal stencil. No extrapolation across a ring overwrite is allowed.
+        if(i<1||i+2>clock_||i-1<clock_-History+2)return 0;
+        float f=static_cast<float>(at-i);
+        const float a=history_[ch][(i-1)%History],b=history_[ch][i%History];
+        const float c=history_[ch][(i+1)%History],d=history_[ch][(i+2)%History];
+        return b+.5f*f*(c-a+f*(2*a-5*b+4*c-d+f*(3*(b-c)+d-a)));
+#else
         if(i<0||i+1>clock_||i<clock_-History+2)return 0;
         float f=static_cast<float>(at-i);
         return history_[ch][i%History]*(1-f)+history_[ch][(i+1)%History]*f;
+#endif
     }
     void addMark(int ch,double at,double period){
         marks_[ch][markIndex_[ch]]={at,period};markIndex_[ch]=(markIndex_[ch]+1)%Marks;
@@ -108,14 +139,42 @@ class Engine {
     }
     void pitchMarks(int ch){
         const auto& tracker=grainTrackers_[ch];
-        if(!tracker.voiced)return;
         double period=sr_/std::max(65.f,tracker.hz);
+#if F100_EPOCH >= 2
+        // Integrate frequency each sample. Global phase runs through unvoiced
+        // gaps; onset phase restarts at each detected voiced onset. The crossing
+        // time is fractional and its mark period is the instantaneous 1/f.
+        const bool onset=tracker.voiced&&!epochVoiced_[ch];
+        epochVoiced_[ch]=tracker.voiced;
+#if F100_EPOCH == 3
+        if(onset)epochPhase_[ch]=0;
+#endif
+        const double increment=1.0/period;
+        epochPhase_[ch]+=increment;
+        const bool crossed=epochPhase_[ch]>=1;
+        if(crossed)epochPhase_[ch]-=1;
+        if(!tracker.voiced)return;
+#else
+        if(!tracker.voiced)return;
+#endif
         double previous=markCount_[ch]?marks_[ch][(markIndex_[ch]+Marks-1)%Marks].at:-1;
         // Never interpret overwritten ring-buffer samples as old pitch epochs.
         // Re-seed after a long unvoiced gap instead of chasing stale marks.
         if(previous>=0 && previous<clock_-History+2){
             markIndex_[ch]=0;markCount_[ch]=0;previous=-1;
         }
+#if F100_EPOCH >= 2
+#if F100_EPOCH == 3
+        if(onset){addMark(ch,static_cast<double>(clock_),period);return;}
+#else
+        (void)onset;
+#endif
+        if(crossed){
+            const double at=static_cast<double>(clock_)-epochPhase_[ch]/increment;
+            if(at>=0)addMark(ch,at,period);
+        }
+        return;
+#else
         if(previous>=0&&clock_<previous+period*1.3)return;
         double start=previous>=0?previous+period*.7:clock_-period;
         double end=previous>=0?previous+period*1.3:clock_-1;
@@ -125,16 +184,43 @@ class Engine {
             float value=history_[ch][at%History];
             if(value>best){best=value;bestAt=static_cast<double>(at);}
         }
+#if F100_EPOCH == 1
+        // Parabolic peak refinement and local inter-epoch period. Limit the
+        // refinement to half a sample and retain the tracker's search bounds.
+        const auto peak=static_cast<std::int64_t>(bestAt);
+        if(peak>=1&&peak+1<=clock_&&peak-1>=clock_-History+2){
+            const float a=history_[ch][(peak-1)%History],b=history_[ch][peak%History];
+            const float c=history_[ch][(peak+1)%History],den=a-2*b+c;
+            if(den< -1.e-9f)bestAt+=bound(.5f*(a-c)/den,-.5f,.5f);
+        }
+        if(previous>=0)period=std::max(period*.7,std::min(period*1.3,bestAt-previous));
+#endif
         addMark(ch,bestAt,period);
+#endif
     }
     float grainSample(int ch,float ratio)const{
         const double delayed=static_cast<double>(clock_)-N;
         float sum=0;
         for(int i=0;i<markCount_[ch];++i){
             const auto& mark=marks_[ch][i];
+            // Half-support S is T/r (legacy), T, or T*min(r,1/r).
+            // Sampling remains m+r*(t-m)+(r-1)*T (fixed phase offset 1).
+#if F100_SUPPORT == 0
             double distance=delayed-mark.at,u=ratio*distance/mark.period;
+#elif F100_SUPPORT == 1
+            double distance=delayed-mark.at,u=distance/mark.period;
+#else
+            double distance=delayed-mark.at,u=distance/(mark.period*std::min(ratio,1.f/ratio));
+#endif
             if(std::fabs(u)>=1)continue;
+#if F100_TAPER == 2
+            float w=1.f-static_cast<float>(std::fabs(u));
+#else
             float w=.5f+.5f*std::cos(static_cast<float>(pi*u));
+#if F100_TAPER == 1
+            w*=w;
+#endif
+#endif
             sum+=w*historySample(ch,mark.at+ratio*distance+1.0f*(ratio-1)*mark.period);
         }
         // Constant overlap-density compensation preserves the Hann taper;
@@ -233,6 +319,9 @@ public:
         for(auto& h:history_)h.fill(0);for(auto& channel:marks_)for(auto& m:channel)m=Mark{};
         for(auto& tracker:grainTrackers_)tracker.reset();
         clock_=0;markIndex_.fill(0);markCount_.fill(0);grainMix_.fill(0);
+#if F100_EPOCH >= 2
+        epochPhase_.fill(0);epochVoiced_.fill(false);
+#endif
 #endif
         pitch_=c.pitch;formant_=c.formant+(c.link?c.pitch:0);mix_=c.mix;gain_=c.gain;drive_=c.drive;bypass_=c.bypass?1:0;
     }
@@ -248,7 +337,17 @@ public:
         for(int ch=0;ch<2;++ch){
             const auto& tracker=grainTrackers_[ch];
             const float period=sr_/std::max(65.f,tracker.hz);
+#if F100_SUPPORT == 0 && F100_INTERPOLATION == 0 && F100_EPOCH == 0
             const float required=std::max(1.f/ratio+1.3f,std::fabs(ratio-1)*(1.f+1.f/ratio))*period;
+#else
+            // Fixed N-sample latency must cover mark lookahead S+1.3T and
+            // source excursion |r-1|*(S+T), plus the interpolation stencil.
+            // Local-period refinement allows T up to 1.3 tracker periods.
+            const float support=F100_SUPPORT==0?1.f/ratio:
+                (F100_SUPPORT==1?1.f:std::min(ratio,1.f/ratio));
+            const float periodBound=period*(F100_EPOCH==1?1.3f:1.f);
+            const float required=std::max(support+1.3f,std::fabs(ratio-1)*(1.f+support))*periodBound+2.f;
+#endif
             const bool grainActive=std::fabs(c.pitch)<1.e-5f&&c.mode==0&&!c.link
                 &&std::fabs(c.formant)>1.e-5f&&tracker.voiced&&required<N&&markCount_[ch]>=3;
             grainMix_[ch]+=coef_*((grainActive?1.f:0.f)-grainMix_[ch]);

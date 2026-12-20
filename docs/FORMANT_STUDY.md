@@ -227,3 +227,11 @@ python -c 'from dsp_lab.provenance import toolchain; print(toolchain())'
 
 The research environment was verified at the published full commit; the main
 workspace's environment and the working MPC installation were not upgraded.
+
+## Follow-up 100-agent round
+
+The subsequent fixed 72-grain/eight-wet-model investigation is documented in
+[FORMANT100_RESULTS.md](FORMANT100_RESULTS.md), with portable commands and APIs in
+[FORMANT100_API.md](FORMANT100_API.md). Its prior recordings are all development
+data, including the historical heldout cases described above. The released
+algorithm remains the default and the MPC installation is unchanged.
