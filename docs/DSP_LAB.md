@@ -2,8 +2,10 @@
 
 The harness loads the installed, normally licensed Little AlterBoy VST3 and the
 actual compiled VoxShift VST2 library. It does not compare a Python DSP model.
-DSP Lab supplies the loader, generic signal primitives, float32 I/O and subprocess transport,
-hashing, JSON reports, temporary test workspaces and waveform measurements.
+DSP Lab supplies reusable signal primitives, the loader, float32 I/O and
+subprocess transport, hashing, JSON reports, temporary workspaces and waveform
+measurements. VoxShift owns the probe recipes, control mappings, experiment
+settings, acceptance criteria, and every plugin-specific test.
 
 The library now also supplies the shared browser checker. Run the generated
 concept preview through VoxShift's local assertions with:
@@ -18,7 +20,7 @@ This requires Node.js 22+ and installed Chrome/Chromium. The suite keeps VoxShif
 selectors and expected presets here; launch, DevTools transport, drag/click,
 screenshots, timeouts and cleanup come from DSP Lab. Its browser guide and API
 reference are bundled with the shared skill. The frozen `focus-v1` fixture policy
-is now in `comparison/voxshift_fixtures.py`, preserved byte-for-byte when upgrading
+is now in `comparison/probe_recipes.py`, preserved byte-for-byte when upgrading
 the shared package. DSP Lab owns generic primitives rather than named plugin
 profiles. Historical comparison evidence retains its original DSP Lab version.
 
@@ -90,9 +92,8 @@ function, which cannot serialize those readbacks.
 
 The five default probes are:
 
-- `focus-v1-tone_250_-12`, `focus-v1-burst`, `focus-v1-stereo`: the frozen
-  48 kHz consumer samples from the original DSP Lab integration, now owned by
-  VoxShift and explicitly polyphase-resampled for runs at another sample rate.
+- `focus-v1-tone_250_-12`, `focus-v1-burst`, `focus-v1-stereo`: VoxShift's locally frozen
+  48 kHz recipes in `comparison/probe_recipes.py`, composed from DSP Lab primitives, explicitly polyphase-resampled for runs at another sample rate.
 - `voxshift-v1-vowel-glide`: deterministic three-second harmonic vocal-like
   excitation with pitch movement. It is a synthetic diagnostic, not speech.
 - `voxshift-v1-silence`: one second of silence to check unintended output.
@@ -148,3 +149,14 @@ metrics; its results are not interchangeable with DSP Lab's unfitted metrics.
 Use `comparison/summarize.py --help` to export scalar-only evidence and optional
 same-rate repeat checks from complete local runs. The initial results and their
 scope are described in [the baseline report](COMPARISON_BASELINE.md).
+
+## Shared tool documentation
+
+- [DSP Lab build/install](https://github.com/freqheads/dsp-lab/blob/main/docs/BUILD_INSTALL.md)
+- [Generic usage](https://github.com/freqheads/dsp-lab/blob/main/docs/USAGE.md)
+- [Developer guide](https://github.com/freqheads/dsp-lab/blob/main/docs/DEVELOPING.md)
+- [Agent skill](https://github.com/freqheads/dsp-lab/blob/main/SKILL.md)
+
+Use the pinned `requirements-dsp-lab.txt` with the same interpreter used for
+experiments. Shared infrastructure improvements belong in DSP Lab; VoxShift
+DSP, named fixture choices, policies and regression tests remain here.

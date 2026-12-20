@@ -19,10 +19,10 @@ from run import CANDIDATE, reference_controls
 
 class MappingTests(unittest.TestCase):
     def test_frozen_probe_bytes_survive_shared_library_upgrade(self):
-        import voxshift_fixtures
+        import probe_recipes
         expected=json.loads((ROOT/'tests/fixtures/focus-v1-hashes.json').read_text())
         for name,digest in expected.items():
-            self.assertEqual(hashlib.sha256(voxshift_fixtures.probe(name).tobytes()).hexdigest(),digest)
+            self.assertEqual(hashlib.sha256(probe_recipes.probe(name).tobytes()).hexdigest(),digest)
 
     def test_drive_and_modes_use_host_units(self):
         controls = reference_controls({**DEFAULTS, 'Drive': 25, 'Mode': 2, 'Link': 1})

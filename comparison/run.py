@@ -14,7 +14,7 @@ import sys
 
 import numpy as np
 from scipy.io import wavfile
-import voxshift_fixtures as focus_fixtures
+import probe_recipes
 from dsp_lab.audio import read_float32_stereo
 from dsp_lab.hosts import load_plugin, render_float32
 from dsp_lab.provenance import sha256, toolchain, write_json
@@ -123,15 +123,15 @@ def capture_pair(root, name, source_path, source, rate, block, settings, referen
 
 
 def fixtures(rate, inputs):
-    # Shared probes retain their frozen samples; a different rate is resampled explicitly.
+    # VoxShift owns these frozen recipes; a different rate is resampled explicitly.
     from scipy.signal import resample_poly
     from math import gcd
     result = {}
     for name in ('tone_250_-12', 'burst', 'stereo'):
-        data = focus_fixtures.probe(name)
-        if rate != focus_fixtures.SR:
-            divisor = gcd(rate, focus_fixtures.SR)
-            data = resample_poly(data, rate//divisor, focus_fixtures.SR//divisor).astype('float32')
+        data = probe_recipes.probe(name)
+        if rate != probe_recipes.SR:
+            divisor = gcd(rate, probe_recipes.SR)
+            data = resample_poly(data, rate//divisor, probe_recipes.SR//divisor).astype('float32')
         result['focus-v1-'+name] = data
     t = np.arange(3*rate)/rate
     phase = 2*np.pi*np.cumsum(145+50*np.sin(2*np.pi*.7*t)+4*np.sin(2*np.pi*5*t))/rate
@@ -152,7 +152,7 @@ def fixtures(rate, inputs):
 
 
 def source_identity():
-    paths = ['comparison/run.py', 'comparison/candidate_host.py', 'comparison/voxshift_fixtures.py',
+    paths = ['comparison/run.py', 'comparison/candidate_host.py', 'comparison/probe_recipes.py',
              'plugins/VoxShift/src/VoiceEngine.h', 'plugins/VoxShift/src/VoxShift.cpp',
              'framework/mpc_plugin.h', 'framework/mpc_resources.h', 'framework/mpc_vst2_abi.h']
     return {'git_head': subprocess.check_output(['git', '-C', ROOT, 'rev-parse', 'HEAD'], text=True).strip(),

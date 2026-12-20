@@ -39,7 +39,7 @@ is in `.github/workflows/voxshift.yml`.
 
 The standalone installer now builds with ARM32 and ARM64 binaries:
 `plugins/VoxShift/dist/voxshift-0.2.0-mpc.zip`. Extract it and follow `INSTALL.txt`.
-The native build passes 20 host checks, 25 audio checks and 14 integration tests.
+The native build passes 20 host checks, 25 audio checks and 16 integration tests.
 MPC hardware performance and compatibility remain untested.
 
 The [DSP Lab harness](docs/DSP_LAB.md) captures the installed Little AlterBoy and
