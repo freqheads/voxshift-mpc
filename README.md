@@ -146,3 +146,5 @@ limits remain explicit. See the [functional and build guide](docs/FORMANT500_FUN
 That round's research did not replace the released engine. P100 production
 corrections and its separate native candidates are described above; their source
 and validation status are recorded independently of the historical F500 results.
+
+Developer reference: [shared runtime DSP integration](docs/RUNTIME_DSP.md).

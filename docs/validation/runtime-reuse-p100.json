@@ -1,0 +1,177 @@
+{
+  "schema": 1,
+  "objective": "Exact unfitted same-platform shared-runtime comparison against the immutable P100-corrected engine with original local kernels.",
+  "status": "pass",
+  "platform": "macOS-26.7.3-arm64-arm-64bit-Mach-O",
+  "dsp_lab": {
+    "package": "freqheads-dsp-lab",
+    "version": "1.2.0.dev0",
+    "source_commit": "76919894d8615ff39c78748efa365c09ef1eb96e"
+  },
+  "reference_commit": "ba4fdae87889c9c8f4021a6e4669252de7ecfc8c",
+  "reference_rationale": "Includes the intentional MIDI 60 Robot target and 65 Hz tracker-boundary corrections before shared runtime extraction.",
+  "reference_sources_sha256": {
+    "plugins/VoxShift/src/VoiceEngine.h": "0360b2663e9927ced5c9b96cb18a91e69342c14c859cdbf4fb72e3eb40f20ad6",
+    "plugins/VoxShift/src/VoxShift.cpp": "158f1a3b104015ebe899172797d2fa5c63932ab788e75181f4a1d7bf1e22cfb5"
+  },
+  "candidate_sources_sha256": {
+    "plugins/VoxShift/src/VoiceEngine.h": "a0b4346ac51a76ed2d178a62a43380c0cbc58b129b72927d785e5a90eac04029",
+    "plugins/VoxShift/src/VoxShift.cpp": "158f1a3b104015ebe899172797d2fa5c63932ab788e75181f4a1d7bf1e22cfb5"
+  },
+  "compiler": "Apple clang version 21.0.0 (clang-2100.3.34.2)",
+  "compiler_policy": {
+    "common_flags": [
+      "-std=c++17",
+      "-O2"
+    ],
+    "normal_contraction": "compiler-default",
+    "alternate_contraction": "off",
+    "darwin_standard_headers": "xcrun SDK usr/include/c++/v1"
+  },
+  "adapter_sha256": "04bf765cbd438f0c201aca7d0e9198f8f77bafa1783883fe0aa2a1f8c0f5172f",
+  "probe_sha256": {
+    "audio": "97585d86286d1c572fe83d2c61eb952d140b0f97e3e0990e4d469c930189a89d",
+    "fft": "5dc82f0aa91aa2c7951004cd8366cdab54d8064ee41252f25bdb75da2683dd3b"
+  },
+  "runtime_headers_sha256": {
+    "runtime.hpp": "9d054e53a91e65c103f33d16b4d51533dac43d192ee991e5437588d7069929d8",
+    "runtime_delay.hpp": "9b47dd4c97ddd1450793c0f3ee9efd68cc42d7ceb38e9699efec9f474010f12a",
+    "runtime_dynamics.hpp": "4a6236ea2270d8d3efb7a0e2ca9a3331b9d6ebc6808f059201d87b0d88783726",
+    "runtime_fft.hpp": "12dad5f26d2e8895f9b8a496305ea4f0719b8efed520326ca68bb89b5d709e9a",
+    "runtime_filters.hpp": "8b4cf3475cfc4d3ae8c75e83544634b512351cc62f4ee7fb6042dfbfe0a32e62",
+    "runtime_limiter.hpp": "3933995d31e9b3f1060db6bc4a16b49eb1e33f7223dad1a05dd4304784f2f9ae",
+    "runtime_smoothing.hpp": "604a824ec3980adf16dd5854e87f898e5eea53d26c53f58ade0cafb61301ad13"
+  },
+  "rates_hz": [
+    8000,
+    44100,
+    48000,
+    96000,
+    192000
+  ],
+  "control_modes": [
+    0,
+    1,
+    2
+  ],
+  "formant_compile_profiles": [
+    0,
+    1,
+    2
+  ],
+  "automation_reset_and_tails": true,
+  "comparisons": [
+    {
+      "component": "audio",
+      "fp_contract": "compiler-default",
+      "profile": 0,
+      "equal": true,
+      "bytes": 4320040,
+      "reference_sha256": "66cc2b6aea40039584512f5ad499eadd0c03c9c2ba4e7cff7a517f859e66f1e2",
+      "candidate_sha256": "66cc2b6aea40039584512f5ad499eadd0c03c9c2ba4e7cff7a517f859e66f1e2",
+      "first_differing_byte": null
+    },
+    {
+      "component": "audio",
+      "fp_contract": "compiler-default",
+      "profile": 1,
+      "equal": true,
+      "bytes": 4320040,
+      "reference_sha256": "66cc2b6aea40039584512f5ad499eadd0c03c9c2ba4e7cff7a517f859e66f1e2",
+      "candidate_sha256": "66cc2b6aea40039584512f5ad499eadd0c03c9c2ba4e7cff7a517f859e66f1e2",
+      "first_differing_byte": null
+    },
+    {
+      "component": "audio",
+      "fp_contract": "compiler-default",
+      "profile": 2,
+      "equal": true,
+      "bytes": 4320040,
+      "reference_sha256": "66cc2b6aea40039584512f5ad499eadd0c03c9c2ba4e7cff7a517f859e66f1e2",
+      "candidate_sha256": "66cc2b6aea40039584512f5ad499eadd0c03c9c2ba4e7cff7a517f859e66f1e2",
+      "first_differing_byte": null
+    },
+    {
+      "component": "audio",
+      "fp_contract": "off",
+      "profile": 0,
+      "equal": true,
+      "bytes": 4320040,
+      "reference_sha256": "4457d76f98f802daccde0a9ddcfde8d9ecffd5ebd08375348202ad94f5d2e8b8",
+      "candidate_sha256": "4457d76f98f802daccde0a9ddcfde8d9ecffd5ebd08375348202ad94f5d2e8b8",
+      "first_differing_byte": null
+    },
+    {
+      "component": "audio",
+      "fp_contract": "off",
+      "profile": 1,
+      "equal": true,
+      "bytes": 4320040,
+      "reference_sha256": "4457d76f98f802daccde0a9ddcfde8d9ecffd5ebd08375348202ad94f5d2e8b8",
+      "candidate_sha256": "4457d76f98f802daccde0a9ddcfde8d9ecffd5ebd08375348202ad94f5d2e8b8",
+      "first_differing_byte": null
+    },
+    {
+      "component": "audio",
+      "fp_contract": "off",
+      "profile": 2,
+      "equal": true,
+      "bytes": 4320040,
+      "reference_sha256": "4457d76f98f802daccde0a9ddcfde8d9ecffd5ebd08375348202ad94f5d2e8b8",
+      "candidate_sha256": "4457d76f98f802daccde0a9ddcfde8d9ecffd5ebd08375348202ad94f5d2e8b8",
+      "first_differing_byte": null
+    },
+    {
+      "component": "fft",
+      "fp_contract": "compiler-default",
+      "profile": 0,
+      "equal": true,
+      "bytes": 131072,
+      "reference_sha256": "abe585264d0dd87d5e53a34af918b249e0302f6deaf9f5fda53a1794e726e51e",
+      "candidate_sha256": "abe585264d0dd87d5e53a34af918b249e0302f6deaf9f5fda53a1794e726e51e",
+      "first_differing_byte": null
+    },
+    {
+      "component": "fft",
+      "fp_contract": "compiler-default",
+      "profile": 1,
+      "equal": true,
+      "bytes": 131072,
+      "reference_sha256": "abe585264d0dd87d5e53a34af918b249e0302f6deaf9f5fda53a1794e726e51e",
+      "candidate_sha256": "abe585264d0dd87d5e53a34af918b249e0302f6deaf9f5fda53a1794e726e51e",
+      "first_differing_byte": null
+    },
+    {
+      "component": "fft",
+      "fp_contract": "compiler-default",
+      "profile": 2,
+      "equal": true,
+      "bytes": 131072,
+      "reference_sha256": "abe585264d0dd87d5e53a34af918b249e0302f6deaf9f5fda53a1794e726e51e",
+      "candidate_sha256": "abe585264d0dd87d5e53a34af918b249e0302f6deaf9f5fda53a1794e726e51e",
+      "first_differing_byte": null
+    }
+  ],
+  "raw_reports": [
+    {
+      "path": "build/current-runtime-reuse.json",
+      "sha256": "97d2509e5f21529dd6d4922683b6301f0c16c11b7f9f84d4b6a49fbc47a583d8"
+    },
+    {
+      "path": "build/current-runtime-reuse-other-fp.json",
+      "sha256": "6db7e84be7b15d28c525c2cc26b9cef83dd793341535c46526eb354f4f62735d"
+    },
+    {
+      "path": "build/current-runtime-reuse-fft.json",
+      "sha256": "25d5e8aef63b4f91068afed5d1af500c7d0a3ee33e206447f7b6be3287136814"
+    }
+  ],
+  "historical_record": {
+    "path": "docs/validation/runtime-reuse.json",
+    "sha256": "c5a74c717bfe5bc623c6291855127a131335387ce30ac75f2c0266c3fd182b37",
+    "unchanged": true
+  },
+  "limits": "This unchanged procedural probe is insensitive to the intentional P100 Robot/tracker corrections in its signal cohort; their acceptance remains separate P100 evidence. This comparison does not establish commercial-reference, hardware, CPU or listening equivalence.",
+  "hardware_execution": false,
+  "listening_acceptance": false
+}

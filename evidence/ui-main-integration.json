@@ -1,0 +1,62 @@
+{
+  "schema": "voxshift-ui-main-integration-v1",
+  "parents": {
+    "ui": "44a02cdf623e4465d4a893cf07cac3b319e4f330",
+    "main": "0c3a42709905c66e7300b9979ceb4369ecb603e3"
+  },
+  "shared_dsp_lab": {
+    "pin": "76919894d8615ff39c78748efa365c09ef1eb96e",
+    "merged_pr": "https://github.com/freqheads/dsp-lab/pull/4",
+    "merge_commit": "58fdde08b2583ed2dcd2def84d22d5f9d332f0e3"
+  },
+  "resolution": "Retain the P100 MIDI60 Robot/65Hz tracker and full-face mode/preset controls, shared runtime kernels, immutable wet-generator inputs/dual anchors and image reuse. requirements keep the published images+runtime pin; runtime headers are identical to the preceding main pin.",
+  "validation": {
+    "native_host": {
+      "passed": 20,
+      "failures": 0
+    },
+    "functional_audio": {
+      "passed": 25,
+      "failures": 0
+    },
+    "main_suite": {
+      "run": 169,
+      "passed": 164,
+      "skipped": 5,
+      "reason": "Optional prior research model binaries unavailable"
+    },
+    "skin_suite": {
+      "run": 20,
+      "passed": 19,
+      "skipped": 1,
+      "reason": "Historical pre-concept native binary unavailable"
+    },
+    "browser": {
+      "checks": 8,
+      "status": "passed",
+      "report_sha256": "f32d9f6bba1507757e8614173d8f12a0e741165a1a847380b5a898a09715d8cd"
+    },
+    "runtime_preservation": "Nine exact output comparisons recorded separately in docs/validation/runtime-reuse-p100.json; historical runtime and P100 evidence unchanged."
+  },
+  "cache": {
+    "images": 614,
+    "rgba_bytes": 5038808,
+    "file_bytes": 1661983
+  },
+  "source_records": {
+    "plugins/VoxShift/src/VoiceEngine.h": "a0b4346ac51a76ed2d178a62a43380c0cbc58b129b72927d785e5a90eac04029",
+    "comparison/formant100_wet.py": "09dcaa7ebc92519f33174773e58f33edfee46a6c2411078073a35ff59cbd988a",
+    "requirements-dsp-lab.txt": "b04c3d6fa63108d22909d13585df02373b788157686323c4322f2cf986befe9f",
+    "requirements-build.txt": "b70461bded2f6b327d746c60150629a0fc8cfb7e183659bd8197704ab0771233",
+    "scripts/build.py": "ba835f434a348e5438f9cea57622ce9b928617941dd93ff1fbbff4f98de32389",
+    "tests/runtime_reuse.py": "04bf765cbd438f0c201aca7d0e9198f8f77bafa1783883fe0aa2a1f8c0f5172f",
+    ".github/workflows/runtime-dsp.yml": "5cf2ba126f8928ac428ba04f007ba531d513b3af1b2b3935a5b15738d3e9b9b1"
+  },
+  "current_native_preview": {
+    "plugin_sha256": "16db106a562f2646c3c70badad1ae47b96c977ec5807289d857a2bd47e0fa21f",
+    "native_snapshots_sha256": "d350eae16d0603c66956354b80f8bc09a550f319281ddbaac0f79df53ef2ace1",
+    "png_sha256": "88ed27f290023aaeb186cacb098f9edd647f50824594deab4647dc7323747e26",
+    "origin": "Fresh compiled-native UI/control telemetry rendered through generated skin; browser preview is separate from MPC app/hardware."
+  },
+  "scope": "Local macOS native build, synthetic functional signals, asset/native bindings, Chrome interactions and exact compiled runtime regression. No installation, hardware or listening acceptance."
+}

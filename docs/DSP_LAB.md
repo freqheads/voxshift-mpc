@@ -237,3 +237,7 @@ generated package skin folders retain their native layout.
 
 Run the skin-specific Python checks with
 `python -m unittest discover -s mpc-skin/tests -v` alongside the main test suite.
+
+## Reusable runtime DSP
+
+See [runtime integration](RUNTIME_DSP.md) for shared blocks, per-plugin settings, build dependencies and the exact-output regression command. Prefer parameterized shared mechanisms before adding local copies. Sound-specific design and acceptance remain in this plugin.

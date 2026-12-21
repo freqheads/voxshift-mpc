@@ -345,8 +345,10 @@ class Docker:
         self.mounts = [(os.path.abspath(SDK_ROOT), "/sdk")]
         if not (self.project + os.sep).startswith(os.path.abspath(SDK_ROOT) + os.sep):
             self.mounts.append((self.project, "/project"))
-        # longest host path first so nested paths translate correctly
-        self.mounts.sort(key=lambda m: -len(m[0]))
+        # External installed headers must also be visible to the container.
+        # The shared helper preserves longest-path-first nested translation.
+        from dsp_lab.cpp import runtime_mounts
+        self.mounts = runtime_mounts(self.mounts)
 
     def ensure_image(self):
         code, _ = run([self.exe, "image", "inspect", DOCKER_IMAGE])
@@ -414,7 +416,8 @@ class Builder:
 
     # --- flag assembly ------------------------------------------------------
     def common_flags(self):
-        flags = list(COMMON_FLAGS)
+        from dsp_lab.cpp import include_flags
+        flags = list(COMMON_FLAGS) + include_flags()
         flags.append("-O0" if self.args.debug else "-O2")
         if self.args.debug:
             flags.append("-g")
