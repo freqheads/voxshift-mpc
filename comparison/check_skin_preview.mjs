@@ -42,11 +42,13 @@ export default async function checkVoxShift(page) {
     page.assert(await page.evaluate('state.holdL>=state.left&&state.holdR>=state.right'),'Peak hold follows level');
   });
   await page.check('Clip lamps distinguish near-unity levels independently',async()=>{
-    await page.evaluate('if(animation){clearInterval(animation);animation=null}state.left=1;state.right=.999;draw()');
+    await page.evaluate('if(animation){clearInterval(animation);animation=null}state.left=1;state.right=.999;state.holdL=state.holdR=1;draw()');
     page.assert(await page.evaluate(`!document.querySelector('[data-meter-clip="meter-left"]').hidden&&document.querySelector('[data-meter-clip="meter-right"]').hidden`),'Left clip isolation');
+    page.assert(await page.evaluate(`Array.from(document.querySelectorAll('[data-meter-hold="meter-left"]')).every(image=>image.hidden)&&Array.from(document.querySelectorAll('[data-meter-hold="meter-right"]')).filter(image=>!image.hidden).length===1`),'Clipping must suppress only its own white peak marker');
     await page.evaluate('state.left=.999;state.right=1;draw()');
     page.assert(await page.evaluate(`document.querySelector('[data-meter-clip="meter-left"]').hidden&&!document.querySelector('[data-meter-clip="meter-right"]').hidden`),'Right clip isolation');
-    await page.evaluate('state.left=state.right=0;draw()');
+    page.assert(await page.evaluate(`Array.from(document.querySelectorAll('[data-meter-hold="meter-right"]')).every(image=>image.hidden)&&Array.from(document.querySelectorAll('[data-meter-hold="meter-left"]')).filter(image=>!image.hidden).length===1`),'Peak marker must return when clipping clears');
+    await page.evaluate('state.left=state.right=state.holdL=state.holdR=0;draw()');
     page.assert(await page.evaluate(`Array.from(document.querySelectorAll('[data-meter-clip]')).every(image=>image.hidden)`),'Clip lamps clear');
   });
   await page.click('#reset');await page.evaluate('window.scrollTo(0,0)');

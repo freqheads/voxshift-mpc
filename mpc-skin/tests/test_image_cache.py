@@ -484,6 +484,64 @@ class ImageCacheTests(unittest.TestCase):
                     full.close()
                     clipped.close()
 
+    def test_clip_and_peak_hold_final_composites_have_no_white_leakage(self):
+        for name in art.METERS:
+            bounds = self.layout['meter_footprints'][name]
+            normal = self.reconstruct(name, 24)
+            clip = self.layout['clips'][name]
+            expected_clip = normal.copy()
+            expected_clip.alpha_composite(self.images[clip['image']],
+                                           (clip['bounds'][0]-bounds[0], clip['bounds'][1]-bounds[1]))
+            overlays = [entry for entry in self.scene
+                        if entry['name'].startswith(name + ' peak hold ') or entry['name'] == name + ' clip']
+            try:
+                for held_index in (23, 24):
+                    for level in (.999, 1.0):
+                        actual = normal.copy()
+                        try:
+                            for entry in overlays:
+                                visible = True
+                                for gate in entry['gates']:
+                                    fields = gate.split('/')
+                                    self.assertEqual(fields[0], 'RangedEnabling')
+                                    first, last, count = map(int, fields[1:4])
+                                    handle = '/'.join(fields[4:])
+                                    if handle == f'Hold/Parameter {PARAMETERS[name]}':
+                                        value = held_index / 24
+                                    else:
+                                        self.assertEqual(handle, f'Parameter {PARAMETERS[name]}')
+                                        value = level
+                                    visible = visible and first <= round(value*(count-1)) <= last
+                                if visible:
+                                    rect = entry['bounds']
+                                    actual.alpha_composite(self.images[entry['data']['image']],
+                                                           (int(rect[0]-bounds[0]), int(rect[1]-bounds[1])))
+                            with self.subTest(meter=name, hold=held_index, level=level):
+                                if level == 1.0:
+                                    # Exact final pixels include the previously
+                                    # exposed white speckles at native y212/213
+                                    # and the corrected marker's current area.
+                                    self.assertPixelsEqual(actual, expected_clip,
+                                                           name + ' clip must fully suppress the white hold')
+                                else:
+                                    hold = self.layout['holds'][name]
+                                    position = next(item for item in hold['positions']
+                                                    if item['index'] == held_index)
+                                    expected_hold = normal.copy()
+                                    try:
+                                        expected_hold.alpha_composite(self.images[hold['image']],
+                                            (position['bounds'][0]-bounds[0], position['bounds'][1]-bounds[1]))
+                                        self.assertPixelsEqual(actual, expected_hold,
+                                                               name + ' nonclip peak hold must remain visible')
+                                        self.assertFalse(np.array_equal(np.asarray(actual), np.asarray(normal)))
+                                    finally:
+                                        expected_hold.close()
+                        finally:
+                            actual.close()
+            finally:
+                normal.close()
+                expected_clip.close()
+
     def test_pointer_fader_and_button_original_rgba_materials(self):
         for name, (box, center, radius) in art.KNOBS.items():
             body, pointer, frames = art.knob_parts(self.source, box, center, radius,
@@ -550,31 +608,47 @@ class ImageCacheTests(unittest.TestCase):
                 actual.close()
 
     def test_hold_marker_is_one_reused_rgba_bitmap_for_all_24_positions(self):
+        # Acquisition coordinates of the painted cell faces and gutter bands,
+        # independent of the hold-placement helper used by the generator.
+        source_faces = {'meter-left': (1510, 1532), 'meter-right': (1689, 1711)}
+        cell_edges = (4, 20, 37, 53, 70, 88, 106, 124, 142, 158, 174, 192,
+                      209, 227, 244, 262, 280, 298, 314, 332, 349, 366, 384, 402)
         for name, hold in self.layout['holds'].items():
-            bounds = self.layout['meters'][name]
             self.assertEqual([position['index'] for position in hold['positions']], list(range(1, 25)))
             entries = [entry for entry in self.scene if entry['name'].startswith(name + ' peak hold ')]
             self.assertEqual(len(entries), 24)
             self.assertEqual({entry['data']['image'] for entry in entries}, {hold['image']})
             marker = self.images[hold['image']]
-            self.assertEqual(marker.size, (bounds[2]-10, 3))
+            face_left, face_right = source_faces[name]
+            native_left = round(face_left * self.panel.width / self.source.width)
+            native_right = round(face_right * self.panel.width / self.source.width)
+            self.assertEqual(marker.size, (native_right-native_left, 3))
             self.assertTrue(np.all(np.asarray(marker) == [220, 255, 250, 230]))
-            frozen_path = BASELINE / (name + '-hold.png')
-            frozen = read_image(frozen_path) if frozen_path.exists() else None
-            try:
-                for entry, position in zip(entries, hold['positions']):
-                    self.assertEqual(entry['bounds'], position['bounds'])
-                    self.assertEqual(entry['gates'], (f"RangedEnabling/{position['index']}/{position['index']}/25/Hold/Parameter {PARAMETERS[name]}",))
-                    canvas = Image.new('RGBA', (bounds[2], bounds[3]))
-                    canvas.alpha_composite(marker, (position['bounds'][0]-bounds[0], position['bounds'][1]-bounds[1]))
-                    if frozen is not None:
-                        index = position['index']
-                        self.assertPixelsEqual(canvas, frozen.crop((0, index*bounds[3], bounds[2], (index+1)*bounds[3])),
-                                               f'{name} hold {index}')
-                    canvas.close()
-            finally:
-                if frozen is not None:
-                    frozen.close()
+            observed_rows = []
+            for entry, position in zip(entries, hold['positions']):
+                self.assertEqual(entry['bounds'], position['bounds'])
+                self.assertEqual(set(entry['gates']),
+                                 {f"RangedEnabling/{position['index']}/{position['index']}/25/Hold/Parameter {PARAMETERS[name]}",
+                                  f'RangedEnabling/0/999/1001/Parameter {PARAMETERS[name]}'})
+                self.assertEqual(len(entry['gates']), 2)
+                x, y, width, height = position['bounds']
+                self.assertEqual((x, width, height), (native_left, native_right-native_left, 3))
+                containing = []
+                for row, (top, bottom) in enumerate(zip(cell_edges, cell_edges[1:])):
+                    native_top = round((299+top) * self.panel.height / self.source.height)
+                    native_bottom = round((299+bottom) * self.panel.height / self.source.height)
+                    if native_top <= y and y+height <= native_bottom:
+                        containing.append(row)
+                self.assertEqual(len(containing), 1, 'Peak marker crosses a cell or touches a cap')
+                row = containing[0]
+                observed_rows.append(row)
+                center = 299 + (cell_edges[row]+cell_edges[row+1])/2
+                expected_y = round(center * self.panel.height / self.source.height - height/2)
+                self.assertEqual(y, expected_y, 'Peak marker is not centered in the original painted cell')
+            self.assertEqual(set(observed_rows), set(range(23)))
+            self.assertTrue(all(a-b in (0, 1) for a, b in zip(observed_rows, observed_rows[1:])))
+            self.assertEqual(observed_rows[11:13], [11, 11])
+            self.assertEqual(len(set(tuple(position['bounds']) for position in hold['positions'])), 23)
 
     def test_mode_and_preset_press_targets_keep_their_original_routes(self):
         definitions = {item['key']: item['value']

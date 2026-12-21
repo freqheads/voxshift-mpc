@@ -37,6 +37,9 @@ METERS = {'meter-left': (1504, 299, 1540, 705), 'meter-right': (1676, 299, 1713,
 # These artwork footprints do not change the logical meter or hold geometry.
 METER_FOOTPRINTS = {'meter-left': (1493, 299, 1549, 705),
                     'meter-right': (1671, 299, 1731, 705)}
+# Source-pixel gutter boundaries for the 23 painted cells in each meter.
+METER_CELL_EDGES = (4, 20, 37, 53, 70, 88, 106, 124, 142, 158, 174, 192,
+                    209, 227, 244, 262, 280, 298, 314, 332, 349, 366, 384, 402)
 FADER = (1564, 297, 1657, 707)
 BASELINE_RGBA_BYTES = 52_678_084
 MAX_RGBA_BYTES = BASELINE_RGBA_BYTES // 10
@@ -240,8 +243,7 @@ def meter_materials(source, box):
     original = source.crop(METER_FOOTPRINTS[name]).convert('RGBA')
     # Measured gutter boundaries in the unchanged 406-pixel source strip.
     # There are 23 painted cells; animation still has its original 24 steps.
-    edges = (4, 20, 37, 53, 70, 88, 106, 124, 142, 158, 174, 192,
-             209, 227, 244, 262, 280, 298, 314, 332, 349, 366, 384, 402)
+    edges = METER_CELL_EDGES
     off = original.copy()
     gray = original.crop((0, 20, original.width, 37))
     for top, bottom in zip(edges, edges[1:]):
@@ -308,6 +310,29 @@ def meter_clip_image(source, name):
     for image in (off, on, normal, colored):
         image.close()
     return Image.fromarray(patch), [left, top, right-left, bottom-top]
+
+
+def meter_hold_geometry(name):
+    """Return a native marker width and 24 positions inside painted cell faces.
+
+    The original source faces occupy x [1510, 1532) and [1689, 1711), excluding
+    the dark side bevels. A three-native-pixel marker is centered vertically in
+    a physical source cell band, so the highest marker stays inside the first
+    cell instead of crossing the rounded cap. The 24 nonzero hold states map
+    to the 23 painted rows; their nearest-row mapping shares the middle row
+    between states 12 and 13. Marker color and level/hold behavior stay fixed.
+    """
+    left, right = {'meter-left': (1510, 1532),
+                   'meter-right': (1689, 1711)}[name]
+    x, _, width, _ = bounds((left, 0, right, 1))
+    source_y = METERS[name][1]
+    positions = []
+    for index in range(1, 25):
+        row = round((24-index)*(len(METER_CELL_EDGES)-2)/23)
+        top, bottom = METER_CELL_EDGES[row:row+2]
+        y = round((source_y+(top+bottom)/2)*SIZE[1]/887-1.5)
+        positions.append({'index': index, 'bounds': [x, y, width, 3]})
+    return width, positions
 
 
 def _fader_source_parts(source):
@@ -471,11 +496,9 @@ def build():
         layout['clips'][name] = {'image': save_bitmap(clip),
             'bounds': [footprint[0]+clip_box[0], footprint[1]+clip_box[1], clip_box[2], clip_box[3]]}
         clip.close()
-        x, y, w, h = rect
-        marker = Image.new('RGBA', (w-10, 3), (220, 255, 250, 230))
-        layout['holds'][name] = {'image': save_bitmap(marker), 'positions': [
-            {'index': index, 'bounds': [x+5, y+round((h-4)*(1-index/24)), w-10, 3]}
-            for index in range(1, 25)]}
+        width, positions = meter_hold_geometry(name)
+        marker = Image.new('RGBA', (width, 3), (220, 255, 250, 230))
+        layout['holds'][name] = {'image': save_bitmap(marker), 'positions': positions}
         marker.close()
     rail, cap = fader_parts(source)
     background.paste(rail, bounds(FADER)[:2])

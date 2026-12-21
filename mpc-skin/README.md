@@ -26,12 +26,13 @@ depth. The negative meter-mask artifact and fixed colored bevel/halo ghosts are
 corrected with original gray, yellow and cyan cell material. Expanded live meter
 footprints include the bezel corners: neutral original material supplies the
 OFF shell, while original colored bevels and halos appear only with lit cells.
-Logical meter and hold positions retain their existing geometry. Complete
+Logical meter bounds retain their geometry; peak markers sit inside measured
+cell faces and yield to their channel's active red clip indicator. Complete
 rasters remain callable as reference functions;
 production output contains no whole animation atlases.
 
 PNG files shrink from **20,544,872 to 1,690,247 bytes**. Unique decoded RGBA
-pixels shrink from **52,678,084 to 5,112,628 bytes**. These are 12.2× and 10.3×
+pixels shrink from **52,678,084 to 5,112,604 bytes**. These are 12.2× and 10.3×
 reductions from image reuse, with the PNG encoding policy unchanged. The decoded
 sum counts `width × height × 4` once per PNG and does not measure total MPC RAM.
 Generated `plugins/VoxShift/skins/image-cache.json` inventories every bitmap,

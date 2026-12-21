@@ -87,7 +87,7 @@ VoxShift supplies concept extraction, occlusion policy, image naming/cross-contr
 aliases, native component bindings and acceptance limits. Its static panel,
 native continuous pointers/fader, 65-state arcs and 25-state meters reduce PNG
 data from 20,544,872 to 1,690,247 bytes, and unique decoded RGBA pixels from
-52,678,084 to 5,112,628 bytes. Both retain more than a 10× reduction. The latter
+52,678,084 to 5,112,604 bytes. Both retain more than a 10× reduction. The latter
 is a computed bitmap sum, not a total MPC RAM measurement. Wider live meter
 footprints replace fixed yellow/red/cyan halos, including bevel corners, with
 an OFF shell recovered from original neutral gray material. Original lit bevels

@@ -103,7 +103,7 @@ into the package. No image service or downloaded assets are needed to rebuild.
 | Export | PNG file bytes | Decoded RGBA pixel bytes |
 | --- | ---: | ---: |
 | Previous filmstrip export | 20,544,872 | 52,678,084 |
-| Current reuse export | 1,690,247 | 5,112,628 |
+| Current reuse export | 1,690,247 | 5,112,604 |
 
 The current export uses about 1.69 MB of PNG files and 4.88 MiB of RGBA pixels:
 12.2× less file data and 10.3× less decoded pixel storage. The decoded figure
@@ -157,9 +157,15 @@ white peak indication.
 and returns full-footprint source-size OFF/ON RGBA images;
 `meter_frames(source, logical_box)` yields 25 fitted full-footprint frames with
 the original source-height cutoffs. Generated `meter_footprints` layout bounds
-describe those layers. The logical `meters` bounds and hold positions retain
-their existing geometry. DSP Lab factors these complete frames and bakes the
+describe those layers. The logical `meters` bounds retain their existing
+geometry. DSP Lab factors these complete frames and bakes the
 neutral OFF shell into the static panel.
+
+`meter_hold_geometry(name)` returns a native marker width and 24 indexed
+placement rectangles in panel pixels. Markers are centered inside the measured
+painted cell faces, including the highest position, rather than on the bezel.
+The 24 nonzero hold states share 23 physical rows; states 12 and 13 occupy the
+same middle row. Each channel still reuses one three-pixel-high RGBA bitmap.
 
 Clipping uses a separate small red overlay on the top cell, not the last of the
 25 level states. Each channel latches any actual post-output `|sample| >= 1`
@@ -169,6 +175,13 @@ display headroom. The native overlay gate is frame `1000..1000` of `1001`, so th
 ordinary last level bin cannot turn the cell red early. The latch clears after
 publication, the following publication clears red if no new event occurred,
 and reset discards pending events. Normal meter release and peak hold continue.
+An active red clip indication hides that channel's white peak marker. Both
+native rendering and the browser use the complementary `0..999` of `1001`
+gate for the peak marker. This prevents it showing through the red overlay's
+transparent difference pixels as isolated white speckles. The marker returns
+inside its held cell when the clip indication clears.
+The [before/after crop](../mpc-skin/previews/meter-peak-correction.png) shows the
+correction in a native-state skin preview.
 
 This requested correction intentionally changes the two old meter strips'
 50 reference states. Knob and fader reference raster generation is retained.
@@ -198,7 +211,7 @@ its signal evidence is described in [PARAMETER100_RESULTS.md](PARAMETER100_RESUL
 
 ## Verification and historical evidence
 
-The local skin suite runs 26 tests: 25 pass and one historical-binary check
+The local skin suite runs 27 tests: 26 pass and one historical-binary check
 skips. The main suite runs 169: 164 pass and five optional research-model checks
 skip. Nine real-Chrome checks, 20 native host checks and 25 functional audio
 checks pass.
@@ -208,8 +221,11 @@ cached-frame reconstruction, native component bindings, budgets and the
 full-scale meter endpoint. Clip checks cover per-channel threshold events,
 publication and reset behavior, post-output gain/bypass, the independent native
 overlay gate and unchanged audio. The
-[meter bevel and clip record](../evidence/meter-bevel-clip.json) records the final
-validation and its source/runtime cohort. The earlier
+[peak-overlay record](../evidence/meter-peak-overlay.json) covers the final
+paint-order composites for clipped and near-clipped levels, corrected marker
+geometry and browser behavior. The preceding
+[meter bevel and clip record](../evidence/meter-bevel-clip.json) retains its
+source/runtime cohort. The earlier
 [image-cache record](../evidence/ui-image-cache.json) remains evidence for its
 preceding export. These checks do not establish total MPC RAM usage, hardware
 appearance or touch behavior. Earlier verification hashes describe their older

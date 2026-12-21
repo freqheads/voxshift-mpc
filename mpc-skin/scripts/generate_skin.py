@@ -31,14 +31,14 @@ def style(height, colour='ffbff3ff'):
         ('justification', 'horizontallyCentred verticallyCentred'), ('case', 'Original'))
 
 
-def image_part(name, image, box, *, handle='Data', first=None, last=None, frames=None):
+def image_part(name, image, box, *, handle='Data', first=None, last=None, frames=None, extra_gates=()):
     """Place original artwork once; an inclusive native gate selects its state."""
-    invalidating = None
+    invalidating = list(extra_gates)
     if first is not None:
-        invalidating = [f'RangedEnabling/{first}/{last}/{frames}/{handle}']
+        invalidating.insert(0, f'RangedEnabling/{first}/{last}/{frames}/{handle}')
     return ui.entry(name, 'Image', ui.obj(('version', 2), ('imageType', 'Regular'),
         ('colour', '0'), ('image', image)), rect(box), 'No', 'Hide', 'Always',
-        invalidating=invalidating)
+        invalidating=invalidating or None)
 
 
 def relative(box, parent):
@@ -118,7 +118,8 @@ def main():
         hold = layout['holds'][name]
         for position in hold['positions']:
             children.append(image_part(name+' peak hold '+str(position['index']), hold['image'], position['bounds'],
-                handle=f'Hold/Parameter {parameter}', first=position['index'], last=position['index'], frames=25))
+                handle=f'Hold/Parameter {parameter}', first=position['index'], last=position['index'], frames=25,
+                extra_gates=[f'RangedEnabling/0/999/1001/Parameter {parameter}']))
         # The plugin reserves 1.0 for an actual clipped output sample and caps
         # all other readouts at .999. The fine gate keeps this independent of
         # the 25 normal meter states, whose top bin starts below 0 dBFS.

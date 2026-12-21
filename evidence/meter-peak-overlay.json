@@ -1,0 +1,109 @@
+{
+  "schema": "voxshift-meter-peak-overlay-validation-v1",
+  "base_commit": "6a6d4a7370883a912fc1546462f9f12db72fad83",
+  "problem": "White peak marker rendered through sparse transparent differences in the later red clip overlay. The prior top hold position crossed the outer cap and the right marker extended into the bezel.",
+  "correction": "Suppress only the active clipping channel peak marker with complementary native/browser gates; center each nonclipped marker within measured painted cell faces.",
+  "native_hold_gate": "RangedEnabling/0/999/1001/Parameter8 or9, combined with each existing Hold/Parameter index gate.",
+  "marker_geometry": {
+    "source_face_intervals": {
+      "left": [
+        1510,
+        1532
+      ],
+      "right": [
+        1689,
+        1711
+      ]
+    },
+    "native_top_rects": {
+      "meter-left": [
+        1090,
+        219,
+        15,
+        3
+      ],
+      "meter-right": [
+        1219,
+        219,
+        16,
+        3
+      ]
+    },
+    "nonzero_states": 24,
+    "physical_rows": 23,
+    "shared_middle_states": [
+      12,
+      13
+    ],
+    "rgba": [
+      220,
+      255,
+      250,
+      230
+    ],
+    "height_pixels": 3
+  },
+  "verification": {
+    "skin_suite": {
+      "run": 27,
+      "passed": 26,
+      "skipped": 1,
+      "skip_reason": "Historical pre-concept native binary unavailable"
+    },
+    "image_artifact_tests": 13,
+    "final_composite_cases": "Both channels, hold23/24, normallevel.999/clip1: clipped scene equals normal+red exactly with no peak leakage; nonclipped scene equals normal+white peak exactly.",
+    "before_top_hold24_white_pixels": {
+      "left": 11,
+      "right": 14
+    },
+    "after_clip_peak_leak_pixels": 0,
+    "unchanged_materials": {
+      "meter-left": {
+        "level_frames_exact": 25,
+        "clip_image_and_bounds_exact": true,
+        "frame_sequence_sha256": "4faf77a2e9128427d9f8672299665c530c43f963df1541d1750214a3dac349c4"
+      },
+      "meter-right": {
+        "level_frames_exact": 25,
+        "clip_image_and_bounds_exact": true,
+        "frame_sequence_sha256": "905d4937c330b45c2c6d0a298e04e13dbda17066937af8a432f8eb9b01b51263"
+      }
+    },
+    "unchanged_audio_source_hashes": {
+      "plugins/VoxShift/src/VoxShift.cpp": "127c4d0e171cb926e00d775ea5357ca6de724ae4647b5e9b851f92a61d7ae8e4",
+      "plugins/VoxShift/src/VoiceEngine.h": "a0b4346ac51a76ed2d178a62a43380c0cbc58b129b72927d785e5a90eac04029"
+    },
+    "browser": {
+      "status": "passed",
+      "checks": 9,
+      "report_sha256": "b86ee91a52187aa8fdf6896dd8828d49a2447bbb56208b6ca599287c2385914d"
+    },
+    "native_binary_sha256": "e78ac6a81855597e8d3e7845b85be2e30c4d36255aee9c6a6aeabb910d271a23",
+    "new_audio_rendered_for_preview": false,
+    "native_snapshot_source_sha256": "5dfee38d33ab0393c2eaadc8d41d3eed3a246caf5b83837da7738add102c08b4"
+  },
+  "cache": {
+    "images": 616,
+    "rgba_bytes": 5112604,
+    "file_bytes": 1690247,
+    "budgets_met": true,
+    "old_png_bytes": 20544872,
+    "old_rgba_bytes": 52678084
+  },
+  "source_records": {
+    "mpc-skin/scripts/concept_art.py": "ac3a881e26c3b483fd3fee5230c051f0fb1e34f632cc56baff8bc24bddb448cc",
+    "mpc-skin/scripts/generate_skin.py": "b126ed3f4448901581fcb002a11620abd83ae056dd99f952f479d61522409a0c",
+    "mpc-skin/scripts/skin_preview.html": "66cfa722304337f9f05f1008c66720b8b6dc73533d3bdbba19f07f17afa2a2c1",
+    "comparison/check_skin_preview.mjs": "e6135db52fc8d05eb3f134342f193ebc75a22461dcb3fc3f755c117c8e3953ef",
+    "mpc-skin/tests/test_image_cache.py": "35d9c88fc1f98c6de8ed1d031099443cdd907c6c9b8950b61895750148fb0aac"
+  },
+  "preview": {
+    "file": "mpc-skin/previews/meter-peak-correction.png",
+    "sha256": "8cbab442a0abc59c0e327b58a89fcf21c4f2208be96d322fba44717fbbd04171",
+    "scope": "Before/after nearest-neighbor crop of native-state skin previews; not an MPC application screenshot."
+  },
+  "limits": [
+    "Actual MPC rendering/touch and runtime cache overhead remain hardware checks.",
+    "Historical acquisition records are retained; this changes only hold placement and clip/hold precedence."
+  ]
+}
