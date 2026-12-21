@@ -1,0 +1,82 @@
+# F200 continuation state
+
+User requested a NEW100agent formant-parity round after prior PR3 merged.
+Base/main6f6a95aec55118c6c723a499c2202626fcb8fe8f; isolated branchcodex/formant-200
+at/private/tmp/voxshift-formant-200. Main/installedMPC unchanged.
+Interpreter/private/tmp/voxshift-formant-env/bin/python; exact DSP Lab pin unchanged.
+
+Use agents.json/checkpoint.json for ACTUAL launches, completions and nextnumber.
+001finishedgenerator+coordination of004..023. ROOTnow launches3workersatatime.
+Allworker instructions inWORKER.md. IDs004..087 map84Cxxxvariants. C059 already
+captured by003, but NEW059mustactuallylaunch toindependentlyauditexistinganchor.
+Nootherold/resumedagentcountsasnew. Userrequested100newdistinctagents, not100
+simultaneous (4concurrencyslotsincludingroot).
+
+Frozenmodels/private/tmp/voxshift-f200-models/candidates.json; modelgenerator
+SHA46feca28a6a4ded91a5490dcf01c7f3189184b4b7528af1df5193b6c281148e4.
+Frozenadapter comparison/formant200.py
+SHA0502ca5d3e28be691f471a174899b1a203e85f02d7508eb6b6242be681397f19.
+Candidateoutputs/private/tmp/voxshift-f200-candidates/Cxxx/summary.json.
+RootWORKERCLI200000ms timeout; shortertimeoutsKILLcommands. Infunctions.exec,
+useyield1000withinnerexec200000andthenfunctions.wait toresume.
+
+Primaryscore=shiftedfixednaturalmean mixeddB vsB088;lowerbetter. AlloldF100fresh
+validationinputs are nowDEVELOPMENT. Raw,neutral,synthetic,andoriginalcomparator
+remainseparate. Nonanchorimprovingprimarymodelsareeligibleforfinalists. Noresult
+improvementguaranteed. ExactanchorsC058B086/C059B088 arecontrols,notnewprogress.
+
+NEWprivate8inputset sealed by002:6natural2synthetic; one library, singersunverified.
+DO NOT OPEN /private/tmp/voxshift-f200-private-validation/manifest.json or audio
+until<=3source/binaryfinalists andcomparatoridentitiesFROZEN.
+Private manifestSHA297136adda360516fcacd60195075b3713d5ee6a6908f065af144cd1756696e3.
+Adopted validation-protocol.md: bothprimarycomponentmeansmustimprove vsBOTH
+B088+original, no naturalshiftedcasecomponentregression>+1dB. Engineeringcriteria,
+notperceptualthreshold/releaseapproval. Neverrelaxafterdata. Ifnoimprovingmodel,
+retainincumbentandreportnegativeoutcome.
+
+After84outcomes, launch NEW094(harmonic/phase12oldnonzerocasesall84) and095
+(independentselectionprimary/minmax), outoforder. Freeze<=3dedupedfinalists.
+ThenNEW088..093 exact-finalistfunctionalreviews (anchors/neutral;ABI/state;
+stereo;transitions;rateblockresource;levels/tails),096freshlicensedreference+
+original56casesandB088verifiedrerender56,097frozenfinalisteval56each,
+098blindABXprep,099provenance,100independentpromotionreview.
+NormallicensedI/Oonly: neverinspect/unpack/decryptprotectedcode orDRM.
+New reusable infrastructure belongsDSP Lab; useexisting APIs.
+
+Rootprepared comparison/formant200_validation.py +API docs and4syntheticpolicytests
+BEFOREnewprivateaccess. Executionmanifest schema inFORMANT200_API.md; uses
+formant_study.run, twofrozencomparators,56case8input policy, nofit/reselection.
+Rootfull26plugintestsPASS(actualnativeoriginal/minphase/psolabuildsinnewcheckout),
+skinsuite4pass4skip(noassets/previousbuild). Generator84grid/64,764causalchecks/
+5nativeheaders/exactsourceanchorspass. NoDSP Labcoderequiredsofar.
+
+Finishall100actualagents, preservefrozenfreshresults, scalarreports+API/docs/tests;
+noaudio/vendorbinariesinGit. RunDSP Labcheck-no-audio afterstaging. Publish
+isolatedresearchbranch/draftPR; noimplicitmainmerge/MPCdeployment. Priorrequest
+mainmerge/pushwascompletedbeforethisround.
+
+## Final completion
+
+All100NEWdistinctagents completed; registry contains IDs001..100 exactly once.
+All84developmentconfigurations completed42cases each;12nonanchorsimprovedprimary.
+094/095independentselectionsealedC069/C057/C053. All6functionalreviewroles tested
+ALL3exactfinalists.099harnessstrictnessfixes+4newregressiontests were completed
+beforeseal/privateaccess. FrozenrootSHA d60c8e5d379abf5779110258b41ae6b1cb3fd329dc99561ac6d8eb583921f7ef.
+096completedonefresh56reference/originalcampaign+B088verifiedreuse56;097completed
+168frozenfinalistcasesonce, nofailures/retries/tuning/reselection. ReportSHA
+b623b2ff5d0f811c63d2ca8fecac884e1ad8887a3dd51068f3ed21c73daf7885.
+C069/C057freshprimaryvsB088-.176061/-.166229dB,C053+.001550; allfailpredeclared
++1dBindividualnaturalguardvsBOTHcomparators, C053spectralmeanalsoworse. Nonequalifies;
+retainB088RESEARCHincumbent,originalPRODUCTIONdefault. MainDSP/installedMPCunchanged.
+
+All30pluginunittestsPASS(actualnativeoriginal/minphase/psola),skins4pass4skip.
+FourABXsessions48trialseach,576copiesverified,0listenerresponses. Exact-source
+limitforoldoriginalcomparator remains: binarysealedbeforeprivateaccessandhistorical
+identitylinkedprecapture,butexactbuildsourcesnapshotunavailable; strictall-comparator
+source-artifactrequirementNOTfullymet. Noimpliedreproducibilityproof/sonicidentity.
+099/100independentlyverifiedfreshscalarsandrecommendresearch-only.
+
+FinalAPI/resultsdocsFORMANT200_API.md/FORMANT200_RESULTS.md. Scalarreportsarchived;
+largeaudio/vendorbinariesremainlocal. JSONdevelopmentformattingcompactedwithvalues
+preserved;CSVlineendingsnormalizedtoLF. Historicoriginalfilehashesremainindexed.
+Researchpublicationismainremainingdeliveryaction; doNOTsilentlymergetomain/deploy.

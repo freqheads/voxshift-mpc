@@ -235,3 +235,8 @@ The subsequent fixed 72-grain/eight-wet-model investigation is documented in
 [FORMANT100_API.md](FORMANT100_API.md). Its prior recordings are all development
 data, including the historical heldout cases described above. The released
 algorithm remains the default and the MPC installation is unchanged.
+
+The next fixed phase/support/gain investigation is covered in
+[FORMANT200_RESULTS.md](FORMANT200_RESULTS.md) and
+[FORMANT200_API.md](FORMANT200_API.md). All F100 audio became development data;
+new reserved inputs and exact model/validation-code hashes distinguish F200.
