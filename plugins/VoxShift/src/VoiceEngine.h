@@ -40,21 +40,8 @@ constexpr float pi=3.14159265358979323846f;
 constexpr int N=2048,H=256,B=N/2+1;
 inline float bound(float x,float a,float b){return std::max(a,std::min(b,x));}
 inline float wrap(float x){return x-2*pi*std::floor((x+pi)/(2*pi));}
-class FFT {
-    std::array<int,N> rev_{};
-    std::array<std::complex<float>,N/2> roots_{};
-public:
-    FFT(){
-        for(int i=0;i<N;++i){int a=i,r=0;for(int b=0;b<11;++b){r=(r<<1)|(a&1);a>>=1;}rev_[i]=r;}
-        for(int k=0;k<N/2;++k)roots_[k]={std::cos(-2*pi*k/N),std::sin(-2*pi*k/N)};
-    }
-    void run(std::array<std::complex<float>,N>& a,bool inverse=false)const{
-        // Forward twiddles and inverse 1/N normalization retain VoxShift's convention.
-        dsp_lab::runtime::fftBitReverse(a,N,rev_);
-        dsp_lab::runtime::fftButterflies(a,N,roots_,inverse);
-        if(inverse)for(auto& v:a)v*=1.0f/N;
-    }
-};
+// The shared fixed-size plan retains the original combined FFT call boundary.
+using FFT = dsp_lab::runtime::Radix2FFT<N,float>;
 class Tracker {
     std::array<float,512> ring_{};
     std::array<float,256> diff_{};

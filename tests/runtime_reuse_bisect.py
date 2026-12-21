@@ -25,7 +25,8 @@ def main():
     original=(frozen/'VoiceEngine.h').read_text()
     current=(ROOT/'plugins/VoxShift/src/VoiceEngine.h').read_text()
     variants={'current':current}
-    variants['original_fft']=current.replace(section(current,'class FFT {','class Tracker {'),section(original,'class FFT {','class Tracker {'))
+    fft_start='class FFT {' if 'class FFT {' in current else '// The shared fixed-size plan'
+    variants['original_fft']=current.replace(section(current,fft_start,'class Tracker {'),section(original,'class FFT {','class Tracker {'))
     smooth=current
     for line in current.splitlines():
         if 'dsp_lab::runtime::smooth' in line:
