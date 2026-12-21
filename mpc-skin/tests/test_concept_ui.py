@@ -144,6 +144,102 @@ class ConceptPluginTests(unittest.TestCase):
                     self.assertEqual(set(i for i,v in events),{8,9})
                     self.assertTrue(100<=sum(i==8 for i,v in events)<=105)
 
+    def test_clip_requires_an_actual_unity_output_sample_and_keeps_audio_exact(self):
+        below=np.nextafter(np.float32(1),np.float32(0))
+        above=np.nextafter(np.float32(1),np.float32(2))
+        for block in (37,128,511):
+            for amplitude in (np.float32(.95),below,np.float32(1),above,np.float32(-1),np.float32(2)):
+                with self.subTest(block=block,amplitude=float(amplitude)), loaded(block=block) as (effect,d,events,cache):
+                    # Full bypass avoids the existing Output normalization's
+                    # tiny trim roundtrip and keeps exact threshold samples.
+                    d(12,value=0)
+                    effect.contents.setParameter(effect,6,0)
+                    effect.contents.setParameter(effect,7,1)
+                    d(12,value=1)
+                    events.clear()
+                    latency=effect.contents.initialDelay
+                    source=np.zeros((latency+2*1600+32,2),dtype='float32')
+                    source[0]=(amplitude,.25)
+                    actual=process(effect,source,block)
+                    expected=np.zeros_like(source)
+                    expected[latency:]=source[:-latency]
+                    np.testing.assert_array_equal(actual,expected)
+                    left=[value for parameter,value in events if parameter==8]
+                    right=[value for parameter,value in events if parameter==9]
+                    clipped=bool(abs(amplitude)>=1)
+                    self.assertEqual(any(value==1 for value in left),clipped)
+                    self.assertFalse(any(value==1 for value in right))
+                    self.assertTrue(all(value<=float(np.float32(.999)) for value in left if value!=1))
+                    self.assertTrue(all(value<=float(np.float32(.999)) for value in right))
+                    # An isolated clip survives envelope decay until publication,
+                    # then clears at the next publication without a new clip.
+                    self.assertEqual(left[-1]==1,False)
+                    if clipped:
+                        self.assertEqual(sum(value==1 for value in left),1)
+                    self.assertEqual(set(parameter for parameter,value in events),{8,9})
+
+    def test_clip_latches_are_independent_and_publish_at_the_existing_cadence(self):
+        below=np.nextafter(np.float32(1),np.float32(0))
+        for rate in (44100,48000,96000):
+            interval=round(rate/30)
+            for clipped_channel in (0,1):
+                with self.subTest(rate=rate,channel=clipped_channel), loaded(rate=rate,block=128) as (effect,d,events,cache):
+                    # Consume the host adapter's pending initial program-reset
+                    # callback before measuring the publication clock itself.
+                    process(effect,np.zeros((1,2),dtype='float32'))
+                    d(12,value=0)
+                    effect.contents.setParameter(effect,6,0)
+                    effect.contents.setParameter(effect,7,1)
+                    d(12,value=1)
+                    events.clear()
+                    source=np.zeros((effect.contents.initialDelay+2*interval+1,2),dtype='float32')
+                    source[0]=below
+                    source[0,clipped_channel]=1
+                    process(effect,source)
+                    channels=[[value for parameter,value in events if parameter==index] for index in (8,9)]
+                    self.assertTrue(any(value==1 for value in channels[clipped_channel]))
+                    self.assertFalse(any(value==1 for value in channels[1-clipped_channel]))
+                    self.assertEqual(len(channels[0]),len(source)//interval)
+                    self.assertEqual(len(channels[1]),len(source)//interval)
+
+    def test_clip_follows_actual_post_output_gain_and_bypass_samples(self):
+        for gain,bypass in ((-6,0),(6,0),(6,1)):
+            with self.subTest(gain=gain,bypass=bypass), loaded() as (effect,d,events,cache):
+                d(12,value=0)
+                effect.contents.setParameter(effect,6,0)
+                effect.contents.setParameter(effect,0,(gain+24)/36)
+                effect.contents.setParameter(effect,7,bypass)
+                d(12,value=1)
+                events.clear()
+                source=np.zeros((effect.contents.initialDelay+3200+32,2),dtype='float32')
+                source[0]=(1.5,.75)
+                actual=process(effect,source)
+                for channel,parameter in enumerate((8,9)):
+                    expected=bool(np.any(np.abs(actual[:,channel])>=1))
+                    reported=any(value==1 for index,value in events if index==parameter)
+                    self.assertEqual(reported,expected)
+
+    def test_reset_discards_unpublished_clip_latches_on_both_channels(self):
+        with loaded() as (effect,d,events,cache):
+            d(12,value=0)
+            effect.contents.setParameter(effect,6,0)
+            effect.contents.setParameter(effect,7,1)
+            d(12,value=1)
+            events.clear()
+            # Delay the impulse into the middle of a publication interval,
+            # then reset after it reached the output but before its report.
+            source=np.zeros((effect.contents.initialDelay+1,2),dtype='float32')
+            source[0]=(1.25,-1.25)
+            actual=process(effect,source)
+            np.testing.assert_array_equal(actual[-1],source[0])
+            self.assertFalse(any(value==1 for parameter,value in events))
+            d(12,value=0)
+            d(12,value=1)
+            self.assertEqual((cache[8],cache[9]),(0,0))
+            events.clear()
+            process(effect,np.zeros((1600,2),dtype='float32'))
+            self.assertEqual(events,[(8,0.),(9,0.)])
+
     @unittest.skipUnless((ROOT/'.sdk-tools/voxshift-before-concept.dylib').exists(),'Previous Mac build not available')
     def test_audio_matches_previous_actual_plugin_exactly(self):
         source=np.random.default_rng(42).normal(0,.1,(24000,2)).astype('float32')
@@ -215,6 +311,7 @@ class SkinAssetsTests(unittest.TestCase):
         # of being repeated in each film-strip frame. Their pixel reconstruction
         # is checked separately against the original animation references.
         boxes=[box for group in ('readouts','knobs','buttons','meters') for box in layout[group].values()]
+        boxes.extend(layout.get('meter_footprints',{}).values())
         boxes.append(layout['fader'])
         for x,y,w,h in boxes:keep[max(0,y-4):y+h+4,max(0,x-4):x+w+4]=False
         np.testing.assert_array_equal(original[keep],background[keep])

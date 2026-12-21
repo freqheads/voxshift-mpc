@@ -1,0 +1,156 @@
+{
+  "schema": "voxshift-meter-bevel-clip-validation-v1",
+  "base_commit": "2de850f6df44162653a21825f3365f5b04d9186f",
+  "status": "passed_local_native_build_asset_and_browser_checks",
+  "source_records": {
+    "mpc-skin/scripts/concept_art.py": "540a5b79a2c169510af5b5da591b7b02cabd0bb10fb27540c1dd52135ea53fd1",
+    "mpc-skin/scripts/generate_skin.py": "8d14ff22b32a0d62da0e7bae83396e853bfc35e27e907640293d02bc4a1bea50",
+    "mpc-skin/scripts/skin_preview.html": "2755da061dc69cf79a68c796435d6a7404514af026ccb7d647d412ce5e2fa625",
+    "comparison/check_skin_preview.mjs": "fce1b498d6ae8b8e84023d07438345f028518d46dc3ccae574c38951ee22d39d",
+    "mpc-skin/tests/test_image_cache.py": "0ae64ecb52003abc944a8b157bc4abde1089a09d2c5625cddaba4e4d1acce935",
+    "mpc-skin/tests/test_concept_ui.py": "88ccdf5ffdc831d7fd987e6db6f414120e9ee65e28ae026ac95ab9e00f3357cc",
+    "plugins/VoxShift/src/VoxShift.cpp": "127c4d0e171cb926e00d775ea5357ca6de724ae4647b5e9b851f92a61d7ae8e4"
+  },
+  "cache": {
+    "original_png_bytes": 20544872,
+    "original_rgba_bytes": 52678084,
+    "current": {
+      "images": 616,
+      "rgba_bytes": 5112628,
+      "file_bytes": 1690247
+    },
+    "png_reduction_factor": 12.154952501024997,
+    "rgba_reduction_factor": 10.30352374551796,
+    "budgets_met": true,
+    "inventory_sha256": "29540cd4298a4cb4f5d83aff0b0f3349c6b4a1baf17414008c56ea6b2fed8879",
+    "scope": "Calculated unique decoded RGBA pixels, not total MPC RAM or GPU storage."
+  },
+  "bevel_correction": {
+    "source_footprints": {
+      "meter-left": [
+        1493,
+        299,
+        1549,
+        705
+      ],
+      "meter-right": [
+        1671,
+        299,
+        1731,
+        705
+      ]
+    },
+    "off": "Original neutral gray cell/gutter/bevel columns across full footprint; rounded caps preserve source luminance with neutral chroma.",
+    "on": "Original full-width yellow/cyan cells and halos, selected by unchanged24cutoffs/25states.",
+    "regression": "All actual cached unlit portions and static panel halos outside logical meter boxes checked against original neutral donor color bounds."
+  },
+  "clip_contract": {
+    "threshold": "Actual post-engine output abs(sample)>=1 (0dBFS), independently per channel.",
+    "reporting": "Latch events since previous30Hz publication, then clear. Reset clears unpublished events.",
+    "parameters": "Existing8/9 retain level telemetry;1 reservedforclip, otherwise capped.999. All11indices/state retained.",
+    "native_gate": "RangedEnabling/1000/1000/1001/Parameter8 or9; fine gate separates.999from1 and does not reuse coarse25state quantization.",
+    "art": "Top physical cell recolored red using original illuminated source texture and full-width halo; compact difference patch."
+  },
+  "verification": {
+    "native_host": {
+      "passed": 20,
+      "failures": 0
+    },
+    "functional_audio": {
+      "passed": 25,
+      "failures": 0
+    },
+    "main_suite": {
+      "run": 169,
+      "passed": 164,
+      "skipped": 5,
+      "skip_reason": "Optional prior research model binaries unavailable"
+    },
+    "skin_suite": {
+      "run": 26,
+      "passed": 25,
+      "skipped": 1,
+      "skip_reason": "Historical pre-concept native binary unavailable"
+    },
+    "native_clip_cohort": [
+      "Exact below-unity/unity/above-unity/negative/2x samples over37/128/511callbacks with unchanged delayed audio",
+      "Independent stereo latches at44.1/48/96kHz and original notification cadence",
+      "Actual post-output gain and bypass samples determine clipping",
+      "Reset clears pending clipped peaks before publication"
+    ],
+    "artifacts": {
+      "tests": 12,
+      "unchanged_frozen_knob_fader_frames": 309,
+      "exact_arc_states": 260,
+      "exact_corrected_meter_states": 50,
+      "unlit_halo_and_red_overlay_checks": true
+    },
+    "browser": {
+      "passed_checks": 9,
+      "checks": [
+        {
+          "name": "Concept panel and controls load",
+          "status": "passed",
+          "elapsed_ms": 1
+        },
+        {
+          "name": "Image and font assets load",
+          "status": "passed",
+          "elapsed_ms": 6
+        },
+        {
+          "name": "Deep House physical values display",
+          "status": "passed",
+          "elapsed_ms": 1
+        },
+        {
+          "name": "Preset arrows and wrap",
+          "status": "passed",
+          "elapsed_ms": 53
+        },
+        {
+          "name": "Link, Bypass and mode buttons",
+          "status": "passed",
+          "elapsed_ms": 99
+        },
+        {
+          "name": "One click opens the preset menu and every preset loads",
+          "status": "passed",
+          "elapsed_ms": 243
+        },
+        {
+          "name": "Dragging the native-sized dial changes pitch",
+          "status": "passed",
+          "elapsed_ms": 138
+        },
+        {
+          "name": "Captured stereo meter motion",
+          "status": "passed",
+          "elapsed_ms": 173
+        },
+        {
+          "name": "Clip lamps distinguish near-unity levels independently",
+          "status": "passed",
+          "elapsed_ms": 3
+        }
+      ],
+      "report_sha256": "40cf9b5a3d5142b5e8fd5579e41c9bc5f002ed72ae34af17b472ae13c476e8a3"
+    }
+  },
+  "native_preview": {
+    "plugin_sha256": "e78ac6a81855597e8d3e7845b85be2e30c4d36255aee9c6a6aeabb910d271a23",
+    "normal_png_sha256": "adb125b8d277f18629221c0303b7dedcb7ab73a258c411495f387fa8d824c52a",
+    "clip_png_sha256": "cab0d23afe3cc7d9f4a486fcde00e9e3eb7067c40f6c505dd936d84cd35979e6",
+    "clip_snapshot_sha256": "85b282a8ab39839220dde986a021b7e80176dcda24ae028adde5102c737d6c7b",
+    "clip_example_actual_output_peaks": [
+      1.25,
+      0.9900000095367432
+    ],
+    "origin": "Actual native telemetry rendered through the generated skin; no MPC application or hardware screenshot claim."
+  },
+  "limits": [
+    "No device install, hardware GPU/CPU/touch or listening acceptance.",
+    "Current gate and event cadence verified in native telemetry and browser/native asset models; actual MPC rendering remains a hardware check."
+  ],
+  "historical_evidence": "Earlier ui-image-cache.json and ui-main-integration.json remain acquisition-time records. This record supersedes their current-artwork and meter-telemetry descriptions only."
+}

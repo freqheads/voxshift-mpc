@@ -33,6 +33,10 @@ BUTTONS = {'link': (410, 359, 513, 495), 'bypass': (53, 779, 288, 858),
            'transpose': (349, 622, 699, 727), 'quantize': (699, 622, 1053, 727),
            'robot': (1053, 622, 1406, 727)}
 METERS = {'meter-left': (1504, 299, 1540, 705), 'meter-right': (1676, 299, 1713, 705)}
+# Include the concept's painted glow plus a three-source-pixel fitting guard.
+# These artwork footprints do not change the logical meter or hold geometry.
+METER_FOOTPRINTS = {'meter-left': (1493, 299, 1549, 705),
+                    'meter-right': (1671, 299, 1731, 705)}
 FADER = (1564, 297, 1657, 707)
 BASELINE_RGBA_BYTES = 52_678_084
 MAX_RGBA_BYTES = BASELINE_RGBA_BYTES // 10
@@ -220,53 +224,90 @@ def button_images(source, name, box):
 
 
 def meter_materials(source, box):
-    """Recover clean OFF cells and the concept's cyan/yellow ON material.
+    """Return full-footprint OFF and ON material for a logical meter box.
 
     Source-pixel cell bands retain the illustration's actual spacing. The
-    second unlit gray cell and its gutter supply the whole OFF bay, avoiding
-    the irregular near-black silhouettes created by darkening a glow mask.
-    Only the inner bay is changed: outer bezel/track pixels remain original.
+    second unlit gray cell and its gutter supply the complete OFF footprint,
+    including the side bevel and the halo beyond the logical control. Rounded
+    top/bottom caps keep their original luminance geometry without fixed glow.
+    ON material retains the original full-width colored bevel and halo.
     The painted white cell is replaced with the adjacent cyan cell so only the
     independent live hold marker can draw a white peak indication.
     """
-    original = source.crop(box).convert('RGBA')
-    if box == METERS['meter-left']:
-        left, right = 3, 33
-    elif box == METERS['meter-right']:
-        left, right = 10, 37
-    else:
+    name = next((name for name, logical in METERS.items() if logical == box), None)
+    if name is None:
         raise ValueError('Unknown concept meter geometry')
+    original = source.crop(METER_FOOTPRINTS[name]).convert('RGBA')
     # Measured gutter boundaries in the unchanged 406-pixel source strip.
     # There are 23 painted cells; animation still has its original 24 steps.
     edges = (4, 20, 37, 53, 70, 88, 106, 124, 142, 158, 174, 192,
              209, 227, 244, 262, 280, 298, 314, 332, 349, 366, 384, 402)
     off = original.copy()
-    gray = original.crop((left, 20, right, 37))
+    gray = original.crop((0, 20, original.width, 37))
     for top, bottom in zip(edges, edges[1:]):
-        cell = gray.resize((right-left, bottom-top), Image.Resampling.LANCZOS)
-        off.paste(cell, (left, top))
+        cell = gray.resize((original.width, bottom-top), Image.Resampling.LANCZOS)
+        off.paste(cell, (0, top))
+    # Preserve the rounded cap outlines and shading. Their original cyan/warm
+    # casts belong to painted illumination, so they must not remain always on.
+    dark = np.asarray(off).copy()
+    for top, bottom in ((0, edges[0]), (edges[-1], off.height)):
+        cap = dark[top:bottom, :, :3]
+        luma = np.rint(cap @ np.array((.2126, .7152, .0722))).astype('uint8')
+        dark[top:bottom, :, :3] = luma[:, :, None]
+    off = Image.fromarray(dark)
     on = original.copy()
     # At full scale the formerly gray upper cells must illuminate as well.
     # Reuse the original yellow cell, including its bevel/gutter, rather than
     # tinting the gray artwork. The two existing yellow cells remain intact.
-    yellow = original.crop((left, 88, right, 106))
+    yellow = original.crop((0, 88, original.width, 106))
     for top, bottom in zip(edges[:4], edges[1:5]):
-        cell = yellow.resize((right-left, bottom-top), Image.Resampling.LANCZOS)
-        on.paste(cell, (left, top))
-    cyan = original.crop((left, 124, right, 142))
-    on.paste(cyan, (left, 106))
+        cell = yellow.resize((original.width, bottom-top), Image.Resampling.LANCZOS)
+        on.paste(cell, (0, top))
+    cyan = original.crop((0, 124, original.width, 142))
+    on.paste(cyan, (0, 106))
     return off, on
 
 
 def meter_frames(source, box):
-    """Yield 25 live states with clean gray OFF cells and original lit cells."""
+    """Yield 25 full-footprint states with the original source-height cutoff."""
+    name = next((name for name, logical in METERS.items() if logical == box), None)
+    if name is None:
+        raise ValueError('Unknown concept meter geometry')
     off, on = meter_materials(source, box)
     dark, raw = np.asarray(off), np.asarray(on)
     for step in range(25):
         data = dark.copy()
         cutoff = round(off.height*(1-step/24))
         data[cutoff:] = raw[cutoff:]
-        yield fit(Image.fromarray(data), box)
+        yield fit(Image.fromarray(data), METER_FOOTPRINTS[name])
+
+
+def meter_clip_image(source, name):
+    """Return a red top-cell difference patch and footprint-local bounds.
+
+    Preserve the original illuminated cell's bevel and alpha, changing only
+    its yellow hue for the requested clip indication. Fit before differencing
+    so resampling at the edge matches the normal meter artwork exactly.
+    """
+    off, on = meter_materials(source, METERS[name])
+    pixels = np.asarray(on).copy()
+    rgb = pixels[:20, :, :3].astype('int16')
+    warm = np.minimum(rgb[:, :, 0], rgb[:, :, 1]) > rgb[:, :, 2]
+    red = rgb.copy()
+    red[:, :, 0] = np.maximum(rgb[:, :, 0], rgb[:, :, 1])
+    red[:, :, 1] = np.rint(rgb[:, :, 2] + .1*(rgb[:, :, 1]-rgb[:, :, 2])).astype('int16')
+    pixels[:20, :, :3][warm] = red[warm].clip(0, 255).astype('uint8')
+    normal = fit(on, METER_FOOTPRINTS[name])
+    colored = fit(Image.fromarray(pixels), METER_FOOTPRINTS[name])
+    before, after = np.asarray(normal), np.asarray(colored)
+    changed = np.any(before != after, axis=2)
+    yy, xx = np.where(changed)
+    left, top, right, bottom = int(xx.min()), int(yy.min()), int(xx.max()+1), int(yy.max()+1)
+    patch = after[top:bottom, left:right].copy()
+    patch[~changed[top:bottom, left:right]] = 0
+    for image in (off, on, normal, colored):
+        image.close()
+    return Image.fromarray(patch), [left, top, right-left, bottom-top]
 
 
 def _fader_source_parts(source):
@@ -323,7 +364,7 @@ def build():
     background = background.resize(SIZE, Image.Resampling.LANCZOS)
     layout = {'size': SIZE, 'frames': FRAMES, 'fader_frames': FADER_FRAMES, 'knobs': {}, 'readouts': {}, 'buttons': {}, 'meters': {},
               'fader': bounds(FADER), 'source_sha256': hashlib.sha256(SOURCE.read_bytes()).hexdigest(),
-              'layers': {}, 'pointers': {}, 'button_lights': {}, 'holds': {}}
+              'layers': {}, 'pointers': {}, 'button_lights': {}, 'holds': {}, 'meter_footprints': {}, 'clips': {}}
     bitmaps, names = {}, {}
 
     def save_bitmap(image, preferred=None):
@@ -423,7 +464,13 @@ def build():
     for name, box in METERS.items():
         rect = bounds(box)
         layout['meters'][name] = rect
-        factor(name, list(meter_frames(source, box)), 0, rect, 50_000)
+        footprint = bounds(METER_FOOTPRINTS[name])
+        layout['meter_footprints'][name] = footprint
+        factor(name, list(meter_frames(source, box)), 0, footprint, 50_000)
+        clip, clip_box = meter_clip_image(source, name)
+        layout['clips'][name] = {'image': save_bitmap(clip),
+            'bounds': [footprint[0]+clip_box[0], footprint[1]+clip_box[1], clip_box[2], clip_box[3]]}
+        clip.close()
         x, y, w, h = rect
         marker = Image.new('RGBA', (w-10, 3), (220, 255, 250, 230))
         layout['holds'][name] = {'image': save_bitmap(marker), 'positions': [

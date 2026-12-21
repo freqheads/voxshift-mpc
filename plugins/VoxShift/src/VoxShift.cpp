@@ -6,10 +6,15 @@ class VoxShift:public mpc::Plugin {
     enum{Output,Pitch,Formant,Link,Mode,Drive,Mix,Bypass,MeterL,MeterR,Preset};vox::Engine engine_;
     std::atomic<bool> syncingPreset_{false};
     float meterL_=0, meterR_=0, meterRelease_=0;
+    bool meterClipL_=false, meterClipR_=false;
     int meterClock_=0, meterInterval_=1600;
     void publishMeters(){
-        auto level=[](float x){return x<=.001f?0.f:vox::bound((20*std::log10(x)+60)/60,0,1);};
-        set(MeterL,level(meterL_));set(MeterR,level(meterR_));
+        // Reserve 1 for an actual >=unity sample since the last publication.
+        // The .999 nonclip cap keeps the native 1001-step clip gate distinct
+        // even when log conversion rounds a just-below-unity peak upward.
+        auto level=[](float x){return x<=.001f?0.f:vox::bound((20*std::log10(x)+60)/60,0,.999f);};
+        set(MeterL,meterClipL_?1.f:level(meterL_));set(MeterR,meterClipR_?1.f:level(meterR_));
+        meterClipL_=meterClipR_=false;
         notifyHostParameterChanged(MeterL);notifyHostParameterChanged(MeterR);
     }
     vox::Controls controls()const{
@@ -47,7 +52,7 @@ public:
         engine_.prepare(float(sr));meterRelease_=std::exp(-1.f/(.25f*float(sr)));
         meterInterval_=std::max(1,int(std::lround(sr/30)));reset();
     }
-    void reset()override{engine_.reset(controls());meterL_=meterR_=0;meterClock_=0;publishMeters();}
+    void reset()override{engine_.reset(controls());meterL_=meterR_=0;meterClipL_=meterClipR_=false;meterClock_=0;publishMeters();}
     void parameterChanged(int index,float value)override{
         if(index==Preset&&!syncingPreset_.load(std::memory_order_relaxed)&&!isRestoringState()){
             setProgram(int(std::lround(value)));
@@ -86,6 +91,8 @@ public:
             if(ctx.numOutputs>1&&ctx.outputs[1])ctx.outputs[1][i]=b;
             meterL_=std::max(std::fabs(a),meterL_*meterRelease_);
             meterR_=std::max(std::fabs(b),meterR_*meterRelease_);
+            meterClipL_=meterClipL_||std::fabs(a)>=1.f;
+            meterClipR_=meterClipR_||std::fabs(b)>=1.f;
             if(++meterClock_>=meterInterval_){meterClock_=0;publishMeters();}
         }
     }

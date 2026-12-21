@@ -86,12 +86,26 @@ types, errors, ownership and reconstruction examples.
 VoxShift supplies concept extraction, occlusion policy, image naming/cross-control
 aliases, native component bindings and acceptance limits. Its static panel,
 native continuous pointers/fader, 65-state arcs and 25-state meters reduce PNG
-data from 20,544,872 to 1,661,983 bytes, and unique decoded RGBA pixels from
-52,678,084 to 5,038,808 bytes. The latter is a computed bitmap sum, not a total
-MPC RAM measurement. The original negative meter-mask artifact is intentionally
-corrected using source gray/yellow/cyan segment material. Details, inventory and
-validation are in [CONCEPT_SKIN.md](CONCEPT_SKIN.md) and
-[the image-cache record](../evidence/ui-image-cache.json).
+data from 20,544,872 to 1,690,247 bytes, and unique decoded RGBA pixels from
+52,678,084 to 5,112,628 bytes. Both retain more than a 10× reduction. The latter
+is a computed bitmap sum, not a total MPC RAM measurement. Wider live meter
+footprints replace fixed yellow/red/cyan halos, including bevel corners, with
+an OFF shell recovered from original neutral gray material. Original lit bevels
+and halos appear only with their active cells. This artwork policy, the expanded
+footprint metadata and logical hold geometry belong to VoxShift; DSP Lab's
+factorer continues to reconstruct the supplied frames exactly.
+
+VoxShift also owns clip reporting: each channel latches actual post-output
+`|sample| >= 1` events until the existing 30 Hz publication. Meter value `1`
+selects a separate top-cell red overlay through native gate `1000..1000/1001`;
+non-clipping values stop at `.999` (about 0.06 dB of display headroom). The next
+publication clears red without a new event, and reset clears pending events.
+The 25 level states, release and hold remain, with no new parameter, saved-state
+field or audio change. Details and current validation are in
+[CONCEPT_SKIN.md](CONCEPT_SKIN.md) and
+[the meter bevel and clip record](../evidence/meter-bevel-clip.json). The earlier
+[image-cache record](../evidence/ui-image-cache.json) retains its historical
+export and hashes.
 
 For UI-only work, `preview_concept.py --reuse-snapshots REPORT
 --snapshots-sha256 SHA256` reuses all four retained native contexts. Both options

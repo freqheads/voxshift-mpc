@@ -7,7 +7,7 @@ patches reproduce the arc and meter states. The logo, brushed panel, chrome
 border, labels, button faces and preset strip retain the source artwork.
 
 The 1774 × 887 concept is fitted to the MPC's 1280 × 628 tab area. Static pixels
-outside the live-control and cleared numeric regions retain the fitted source.
+outside the live artwork footprints and cleared numeric regions retain the fitted source.
 Numeric readouts use the MPC's built-in Roboto font and actual plugin display
 values. Pointer positions and bipolar arcs follow the real parameter ranges;
 they do not reproduce the static illustration's inconsistent pointer/value poses.
@@ -29,7 +29,8 @@ they do not reproduce the static illustration's inconsistent pointer/value poses
   `TrackAndThumb` widget over a static recovered rail, plus the live dB readout.
 - Stereo output meters: independent post-mix/output levels, 30 Hz host
   notifications, 250 ms release, -60..0 dB display range and held peak markers.
-  Silent audio releases both meters to zero.
+  Silent audio releases both meters to zero. The top cell turns red only when
+  that channel has an actual post-output sample with absolute value at least 1.
 - Preset strip: live name, previous/next arrows with wrap through all seven
   programs, and a menu on a single press of the name. The arrows have full-face
   touch targets. Preset edits survive project save/reload.
@@ -102,10 +103,10 @@ into the package. No image service or downloaded assets are needed to rebuild.
 | Export | PNG file bytes | Decoded RGBA pixel bytes |
 | --- | ---: | ---: |
 | Previous filmstrip export | 20,544,872 | 52,678,084 |
-| Current reuse export | 1,661,983 | 5,038,808 |
+| Current reuse export | 1,690,247 | 5,112,628 |
 
-The current export uses about 1.66 MB of PNG files and 4.81 MiB of RGBA pixels:
-12.4× less file data and 10.5× less decoded pixel storage. The decoded figure
+The current export uses about 1.69 MB of PNG files and 4.88 MiB of RGBA pixels:
+12.2× less file data and 10.3× less decoded pixel storage. The decoded figure
 is the sum of `width × height × 4` for each unique PNG, rather than a measurement
 of total MPC process RAM. Image objects, renderer/GPU copies and other runtime
 allocations are outside that calculation. `skins/image-cache.json` records
@@ -140,17 +141,39 @@ available for validation; the production exporter creates no complete atlases.
 
 The earlier exporter darkened a color/glow mask to make unlit cells. Its
 irregular mask left near-black negative contours around yellow and white cells.
-The current OFF material repeats an original unlit gray cell and its gutter;
-the outer bezel, painted cell spacing and 24-step level geometry remain intact.
+The current OFF material repeats an original unlit gray cell and its gutter
+across each complete meter footprint, including the bevel and the surrounding
+painted halo. This removes fixed yellow, red and cyan casts at empty cells and
+bezel corners. Rounded end caps retain their original shading with neutral
+color. Wider live footprints preserve the original colored bevel and halo only
+where cells are on; the painted cell spacing and 24-step level geometry remain.
 At full scale, the four originally gray upper cells reuse the original yellow
 material alongside the two existing yellow cells. The fixed white concept cell
 uses neighboring cyan material, leaving the separate live hold marker as the
 white peak indication.
 
+`METER_FOOTPRINTS` records the expanded source rectangles.
+`meter_materials(source, logical_box)` accepts the original `METERS` rectangle
+and returns full-footprint source-size OFF/ON RGBA images;
+`meter_frames(source, logical_box)` yields 25 fitted full-footprint frames with
+the original source-height cutoffs. Generated `meter_footprints` layout bounds
+describe those layers. The logical `meters` bounds and hold positions retain
+their existing geometry. DSP Lab factors these complete frames and bakes the
+neutral OFF shell into the static panel.
+
+Clipping uses a separate small red overlay on the top cell, not the last of the
+25 level states. Each channel latches any actual post-output `|sample| >= 1`
+event until the next existing 30 Hz notification. That publication uses meter
+value `1`; non-clipping levels are capped at `.999`, reserving about 0.06 dB of
+display headroom. The native overlay gate is frame `1000..1000` of `1001`, so the
+ordinary last level bin cannot turn the cell red early. The latch clears after
+publication, the following publication clears red if no new event occurred,
+and reset discards pending events. Normal meter release and peak hold continue.
+
 This requested correction intentionally changes the two old meter strips'
 50 reference states. Knob and fader reference raster generation is retained.
-It is a material/compositing correction, with the same meter parameter bindings,
-level range, release and hold behavior.
+The change reuses the existing 11 parameters and saved-state layout and leaves
+audio samples unchanged; only meter artwork and clip reporting change.
 
 Top Q-Link row: Pitch, Formant, Drive, Mix. Next row: Output, Link, Mode, Bypass.
 The next bank includes Preset. The concept is a freeform panel; Q-Link bank
@@ -175,15 +198,22 @@ its signal evidence is described in [PARAMETER100_RESULTS.md](PARAMETER100_RESUL
 
 ## Verification and historical evidence
 
-Current image checks cover source materials, cached-frame reconstruction,
-native component bindings, budgets and the full-scale meter endpoint. The local
-skin suite runs 20 tests: 19 pass and one unavailable historical-binary check
-skips. The main suite runs 169: 164 pass and five optional older research-model
-checks skip. The final real-Chrome preview run passes eight checks through
-DSP Lab. [The image-cache record](../evidence/ui-image-cache.json) binds this
-validation and its source/runtime cohort. These checks do not establish total
-MPC RAM usage, hardware appearance or touch behavior. Earlier verification
-hashes describe their older export.
+The local skin suite runs 26 tests: 25 pass and one historical-binary check
+skips. The main suite runs 169: 164 pass and five optional research-model checks
+skip. Nine real-Chrome checks, 20 native host checks and 25 functional audio
+checks pass.
+
+Current image checks cover source materials, neutral unlit bevels and halos,
+cached-frame reconstruction, native component bindings, budgets and the
+full-scale meter endpoint. Clip checks cover per-channel threshold events,
+publication and reset behavior, post-output gain/bypass, the independent native
+overlay gate and unchanged audio. The
+[meter bevel and clip record](../evidence/meter-bevel-clip.json) records the final
+validation and its source/runtime cohort. The earlier
+[image-cache record](../evidence/ui-image-cache.json) remains evidence for its
+preceding export. These checks do not establish total MPC RAM usage, hardware
+appearance or touch behavior. Earlier verification hashes describe their older
+export.
 
 The initial 0.2.0 integration recorded 20 native host checks, 25 functional audio
 checks, 14 integration/asset tests and seven preview checks. Four own-native

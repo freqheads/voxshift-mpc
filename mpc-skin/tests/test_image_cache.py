@@ -127,8 +127,12 @@ class ImageCacheTests(unittest.TestCase):
         pixels = np.asarray(image)
         self.assertTrue(np.all(pixels[pixels[:, :, 3] == 0] == 0), message)
 
+    def layer_bounds(self, name):
+        return (self.layout['knobs'][name] if name in self.layout['knobs']
+                else self.layout['meter_footprints'][name])
+
     def reconstruct(self, name, index):
-        box = self.layout['knobs'].get(name, self.layout['meters'].get(name))
+        box = self.layer_bounds(name)
         canvas = self.panel.crop(image_rect(box))
         for patch in self.layout['layers'][name]['patches']:
             if patch['first'] <= index <= patch['last']:
@@ -234,7 +238,7 @@ class ImageCacheTests(unittest.TestCase):
                     self.assertTrue(np.all((alpha == 0) | (alpha == 255)))
                     self.assertTrue(np.any(alpha))
                     self.assertTransparentPixelsAreEmpty(image, patch['image'])
-                    box = self.layout['knobs'].get(name, self.layout['meters'].get(name))
+                    box = self.layer_bounds(name)
                     self.assertEqual(intersection(box, patch['bounds']), patch['bounds'])
 
     def test_all_arc_and_meter_states_reconstruct_exact_visible_pixels(self):
@@ -248,7 +252,7 @@ class ImageCacheTests(unittest.TestCase):
                 bounds = self.layout['knobs'][name]
             else:
                 frames = list(art.meter_frames(self.source, art.METERS[name]))
-                bounds = self.layout['meters'][name]
+                bounds = self.layout['meter_footprints'][name]
             visible = np.ones((bounds[3], bounds[2]), dtype=bool)
             expected_occlusions = [rect for button in art.BUTTONS.values()
                                    if (rect := intersection(bounds, list(art.bounds(button))))]
@@ -271,25 +275,22 @@ class ImageCacheTests(unittest.TestCase):
         # source, independently of the animation factorer's output.
         for name, box in art.METERS.items():
             with self.subTest(meter=name):
-                original = self.source.crop(box)
+                footprint = art.METER_FOOTPRINTS[name]
+                original = self.source.crop(footprint)
                 off, on = art.meter_materials(self.source, box)
-                left, right = (3, 33) if name == 'meter-left' else (10, 37)
                 try:
                     raw, dark, lit = map(np.asarray, (original, off, on))
-                    outside_bay = np.ones(raw.shape[:2], dtype=bool)
-                    outside_bay[4:402, left:right] = False
-                    np.testing.assert_array_equal(dark[outside_bay], raw[outside_bay],
-                                                  err_msg=name + ' original bezel')
-                    np.testing.assert_array_equal(dark[20:37, left:right], raw[20:37, left:right],
+                    self.assertEqual(self.layout['meter_footprints'][name], list(art.bounds(footprint)))
+                    np.testing.assert_array_equal(dark[20:37], raw[20:37],
                                                   err_msg=name + ' original gray cell')
 
-                    gray = original.crop((left, 20, right, 37))
+                    gray = original.crop((0, 20, original.width, 37))
                     try:
                         for top, bottom in ((4, 20), (88, 106), (106, 124), (124, 142)):
-                            expected = gray.resize((right-left, bottom-top), Image.Resampling.LANCZOS)
+                            expected = gray.resize((original.width, bottom-top), Image.Resampling.LANCZOS)
                             try:
-                                self.assertPixelsEqual(off.crop((left, top, right, bottom)), expected,
-                                                       f'{name} clean OFF cell at {top}')
+                                self.assertPixelsEqual(off.crop((0, top, original.width, bottom)), expected,
+                                                       f'{name} clean full-shell OFF material at {top}')
                             finally:
                                 expected.close()
                     finally:
@@ -299,25 +300,32 @@ class ImageCacheTests(unittest.TestCase):
                     # yellow material, preserving the two painted yellow
                     # cells and all other existing lit cells and gaps.
                     unchanged = np.ones(raw.shape[:2], dtype=bool)
-                    unchanged[4:70, left:right] = False
-                    unchanged[106:124, left:right] = False
+                    unchanged[4:70] = False
+                    unchanged[106:124] = False
                     np.testing.assert_array_equal(lit[unchanged], raw[unchanged],
                                                   err_msg=name + ' original ON material')
-                    yellow = original.crop((left, 88, right, 106))
+                    yellow = original.crop((0, 88, original.width, 106))
                     try:
                         for top, bottom in ((4, 20), (20, 37), (37, 53), (53, 70)):
-                            expected = yellow.resize((right-left, bottom-top), Image.Resampling.LANCZOS)
+                            expected = yellow.resize((original.width, bottom-top), Image.Resampling.LANCZOS)
                             try:
-                                self.assertPixelsEqual(on.crop((left, top, right, bottom)), expected,
+                                self.assertPixelsEqual(on.crop((0, top, original.width, bottom)), expected,
                                                        f'{name} original yellow ON cell at {top}')
                             finally:
                                 expected.close()
                     finally:
                         yellow.close()
-                    np.testing.assert_array_equal(lit[106:124, left:right], raw[124:142, left:right],
+                    np.testing.assert_array_equal(lit[106:124], raw[124:142],
                                                   err_msg=name + ' original adjacent cyan cell')
-                    self.assertPixelsEqual(self.reconstruct(name, 0), art.fit(off, box), name + ' cached OFF')
-                    self.assertPixelsEqual(self.reconstruct(name, 24), art.fit(on, box), name + ' cached ON')
+                    for top, bottom in ((0, 4), (402, 406)):
+                        cap = dark[top:bottom, :, :3]
+                        self.assertTrue(np.all(np.ptp(cap.astype(int), axis=2) == 0),
+                                        name + ' OFF cap retains a colored glow')
+                        expected_luma = np.rint(raw[top:bottom, :, :3] @ np.array((.2126, .7152, .0722)))
+                        np.testing.assert_array_equal(cap[:, :, 0], expected_luma,
+                                                      err_msg=name + ' original cap luminance geometry')
+                    self.assertPixelsEqual(self.reconstruct(name, 0), art.fit(off, footprint), name + ' cached OFF')
+                    self.assertPixelsEqual(self.reconstruct(name, 24), art.fit(on, footprint), name + ' cached ON')
                 finally:
                     original.close()
                     off.close()
@@ -329,12 +337,13 @@ class ImageCacheTests(unittest.TestCase):
         centers = (12, 28, 45, 61, 79, 97, 115, 133, 150, 166, 183, 200,
                    218, 235, 253, 271, 289, 306, 323, 340, 357, 375, 393)
         for name, box in art.METERS.items():
-            original = self.source.crop(box)
+            footprint = art.METER_FOOTPRINTS[name]
+            original = self.source.crop(footprint)
             empty, full = self.reconstruct(name, 0), self.reconstruct(name, 24)
             try:
                 source = np.asarray(original).astype(float)
                 left, right = (3, 33) if name == 'meter-left' else (10, 37)
-                source_x = (left + right) // 2
+                source_x = (left + right) // 2 + box[0] - footprint[0]
 
                 def sample(pixels, x, y):
                     return pixels[y-1:y+2, x-1:x+2, :3].mean(axis=(0, 1))
@@ -363,6 +372,117 @@ class ImageCacheTests(unittest.TestCase):
                 original.close()
                 empty.close()
                 full.close()
+
+    def test_meter_shells_and_static_panel_halos_are_neutral_while_unlit(self):
+        # Fixed acquisition coordinates include the observed side halos and
+        # the fitting guard. Shrinking the declared control must not hide a
+        # static colored imprint from this check.
+        footprints = {'meter-left': (1493, 299, 1549, 705),
+                      'meter-right': (1671, 299, 1731, 705)}
+
+        def color_scores(pixels):
+            rgb = np.asarray(pixels).astype(int)[:, :, :3]
+            red, green, blue = rgb[:, :, 0], rgb[:, :, 1], rgb[:, :, 2]
+            return {'yellow': np.minimum(red-blue, green-blue),
+                    'cyan': np.minimum(green-red, blue-red),
+                    'red': np.minimum(red-green, red-blue)}
+
+        for name, footprint in footprints.items():
+            self.assertEqual(art.METER_FOOTPRINTS[name], footprint)
+            bounds = self.layout['meter_footprints'][name]
+            self.assertEqual(bounds, list(art.bounds(footprint)))
+            # The untouched upper gray cell supplies an independent neutral
+            # color envelope, including its full bezel and surrounding panel.
+            gray = self.source.crop((footprint[0], 319, footprint[2], 336))
+            try:
+                limits = {color: int(score.max()) + 2 for color, score in color_scores(gray).items()}
+            finally:
+                gray.close()
+
+            def assert_neutral(image, mask, message):
+                for color, score in color_scores(image).items():
+                    if np.any(mask):
+                        self.assertLessEqual(int(score[mask].max()), limits[color],
+                                             f'{message}: fixed {color} glow in an unlit shell')
+
+            static = self.panel.crop(image_rect(bounds))
+            try:
+                outside_control = np.ones((bounds[3], bounds[2]), dtype=bool)
+                x, y, width, height = self.layout['meters'][name]
+                outside_control[y-bounds[1]:y-bounds[1]+height,
+                                x-bounds[0]:x-bounds[0]+width] = False
+                self.assertTrue(np.any(outside_control))
+                assert_neutral(static, outside_control, name + ' baked panel outside logical meter')
+            finally:
+                static.close()
+
+            for index in range(25):
+                # Three native pixels exclude the LANCZOS transition into a
+                # genuinely lit row; zero is checked over the entire shell.
+                cutoff = round(406 * (1-index/24))
+                unlit_rows = bounds[3] if index == 0 else max(0, int(cutoff*bounds[3]/406)-3)
+                mask = np.zeros((bounds[3], bounds[2]), dtype=bool)
+                mask[:unlit_rows] = True
+                actual = self.reconstruct(name, index)
+                try:
+                    with self.subTest(meter=name, level=index):
+                        assert_neutral(actual, mask, name + f' level {index}/24')
+                finally:
+                    actual.close()
+
+    def test_clip_lights_are_separate_red_top_cells_with_channel_specific_native_gates(self):
+        self.assertEqual(set(self.layout['clips']), set(art.METERS))
+        centers = (12, 28, 45, 61, 79, 97, 115, 133, 150, 166, 183, 200,
+                   218, 235, 253, 271, 289, 306, 323, 340, 357, 375, 393)
+        for name, clip in self.layout['clips'].items():
+            with self.subTest(meter=name):
+                image = self.images[clip['image']]
+                self.assertEqual(image.size, tuple(clip['bounds'][2:]))
+                self.assertTransparentPixelsAreEmpty(image, name + ' clip')
+                self.assertTrue(np.any(np.asarray(image)[:, :, 3]))
+                bounds = self.layout['meter_footprints'][name]
+                self.assertEqual(intersection(bounds, clip['bounds']), clip['bounds'])
+                self.assertLessEqual(clip['bounds'][1] + clip['bounds'][3],
+                                     bounds[1] + int(np.ceil(20*bounds[3]/406)) + 3)
+                controls = [entry for entry in self.scene if entry['name'] == name + ' clip']
+                self.assertEqual(len(controls), 1)
+                control = controls[0]
+                self.assertEqual(control['type'], 'Image')
+                self.assertEqual(control['data']['imageType'], 'Regular')
+                self.assertEqual(control['data']['image'], clip['image'])
+                self.assertEqual(control['bounds'], clip['bounds'])
+                self.assertEqual(control['gates'],
+                                 (f'RangedEnabling/1000/1000/1001/Parameter {PARAMETERS[name]}',))
+                gate = control['gates'][0].split('/')
+                first, last, count = map(int, gate[1:4])
+                self.assertLess(round(.999 * (count-1)), first, 'Nonclipping maximum exposes red')
+                self.assertTrue(first <= round(1.0 * (count-1)) <= last)
+
+                full = self.reconstruct(name, 24)
+                clipped = full.copy()
+                try:
+                    clipped.alpha_composite(image, (clip['bounds'][0]-bounds[0], clip['bounds'][1]-bounds[1]))
+                    footprint = art.METER_FOOTPRINTS[name]
+                    logical = art.METERS[name]
+                    left, right = (3, 33) if name == 'meter-left' else (10, 37)
+                    source_x = logical[0]-footprint[0] + (left+right)//2
+                    native_x = round(source_x * bounds[2] / (footprint[2]-footprint[0]))
+                    normal, red = np.asarray(full), np.asarray(clipped)
+                    for index, source_y in enumerate(centers):
+                        native_y = round(source_y * bounds[3] / 406)
+                        before = normal[native_y-1:native_y+2, native_x-1:native_x+2]
+                        after = red[native_y-1:native_y+2, native_x-1:native_x+2]
+                        if index == 0:
+                            rgb = after[:, :, :3].astype(float).mean(axis=(0, 1))
+                            self.assertGreater(rgb[0]-rgb[1], 80, 'Clip indication is not red')
+                            self.assertGreater(rgb[0]-rgb[2], 80, 'Clip indication is not red')
+                            self.assertFalse(np.array_equal(before, after))
+                        else:
+                            np.testing.assert_array_equal(after, before,
+                                                          err_msg=f'{name} clip changes physical cell {index}')
+                finally:
+                    full.close()
+                    clipped.close()
 
     def test_pointer_fader_and_button_original_rgba_materials(self):
         for name, (box, center, radius) in art.KNOBS.items():

@@ -41,5 +41,13 @@ export default async function checkVoxShift(page) {
     await page.waitFor('state.left>0||state.right>0');
     page.assert(await page.evaluate('state.holdL>=state.left&&state.holdR>=state.right'),'Peak hold follows level');
   });
+  await page.check('Clip lamps distinguish near-unity levels independently',async()=>{
+    await page.evaluate('if(animation){clearInterval(animation);animation=null}state.left=1;state.right=.999;draw()');
+    page.assert(await page.evaluate(`!document.querySelector('[data-meter-clip="meter-left"]').hidden&&document.querySelector('[data-meter-clip="meter-right"]').hidden`),'Left clip isolation');
+    await page.evaluate('state.left=.999;state.right=1;draw()');
+    page.assert(await page.evaluate(`document.querySelector('[data-meter-clip="meter-left"]').hidden&&!document.querySelector('[data-meter-clip="meter-right"]').hidden`),'Right clip isolation');
+    await page.evaluate('state.left=state.right=0;draw()');
+    page.assert(await page.evaluate(`Array.from(document.querySelectorAll('[data-meter-clip]')).every(image=>image.hidden)`),'Clip lamps clear');
+  });
   await page.click('#reset');await page.evaluate('window.scrollTo(0,0)');
 }

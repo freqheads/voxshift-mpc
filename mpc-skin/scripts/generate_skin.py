@@ -119,6 +119,12 @@ def main():
         for position in hold['positions']:
             children.append(image_part(name+' peak hold '+str(position['index']), hold['image'], position['bounds'],
                 handle=f'Hold/Parameter {parameter}', first=position['index'], last=position['index'], frames=25))
+        # The plugin reserves 1.0 for an actual clipped output sample and caps
+        # all other readouts at .999. The fine gate keeps this independent of
+        # the 25 normal meter states, whose top bin starts below 0 dBFS.
+        clip = layout['clips'][name]
+        children.append(image_part(name+' clip', clip['image'], clip['bounds'],
+            handle=f'Parameter {parameter}', first=1000, last=1000, frames=1001))
 
     # A radio button's target is the preceding/following choice; only the pair
     # for the current preset is visible. No unimplemented firmware command is used.
