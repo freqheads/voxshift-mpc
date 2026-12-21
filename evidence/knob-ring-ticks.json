@@ -1,0 +1,124 @@
+{
+  "schema": "voxshift-knob-ring-ticks-validation-v1",
+  "base_commit": "49e1a35d17f23c475406043cc96d88f17da32f6e",
+  "drive": {
+    "problem": "Configured pivot/scale differed from the source artwork, leaving a fixed purple arc, an offset/clipped dynamic arc and a jagged dark cleanup seam.",
+    "old_geometry": {
+      "box": [
+        885,
+        279,
+        1133,
+        530
+      ],
+      "center": [
+        1008,
+        423
+      ],
+      "radius": 96
+    },
+    "corrected_geometry": {
+      "box": [
+        885,
+        279,
+        1160,
+        530
+      ],
+      "center": [
+        1024,
+        424
+      ],
+      "radius": 88
+    },
+    "material": "Original Drive neutral right-sector radial samples recover its painted angular track with smooth transitions outside the colored core. Face/chrome/scale strokes stay protected.",
+    "verified": "All65distinct cached states; measured pivot, neutral zero ring, single connected selected arc and clear dynamic footprint borders."
+  },
+  "tick_policy": {
+    "source": "Original globally fitted concept RGB;21authored stroke neighborhoods per knob exclude bright arc glints.",
+    "guard": "Bright neutral source cores, one-source-pixel antialias guard and native fitting guard; restores source pixels after fitting body/arc/reference frames. Factorization bakes protected ticks into the existing panel, no new bitmap.",
+    "per_knob": {
+      "pitch": {
+        "source_strokes": 21,
+        "guarded_native_pixels": 937,
+        "guard_sha256": "93c49f44e9590277b66142fa915968a5ab3e3aa5315151ba3572aca79fad8f4e",
+        "original_tick_reference_sha256": "1176d70547ab371e3e2a20f0000e4e6dd6442eadae15ce96af6b9232ae1c73e8"
+      },
+      "formant": {
+        "source_strokes": 21,
+        "guarded_native_pixels": 976,
+        "guard_sha256": "a98d794e785b9fb50c53611763ebea50383c1035979edbc801ff5469d1ee3a2c",
+        "original_tick_reference_sha256": "2584f8c9ef216b06a44ef40f2b2a6ace123c0e5adb5693f2d69a6cb7a2b8aefb"
+      },
+      "drive": {
+        "source_strokes": 21,
+        "guarded_native_pixels": 837,
+        "guard_sha256": "5d2ec68f33cbfc19e8013cee055a19525cea621a204df264e84decc958636a7e",
+        "original_tick_reference_sha256": "95435571cfac306c7ce3a1dde368ba0389fa6a834f457b7629f1a8ca5a907bac"
+      },
+      "mix": {
+        "source_strokes": 21,
+        "guarded_native_pixels": 658,
+        "guard_sha256": "f2d56db9ff0e6c9e3c0c9b86b3ed6793f99c6c5217b75f6e0b3c6b05fd9f6813",
+        "original_tick_reference_sha256": "77f639deccd4891ec5aef5d3c455dd6ad00c96def5b571d8aebb9bd4cea605a9"
+      }
+    },
+    "mix_cross_crop_strokes": "Full/static and crop-crossing source strokes checked in final composite; overlying Link button occlusions are handled only where actually covered.",
+    "continuous_pointer_safety": "Visible source pointer radius plus2nativeantialiaspixels remains inside the checked tick cores; no pointer transform can cover them."
+  },
+  "verification": {
+    "skin_suite": {
+      "run": 30,
+      "passed": 29,
+      "skipped": 1,
+      "skip_reason": "Historical pre-concept native binary unavailable"
+    },
+    "artifact_tests": 16,
+    "original_tick_groups": 84,
+    "cached_states_per_knob": 65,
+    "tick_group_state_comparisons": 5460,
+    "frozen_reference_scope": {
+      "fader_frames_exact": 49,
+      "pitch_formant_mix_frames_exact_outside_bounded_authored_tick_guards": 195,
+      "drive_frames_intentionally_corrected": 65
+    },
+    "source_material_and_factoring": "All260corrected arc states reconstruct exactly outside declared Link occlusions. Meter zero/clip/hold and original materials remain verified.",
+    "browser": {
+      "status": "passed",
+      "checks": 9,
+      "report_sha256": "07fea97d8ec23471e26e2f757fd76a8148423c921ee58a2ff0a1298c1c8ee4ec"
+    },
+    "unchanged_audio_sources": {
+      "plugins/VoxShift/src/VoxShift.cpp": "127c4d0e171cb926e00d775ea5357ca6de724ae4647b5e9b851f92a61d7ae8e4",
+      "plugins/VoxShift/src/VoiceEngine.h": "a0b4346ac51a76ed2d178a62a43380c0cbc58b129b72927d785e5a90eac04029"
+    },
+    "native_binary_sha256": "e78ac6a81855597e8d3e7845b85be2e30c4d36255aee9c6a6aeabb910d271a23",
+    "new_audio_rendered": false
+  },
+  "cache": {
+    "images": 604,
+    "rgba_bytes": 5088380,
+    "file_bytes": 1669437,
+    "budgets_met": true,
+    "baseline_png_bytes": 20544872,
+    "baseline_rgba_bytes": 52678084,
+    "png_reduction_factor": 12.306467389904501,
+    "rgba_reduction_factor": 10.352623821334099,
+    "scope": "Calculated unique decoded pixel payload, not measured total MPC RAM or GPU usage."
+  },
+  "source_records": {
+    "mpc-skin/scripts/concept_art.py": "f9aa3a0e08cac5a4fd03ea44b539361060145249f1594e74aa61d31f7eda3864",
+    "mpc-skin/tests/test_image_cache.py": "a5de5d7c0c6879322cd7a9a36ef1f7dff54f4a398b76d54624af6960f50dee44",
+    "comparison/check_skin_preview.mjs": "8e81f0023f6785ade5225788894ba956967a709e85f0f3ab35f6cd34e2bce9d3"
+  },
+  "preview": {
+    "before_after_file": "mpc-skin/previews/drive-ring-correction.png",
+    "before_after_sha256": "ed5885ed91d794484069f9690fb9dbfce7b6fecaa5a49c7f00f58351b481d35a",
+    "native_state_png_sha256": "728b9ee89c7786f2748ecd840e9a94cc2bddbfe41e3fcb3932675fd24c72e80b",
+    "snapshot_source_sha256": "5dfee38d33ab0393c2eaadc8d41d3eed3a246caf5b83837da7738add102c08b4",
+    "scope": "Generated previews using retained native state with binary/report/control guards; no MPC application or hardware screenshot claim."
+  },
+  "meter_work": "The preceding meter-zero-alignment.json records237zero boundary,21normal/two redclipcells and unchanged threshold. Those checks still pass; current combined skin uses the cache totals above.",
+  "limits": [
+    "Actual MPC GPU/rendering/touch qualification remains separate.",
+    "Other three knob geometry/materials are unchanged outside the bounded static tick guards; Drive rendering is an intentional correction."
+  ]
+}

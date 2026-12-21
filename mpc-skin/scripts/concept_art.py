@@ -23,8 +23,41 @@ FADER_FRAMES = 49
 KNOBS = {
     'pitch': ((78, 259, 416, 540), (247, 423), 111),
     'formant': ((503, 259, 847, 540), (674, 423), 111),
-    'drive': ((885, 279, 1133, 530), (1008, 423), 96),
+    'drive': ((885, 279, 1160, 530), (1024, 424), 88),
     'mix': ((1206, 279, 1455, 530), (1329, 423), 96),
+}
+# Authored source-art stroke regions, with exclusive right/bottom coordinates.
+# Each list contains the 21 actual scale strokes. Bright neutral arc glints
+# are deliberately excluded; a broad radial color mask cannot separate them.
+KNOB_TICK_REGIONS = {
+    'pitch': ((118,503,128,512), (105,479,112,483), (91,451,103,457),
+              (91,421,98,423), (90,387,102,391), (104,357,111,361),
+              (118,326,128,335), (146,302,152,309), (174,279,181,290),
+              (210,270,214,278), (245,262,248,275), (280,270,283,278),
+              (311,279,319,291), (340,303,346,309), (362,326,373,335),
+              (378,357,386,362), (387,386,399,392), (390,420,416,424),
+              (385,451,398,457), (376,479,384,484), (361,503,372,512)),
+    'formant': ((548,503,559,512), (536,479,543,484), (522,451,534,457),
+                (506,420,530,424), (522,386,534,391), (535,357,543,362),
+                (549,326,560,335), (577,302,583,309), (604,279,612,291),
+                (640,270,644,279), (674,263,678,275), (709,271,712,279),
+                (740,279,748,291), (768,302,775,310), (791,326,801,335),
+                (807,357,815,362), (816,386,828,391), (819,421,827,423),
+                (815,451,827,457), (806,479,813,483), (790,503,801,512)),
+    'drive': ((917,490,927,498), (907,469,914,473), (895,443,906,448),
+              (896,418,903,420), (896,388,907,393), (909,366,915,370),
+              (919,341,929,350), (942,323,948,330), (964,303,972,315),
+              (994,297,997,304), (1021,290,1025,301), (1049,298,1053,305),
+              (1075,304,1082,315), (1098,324,1103,329), (1116,341,1126,350),
+              (1130,366,1135,370), (1137,388,1148,394), (1141,418,1148,420),
+              (1138,443,1150,448), (1131,469,1137,473), (1118,490,1128,498)),
+    'mix': ((1213,492,1223,500), (1203,470,1209,474), (1190,443,1201,448),
+            (1192,418,1198,420), (1191,388,1202,393), (1204,366,1210,369),
+            (1215,341,1225,349), (1238,323,1243,329), (1261,303,1268,314),
+            (1290,297,1293,304), (1318,290,1322,301), (1347,297,1350,304),
+            (1372,303,1380,315), (1395,323,1401,329), (1414,341,1423,350),
+            (1427,366,1433,370), (1434,388,1446,393), (1439,418,1446,420),
+            (1436,443,1448,448), (1429,470,1435,474), (1416,492,1426,500)),
 }
 READOUTS = {'Pitch': (137, 202, 363, 245), 'Formant': (568, 202, 790, 245),
             'Drive': (937, 212, 1107, 250), 'Mix': (1234, 212, 1407, 250),
@@ -76,6 +109,71 @@ def desaturate_glow(image):
     return Image.fromarray(a.clip(0, 255).astype('uint8'))
 
 
+def knob_tick_materials(source, box):
+    """Return owned native tick mask/source images for a concept knob.
+
+    Only the authored scale strokes supply bright neutral cores. A one-source-
+    pixel guard retains their antialiasing, followed by the normal global fit
+    and a small fitting guard. The reference is cropped from the globally
+    fitted original panel so cross-boundary strokes join its static pixels
+    exactly. Both returned Pillow images must be closed by the caller.
+    """
+    name = next((name for name, geometry in KNOBS.items() if geometry[0] == box), None)
+    if name is None:
+        raise ValueError('Unknown concept knob geometry')
+    rgb = np.asarray(source)[:, :, :3].astype('int16')
+    allowed = np.zeros(rgb.shape[:2], dtype=bool)
+    for left, top, right, bottom in KNOB_TICK_REGIONS[name]:
+        allowed[top:bottom, left:right] = True
+    core = allowed & (rgb.min(2)>130) & (rgb.max(2)-rgb.min(2)<30)
+    guard = Image.fromarray(np.uint8(core*255)).filter(ImageFilter.MaxFilter(3))
+    fitted_guard = guard.resize(SIZE, Image.Resampling.LANCZOS)
+    fitted_source = source.resize(SIZE, Image.Resampling.LANCZOS)
+    x, y, width, height = bounds(box)
+    native_box = (x, y, x+width, y+height)
+    pixels = np.asarray(fitted_guard.crop(native_box))
+    mask = Image.fromarray(np.uint8((pixels>16)*255))
+    reference = fitted_source.crop(native_box)
+    for image in (guard, fitted_guard, fitted_source):
+        image.close()
+    return mask, reference
+
+
+def _drive_unlit_track(full, raw, clean, rr, theta, center):
+    """Recover Drive's continuous track from its own unpainted right sector.
+
+    Its measured painted ring differs from the larger Pitch knob. Fill the
+    complete old painted sector, with smooth boundaries outside the colored
+    core, instead of cutting a jagged shape from a binary chroma threshold.
+    Neutral outer scale strokes retain their source material and antialiasing.
+    The face and chrome inside source radius84 are outside this repair.
+    """
+    radial = np.arange(180)
+    profiles = []
+    for degrees in range(-45, 46, 5):
+        angle = math.radians(degrees)
+        profiles.append(full[np.rint(center[1]+radial*np.sin(angle)).astype(int),
+                             np.rint(center[0]+radial*np.cos(angle)).astype(int), :3])
+    profile = np.median(profiles, axis=0)
+
+    def smooth(low, high, values):
+        t = np.clip((values-low)/(high-low), 0, 1)
+        return t*t*(3-2*t)
+
+    mask = smooth(84,88,rr)*(1-smooth(120,132,rr))
+    mask *= smooth(120,135,theta)*(1-smooth(255,270,theta))
+    rgb = raw[:, :, :3].astype('int16')
+    purple = np.minimum(rgb[:, :, 0]-rgb[:, :, 1], rgb[:, :, 2]-rgb[:, :, 1])
+    ticks = (rr>117) & (rgb.min(2)>70) & (purple<8)
+    protection = Image.fromarray(np.uint8(ticks*255)).filter(ImageFilter.MaxFilter(5))
+    protection = protection.filter(ImageFilter.GaussianBlur(.7))
+    mask *= 1-np.maximum(np.asarray(protection).astype(float)/255, ticks)
+    material = profile[np.clip(np.rint(rr).astype(int), 0, len(profile)-1)]
+    clean[:, :, :3] = clean[:, :, :3]*(1-mask[:, :, None])+material*mask[:, :, None]
+    protection.close()
+    return clean
+
+
 def _knob_source_parts(source, box, center, radius):
     """Recover the original materials before any native-size image fitting."""
     original = source.crop(box).convert('RGBA')
@@ -109,16 +207,20 @@ def _knob_source_parts(source, box, center, radius):
     # Remove only the painted glow outside the body; tick marks and chrome stay.
     chroma = raw[:, :, :3].max(2).astype(int)-raw[:, :, :3].min(2)
     full = np.asarray(source.convert('RGBA'))
-    radial = np.arange(200)
-    profiles = []
-    for degrees in range(15, 81, 5):
-        a = math.radians(degrees)
-        profiles.append(full[np.rint(423+radial*np.sin(a)).astype(int),
-                             np.rint(247+radial*np.cos(a)).astype(int), :3])
-    unlit = np.median(profiles, axis=0)
-    radii = np.clip(np.rint(rr*111/radius), 0, 199).astype(int)
-    ring = (rr > radius*.96) & (rr < radius*1.5) & (chroma > 20)
-    clean[ring, :3] = unlit[radii[ring]]
+    if box == KNOBS['drive'][0]:
+        theta = np.degrees(np.arctan2(yy-cy, xx-cx))%360
+        clean = _drive_unlit_track(full, raw, clean, rr, theta, center)
+    else:
+        radial = np.arange(200)
+        profiles = []
+        for degrees in range(15, 81, 5):
+            a = math.radians(degrees)
+            profiles.append(full[np.rint(423+radial*np.sin(a)).astype(int),
+                                 np.rint(247+radial*np.cos(a)).astype(int), :3])
+        unlit = np.median(profiles, axis=0)
+        radii = np.clip(np.rint(rr*111/radius), 0, 199).astype(int)
+        ring = (rr > radius*.96) & (rr < radius*1.5) & (chroma > 20)
+        clean[ring, :3] = unlit[radii[ring]]
     body = Image.fromarray(clean.clip(0, 255).astype('uint8'))
     travel = (np.degrees(np.arctan2(yy-cy, xx-cx))-135)%360
     sample_angle = np.radians(145+np.clip(travel/270, 0, 1)*195)
@@ -135,15 +237,22 @@ def _knob_source_parts(source, box, center, radius):
 def knob_frames(source, box, center, radius, bipolar=False):
     """Reference raster frames retained for baseline and artwork validation."""
     body, pointer, travel, texture, texture_alpha, (cx, cy) = _knob_source_parts(source, box, center, radius)
-    for frame in range(FRAMES):
-        value = frame/(FRAMES-1)
-        pixels = texture.copy()
-        selected = ((travel>=min(135,270*value))&(travel<max(135,270*value))) if bipolar else (travel<270*value)
-        pixels[:, :, 3] = np.rint(255*texture_alpha*selected).astype('uint8')
-        image = Image.alpha_composite(body, Image.fromarray(pixels))
-        image = Image.alpha_composite(image, pointer.rotate(135-270*value, center=(cx, cy),
-                                                            resample=Image.Resampling.BICUBIC))
-        yield fit(image, box)
+    tick_mask, tick_source = knob_tick_materials(source, box)
+    try:
+        for frame in range(FRAMES):
+            value = frame/(FRAMES-1)
+            pixels = texture.copy()
+            selected = ((travel>=min(135,270*value))&(travel<max(135,270*value))) if bipolar else (travel<270*value)
+            pixels[:, :, 3] = np.rint(255*texture_alpha*selected).astype('uint8')
+            image = Image.alpha_composite(body, Image.fromarray(pixels))
+            image = Image.alpha_composite(image, pointer.rotate(135-270*value, center=(cx, cy),
+                                                                resample=Image.Resampling.BICUBIC))
+            fitted = fit(image, box)
+            fitted.paste(tick_source, (0, 0), tick_mask)
+            yield fitted
+    finally:
+        tick_mask.close()
+        tick_source.close()
 
 
 def _pointer_center(box, center):
@@ -181,19 +290,27 @@ def _canonical_pointer(pointer, box, center):
 def knob_parts(source, box, center, radius, bipolar=False):
     """Return native static body, canonical pointer and 65 body/arc frames.
 
-    The arc frames use the exact old source-over-then-fit order, with only the
-    independent pointer omitted. The shared DSP Lab factorer owns temporal
-    pixel runs; this module owns artwork extraction and component placement.
+    Arc material is composited before fitting and the independent pointer is
+    omitted. Original source scale strokes are restored after fitting so all
+    values retain the same white ticks. The shared DSP Lab factorer owns
+    temporal pixel runs; this module owns source materials and placement.
     """
     body, pointer, travel, texture, texture_alpha, _ = _knob_source_parts(source, box, center, radius)
+    tick_mask, tick_source = knob_tick_materials(source, box)
     frames = []
     for frame in range(FRAMES):
         value = frame/(FRAMES-1)
         pixels = texture.copy()
         selected = ((travel>=min(135,270*value))&(travel<max(135,270*value))) if bipolar else (travel<270*value)
         pixels[:, :, 3] = np.rint(255*texture_alpha*selected).astype('uint8')
-        frames.append(fit(Image.alpha_composite(body, Image.fromarray(pixels)), box))
-    return fit(body, box), _canonical_pointer(pointer, box, center), frames
+        fitted = fit(Image.alpha_composite(body, Image.fromarray(pixels)), box)
+        fitted.paste(tick_source, (0, 0), tick_mask)
+        frames.append(fitted)
+    fitted_body = fit(body, box)
+    fitted_body.paste(tick_source, (0, 0), tick_mask)
+    tick_mask.close()
+    tick_source.close()
+    return fitted_body, _canonical_pointer(pointer, box, center), frames
 
 
 def strip(path, images):

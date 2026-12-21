@@ -35,6 +35,34 @@ METER_SOURCE_EDGES = (4, 20, 37, 53, 70, 88, 106, 124, 142, 158, 174, 192,
                       209, 227, 244, 262, 280, 298, 314, 332, 349, 366, 384, 402)
 NORMAL_CELL_COUNTS = (0, 1, 2, 3, 4, 4, 5, 6, 7, 8, 9, 10, 11,
                       11, 12, 13, 14, 15, 16, 17, 18, 18, 19, 20, 21)
+# Independently measured original white strokes, excluding bright arc glints.
+# Coordinates are acquisition pixels with exclusive right/bottom edges.
+TICK_ROIS = {
+    'pitch': [(118,503,128,512),(105,479,112,483),(91,451,103,457),(91,421,98,423),
+              (90,387,102,391),(104,357,111,361),(118,326,128,335),(146,302,152,309),
+              (174,279,181,290),(210,270,214,278),(245,262,248,275),(280,270,283,278),
+              (311,279,319,291),(340,303,346,309),(362,326,373,335),(378,357,386,362),
+              (387,386,399,392),(390,420,416,424),(385,451,398,457),(376,479,384,484),
+              (361,503,372,512)],
+    'formant': [(548,503,559,512),(536,479,543,484),(522,451,534,457),(506,420,530,424),
+                (522,386,534,391),(535,357,543,362),(549,326,560,335),(577,302,583,309),
+                (604,279,612,291),(640,270,644,279),(674,263,678,275),(709,271,712,279),
+                (740,279,748,291),(768,302,775,310),(791,326,801,335),(807,357,815,362),
+                (816,386,828,391),(819,421,827,423),(815,451,827,457),(806,479,813,483),
+                (790,503,801,512)],
+    'drive': [(917,490,927,498),(907,469,914,473),(895,443,906,448),(896,418,903,420),
+              (896,388,907,393),(909,366,915,370),(919,341,929,350),(942,323,948,330),
+              (964,303,972,315),(994,297,997,304),(1021,290,1025,301),(1049,298,1053,305),
+              (1075,304,1082,315),(1098,324,1103,329),(1116,341,1126,350),(1130,366,1135,370),
+              (1137,388,1148,394),(1141,418,1148,420),(1138,443,1150,448),(1131,469,1137,473),
+              (1118,490,1128,498)],
+    'mix': [(1213,492,1223,500),(1203,470,1209,474),(1190,443,1201,448),(1192,418,1198,420),
+            (1191,388,1202,393),(1204,366,1210,369),(1215,341,1225,349),(1238,323,1243,329),
+            (1261,303,1268,314),(1290,297,1293,304),(1318,290,1322,301),(1347,297,1350,304),
+            (1372,303,1380,315),(1395,323,1401,329),(1414,341,1423,350),(1427,366,1433,370),
+            (1434,388,1446,393),(1439,418,1446,420),(1436,443,1448,448),(1429,470,1435,474),
+            (1416,492,1426,500)],
+}
 
 
 def read_image(path):
@@ -180,7 +208,10 @@ class ImageCacheTests(unittest.TestCase):
         if (BASELINE / 'concept-layout.json').exists():
             original = json.loads((BASELINE / 'concept-layout.json').read_text())
             for key in ('size', 'frames', 'fader_frames', 'knobs', 'readouts', 'buttons', 'meters', 'fader'):
-                self.assertEqual(self.layout[key], original[key], key)
+                expected = original[key]
+                if key == 'knobs':
+                    expected = {**expected, 'drive': list(art.bounds((885,279,1160,530)))}
+                self.assertEqual(self.layout[key], expected, key)
 
         recorded = {entry['filename']: entry for entry in self.inventory['images']}
         self.assertEqual(len(recorded), len(self.inventory['images']))
@@ -297,6 +328,137 @@ class ImageCacheTests(unittest.TestCase):
             finally:
                 for frame in frames:
                     frame.close()
+
+    def test_drive_ring_is_centered_neutral_at_zero_and_one_unclipped_arc_at_every_value(self):
+        # These coordinates come from the original chrome/ring measurements,
+        # independently of the layout and the artwork extraction helper.
+        source_box = (885,279,1160,530)
+        self.assertEqual(art.KNOBS['drive'], (source_box, (1024,424), 88))
+        bounds = self.layout['knobs']['drive']
+        self.assertEqual(bounds, list(art.bounds(source_box)))
+        pointer = self.layout['pointers']['drive']['bounds']
+        self.assertEqual((pointer[0]+pointer[2]/2, pointer[1]+pointer[3]/2), (739,300))
+        yy, xx = np.mgrid[:bounds[3], :bounds[2]]
+        source_x = source_box[0] + (xx+.5)*(source_box[2]-source_box[0])/bounds[2] - .5
+        source_y = source_box[1] + (yy+.5)*(source_box[3]-source_box[1])/bounds[3] - .5
+        radius = np.hypot(source_x-1024, source_y-424)
+        travel = (np.degrees(np.arctan2(source_y-424, source_x-1024))-135) % 360
+        annulus = (radius >= 90) & (radius <= 132)
+        core = (radius >= 94) & (radius <= 116)
+        zero = self.reconstruct('drive', 0)
+        signatures = set()
+        try:
+            base = np.asarray(zero).astype(int)
+            # Neutral tick protection has a few dark antialias tail pixels;
+            # measured violet excess above 12 identifies residual ring color.
+            purple = np.minimum(base[:,:,0]-base[:,:,1], base[:,:,2]-base[:,:,1]) > 12
+            self.assertFalse(np.any(purple & annulus), 'Drive 0 retains a fixed purple ring')
+            for index in range(65):
+                actual = self.reconstruct('drive', index)
+                try:
+                    pixels = np.asarray(actual).astype(int)
+                    signatures.add(hashlib.sha256(actual.tobytes()).digest())
+                    delta = np.max(np.abs(pixels[:,:,:3]-base[:,:,:3]), axis=2)
+                    with self.subTest(frame=index):
+                        # A clear native pixel around the dynamic footprint
+                        # proves that the widened artwork does not crop it.
+                        self.assertFalse(np.any(delta[0]) or np.any(delta[-1]) or
+                                         np.any(delta[:,0]) or np.any(delta[:,-1]))
+                        if index == 0:
+                            continue
+                        self.assertTrue(np.any(delta[core] > 20))
+                        end = 270*index/64
+                        for start in range(0,360,3):
+                            sector = core & (travel >= start) & (travel < start+3)
+                            if not np.any(sector):
+                                continue
+                            intensity = int(delta[sector].max())
+                            # Five degrees allow only endpoint resampling;
+                            # the interior must be one uninterrupted arc.
+                            if start >= 5 and start+3 <= end-5:
+                                self.assertGreater(intensity, 20, f'Gap in active arc near {start} degrees')
+                            elif start >= end+5 and start+3 <= 355:
+                                self.assertLessEqual(intensity, 20, f'Extra arc near {start} degrees')
+                finally:
+                    actual.close()
+            self.assertEqual(len(signatures), 65, 'Drive lost distinct animation states')
+        finally:
+            zero.close()
+
+    def test_all_original_knob_ticks_remain_visible_without_freezing_broad_arc_regions(self):
+        original = self.source.resize(self.panel.size, Image.Resampling.LANCZOS)
+        reference = np.asarray(original)
+        try:
+            for name, regions in TICK_ROIS.items():
+                self.assertEqual(len(regions), 21)
+                box = self.layout['knobs'][name]
+                allowed = np.zeros((box[3],box[2]), dtype=bool)
+                probes = []
+                for region in regions:
+                    left = int(np.floor(region[0]*self.panel.width/self.source.width))-1
+                    top = int(np.floor(region[1]*self.panel.height/self.source.height))-1
+                    right = int(np.ceil(region[2]*self.panel.width/self.source.width))+1
+                    bottom = int(np.ceil(region[3]*self.panel.height/self.source.height))+1
+                    expected = reference[top:bottom,left:right]
+                    rgb = expected[:,:,:3].astype(int)
+                    brightness = rgb.min(axis=2)
+                    core = (brightness >= max(100,float(brightness.max())*.75)) & (np.ptp(rgb,axis=2)<30)
+                    # A probe can extend past its knob art rectangle. Use the
+                    # complete later-painted Link button there, including the
+                    # part beyond the layer's clipped occlusion metadata.
+                    occlusions = [*self.layout['layers'][name].get('occlusions',[]),
+                                  self.layout['buttons']['link']]
+                    for ox,oy,ow,oh in occlusions:
+                        ix0,iy0,ix1,iy1 = max(left,ox),max(top,oy),min(right,ox+ow),min(bottom,oy+oh)
+                        if ix1>ix0 and iy1>iy0:
+                            core[iy0-top:iy1-top,ix0-left:ix1-left] = False
+                    self.assertTrue(np.any(core), f'{name} source tick {region} has no visible original core')
+                    probes.append((left,top,right,bottom,core,expected[core].copy()))
+                    # Two additional native pixels beyond the authored probe
+                    # contain the source expansion and fitting filter only.
+                    ax0,ay0 = max(0,left-box[0]-2),max(0,top-box[1]-2)
+                    ax1,ay1 = min(box[2],right-box[0]+2),min(box[3],bottom-box[1]+2)
+                    if ax1>ax0 and ay1>ay0:
+                        allowed[ay0:ay1,ax0:ax1] = True
+                mask, material = art.knob_tick_materials(self.source, art.KNOBS[name][0])
+                try:
+                    protected = np.asarray(mask) != 0
+                    self.assertEqual(mask.size, tuple(box[2:]))
+                    self.assertTrue(np.any(protected))
+                    self.assertFalse(np.any(protected & ~allowed), name + ' tick mask freezes a broad arc region')
+                    np.testing.assert_array_equal(np.asarray(material),
+                        reference[box[1]:box[1]+box[3],box[0]:box[0]+box[2]])
+                finally:
+                    mask.close()
+                    material.close()
+                # Native rotation preserves radius. Prove the moving pointer
+                # cannot reach any checked tick at any intermediate angle.
+                pointer = self.layout['pointers'][name]
+                px,py,pw,ph = pointer['bounds']
+                alpha = np.asarray(self.images[pointer['image']])[:,:,3]
+                iy,ix = np.where(alpha != 0)
+                moving_radius = float(np.hypot(ix+.5-pw/2, iy+.5-ph/2).max())
+                pivot_x,pivot_y = px+pw/2,py+ph/2
+                for left,top,right,bottom,core,_ in probes:
+                    ty,tx = np.where(core)
+                    tick_radius = np.hypot(tx+left+.5-pivot_x, ty+top+.5-pivot_y)
+                    self.assertLess(moving_radius+2, float(tick_radius.min()),
+                                    name + ' rotating pointer can cover a scale tick')
+                for index in range(65):
+                    canvas = self.panel.copy()
+                    try:
+                        for patch in self.layout['layers'][name]['patches']:
+                            if patch['first'] <= index <= patch['last']:
+                                canvas.alpha_composite(self.images[patch['image']], tuple(patch['bounds'][:2]))
+                        pixels = np.asarray(canvas)
+                        for tick,(left,top,right,bottom,core,expected) in enumerate(probes):
+                            with self.subTest(knob=name,frame=index,tick=tick):
+                                np.testing.assert_array_equal(pixels[top:bottom,left:right][core], expected,
+                                    err_msg='Original white tick is recolored or obscured')
+                    finally:
+                        canvas.close()
+        finally:
+            original.close()
 
     def test_meter_off_cells_use_original_gray_material_without_negative_imprints(self):
         # The original yellow and white cells caused the reported dark shapes.
@@ -750,24 +912,40 @@ class ImageCacheTests(unittest.TestCase):
     def test_unchanged_knob_and_fader_frames_match_the_frozen_original_assets(self):
         sequences = []
         for name, (box, center, radius) in art.KNOBS.items():
+            if name == 'drive':
+                continue  # Its 65 misregistered original frames are intentionally replaced.
             sequences.append((name, 65, art.knob_frames(self.source, box, center, radius,
                                                        bipolar=name in ('pitch', 'formant'))))
-        # The 50 old meter states are intentionally superseded by the clean
-        # OFF-material correction. The other 309 original frames stay exact.
+        # The 195 other knob frames remain exact outside independently bounded
+        # tick guards. All 49 original fader frames remain completely exact.
         sequences.append(('output-fader', 49, art.fader_frames(self.source)))
         for name, count, frames in sequences:
             frozen = read_image(BASELINE / (name + '.png'))
+            mask = material = None
+            if name in art.KNOBS:
+                mask, material = art.knob_tick_materials(self.source, art.KNOBS[name][0])
+                untouched = np.asarray(mask) == 0
             try:
                 width, height = frozen.width, frozen.height // count
                 observed = 0
                 for index, frame in enumerate(frames):
                     with self.subTest(reference=name, frame=index):
-                        self.assertPixelsEqual(frame, frozen.crop((0, index*height, width, (index+1)*height)))
+                        expected = frozen.crop((0,index*height,width,(index+1)*height))
+                        try:
+                            if mask is None:
+                                self.assertPixelsEqual(frame, expected)
+                            else:
+                                np.testing.assert_array_equal(np.asarray(frame)[untouched], np.asarray(expected)[untouched])
+                        finally:
+                            expected.close()
                     observed += 1
                     frame.close()
                 self.assertEqual(observed, count)
             finally:
                 frozen.close()
+                if mask is not None:
+                    mask.close()
+                    material.close()
 
 
 if __name__ == '__main__':

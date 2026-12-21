@@ -86,14 +86,31 @@ types, errors, ownership and reconstruction examples.
 VoxShift supplies concept extraction, occlusion policy, image naming/cross-control
 aliases, native component bindings and acceptance limits. Its static panel,
 native continuous pointers/fader, 65-state arcs and 25-state meters reduce PNG
-data from 20,544,872 to 1,683,137 bytes, and unique decoded RGBA pixels from
-52,678,084 to 5,096,584 bytes. Both retain more than a 10× reduction. The latter
+data from 20,544,872 to 1,669,437 bytes, and unique decoded RGBA pixels from
+52,678,084 to 5,088,380 bytes. Both retain more than a 10× reduction. The latter
 is a computed bitmap sum, not a total MPC RAM measurement. Wider live meter
 footprints replace fixed yellow/red/cyan halos, including bevel corners, with
 an OFF shell recovered from original neutral gray material. Original lit bevels
 and halos appear only with their active cells. This artwork policy, the expanded
 footprint metadata and logical hold geometry belong to VoxShift; DSP Lab's
 factorer continues to reconstruct the supplied frames exactly.
+
+Drive's geometry and unlit-track repair also belong to VoxShift. Its corrected
+source centre/radius are `(1024, 424)` and `88`, with the right crop edge at
+`1160`; neutral material comes from Drive's own unpainted sector. All four
+knobs protect 21 authored white scale strokes after fitting.
+`knob_tick_materials(source, box)` returns an owned native `L` mask and `RGBA`
+crop of the globally fitted source. Restoring those pixels into every fitted
+body/arc/reference frame before factoring leaves ticks in the static panel,
+without another bitmap or PNG setting change. The 49 fader reference frames
+remain exact; 195 Pitch/Formant/Mix reference frames remain exact outside tick
+masks; Drive's 65 frames are intentionally corrected. These source-art policies
+do not alter the shared factoring API or archived experiment records.
+The [Drive crop comparison](../mpc-skin/previews/drive-ring-correction.png) shows
+the correction. All 84 authored tick groups are verified across the 65 actual
+cached states, for 5,460 comparisons. The current skin suite has 29 passes and
+one historical-binary skip across 30 tests, including 16 passing artifact
+checks; all nine real-Chrome checks pass.
 
 The meter's original top horizontal tick is labeled `0` and its bars `dBFS`.
 Normal levels use 21 whole cells below native panel row 237; the two cells above
@@ -112,8 +129,9 @@ publication clears red without a new event, and reset clears pending events.
 The 25 level states, release and hold remain, with no new parameter, saved-state
 field or audio change. Details and current validation are in
 [CONCEPT_SKIN.md](CONCEPT_SKIN.md) and
-[the meter zero-alignment record](../evidence/meter-zero-alignment.json).
+[the knob ring/tick record](../evidence/knob-ring-ticks.json).
 Zero alignment changes no C++ threshold, telemetry mapping or timing. The
+[meter zero-alignment record](../evidence/meter-zero-alignment.json),
 [meter bevel and clip record](../evidence/meter-bevel-clip.json) and earlier
 [image-cache record](../evidence/ui-image-cache.json) retain their historical
 export and hashes.

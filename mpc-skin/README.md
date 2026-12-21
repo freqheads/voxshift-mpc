@@ -31,8 +31,21 @@ lit normal cell and yield to their channel's active red clip indicator. Complete
 rasters remain callable as reference functions;
 production output contains no whole animation atlases.
 
-PNG files shrink from **20,544,872 to 1,683,137 bytes**. Unique decoded RGBA
-pixels shrink from **52,678,084 to 5,096,584 bytes**. These are 12.2× and 10.3×
+Drive uses source centre `(1024, 424)`, radius `88` and crop
+`(885, 279, 1160, 530)`. Its continuous unlit track comes from its own neutral
+right sector. All four knobs restore 21 authored white tick strokes after
+native fitting, preventing animated arcs from erasing them.
+`knob_tick_materials(source, box)` returns an owned native `L` mask and `RGBA`
+globally fitted source crop; callers close both. `knob_parts` and `knob_frames`
+apply those pixels before shared factoring, so the ticks live once in the
+panel with no new bitmap. The 49 fader reference frames remain exact; 195
+Pitch/Formant/Mix reference frames remain exact outside tick masks; all 65 Drive
+reference frames intentionally incorporate the correction. Older frozen-frame
+evidence retains its original scope and hashes.
+The [Drive before/after crop](previews/drive-ring-correction.png) shows the repair.
+
+PNG files shrink from **20,544,872 to 1,669,437 bytes**. Unique decoded RGBA
+pixels shrink from **52,678,084 to 5,088,380 bytes**. These are 12.3× and 10.4×
 reductions from image reuse, with the PNG encoding policy unchanged. The decoded
 sum counts `width × height × 4` once per PNG and does not measure total MPC RAM.
 Generated `plugins/VoxShift/skins/image-cache.json` inventories every bitmap,
@@ -58,11 +71,14 @@ without a new event; reset clears pending events. The central output fader's
 Zero alignment changes no C++ threshold or telemetry. Release, hold behavior,
 all 11 parameters, saved state and audio remain unchanged.
 Current checks are recorded in
-[meter-zero-alignment.json](../evidence/meter-zero-alignment.json); preceding
-meter and image-cache records keep their original exports and hashes.
-The skin suite passes 27 of 28 tests, with one unavailable historical-binary
-check skipped; all 14 artifact checks and nine real-Chrome checks pass. Browser
-checks include the red region's bottom meeting the zero line within 0.25 pixels.
+[knob-ring-ticks.json](../evidence/knob-ring-ticks.json); preceding
+[meter zero-alignment](../evidence/meter-zero-alignment.json), meter and
+image-cache records keep their original exports and hashes.
+The skin suite passes 29 of 30 tests, with one unavailable historical-binary
+check skipped; all 16 artifact checks and nine real-Chrome checks pass. All 84
+authored tick groups are checked across 65 cached states (5,460 comparisons).
+Browser checks include the red region's bottom meeting the zero line within
+0.25 pixels.
 
 `python BUILD_VOXSHIFT.py --native` compiles and runs audio checks without
 installation. SDK build, validation and packaging commands live in the root

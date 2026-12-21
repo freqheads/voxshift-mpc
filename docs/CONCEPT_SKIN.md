@@ -18,7 +18,8 @@ they do not reproduce the static illustration's inconsistent pointer/value poses
 - Pitch, Formant, Drive and Mix: source-metal bodies and one original pointer
   bitmap per knob, rotated continuously by the native `RotatingImage` widget.
   Exact shared patches preserve all 65 violet/cyan arc states. Pitch/Formant
-  arcs grow from their zero centre.
+  arcs grow from their zero centre. All four knobs retain their original white
+  scale ticks at every value; Drive uses its corrected source centre and radius.
 - Numeric displays: draggable live values with units; double-tap opens the MPC
   edit overlay. The factory presets and original eight audio controls keep
   their existing indices, IDs, ranges and defaults.
@@ -107,10 +108,10 @@ into the package. No image service or downloaded assets are needed to rebuild.
 | Export | PNG file bytes | Decoded RGBA pixel bytes |
 | --- | ---: | ---: |
 | Previous filmstrip export | 20,544,872 | 52,678,084 |
-| Current reuse export | 1,683,137 | 5,096,584 |
+| Current reuse export | 1,669,437 | 5,088,380 |
 
-The current export uses about 1.68 MB of PNG files and 4.86 MiB of RGBA pixels:
-12.2× less file data and 10.3× less decoded pixel storage. The decoded figure
+The current export uses about 1.67 MB of PNG files and 4.85 MiB of RGBA pixels:
+12.3× less file data and 10.4× less decoded pixel storage. The decoded figure
 is the sum of `width × height × 4` for each unique PNG, rather than a measurement
 of total MPC process RAM. Image objects, renderer/GPU copies and other runtime
 allocations are outside that calculation. `skins/image-cache.json` records
@@ -142,6 +143,42 @@ factoring, reconstruction, pixel-budget checks and returned-image ownership.
 VoxShift owns concept materials, layout, native widget semantics and selectors.
 The reference `knob_frames`, `meter_frames` and `fader_frames` functions remain
 available for validation; the production exporter creates no complete atlases.
+
+## Knob ring and tick correction
+
+Drive's earlier extraction used the wrong centre and radius, leaving an
+irregular violet shape in the unlit track. Its source geometry is now centre
+`(1024, 424)`, radius `88`, with crop `(885, 279, 1160, 530)`. The wider crop
+includes the right scale strokes. Drive's continuous neutral track is recovered
+from its own unpainted right sector, with smooth boundaries outside the colored
+core. The inner face/chrome within source radius 84 is outside that track
+repair. Pitch, Formant and Mix retain their existing ring extraction and
+geometry.
+
+All four knobs now restore their original white scale ticks after native-size
+fitting. `KNOB_TICK_REGIONS` identifies 21 authored source strokes per knob;
+bright neutral cores and an antialiasing guard preserve those strokes without
+including bright glints in the animated arc. `knob_tick_materials(source, box)`
+accepts a declared knob crop and returns two owned Pillow images at the crop's
+native size: an `L` mask and an `RGBA` crop from the globally fitted source
+panel. The caller closes both images; an unknown crop raises `ValueError`.
+Using the global fit keeps strokes crossing the crop boundary joined to the
+surrounding panel.
+
+`knob_parts` restores those guarded source pixels into its fitted static body
+and all 65 body/arc frames; `knob_frames` restores them after fitting its complete
+reference composite. The guards operate before shared factoring, so unchanged
+ticks live in the static panel and require no extra bitmap or runtime overlay.
+The animated patches cannot erase them. Source artwork, resolution, frame
+bindings, color depth and PNG encoding settings remain unchanged.
+
+Reference preservation has an explicit scope: all 49 fader frames remain exact;
+the 195 Pitch/Formant/Mix reference frames remain exact outside their protected
+tick masks. Drive's 65 reference frames are intentionally corrected. The older
+claim that all 309 knob/fader frames matched the frozen rasters describes the
+earlier export. Its acquisition records remain unchanged.
+The [Drive before/after crop](../mpc-skin/previews/drive-ring-correction.png)
+shows the ring repair and restored scale ticks.
 
 ## Meter artwork correction
 
@@ -211,7 +248,8 @@ changes only artwork, frame/hold placement and scale labels. Its C++ clip
 threshold, telemetry mapping, release and publication timing are unchanged.
 
 This requested correction intentionally changes the two old meter strips'
-50 reference states. Knob and fader reference raster generation is retained.
+50 reference states. The separate knob correction has the reference scope
+described above; fader raster generation is retained.
 The change reuses the existing 11 parameters and saved-state layout and leaves
 audio samples unchanged; only meter artwork and clip reporting change.
 
@@ -238,26 +276,33 @@ its signal evidence is described in [PARAMETER100_RESULTS.md](PARAMETER100_RESUL
 
 ## Verification and historical evidence
 
-The current local skin suite runs 28 tests: 27 pass and one historical-binary
-check skips. All 14 artifact checks within that suite pass. Nine real-Chrome
+The current local skin suite runs 30 tests: 29 pass and one historical-binary
+check skips. All 16 artifact checks within that suite pass. Nine real-Chrome
 checks pass, including the rendered red overlay's lower edge matching
 `meter_scale.zero_y` within 0.25 pixels and independent per-channel clip/hold
 visibility. A native both-clipping context has actual post-output peaks of
 about 1.25 and 1.10, with both meter parameters reporting `1`.
 
-This visual alignment keeps the C++ wrapper and compiled binary unchanged.
+These artwork corrections keep the C++ wrapper and compiled binary unchanged.
 The preceding plugin cohort passed 164 of 169 main-suite tests, with five
 optional research-model skips, plus 20 native host checks and 25 functional
 audio checks. Those results retain their original source/runtime records.
 
 Current image checks cover source materials, neutral unlit bevels and halos,
 cached-frame reconstruction, native component bindings, budgets and the
-full-scale meter endpoint. Clip checks cover per-channel threshold events,
+full-scale meter endpoint, plus tick invariance across all four knobs' 65 states
+and Drive's corrected geometry/unlit track. All 84 authored tick groups are
+checked across 65 actual cached states: 5,460 comparisons. Drive retains 65
+distinct states, a connected growing arc and clear crop borders. Clip checks
+cover per-channel threshold events,
 publication and reset behavior, post-output gain/bypass, the independent native
 overlay gate and unchanged audio. The
-[zero-alignment record](../evidence/meter-zero-alignment.json) covers the current
-whole-cell mapping, tick/clip boundary, hold placements, scale labels, cache
-totals and visual checks. The preceding
+[knob-ring/tick record](../evidence/knob-ring-ticks.json) covers the current
+Drive repair, protected tick pixels, reference scope, cache totals and visual
+checks. The preceding
+[zero-alignment record](../evidence/meter-zero-alignment.json) retains the
+whole-cell meter mapping, tick/clip boundary, hold placements, scale labels and
+its acquisition-time cache totals. The earlier
 [peak-overlay record](../evidence/meter-peak-overlay.json) retains its clipped
 and near-clipped paint-order composites, marker geometry and browser behavior.
 The earlier
