@@ -190,30 +190,33 @@ class SkinAssetsTests(unittest.TestCase):
         actions=definitions['readout-Preset']['actions']
         self.assertIn({'version':1,'onAction':'Mouse Down','handler':'Show Overlay','handleName':'Data','additionalData':'preset menu'},actions)
 
-    def test_animation_atlases_are_live_and_within_memory_budget(self):
+    def test_control_and_native_animation_bounds_fit_the_panel(self):
         root=ROOT/'plugins/VoxShift/skins'
         layout=json.loads((root/'concept-layout.json').read_text())
-        decoded=0
-        for name in ['pitch','formant','drive','mix','output-fader','meter-left','meter-right']:
-            im=Image.open(root/(name+'.png'))
-            count=25 if name.startswith('meter') else (49 if name=='output-fader' else 65)
-            self.assertEqual(im.height%count,0)
-            height=im.height//count
-            self.assertNotEqual(im.crop((0,0,im.width,height)).tobytes(),im.crop((0,im.height-height,im.width,im.height)).tobytes())
-            self.assertLessEqual(im.height,16384)
-            decoded+=im.width*im.height*4
-        self.assertLess(decoded,64*1024**2)
         for group in ('knobs','readouts','buttons','meters'):
             for x,y,w,h in layout[group].values():
                 self.assertTrue(x>=0 and y>=0 and x+w<=1280 and y+h<=628)
+        for pointer in layout['pointers'].values():
+            x,y,w,h=pointer['bounds']
+            self.assertEqual(Image.open(root/pointer['image']).size,(w,h))
+            self.assertTrue(x>=0 and y>=0 and x+w<=1280 and y+h<=628)
+        cap=Image.open(root/layout['fader_thumb']['image'])
+        self.assertEqual(cap.size,tuple(layout['fader_thumb']['size']))
+        self.assertLess(cap.width,layout['fader'][2])
+        self.assertLess(cap.height,layout['fader'][3])
 
-    def test_static_art_is_original_outside_cleared_values(self):
+    def test_static_art_is_original_outside_composited_controls(self):
         root=ROOT/'plugins/VoxShift/skins'
         layout=json.loads((root/'concept-layout.json').read_text())
         original=np.asarray(Image.open(ROOT/'mpc-skin/artwork-input/concept.png').convert('RGBA').resize((1280,628),Image.Resampling.LANCZOS))
         background=np.asarray(Image.open(root/'concept-panel.png').convert('RGBA'))
         keep=np.ones((628,1280),dtype=bool)
-        for x,y,w,h in layout['readouts'].values():keep[max(0,y-4):y+h+4,max(0,x-4):x+w+4]=False
+        # The same cleaned control surfaces now live once in the panel instead
+        # of being repeated in each film-strip frame. Their pixel reconstruction
+        # is checked separately against the original animation references.
+        boxes=[box for group in ('readouts','knobs','buttons','meters') for box in layout[group].values()]
+        boxes.append(layout['fader'])
+        for x,y,w,h in boxes:keep[max(0,y-4):y+h+4,max(0,x-4):x+w+4]=False
         np.testing.assert_array_equal(original[keep],background[keep])
 
     def test_every_preset_arrow_wraps_and_meters_are_not_touch_controls(self):

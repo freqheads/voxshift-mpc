@@ -25,10 +25,24 @@ def component(name, children, actions=()):
     return ui.obj(('key', name), ('value', ui.component_definition(list(actions), children, '0')))
 
 
-def style(height):
+def style(height, colour='ffbff3ff'):
     return ui.obj(('version', 1), ('font', ui.obj(('version', 1), ('name', 'Roboto'),
-        ('style', 'Regular'), ('height', float(height)))), ('colour', 'ffbff3ff'),
+        ('style', 'Regular'), ('height', float(height)))), ('colour', colour),
         ('justification', 'horizontallyCentred verticallyCentred'), ('case', 'Original'))
+
+
+def image_part(name, image, box, *, handle='Data', first=None, last=None, frames=None):
+    """Place original artwork once; an inclusive native gate selects its state."""
+    invalidating = None
+    if first is not None:
+        invalidating = [f'RangedEnabling/{first}/{last}/{frames}/{handle}']
+    return ui.entry(name, 'Image', ui.obj(('version', 2), ('imageType', 'Regular'),
+        ('colour', '0'), ('image', image)), rect(box), 'No', 'Hide', 'Always',
+        invalidating=invalidating)
+
+
+def relative(box, parent):
+    return [box[0]-parent[0], box[1]-parent[1], box[2], box[3]]
 
 
 def main():
@@ -38,9 +52,25 @@ def main():
     for name, parameter in [('pitch', 1), ('formant', 2), ('drive', 5), ('mix', 6)]:
         box = layout['knobs'][name]
         definition = 'concept-'+name
-        widget = ui.entry(name, 'Knob', ui.knob_filmstrip_data(name+'.png', layout['frames'], 'Vertical'),
-                          f'0 0 {box[2]} {box[3]}', 'No', 'Hide', 'Always')
-        definitions.append(component(definition, [widget], ui.control_actions('number overlay')))
+        widgets = []
+        layer = layout['layers'][name]
+        for index, patch in enumerate(layer['patches']):
+            widgets.append(image_part(f'{name} arc {index}', patch['image'], relative(patch['bounds'], box),
+                first=patch['first'], last=patch['last'], frames=layer['frames']))
+        pointer = layout['pointers'][name]
+        widgets.append(ui.entry(name+' pointer', 'Knob', ui.obj(('version', 4),
+            ('knobType', 'RotatingImage'), ('foregroundImage', pointer['image']),
+            ('backgroundImage', 'hit.png'), ('imageScale', 1.0),
+            ('dragOrientation', 'Vertical'), ('handleName', 'Data')),
+            rect(relative(pointer['bounds'], box)), 'No', 'Hide', 'Always'))
+        # Keep the entire original knob face interactive while native rotation
+        # reuses a single pointer bitmap. No film strip or invisible full-size
+        # texture is needed for this drag surface.
+        text = style(1, '00000000')
+        widgets.append(ui.entry(name+' drag', 'Knob', ui.obj(('version', 4),
+            ('knobType', 'ValueSlider'), ('textStyle', text), ('dragOrientation', 'Vertical'),
+            ('handleName', 'Data')), f'0 0 {box[2]} {box[3]}', 'No', 'Hide', 'Always'))
+        definitions.append(component(definition, widgets, ui.control_actions('number overlay')))
         children.append(bound(name, definition, ui.obj(('version', 1), ('handleName', 'Data')), box, parameter))
 
     for name, parameter in [('Pitch', 1), ('Formant', 2), ('Drive', 5), ('Mix', 6), ('Output', 0), ('Preset', 10)]:
@@ -60,31 +90,41 @@ def main():
 
     for name, parameter in [('link', 3), ('bypass', 7)]:
         box = layout['buttons'][name]
-        children.append(bound(name, 'Button', ui.button_data(name+'-on.png', name+'-off.png', 1, 1), box, parameter))
+        light = layout['button_lights'][name]
+        children.append(image_part(name+' light', light['image'], light['bounds'],
+            handle=f'Parameter {parameter}', first=1, last=1, frames=2))
+        children.append(bound(name, 'Button', ui.button_data('hit.png', 'hit.png', 1, 1), box, parameter, focus='No'))
     for step, name in enumerate(('transpose', 'quantize', 'robot')):
-        children.append(bound(name, 'Button', ui.button_data(name+'-on.png', name+'-off.png', step, 3),
+        light = layout['button_lights'][name]
+        children.append(image_part(name+' light', light['image'], light['bounds'],
+            handle='Parameter 4', first=step, last=step, frames=3))
+        children.append(bound(name, 'Button', ui.button_data('hit.png', 'hit.png', step, 3),
                               layout['buttons'][name], 4))
         # Keep the whole artwork clickable, including its painted caption.
         # Touch targets do not consume a first press just to take HW focus.
         hit_targets.append(bound(name+' hit target', 'Button', ui.button_data('hit.png', 'hit.png', step, 3),
                                  layout['buttons'][name], 4, focus='No'))
 
-    children.append(bound('Output fader', 'Knob', ui.knob_filmstrip_data('output-fader.png', layout['fader_frames'], 'Vertical'),
+    children.append(bound('Output fader', 'Slider', ui.obj(('version', 4),
+                          ('sliderType', 'TrackAndThumb'), ('direction', 'Vertical'),
+                          ('thumbImage', layout['fader_thumb']['image']), ('thumbTrackVisible', False),
+                          ('revealedImage', 'hit.png'), ('revealType', 'Normal'), ('handleName', 'Data')),
                           layout['fader'], 0))
     for name, parameter in [('meter-left', 8), ('meter-right', 9)]:
-        data = ui.obj(('version', 2), ('imageType', 'FilmStrip'), ('colour', '0'),
-                      ('image', name+'.png'), ('numFrames', 25), ('handleName', 'Data'))
-        children.append(bound(name, 'Image', data, layout['meters'][name], parameter, focus='No'))
-        hold = ui.obj(('version', 2), ('imageType', 'FilmStrip'), ('colour', '0'),
-                      ('image', name+'-hold.png'), ('numFrames', 25), ('handleName', 'Data'))
-        children.append(ui.entry(name+' peak hold', 'Image', hold, rect(layout['meters'][name]), 'No', 'Hide', 'Always',
-                                 remap=[('Data', f'Hold/Parameter {parameter}')]))
+        layer = layout['layers'][name]
+        for index, patch in enumerate(layer['patches']):
+            children.append(image_part(f'{name} segment {index}', patch['image'], patch['bounds'],
+                handle=f'Parameter {parameter}', first=patch['first'], last=patch['last'], frames=layer['frames']))
+        hold = layout['holds'][name]
+        for position in hold['positions']:
+            children.append(image_part(name+' peak hold '+str(position['index']), hold['image'], position['bounds'],
+                handle=f'Hold/Parameter {parameter}', first=position['index'], last=position['index'], frames=25))
 
     # A radio button's target is the preceding/following choice; only the pair
     # for the current preset is visible. No unimplemented firmware command is used.
     for selected in range(7):
         for name, delta in [('previous', -1), ('next', 1)]:
-            data = ui.button_data(name+'.png', name+'.png', (selected+delta)%7, 7)
+            data = ui.button_data('hit.png', 'hit.png', (selected+delta)%7, 7)
             children.append(bound(f'{name} from {selected}', 'Button', data, layout['buttons'][name], 10,
                                   invalidating=[f'IndexedEnabling/{selected}/7/Data']))
             hit_targets.append(bound(f'{name} preset hit {selected}', 'Button',

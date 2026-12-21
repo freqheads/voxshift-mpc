@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Slice the owner's original concept and build live-control atlases.
+"""Slice the owner's original concept into shared native-control images.
 
 The owner explicitly requested scripted slicing to preserve the original art.
 Coordinates are measured in the original 1774x887 concept, then fitted to MPC.
@@ -9,9 +9,10 @@ import json
 import math
 from pathlib import Path
 import shutil
+import struct
 
 import numpy as np
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image, ImageDraw, ImageFilter, __version__ as PILLOW_VERSION
 
 ROOT = Path(__file__).resolve().parents[2]
 PROJECT = ROOT/'plugins/VoxShift'
@@ -33,6 +34,9 @@ BUTTONS = {'link': (410, 359, 513, 495), 'bypass': (53, 779, 288, 858),
            'robot': (1053, 622, 1406, 727)}
 METERS = {'meter-left': (1504, 299, 1540, 705), 'meter-right': (1676, 299, 1713, 705)}
 FADER = (1564, 297, 1657, 707)
+BASELINE_RGBA_BYTES = 52_678_084
+MAX_RGBA_BYTES = BASELINE_RGBA_BYTES // 10
+MAX_PNG_BYTES = 2_054_487
 
 
 def bounds(box):
@@ -55,7 +59,8 @@ def desaturate_glow(image):
     return Image.fromarray(a.clip(0, 255).astype('uint8'))
 
 
-def knob_frames(source, box, center, radius, bipolar=False):
+def _knob_source_parts(source, box, center, radius):
+    """Recover the original materials before any native-size image fitting."""
     original = source.crop(box).convert('RGBA')
     cx, cy = center[0]-box[0], center[1]-box[1]
     yy, xx = np.mgrid[:original.height, :original.width]
@@ -107,6 +112,12 @@ def knob_frames(source, box, center, radius, bipolar=False):
     texture_chroma = texture[:, :, :3].max(2).astype(float)-texture[:, :, :3].min(2)
     texture_alpha = np.clip((texture_chroma-16)/35, 0, 1)
     texture_alpha *= (rr>radius*1.02)&(rr<radius*1.49)
+    return body, pointer, travel, texture, texture_alpha, (cx, cy)
+
+
+def knob_frames(source, box, center, radius, bipolar=False):
+    """Reference raster frames retained for baseline and artwork validation."""
+    body, pointer, travel, texture, texture_alpha, (cx, cy) = _knob_source_parts(source, box, center, radius)
     for frame in range(FRAMES):
         value = frame/(FRAMES-1)
         pixels = texture.copy()
@@ -116,6 +127,56 @@ def knob_frames(source, box, center, radius, bipolar=False):
         image = Image.alpha_composite(image, pointer.rotate(135-270*value, center=(cx, cy),
                                                             resample=Image.Resampling.BICUBIC))
         yield fit(image, box)
+
+
+def _pointer_center(box, center):
+    """Native pixel pivot, shared by the pointer canvas and its panel bounds."""
+    _, _, width, height = bounds(box)
+    return (round((center[0]-box[0])*width/(box[2]-box[0])),
+            round((center[1]-box[1])*height/(box[3]-box[1])))
+
+
+def _canonical_pointer(pointer, box, center):
+    """Keep all visible pointer pixels in the smallest centered square.
+
+    Rotation is performed by the MPC, so the canonical pointer faces up. The
+    even canvas has its pivot at an integer pixel coordinate. Only fully
+    transparent border pixels are cropped; no resolution, colors or alpha
+    values of the fitted visible pointer are reduced.
+    """
+    pointer = fit(pointer, box)
+    alpha = np.asarray(pointer)[:, :, 3]
+    yy, xx = np.where(alpha != 0)
+    if not len(xx):
+        raise ValueError('Concept pointer contains no visible pixels')
+    cx, cy = _pointer_center(box, center)
+    # One clear pixel also contains the resampler's edge at arbitrary angles.
+    radius = max(1, math.ceil(float(np.max(np.hypot(xx-cx, yy-cy)))))+1
+    image = Image.new('RGBA', (2*radius, 2*radius))
+    crop = (int(xx.min()), int(yy.min()), int(xx.max()+1), int(yy.max()+1))
+    image.paste(pointer.crop(crop), (radius+crop[0]-cx, radius+crop[1]-cy))
+    # RGB in fully transparent pixels has no material/alpha information.
+    pixels = np.asarray(image).copy()
+    pixels[pixels[:, :, 3] == 0] = 0
+    return Image.fromarray(pixels)
+
+
+def knob_parts(source, box, center, radius, bipolar=False):
+    """Return native static body, canonical pointer and 65 body/arc frames.
+
+    The arc frames use the exact old source-over-then-fit order, with only the
+    independent pointer omitted. The shared DSP Lab factorer owns temporal
+    pixel runs; this module owns artwork extraction and component placement.
+    """
+    body, pointer, travel, texture, texture_alpha, _ = _knob_source_parts(source, box, center, radius)
+    frames = []
+    for frame in range(FRAMES):
+        value = frame/(FRAMES-1)
+        pixels = texture.copy()
+        selected = ((travel>=min(135,270*value))&(travel<max(135,270*value))) if bipolar else (travel<270*value)
+        pixels[:, :, 3] = np.rint(255*texture_alpha*selected).astype('uint8')
+        frames.append(fit(Image.alpha_composite(body, Image.fromarray(pixels)), box))
+    return fit(body, box), _canonical_pointer(pointer, box, center), frames
 
 
 def strip(path, images):
@@ -158,34 +219,57 @@ def button_images(source, name, box):
     return fit(off, box), fit(on, box)
 
 
-def meter_frames(source, box):
+def meter_materials(source, box):
+    """Recover clean OFF cells and the concept's cyan/yellow ON material.
+
+    Source-pixel cell bands retain the illustration's actual spacing. The
+    second unlit gray cell and its gutter supply the whole OFF bay, avoiding
+    the irregular near-black silhouettes created by darkening a glow mask.
+    Only the inner bay is changed: outer bezel/track pixels remain original.
+    The painted white cell is replaced with the adjacent cyan cell so only the
+    independent live hold marker can draw a white peak indication.
+    """
     original = source.crop(box).convert('RGBA')
-    raw = np.asarray(original).copy()
-    # Remove the artwork's fixed white peak-hold marker; a separate live hold
-    # strip follows Hold/Parameter on the MPC instead.
-    pale = (raw[:, :, 0] > 100) & (raw[:, :, 1] > 140) & (raw[:, :, 2] > 120)
-    brightness = raw[:, :, 1].copy()
-    raw[pale, 0] = (brightness[pale]*.05).astype('uint8')
-    raw[pale, 2] = brightness[pale]
-    yy, xx = np.mgrid[:original.height,:original.width]
-    top_cells = (yy<55)&(xx>4)&(xx<original.width-5)&(raw[:,:,:3].mean(2)>28)
-    strength = np.clip(raw[:,:,:3].mean(2)/55,0,1.2)
-    raw[top_cells,:3] = (strength[top_cells,None]*np.array([225,235,28])).clip(0,255).astype('uint8')
-    # Existing cyan/yellow segments provide their original bevel and glow.
-    lit = ((raw[:, :, :3].max(2).astype(int)-raw[:, :, :3].min(2) > 25)
-           | (raw[:, :, :3].min(2) > 85))
-    dark = raw.copy()
-    grey = raw[:, :, :3].mean(2)*.12
-    dark[lit, :3] = np.repeat(grey[lit, None], 3, axis=1)
-    dark[:55] = np.asarray(original)[:55]
+    if box == METERS['meter-left']:
+        left, right = 3, 33
+    elif box == METERS['meter-right']:
+        left, right = 10, 37
+    else:
+        raise ValueError('Unknown concept meter geometry')
+    # Measured gutter boundaries in the unchanged 406-pixel source strip.
+    # There are 23 painted cells; animation still has its original 24 steps.
+    edges = (4, 20, 37, 53, 70, 88, 106, 124, 142, 158, 174, 192,
+             209, 227, 244, 262, 280, 298, 314, 332, 349, 366, 384, 402)
+    off = original.copy()
+    gray = original.crop((left, 20, right, 37))
+    for top, bottom in zip(edges, edges[1:]):
+        cell = gray.resize((right-left, bottom-top), Image.Resampling.LANCZOS)
+        off.paste(cell, (left, top))
+    on = original.copy()
+    # At full scale the formerly gray upper cells must illuminate as well.
+    # Reuse the original yellow cell, including its bevel/gutter, rather than
+    # tinting the gray artwork. The two existing yellow cells remain intact.
+    yellow = original.crop((left, 88, right, 106))
+    for top, bottom in zip(edges[:4], edges[1:5]):
+        cell = yellow.resize((right-left, bottom-top), Image.Resampling.LANCZOS)
+        on.paste(cell, (left, top))
+    cyan = original.crop((left, 124, right, 142))
+    on.paste(cyan, (left, 106))
+    return off, on
+
+
+def meter_frames(source, box):
+    """Yield 25 live states with clean gray OFF cells and original lit cells."""
+    off, on = meter_materials(source, box)
+    dark, raw = np.asarray(off), np.asarray(on)
     for step in range(25):
         data = dark.copy()
-        cutoff = round(original.height*(1-step/24))
+        cutoff = round(off.height*(1-step/24))
         data[cutoff:] = raw[cutoff:]
         yield fit(Image.fromarray(data), box)
 
 
-def fader_frames(source):
+def _fader_source_parts(source):
     original = source.crop(FADER).convert('RGBA')
     # The cap covers a regular dark rail and ticks. Recover that local rail from
     # the unobstructed portion immediately below it, at the same x coordinates.
@@ -194,6 +278,13 @@ def fader_frames(source):
     patch = original.crop((old[0], 207, old[2], 207+old[3]-old[1]))
     clean.paste(patch, (old[0], old[1]))
     cap = original.crop((8, 87, 85, 181))
+    return clean, cap
+
+
+def fader_frames(source):
+    """Reference raster frames retained for baseline and material validation."""
+    clean, cap = _fader_source_parts(source)
+    original = clean
     for step in range(FADER_FRAMES):
         image = clean.copy()
         top = round((original.height-cap.height)*(1-step/(FADER_FRAMES-1)))
@@ -201,10 +292,27 @@ def fader_frames(source):
         yield fit(image, FADER)
 
 
+def fader_parts(source):
+    """Return the recovered static rail and one native-size original cap."""
+    clean, cap = _fader_source_parts(source)
+    width, height = bounds(FADER)[2:]
+    cap_size = (round(cap.width*width/clean.width), round(cap.height*height/clean.height))
+    return fit(clean, FADER), cap.resize(cap_size, Image.Resampling.LANCZOS)
+
+
 def build():
+    """Export the concept as shared bitmaps and native moving components.
+
+    DSP Lab factors exact opaque frame pixels into temporal interval patches.
+    This adapter owns the concept's layout, image names, native pointer/fader
+    decomposition and cache budgets. It changes no frame count, resolution,
+    color depth or PNG encoding policy to meet the budgets.
+    """
+    from dsp_lab.images import factor_opaque_frames
+
     target = PROJECT/'skins'
     if target.exists():
-        shutil.rmtree(target)  # generated output only; the source art lives in docs/images
+        shutil.rmtree(target)  # Generated output only; SOURCE remains unchanged.
     target.mkdir(parents=True, exist_ok=True)
     source = Image.open(SOURCE).convert('RGBA')
     if source.size != (1774, 887):
@@ -212,37 +320,153 @@ def build():
     background = source.copy()
     for box in READOUTS.values():
         clean_readout(background, box)
-    background.resize(SIZE, Image.Resampling.LANCZOS).save(target/'concept-panel.png')
+    background = background.resize(SIZE, Image.Resampling.LANCZOS)
     layout = {'size': SIZE, 'frames': FRAMES, 'fader_frames': FADER_FRAMES, 'knobs': {}, 'readouts': {}, 'buttons': {}, 'meters': {},
-              'fader': bounds(FADER), 'source_sha256': hashlib.sha256(SOURCE.read_bytes()).hexdigest()}
+              'fader': bounds(FADER), 'source_sha256': hashlib.sha256(SOURCE.read_bytes()).hexdigest(),
+              'layers': {}, 'pointers': {}, 'button_lights': {}, 'holds': {}}
+    bitmaps, names = {}, {}
+
+    def save_bitmap(image, preferred=None):
+        # Image naming/cross-control aliasing is skin policy. The shared
+        # factorer already owns pixel-run and per-sequence deduplication.
+        digest = hashlib.sha256(struct.pack('>II', *image.size)+image.tobytes()).hexdigest()
+        if digest in bitmaps:
+            return bitmaps[digest]
+        name = preferred or ('layer-'+digest[:20]+'.png')
+        if name in names and names[name] != digest:
+            raise ValueError('Generated bitmap name collision: '+name)
+        image.save(target/name)  # Existing PNG codec defaults; no quality knob.
+        names[name] = digest
+        bitmaps[digest] = name
+        return name
+
+    def factor(name, frames, base_index, box, budget):
+        x, y, _, _ = box
+        try:
+            with factor_opaque_frames(frames, base=frames[base_index], max_output_pixels=budget) as layers:
+                background.paste(layers.base, (x, y))
+                images = [save_bitmap(image) for image in layers.assets]
+                patches = []
+                for placement in layers.placements:
+                    image = layers.assets[placement.asset_id]
+                    patches.append({'image': images[placement.asset_id],
+                        'bounds': [x+placement.x, y+placement.y, image.width, image.height],
+                        'first': placement.first, 'last': placement.last})
+                layout['layers'][name] = {'frames': layers.frame_count, 'base_index': base_index, 'patches': patches}
+        finally:
+            for frame in frames:
+                frame.close()
+
+    def visible_arc_frames(frames, base_index, rect):
+        """Remove pixels hidden by the later opaque button artwork.
+
+        Reference extraction remains untouched. Only production copies replace
+        occluded pixels with their base values, since neither button state can
+        reveal them. Baking OFF buttons after the knob bases preserves the
+        original scene ordering without storing duplicate button backgrounds.
+        """
+        x, y, width, height = rect
+        occlusions = []
+        for button in BUTTONS.values():
+            bx, by, bw, bh = bounds(button)
+            left, top = max(x, bx), max(y, by)
+            right, bottom = min(x+width, bx+bw), min(y+height, by+bh)
+            if right > left and bottom > top:
+                occlusions.append([left, top, right-left, bottom-top])
+        if not occlusions:
+            return frames, occlusions
+        base = frames[base_index]
+        copies = []
+        for frame in frames:
+            image = frame.copy()
+            for left, top, w, h in occlusions:
+                region = (left-x, top-y, left-x+w, top-y+h)
+                image.paste(base.crop(region), region[:2])
+            copies.append(image)
+        for frame in frames:
+            frame.close()
+        return copies, occlusions
+
     for name, (box, center, radius) in KNOBS.items():
-        strip(target/(name+'.png'), knob_frames(source, box, center, radius,bipolar=name in ('pitch','formant')))
-        layout['knobs'][name] = bounds(box)
+        rect = bounds(box)
+        body, pointer, frames = knob_parts(source, box, center, radius, bipolar=name in ('pitch', 'formant'))
+        base_index = FRAMES//2 if name in ('pitch', 'formant') else 0
+        frames, occlusions = visible_arc_frames(frames, base_index, rect)
+        factor(name, frames, base_index, rect, 500_000)
+        layout['layers'][name]['occlusions'] = occlusions
+        cx, cy = _pointer_center(box, center)
+        layout['pointers'][name] = {'image': save_bitmap(pointer, name+'-pointer.png'),
+            'bounds': [rect[0]+cx-pointer.width//2, rect[1]+cy-pointer.height//2, pointer.width, pointer.height]}
+        layout['knobs'][name] = rect
+        body.close()
+        pointer.close()
     for name, box in READOUTS.items():
         layout['readouts'][name] = bounds(box)
     for name, box in BUTTONS.items():
         off, on = button_images(source, name, box)
-        off.save(target/(name+'-off.png'));on.save(target/(name+'-on.png'))
-        layout['buttons'][name] = bounds(box)
+        x, y, _, _ = rect = bounds(box)
+        background.paste(off, (x, y))
+        before, after = np.asarray(off), np.asarray(on)
+        changed = np.any(before != after, axis=2)
+        yy, xx = np.where(changed)
+        if len(xx):
+            left, top, right, bottom = int(xx.min()), int(yy.min()), int(xx.max()+1), int(yy.max()+1)
+            pixels = after[top:bottom, left:right].copy()
+            pixels[~changed[top:bottom, left:right]] = 0
+            light = Image.fromarray(pixels)
+            layout['button_lights'][name] = {'image': save_bitmap(light),
+                'bounds': [x+left, y+top, right-left, bottom-top]}
+            light.close()
+        layout['buttons'][name] = rect
+        off.close()
+        on.close()
     for name, box in METERS.items():
-        strip(target/(name+'.png'), meter_frames(source, box))
-        layout['meters'][name] = bounds(box)
-        frames = []
-        w, h = bounds(box)[2:]
-        for level in range(25):
-            image = Image.new('RGBA', (w, h))
-            if level:
-                y = round((h-4)*(1-level/24))
-                ImageDraw.Draw(image).rectangle((5, y, w-6, y+2), fill=(220, 255, 250, 230))
-            frames.append(image)
-        strip(target/(name+'-hold.png'), frames)
-    strip(target/'output-fader.png', fader_frames(source))
+        rect = bounds(box)
+        layout['meters'][name] = rect
+        factor(name, list(meter_frames(source, box)), 0, rect, 50_000)
+        x, y, w, h = rect
+        marker = Image.new('RGBA', (w-10, 3), (220, 255, 250, 230))
+        layout['holds'][name] = {'image': save_bitmap(marker), 'positions': [
+            {'index': index, 'bounds': [x+5, y+round((h-4)*(1-index/24)), w-10, 3]}
+            for index in range(1, 25)]}
+        marker.close()
+    rail, cap = fader_parts(source)
+    background.paste(rail, bounds(FADER)[:2])
+    layout['fader_thumb'] = {'image': save_bitmap(cap, 'output-cap.png'),
+                             'bounds': list(bounds(FADER)), 'size': list(cap.size)}
+    rail.close()
+    cap.close()
     for name, box in [('previous', (524, 781, 591, 859)), ('next', (1097, 781, 1170, 859))]:
-        fit(source.crop(box), box).save(target/(name+'.png'))
+        # These arrows never change appearance; their touch targets remain in
+        # the generated TUI while their artwork lives once in the panel.
+        arrow = fit(source.crop(box), box)
+        background.paste(arrow, bounds(box)[:2])
+        arrow.close()
         layout['buttons'][name] = bounds(box)
     Image.new('RGBA', (1, 1)).save(target/'hit.png')
+    background.save(target/'concept-panel.png')
     (target/'concept-layout.json').write_text(json.dumps(layout, indent=2)+'\n')
-    print('Generated concept-derived control atlases at 1280 x 628')
+    images = []
+    for path in sorted(target.glob('*.png')):
+        with Image.open(path) as image:
+            images.append({'filename': path.name, 'width': image.width, 'height': image.height,
+                           'rgba_bytes': image.width*image.height*4, 'file_bytes': path.stat().st_size})
+    totals = {'images': len(images), 'rgba_bytes': sum(image['rgba_bytes'] for image in images),
+              'file_bytes': sum(image['file_bytes'] for image in images)}
+    inventory = {'schema': 'voxshift-ui-image-cache-v1', 'source_sha256': layout['source_sha256'],
+        'generator_sha256': hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+        'settings': {'panel_size': list(SIZE), 'pixel_format': 'RGBA8', 'arc_frames': FRAMES,
+                     'meter_frames': 25, 'pointer': 'native continuous rotation of original pointer',
+                     'fader': 'native track and original cap', 'png': 'Pillow defaults',
+                     'pillow_version': PILLOW_VERSION, 'numpy_version': np.__version__,
+                     'factoring': 'dsp_lab.images.factor_opaque_frames'},
+        'baseline_rgba_bytes': BASELINE_RGBA_BYTES, 'expected_decoded_limit_bytes': MAX_RGBA_BYTES,
+        'expected_file_limit_bytes': MAX_PNG_BYTES, 'images': images, 'totals': totals,
+        'budgets_met': totals['rgba_bytes'] <= MAX_RGBA_BYTES and totals['file_bytes'] <= MAX_PNG_BYTES}
+    (target/'image-cache.json').write_text(json.dumps(inventory, indent=2)+'\n')
+    print('Generated concept-derived native controls and exact temporal layers at 1280 x 628')
+    print('Image cache: %d PNG bytes, %d decoded RGBA bytes; budgets %s' %
+          (totals['file_bytes'], totals['rgba_bytes'], 'met' if inventory['budgets_met'] else 'exceeded'))
     return layout
 
 

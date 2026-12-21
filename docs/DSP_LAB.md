@@ -26,7 +26,7 @@ profiles. Historical comparison evidence retains its original DSP Lab version.
 
 ## Agent skill and shared APIs
 
-Use the maintained [DSP Lab skill](https://github.com/freqheads/dsp-lab/blob/2ff81fb8369221eb0c7c55c97692b8a3d3098142/SKILL.md)
+Use the maintained [DSP Lab skill](https://github.com/freqheads/dsp-lab/blob/76919894d8615ff39c78748efa365c09ef1eb96e/SKILL.md)
 for both experiments and infrastructure development. It requires every reusable
 infrastructure component to live in DSP Lab, with plugin-specific adapters,
 fixtures, selectors and comparison objectives here. Its linked guides cover
@@ -34,10 +34,11 @@ package builds, installation, API contracts and comparison policy. The local
 instruction snapshot is installed at `~/.codex/skills/dsp-lab`; invoke `$dsp-lab`.
 Installing that skill does not install the Python package.
 
-The [browser API reference](https://github.com/freqheads/dsp-lab/blob/2ff81fb8369221eb0c7c55c97692b8a3d3098142/docs/api/browser.md)
+The [browser API reference](https://github.com/freqheads/dsp-lab/blob/76919894d8615ff39c78748efa365c09ef1eb96e/docs/api/browser.md)
 documents Python and JavaScript calls, errors, cleanup, provenance and examples.
-This pin is published on [DSP Lab draft PR #1](https://github.com/freqheads/dsp-lab/pull/1).
-It is an exact development commit rather than a tagged release.
+The current pin is published on [DSP Lab draft PR #4](https://github.com/freqheads/dsp-lab/pull/4).
+It is an immutable development commit rather than a tagged release. Older
+browser integrations retain their earlier acquisition pins and reports.
 
 Earlier isolated-formant studies pinned an exact development commit for
 [archived capture validation](https://github.com/freqheads/dsp-lab/blob/ca4c8fa5f8d2f7013cf8dde0d0cea7b80fafd634/docs/api/archive.md)
@@ -48,13 +49,57 @@ in [FORMANT_STUDY.md](FORMANT_STUDY.md). Reference archives retain their origina
 pin; validation does not rewrite them or imply sonic equivalence.
 
 The current development pin is published commit
-[`63643e8aa908042e96864ad5cbc1815e4a34211c`](https://github.com/freqheads/dsp-lab/commit/63643e8aa908042e96864ad5cbc1815e4a34211c).
-It also provides the target-independent
-[`dsp_lab.pitch.yin_f0` API](https://github.com/freqheads/dsp-lab/blob/63643e8aa908042e96864ad5cbc1815e4a34211c/docs/api/pitch.md),
+[`76919894d8615ff39c78748efa365c09ef1eb96e`](https://github.com/freqheads/dsp-lab/commit/76919894d8615ff39c78748efa365c09ef1eb96e).
+It includes the target-independent
+[`dsp_lab.pitch.yin_f0` API](https://github.com/freqheads/dsp-lab/blob/76919894d8615ff39c78748efa365c09ef1eb96e/docs/api/pitch.md),
 including all alternative periods and explicit octave-ambiguity limits.
 The [publication and integration record](PUBLICATION_INTEGRATION.md) explains
 the fresh-install verification and the distinction from the unchanged historical
 F500 runtime, which used a locally bound unpublished patch before publication.
+
+P100 is an archival experiment cohort pinned to
+`63643e8aa908042e96864ad5cbc1815e4a34211c`, with its own recorded Python,
+dependency inventory and build/source hashes. Its exact capture and generator
+guards require that recorded environment. Installing the current image/browser
+pin does not redefine those reports or qualify rerunning P100 under a new
+runtime. Keep the frozen P100 environment separate; see
+[PARAMETER100_API.md](PARAMETER100_API.md) and the experiment's attestation.
+
+## Shared image-frame reuse
+
+Build-time image factoring comes from
+[`dsp_lab.images`](https://github.com/freqheads/dsp-lab/blob/76919894d8615ff39c78748efa365c09ef1eb96e/docs/api/images.md)
+at the current immutable pin. `requirements-build.txt` installs its `images`
+extra; `requirements-dsp-lab.txt` includes `analysis,host,images` for development.
+Released MPC plugins require no DSP Lab or Python runtime installation.
+
+`factor_opaque_frames(frames, *, max_output_pixels, base=None)` accepts equal-size
+opaque 8-bit RGBA Pillow frames and returns owned `FrameLayers`: a detached base,
+deduplicated patch images and inclusive frame-range placements. Active patches
+source-over the base reconstruct each supplied frame exactly. The API does no
+file I/O, resizing, compression or quantization. Callers must close the result
+(or use its context manager), and close each separately reconstructed frame.
+The explicit positive pixel budget includes the base and unique patch bounding
+boxes; it is separate from input/working memory. The shared API guide documents
+types, errors, ownership and reconstruction examples.
+
+VoxShift supplies concept extraction, occlusion policy, image naming/cross-control
+aliases, native component bindings and acceptance limits. Its static panel,
+native continuous pointers/fader, 65-state arcs and 25-state meters reduce PNG
+data from 20,544,872 to 1,661,983 bytes, and unique decoded RGBA pixels from
+52,678,084 to 5,038,808 bytes. The latter is a computed bitmap sum, not a total
+MPC RAM measurement. The original negative meter-mask artifact is intentionally
+corrected using source gray/yellow/cyan segment material. Details, inventory and
+validation are in [CONCEPT_SKIN.md](CONCEPT_SKIN.md) and
+[the image-cache record](../evidence/ui-image-cache.json).
+
+For UI-only work, `preview_concept.py --reuse-snapshots REPORT
+--snapshots-sha256 SHA256` reuses all four retained native contexts. Both options
+are required together; report digest, compiled plugin digest and control vectors
+are checked before reuse. This path queries metadata but renders no new audio;
+its `preview-provenance.json` records that distinction. Omitting the options
+performs the normal four-context native capture. See the concept guide for the
+complete command and required assembled skin/metadata.
 
 ## Setup and run
 

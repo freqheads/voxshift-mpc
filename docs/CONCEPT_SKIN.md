@@ -1,20 +1,23 @@
-# VoxShift 0.2.0 concept skin
+# VoxShift concept skin
 
 The MPC skin now uses the original concept as its panel artwork. The control
-materials are sliced directly from that image, with live atlases replacing the
-painted pointer, arc, fader and meter states. The logo, brushed panel, chrome
+materials are sliced directly from that image. Static material is stored once
+in the panel, pointers and the fader use native moving images, and shared small
+patches reproduce the arc and meter states. The logo, brushed panel, chrome
 border, labels, button faces and preset strip retain the source artwork.
 
 The 1774 × 887 concept is fitted to the MPC's 1280 × 628 tab area. Static pixels
-outside the cleared numeric fields match that fitted source image exactly.
+outside the live-control and cleared numeric regions retain the fitted source.
 Numeric readouts use the MPC's built-in Roboto font and actual plugin display
 values. Pointer positions and bipolar arcs follow the real parameter ranges;
 they do not reproduce the static illustration's inconsistent pointer/value poses.
 
 ## Live pieces
 
-- Pitch, Formant, Drive and Mix: source-metal knobs, illuminated pointers and
-  65-frame violet/cyan arcs. Pitch/Formant arcs grow from their zero centre.
+- Pitch, Formant, Drive and Mix: source-metal bodies and one original pointer
+  bitmap per knob, rotated continuously by the native `RotatingImage` widget.
+  Exact shared patches preserve all 65 violet/cyan arc states. Pitch/Formant
+  arcs grow from their zero centre.
 - Numeric displays: draggable live values with units; double-tap opens the MPC
   edit overlay. The factory presets and original eight audio controls keep
   their existing indices, IDs, ranges and defaults.
@@ -22,7 +25,8 @@ they do not reproduce the static illustration's inconsistent pointer/value poses
 - Transpose, Quantize and Robot: mutually exclusive buttons with active glow.
   Each complete button face and caption has a final, transparent touch target
   that sets Mode directly, without taking hardware focus on the first press.
-- Output: a 49-frame source-chrome fader and live dB readout.
+- Output: one original chrome cap moved continuously by the native
+  `TrackAndThumb` widget over a static recovered rail, plus the live dB readout.
 - Stereo output meters: independent post-mix/output levels, 30 Hz host
   notifications, 250 ms release, -60..0 dB display range and held peak markers.
   Silent audio releases both meters to zero.
@@ -38,11 +42,17 @@ still need verification on an actual MPC.
 ## Build and preview
 
 ```sh
+.venv/bin/python -m pip install -r requirements-build.txt -r requirements-dsp-lab.txt
 .venv/bin/python BUILD_VOXSHIFT.py
-.venv/bin/python -m pip install -r requirements-dsp-lab.txt
 .venv/bin/python mpc-skin/scripts/preview_concept.py
 .venv/bin/python -m unittest discover -s tests -v
 ```
+
+Install `requirements-build.txt` before building. It includes DSP Lab's image
+extra at the same immutable revision as `requirements-dsp-lab.txt`; install the
+latter too when running the audio/reference or browser harness. Regenerating
+only the source skin uses `python mpc-skin/scripts/generate_skin.py` and renders
+no audio. A normal `BUILD_VOXSHIFT.py` run also compiles and executes audio checks.
 
 Installer: `plugins/VoxShift/dist/voxshift-0.2.0-mpc.zip`.
 Interactive asset preview: `plugins/VoxShift/build/concept-preview/index.html`.
@@ -54,8 +64,10 @@ there. These PNGs use values read from the compiled native plugin after audio
 processing, rendered through the generated TUI tree. The browser preview edits
 visual state and can replay captured meter motion; it does not run plugin DSP.
 
-`scripts/concept_art.py` owns the source slicing, atlas frames and measured
-geometry; `scripts/generate_skin.py` owns the native bindings and Q-Link map.
+[`concept_art.py`](../mpc-skin/scripts/concept_art.py) owns source slicing,
+measured geometry, original-material extraction and native image placement;
+[`generate_skin.py`](../mpc-skin/scripts/generate_skin.py) owns the native
+bindings, frame-range gates, touch targets and Q-Link map.
 The browser preview also opens the preset menu with one click; every choice
 loads the complete factory control state. Its mode buttons expose their
 selected state to keyboard and accessibility tools.
@@ -64,11 +76,81 @@ For a source worktree using an already compiled plugin and SDK host, pass
 `--plugin /absolute/voxshift.dylib --host /absolute/host_sim` to
 `mpc-skin/scripts/preview_concept.py`. Generate and assemble the skin first;
 the default paths still use the local build.
+For a cache-only preview, retained native snapshots can be reused:
+
+```sh
+.venv/bin/python mpc-skin/scripts/preview_concept.py \
+  --plugin /absolute/voxshift.dylib --host /absolute/host_sim \
+  --reuse-snapshots /absolute/native-snapshots.json \
+  --snapshots-sha256 EXACT_REPORT_SHA256 \
+  --out measurements/ui-preview-001
+```
+
+The two snapshot options must be supplied together. The tool checks the report's
+exact digest, all four contexts (`neutral`, `deep-house`, `robot`, `bypass`), the
+compiled plugin hash and each requested control vector. It still queries plugin
+metadata through the SDK host; it performs no audio render on this path.
+`preview-provenance.json` records the source report digest and `audio_rendered`.
+Without these options, the preview captures four native audio/control snapshots.
+
 The earlier generic `ui.json` and frozen `skin-params.json` are retired. The build
 generates `skins/`, removes obsolete output skin files, and copies the new assets
 into the package. No image service or downloaded assets are needed to rebuild.
-Atlases remain below 16,384 pixels high; the seven main atlases decode to under
-64 MiB in total. These bounds are engineering checks, not hardware qualification.
+
+## Image reuse and measured size
+
+| Export | PNG file bytes | Decoded RGBA pixel bytes |
+| --- | ---: | ---: |
+| Previous filmstrip export | 20,544,872 | 52,678,084 |
+| Current reuse export | 1,661,983 | 5,038,808 |
+
+The current export uses about 1.66 MB of PNG files and 4.81 MiB of RGBA pixels:
+12.4× less file data and 10.5× less decoded pixel storage. The decoded figure
+is the sum of `width × height × 4` for each unique PNG, rather than a measurement
+of total MPC process RAM. Image objects, renderer/GPU copies and other runtime
+allocations are outside that calculation. `skins/image-cache.json` records
+every bitmap, both totals, source/generator hashes, dependency versions and the
+10× reduction budgets. These measurements use Pillow 13.0.0 and NumPy 2.5.5.
+
+The savings come from image use rather than a new compression or quality setting:
+
+- Static chrome, unlit button faces, fader rail and arrows are baked into the
+  existing panel. Pointer rotation and fader travel reuse their original small
+  bitmaps instead of storing repeated backgrounds for every position.
+- `dsp_lab.images.factor_opaque_frames` groups exact non-base pixel runs into
+  cropped transparent patches with inclusive frame ranges. VoxShift selects
+  the ranges and reuses identical bitmaps across controls. Arcs retain 65 states
+  and meters retain 25; source colors, alpha depth and native resolution remain.
+- Arc pixels hidden by a later opaque Link button are omitted from production
+  layers. Their rectangles are recorded as `occlusions` in the layout. Visible
+  arc pixels reconstruct exactly; the reference extraction still retains the
+  complete original frames.
+- Button illumination stores the ON/OFF difference, and each meter reuses one
+  small peak marker at all 24 nonzero positions. Full-size hold strips and
+  duplicate arrow/button backgrounds are unnecessary.
+
+The shared [image API](https://github.com/freqheads/dsp-lab/blob/76919894d8615ff39c78748efa365c09ef1eb96e/docs/api/images.md)
+is pinned at `76919894d8615ff39c78748efa365c09ef1eb96e`. DSP Lab owns exact
+factoring, reconstruction, pixel-budget checks and returned-image ownership.
+VoxShift owns concept materials, layout, native widget semantics and selectors.
+The reference `knob_frames`, `meter_frames` and `fader_frames` functions remain
+available for validation; the production exporter creates no complete atlases.
+
+## Meter artwork correction
+
+The earlier exporter darkened a color/glow mask to make unlit cells. Its
+irregular mask left near-black negative contours around yellow and white cells.
+The current OFF material repeats an original unlit gray cell and its gutter;
+the outer bezel, painted cell spacing and 24-step level geometry remain intact.
+At full scale, the four originally gray upper cells reuse the original yellow
+material alongside the two existing yellow cells. The fixed white concept cell
+uses neighboring cyan material, leaving the separate live hold marker as the
+white peak indication.
+
+This requested correction intentionally changes the two old meter strips'
+50 reference states. Knob and fader reference raster generation is retained.
+It is a material/compositing correction, with the same meter parameter bindings,
+level range, release and hold behavior.
 
 Top Q-Link row: Pitch, Formant, Drive, Mix. Next row: Output, Link, Mode, Bypass.
 The next bank includes Preset. The concept is a freeform panel; Q-Link bank
@@ -87,18 +169,27 @@ does not replace the saved edits with factory defaults. A two-byte extra-state
 record preserves the selected program. The tests load an actual 0.1.0 chunk and
 verify edited preset chunks round-trip byte-for-byte.
 
-No DSP algorithm changed. Four actual-native comparisons with the previous
-binary (neutral, shifted/formant/drive/mix, Robot and Bypass) are byte-identical.
-The existing 25 functional audio checks also pass. This preserves those tested
-outputs; it does not claim sonic equivalence with Little AlterBoy.
+The image-reuse change uses the existing audio controls and saved-state layout.
+The separate P100 work corrected Robot's target and the 65 Hz tracker boundary;
+its signal evidence is described in [PARAMETER100_RESULTS.md](PARAMETER100_RESULTS.md).
 
-## Verification
+## Verification and historical evidence
 
-The 0.2.0 build passes 20 native host checks, 25 functional audio checks and 14
-integration/asset tests. DSP Lab's shared browser driver passes all seven
-VoxShift preview checks using the published dependency pin. Its own suite passes
-26 Python tests, including six JavaScript protocol tests, and its built wheel
-was exercised with real Chrome outside the source checkout.
+Current image checks cover source materials, cached-frame reconstruction,
+native component bindings, budgets and the full-scale meter endpoint. The local
+skin suite runs 20 tests: 19 pass and one unavailable historical-binary check
+skips. The main suite runs 169: 164 pass and five optional older research-model
+checks skip. The final real-Chrome preview run passes eight checks through
+DSP Lab. [The image-cache record](../evidence/ui-image-cache.json) binds this
+validation and its source/runtime cohort. These checks do not establish total
+MPC RAM usage, hardware appearance or touch behavior. Earlier verification
+hashes describe their older export.
+
+The initial 0.2.0 integration recorded 20 native host checks, 25 functional audio
+checks, 14 integration/asset tests and seven preview checks. Four own-native
+comparisons with the earlier binary were byte-identical in that cohort. These
+are historical measurements, rather than results from rebuilding the current
+image representation.
 
 The P100 button update adds full-face mode and preset-arrow touch targets and
 the single-press preset menu described above. Its retained
@@ -109,11 +200,10 @@ available in the isolated worktree. These checks cover exclusive mode selection,
 all seven preset choices and complete native program control state. They do not
 establish actual MPC touch behavior or sonic parity. The
 [independent source review](../evidence/parameter-100/agent081-ui-review.json)
-confirms that the reviewed sources, generated skin, native binary and browser
-preview still match the retained verification hashes, without repeating audio
-captures or already-passed tests.
+binds that update's source, generated skin, native binary and browser preview
+to its acquisition-time hashes. The image-reuse export is a subsequent change.
 
-The dependency upgrade reproduces all 70 archived 48 kHz baseline comparisons
+The earlier dependency upgrade reproduced all 70 archived 48 kHz baseline comparisons
 exactly from the retained WAVs, including raw and fixed-delay metrics. A fresh
 48 kHz/128-frame smoke run against the installed Little AlterBoy covers neutral,
 dry and Robot with the frozen tone probe. These checks establish integration
@@ -121,7 +211,7 @@ and preserved measurement behavior; hardware and listening acceptance remain
 unverified. Historical 0.1.0 evidence retains its original revision and hashes.
 
 [The 0.2.0 evidence record](../evidence/concept-skin-0.2.0.json) includes artifact
-hashes and the validator's advisory warnings: six secondary numeric/preset hit
-areas are shorter than 48 pixels and two decoded knob atlases exceed the 12 MB
-per-image recommendation. The large primary knobs remain touch targets; atlas
-memory and small secondary targets still require hardware evaluation.
+hashes and the historical validator advisories, including short secondary hit
+areas and two large filmstrips. The large-filmstrip advisories belong to that
+older representation. Current image sizes come from `image-cache.json`; actual
+MPC touch and memory behavior remain separate hardware checks.

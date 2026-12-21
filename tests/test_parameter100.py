@@ -199,6 +199,9 @@ class LoopSupport:
         return study.record(path)
     def setup_plan(self, root):
         policy = study.read(POLICY)
+        # Bind this synthetic policy to the test's declared runtime. The
+        # archived protocol itself keeps its acquisition-time dependency pin.
+        policy['dsp_lab_commit'] = study.PIN
         policy['cases'] = [copy.deepcopy(next(row for row in policy['cases'] if row['family'] == family and row['value'] == value))
                            for family, value in [('Pitch', 0), ('Drive', 100)]]
         for row in policy['cases']:
@@ -254,6 +257,23 @@ class LoopSupport:
 
 
 class CaptureLifecycle(LoopSupport, unittest.TestCase):
+    def setUp(self):
+        # These injected host doubles declare the currently installed library,
+        # independently of the archival P100 capture pin. Keep the production
+        # PIN and old capture records unchanged when build tooling advances.
+        pin=patch.object(study,'PIN',toolchain()['source_commit'])
+        pin.start()
+        self.addCleanup(pin.stop)
+
+    def test_declared_runtime_pin_mismatch_stops_before_capture(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory)
+            self.setup_plan(root)
+            with patch.object(study,'PIN','different-declared-test-cohort'):
+                with self.assertRaisesRegex(ValueError,'Bound noneditable published runtime differs'):
+                    self.run_baseline(root)
+            self.assertFalse((root/'capture').exists())
+
     def run_baseline(self, root, native=None, reference=None):
         with patch.object(feature, 'measure_audio', side_effect=loop_measurement):
             return study.capture_baseline(root / 'plan.json', sha256(root / 'plan.json'), root / 'capture',

@@ -1,0 +1,521 @@
+"""Check the generated native image cache against the original artwork.
+
+These checks do not build a plugin or regenerate assets. Native pointer
+rotation and thumb movement deliberately have no raster-equality claim: the
+MPC performs those transforms. The discrete arc/meter pixels remain exact.
+"""
+import hashlib
+import json
+import os
+from pathlib import Path
+import sys
+import unittest
+
+import numpy as np
+from PIL import Image
+
+ROOT = Path(__file__).resolve().parents[2]
+SKINS = ROOT / 'plugins/VoxShift/skins'
+BASELINE = Path(os.environ.get('VOXSHIFT_UI_CACHE_BASELINE',
+                               '/private/tmp/voxshift-ui-cache-baseline'))
+sys.path.insert(0, str(ROOT / 'mpc-skin/scripts'))
+import concept_art as art
+
+ORIGINAL_PNG_BYTES = 20_544_872
+ORIGINAL_RGBA_BYTES = 52_678_084
+SOURCE_SHA256 = '49d0458f735b0e8967858d4782c7eabb8adac9e02a8ca37d1fdfa420e4a8a1ab'
+TEXTURE_KEYS = {'image', 'filmStrip', 'foregroundImage', 'backgroundImage',
+                'thumbImage', 'revealedImage', 'onImage', 'offImage'}
+PARAMETERS = {'pitch': 1, 'formant': 2, 'drive': 5, 'mix': 6,
+              'meter-left': 8, 'meter-right': 9}
+
+
+def read_image(path):
+    with Image.open(path) as image:
+        return image.convert('RGBA')
+
+
+def image_rect(rect):
+    x, y, width, height = rect
+    return x, y, x + width, y + height
+
+
+def intersection(a, b):
+    left, top = max(a[0], b[0]), max(a[1], b[1])
+    right, bottom = min(a[0] + a[2], b[0] + b[2]), min(a[1] + a[3], b[1] + b[3])
+    return [left, top, right - left, bottom - top] if right > left and bottom > top else None
+
+
+def texture_names(value):
+    if isinstance(value, dict):
+        for key, child in value.items():
+            if key in TEXTURE_KEYS and isinstance(child, str) and child not in ('', 'Invalid'):
+                yield child
+            else:
+                yield from texture_names(child)
+    elif isinstance(value, list):
+        for child in value:
+            yield from texture_names(child)
+
+
+def native_scene(page):
+    """Expand reusable native components so assertions include their placement."""
+    definitions = {item['key']: item['value']
+                   for item in page['componentDefinitions']['localComponentDefinitions']}
+
+    def resolve(handle, mappings):
+        for _ in range(16):
+            if handle in mappings and handle != mappings[handle]:
+                handle = mappings[handle]
+            elif '/' in handle and handle.rsplit('/', 1)[1] in mappings:
+                prefix, tail = handle.rsplit('/', 1)
+                result = prefix + '/' + mappings[tail]
+                if result == handle:
+                    break
+                handle = result
+            else:
+                break
+        return handle
+
+    def walk(definition, parent=(0, 0), mappings=None, gates=()):
+        mappings = mappings or {}
+        for entry in definition.get('componentsData', []):
+            own = dict(mappings)
+            for mapping in entry.get('handle remapping', {}).get('map', []):
+                own[mapping['key']] = resolve(mapping['value'], mappings)
+            bounds = entry['bounds']
+            x, y, width, height = map(float, bounds['bounds'].split())
+            absolute = [parent[0] + x, parent[1] + y, width, height]
+            active = gates + tuple(resolve(handle, own)
+                                   for handle in bounds.get('additionalInvalidatingHandles', []))
+            component = entry['componentData']
+            if component['type'] in definitions:
+                yield from walk(definitions[component['type']], absolute[:2], own, active)
+            else:
+                yield {'name': component['name'], 'type': component['type'],
+                       'data': component['data'], 'bounds': absolute, 'gates': active,
+                       'handle': resolve(component['data'].get('handleName', ''), own)}
+
+    return list(walk(page['tabs'][0]['componentDefinition']))
+
+
+@unittest.skipUnless((SKINS / 'image-cache.json').exists(), 'Generate the image cache first')
+class ImageCacheTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.layout = json.loads((SKINS / 'concept-layout.json').read_text())
+        cls.inventory = json.loads((SKINS / 'image-cache.json').read_text())
+        cls.page = json.loads((SKINS / 'TUI.json').read_text())['pageData']
+        cls.scene = native_scene(cls.page)
+        cls.source = read_image(art.SOURCE)
+        cls.panel = read_image(SKINS / 'concept-panel.png')
+        cls.images = {path.relative_to(SKINS).as_posix(): read_image(path)
+                      for path in SKINS.rglob('*.png')}
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.source.close()
+        cls.panel.close()
+        for image in cls.images.values():
+            image.close()
+
+    def assertPixelsEqual(self, actual, expected, message=''):
+        self.assertEqual(actual.size, expected.size, message)
+        np.testing.assert_array_equal(np.asarray(actual), np.asarray(expected), err_msg=message)
+
+    def assertTransparentPixelsAreEmpty(self, image, message=''):
+        pixels = np.asarray(image)
+        self.assertTrue(np.all(pixels[pixels[:, :, 3] == 0] == 0), message)
+
+    def reconstruct(self, name, index):
+        box = self.layout['knobs'].get(name, self.layout['meters'].get(name))
+        canvas = self.panel.crop(image_rect(box))
+        for patch in self.layout['layers'][name]['patches']:
+            if patch['first'] <= index <= patch['last']:
+                x, y, _, _ = patch['bounds']
+                canvas.alpha_composite(self.images[patch['image']], (x - box[0], y - box[1]))
+        return canvas
+
+    def test_source_resolution_layout_and_inventory_are_preserved(self):
+        self.assertEqual(hashlib.sha256(art.SOURCE.read_bytes()).hexdigest(), SOURCE_SHA256)
+        self.assertEqual(self.source.size, (1774, 887))
+        self.assertEqual(self.panel.size, tuple(self.layout['size']))
+        self.assertEqual(self.layout['source_sha256'], SOURCE_SHA256)
+        self.assertEqual(self.inventory['source_sha256'], SOURCE_SHA256)
+        self.assertEqual(self.inventory['generator_sha256'],
+                         hashlib.sha256(Path(art.__file__).read_bytes()).hexdigest())
+        if (BASELINE / 'concept-layout.json').exists():
+            original = json.loads((BASELINE / 'concept-layout.json').read_text())
+            for key in ('size', 'frames', 'fader_frames', 'knobs', 'readouts', 'buttons', 'meters', 'fader'):
+                self.assertEqual(self.layout[key], original[key], key)
+
+        recorded = {entry['filename']: entry for entry in self.inventory['images']}
+        self.assertEqual(len(recorded), len(self.inventory['images']))
+        self.assertEqual(set(recorded), set(self.images))
+        total_file = total_rgba = 0
+        signatures = set()
+        for filename, image in self.images.items():
+            with self.subTest(image=filename):
+                path = SKINS / filename
+                with Image.open(path) as encoded:
+                    self.assertEqual((encoded.format, encoded.mode), ('PNG', 'RGBA'))
+                rgba_bytes = image.width * image.height * 4
+                self.assertEqual(recorded[filename], {'filename': filename, 'width': image.width,
+                    'height': image.height, 'rgba_bytes': rgba_bytes, 'file_bytes': path.stat().st_size})
+                signature = (image.size, hashlib.sha256(image.tobytes()).digest())
+                self.assertNotIn(signature, signatures, 'Duplicate decoded bitmap stored twice')
+                signatures.add(signature)
+                total_file += path.stat().st_size
+                total_rgba += rgba_bytes
+        self.assertEqual(self.inventory['totals'],
+                         {'images': len(self.images), 'rgba_bytes': total_rgba, 'file_bytes': total_file})
+        self.assertLessEqual(total_file, ORIGINAL_PNG_BYTES // 10)
+        self.assertLessEqual(total_rgba, ORIGINAL_RGBA_BYTES // 10)
+        self.assertTrue(self.inventory['budgets_met'])
+        self.assertEqual(set(texture_names(self.page)), set(self.images), 'Unused or missing native texture')
+        for name in ('pitch', 'formant', 'drive', 'mix', 'output-fader', 'meter-left', 'meter-right',
+                     'meter-left-hold', 'meter-right-hold'):
+            self.assertNotIn(name + '.png', self.images, 'Old full-control atlas remains in the cache')
+
+    def test_native_controls_reuse_the_materials_and_keep_continuous_parameters(self):
+        replacements = {entry['key'] for entry in self.page['replacementStrings']}
+        self.assertTrue(replacements.isdisjoint({'Parameter 0', 'Parameter 1', 'Parameter 2',
+                                                'Parameter 5', 'Parameter 6', 'Parameter 8', 'Parameter 9'}))
+        for name, pointer in self.layout['pointers'].items():
+            with self.subTest(knob=name):
+                controls = [entry for entry in self.scene if entry['name'] == name + ' pointer']
+                self.assertEqual(len(controls), 1)
+                control = controls[0]
+                self.assertEqual(control['type'], 'Knob')
+                self.assertEqual(control['data']['knobType'], 'RotatingImage')
+                self.assertEqual(control['data']['foregroundImage'], pointer['image'])
+                self.assertEqual(control['data']['imageScale'], 1.0)
+                self.assertEqual(control['handle'], f'Parameter {PARAMETERS[name]}')
+                self.assertEqual(control['bounds'], pointer['bounds'])
+                self.assertFalse(np.any(np.asarray(self.images[control['data']['backgroundImage']])[:, :, 3]))
+                drag = [entry for entry in self.scene if entry['name'] == name + ' drag']
+                self.assertEqual(len(drag), 1)
+                self.assertEqual(drag[0]['bounds'], self.layout['knobs'][name])
+                self.assertEqual(drag[0]['handle'], control['handle'])
+                self.assertEqual(drag[0]['data']['knobType'], 'ValueSlider')
+                self.assertEqual(int(drag[0]['data']['textStyle']['colour'], 16) >> 24, 0)
+                self.assertGreater(self.scene.index(drag[0]), self.scene.index(control))
+        thumbs = [entry for entry in self.scene if 'thumbImage' in entry['data']]
+        self.assertEqual(len(thumbs), 1)
+        self.assertEqual(thumbs[0]['type'], 'Slider')
+        self.assertEqual(thumbs[0]['data']['sliderType'], 'TrackAndThumb')
+        self.assertEqual(thumbs[0]['data']['direction'], 'Vertical')
+        self.assertFalse(thumbs[0]['data']['thumbTrackVisible'])
+        self.assertEqual(thumbs[0]['data']['thumbImage'], self.layout['fader_thumb']['image'])
+        self.assertEqual(thumbs[0]['bounds'], self.layout['fader'])
+        self.assertEqual(thumbs[0]['handle'], 'Parameter 0')
+        self.assertFalse(any(entry['data'].get('knobType') == 'FilmStrip' or
+                             entry['data'].get('imageType') == 'FilmStrip' for entry in self.scene))
+
+    def test_native_patch_ranges_and_transparent_pixels_describe_every_state(self):
+        self.assertEqual(set(self.layout['layers']), set(PARAMETERS))
+        for name, layer in self.layout['layers'].items():
+            count = 25 if name.startswith('meter-') else 65
+            self.assertEqual(layer['frames'], count)
+            prefix = name + (' segment ' if name.startswith('meter-') else ' arc ')
+            entries = [entry for entry in self.scene if entry['name'].startswith(prefix)]
+            self.assertEqual(len(entries), len(layer['patches']))
+            for entry, patch in zip(entries, layer['patches']):
+                with self.subTest(layer=name, bounds=patch['bounds']):
+                    self.assertEqual(entry['type'], 'Image')
+                    self.assertEqual(entry['data']['imageType'], 'Regular')
+                    self.assertEqual(entry['data']['image'], patch['image'])
+                    self.assertEqual(entry['bounds'], patch['bounds'])
+                    self.assertEqual(entry['gates'], (f"RangedEnabling/{patch['first']}/{patch['last']}/{count}/Parameter {PARAMETERS[name]}",))
+                    self.assertTrue(0 <= patch['first'] <= patch['last'] < count)
+                    image = self.images[patch['image']]
+                    self.assertEqual(image.size, tuple(patch['bounds'][2:]))
+                    alpha = np.asarray(image)[:, :, 3]
+                    self.assertTrue(np.all((alpha == 0) | (alpha == 255)))
+                    self.assertTrue(np.any(alpha))
+                    self.assertTransparentPixelsAreEmpty(image, patch['image'])
+                    box = self.layout['knobs'].get(name, self.layout['meters'].get(name))
+                    self.assertEqual(intersection(box, patch['bounds']), patch['bounds'])
+
+    def test_all_arc_and_meter_states_reconstruct_exact_visible_pixels(self):
+        for name, layer in self.layout['layers'].items():
+            if name in art.KNOBS:
+                box, center, radius = art.KNOBS[name]
+                body, pointer, frames = art.knob_parts(self.source, box, center, radius,
+                                                      bipolar=name in ('pitch', 'formant'))
+                body.close()
+                pointer.close()
+                bounds = self.layout['knobs'][name]
+            else:
+                frames = list(art.meter_frames(self.source, art.METERS[name]))
+                bounds = self.layout['meters'][name]
+            visible = np.ones((bounds[3], bounds[2]), dtype=bool)
+            expected_occlusions = [rect for button in art.BUTTONS.values()
+                                   if (rect := intersection(bounds, list(art.bounds(button))))]
+            self.assertEqual(sorted(layer.get('occlusions', [])), sorted(expected_occlusions))
+            for x, y, width, height in layer.get('occlusions', []):
+                visible[y-bounds[1]:y-bounds[1]+height, x-bounds[0]:x-bounds[0]+width] = False
+            try:
+                for index, expected in enumerate(frames):
+                    with self.subTest(layer=name, frame=index):
+                        actual = self.reconstruct(name, index)
+                        np.testing.assert_array_equal(np.asarray(actual)[visible], np.asarray(expected)[visible])
+                        actual.close()
+            finally:
+                for frame in frames:
+                    frame.close()
+
+    def test_meter_off_cells_use_original_gray_material_without_negative_imprints(self):
+        # The original yellow and white cells caused the reported dark shapes.
+        # Judge their OFF replacements against the untouched gray cell in the
+        # source, independently of the animation factorer's output.
+        for name, box in art.METERS.items():
+            with self.subTest(meter=name):
+                original = self.source.crop(box)
+                off, on = art.meter_materials(self.source, box)
+                left, right = (3, 33) if name == 'meter-left' else (10, 37)
+                try:
+                    raw, dark, lit = map(np.asarray, (original, off, on))
+                    outside_bay = np.ones(raw.shape[:2], dtype=bool)
+                    outside_bay[4:402, left:right] = False
+                    np.testing.assert_array_equal(dark[outside_bay], raw[outside_bay],
+                                                  err_msg=name + ' original bezel')
+                    np.testing.assert_array_equal(dark[20:37, left:right], raw[20:37, left:right],
+                                                  err_msg=name + ' original gray cell')
+
+                    gray = original.crop((left, 20, right, 37))
+                    try:
+                        for top, bottom in ((4, 20), (88, 106), (106, 124), (124, 142)):
+                            expected = gray.resize((right-left, bottom-top), Image.Resampling.LANCZOS)
+                            try:
+                                self.assertPixelsEqual(off.crop((left, top, right, bottom)), expected,
+                                                       f'{name} clean OFF cell at {top}')
+                            finally:
+                                expected.close()
+                    finally:
+                        gray.close()
+
+                    # Complete the four unlit upper cells with original
+                    # yellow material, preserving the two painted yellow
+                    # cells and all other existing lit cells and gaps.
+                    unchanged = np.ones(raw.shape[:2], dtype=bool)
+                    unchanged[4:70, left:right] = False
+                    unchanged[106:124, left:right] = False
+                    np.testing.assert_array_equal(lit[unchanged], raw[unchanged],
+                                                  err_msg=name + ' original ON material')
+                    yellow = original.crop((left, 88, right, 106))
+                    try:
+                        for top, bottom in ((4, 20), (20, 37), (37, 53), (53, 70)):
+                            expected = yellow.resize((right-left, bottom-top), Image.Resampling.LANCZOS)
+                            try:
+                                self.assertPixelsEqual(on.crop((left, top, right, bottom)), expected,
+                                                       f'{name} original yellow ON cell at {top}')
+                            finally:
+                                expected.close()
+                    finally:
+                        yellow.close()
+                    np.testing.assert_array_equal(lit[106:124, left:right], raw[124:142, left:right],
+                                                  err_msg=name + ' original adjacent cyan cell')
+                    self.assertPixelsEqual(self.reconstruct(name, 0), art.fit(off, box), name + ' cached OFF')
+                    self.assertPixelsEqual(self.reconstruct(name, 24), art.fit(on, box), name + ' cached ON')
+                finally:
+                    original.close()
+                    off.close()
+                    on.close()
+
+    def test_meter_endpoints_light_all_23_cells_and_leave_all_off_cells_gray(self):
+        # Measured centers of the original painted cells, independent of the
+        # current frame generator and its cutoff calculation.
+        centers = (12, 28, 45, 61, 79, 97, 115, 133, 150, 166, 183, 200,
+                   218, 235, 253, 271, 289, 306, 323, 340, 357, 375, 393)
+        for name, box in art.METERS.items():
+            original = self.source.crop(box)
+            empty, full = self.reconstruct(name, 0), self.reconstruct(name, 24)
+            try:
+                source = np.asarray(original).astype(float)
+                left, right = (3, 33) if name == 'meter-left' else (10, 37)
+                source_x = (left + right) // 2
+
+                def sample(pixels, x, y):
+                    return pixels[y-1:y+2, x-1:x+2, :3].mean(axis=(0, 1))
+
+                gray = sample(source, source_x, 28)
+                yellow = sample(source, source_x, 97)
+                cyan = sample(source, source_x, 133)
+                # Halfway between the original gray and lit materials gives
+                # a source-derived distinction between gray and illuminated
+                # cells, without depending on the regenerated ON image.
+                green_threshold = (gray[1] + min(yellow[1], cyan[1])) / 2
+                contrast_threshold = min(yellow[0]-yellow[2], cyan[2]-cyan[0]) / 2
+                dark, lit = np.asarray(empty).astype(float), np.asarray(full).astype(float)
+                native_x = round(source_x * full.width / original.width)
+                for index, source_y in enumerate(centers):
+                    native_y = round(source_y * full.height / original.height)
+                    with self.subTest(meter=name, cell=index):
+                        off_rgb = sample(dark, native_x, native_y)
+                        on_rgb = sample(lit, native_x, native_y)
+                        self.assertLess(off_rgb[1], green_threshold, 'OFF cell is illuminated')
+                        self.assertGreater(on_rgb[1], green_threshold, 'Full-scale cell remains gray')
+                        contrast = on_rgb[0]-on_rgb[2] if index < 6 else on_rgb[2]-on_rgb[0]
+                        self.assertGreater(contrast, contrast_threshold,
+                                           'Full-scale cell lacks original yellow/cyan color')
+            finally:
+                original.close()
+                empty.close()
+                full.close()
+
+    def test_pointer_fader_and_button_original_rgba_materials(self):
+        for name, (box, center, radius) in art.KNOBS.items():
+            body, pointer, frames = art.knob_parts(self.source, box, center, radius,
+                                                  bipolar=name in ('pitch', 'formant'))
+            try:
+                material = self.layout['pointers'][name]
+                self.assertPixelsEqual(self.images[material['image']], pointer, name)
+                x, y, width, height = material['bounds']
+                self.assertEqual(width, height)
+                self.assertEqual(width % 2, 0)
+                self.assertEqual(pointer.size, (width, height))
+                self.assertTransparentPixelsAreEmpty(pointer, name)
+                original = self.layout['knobs'][name]
+                expected_center = (original[0] + round((center[0]-box[0]) * original[2] / (box[2]-box[0])),
+                                   original[1] + round((center[1]-box[1]) * original[3] / (box[3]-box[1])))
+                self.assertEqual((x + width // 2, y + height // 2), expected_center)
+            finally:
+                body.close()
+                pointer.close()
+                for frame in frames:
+                    frame.close()
+        rail, cap = art.fader_parts(self.source)
+        try:
+            material = self.layout['fader_thumb']
+            self.assertEqual(material['bounds'], self.layout['fader'])
+            self.assertEqual(tuple(material['size']), cap.size)
+            self.assertPixelsEqual(self.images[material['image']], cap, 'Original fader cap')
+            self.assertPixelsEqual(self.panel.crop(image_rect(self.layout['fader'])), rail, 'Static fader rail')
+        finally:
+            rail.close()
+            cap.close()
+        for name, box in art.BUTTONS.items():
+            off, on = art.button_images(self.source, name, box)
+            try:
+                bounds = self.layout['buttons'][name]
+                actual = self.panel.crop(image_rect(bounds))
+                self.assertPixelsEqual(actual, off, name + ' off')
+                patch = self.layout['button_lights'][name]
+                image = self.images[patch['image']]
+                controls = [entry for entry in self.scene if entry['name'] == name + ' light']
+                self.assertEqual(len(controls), 1)
+                self.assertEqual(controls[0]['type'], 'Image')
+                self.assertEqual(controls[0]['data']['image'], patch['image'])
+                self.assertEqual(controls[0]['bounds'], patch['bounds'])
+                parameter = 3 if name == 'link' else 7 if name == 'bypass' else 4
+                count = 2 if parameter != 4 else 3
+                index = 1 if parameter != 4 else ('transpose', 'quantize', 'robot').index(name)
+                self.assertEqual(controls[0]['gates'],
+                                 (f'RangedEnabling/{index}/{index}/{count}/Parameter {parameter}',))
+                self.assertTransparentPixelsAreEmpty(image, name + ' light')
+                actual.alpha_composite(image, (patch['bounds'][0]-bounds[0], patch['bounds'][1]-bounds[1]))
+                self.assertPixelsEqual(actual, on, name + ' on')
+                actual.close()
+            finally:
+                off.close()
+                on.close()
+        for name, box in (('previous', (524, 781, 591, 859)), ('next', (1097, 781, 1170, 859))):
+            expected = art.fit(self.source.crop(box), box)
+            actual = self.panel.crop(image_rect(self.layout['buttons'][name]))
+            try:
+                self.assertPixelsEqual(actual, expected, name + ' original fitted arrow')
+            finally:
+                expected.close()
+                actual.close()
+
+    def test_hold_marker_is_one_reused_rgba_bitmap_for_all_24_positions(self):
+        for name, hold in self.layout['holds'].items():
+            bounds = self.layout['meters'][name]
+            self.assertEqual([position['index'] for position in hold['positions']], list(range(1, 25)))
+            entries = [entry for entry in self.scene if entry['name'].startswith(name + ' peak hold ')]
+            self.assertEqual(len(entries), 24)
+            self.assertEqual({entry['data']['image'] for entry in entries}, {hold['image']})
+            marker = self.images[hold['image']]
+            self.assertEqual(marker.size, (bounds[2]-10, 3))
+            self.assertTrue(np.all(np.asarray(marker) == [220, 255, 250, 230]))
+            frozen_path = BASELINE / (name + '-hold.png')
+            frozen = read_image(frozen_path) if frozen_path.exists() else None
+            try:
+                for entry, position in zip(entries, hold['positions']):
+                    self.assertEqual(entry['bounds'], position['bounds'])
+                    self.assertEqual(entry['gates'], (f"RangedEnabling/{position['index']}/{position['index']}/25/Hold/Parameter {PARAMETERS[name]}",))
+                    canvas = Image.new('RGBA', (bounds[2], bounds[3]))
+                    canvas.alpha_composite(marker, (position['bounds'][0]-bounds[0], position['bounds'][1]-bounds[1]))
+                    if frozen is not None:
+                        index = position['index']
+                        self.assertPixelsEqual(canvas, frozen.crop((0, index*bounds[3], bounds[2], (index+1)*bounds[3])),
+                                               f'{name} hold {index}')
+                    canvas.close()
+            finally:
+                if frozen is not None:
+                    frozen.close()
+
+    def test_mode_and_preset_press_targets_keep_their_original_routes(self):
+        definitions = {item['key']: item['value']
+                       for item in self.page['componentDefinitions']['localComponentDefinitions']}
+        entries = definitions['Concept surface']['componentsData']
+        targets = [entry for entry in entries if ' hit ' in entry['componentData']['name']]
+        self.assertEqual(len(targets), 17)
+        for name, parameter, count in (('transpose', 4, 3), ('quantize', 4, 3), ('robot', 4, 3),
+                                       ('previous', 10, 7), ('next', 10, 7)):
+            bounds = self.layout['buttons'][name]
+            selected_states = range(7) if parameter == 10 else [0]
+            for selected in selected_states:
+                for x, y in ((bounds[0]+1, bounds[1]+1),
+                             (bounds[0]+bounds[2]-1, bounds[1]+bounds[3]-1),
+                             (bounds[0]+bounds[2]/2, bounds[1]+bounds[3]/2)):
+                    topmost = None
+                    for entry in reversed(entries):
+                        gates = entry['bounds'].get('additionalInvalidatingHandles', [])
+                        if gates and gates != [f'IndexedEnabling/{selected}/7/Data']:
+                            continue
+                        left, top, width, height = map(float, entry['bounds']['bounds'].split())
+                        if left <= x < left+width and top <= y < top+height:
+                            topmost = entry
+                            break
+                    with self.subTest(button=name, selected=selected, point=(x, y)):
+                        self.assertIsNotNone(topmost)
+                        self.assertIn(topmost, targets)
+                        self.assertEqual(topmost['componentData']['type'], 'Button')
+                        self.assertEqual(topmost['bounds']['acceptsHWFocus'], 'No')
+                        self.assertEqual(topmost['handle remapping']['map'],
+                                         [{'key': 'Data', 'value': f'Parameter {parameter}'}])
+                        data = topmost['componentData']['data']
+                        expected = ((selected + (-1 if name == 'previous' else 1)) % 7 if parameter == 10
+                                    else ('transpose', 'quantize', 'robot').index(name))
+                        self.assertEqual((data['buttonId'], data['numButtonsInGroup']), (expected, count))
+                        self.assertFalse(np.any(np.asarray(self.images[data['onImage']])[:, :, 3]))
+                        self.assertFalse(np.any(np.asarray(self.images[data['offImage']])[:, :, 3]))
+
+    @unittest.skipUnless((BASELINE / 'pitch.png').exists(), 'Original raster snapshot is unavailable')
+    def test_unchanged_knob_and_fader_frames_match_the_frozen_original_assets(self):
+        sequences = []
+        for name, (box, center, radius) in art.KNOBS.items():
+            sequences.append((name, 65, art.knob_frames(self.source, box, center, radius,
+                                                       bipolar=name in ('pitch', 'formant'))))
+        # The 50 old meter states are intentionally superseded by the clean
+        # OFF-material correction. The other 309 original frames stay exact.
+        sequences.append(('output-fader', 49, art.fader_frames(self.source)))
+        for name, count, frames in sequences:
+            frozen = read_image(BASELINE / (name + '.png'))
+            try:
+                width, height = frozen.width, frozen.height // count
+                observed = 0
+                for index, frame in enumerate(frames):
+                    with self.subTest(reference=name, frame=index):
+                        self.assertPixelsEqual(frame, frozen.crop((0, index*height, width, (index+1)*height)))
+                    observed += 1
+                    frame.close()
+                self.assertEqual(observed, count)
+            finally:
+                frozen.close()
+
+
+if __name__ == '__main__':
+    unittest.main()
