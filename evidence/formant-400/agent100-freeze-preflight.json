@@ -1,0 +1,118 @@
+{
+  "status": "pass_complete_public_v2_freeze_preflight",
+  "agent": 100,
+  "created_utc": "2026-12-21T06:27:33.852077+00:00",
+  "private_contents_accessed": false,
+  "seal": {
+    "path": "/private/tmp/voxshift-formant-400/evidence/formant-400/finalists-frozen.json",
+    "sha256": "f6745cb2e7023c8d3f8fc9e2a15a121a92b736c67445a70902330445d4b9404f"
+  },
+  "attested_files": 3496,
+  "processors": {
+    "original": {
+      "complete_manifest_and_src_count": 3,
+      "source_archive_exact_membership_and_bytes": true,
+      "binary_sha256": "6f2fd82a0a15a3bdd34b68a4a9c5a850d0ce01ed3b49c10b70883bf7483dc46b",
+      "build_linkage": "Verified declared source project, exact definitions/build argv/compiler and binary hashes; no historical unknown-binary source inference."
+    },
+    "B088": {
+      "complete_manifest_and_src_count": 4,
+      "source_archive_exact_membership_and_bytes": true,
+      "binary_sha256": "078780f61411ebdf1cf4345fed50d8c7c848615f6c8769b54b9ed6284f1b6ac4",
+      "build_linkage": "Verified declared source project, exact definitions/build argv/compiler and binary hashes; no historical unknown-binary source inference."
+    },
+    "S003": {
+      "complete_manifest_and_src_count": 4,
+      "source_archive_exact_membership_and_bytes": true,
+      "binary_sha256": "d3d7d40480132c14f7984c07ba547416b0474783c81c38cf5eebe0f9c829f8b4",
+      "build_linkage": "Verified declared source project, exact definitions/build argv/compiler and binary hashes; no historical unknown-binary source inference."
+    },
+    "S007": {
+      "complete_manifest_and_src_count": 4,
+      "source_archive_exact_membership_and_bytes": true,
+      "binary_sha256": "61a97993866a339c2c2dd53f6678a86feaae2337c1857e9bc37b16846cce19c3",
+      "build_linkage": "Verified declared source project, exact definitions/build argv/compiler and binary hashes; no historical unknown-binary source inference."
+    },
+    "R067": {
+      "complete_manifest_and_src_count": 4,
+      "source_archive_exact_membership_and_bytes": true,
+      "binary_sha256": "8089c7c7e68346a4cf2c5d76fb5562d015b134fb11967cc8afdf7d914e36c905",
+      "build_linkage": "Verified declared source project, exact definitions/build argv/compiler and binary hashes; no historical unknown-binary source inference."
+    }
+  },
+  "archives": {
+    "/private/tmp/voxshift-f300-comparators/framework-source.tar.gz": {
+      "all_file_members": 19,
+      "source_file_members": 19,
+      "frozen_runtime_caches_retained_but_excluded_from_live_source_comparison": 0,
+      "exact_source_membership_and_bytes": true
+    },
+    "/private/tmp/voxshift-f300-comparators/scripts-source.tar.gz": {
+      "all_file_members": 18,
+      "source_file_members": 15,
+      "frozen_runtime_caches_retained_but_excluded_from_live_source_comparison": 3,
+      "exact_source_membership_and_bytes": true
+    }
+  },
+  "dsp_lab": {
+    "package": "freqheads-dsp-lab",
+    "version": "1.2.0.dev0",
+    "source_commit": "ca4c8fa5f8d2f7013cf8dde0d0cea7b80fafd634"
+  },
+  "runtime_inventory_exact": true,
+  "compiler": {
+    "compiler_path": "/usr/bin/c++",
+    "backend_path": "/Library/Developer/CommandLineTools/usr/bin/clang",
+    "sdk_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+    "sdk_version": "27.0",
+    "all_declared_identities_verify": true,
+    "scope": "Current machine inventory; no whole OS snapshot claim."
+  },
+  "preserved_initial_audit_failure": {
+    "stage": "S003 strict archive member assertion",
+    "error": "AssertionError: S003",
+    "finding": "macOS tar included five AppleDouble provenance metadata entries per finalist archive. The four compiler input files already matched exactly. Each metadata entry is the same 163-byte AppleDouble v2 record (magic 0x00051607) containing com.apple.provenance and an empty resource fork.",
+    "resolution": "Coordinator retained v1 locally and prepared clean archives/revised preaccess seal. The strict auditor requires archive file members to equal the full compiler-input set without filtering metadata. No capture or build was repeated."
+  },
+  "review_script_sha256": "497edc94fe6524ecd23648ade01566ac8c0366111eecaabdeff2d9300ac12d3e",
+  "preaccess_revision": {
+    "prior_seal": {
+      "path": "/private/tmp/voxshift-f400-final-freeze-v1.json",
+      "sha256": "9d6f3cf72cb4c3a7d40b5c06fba13bbb068c86625aad6e2bb874893cd66d0537"
+    },
+    "clean_seal": {
+      "path": "/private/tmp/voxshift-formant-400/evidence/formant-400/finalists-frozen.json",
+      "sha256": "f6745cb2e7023c8d3f8fc9e2a15a121a92b736c67445a70902330445d4b9404f"
+    },
+    "prior_archives_and_preflight_preserved_and_hash_verified": true,
+    "only_changes": [
+      "three candidate source_archive path/hash records",
+      "created_utc",
+      "explicit pre_access_archive_hygiene_revision note"
+    ],
+    "source_binary_definitions_selection_runtime_protocol_and_criteria_unchanged": true,
+    "strict_archive_membership_rechecked_without_filtering": true
+  },
+  "comparator_build_argv_and_sdk_builder_identity_checked": true,
+  "public_API_method_review": {
+    "finding": "No blocker in reviewed capture/development API or source/build/runtime access ordering.",
+    "portable_tests_passed": 26,
+    "scope": "20 F400 source/model/policy/capture-guard tests and 6 F300 source-wrapper tests. No plugin hosting or private access.",
+    "claims_remain_separate": [
+      "development eligibility",
+      "fresh fidelity qualification",
+      "functional safety/state/latency/stereo/resource behavior",
+      "listening acceptance",
+      "hardware qualification"
+    ]
+  },
+  "review_script": {
+    "path": "/private/tmp/voxshift-f400-agent100/review.py",
+    "sha256": "497edc94fe6524ecd23648ade01566ac8c0366111eecaabdeff2d9300ac12d3e"
+  },
+  "publication_script": {
+    "path": "/private/tmp/voxshift-f400-agent100/publish_preflight.py",
+    "sha256": "1eaa37248fb2b8c0f317deed72326cf27a8ccd8f4180bcb809687001e3ec4526"
+  },
+  "decision": "Complete mandatory public source/build/runtime/protocol seal passes before reserved access. This is not a fresh-fidelity, functional, listening, sonic-identity, hardware or deployment verdict."
+}

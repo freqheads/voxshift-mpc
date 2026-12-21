@@ -1,0 +1,67 @@
+{
+  "protocol_id": "f400-agent093-rates-blocks-resources-v1",
+  "status": "predeclared before finalist identities or native execution",
+  "objective": "Bounded actual-native finite, deterministic and block-segmentation behavior on synthetic inputs; independently report neutral impulse delay, reported latency, offline elapsed time, CPU and process high-water RSS. No reference fidelity, listening acceptance, hard realtime or MPC qualification claim.",
+  "sample_rates_hz": [32000, 44100, 48000, 88200, 96000],
+  "process_blocks_frames": [1, 37, 128, 512, 1024],
+  "block_reference_frames": 128,
+  "formants_semitones": [-12, 0, 12],
+  "fresh_process_repeats": 2,
+  "controls": {"Output": 0, "Pitch": 0, "Formant": 0, "Link": 0, "Mode": 0, "Drive": 0, "Mix": 100, "Bypass": 0},
+  "synthetic_signal": {
+    "version": "agent093-rates-v1",
+    "leading_silence_seconds": 0.125,
+    "active_seconds": 0.375,
+    "trailing_silence_seconds": 0.25,
+    "left_fundamental_hz": 173,
+    "right_fundamental_hz": 227,
+    "harmonic_amplitudes": [0.12, 0.035, 0.02],
+    "harmonic_indices": [1, 3, 5],
+    "noise_standard_deviation": 0.003,
+    "noise_seed": 400093,
+    "noise_shape": "(active_frames, 2), fresh generator at each rate",
+    "linear_fade_seconds": 0.01,
+    "transient": "At active-relative round(0.1875*rate), add [0.08,-0.06] after fading the tonal/noise excitation",
+    "construction": "Compute independently at each sample rate from DSP Lab time_axis/tone/normal_noise/linear_fade/stereo. No resampling or normalization. Cast to stereo float32 once through stereo assembly."
+  },
+  "neutral_impulse": {
+    "block_frames": 128,
+    "formant_semitones": 0,
+    "repeats": 2,
+    "same_total_and_leading_silence_duration_as_signal": true,
+    "amplitudes": [0.125, -0.25],
+    "measurement": "Raw per-channel maximum-absolute sample frame minus known input impulse frame; retain both channels, peak amplitudes, raw hashes and host reported latency. Additive startup floors remain included. No fitted offset, gain, phase or polarity."
+  },
+  "host_policy": {
+    "adapter": "/private/tmp/voxshift-formant-400/comparison/candidate_host.py",
+    "source": "Own VoxShift native VST2 binary only; exact supplied binary SHA-256 required",
+    "lifecycle": "Existing adapter fresh native instance, SDK double-open identification, explicit original eight controls and checked readback before mains-on, start/stop processing, close",
+    "announced_blocks": "Existing adapter announces max(32,block), then max(128,block); host callback returns max(128,block)",
+    "rendered_calls": "Requested block size, final remainder may be shorter",
+    "preroll_or_warmup_discarded": false,
+    "host_latency_compensation": false,
+    "output_normalization": "none",
+    "transport": "dsp_lab.hosts.render_float32; fresh child process for every render",
+    "audio_retention": "Only in memory/disposable DSP Lab workspace; permanent outputs are scalar JSON, config and diagnostics"
+  },
+  "acceptance": {
+    "finite_and_length": "Every requested native render must complete, return input frame count and finite samples; failures retained without retry or replacement",
+    "determinism": "Two fresh-process outputs must have exactly identical little-endian float32 sample bytes in every rate/block/formant cell and neutral impulse repeat",
+    "block_segmentation": "At fixed binary/rate/formant, each first-repeat output must have exactly identical little-endian float32 bytes to block128; all samples including startup and tail retained",
+    "identity": "Explicit binary/adapter/protocol/driver/worker/runtime hashes unchanged before versus after each run",
+    "reported_latency_consistency": "At fixed binary/rate, reported latency must agree across blocks, formants, repeats and neutral impulse; measured-minus-reported latency is retained as an observation",
+    "resource_budget": null,
+    "resource_verdict": "Descriptive only; no maximum elapsed time, CPU, RSS, throughput, realtime or device acceptance threshold has been supplied",
+    "other_rates": "Finite/deterministic/segmentation diagnostics only; reference fidelity is not qualified outside 48000 Hz"
+  },
+  "resource_scope": {
+    "parent_elapsed_seconds": "perf_counter around DSP Lab subprocess transport, including child startup/imports, serialization, process execution and teardown",
+    "worker_render_elapsed_seconds": "perf_counter around existing candidate_host.render, including library loading, allocation, lifecycle, Python block copying/dispatch, output checks and adapter provenance",
+    "worker_render_cpu_seconds": "Change in RUSAGE_SELF user+system CPU around existing candidate_host.render; includes that whole process render path, not isolated native callback time",
+    "worker_peak_rss_bytes": "macOS RUSAGE_SELF ru_maxrss bytes for the entire fresh Python process, including interpreter, NumPy/DSP Lab imports, transport input/output buffers, native code/state and temporary allocations; not plugin-only memory or an incremental allocation",
+    "environment": "Record OS/Python/DSP Lab/runtime modules; concurrent machine load may affect timing",
+    "no_realtime_claim": true
+  },
+  "expected_renders_per_binary": 160,
+  "access_and_change_limits": "Synthetic inputs only. Do not read private F400 manifest/audio or vendor implementations. No comparison/scripts/framework/production source edits, installs, publication, post-result threshold changes, tuning or hidden retries. At most three exact finalists supplied later by root plus known-source original/B088 comparators."
+}

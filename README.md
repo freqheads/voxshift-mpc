@@ -121,3 +121,9 @@ The [third 100-agent round](docs/FORMANT300_RESULTS.md) includes fresh validatio
 [API docs](docs/FORMANT300_API.md), and [Little AlterBoy documentation/binary clues](docs/LITTLE_ALTERBOY_REFERENCES.md).
 Neither finalist passes the case-regression guard; the production DSP and MPC
 installation remain unchanged.
+
+The [fourth 100-agent round](docs/FORMANT400_RESULTS.md) investigates retained
+phase history, tracker behavior and guarded grain activation. Its
+[development API](docs/FORMANT400_API.md) and
+[sealed capture API](docs/FORMANT400_CAPTURE_API.md) document the shared DSP Lab
+workflow and exact native research builds.

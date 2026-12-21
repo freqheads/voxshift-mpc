@@ -245,3 +245,10 @@ The [third 100-agent round](FORMANT300_RESULTS.md) tests fractional clocks and
 fixed sample advances, with [API and attestation docs](FORMANT300_API.md).
 Neither fresh finalist qualifies. The [public-source and binary-clue record](LITTLE_ALTERBOY_REFERENCES.md)
 distinguishes documented lineage from unproved implementation hypotheses.
+
+The [fourth 100-agent round](FORMANT400_RESULTS.md) measures retained phase
+history and tests 106 new tracker/clock/activation configurations. It retains
+all earlier material as development data and seals three exact finalists before
+new reserved capture. See the [development API](FORMANT400_API.md) and
+[fresh-capture contract](FORMANT400_CAPTURE_API.md) for reproducible controls,
+source/runtime attestation and unchanged qualification criteria.

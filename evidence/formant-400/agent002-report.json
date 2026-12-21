@@ -1,0 +1,132 @@
+{
+  "agent": 2,
+  "status": "complete_predeclared_sources_frozen",
+  "created_utc": "2026-12-21T04:07:28.905838+00:00",
+  "protocol": "f400-first-peak-persistent-clock-tracker-history-v1",
+  "generator": {
+    "path": "/private/tmp/voxshift-formant-400/comparison/formant400_models.py",
+    "sha256": "ba90c4f53f5c93e18f3095ae450ac13b57f741c8f77157d7c71dac43270c8bc3"
+  },
+  "model_manifest": {
+    "path": "/private/tmp/voxshift-f400-models-v2/candidates.json",
+    "sha256": "b3d817cd0694ddfecdda6b449ef6fb4b94e2194bd6892dd71401330205483233"
+  },
+  "model_count": 80,
+  "ids": [
+    "R005",
+    "R084"
+  ],
+  "axes": {
+    "clock": [
+      "peak",
+      "persistent_first_peak"
+    ],
+    "hop_decimated": [
+      64,
+      128,
+      192,
+      384
+    ],
+    "period_tau_ms": [
+      0.0,
+      15.0
+    ],
+    "voiced_hold_ms": [
+      0.0,
+      10.0,
+      25.0,
+      50.0,
+      100.0
+    ]
+  },
+  "separate_controls": [
+    {
+      "candidate_id": "B088-control",
+      "definitions": {
+        "VOXSHIFT_EXPERIMENTAL_FORMANT": 2,
+        "F100_EPOCH": 0,
+        "F100_TAPER": 2,
+        "F100_SUPPORT": 0,
+        "F100_INTERPOLATION": 1
+      },
+      "exact_anchor": "B088",
+      "control": true,
+      "control_kind": "source-exact"
+    },
+    {
+      "candidate_id": "P001-control",
+      "definitions": {
+        "VOXSHIFT_EXPERIMENTAL_FORMANT": 2,
+        "F100_EPOCH": 0,
+        "F100_TAPER": 2,
+        "F100_SUPPORT": 0,
+        "F100_INTERPOLATION": 1
+      },
+      "exact_anchor": "P001",
+      "control": true,
+      "control_kind": "source-exact"
+    },
+    {
+      "candidate_id": "P001-availability-control",
+      "definitions": {
+        "VOXSHIFT_EXPERIMENTAL_FORMANT": 2,
+        "F100_EPOCH": 0,
+        "F100_TAPER": 2,
+        "F100_SUPPORT": 0,
+        "F100_INTERPOLATION": 1
+      },
+      "exact_anchor": null,
+      "control": true,
+      "control_kind": "availability-pruning-only"
+    }
+  ],
+  "equations": {
+    "source": "q=m+r*(t-m)+(r-1)*T_m+8.75*min(1,abs(smoothed F)); t=clock-N",
+    "support": "|r*(t-m)/T_m|<1; triangle w=1-|r*(t-m)/T_m|",
+    "output": "sqrt(r)*sum(w*x(q)); exact causal Catmull-Rom stencil; no fitted gain/phase/delay",
+    "period": "Ttarget=sr/max(65,grainTracker.hz); first effective acquisition snaps T; later voiced T+=a*(Ttarget-T)",
+    "period_coefficient": "a=1 if tau=0, else 1-exp(-1/(0.001*tau_ms*sr))",
+    "voicing": "Tracker.voiced persists between analyses; raw true refreshes ceil(0.001*hold_ms*sr) remaining frames; raw false holds last smoothed T, then deactivates",
+    "peak": "search positive maximum over previous+[.7T,1.3T], wait until clock>=previous+1.3T; reacquisition clears mark sequence",
+    "persistent_seed": "once/reset: maximum over [clock-T,clock-1]; add seed m; p=(clock-m)/T, account any crossed cycle",
+    "persistent_clock": "after seed every sample p+=1/T even while unvoiced; if p>=1 then p-=1 and m=clock-p*T; emit only while effectively voiced",
+    "gap": "period and persistent phase survive unvoiced gaps; mark-list reset/pruning is independent of persistent phase; no chase of missing historical peaks",
+    "bound": "T_m<=sr/65; |q-t|<=abs(r-1)*(1+1/r)*(sr/65)+8.75; require E+3<N and N+E+3<History",
+    "availability": "at least one stored supported grain and every stored supported grain must have its full causal retained cubic stencil; this is not a guarantee that all theoretical window marks exist",
+    "retention": "History=16384; Marks=128; remove overwritten oldest marks using logical ring traversal",
+    "limits": "Fidelity qualified only at48kHz. Nearzero ramp inherited engineering regularization; no identified vendor continuity or mechanism."
+  },
+  "development_access": "No candidate fidelity scoring or F400 private manifest/audio access. Only own-source/synthetic functional checks. All historicalF100/F200/F300 are development.",
+  "pre_render_amendment": "Original tracker-only4hop*4tau*5hold draft never frozen/rendered. Root explicitly amended to2clock*4hop*2tau*5hold before generator creation. Both drafts disclosed in MODEL_DECLARATION.md.",
+  "source_preflight": "v1generated/build-onlysevenSDKcorners/controls; prior to any candidateaudio, strictall-stored-supported-stencilguard and controlprovenance added. v1retained; v2final.",
+  "unit_tests": {
+    "count": 4,
+    "passed": 4,
+    "command": "python -m unittest discover -s tests -p test_formant400_models.py -v"
+  },
+  "native_preflight": {
+    "path": "/private/tmp/voxshift-formant-400/evidence/formant-400/agent002-native-preflight.json",
+    "sha256": "2fbe52e0cf69c9857bba177715aa513d889a19e8419f82b50b88c068d3997853",
+    "sdk_builds": 83,
+    "functional_renders": 84,
+    "all_finite": true,
+    "neutral_arrays_byte_equal_P001": 28,
+    "instrumented_cases": 32,
+    "blends": 5857939,
+    "empty_blends": 0,
+    "invalid_blended_stencils": 0,
+    "valid_stencils": 14690836,
+    "nonfinite_frames": 0,
+    "invalid_phase_frames": 0,
+    "all_sources_unchanged": true
+  },
+  "preserved_harness_failure": {
+    "reason": "SDK hidden visibility omitted the audit export; no instrumented probe had run. Added explicit default visibility; reused83successfulnativebuilds/84functionalrenders unchanged.",
+    "original_script_sha256": "ebc96d01c0bf4922e3c3500baaf8ed10b862b86e48805537c020b14fd7c0ec7a",
+    "original_log_sha256": "8f29b208e92e84e20f5bd20e40628790c12ba1baefa86e1e596ec633a71b694e",
+    "resume_script_sha256": "5b9f9f8b81eea5a58b78f30bec28cd94771591a13344f1b562856ca7504ee159"
+  },
+  "production_source_changed": false,
+  "installed_plugin_changed": false,
+  "limits": "Finite bounded synthetic checks and explicit own-source coordinate bounds only. Instrumented copies are not scored candidates. Availability does not ensure all theoretical marks exist. No reference identity, listening, hardware or general supported-rate claim."
+}
