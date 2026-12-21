@@ -1,0 +1,93 @@
+{
+  "agent": 95,
+  "status": "completed",
+  "created_utc": "2026-12-21T03:27:39.367497+00:00",
+  "seal": {
+    "path": "/private/tmp/voxshift-formant-300/evidence/formant-300/finalists-frozen.json",
+    "sha256": "440a6f1f2df8815cb35f7bab67f2074fccfdae3260b63a60bbb74651255b3cae"
+  },
+  "runner": {
+    "path": "/private/tmp/voxshift-f300-agent095/capture.py",
+    "sha256": "a96153dd9264402665e5b025c3966491aef2f8cde4f50fb71ac0eb3b93425f68"
+  },
+  "dsp_lab": {
+    "package": "freqheads-dsp-lab",
+    "version": "1.2.0.dev0",
+    "source_commit": "ca4c8fa5f8d2f7013cf8dde0d0cea7b80fafd634"
+  },
+  "objective": "One frozen fresh56-case licensed reference campaign; new known-source original and B088 comparisons. No finalist audio or tuning.",
+  "attempts": 1,
+  "reserved_manifest_sha256": "3d94af18725805010053095b58e5f2e7cde30f9bb9403302b3188a143bdd40c6",
+  "runs": {
+    "original": {
+      "summary": {
+        "path": "/private/tmp/voxshift-f300-fresh-reference/summary.json",
+        "sha256": "052a5dbd6ce558667ed6bb40cbea1525d64b7901b58e13310c93a9422f769d41"
+      },
+      "cases": 56,
+      "calibration": {
+        "measured_impulse_peak_delay_samples": {
+          "reference": 2419,
+          "candidate": 2048
+        },
+        "candidate_offset_frames": -371,
+        "reported_latency_samples": {
+          "reference": 2417,
+          "candidate": 2048
+        },
+        "policy": "one neutral impulse calibration fixed across all formant settings; no per-case fitting"
+      },
+      "candidate_sha256": "6f2fd82a0a15a3bdd34b68a4a9c5a850d0ce01ed3b49c10b70883bf7483dc46b",
+      "reference_reuse": null,
+      "readbacks_and_matrix_verified": true
+    },
+    "B088": {
+      "summary": {
+        "path": "/private/tmp/voxshift-f300-comparator-validation/B088/summary.json",
+        "sha256": "17c2355dcb7cafeb7f8087546f2116ebef32ad3598b41a76c4f7fd76682ffdcc"
+      },
+      "cases": 56,
+      "calibration": {
+        "measured_impulse_peak_delay_samples": {
+          "reference": 2419,
+          "candidate": 2419
+        },
+        "candidate_offset_frames": 0,
+        "reported_latency_samples": {
+          "reference": 2417,
+          "candidate": 2417
+        },
+        "policy": "one neutral impulse calibration fixed across all formant settings; no per-case fitting"
+      },
+      "candidate_sha256": "078780f61411ebdf1cf4345fed50d8c7c848615f6c8769b54b9ed6284f1b6ac4",
+      "reference_reuse": {
+        "run": "/private/tmp/voxshift-f300-fresh-reference",
+        "summary_sha256": "052a5dbd6ce558667ed6bb40cbea1525d64b7901b58e13310c93a9422f769d41",
+        "original_source": {
+          "git_head": "95f97478a102abd4f02b643e096a0c30b58296a6",
+          "files_sha256": {
+            "comparison/run.py": "4c5a0786cd8be548b0969c71909c0c9758808e645f54746fab7803d96a00fc04",
+            "comparison/candidate_host.py": "b639e40de64795f88c7ec93b3432dccd1492bf74d3890ea85263aebb91b83829",
+            "comparison/probe_recipes.py": "8501e292eafdd47bfc310b9a44c271e2c7a2433483b795c2c16a4e0f279004e4",
+            "plugins/VoxShift/src/VoiceEngine.h": "687d600afdebb6bca05bccfdc5db92226320a10b945b5d81f683451d7345dfed",
+            "plugins/VoxShift/src/VoxShift.cpp": "158f1a3b104015ebe899172797d2fa5c63932ab788e75181f4a1d7bf1e22cfb5",
+            "framework/mpc_plugin.h": "66855a26332c98e69d9e340c9f2a5d95cb2e5a394c3f034e8aae80f0795de782",
+            "framework/mpc_resources.h": "fe6e8a06d565d661bbde8c36e5bac1476f22662cc05279372950aa3864bbf19f",
+            "framework/mpc_vst2_abi.h": "92a6dd115535ed15f355790807543b48eeda5cb78a1918422ffae205b3ec786b",
+            "comparison/formant_study.py": "42e9e650a4092f2d79a922a0b026fbe23a5c50962d4ce466c91f87ae7f3b28d8"
+          }
+        }
+      },
+      "readbacks_and_matrix_verified": true
+    }
+  },
+  "before_attestation_count": 3462,
+  "completed": true,
+  "execution_manifest": {
+    "path": "/private/tmp/voxshift-f300-execution.json",
+    "sha256": "d35ea117f91d37f90492edfc3b59b432c1012fcf7257bb4d46e3a706fcbf0efd"
+  },
+  "after_attestation_count": 3462,
+  "all_attested_unchanged": true,
+  "limitations": "Reference fidelity measurements only; no finalist validation, listening, sonic identity, MPC or release claim. No hidden retries."
+}

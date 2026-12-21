@@ -1,0 +1,206 @@
+{
+  "status": "completed",
+  "executions": 1,
+  "reference_recaptured": false,
+  "seal_sha256": "440a6f1f2df8815cb35f7bab67f2074fccfdae3260b63a60bbb74651255b3cae",
+  "execution_manifest_sha256": "d35ea117f91d37f90492edfc3b59b432c1012fcf7257bb4d46e3a706fcbf0efd",
+  "validation_report": "/private/tmp/voxshift-f300-validation-report.json",
+  "validation_report_sha256": "7dbd995d7031e8a87218a809ec3f6f56ad0262043f2d1681be015b7d6e9060c4",
+  "preflight": {
+    "status": "preflight_passed_waiting_capture",
+    "seal_sha256": "440a6f1f2df8815cb35f7bab67f2074fccfdae3260b63a60bbb74651255b3cae",
+    "verified_artifact_count": 3462,
+    "archive_checks": [
+      {
+        "kind": "candidate",
+        "id": "P001",
+        "archive_source_hash_match": true,
+        "archive_files": 4
+      },
+      {
+        "kind": "candidate",
+        "id": "P002",
+        "archive_source_hash_match": true,
+        "archive_files": 4
+      },
+      {
+        "kind": "comparator",
+        "id": "original",
+        "archive_source_hash_match": true,
+        "archive_files": 3
+      },
+      {
+        "kind": "comparator",
+        "id": "B088",
+        "archive_source_hash_match": true,
+        "archive_files": 4
+      },
+      {
+        "archive": "framework_archive",
+        "file_hash_matches": 19
+      },
+      {
+        "archive": "sdk_archive",
+        "file_hash_matches": 18
+      }
+    ],
+    "scope": "Source/archive/compiler/runtime hash preflight only; no reserved data or reference audio accessed."
+  },
+  "candidates": [
+    {
+      "id": "P001",
+      "case_count": 56,
+      "all_core_metrics_finite": true,
+      "engineering_assessment": {
+        "criteria": "Both shifted-natural component means <0 and every shifted-natural component regression <=+1.0 dB against BOTH comparators. Predeclared research criterion, not a perceptual/release threshold.",
+        "comparators": {
+          "original": {
+            "both_primary_components_improve": true,
+            "all_natural_shifted_regressions_at_most_1db": false,
+            "meets_engineering_criteria": false
+          },
+          "B088": {
+            "both_primary_components_improve": true,
+            "all_natural_shifted_regressions_at_most_1db": false,
+            "meets_engineering_criteria": false
+          }
+        },
+        "meets_criteria": false
+      },
+      "primary": {
+        "original": {
+          "mean_change_db": {
+            "residual_rms_dbfs": -3.6815461502448557,
+            "spectral_magnitude_rmse_db": -1.5312463684142459
+          },
+          "mixed_mean_db": -2.606396259329551,
+          "worst": {
+            "residual_rms_dbfs": {
+              "id": "user-00/formant-m12",
+              "change_db": 3.689386524157694
+            },
+            "spectral_magnitude_rmse_db": {
+              "id": "user-02/formant-m6",
+              "change_db": 1.5880811849091545
+            }
+          },
+          "regression_count": {
+            "residual_rms_dbfs": 4,
+            "spectral_magnitude_rmse_db": 10
+          },
+          "improvement_count": {
+            "residual_rms_dbfs": 32,
+            "spectral_magnitude_rmse_db": 26
+          }
+        },
+        "B088": {
+          "mean_change_db": {
+            "residual_rms_dbfs": -0.508548788110359,
+            "spectral_magnitude_rmse_db": -0.02168820096023229
+          },
+          "mixed_mean_db": -0.2651184945352956,
+          "worst": {
+            "residual_rms_dbfs": {
+              "id": "user-00/formant-m12",
+              "change_db": 3.331109417426539
+            },
+            "spectral_magnitude_rmse_db": {
+              "id": "user-02/formant-m6",
+              "change_db": 0.07851695139628667
+            }
+          },
+          "regression_count": {
+            "residual_rms_dbfs": 18,
+            "spectral_magnitude_rmse_db": 13
+          },
+          "improvement_count": {
+            "residual_rms_dbfs": 18,
+            "spectral_magnitude_rmse_db": 23
+          }
+        }
+      }
+    },
+    {
+      "id": "P002",
+      "case_count": 56,
+      "all_core_metrics_finite": true,
+      "engineering_assessment": {
+        "criteria": "Both shifted-natural component means <0 and every shifted-natural component regression <=+1.0 dB against BOTH comparators. Predeclared research criterion, not a perceptual/release threshold.",
+        "comparators": {
+          "original": {
+            "both_primary_components_improve": true,
+            "all_natural_shifted_regressions_at_most_1db": false,
+            "meets_engineering_criteria": false
+          },
+          "B088": {
+            "both_primary_components_improve": false,
+            "all_natural_shifted_regressions_at_most_1db": false,
+            "meets_engineering_criteria": false
+          }
+        },
+        "meets_criteria": false
+      },
+      "primary": {
+        "original": {
+          "mean_change_db": {
+            "residual_rms_dbfs": -2.969252876894509,
+            "spectral_magnitude_rmse_db": -1.502614076308702
+          },
+          "mixed_mean_db": -2.2359334766016055,
+          "worst": {
+            "residual_rms_dbfs": {
+              "id": "user-00/formant-m12",
+              "change_db": 5.000308088796309
+            },
+            "spectral_magnitude_rmse_db": {
+              "id": "user-02/formant-m6",
+              "change_db": 1.6381596249401174
+            }
+          },
+          "regression_count": {
+            "residual_rms_dbfs": 3,
+            "spectral_magnitude_rmse_db": 10
+          },
+          "improvement_count": {
+            "residual_rms_dbfs": 33,
+            "spectral_magnitude_rmse_db": 26
+          }
+        },
+        "B088": {
+          "mean_change_db": {
+            "residual_rms_dbfs": 0.20374448523998817,
+            "spectral_magnitude_rmse_db": 0.00694409114531181
+          },
+          "mixed_mean_db": 0.10534428819264999,
+          "worst": {
+            "residual_rms_dbfs": {
+              "id": "user-00/formant-m6",
+              "change_db": 6.146532950927877
+            },
+            "spectral_magnitude_rmse_db": {
+              "id": "user-00/formant-m6",
+              "change_db": 0.21650480539066663
+            }
+          },
+          "regression_count": {
+            "residual_rms_dbfs": 20,
+            "spectral_magnitude_rmse_db": 21
+          },
+          "improvement_count": {
+            "residual_rms_dbfs": 16,
+            "spectral_magnitude_rmse_db": 15
+          }
+        }
+      }
+    }
+  ],
+  "descriptive_assessment_order": {
+    "eligible_order": [],
+    "research_incumbent_retained": true,
+    "incumbent": "B088",
+    "meaning": "Descriptive predeclared engineering assessment, no post-validation reselection or release approval."
+  },
+  "attested_before_after_count": 3462,
+  "attested_before_after_equal": true,
+  "meaning": "Frozen fresh validation; no tuning, reselection, threshold changes, sonic identity, listening verdict or installation."
+}
