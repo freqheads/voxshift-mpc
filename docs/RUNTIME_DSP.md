@@ -1,11 +1,11 @@
 # VoxShift and shared runtime DSP
 
-VoxShift composes the header-only [DSP Lab runtime API](https://github.com/freqheads/dsp-lab/blob/95b79a7993f613fc8de7bf5129b38e9eeb21dcbd/docs/RUNTIME_DSP.md).
+VoxShift composes the header-only [DSP Lab runtime API](https://github.com/freqheads/dsp-lab/blob/e7ed8b6bdfff04e5ea280a23a2f020f4bece1d47/docs/RUNTIME_DSP.md).
 This extraction shares processing mechanisms while retaining this plugin's sound-specific design, parameter/state contracts and signal-chain timing.
 
 | Usage | Shared configuration | Local behavior retained |
 | --- | --- | --- |
-| STFT FFT | Shared bit reversal and butterflies; float complex samples | 2048-point tables, forward twiddle construction, inverse 1/N scaling, windows and overlap/add stay local. |
+| STFT FFT | `Radix2FFT<2048,float>` fixed-size shared plan | The plan retains the original table/permutation/transform/normalization boundary. Windows, hop cadence and overlap/add stay local. |
 | Controls | Float delta smoothing at the existing sample/hop rates | Keep local coefficient design; sample/hop scheduling is part of the sound. |
 | Drive | `rationalDrive<float>(x, amount, .12f, 24.f, 2.f)` | Same biased transfer; do not substitute tanh/soft clipping. Input sanitation stays local. |
 | DC rejection and dry alignment | `dcBlock` with local 10 Hz pole; `exchangeDelay` with existing ring/cursor | Preserve conditional drive mix and 2048-sample dry delay; all formant profiles remain opt-in as before. |
@@ -50,3 +50,15 @@ possible; explicitly fused decay and separately rounded gain/filter kernels
 retain their distinct policies.
 
 Recorded local results and scope: [runtime-reuse.json](validation/runtime-reuse.json).
+
+## Compiler context and FFT granularity
+
+GCC whole-engine probes detected a difference after extracting permutation and
+butterflies into separate helpers, although the standalone FFT probe matched.
+Forcing those helpers inline made the whole-engine probe match but changed the
+standalone probe. The final integration uses a shared fixed-size FFT plan whose
+combined method retains the original numerical boundary; both probes and all
+three formant profiles pass on Linux and macOS. This is a preservation fix,
+not a relaxed tolerance. The optional `tests/runtime_reuse_bisect.py` diagnostic
+restores one archived block at a time only in temporary test folders; no legacy
+DSP implementation is selected in the product.
