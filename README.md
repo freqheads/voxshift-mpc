@@ -116,3 +116,8 @@ opt-in native builds; the released DSP and installed MPC plugin remain unchanged
 The [second 100-agent formant round](docs/FORMANT200_RESULTS.md) evaluates a new
 phase/window/gain grid, with [reproduction and API docs](docs/FORMANT200_API.md).
 The experimental models remain opt-in; the installed plugin is unchanged.
+
+The [third 100-agent round](docs/FORMANT300_RESULTS.md) includes fresh validation,
+[API docs](docs/FORMANT300_API.md), and [Little AlterBoy documentation/binary clues](docs/LITTLE_ALTERBOY_REFERENCES.md).
+Neither finalist passes the case-regression guard; the production DSP and MPC
+installation remain unchanged.

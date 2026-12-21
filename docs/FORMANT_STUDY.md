@@ -240,3 +240,8 @@ The next fixed phase/support/gain investigation is covered in
 [FORMANT200_RESULTS.md](FORMANT200_RESULTS.md) and
 [FORMANT200_API.md](FORMANT200_API.md). All F100 audio became development data;
 new reserved inputs and exact model/validation-code hashes distinguish F200.
+
+The [third 100-agent round](FORMANT300_RESULTS.md) tests fractional clocks and
+fixed sample advances, with [API and attestation docs](FORMANT300_API.md).
+Neither fresh finalist qualifies. The [public-source and binary-clue record](LITTLE_ALTERBOY_REFERENCES.md)
+distinguishes documented lineage from unproved implementation hypotheses.
