@@ -112,3 +112,7 @@ The isolated-formant research continues in the
 [100-agent study](docs/FORMANT100_RESULTS.md), with
 [experiment API documentation](docs/FORMANT100_API.md). Experimental models are
 opt-in native builds; the released DSP and installed MPC plugin remain unchanged.
+
+The [second 100-agent formant round](docs/FORMANT200_RESULTS.md) evaluates a new
+phase/window/gain grid, with [reproduction and API docs](docs/FORMANT200_API.md).
+The experimental models remain opt-in; the installed plugin is unchanged.
