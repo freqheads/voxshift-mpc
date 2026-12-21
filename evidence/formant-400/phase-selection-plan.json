@@ -1,0 +1,39 @@
+{
+  "status": "declared_before_any_new_grid_candidate_history_board_render",
+  "reference_config": {
+    "path": "/private/tmp/voxshift-f400-agent001/config.json",
+    "sha256": "3057ab43f037e04ef821fa1263382e3ccfd785acb9055156f9ba140ffba26752"
+  },
+  "case_ids": [
+    "baseline-F-3",
+    "baseline-F+3",
+    "phase_abrupt-180-F-3",
+    "phase_abrupt-180-F+3",
+    "history-125-F-3",
+    "history-125-F+3",
+    "history-500-F-3",
+    "history-500-F+3",
+    "gap-160ms-F-3",
+    "gap-160ms-F+3"
+  ],
+  "candidate_scope": "Deduplicated union of up to8 lowest-primary eligible models and up to8 lowest-worst-shifted-component eligible models after all declared development outcomes; at most16. Include exactP001 and availability-only controls as separately labelled baselines, never as newfinalists.",
+  "score": "Mean absolute wrapped error in condition-minus-baseline H2 andH3 phase contrasts versus reference, all4 conditions times2formants times2harmonics=16contrasts. Descriptive mechanism metric, zero primary weight.",
+  "projection": {
+    "sample_rate_hz": 48000,
+    "frequency_hz": 250,
+    "start_frame": 144000,
+    "stop_frame": 240000,
+    "harmonics": [
+      1,
+      2,
+      3
+    ],
+    "channel": 0,
+    "phase_floor_dbfs": -80,
+    "relative_to_strongest_floor_db": -60
+  },
+  "complete_required": true,
+  "missing_or_unreliable_phase": "Retain all evidence and mark phase selection unrankable; no dropping contrasts, phase/gain/delay waveform fitting or forced finalist.",
+  "selection": "Additional eligible distinct finalist may use lowest phase score within this declared subset; no claim of harmonic superiority across unmeasured configurations.",
+  "source_policy": "Use existingdiagnosticinputs/existinglicensedreferenceoutputs; render own frozen candidates only with candidate_host/DSP Lab. No new reference capture or F400reserved input access."
+}

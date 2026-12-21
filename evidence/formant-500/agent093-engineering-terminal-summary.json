@@ -1,0 +1,727 @@
+{
+  "schema": "voxshift-f500-agent093-engineering-terminal-summary-v1",
+  "families": {
+    "neutral": {
+      "terminal_report": {
+        "path": "/private/tmp/voxshift-f500-final-functional-v2/engineering/neutral-results/summary.json",
+        "sha256": "ce177f3408cb19af0f5ba08beaa4cf10391e035dabb820b7c31b5a92620b89f0"
+      },
+      "execution_record": {
+        "path": "/private/tmp/voxshift-f500-final-functional-v2/engineering/neutral-execution.json",
+        "sha256": "bce0065877fa5dd05cfae7e5d9b278e1f735c1cd6dffb117a656905f0166a1ee"
+      },
+      "execution_status": "completed_with_gate_result",
+      "gate_returncode": 1,
+      "frozen_artifacts_unchanged": true,
+      "total_checks": 322,
+      "failed_checks": 3,
+      "missing_historical_waveform_bound_cases": [
+        {
+          "id": "T045/tones/bypass-stress/B088-preservation",
+          "pass": false,
+          "criterion": "max_abs_error <= 1e-06",
+          "comparison_available": false,
+          "sample_array_equal": false,
+          "byte_equal": false,
+          "different_sample_count": null,
+          "max_abs_error": null,
+          "historical_output_sha256": "060eb0669c9a005b59ee2947e4fda35bd6cefec35461309a0f964fa6d9ff34ba",
+          "historical_audio_retained": false,
+          "failure": "missing_historical_audio_for_unequal_output_bound",
+          "meaning": "exact byte identity proves the original bound; unequal digest gives no waveform-distance estimate"
+        },
+        {
+          "id": "T040/tones/bypass-stress/B088-preservation",
+          "pass": false,
+          "criterion": "max_abs_error <= 1e-06",
+          "comparison_available": false,
+          "sample_array_equal": false,
+          "byte_equal": false,
+          "different_sample_count": null,
+          "max_abs_error": null,
+          "historical_output_sha256": "060eb0669c9a005b59ee2947e4fda35bd6cefec35461309a0f964fa6d9ff34ba",
+          "historical_audio_retained": false,
+          "failure": "missing_historical_audio_for_unequal_output_bound",
+          "meaning": "exact byte identity proves the original bound; unequal digest gives no waveform-distance estimate"
+        },
+        {
+          "id": "T077/tones/bypass-stress/B088-preservation",
+          "pass": false,
+          "criterion": "max_abs_error <= 1e-06",
+          "comparison_available": false,
+          "sample_array_equal": false,
+          "byte_equal": false,
+          "different_sample_count": null,
+          "max_abs_error": null,
+          "historical_output_sha256": "060eb0669c9a005b59ee2947e4fda35bd6cefec35461309a0f964fa6d9ff34ba",
+          "historical_audio_retained": false,
+          "failure": "missing_historical_audio_for_unequal_output_bound",
+          "meaning": "exact byte identity proves the original bound; unequal digest gives no waveform-distance estimate"
+        }
+      ],
+      "other_failed_checks": []
+    },
+    "abi": {
+      "terminal_report": {
+        "path": "/private/tmp/voxshift-f500-final-functional-v2/engineering/abi-results/report.json",
+        "sha256": "cfe73e76a1f84a48f4772e60445646736c2dc880479a30ae558299bcb8d05510"
+      },
+      "execution_record": {
+        "path": "/private/tmp/voxshift-f500-final-functional-v2/engineering/abi-execution.json",
+        "sha256": "0a9ac1cdf0f8d85bba476f5e01219deedad441672739cf1e9eea6e88c3d6ec73"
+      },
+      "execution_status": "completed_with_gate_result",
+      "gate_returncode": 2,
+      "frozen_artifacts_unchanged": true,
+      "processors": {
+        "T045": {
+          "cases": 80,
+          "checks": {
+            "all_cases_executed": true,
+            "abi_state_compatibility": true,
+            "strict_invalid_controls": false,
+            "strict_malformed_state": false,
+            "unknown_id_compatibility": true,
+            "binary_identity": true
+          },
+          "failed_cases": [
+            {
+              "case_id": "invalid-nan-00",
+              "kind": "invalid_control",
+              "execution_pass": true
+            },
+            {
+              "case_id": "invalid-nan-01",
+              "kind": "invalid_control",
+              "execution_pass": true
+            },
+            {
+              "case_id": "invalid-nan-02",
+              "kind": "invalid_control",
+              "execution_pass": true
+            },
+            {
+              "case_id": "invalid-nan-03",
+              "kind": "invalid_control",
+              "execution_pass": true
+            },
+            {
+              "case_id": "invalid-nan-04",
+              "kind": "invalid_control",
+              "execution_pass": true
+            },
+            {
+              "case_id": "invalid-nan-05",
+              "kind": "invalid_control",
+              "execution_pass": true
+            },
+            {
+              "case_id": "invalid-nan-06",
+              "kind": "invalid_control",
+              "execution_pass": true
+            },
+            {
+              "case_id": "invalid-nan-07",
+              "kind": "invalid_control",
+              "execution_pass": true
+            },
+            {
+              "case_id": "invalid-nan-08",
+              "kind": "invalid_control",
+              "execution_pass": true
+            },
+            {
+              "case_id": "invalid-nan-09",
+              "kind": "invalid_control",
+              "execution_pass": true
+            },
+            {
+              "case_id": "state-truncated_after_first_record",
+              "kind": "state",
+              "execution_pass": true
+            },
+            {
+              "case_id": "state-truncated_after_second_record",
+              "kind": "state",
+              "execution_pass": true
+            },
+            {
+              "case_id": "state-truncated_final_record",
+              "kind": "state",
+              "execution_pass": true
+            },
+            {
+              "case_id": "state-missing_extra_length",
+              "kind": "state",
+              "execution_pass": true
+            },
+            {
+              "case_id": "state-truncated_extra_payload",
+              "kind": "state",
+              "execution_pass": true
+            },
+            {
+              "case_id": "state-extra_length_exceeds_data",
+              "kind": "state",
+              "execution_pass": true
+            },
+            {
+              "case_id": "state-unknown_version_99",
+              "kind": "state",
+              "execution_pass": true
+            },
+            {
+              "case_id": "state-oversized_parameter_count",
+              "kind": "state",
+              "execution_pass": true
+            },
+            {
+              "case_id": "state-nan_state_0",
+              "kind": "state",
+              "execution_pass": true
+            },
+            {
+              "case_id": "state-nan_state_1",
+              "kind": "state",
+              "execution_pass": true
+            },
+            {
+              "case_id": "state-nan_state_2",
+              "kind": "state",
+              "execution_pass": true
+            },
+            {
+              "case_id": "state-nan_state_3",
+              "kind": "state",
+              "execution_pass": true
+            },
+            {
+              "case_id": "state-nan_state_4",
+              "kind": "state",
+              "execution_pass": true
+            },
+            {
+              "case_id": "state-nan_state_5",
+              "kind": "state",
+              "execution_pass": true
+            },
+            {
+              "case_id": "state-nan_state_6",
+              "kind": "state",
+              "execution_pass": true
+            },
+            {
+              "case_id": "state-nan_state_7",
+              "kind": "state",
+              "execution_pass": true
+            }
+          ]
+        },
+        "T040": {
+          "cases": 80,
+          "checks": {
+            "all_cases_executed": true,
+            "abi_state_compatibility": true,
+            "strict_invalid_controls": false,
+            "strict_malformed_state": false,
+            "unknown_id_compatibility": true,
+            "binary_identity": true
+          },
+          "failed_cases": [
+            {
+              "case_id": "invalid-nan-00",
+              "kind": "invalid_control",
+              "execution_pass": true
+            },
+            {
+              "case_id": "invalid-nan-01",
+              "kind": "invalid_control",
+              "execution_pass": true
+            },
+            {
+              "case_id": "invalid-nan-02",
+              "kind": "invalid_control",
+              "execution_pass": true
+            },
+            {
+              "case_id": "invalid-nan-03",
+              "kind": "invalid_control",
+              "execution_pass": true
+            },
+            {
+              "case_id": "invalid-nan-04",
+              "kind": "invalid_control",
+              "execution_pass": true
+            },
+            {
+              "case_id": "invalid-nan-05",
+              "kind": "invalid_control",
+              "execution_pass": true
+            },
+            {
+              "case_id": "invalid-nan-06",
+              "kind": "invalid_control",
+              "execution_pass": true
+            },
+            {
+              "case_id": "invalid-nan-07",
+              "kind": "invalid_control",
+              "execution_pass": true
+            },
+            {
+              "case_id": "invalid-nan-08",
+              "kind": "invalid_control",
+              "execution_pass": true
+            },
+            {
+              "case_id": "invalid-nan-09",
+              "kind": "invalid_control",
+              "execution_pass": true
+            },
+            {
+              "case_id": "state-truncated_after_first_record",
+              "kind": "state",
+              "execution_pass": true
+            },
+            {
+              "case_id": "state-truncated_after_second_record",
+              "kind": "state",
+              "execution_pass": true
+            },
+            {
+              "case_id": "state-truncated_final_record",
+              "kind": "state",
+              "execution_pass": true
+            },
+            {
+              "case_id": "state-missing_extra_length",
+              "kind": "state",
+              "execution_pass": true
+            },
+            {
+              "case_id": "state-truncated_extra_payload",
+              "kind": "state",
+              "execution_pass": true
+            },
+            {
+              "case_id": "state-extra_length_exceeds_data",
+              "kind": "state",
+              "execution_pass": true
+            },
+            {
+              "case_id": "state-unknown_version_99",
+              "kind": "state",
+              "execution_pass": true
+            },
+            {
+              "case_id": "state-oversized_parameter_count",
+              "kind": "state",
+              "execution_pass": true
+            },
+            {
+              "case_id": "state-nan_state_0",
+              "kind": "state",
+              "execution_pass": true
+            },
+            {
+              "case_id": "state-nan_state_1",
+              "kind": "state",
+              "execution_pass": true
+            },
+            {
+              "case_id": "state-nan_state_2",
+              "kind": "state",
+              "execution_pass": true
+            },
+            {
+              "case_id": "state-nan_state_3",
+              "kind": "state",
+              "execution_pass": true
+            },
+            {
+              "case_id": "state-nan_state_4",
+              "kind": "state",
+              "execution_pass": true
+            },
+            {
+              "case_id": "state-nan_state_5",
+              "kind": "state",
+              "execution_pass": true
+            },
+            {
+              "case_id": "state-nan_state_6",
+              "kind": "state",
+              "execution_pass": true
+            },
+            {
+              "case_id": "state-nan_state_7",
+              "kind": "state",
+              "execution_pass": true
+            }
+          ]
+        },
+        "T077": {
+          "cases": 80,
+          "checks": {
+            "all_cases_executed": true,
+            "abi_state_compatibility": true,
+            "strict_invalid_controls": false,
+            "strict_malformed_state": false,
+            "unknown_id_compatibility": true,
+            "binary_identity": true
+          },
+          "failed_cases": [
+            {
+              "case_id": "invalid-nan-00",
+              "kind": "invalid_control",
+              "execution_pass": true
+            },
+            {
+              "case_id": "invalid-nan-01",
+              "kind": "invalid_control",
+              "execution_pass": true
+            },
+            {
+              "case_id": "invalid-nan-02",
+              "kind": "invalid_control",
+              "execution_pass": true
+            },
+            {
+              "case_id": "invalid-nan-03",
+              "kind": "invalid_control",
+              "execution_pass": true
+            },
+            {
+              "case_id": "invalid-nan-04",
+              "kind": "invalid_control",
+              "execution_pass": true
+            },
+            {
+              "case_id": "invalid-nan-05",
+              "kind": "invalid_control",
+              "execution_pass": true
+            },
+            {
+              "case_id": "invalid-nan-06",
+              "kind": "invalid_control",
+              "execution_pass": true
+            },
+            {
+              "case_id": "invalid-nan-07",
+              "kind": "invalid_control",
+              "execution_pass": true
+            },
+            {
+              "case_id": "invalid-nan-08",
+              "kind": "invalid_control",
+              "execution_pass": true
+            },
+            {
+              "case_id": "invalid-nan-09",
+              "kind": "invalid_control",
+              "execution_pass": true
+            },
+            {
+              "case_id": "state-truncated_after_first_record",
+              "kind": "state",
+              "execution_pass": true
+            },
+            {
+              "case_id": "state-truncated_after_second_record",
+              "kind": "state",
+              "execution_pass": true
+            },
+            {
+              "case_id": "state-truncated_final_record",
+              "kind": "state",
+              "execution_pass": true
+            },
+            {
+              "case_id": "state-missing_extra_length",
+              "kind": "state",
+              "execution_pass": true
+            },
+            {
+              "case_id": "state-truncated_extra_payload",
+              "kind": "state",
+              "execution_pass": true
+            },
+            {
+              "case_id": "state-extra_length_exceeds_data",
+              "kind": "state",
+              "execution_pass": true
+            },
+            {
+              "case_id": "state-unknown_version_99",
+              "kind": "state",
+              "execution_pass": true
+            },
+            {
+              "case_id": "state-oversized_parameter_count",
+              "kind": "state",
+              "execution_pass": true
+            },
+            {
+              "case_id": "state-nan_state_0",
+              "kind": "state",
+              "execution_pass": true
+            },
+            {
+              "case_id": "state-nan_state_1",
+              "kind": "state",
+              "execution_pass": true
+            },
+            {
+              "case_id": "state-nan_state_2",
+              "kind": "state",
+              "execution_pass": true
+            },
+            {
+              "case_id": "state-nan_state_3",
+              "kind": "state",
+              "execution_pass": true
+            },
+            {
+              "case_id": "state-nan_state_4",
+              "kind": "state",
+              "execution_pass": true
+            },
+            {
+              "case_id": "state-nan_state_5",
+              "kind": "state",
+              "execution_pass": true
+            },
+            {
+              "case_id": "state-nan_state_6",
+              "kind": "state",
+              "execution_pass": true
+            },
+            {
+              "case_id": "state-nan_state_7",
+              "kind": "state",
+              "execution_pass": true
+            }
+          ]
+        }
+      },
+      "gate_result": {
+        "all_cases_executed": true,
+        "abi_state_compatibility": true,
+        "strict_invalid_controls": false,
+        "strict_malformed_state": false,
+        "all_identities_unchanged": true,
+        "strict_pass": false
+      }
+    },
+    "stereo": {
+      "terminal_report": {
+        "path": "/private/tmp/voxshift-f500-final-functional-v2/engineering/stereo-results/summary.json",
+        "sha256": "f1190248aa75478a9c45a721c95da4bf4a4386f828d8d87d1087bce9d440ae49"
+      },
+      "execution_record": {
+        "path": "/private/tmp/voxshift-f500-final-functional-v2/engineering/stereo-execution.json",
+        "sha256": "d471219d728eadf0a07cfad7c6282ad6d165506e68a56da454f32c68ceb50e98"
+      },
+      "execution_status": "completed_with_gate_result",
+      "gate_returncode": 2,
+      "frozen_artifacts_unchanged": true,
+      "complete": true,
+      "routing_pass": true,
+      "strict_independence_pass": false,
+      "captures": 150,
+      "failures": [],
+      "rows": [
+        {
+          "processor": "T045",
+          "formant": 0,
+          "routing_pass": true,
+          "strict_independence_pass": true
+        },
+        {
+          "processor": "T045",
+          "formant": -3,
+          "routing_pass": true,
+          "strict_independence_pass": false
+        },
+        {
+          "processor": "T045",
+          "formant": 3,
+          "routing_pass": true,
+          "strict_independence_pass": false
+        },
+        {
+          "processor": "T045",
+          "formant": -12,
+          "routing_pass": true,
+          "strict_independence_pass": false
+        },
+        {
+          "processor": "T045",
+          "formant": 12,
+          "routing_pass": true,
+          "strict_independence_pass": false
+        },
+        {
+          "processor": "T040",
+          "formant": 0,
+          "routing_pass": true,
+          "strict_independence_pass": true
+        },
+        {
+          "processor": "T040",
+          "formant": -3,
+          "routing_pass": true,
+          "strict_independence_pass": false
+        },
+        {
+          "processor": "T040",
+          "formant": 3,
+          "routing_pass": true,
+          "strict_independence_pass": false
+        },
+        {
+          "processor": "T040",
+          "formant": -12,
+          "routing_pass": true,
+          "strict_independence_pass": false
+        },
+        {
+          "processor": "T040",
+          "formant": 12,
+          "routing_pass": true,
+          "strict_independence_pass": false
+        },
+        {
+          "processor": "T077",
+          "formant": 0,
+          "routing_pass": true,
+          "strict_independence_pass": true
+        },
+        {
+          "processor": "T077",
+          "formant": -3,
+          "routing_pass": true,
+          "strict_independence_pass": false
+        },
+        {
+          "processor": "T077",
+          "formant": 3,
+          "routing_pass": true,
+          "strict_independence_pass": false
+        },
+        {
+          "processor": "T077",
+          "formant": -12,
+          "routing_pass": true,
+          "strict_independence_pass": false
+        },
+        {
+          "processor": "T077",
+          "formant": 12,
+          "routing_pass": true,
+          "strict_independence_pass": false
+        }
+      ]
+    },
+    "reset": {
+      "terminal_report": {
+        "path": "/private/tmp/voxshift-f500-final-functional-v2/engineering/reset-results/report.json",
+        "sha256": "fb9da35d2bb56ca3a47f37178970450b430166f283bfb72dfb64b3e59c5ae555"
+      },
+      "execution_record": {
+        "path": "/private/tmp/voxshift-f500-final-functional-v2/engineering/reset-execution.json",
+        "sha256": "1824d16086750312482ed9b585eb24ad93f02a7f0f7fc723fc68df2dfaa1c6d8"
+      },
+      "execution_status": "completed_with_gate_result",
+      "gate_returncode": 0,
+      "frozen_artifacts_unchanged": true,
+      "gate_pass": true,
+      "failures": [],
+      "processors": {
+        "T045": {
+          "all_acquisitions_finite": true,
+          "readbacks_within_1e_minus6": true,
+          "predeclared_replay_reset_state_equalities": true,
+          "expected_acquisitions": 32,
+          "actual_acquisitions": 32,
+          "complete": true
+        },
+        "T040": {
+          "all_acquisitions_finite": true,
+          "readbacks_within_1e_minus6": true,
+          "predeclared_replay_reset_state_equalities": true,
+          "expected_acquisitions": 32,
+          "actual_acquisitions": 32,
+          "complete": true
+        },
+        "T077": {
+          "all_acquisitions_finite": true,
+          "readbacks_within_1e_minus6": true,
+          "predeclared_replay_reset_state_equalities": true,
+          "expected_acquisitions": 32,
+          "actual_acquisitions": 32,
+          "complete": true
+        }
+      },
+      "historical_original_baseline_complete": false
+    },
+    "rates": {
+      "terminal_report": {
+        "path": "/private/tmp/voxshift-f500-final-functional-v2/engineering/rates-results/report.json",
+        "sha256": "57be2beb073e576052ffa030b8df8fbb209f8287894ebf4f80d038a47305dbe9"
+      },
+      "execution_record": {
+        "path": "/private/tmp/voxshift-f500-final-functional-v2/engineering/rates-execution.json",
+        "sha256": "a0bee35d84b20842d10d7570bb79e897e70d7f885d6566bfd01227ca27936229"
+      },
+      "execution_status": "completed_with_gate_result",
+      "gate_returncode": 0,
+      "frozen_artifacts_unchanged": true,
+      "completed_renders": 480,
+      "finite_repeat_chunk_latency_gate_pass": true,
+      "failures": [],
+      "resource_verdict": "observations only; no supplied pass budget"
+    },
+    "levels": {
+      "terminal_report": {
+        "path": "/private/tmp/voxshift-f500-final-functional-v2/engineering/levels-results/summary.json",
+        "sha256": "84877e198a8ca2a23b316a98d1aec3f1cd42950bbc899c6823da2e74b977b3d9"
+      },
+      "execution_record": {
+        "path": "/private/tmp/voxshift-f500-final-functional-v2/engineering/levels-execution.json",
+        "sha256": "ae1d07c6a8a46b13149f4da62ae9cac12d8e88af3459427e31497bbb30115262"
+      },
+      "execution_status": "completed_with_gate_result",
+      "gate_returncode": 0,
+      "frozen_artifacts_unchanged": true,
+      "gate_pass": true,
+      "failures": [],
+      "processors": {
+        "T045": {
+          "complete_case_count": true,
+          "all_planned_captures_finite_and_complete": true,
+          "all_fresh_repetitions_byte_and_array_equal": true
+        },
+        "T040": {
+          "complete_case_count": true,
+          "all_planned_captures_finite_and_complete": true,
+          "all_fresh_repetitions_byte_and_array_equal": true
+        },
+        "T077": {
+          "complete_case_count": true,
+          "all_planned_captures_finite_and_complete": true,
+          "all_fresh_repetitions_byte_and_array_equal": true
+        }
+      }
+    }
+  },
+  "actual_native_case_scope": "3frozenfinalists only; exact historical original/B088 scalar evidence reused, no comparator rendering",
+  "infrastructure_execution_failures": [],
+  "scope_limits": [
+    "strict observed safety/independence failures remain failures",
+    "three neutral B088 waveform bounds unavailable because historical samples were disposed; no observed residual value invented",
+    "neutral/ABI/reset/rates current output audio not retained; see separate retention-deviation report",
+    "rates/resources levels/onsets/tails numerical observations do not establish MPC/hardware/listening acceptance"
+  ],
+  "all_requested_functional_properties_pass": false
+}

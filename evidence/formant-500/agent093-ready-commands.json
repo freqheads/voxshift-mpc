@@ -1,0 +1,183 @@
+{
+  "schema": "voxshift-f500-functional-ready-commands-v1",
+  "status": "prepared_no_execution",
+  "substitutions_required": [
+    "ABSOLUTE_ROOT_PUBLIC_FINALIST_SEAL",
+    "EXACT_SEAL_SHA256"
+  ],
+  "exact_runtime": {
+    "path": "/private/tmp/voxshift-f500-functional-freeze-v2/functional-runtime-freeze.json",
+    "sha256": "1e1c53796e0f8c1f48b11a70a8a54497c376f50fc6e29f323bea8e980586a8b2"
+  },
+  "public_sources": [
+    {
+      "path": "/private/tmp/voxshift-formant-500/evidence/formant-500/reproduction/agent093/engineering.py",
+      "sha256": "41516592a7c25be37a9e35cff90c43c67b05bfbe39e244da70a72a9e1e328c6f"
+    },
+    {
+      "path": "/private/tmp/voxshift-formant-500/evidence/formant-500/reproduction/agent093/engineering_support.py",
+      "sha256": "8853aa1fa8f02e137f100f4600b8be621a3e386385d51afffcd6184e35ac6f40"
+    },
+    {
+      "path": "/private/tmp/voxshift-formant-500/evidence/formant-500/reproduction/agent093/host_double.py",
+      "sha256": "d5828cae8621dee8eb942a6eab56cf63344af4182f0c1a5306072f6e5081bc39"
+    },
+    {
+      "path": "/private/tmp/voxshift-formant-500/evidence/formant-500/reproduction/agent093/native75.py",
+      "sha256": "d9b7aeae553aff9ab9ddd7a11d2b84e70fd6f4f19fe744ce83e6a028e85b65e7"
+    },
+    {
+      "path": "/private/tmp/voxshift-formant-500/evidence/formant-500/reproduction/agent093/telemetry.py",
+      "sha256": "649471ab173915a0c3329846c41333f9ee03bfe8298c2c3cabd77974bdefe682"
+    },
+    {
+      "path": "/private/tmp/voxshift-formant-500/evidence/formant-500/reproduction/agent093/test_engineering.py",
+      "sha256": "99e505f76c83f9bd68ee57a41dee6cf890db30a849e83896bac431edc101f60a"
+    },
+    {
+      "path": "/private/tmp/voxshift-formant-500/evidence/formant-500/reproduction/agent093/test_native75_capture.py",
+      "sha256": "885f27f77dad0de6e4cd4eaad85dd0fc50edf928bce691e7deb85e24a1ff22f1"
+    },
+    {
+      "path": "/private/tmp/voxshift-formant-500/evidence/formant-500/reproduction/agent093/test_native75_policy.py",
+      "sha256": "1a18a79e842b40adf346d1600fd0d635a2916eb59e74671d60f7d6579633d0c3"
+    },
+    {
+      "path": "/private/tmp/voxshift-formant-500/evidence/formant-500/reproduction/agent093/test_telemetry.py",
+      "sha256": "e945a9124f900740cd60e7b7776b927c7db563c52ed5e54c390826c82254317f"
+    },
+    {
+      "path": "/private/tmp/voxshift-formant-500/evidence/formant-500/reproduction/agent093/test_telemetry_capture.py",
+      "sha256": "5478ef72b84ffca839d3a43fd061a11952ba64a836132db69849d36149f97724"
+    }
+  ],
+  "ordinary": [
+    "/private/tmp/dsp-lab-yin-f500-env/bin/python",
+    "-B",
+    "/private/tmp/voxshift-formant-500/evidence/formant-500/reproduction/agent093/native75.py",
+    "--seal",
+    "ABSOLUTE_ROOT_PUBLIC_FINALIST_SEAL",
+    "--seal-sha",
+    "EXACT_SEAL_SHA256",
+    "--runtime-record",
+    "/private/tmp/voxshift-f500-functional-freeze-v2/functional-runtime-freeze.json",
+    "--output",
+    "/private/tmp/voxshift-f500-final-functional-v1/ordinary75"
+  ],
+  "engineering_prepare": [
+    "/private/tmp/dsp-lab-yin-f500-env/bin/python",
+    "-B",
+    "/private/tmp/voxshift-formant-500/evidence/formant-500/reproduction/agent093/engineering.py",
+    "prepare",
+    "--seal",
+    "ABSOLUTE_ROOT_PUBLIC_FINALIST_SEAL",
+    "--seal-sha",
+    "EXACT_SEAL_SHA256",
+    "--runtime-record",
+    "/private/tmp/voxshift-f500-functional-freeze-v2/functional-runtime-freeze.json",
+    "--output",
+    "/private/tmp/voxshift-f500-final-functional-v1/engineering"
+  ],
+  "engineering_families": [
+    [
+      "/private/tmp/dsp-lab-yin-f500-env/bin/python",
+      "-B",
+      "/private/tmp/voxshift-formant-500/evidence/formant-500/reproduction/agent093/engineering.py",
+      "run-family",
+      "--plan",
+      "/private/tmp/voxshift-f500-final-functional-v1/engineering/engineering-plan.json",
+      "--family",
+      "neutral"
+    ],
+    [
+      "/private/tmp/dsp-lab-yin-f500-env/bin/python",
+      "-B",
+      "/private/tmp/voxshift-formant-500/evidence/formant-500/reproduction/agent093/engineering.py",
+      "run-family",
+      "--plan",
+      "/private/tmp/voxshift-f500-final-functional-v1/engineering/engineering-plan.json",
+      "--family",
+      "abi"
+    ],
+    [
+      "/private/tmp/dsp-lab-yin-f500-env/bin/python",
+      "-B",
+      "/private/tmp/voxshift-formant-500/evidence/formant-500/reproduction/agent093/engineering.py",
+      "run-family",
+      "--plan",
+      "/private/tmp/voxshift-f500-final-functional-v1/engineering/engineering-plan.json",
+      "--family",
+      "stereo"
+    ],
+    [
+      "/private/tmp/dsp-lab-yin-f500-env/bin/python",
+      "-B",
+      "/private/tmp/voxshift-formant-500/evidence/formant-500/reproduction/agent093/engineering.py",
+      "run-family",
+      "--plan",
+      "/private/tmp/voxshift-f500-final-functional-v1/engineering/engineering-plan.json",
+      "--family",
+      "reset"
+    ],
+    [
+      "/private/tmp/dsp-lab-yin-f500-env/bin/python",
+      "-B",
+      "/private/tmp/voxshift-formant-500/evidence/formant-500/reproduction/agent093/engineering.py",
+      "run-family",
+      "--plan",
+      "/private/tmp/voxshift-f500-final-functional-v1/engineering/engineering-plan.json",
+      "--family",
+      "rates"
+    ],
+    [
+      "/private/tmp/dsp-lab-yin-f500-env/bin/python",
+      "-B",
+      "/private/tmp/voxshift-formant-500/evidence/formant-500/reproduction/agent093/engineering.py",
+      "run-family",
+      "--plan",
+      "/private/tmp/voxshift-f500-final-functional-v1/engineering/engineering-plan.json",
+      "--family",
+      "levels"
+    ]
+  ],
+  "telemetry_prepare": [
+    "/private/tmp/dsp-lab-yin-f500-env/bin/python",
+    "-B",
+    "/private/tmp/voxshift-formant-500/evidence/formant-500/reproduction/agent093/telemetry.py",
+    "prepare",
+    "--seal",
+    "ABSOLUTE_ROOT_PUBLIC_FINALIST_SEAL",
+    "--seal-sha",
+    "EXACT_SEAL_SHA256",
+    "--runtime-record",
+    "/private/tmp/voxshift-f500-functional-freeze-v2/functional-runtime-freeze.json",
+    "--output",
+    "/private/tmp/voxshift-f500-final-functional-v1/observational"
+  ],
+  "telemetry_build": [
+    "/private/tmp/dsp-lab-yin-f500-env/bin/python",
+    "-B",
+    "/private/tmp/voxshift-formant-500/evidence/formant-500/reproduction/agent093/telemetry.py",
+    "build",
+    "--plan",
+    "/private/tmp/voxshift-f500-final-functional-v1/observational/telemetry-plan.json"
+  ],
+  "telemetry_run": [
+    "/private/tmp/dsp-lab-yin-f500-env/bin/python",
+    "-B",
+    "/private/tmp/voxshift-formant-500/evidence/formant-500/reproduction/agent093/telemetry.py",
+    "run",
+    "--builds",
+    "/private/tmp/voxshift-f500-final-functional-v1/observational/telemetry-builds.json",
+    "--ordinary-root",
+    "/private/tmp/voxshift-f500-final-functional-v1/ordinary75",
+    "--output",
+    "/private/tmp/voxshift-f500-final-functional-v1/telemetry-results"
+  ],
+  "limits": [
+    "No execution until root supplies exact IDs/binaries/public seal authorization.",
+    "Freeze complete public code/runtime/prepared observational source/build artifacts before private fresh access.",
+    "No successful prior ordinary or comparator recapture; outputs must be new.",
+    "Global native-functional result remains false for explicit unresolved/failed properties."
+  ]
+}

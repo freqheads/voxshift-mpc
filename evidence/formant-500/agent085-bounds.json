@@ -1,0 +1,86 @@
+{
+  "schema": "voxshift-f500-agent085-tdpsola-bounds-v1",
+  "analysis_only": true,
+  "N": 2048,
+  "history": 16384,
+  "pitch_ratio": [
+    0.5,
+    2.0
+  ],
+  "formant_ratio": [
+    0.5,
+    2.0
+  ],
+  "analysis_frequency_hz": [
+    65,
+    1000
+  ],
+  "advance_maximum": 8.75,
+  "rows": [
+    {
+      "sample_rate": 8000,
+      "maximum_analysis_period": 123.07692307692308,
+      "maximum_half_support": 246.15384615384616,
+      "maximum_source_excursion": 316.4423076923077,
+      "causal_guard_holds": true,
+      "required_synthesis_marks": 576,
+      "fast_mark_spacing": 4.0,
+      "retained_synthesis_span": 2294.153846153846
+    },
+    {
+      "sample_rate": 44100,
+      "maximum_analysis_period": 678.4615384615385,
+      "maximum_half_support": 1356.923076923077,
+      "maximum_source_excursion": 1704.9038461538462,
+      "causal_guard_holds": true,
+      "required_synthesis_marks": 157,
+      "fast_mark_spacing": 22.05,
+      "retained_synthesis_span": 3404.923076923077
+    },
+    {
+      "sample_rate": 48000,
+      "maximum_analysis_period": 738.4615384615385,
+      "maximum_half_support": 1476.923076923077,
+      "maximum_source_excursion": 1854.9038461538462,
+      "causal_guard_holds": true,
+      "required_synthesis_marks": 149,
+      "fast_mark_spacing": 24.0,
+      "retained_synthesis_span": 3524.923076923077
+    },
+    {
+      "sample_rate": 88200,
+      "maximum_analysis_period": 1356.923076923077,
+      "maximum_half_support": 2713.846153846154,
+      "maximum_source_excursion": 3401.0576923076924,
+      "causal_guard_holds": false,
+      "required_synthesis_marks": 110,
+      "fast_mark_spacing": 44.1,
+      "retained_synthesis_span": 4761.846153846154
+    },
+    {
+      "sample_rate": 96000,
+      "maximum_analysis_period": 1476.923076923077,
+      "maximum_half_support": 2953.846153846154,
+      "maximum_source_excursion": 3701.0576923076924,
+      "causal_guard_holds": false,
+      "required_synthesis_marks": 107,
+      "fast_mark_spacing": 48.0,
+      "retained_synthesis_span": 5001.846153846154
+    },
+    {
+      "sample_rate": 192000,
+      "maximum_analysis_period": 2953.846153846154,
+      "maximum_half_support": 5907.692307692308,
+      "maximum_source_excursion": 7393.365384615385,
+      "causal_guard_holds": false,
+      "required_synthesis_marks": 85,
+      "fast_mark_spacing": 96.0,
+      "retained_synthesis_span": 7955.692307692308
+    }
+  ],
+  "causal_rate_strict_upper_bound_hz": 52942.5,
+  "formulae": {
+    "source_excursion": "Tmax + abs(F-1)*(1+1/F)*Tmax + A; <=2.5*sr/65+8.75",
+    "synthesis_marks": "ceil((N+Tmax/Fmin)/(sr/(Pmax*fmax)))+2"
+  }
+}

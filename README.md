@@ -46,6 +46,10 @@ select the pitch behavior; Link makes pitch changes also offset the formant
 control. Dry mixing and bypass use the aligned dry signal, matching the engine's
 reported 2,048-frame latency.
 
+The [installed-plugin signal measurements](docs/SIGNAL_BEHAVIOR.md) show actual
+Pitch and Formant behavior, raw spectra, estimator limits and output-level findings
+without requiring a reference-plugin match.
+
 ## Build
 
 ```sh
@@ -121,3 +125,16 @@ The [third 100-agent round](docs/FORMANT300_RESULTS.md) includes fresh validatio
 [API docs](docs/FORMANT300_API.md), and [Little AlterBoy documentation/binary clues](docs/LITTLE_ALTERBOY_REFERENCES.md).
 Neither finalist passes the case-regression guard; the production DSP and MPC
 installation remain unchanged.
+
+The [fourth 100-agent round](docs/FORMANT400_RESULTS.md) investigates retained
+phase history, tracker behavior and guarded grain activation. Its
+[development API](docs/FORMANT400_API.md) and
+[sealed capture API](docs/FORMANT400_CAPTURE_API.md) document the shared DSP Lab
+workflow and exact native research builds.
+
+The [fifth 100-agent round](docs/FORMANT500_RESULTS.md) tests an actual native
+TD-PSOLA engine with separate analysis/synthesis clocks and source-time progression.
+No finalist passes fresh qualification; strict functional failures and retention
+limits remain explicit. See the [functional and build guide](docs/FORMANT500_FUNCTIONAL_API.md).
+The released default and installed plugin remain unchanged; research changes
+remain staged without publication.

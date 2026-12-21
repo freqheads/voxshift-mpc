@@ -245,3 +245,17 @@ The [third 100-agent round](FORMANT300_RESULTS.md) tests fractional clocks and
 fixed sample advances, with [API and attestation docs](FORMANT300_API.md).
 Neither fresh finalist qualifies. The [public-source and binary-clue record](LITTLE_ALTERBOY_REFERENCES.md)
 distinguishes documented lineage from unproved implementation hypotheses.
+
+The [fourth 100-agent round](FORMANT400_RESULTS.md) measures retained phase
+history and tests 106 new tracker/clock/activation configurations. It retains
+all earlier material as development data and seals three exact finalists before
+new reserved capture. See the [development API](FORMANT400_API.md) and
+[fresh-capture contract](FORMANT400_CAPTURE_API.md) for reproducible controls,
+source/runtime attestation and unchanged qualification criteria.
+
+The [fifth round](FORMANT500_RESULTS.md) implements separate native TD-PSOLA
+analysis/synthesis clocks and source-time progression across 80 fixed
+configurations. No fresh finalist qualifies, and strict native failures and
+missing raw-retention limits remain visible. The [functional/build companion](FORMANT500_FUNCTIONAL_API.md)
+documents the final adapters and exact unpublished local YIN runtime without
+changing the earlier frozen APIs or production plugin.

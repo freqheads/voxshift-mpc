@@ -1,0 +1,519 @@
+{
+  "created_utc": "2026-12-21T06:11:57.422204+00:00",
+  "policy": {
+    "agent": "094",
+    "objective": "Actual native level/onset/gap/reacquisition/tail functional checks; descriptive amplitude/envelope baselines",
+    "rate": 48000,
+    "block": 128,
+    "formants": [
+      -12,
+      -3,
+      0,
+      3,
+      12
+    ],
+    "controls": {
+      "Output": 0,
+      "Pitch": 0,
+      "Formant": 0,
+      "Link": 0,
+      "Mode": 0,
+      "Drive": 0,
+      "Mix": 100,
+      "Bypass": 0
+    },
+    "fresh_repetitions": 2,
+    "levels_db": [
+      -90,
+      -72,
+      -54,
+      -36,
+      -18,
+      -6,
+      -1
+    ],
+    "leading_frames": 12288,
+    "level_active_frames": 36864,
+    "final_silent_tail_frames": 98304,
+    "gap_frames": [
+      1024,
+      12288,
+      49152
+    ],
+    "voice": {
+      "fundamental_hz": 173,
+      "fixed_harmonic_weights": [
+        0.45,
+        0.22,
+        0.12,
+        0.08,
+        0.05,
+        0.03,
+        0.02,
+        0.015,
+        0.01,
+        0.005
+      ],
+      "phase_draw": "DSP Lab normal_noise(1,10,seed), used as radians",
+      "phase_seed": 400094,
+      "fade_seconds": 0.005,
+      "level_meaning": "fixed declared multiplier on the sum of fixed harmonics; no measured peak/RMS normalization"
+    },
+    "noise": {
+      "seed": 400095,
+      "sigma_dbfs": -18,
+      "draws": 8192,
+      "repeated_burst_bytes": true,
+      "fade_seconds": 0.005
+    },
+    "hard_checks": [
+      "Every planned native capture completes with finite stereo float32 output of unchanged frame count",
+      "All eight explicit control readbacks checked by unchanged candidate_host at normalized atol 1e-6",
+      "Every independent fresh-process repetition is byte-identical and sample-array-identical",
+      "Inputs, script, adapter, plan, binary and declared source identities are unchanged throughout execution"
+    ],
+    "descriptive_only": {
+      "clip_counts": "abs(sample)>1 and abs(sample)>=1-2^-15; not an audibility/release threshold",
+      "envelope_window_frames": 480,
+      "tail_reporting_floors_dbfs": [
+        -60,
+        -90,
+        -120
+      ],
+      "tail_floor_meaning": "last 10ms RMS bin above each stated numeric floor after final nonzero-input region, right censoring retained; not a perceptual/release threshold",
+      "startup": "absolute zero-input startup and matched stimulus startup remain separate, including original/B088",
+      "silence_baseline": "same-clock windows show stimulus/silence raw peak and RMS, plus scalar differences only; no audio subtraction"
+    },
+    "timing": "fresh process and instance per capture; existing candidate_host double-open/program0/controls-before-mains lifecycle; no discarded warmup; no latency compensation, fitting, normalization, trimming or per-case offsets",
+    "audio": "all input and output interleaved little-endian float32 bytes retained locally under a fresh output directory; no vendor or private F400 input accessed",
+    "failure_policy": "retain every attempted capture/failure; continue independent cases; no retries, replacements, exclusions or changed criteria",
+    "scope": "Synthetic functional evidence at 48kHz/block128 only; no reference-fidelity, listening, hardware or release verdict",
+    "manifest_schema": {
+      "processors": [
+        {
+          "id": "original|B088|exact-finalist-id",
+          "role": "original|B088|finalist",
+          "binary": "/absolute/file",
+          "binary_sha256": "64 hex",
+          "source_sha256": {
+            "/optional/source/path": "64 hex"
+          }
+        }
+      ]
+    }
+  },
+  "script_sha256": "d6455c9f8c8f928d5719dd21d97a57e3887ced49a5ee70127465f233cc0df994",
+  "adapter_sha256": "b639e40de64795f88c7ec93b3432dccd1492bf74d3890ea85263aebb91b83829",
+  "dsp_lab": {
+    "package": "freqheads-dsp-lab",
+    "version": "1.2.0.dev0",
+    "source_commit": "ca4c8fa5f8d2f7013cf8dde0d0cea7b80fafd634"
+  },
+  "fixtures": {
+    "level--90db": {
+      "kind": "voiced-level",
+      "declared_multiplier_db": -90,
+      "regions": [
+        {
+          "name": "voiced",
+          "start": 12288,
+          "end": 49152
+        }
+      ],
+      "input": {
+        "frames": 147456,
+        "finite": true,
+        "sha256": "8b373d865127523240c8f2c7b77a34161078c08c3a2c2e4678b432665530df07",
+        "peak": 1.9534345483407378e-05,
+        "rms": 5.8471432392586535e-06,
+        "rms_dbfs": -104.66112533974943,
+        "db_floor_amplitude": 1e-12,
+        "sample_count_abs_gt_1": 0,
+        "sample_count_abs_ge_pcm16_fullscale": 0,
+        "first_nonzero_frame": 12289,
+        "last_nonzero_frame": 49151,
+        "max_adjacent_step": 1.1232432370889e-06,
+        "channels": [
+          {
+            "peak": 1.9534345483407378e-05,
+            "rms": 5.8471432392586535e-06,
+            "dc": -4.392655183399389e-12
+          },
+          {
+            "peak": 1.9534345483407378e-05,
+            "rms": 5.8471432392586535e-06,
+            "dc": -4.392655183399389e-12
+          }
+        ]
+      },
+      "recipe_repeat_byte_equal": true
+    },
+    "level--72db": {
+      "kind": "voiced-level",
+      "declared_multiplier_db": -72,
+      "regions": [
+        {
+          "name": "voiced",
+          "start": 12288,
+          "end": 49152
+        }
+      ],
+      "input": {
+        "frames": 147456,
+        "finite": true,
+        "sha256": "7588f1b0a6a789b4ec04500e2ca7c8ecd2fc213752bda01ed9f1248f0d1593b2",
+        "peak": 0.00015516682469751686,
+        "rms": 4.644550967270379e-05,
+        "rms_dbfs": -86.6611253400299,
+        "db_floor_amplitude": 1e-12,
+        "sample_count_abs_gt_1": 0,
+        "sample_count_abs_ge_pcm16_fullscale": 0,
+        "first_nonzero_frame": 12289,
+        "last_nonzero_frame": 49151,
+        "max_adjacent_step": 8.92223761184141e-06,
+        "channels": [
+          {
+            "peak": 0.00015516682469751686,
+            "rms": 4.644550967270379e-05,
+            "dc": -3.489802305640943e-11
+          },
+          {
+            "peak": 0.00015516682469751686,
+            "rms": 4.644550967270379e-05,
+            "dc": -3.489802305640943e-11
+          }
+        ]
+      },
+      "recipe_repeat_byte_equal": true
+    },
+    "level--54db": {
+      "kind": "voiced-level",
+      "declared_multiplier_db": -54,
+      "regions": [
+        {
+          "name": "voiced",
+          "start": 12288,
+          "end": 49152
+        }
+      ],
+      "input": {
+        "frames": 147456,
+        "finite": true,
+        "sha256": "d7fe4d8b5052113a2563d3315a9c0d2960dd5ad44b8cb518af5dc3117bc4f3c6",
+        "peak": 0.001232533948495984,
+        "rms": 0.00036892979727478324,
+        "rms_dbfs": -68.66112533572378,
+        "db_floor_amplitude": 1e-12,
+        "sample_count_abs_gt_1": 0,
+        "sample_count_abs_ge_pcm16_fullscale": 0,
+        "first_nonzero_frame": 12289,
+        "last_nonzero_frame": 49151,
+        "max_adjacent_step": 7.08718434907496e-05,
+        "channels": [
+          {
+            "peak": 0.001232533948495984,
+            "rms": 0.00036892979727478324,
+            "dc": -2.772286571795266e-10
+          },
+          {
+            "peak": 0.001232533948495984,
+            "rms": 0.00036892979727478324,
+            "dc": -2.772286571795266e-10
+          }
+        ]
+      },
+      "recipe_repeat_byte_equal": true
+    },
+    "level--36db": {
+      "kind": "voiced-level",
+      "declared_multiplier_db": -36,
+      "regions": [
+        {
+          "name": "voiced",
+          "start": 12288,
+          "end": 49152
+        }
+      ],
+      "input": {
+        "frames": 147456,
+        "finite": true,
+        "sha256": "ebfb3ec07106dacf9f2514f196d3cd13667f35801acdccae804522398b470dc9",
+        "peak": 0.009790364652872086,
+        "rms": 0.0029305135443478633,
+        "rms_dbfs": -50.661125340812276,
+        "db_floor_amplitude": 1e-12,
+        "sample_count_abs_gt_1": 0,
+        "sample_count_abs_ge_pcm16_fullscale": 0,
+        "first_nonzero_frame": 12289,
+        "last_nonzero_frame": 49151,
+        "max_adjacent_step": 0.0005629551596939564,
+        "channels": [
+          {
+            "peak": 0.009790364652872086,
+            "rms": 0.0029305135443478633,
+            "dc": -2.201306636973044e-09
+          },
+          {
+            "peak": 0.009790364652872086,
+            "rms": 0.0029305135443478633,
+            "dc": -2.201306636973044e-09
+          }
+        ]
+      },
+      "recipe_repeat_byte_equal": true
+    },
+    "level--18db": {
+      "kind": "voiced-level",
+      "declared_multiplier_db": -18,
+      "regions": [
+        {
+          "name": "voiced",
+          "start": 12288,
+          "end": 49152
+        }
+      ],
+      "input": {
+        "frames": 147456,
+        "finite": true,
+        "sha256": "a24d5e83d454c609e016d86539221f3afd7196ebc96f753e22bd32add6da05b6",
+        "peak": 0.07776763290166855,
+        "rms": 0.023277896510282118,
+        "rms_dbfs": -32.661125338906366,
+        "db_floor_amplitude": 1e-12,
+        "sample_count_abs_gt_1": 0,
+        "sample_count_abs_ge_pcm16_fullscale": 0,
+        "first_nonzero_frame": 12289,
+        "last_nonzero_frame": 49151,
+        "max_adjacent_step": 0.004471711814403534,
+        "channels": [
+          {
+            "peak": 0.07776763290166855,
+            "rms": 0.023277896510282118,
+            "dc": -1.7487356266758052e-08
+          },
+          {
+            "peak": 0.07776763290166855,
+            "rms": 0.023277896510282118,
+            "dc": -1.7487356266758052e-08
+          }
+        ]
+      },
+      "recipe_repeat_byte_equal": true
+    },
+    "level--6db": {
+      "kind": "voiced-level",
+      "declared_multiplier_db": -6,
+      "regions": [
+        {
+          "name": "voiced",
+          "start": 12288,
+          "end": 49152
+        }
+      ],
+      "input": {
+        "frames": 147456,
+        "finite": true,
+        "sha256": "2a1efaee3ebffd742cebfa23285c494c2bb95349b533818e50cb4ef564e3e337",
+        "peak": 0.30959850549697876,
+        "rms": 0.09267097514726282,
+        "rms_dbfs": -20.661125340236616,
+        "db_floor_amplitude": 1e-12,
+        "sample_count_abs_gt_1": 0,
+        "sample_count_abs_ge_pcm16_fullscale": 0,
+        "first_nonzero_frame": 12289,
+        "last_nonzero_frame": 49151,
+        "max_adjacent_step": 0.01780220866203308,
+        "channels": [
+          {
+            "peak": 0.30959850549697876,
+            "rms": 0.09267097514726282,
+            "dc": -6.962302976118748e-08
+          },
+          {
+            "peak": 0.30959850549697876,
+            "rms": 0.09267097514726282,
+            "dc": -6.962302976118748e-08
+          }
+        ]
+      },
+      "recipe_repeat_byte_equal": true
+    },
+    "level--1db": {
+      "kind": "voiced-level",
+      "declared_multiplier_db": -1,
+      "regions": [
+        {
+          "name": "voiced",
+          "start": 12288,
+          "end": 49152
+        }
+      ],
+      "input": {
+        "frames": 147456,
+        "finite": true,
+        "sha256": "c129463fcdb6e81bb15e892f43ad9292e523cb1ed6c1b623dbb6f6298360804e",
+        "peak": 0.5505526661872864,
+        "rms": 0.1647948870403984,
+        "rms_dbfs": -15.661125338771765,
+        "db_floor_amplitude": 1e-12,
+        "sample_count_abs_gt_1": 0,
+        "sample_count_abs_ge_pcm16_fullscale": 0,
+        "first_nonzero_frame": 12289,
+        "last_nonzero_frame": 49151,
+        "max_adjacent_step": 0.03165729343891144,
+        "channels": [
+          {
+            "peak": 0.5505526661872864,
+            "rms": 0.1647948870403984,
+            "dc": -1.238146003008151e-07
+          },
+          {
+            "peak": 0.5505526661872864,
+            "rms": 0.1647948870403984,
+            "dc": -1.238146003008151e-07
+          }
+        ]
+      },
+      "recipe_repeat_byte_equal": true
+    },
+    "voiced-gaps": {
+      "kind": "voiced-gap-reacquisition",
+      "declared_multiplier_db": -12,
+      "regions": [
+        {
+          "name": "voiced-burst-0",
+          "start": 12288,
+          "end": 36864
+        },
+        {
+          "name": "voiced-burst-1",
+          "start": 37888,
+          "end": 62464
+        },
+        {
+          "name": "voiced-burst-2",
+          "start": 74752,
+          "end": 99328
+        },
+        {
+          "name": "voiced-burst-3",
+          "start": 148480,
+          "end": 173056
+        }
+      ],
+      "input": {
+        "frames": 271360,
+        "finite": true,
+        "sha256": "298b28959aa706fe5f977360de32bc1319e42d62a81e5b4a2f0dd7950a56b216",
+        "peak": 0.15516681969165802,
+        "rms": 0.05580533128752864,
+        "rms_dbfs": -25.066486186784363,
+        "db_floor_amplitude": 1e-12,
+        "sample_count_abs_gt_1": 0,
+        "sample_count_abs_ge_pcm16_fullscale": 0,
+        "first_nonzero_frame": 12289,
+        "last_nonzero_frame": 173055,
+        "max_adjacent_step": 0.008712686598300934,
+        "channels": [
+          {
+            "peak": 0.15516681969165802,
+            "rms": 0.05580533128752864,
+            "dc": -1.9797171942891596e-05
+          },
+          {
+            "peak": 0.15516681969165802,
+            "rms": 0.05580533128752864,
+            "dc": -1.9797171942891596e-05
+          }
+        ]
+      },
+      "recipe_repeat_byte_equal": true
+    },
+    "noise-burst-gaps": {
+      "kind": "seeded-noise-burst-gap-reacquisition",
+      "declared_sigma_dbfs": -18,
+      "regions": [
+        {
+          "name": "noise-burst-0",
+          "start": 12288,
+          "end": 20480
+        },
+        {
+          "name": "noise-burst-1",
+          "start": 21504,
+          "end": 29696
+        },
+        {
+          "name": "noise-burst-2",
+          "start": 41984,
+          "end": 50176
+        },
+        {
+          "name": "noise-burst-3",
+          "start": 99328,
+          "end": 107520
+        }
+      ],
+      "input": {
+        "frames": 205824,
+        "finite": true,
+        "sha256": "3295ce9d95bc533e8ad56e64201b35e6dbcfae027e71438692e9c52236887de3",
+        "peak": 0.4821438193321228,
+        "rms": 0.049115923566640934,
+        "rms_dbfs": -26.17555370296429,
+        "db_floor_amplitude": 1e-12,
+        "sample_count_abs_gt_1": 0,
+        "sample_count_abs_ge_pcm16_fullscale": 0,
+        "first_nonzero_frame": 12289,
+        "last_nonzero_frame": 107519,
+        "max_adjacent_step": 0.7705428600311279,
+        "channels": [
+          {
+            "peak": 0.4821438193321228,
+            "rms": 0.049115923566640934,
+            "dc": 0.0003040374785224339
+          },
+          {
+            "peak": 0.4821438193321228,
+            "rms": 0.049115923566640934,
+            "dc": 0.0003040374785224339
+          }
+        ]
+      },
+      "recipe_repeat_byte_equal": true
+    },
+    "silence": {
+      "kind": "fresh-silence-startup",
+      "regions": [],
+      "input": {
+        "frames": 271360,
+        "finite": true,
+        "sha256": "04210f1023fa3b2d01152372511ff6340b5b3b4733ffdffaba4d83e8f449eefa",
+        "peak": 0.0,
+        "rms": 0.0,
+        "rms_dbfs": -240.0,
+        "db_floor_amplitude": 1e-12,
+        "sample_count_abs_gt_1": 0,
+        "sample_count_abs_ge_pcm16_fullscale": 0,
+        "first_nonzero_frame": null,
+        "last_nonzero_frame": null,
+        "max_adjacent_step": 0.0,
+        "channels": [
+          {
+            "peak": 0.0,
+            "rms": 0.0,
+            "dc": 0.0
+          },
+          {
+            "peak": 0.0,
+            "rms": 0.0,
+            "dc": 0.0
+          }
+        ]
+      },
+      "recipe_repeat_byte_equal": true
+    }
+  },
+  "input_self_check": true,
+  "planned_captures_per_processor": 100
+}

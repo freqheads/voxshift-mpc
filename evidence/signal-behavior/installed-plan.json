@@ -1,0 +1,232 @@
+{
+  "schema": "voxshift-installed-signal-native75-plan-v1",
+  "status": "declared_before_any_installed_binary_hosting",
+  "created_utc": "2026-12-21T12:36:03.374706+00:00",
+  "objective": "Measure actual installed VoxShift signal contents and expected pitch/formant behavior, independently of similarity to Little Altar Boy.",
+  "artifact": {
+    "label": "installed VoxShift 0.2.0 macOS-arm64 VST2",
+    "binary": {
+      "path": "/Users/cnolet/Documents/MPC 3/VST2 Plugins/FreqHeads - VST - VoxShift/VST/macOS-arm64/VoxShift.vst/Contents/MacOS/voxshift",
+      "sha256": "576b10d88e23bd293957e17f5d7e194fc1bc8bbd1c4b5a151ae8ef62d8bb4bcb"
+    },
+    "bundle": "/Users/cnolet/Documents/MPC 3/VST2 Plugins/FreqHeads - VST - VoxShift/VST/macOS-arm64/VoxShift.vst",
+    "bundle_sha256": {
+      "Contents/Info.plist": "17f8153ea0ec6e87e70852aa55c62e2e58bfd883a9cf2fa1cac9ef7a4aa40ef1",
+      "Contents/MacOS/voxshift": "576b10d88e23bd293957e17f5d7e194fc1bc8bbd1c4b5a151ae8ef62d8bb4bcb",
+      "Contents/PkgInfo": "7b9b4283b782bf41747acc8cb05d36150b7b34f3df0449b2a0e22d1e07da9729",
+      "Contents/_CodeSignature/CodeResources": "6686de10a28a2fe11b36cbb86dcbacc827cfc4ea116b4dabf1845e5aee629e9b"
+    },
+    "installation_receipt": {
+      "path": "/private/tmp/voxshift-formant-500/evidence/desktop-install-0.2.0.json",
+      "sha256": "45c3b65bf89e8490d7492c4201a3bbea5788ea6a17b962371ea8f682580b2c06"
+    },
+    "algorithm_scope": "Installed production/STFT artifact identified by installation receipt; distinct from uninstalled F500 TD-PSOLA finalists. No source-to-binary equivalence is inferred from matching names."
+  },
+  "runtime": {
+    "path": "/private/tmp/voxshift-f500-functional-freeze-v3/functional-runtime-freeze.json",
+    "sha256": "b05943ba108fc2235f0756a2838634f3987bcc01d8fee6f607715620a53ad331"
+  },
+  "runtime_python": "/private/tmp/dsp-lab-yin-f500-env-v3/bin/python",
+  "runtime_source_kind": "unpublished_patch",
+  "runtime_published": false,
+  "runtime_identity_records_checked": 3503,
+  "capture_adapter": {
+    "path": "/private/tmp/voxshift-formant-500/evidence/signal-behavior/installed_capture.py",
+    "sha256": "d5589e0d41eaa1aa0ff9817402125aa125a901625abdb72ca43268346387a8bf"
+  },
+  "host": {
+    "path": "/private/tmp/voxshift-formant-500/comparison/candidate_host.py",
+    "sha256": "b639e40de64795f88c7ec93b3432dccd1492bf74d3890ea85263aebb91b83829"
+  },
+  "profile_and_measurement_adapter": {
+    "path": "/private/tmp/voxshift-formant-500/evidence/formant-500/reproduction/agent093/native75.py",
+    "sha256": "d9b7aeae553aff9ab9ddd7a11d2b84e70fd6f4f19fe744ce83e6a028e85b65e7"
+  },
+  "inherited_measurement_policy": {
+    "schema": "voxshift-f500-native75-static-v2",
+    "status": "prepared_before_first_finalist_static_capture",
+    "objective": "Own-native two-knob functional audio, separate from reference fidelity",
+    "rate": 48000,
+    "block": 128,
+    "rows_per_finalist": 75,
+    "pitch_semitones": [
+      -12,
+      -6,
+      0,
+      6,
+      12
+    ],
+    "formant_semitones": [
+      -12,
+      -6,
+      0,
+      6,
+      12
+    ],
+    "input_f0_hz": [
+      125,
+      250,
+      500
+    ],
+    "controls": {
+      "Output": 0,
+      "Pitch": 0,
+      "Formant": 0,
+      "Link": 0,
+      "Mode": 0,
+      "Drive": 0,
+      "Mix": 100,
+      "Bypass": 0
+    },
+    "body_seconds": 3.0,
+    "leading_seconds": 0.25,
+    "tail_seconds": 1.0,
+    "body_rms_dbfs_before_fades": -18.0,
+    "body_linear_edge_fade_seconds": 0.01,
+    "steady_frames": [
+      48000,
+      144000
+    ],
+    "static_channels": "identical left/right",
+    "input_envelope": ".03*exp(-v/9000)+exp(-.5*((v-800)/180)^2)+.7*exp(-.5*((v-1600)/240)^2)+.5*exp(-.5*((v-3200)/360)^2)",
+    "input_harmonics": "1..floor(.45*48000/input_f0)",
+    "input_gain": "10^(-18/20)/sqrt(.5*sum(E(k*input_f0)^2)); fixed before fades",
+    "input_phase": "cosines via shared sine primitive at t+1/(4*k*f0)",
+    "yin": {
+      "fmin_hz": 30.0,
+      "fmax_hz": 2200.0,
+      "threshold": 0.15,
+      "rms_floor": 1e-06,
+      "selection": "first below-threshold descending local minimum; no target frequency"
+    },
+    "audio_pitch_abs_error_limit_cents": 20.0,
+    "cross_formant_pitch_range_limit_cents": 10.0,
+    "shape": {
+      "input_f0_hz": [
+        125,
+        250
+      ],
+      "band_hz": [
+        200.0,
+        8000.0
+      ],
+      "floor_dbfs": -100.0,
+      "shift_grid_st": [
+        -18.0,
+        18.0,
+        0.01
+      ],
+      "loss": "mean square adjacent-harmonic dB difference error; no fitted gain",
+      "minimum_harmonics": 12,
+      "shape_rms_limit_db": 6.0,
+      "near_optimal_loss_margin_db2": 0.25,
+      "near_optimal_width_limit_st": 1.0,
+      "desired_shift_abs_error_limit_st": 1.0,
+      "cross_pitch_shift_range_limit_st": 1.0
+    },
+    "calibration": {
+      "frames": 48000,
+      "impulse_frame": 12000,
+      "impulse_linear_amplitudes": [
+        0.25,
+        -0.125
+      ],
+      "reported_and_measured_delays": "both retained; no compensation"
+    },
+    "timing": "fresh process/instance; all controls before mains-on; no warmup discarded",
+    "audio_retention": "all native75/calibration audio retained locally after independent finite/readback/hash verification; never Git",
+    "failures": "preserve all partial owned scratch before cleanup; no overwrite/retry/replacement",
+    "capture_manifest": "finite physical and normalized readbacks; exact source/binary/runtime, rate/block/frames/program/reset/normalization and no compensation",
+    "provenance": "reuse formant500_capture.compiled_project public source/build/compiler checks; rehash all frozen and retained files after capture",
+    "scope_limits": [
+      "YIN alternatives remain visible; confidence is periodicity, not octave certainty.",
+      "Selected-estimate pitch/error gates do not independently adjudicate every alternative minimum.",
+      "No live private clock/anchor/read/stencil/overlap telemetry in ordinary candidate_host.",
+      "Missing telemetry and ambiguity policy prevent an all-properties native75 pass.",
+      "Independent historical ABI/state/invalid/stereo/transition/rate/level gates remain separate.",
+      "No reference-fidelity, listening, MPC/resource-budget, install or release verdict."
+    ]
+  },
+  "inputs": {
+    "f0-125": {
+      "frames": 204000,
+      "channels": 2,
+      "sample_rate": 48000,
+      "interleaved_float32_sha256": "88c8f5d05b9d83065d3061fcbee7e3acc3d168f6a39259e86f8026a16e3c4209"
+    },
+    "f0-250": {
+      "frames": 204000,
+      "channels": 2,
+      "sample_rate": 48000,
+      "interleaved_float32_sha256": "e5995e9b9c7e275948f898453140fdfc487aa077ae4048eede3b15426ea96645"
+    },
+    "f0-500": {
+      "frames": 204000,
+      "channels": 2,
+      "sample_rate": 48000,
+      "interleaved_float32_sha256": "2f1a3524ab88a36fdb3749d589ba59a872b14203e3026d8d7cc06188679c36cd"
+    },
+    "impulse": {
+      "frames": 48000,
+      "channels": 2,
+      "sample_rate": 48000,
+      "interleaved_float32_sha256": "ac70717c20d28f8b4514971205473ce5576f14b375f81e6310eb268cbd73b304"
+    }
+  },
+  "matrix": {
+    "input_f0_hz": [
+      125,
+      250,
+      500
+    ],
+    "pitch_semitones": [
+      -12,
+      -6,
+      0,
+      6,
+      12
+    ],
+    "formant_semitones": [
+      -12,
+      -6,
+      0,
+      6,
+      12
+    ],
+    "static_captures": 75,
+    "neutral_impulse_captures": 1,
+    "order": "neutral impulse first, then input F0 outermost, Pitch middle, Formant innermost in declared order"
+  },
+  "controls": {
+    "Output": 0,
+    "Pitch": 0,
+    "Formant": 0,
+    "Link": 0,
+    "Mode": 0,
+    "Drive": 0,
+    "Mix": 100,
+    "Bypass": 0
+  },
+  "program": 0,
+  "sample_rate": 48000,
+  "block_size": 128,
+  "timing": "Fresh process and instance per row; all eight controls before mains-on; no discarded warmup; no latency compensation, normalization, trimming or fitted gain/delay/polarity.",
+  "expected_behavior": {
+    "pitch_hz": "input_f0 * 2^(Pitch/12); Formant-only changes should retain the fundamental",
+    "envelope_scale": "2^(Formant/12): -12/0/+12 = 0.5/1/2; Pitch-only changes should retain absolute-frequency envelope",
+    "duration": "Every static output has 204000 stereo frames (4.25 seconds); impulse has 48000 frames; no duration change is requested",
+    "numerics": "Finite float32 stereo input/output; raw peak/RMS/DC and clipping sample count at |x|>=1 are reported without a new amplitude/DC quality threshold",
+    "latency": "Retain reported latency and independently measured signed impulse peak delay per channel without compensation; all row-reported delays should equal neutral reported delay",
+    "descriptor_limits": "Unmodified native75.measure_audio provides target-free YIN candidates and envelope descriptor curves. Its inherited 20-cent/1-semitone gates are labeled descriptive historical criteria, not a new universal working verdict. Multiple minima and envelope-confidence limitations remain visible."
+  },
+  "output": "/private/tmp/voxshift-installed-signal-001",
+  "audio_retention": "All four inputs and all 76 outputs, configs, manifests, per-row descriptors and original failures remain in the new local owned directory. No audio or plugin binary enters Git.",
+  "failure_policy": "One attempt per declared row, stop on first infrastructure/identity/manifest/measurement failure; no retry/overwrite/substitution. Direct owned paths preserve existing files. Save any subprocess partial stdout attached to an exception. Inaccessible in-process buffers after a native crash and hard-kill cleanup cannot be recovered or claimed retained.",
+  "independent_readback": "Each written input/output WAV is reread as finite 48 kHz stereo float32 and byte-compared immediately. A second full WAV reread and immutable-file hash pass precede terminal completion.",
+  "forbidden_claims": [
+    "No reference comparison or bit-exactness requirement to Little Altar Boy",
+    "No automatic all-properties functional, listening, hardware, install or release verdict",
+    "No claim that installed artifact is a TD-PSOLA finalist"
+  ],
+  "authorization": "Root must review exact plan and adapter SHA before any hosting; a separate authorization JSON binds the plan digest."
+}
