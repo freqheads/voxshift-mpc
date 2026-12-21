@@ -1,0 +1,214 @@
+{
+  "agent": 90,
+  "status": "prepared_shared_package_tested_built_and_staged_no_finalist_captures",
+  "created_utc": "2026-12-21T08:27:05.217174+00:00",
+  "functional_plan": {
+    "path": "/private/tmp/voxshift-formant-500/evidence/formant-500/agent090-functional-plan.md",
+    "sha256": "fb5a77dac7fd9fa6527455841a9bbd41fb20d4aa7d85c1b6f285f61cd096f24e"
+  },
+  "governing_protocols": [
+    {
+      "path": "/private/tmp/voxshift-formant-500/evidence/formant-500/PROTOCOL.md",
+      "sha256": "56384381b78094859435fcd873e0e233976f1492a7ca79a55559a903924bd06b"
+    },
+    {
+      "path": "/private/tmp/voxshift-formant-500/evidence/formant-500/agent085-native-matrix-predeclaration.md",
+      "sha256": "1bfc4c65ebdf812bc9978dc6dc27f8694696509d9842eabdde1e93e3c9abf6af"
+    }
+  ],
+  "native75_adapter": {
+    "path": "/private/tmp/voxshift-formant-500/evidence/formant-500/reproduction/agent090/native75.py",
+    "sha256": "57887c5e4d9ef45ec42d229582c92dbf9e25e58cbb3999be75cecc08709c57d8"
+  },
+  "native75_tests": {
+    "path": "/private/tmp/voxshift-formant-500/evidence/formant-500/reproduction/agent090/test_native75.py",
+    "sha256": "9a05eb893fd8f89bf7b6033f546893fe2111ab2da56c8103c992b006ee05c1f1"
+  },
+  "native75_policy": {
+    "schema": "voxshift-f500-native75-static-v1",
+    "status": "prepared_before_first_finalist_static_capture",
+    "objective": "Own-native two-knob functional audio, separate from reference fidelity",
+    "rate": 48000,
+    "block": 128,
+    "rows_per_finalist": 75,
+    "pitch_semitones": [
+      -12,
+      -6,
+      0,
+      6,
+      12
+    ],
+    "formant_semitones": [
+      -12,
+      -6,
+      0,
+      6,
+      12
+    ],
+    "input_f0_hz": [
+      125,
+      250,
+      500
+    ],
+    "controls": {
+      "Output": 0,
+      "Pitch": 0,
+      "Formant": 0,
+      "Link": 0,
+      "Mode": 0,
+      "Drive": 0,
+      "Mix": 100,
+      "Bypass": 0
+    },
+    "body_seconds": 3.0,
+    "leading_seconds": 0.25,
+    "tail_seconds": 1.0,
+    "body_rms_dbfs_before_fades": -18.0,
+    "body_linear_edge_fade_seconds": 0.01,
+    "steady_frames": [
+      48000,
+      144000
+    ],
+    "static_channels": "identical left/right",
+    "input_envelope": ".03*exp(-v/9000)+exp(-.5*((v-800)/180)^2)+.7*exp(-.5*((v-1600)/240)^2)+.5*exp(-.5*((v-3200)/360)^2)",
+    "input_harmonics": "1..floor(.45*48000/input_f0)",
+    "input_gain": "10^(-18/20)/sqrt(.5*sum(E(k*input_f0)^2)); fixed before fades",
+    "input_phase": "cosines via shared sine primitive at t+1/(4*k*f0)",
+    "yin": {
+      "fmin_hz": 30.0,
+      "fmax_hz": 2200.0,
+      "threshold": 0.15,
+      "rms_floor": 1e-06,
+      "selection": "first below-threshold descending local minimum; no target frequency"
+    },
+    "audio_pitch_abs_error_limit_cents": 20.0,
+    "cross_formant_pitch_range_limit_cents": 10.0,
+    "shape": {
+      "input_f0_hz": [
+        125,
+        250
+      ],
+      "band_hz": [
+        200.0,
+        8000.0
+      ],
+      "floor_dbfs": -100.0,
+      "shift_grid_st": [
+        -18.0,
+        18.0,
+        0.01
+      ],
+      "loss": "mean square adjacent-harmonic dB difference error; no fitted gain",
+      "minimum_harmonics": 12,
+      "shape_rms_limit_db": 6.0,
+      "near_optimal_loss_margin_db2": 0.25,
+      "near_optimal_width_limit_st": 1.0,
+      "desired_shift_abs_error_limit_st": 1.0,
+      "cross_pitch_shift_range_limit_st": 1.0
+    },
+    "calibration": {
+      "frames": 48000,
+      "impulse_frame": 12000,
+      "impulse_linear_amplitudes": [
+        0.25,
+        -0.125
+      ],
+      "reported_and_measured_delays": "both retained; no compensation"
+    },
+    "timing": "fresh process/instance; all controls before mains-on; no warmup discarded",
+    "audio_retention": "all native75/calibration audio retained locally after independent finite/readback/hash verification; never Git",
+    "failures": "preserve all partial owned scratch before cleanup; no overwrite/retry/replacement",
+    "scope_limits": [
+      "YIN alternatives remain visible; confidence is periodicity, not octave certainty.",
+      "Selected-estimate pitch/error gates do not independently adjudicate every alternative minimum.",
+      "No live private clock/anchor/read/stencil/overlap telemetry in ordinary candidate_host.",
+      "Missing telemetry and ambiguity policy prevent an all-properties native75 pass.",
+      "Independent historical ABI/state/invalid/stereo/transition/rate/level gates remain separate.",
+      "No reference-fidelity, listening, MPC/resource-budget, install or release verdict."
+    ]
+  },
+  "old_gate_implementations": [
+    {
+      "path": "/private/tmp/voxshift-formant-500/evidence/formant-400/reproduction/agent089/functional_gates.py",
+      "sha256": "385346a87787b62d79e5c943910968dc753942d0fe36e89c7e0dae5954de7537"
+    },
+    {
+      "path": "/private/tmp/voxshift-f400-agent090/audit.py",
+      "sha256": "22ebdefa9968e9880080cb0de1b26ae59501104afdd2a698216989ad42ff0dc9"
+    },
+    {
+      "path": "/private/tmp/voxshift-formant-500/evidence/formant-400/reproduction/agent091/stereo_gates.py",
+      "sha256": "c3b731b12ab51c6f6426c77f409651d82f6e8a34b37312d67d1f02965a6d7219"
+    },
+    {
+      "path": "/private/tmp/voxshift-formant-500/evidence/formant-400/reproduction/agent092/gate.py",
+      "sha256": "e129d8e256ece383c450a58cf19ad2306e332fd469da18ed3fb070d3e522d1c2"
+    },
+    {
+      "path": "/private/tmp/voxshift-f400-agent093/audit.py",
+      "sha256": "dfaed1583ff8203c53269586b8ee0cc8631b35d16a0bbc851c142fc2bbe8b5f2"
+    },
+    {
+      "path": "/private/tmp/voxshift-f400-agent093/native_worker.py",
+      "sha256": "eff28fdc9728555b8d957c5701ab326efd46d67e402cef63128edbf1972578c8"
+    },
+    {
+      "path": "/private/tmp/voxshift-f400-agent094/levels_tails.py",
+      "sha256": "d6455c9f8c8f928d5719dd21d97a57e3887ced49a5ee70127465f233cc0df994"
+    }
+  ],
+  "shared_package": {
+    "path": "/private/tmp/voxshift-formant-500/evidence/formant-500/agent090-dsp-lab-package.json",
+    "sha256": "8dbb5894c6ac0fbdf851a5d585a508ed9fb0f8bb4087d446a9a7bea1125d8d42"
+  },
+  "dsp_lab_checkout": "/private/tmp/dsp-lab-yin-f500",
+  "dsp_lab_branch": "codex/broad-yin-f0",
+  "dsp_lab_base_commit": "ca4c8fa5f8d2f7013cf8dde0d0cea7b80fafd634",
+  "new_source_commit": null,
+  "published": false,
+  "pin_changes": false,
+  "old_capture_runtime_unchanged": true,
+  "only_new_common_runtime_module": "dsp_lab.pitch.yin_f0",
+  "old_common_modules_and_resources_preserved": 38,
+  "verification": {
+    "yin_behavioral_tests": 10,
+    "shared_full_source_suite": 65,
+    "shared_full_packaged_suite": 65,
+    "shared_failures_final": 0,
+    "api_symbols": 65,
+    "api_drift_check_passed": true,
+    "native75_synthetic_tests": 4,
+    "native_capture_count": 0,
+    "vendor_or_reference_host_count": 0
+  },
+  "failure_history": {
+    "initial_shared_suite": "One old C++ include-path environment failure, resolved with explicit SDK CXXFLAGS; no test/source workaround. Original log remains local.",
+    "dc_regression": "24/66 constant-DC subcases plus a near-DC noise case falsely voiced before fix; all retained then fixed with explicitly documented translation-invariant numerical conditioning.",
+    "native75_test_development": "An initial test assumed every ideal shifted spectrum passed confidence. Ideal+12 width1.07st is correctly ambiguous under unchanged1st criterion; the test now preserves that outcome, with zero native capture and no threshold change."
+  },
+  "staged_shared_files": [
+    "docs/API.md",
+    "docs/BUILD_INSTALL.md",
+    "docs/DEVELOPING.md",
+    "docs/USAGE.md",
+    "docs/api-index.json",
+    "docs/api/pitch.md",
+    "docs/reference.md",
+    "src/dsp_lab/pitch.py",
+    "tests/test_pitch.py",
+    "tools/build_api_docs.py"
+  ],
+  "publication_blocker": "Root reports GPG commit signing needs interactive unlock. No commit/signature bypass, publish or consumer pin modification attempted here. Full source commit must precede final functional runtime freeze.",
+  "handoff_to_093": [
+    "Review and finish native75 capture/failure/provenance paths with meaningful host-double tests before actual use; only pure fixture/measurement policy tests have run.",
+    "Complete telemetry/normal-audio equivalence, expected harmonic/off-grid energy, ambiguity adjudication and named dynamic families from085; report missing capabilities blocked, never a global pass.",
+    "Use at most3 exact root-frozen finalists and a separate packaged functional runtime; preserve all old ca4c capture sources/env and all old results.",
+    "Apply narrowly declared F500 metadata/seal adapters to inherited gate scripts without changing stimulus/native bodies/criteria; retain strict invalid-control/state and stereo failures.",
+    "No private input access is needed for any functional gate; no retuning or native75 capture occurred in preparation."
+  ],
+  "all_properties_functional_verdict": null,
+  "fidelity_verdict": null,
+  "listening_verdict": null,
+  "hardware_verdict": null,
+  "new_reserved_access": false
+}

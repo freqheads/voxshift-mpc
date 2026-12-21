@@ -252,3 +252,10 @@ all earlier material as development data and seals three exact finalists before
 new reserved capture. See the [development API](FORMANT400_API.md) and
 [fresh-capture contract](FORMANT400_CAPTURE_API.md) for reproducible controls,
 source/runtime attestation and unchanged qualification criteria.
+
+The [fifth round](FORMANT500_RESULTS.md) implements separate native TD-PSOLA
+analysis/synthesis clocks and source-time progression across 80 fixed
+configurations. No fresh finalist qualifies, and strict native failures and
+missing raw-retention limits remain visible. The [functional/build companion](FORMANT500_FUNCTIONAL_API.md)
+documents the final adapters and exact unpublished local YIN runtime without
+changing the earlier frozen APIs or production plugin.

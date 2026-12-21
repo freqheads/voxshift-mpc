@@ -1,0 +1,128 @@
+{
+  "schema": "voxshift-installed-signal-interpretation-v1",
+  "created_utc": "2026-12-21T12:53:34.808968+00:00",
+  "scope": "Six prospectively declared installed-plugin synthetic cases; separate from the research225case plan",
+  "primary_case": {
+    "input_f0_hz": 250,
+    "pitch_st": 12,
+    "formant_st": -12,
+    "expected_fundamental_hz": 500,
+    "fft_partials": [
+      {
+        "frequency_hz": 1500.0,
+        "peak_amplitude_dbfs": -28.745383216136325,
+        "psd_dbfs_per_hz": -30.50634104593729
+      },
+      {
+        "frequency_hz": 1000.0,
+        "peak_amplitude_dbfs": -41.11585185405846,
+        "psd_dbfs_per_hz": -42.87680968385943
+      },
+      {
+        "frequency_hz": 500.0,
+        "peak_amplitude_dbfs": -42.30920630628489,
+        "psd_dbfs_per_hz": -44.070164136085864
+      }
+    ],
+    "first_yin_candidate_hz": 1501.9547437780582,
+    "first_candidate_normalized_difference": 0.14479363809546072,
+    "third_candidate_hz": 500.02635551216315,
+    "third_candidate_normalized_difference": 0.00021610184375363622,
+    "autocorrelation_at_32_samples_1500_hz": 0.8557305919830794,
+    "autocorrelation_at_96_samples_500_hz": 0.999783846840216,
+    "lower_family_first_partial_peak_dbfs": -42.34851852846431,
+    "nonmultiple3_to_multiple3_harmonic_power_db": -9.53721971125802,
+    "first_candidate_fourier_residual_dbfs": -31.292395533729152,
+    "lower_family_fourier_residual_dbfs": -42.370344175139714
+  },
+  "interpretation": "Independent500/1000/1500Hz spectral lines and much stronger full-period correlation support a500Hz harmonic family with a dominant third partial. First-thresholdYIN stops at a roughly1500Hz candidate despite much more complete500Hz periodicity; its output is not evidence that the physical signal is a pure1500Hz tone.",
+  "matched_cases": [
+    {
+      "input_f0_hz": 250,
+      "pitch_st": 12,
+      "formant_st": -12,
+      "expected_f0_hz": 500.0,
+      "first_yin_hz": 1501.9547437780582,
+      "strongest_fft_partial_hz": 1500.0,
+      "full_peak": 0.06795849651098251,
+      "above_unit_sample_count": 0,
+      "selected_frequency_envelope_estimate_st": -8.81,
+      "existing_analyzer_confidence": false
+    },
+    {
+      "input_f0_hz": 250,
+      "pitch_st": 0,
+      "formant_st": 0,
+      "expected_f0_hz": 250.0,
+      "first_yin_hz": 250.00333570122137,
+      "strongest_fft_partial_hz": 750.0,
+      "full_peak": 0.6344722509384155,
+      "above_unit_sample_count": 0,
+      "selected_frequency_envelope_estimate_st": 0.0,
+      "existing_analyzer_confidence": true
+    },
+    {
+      "input_f0_hz": 250,
+      "pitch_st": 12,
+      "formant_st": 0,
+      "expected_f0_hz": 500.0,
+      "first_yin_hz": 500.02644694480057,
+      "strongest_fft_partial_hz": 1500.0,
+      "full_peak": 0.1482054740190506,
+      "above_unit_sample_count": 0,
+      "selected_frequency_envelope_estimate_st": -0.16,
+      "existing_analyzer_confidence": true
+    },
+    {
+      "input_f0_hz": 250,
+      "pitch_st": 0,
+      "formant_st": -12,
+      "expected_f0_hz": 250.0,
+      "first_yin_hz": 250.00337227922097,
+      "strongest_fft_partial_hz": 750.0,
+      "full_peak": 0.30448973178863525,
+      "above_unit_sample_count": 0,
+      "selected_frequency_envelope_estimate_st": -11.83,
+      "existing_analyzer_confidence": true
+    },
+    {
+      "input_f0_hz": 125,
+      "pitch_st": 12,
+      "formant_st": -12,
+      "expected_f0_hz": 250.0,
+      "first_yin_hz": 250.00352943129388,
+      "strongest_fft_partial_hz": 1500.0,
+      "full_peak": 0.09705908596515656,
+      "above_unit_sample_count": 0,
+      "selected_frequency_envelope_estimate_st": -12.35,
+      "existing_analyzer_confidence": true
+    },
+    {
+      "input_f0_hz": 500,
+      "pitch_st": 12,
+      "formant_st": -12,
+      "expected_f0_hz": 1000.0,
+      "first_yin_hz": 1000.1948763809213,
+      "strongest_fft_partial_hz": 1000.0,
+      "full_peak": 0.030549898743629456,
+      "above_unit_sample_count": 0,
+      "selected_frequency_envelope_estimate_st": 0.28,
+      "existing_analyzer_confidence": false
+    }
+  ],
+  "formant_caution": "The primary envelope descriptor used the first1501.95Hz candidate and only five harmonics, so it is inconclusive. Dense matched125Hz/+12/-12 estimates-12.35st and isolated250Hz/0/-12 estimates-11.83st; the500Hz-input endpoint is sparse/low-confidence. No forced formant estimate for the ambiguous primary case.",
+  "headroom_caution": "Samples above unity, where present in the broader installed campaign, are floating-point headroom observations and do not alone prove hard clipping. No output normalization was applied.",
+  "source_checks": {
+    "research_retained_wavs_rechecked_unchanged": 232,
+    "installed_retained_outputs_rechecked_unchanged": 75,
+    "frozen_source_runtime_records_rechecked_unchanged": 5058,
+    "no_hashes_or_source_paths_exported": true
+  },
+  "new_renders_or_host_loads": 0,
+  "new_audio_written": 0,
+  "historical_flags_and_criteria_unchanged": true,
+  "new_functional_pass_tolerance": null,
+  "perceived_pitch_verdict": null,
+  "measurement_data": "agent093-installed-signal-content-supplement.json",
+  "plan": "agent093-installed-supplement-plan.md"
+}

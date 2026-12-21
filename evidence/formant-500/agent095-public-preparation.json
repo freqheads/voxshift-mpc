@@ -1,0 +1,84 @@
+{
+  "schema": "voxshift-f500-agent095-public-preparation-v1",
+  "agent": 95,
+  "status": "prepared_public_test_checkpoint_stopped_before_private_access",
+  "created_utc": "2026-12-21T07:48:01.487224+00:00",
+  "phase": "prepare_and_public_test_only",
+  "files_sha256": {
+    "comparison/formant500_capture.py": "7a156b73ad11206cc0bbbba8eb47363d186afe6895095f4a33b5e3804c2c9b7d",
+    "comparison/formant500_validation.py": "c35ad59fbc043d2cb1101490a5b81496da7b3ed6c9438ff9eb019fb0fb22c2eb",
+    "docs/FORMANT500_CAPTURE_API.md": "86074dc32f47a62a6134e64b96dfe349c2ac6ccce94fc7bb00e02ea8bc664e24",
+    "tests/test_formant500_capture.py": "aa206fba525c03d71ea12a01358cf10ee43054ea9c096b584fff38de4b324fd6"
+  },
+  "public_private_manifest_sha256": "867cdf7ef9ab7372c7f9b6642132e8f2faf1ab85676139330e2c700cbe982467",
+  "private_f500_manifest_read_or_hashed": false,
+  "private_f500_identities_or_audio_read": false,
+  "plugin_hosting_performed": false,
+  "actual_f500_capture_or_validation_performed": false,
+  "native_or_production_plugin_modified": false,
+  "tests": {
+    "new_adapter_synthetic_tests": 19,
+    "combined_regression_tests": 48,
+    "combined_modules": [
+      "test_formant500_capture",
+      "test_formant500_policy",
+      "test_formant400_capture",
+      "test_formant300_validation",
+      "test_formant200_validation"
+    ],
+    "result": "all_passed",
+    "elapsed_seconds": 9.158,
+    "fixtures": "Self-contained public synthetic metadata/audio and host doubles; no reservation or licensed plugin access.",
+    "capture_help": "passed",
+    "validation_help": "passed"
+  },
+  "capture_matrix": {
+    "inputs": 8,
+    "natural": 6,
+    "diagnostic": 2,
+    "matrix_cases_per_processor": 56,
+    "neutral_impulse_per_processor": 1,
+    "reference_campaigns": 1,
+    "order": [
+      "original",
+      "B088",
+      "S003"
+    ],
+    "B088_and_S003_reference_reuse": "exact same original archive"
+  },
+  "primary": {
+    "unchanged_modules": [
+      "formant300_validation",
+      "formant200_validation"
+    ],
+    "comparators": [
+      "original",
+      "B088"
+    ],
+    "natural_shifted_cases": 36,
+    "both_component_means_strictly_below_zero_against_both": true,
+    "every_individual_component_regression_at_most_db": 1.0
+  },
+  "secondary": {
+    "name": "S003",
+    "seal_field": "secondary_comparators.S003",
+    "frozen_source_sha256": "f6745cb2e7023c8d3f8fc9e2a15a121a92b736c67445a70902330445d4b9404f",
+    "qualification_weight": 0,
+    "affects_ties": false
+  },
+  "guard_and_retention_tests": [
+    "Existing/dangling/overlapping destinations fail before seal or manifest access",
+    "Unsealed or wrong capture adapter prevents private access",
+    "Public-only plan creates no files and performs no hosting",
+    "Recursive complete plugin.json/src source inventory accepts new architecture files and rejects omissions",
+    "S003 source/build/archive declarations must match final F400 seal",
+    "Original then B088 then S003 with one original reference archive and 57 verified items each",
+    "Independent all-57 float32 audio/hash/control/calibration/metric readbacks",
+    "Final-case metric tamper and altered exact padded input detected",
+    "Early and late failures/interruptions preserve all owned files without retries",
+    "Late publication failure retains failed execution inside capture root and removes usable final execution path",
+    "S003 cannot change unchanged primary qualification or ordering",
+    "Late wrapper failure preserves successful primary report and complete finalist files"
+  ],
+  "next_step": "Resume this same agent only after root has at most three exact finalists and complete source/build/runtime/protocol freeze, with explicit execution destinations."
+}

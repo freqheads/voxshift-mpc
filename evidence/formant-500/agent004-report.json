@@ -1,0 +1,99 @@
+{
+  "agent_id": 4,
+  "status": "prepared_checkpoint_ready_for_root_freeze",
+  "files": {
+    "comparison/formant500.py": "edb142b622626ad09a20e037d2fc453c0808bbda562d80fbe578e0eaed15ed00",
+    "docs/FORMANT500_API.md": "22d6fcacbadbd2963e70e031a5ed66efd839660fbdaa7f823759d76539c82068",
+    "tests/test_formant500_policy.py": "c0d51c1725c5c20183907d621fb12910c85a5fe56be84e698f5195ca0b7acffa",
+    "evidence/formant-500/development-catalog.json": "7f27553fa95eaf9115afa77ab3165fd2fa50a35f41ce7d351cc64c3e49c869e1"
+  },
+  "case_count": 210,
+  "natural_input_count": 22,
+  "primary_case_count": 132,
+  "comparators": [
+    "original",
+    "B088",
+    "S003"
+  ],
+  "selection_score": "aggregate.shifted.fixed_delay.vs_B088.natural.mixed_score_db",
+  "source_controls_required": [
+    "S003-control",
+    "B088-control"
+  ],
+  "native_build_count": 0,
+  "audio_render_count": 0,
+  "tests": {
+    "new_behavioral_tests": 9,
+    "new_behavioral_tests_passed": 9,
+    "historical_f400_tests": 20,
+    "historical_f400_tests_passed": 20,
+    "synthetic_only": true,
+    "full_214_readback_control_test": true,
+    "last_case_byte_mismatch_test": true,
+    "early_and_late_entire_workspace_preservation": true,
+    "relocated_capture_fixture": true
+  },
+  "catalog_validation": {
+    "passed": true,
+    "suite_count": 4,
+    "prepared_input_count": 30,
+    "tracked_artifact_count": 90
+  },
+  "historical_actual_audio_readback": {
+    "passed_case_count": 4,
+    "suites": [
+      "f100",
+      "f200",
+      "f300",
+      "f400"
+    ],
+    "first_case_each": true,
+    "finite_manifests_readbacks_hashes_and_exact_raw_metrics": true,
+    "full_matrix_attempt": "evidence/formant-500/agent004-historical-readback-attempt001.json",
+    "full_matrix_attempt_completed": false,
+    "automatic_retry": false
+  },
+  "audio_retention": {
+    "policy": "disposable_after_independent_complete_readback",
+    "retained_audio_subset": [],
+    "available_for_later_rehash": false,
+    "failure_policy": "move_entire_owned_audio_workspace_before_cleanup",
+    "capture_passes": 1,
+    "independent_readback_passes": 1,
+    "automatic_retry": false
+  },
+  "scope": "New development adapter and local plugin scoring policy only; historical code/framework/protocols preserved. No new F500 private material accessed.",
+  "remaining": [
+    "Root freezes revised actual TD-PSOLA independent Pitch/Formant/time-cursor model manifest/source/catalog before any native control or worker evaluation.",
+    "Run exact S003 source control once and require all210 arrays byte equal; B088 source control also available.",
+    "Native controls and workers use long enough command timeout; per-success audio disposable only after independent complete readback and final provenance checks."
+  ],
+  "loader_interface": {
+    "call": "formant500_models.load_candidate(manifest_path, candidate_id)",
+    "returns": [
+      "models_module",
+      "manifest_dict",
+      "candidate_dict"
+    ],
+    "module_required": [
+      "__file__",
+      "validate_project(candidate, manifest) -> stable JSON-compatible source identity dictionary"
+    ],
+    "candidate_required": [
+      "candidate_id",
+      "project_dir",
+      "definitions: dict[str,int]",
+      "exact_anchor: None|S003|B088"
+    ],
+    "manifest_required": [
+      "candidates",
+      "separate_controls"
+    ],
+    "notes": "Generator owns exact source geometry/declarations/provenance. New runner tracks all src files and uses unchanged native eight-control candidate_host API; mechanism-neutral."
+  },
+  "execution_timeout_guidance": {
+    "exec_command_timeout_ms": 900000,
+    "functions_exec_outer_yield_ms": 1000,
+    "note": "The aborted archival readback attempt is preserved and must not be hidden; any new full check is explicit. No new native control or worker run has occurred."
+  }
+}

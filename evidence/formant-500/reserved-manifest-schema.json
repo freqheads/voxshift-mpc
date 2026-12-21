@@ -1,0 +1,200 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Fifth-round private reserved-input manifest shape (identity-free schema)",
+  "type": "object",
+  "required": [
+    "inputs",
+    "input_count",
+    "sample_rate_hz",
+    "dtype",
+    "channels"
+  ],
+  "properties": {
+    "input_count": {
+      "const": 8
+    },
+    "sample_rate_hz": {
+      "const": 48000
+    },
+    "dtype": {
+      "const": "float32"
+    },
+    "channels": {
+      "const": 2
+    },
+    "inputs": {
+      "type": "array",
+      "minItems": 8,
+      "maxItems": 8,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "kind",
+          "prepared_path",
+          "prepared_sha256",
+          "prepared_frames"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string",
+            "pattern": "^(dry_vocal|synthetic_.+)$"
+          },
+          "prepared_path": {
+            "type": "string"
+          },
+          "prepared_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "prepared_frames": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "duration_seconds": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          }
+        },
+        "additionalProperties": true
+      },
+      "prefixItems": [
+        {
+          "properties": {
+            "id": {
+              "const": "reserved-01"
+            },
+            "kind": {
+              "const": "dry_vocal"
+            },
+            "prepared_frames": {
+              "const": 96000
+            },
+            "duration_seconds": {
+              "const": 2.0
+            }
+          }
+        },
+        {
+          "properties": {
+            "id": {
+              "const": "reserved-02"
+            },
+            "kind": {
+              "const": "dry_vocal"
+            },
+            "prepared_frames": {
+              "const": 96000
+            },
+            "duration_seconds": {
+              "const": 2.0
+            }
+          }
+        },
+        {
+          "properties": {
+            "id": {
+              "const": "reserved-03"
+            },
+            "kind": {
+              "const": "dry_vocal"
+            },
+            "prepared_frames": {
+              "const": 96000
+            },
+            "duration_seconds": {
+              "const": 2.0
+            }
+          }
+        },
+        {
+          "properties": {
+            "id": {
+              "const": "reserved-04"
+            },
+            "kind": {
+              "const": "dry_vocal"
+            },
+            "prepared_frames": {
+              "const": 96000
+            },
+            "duration_seconds": {
+              "const": 2.0
+            }
+          }
+        },
+        {
+          "properties": {
+            "id": {
+              "const": "reserved-05"
+            },
+            "kind": {
+              "const": "dry_vocal"
+            },
+            "prepared_frames": {
+              "const": 96000
+            },
+            "duration_seconds": {
+              "const": 2.0
+            }
+          }
+        },
+        {
+          "properties": {
+            "id": {
+              "const": "reserved-06"
+            },
+            "kind": {
+              "const": "dry_vocal"
+            },
+            "prepared_frames": {
+              "const": 96000
+            },
+            "duration_seconds": {
+              "const": 2.0
+            }
+          }
+        },
+        {
+          "properties": {
+            "id": {
+              "const": "reserved-07"
+            },
+            "kind": {
+              "type": "string",
+              "pattern": "^synthetic_.+$"
+            },
+            "prepared_frames": {
+              "const": 192000
+            },
+            "duration_seconds": {
+              "const": 4.0
+            }
+          }
+        },
+        {
+          "properties": {
+            "id": {
+              "const": "reserved-08"
+            },
+            "kind": {
+              "type": "string",
+              "pattern": "^synthetic_.+$"
+            },
+            "prepared_frames": {
+              "const": 192000
+            },
+            "duration_seconds": {
+              "const": 4.0
+            }
+          }
+        }
+      ]
+    }
+  },
+  "additionalProperties": true,
+  "description": "Ordered inputs: first six dry_vocal natural stems, final two synthetic_ diagnostics. Provenance, recipes, conversions and source identities exist only privately. Natural duration is fixed at two seconds, and diagnostic duration at four seconds."
+}

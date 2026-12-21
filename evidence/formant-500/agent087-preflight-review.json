@@ -1,0 +1,1597 @@
+{
+  "schema": "voxshift-f500-agent087-independent-preflight-review-v1",
+  "reviewed_utc": "2026-12-21T08:03:01.231119+00:00",
+  "status": "native_source_and_mapping_preflight_review_pass_control_replay_ready_broad_gate_pending",
+  "objective": "Independent own-source functional preflight review for exact formant ratio and Pitch/Formant/source-time separation.",
+  "runtime": {
+    "python": "/private/tmp/voxshift-formant-env/bin/python",
+    "dsp_lab": {
+      "package": "freqheads-dsp-lab",
+      "version": "1.2.0.dev0",
+      "source_commit": "ca4c8fa5f8d2f7013cf8dde0d0cea7b80fafd634"
+    }
+  },
+  "reviewed_artifacts_sha256": {
+    "/private/tmp/voxshift-f500-models-v2/candidates.json": "8f895c8bbc44a8965cc669dd05cb8029d6a2f243b70f2ebf7859d8e86fe3f1f8",
+    "/private/tmp/voxshift-f500-models-v3/candidates.json": "5a60643cd553a380b33dfa714ea8036db8bcef98fee3543cabbacb11e6c69165",
+    "/private/tmp/voxshift-formant-500/comparison/formant500_models.py": "e16e288ce70a69e879d49c604b9deaa826f605529d22465a47396fb6edfe1ceb",
+    "/private/tmp/voxshift-formant-500/evidence/formant-500/agent002-proposal.md": "a083e09e67751295b7570ef03ccf60ba4735babde97b613866b5b99344155bad",
+    "/private/tmp/voxshift-formant-500/evidence/formant-500/PROTOCOL.md": "56384381b78094859435fcd873e0e233976f1492a7ca79a55559a903924bd06b",
+    "/private/tmp/voxshift-formant-500/evidence/formant-500/agent002-source-preflight-freeze-v3.json": "08633ccd14d672022eadb027b6873219bf1885644e0819ade0cfb007cc5b7659",
+    "/private/tmp/voxshift-formant-500/evidence/formant-500/agent002-provenance-v3-source-equivalence.json": "de77b94464c6c173772573fdd404fe881bab874f9579daca80d92d5f8d82b381",
+    "/private/tmp/voxshift-formant-500/evidence/formant-500/agent002-native-audio-preflight.json": "af3c979e18855a67ed38f80d76a187e1421cb41f967653388e5150dac92b5230",
+    "/private/tmp/voxshift-f500-native-preflight-v2/report.json": "985a0b8dd8fccfaffd1b0eede2aee18762b6e46a30dc6f7492ab5500a0bc5bcb",
+    "/private/tmp/voxshift-formant-500/evidence/formant-500/agent002-native-preflight.py": "c932fb6dae4423a089559a63cbf016aa2973d5ef797d80283a03fcbab35ce2df",
+    "/private/tmp/voxshift-formant-500/evidence/formant-500/agent002-generator-native-v2.py": "9b895abbeebf6309d5d81aa10617cfc8cbe88ca656fc877010543fd6cd2c890d",
+    "/private/tmp/voxshift-formant-500/evidence/formant-500/agent085-native-audit-report.json": "fade98d87c632850948aed411e178586ee518d6cb254d1807236138dd601b405",
+    "/private/tmp/voxshift-f500-agent085-native-v2/report.json": "dceb567f5c0b7c11502652e16a44746199feff749a8947058bd436ea88c9756b",
+    "/private/tmp/voxshift-f500-agent085-native-v2/prepared.json": "7aeeb002daf1a8daf891199f282fb78c049a92ae1fd495a5f8066a5c5f69808a",
+    "/private/tmp/voxshift-f500-agent085-native-v2/builds.json": "3d8904380ce905feb21864b3e7034b112ddebcd829c96c909f6eee3665112997",
+    "/private/tmp/voxshift-formant-500/evidence/formant-500/agent085-instrumented-audit-declaration.md": "90d4b812e4d05a72b882809e7ddc233deca6e792d096da2b0ce81eb27234ef53",
+    "/private/tmp/voxshift-f500-agent085/audit_v2.py": "3f02ecc898e8a729d407e785e83a6deaa704b8af4a965b8158e1ab96ec4f76e1",
+    "/private/tmp/voxshift-f500-agent085-settled-v1/report.json": "6290171dc72121fd8a9f5d437bef98da2f527c784e6ee2abfbed590bf478e31e",
+    "/private/tmp/voxshift-f500-agent085-settled-v1/prepared.json": "2c132ec22fdc932080ca8d7109f32e748ad532e7bd612311b6b4202e0eab8dc5",
+    "/private/tmp/voxshift-f500-agent085-settled-v1/builds.json": "a6e53a2556c4c747b6883f52438ecbb35a2a14bb1a1b79a280e6d8e51dabcfe3",
+    "/private/tmp/voxshift-formant-500/evidence/formant-500/agent085-settled-automation-amendment.md": "9e2681acc75e2bd171ca288960d08a4cb1bdeca42739d5b4b4bbc367dea3646a",
+    "/private/tmp/voxshift-f500-agent085/audit_v2_settled.py": "4e451732fc07ad8b7736ad75dce8594f1f85a13dae4ed2e6e95d3964c2f40957",
+    "/private/tmp/voxshift-formant-500/scripts/build.py": "47ed0eaa9f0c32a629349d20bf764666781d6249cfc7b577f23965bc9608c44a",
+    "/private/tmp/voxshift-formant-500/comparison/candidate_host.py": "b639e40de64795f88c7ec93b3432dccd1492bf74d3890ea85263aebb91b83829",
+    "/private/tmp/voxshift-formant-500/evidence/formant-500/agent085-native-audit-report.md": "637b9b37a8947290b594b69718e8b7972ac0b3e9174b36ef3025ca04e2751ab8"
+  },
+  "source_validation": {
+    "v3_projects": 82,
+    "complete_v2_v3_equal": 82,
+    "projects": [
+      {
+        "id": "T005",
+        "complete_v2_v3_source_and_manifest_equal": true,
+        "v3_sources": {
+          "ReferenceWet.h": "821a79e1c2e91ac55683b5a0083f01057ef7cd9e7f73b2fa9144a795076962cb",
+          "VoiceEngine.h": "e3fee302993a307c88fd8961536d310b421edfc15b3b3205c06087d3557a43bb",
+          "VoxShift.cpp": "ab199ff8d1ed92cc9f3d0bcd422676861f0d74456fa5cd935bfb3c338e4bd15f"
+        },
+        "v3_plugin_manifest_sha256": "3f784e682141fe121de9f36013aa565b5ebc9b719c9444d3981d3bcc5536bbf5"
+      },
+      {
+        "id": "T006",
+        "complete_v2_v3_source_and_manifest_equal": true,
+        "v3_sources": {
+          "ReferenceWet.h": "821a79e1c2e91ac55683b5a0083f01057ef7cd9e7f73b2fa9144a795076962cb",
+          "VoiceEngine.h": "e70bdb2b3d4611ff8cbe1c4ba0290d0b6042470385ba8c594ad279dd6dd184c0",
+          "VoxShift.cpp": "ab199ff8d1ed92cc9f3d0bcd422676861f0d74456fa5cd935bfb3c338e4bd15f"
+        },
+        "v3_plugin_manifest_sha256": "3f784e682141fe121de9f36013aa565b5ebc9b719c9444d3981d3bcc5536bbf5"
+      },
+      {
+        "id": "T007",
+        "complete_v2_v3_source_and_manifest_equal": true,
+        "v3_sources": {
+          "ReferenceWet.h": "821a79e1c2e91ac55683b5a0083f01057ef7cd9e7f73b2fa9144a795076962cb",
+          "VoiceEngine.h": "4f84e44906850b2553046e5b0e10e8289a2011add141e01a03a5e55e7767e360",
+          "VoxShift.cpp": "ab199ff8d1ed92cc9f3d0bcd422676861f0d74456fa5cd935bfb3c338e4bd15f"
+        },
+        "v3_plugin_manifest_sha256": "3f784e682141fe121de9f36013aa565b5ebc9b719c9444d3981d3bcc5536bbf5"
+      },
+      {
+        "id": "T008",
+        "complete_v2_v3_source_and_manifest_equal": true,
+        "v3_sources": {
+          "ReferenceWet.h": "821a79e1c2e91ac55683b5a0083f01057ef7cd9e7f73b2fa9144a795076962cb",
+          "VoiceEngine.h": "2922ea79028332e4051b9c6d513e18378929c6ab534431b8a3a4cb6e31c29f82",
+          "VoxShift.cpp": "ab199ff8d1ed92cc9f3d0bcd422676861f0d74456fa5cd935bfb3c338e4bd15f"
+        },
+        "v3_plugin_manifest_sha256": "3f784e682141fe121de9f36013aa565b5ebc9b719c9444d3981d3bcc5536bbf5"
+      },
+      {
+        "id": "T009",
+        "complete_v2_v3_source_and_manifest_equal": true,
+        "v3_sources": {
+          "ReferenceWet.h": "821a79e1c2e91ac55683b5a0083f01057ef7cd9e7f73b2fa9144a795076962cb",
+          "VoiceEngine.h": "368c1f5d0918f750a812986568f395a610c6364990a5ce1cf3c3be654aa43f5e",
+          "VoxShift.cpp": "ab199ff8d1ed92cc9f3d0bcd422676861f0d74456fa5cd935bfb3c338e4bd15f"
+        },
+        "v3_plugin_manifest_sha256": "3f784e682141fe121de9f36013aa565b5ebc9b719c9444d3981d3bcc5536bbf5"
+      },
+      {
+        "id": "T010",
+        "complete_v2_v3_source_and_manifest_equal": true,
+        "v3_sources": {
+          "ReferenceWet.h": "821a79e1c2e91ac55683b5a0083f01057ef7cd9e7f73b2fa9144a795076962cb",
+          "VoiceEngine.h": "19d0d05fb99943cac2486f8444661b4660cc7a377b67a12539ed73aeb163d762",
+          "VoxShift.cpp": "ab199ff8d1ed92cc9f3d0bcd422676861f0d74456fa5cd935bfb3c338e4bd15f"
+        },
+        "v3_plugin_manifest_sha256": "3f784e682141fe121de9f36013aa565b5ebc9b719c9444d3981d3bcc5536bbf5"
+      },
+      {
+        "id": "T011",
+        "complete_v2_v3_source_and_manifest_equal": true,
+        "v3_sources": {
+          "ReferenceWet.h": "821a79e1c2e91ac55683b5a0083f01057ef7cd9e7f73b2fa9144a795076962cb",
+          "VoiceEngine.h": "33287b7ba10c6049e4e3b4b7627a2c04aacad1d14e31acbba62a4eeef5adbd3b",
+          "VoxShift.cpp": "ab199ff8d1ed92cc9f3d0bcd422676861f0d74456fa5cd935bfb3c338e4bd15f"
+        },
+        "v3_plugin_manifest_sha256": "3f784e682141fe121de9f36013aa565b5ebc9b719c9444d3981d3bcc5536bbf5"
+      },
+      {
+        "id": "T012",
+        "complete_v2_v3_source_and_manifest_equal": true,
+        "v3_sources": {
+          "ReferenceWet.h": "821a79e1c2e91ac55683b5a0083f01057ef7cd9e7f73b2fa9144a795076962cb",
+          "VoiceEngine.h": "d0007b7743846e5e55936cd343729f57f597dd0de9ab3b4c383677a64eec6d38",
+          "VoxShift.cpp": "ab199ff8d1ed92cc9f3d0bcd422676861f0d74456fa5cd935bfb3c338e4bd15f"
+        },
+        "v3_plugin_manifest_sha256": "3f784e682141fe121de9f36013aa565b5ebc9b719c9444d3981d3bcc5536bbf5"
+      },
+      {
+        "id": "T013",
+        "complete_v2_v3_source_and_manifest_equal": true,
+        "v3_sources": {
+          "ReferenceWet.h": "821a79e1c2e91ac55683b5a0083f01057ef7cd9e7f73b2fa9144a795076962cb",
+          "VoiceEngine.h": "4dddaff5583f681d02ac20a77d4fb7e03e445a8ce4c8aaa47c199d08807f00f0",
+          "VoxShift.cpp": "ab199ff8d1ed92cc9f3d0bcd422676861f0d74456fa5cd935bfb3c338e4bd15f"
+        },
+        "v3_plugin_manifest_sha256": "3f784e682141fe121de9f36013aa565b5ebc9b719c9444d3981d3bcc5536bbf5"
+      },
+      {
+        "id": "T014",
+        "complete_v2_v3_source_and_manifest_equal": true,
+        "v3_sources": {
+          "ReferenceWet.h": "821a79e1c2e91ac55683b5a0083f01057ef7cd9e7f73b2fa9144a795076962cb",
+          "VoiceEngine.h": "46b3f360379dac1ec354423b307d6e02d4e5ba5270c1cbbe7fbb5d8b2d3678d3",
+          "VoxShift.cpp": "ab199ff8d1ed92cc9f3d0bcd422676861f0d74456fa5cd935bfb3c338e4bd15f"
+        },
+        "v3_plugin_manifest_sha256": "3f784e682141fe121de9f36013aa565b5ebc9b719c9444d3981d3bcc5536bbf5"
+      },
+      {
+        "id": "T015",
+        "complete_v2_v3_source_and_manifest_equal": true,
+        "v3_sources": {
+          "ReferenceWet.h": "821a79e1c2e91ac55683b5a0083f01057ef7cd9e7f73b2fa9144a795076962cb",
+          "VoiceEngine.h": "1166f2ef30d475b64ecf7f0132dedc93ad0dc8954f1c81832ee698d496d8e515",
+          "VoxShift.cpp": "ab199ff8d1ed92cc9f3d0bcd422676861f0d74456fa5cd935bfb3c338e4bd15f"
+        },
+        "v3_plugin_manifest_sha256": "3f784e682141fe121de9f36013aa565b5ebc9b719c9444d3981d3bcc5536bbf5"
+      },
+      {
+        "id": "T016",
+        "complete_v2_v3_source_and_manifest_equal": true,
+        "v3_sources": {
+          "ReferenceWet.h": "821a79e1c2e91ac55683b5a0083f01057ef7cd9e7f73b2fa9144a795076962cb",
+          "VoiceEngine.h": "f5e616e1f51b352adf69c72870c93a1ecc2cb243ce2036c7b657a1afe96c7182",
+          "VoxShift.cpp": "ab199ff8d1ed92cc9f3d0bcd422676861f0d74456fa5cd935bfb3c338e4bd15f"
+        },
+        "v3_plugin_manifest_sha256": "3f784e682141fe121de9f36013aa565b5ebc9b719c9444d3981d3bcc5536bbf5"
+      },
+      {
+        "id": "T017",
+        "complete_v2_v3_source_and_manifest_equal": true,
+        "v3_sources": {
+          "ReferenceWet.h": "821a79e1c2e91ac55683b5a0083f01057ef7cd9e7f73b2fa9144a795076962cb",
+          "VoiceEngine.h": "f028254135aa96caa7abdbea515e8e6e635e20d1b27112e29ba12298747029ed",
+          "VoxShift.cpp": "ab199ff8d1ed92cc9f3d0bcd422676861f0d74456fa5cd935bfb3c338e4bd15f"
+        },
+        "v3_plugin_manifest_sha256": "3f784e682141fe121de9f36013aa565b5ebc9b719c9444d3981d3bcc5536bbf5"
+      },
+      {
+        "id": "T018",
+        "complete_v2_v3_source_and_manifest_equal": true,
+        "v3_sources": {
+          "ReferenceWet.h": "821a79e1c2e91ac55683b5a0083f01057ef7cd9e7f73b2fa9144a795076962cb",
+          "VoiceEngine.h": "6c3206d04881eb7a268f1b1565143727ea1b09973cc290a653dbc5e7a5245ecc",
+          "VoxShift.cpp": "ab199ff8d1ed92cc9f3d0bcd422676861f0d74456fa5cd935bfb3c338e4bd15f"
+        },
+        "v3_plugin_manifest_sha256": "3f784e682141fe121de9f36013aa565b5ebc9b719c9444d3981d3bcc5536bbf5"
+      },
+      {
+        "id": "T019",
+        "complete_v2_v3_source_and_manifest_equal": true,
+        "v3_sources": {
+          "ReferenceWet.h": "821a79e1c2e91ac55683b5a0083f01057ef7cd9e7f73b2fa9144a795076962cb",
+          "VoiceEngine.h": "21421cbb663e998a2cddf99f594a2e0cebb824c3d448f0307553d5a989fdd839",
+          "VoxShift.cpp": "ab199ff8d1ed92cc9f3d0bcd422676861f0d74456fa5cd935bfb3c338e4bd15f"
+        },
+        "v3_plugin_manifest_sha256": "3f784e682141fe121de9f36013aa565b5ebc9b719c9444d3981d3bcc5536bbf5"
+      },
+      {
+        "id": "T020",
+        "complete_v2_v3_source_and_manifest_equal": true,
+        "v3_sources": {
+          "ReferenceWet.h": "821a79e1c2e91ac55683b5a0083f01057ef7cd9e7f73b2fa9144a795076962cb",
+          "VoiceEngine.h": "6f3d765c7cb205e08bb8ef77e0a95f2a5d9d386eb48eef59f035822fe94b8364",
+          "VoxShift.cpp": "ab199ff8d1ed92cc9f3d0bcd422676861f0d74456fa5cd935bfb3c338e4bd15f"
+        },
+        "v3_plugin_manifest_sha256": "3f784e682141fe121de9f36013aa565b5ebc9b719c9444d3981d3bcc5536bbf5"
+      },
+      {
+        "id": "T021",
+        "complete_v2_v3_source_and_manifest_equal": true,
+        "v3_sources": {
+          "ReferenceWet.h": "821a79e1c2e91ac55683b5a0083f01057ef7cd9e7f73b2fa9144a795076962cb",
+          "VoiceEngine.h": "15c6c89d5176219012b243d6c5906043516c1ec6e36cfef44c80ab0f9d5f00c7",
+          "VoxShift.cpp": "ab199ff8d1ed92cc9f3d0bcd422676861f0d74456fa5cd935bfb3c338e4bd15f"
+        },
+        "v3_plugin_manifest_sha256": "3f784e682141fe121de9f36013aa565b5ebc9b719c9444d3981d3bcc5536bbf5"
+      },
+      {
+        "id": "T022",
+        "complete_v2_v3_source_and_manifest_equal": true,
+        "v3_sources": {
+          "ReferenceWet.h": "821a79e1c2e91ac55683b5a0083f01057ef7cd9e7f73b2fa9144a795076962cb",
+          "VoiceEngine.h": "306ef93d6d6843198412d7cde905d463fbbaac5528b4c4980006758e62845548",
+          "VoxShift.cpp": "ab199ff8d1ed92cc9f3d0bcd422676861f0d74456fa5cd935bfb3c338e4bd15f"
+        },
+        "v3_plugin_manifest_sha256": "3f784e682141fe121de9f36013aa565b5ebc9b719c9444d3981d3bcc5536bbf5"
+      },
+      {
+        "id": "T023",
+        "complete_v2_v3_source_and_manifest_equal": true,
+        "v3_sources": {
+          "ReferenceWet.h": "821a79e1c2e91ac55683b5a0083f01057ef7cd9e7f73b2fa9144a795076962cb",
+          "VoiceEngine.h": "bf915344d840085ebec23a7c216f6e4e13bba5842147845ddf6eeee3de6334fe",
+          "VoxShift.cpp": "ab199ff8d1ed92cc9f3d0bcd422676861f0d74456fa5cd935bfb3c338e4bd15f"
+        },
+        "v3_plugin_manifest_sha256": "3f784e682141fe121de9f36013aa565b5ebc9b719c9444d3981d3bcc5536bbf5"
+      },
+      {
+        "id": "T024",
+        "complete_v2_v3_source_and_manifest_equal": true,
+        "v3_sources": {
+          "ReferenceWet.h": "821a79e1c2e91ac55683b5a0083f01057ef7cd9e7f73b2fa9144a795076962cb",
+          "VoiceEngine.h": "fe51b6bb739ec780ee1885ec39aa6e9f74bcd15f341ea7c194f22b25be9a94cf",
+          "VoxShift.cpp": "ab199ff8d1ed92cc9f3d0bcd422676861f0d74456fa5cd935bfb3c338e4bd15f"
+        },
+        "v3_plugin_manifest_sha256": "3f784e682141fe121de9f36013aa565b5ebc9b719c9444d3981d3bcc5536bbf5"
+      },
+      {
+        "id": "T025",
+        "complete_v2_v3_source_and_manifest_equal": true,
+        "v3_sources": {
+          "ReferenceWet.h": "821a79e1c2e91ac55683b5a0083f01057ef7cd9e7f73b2fa9144a795076962cb",
+          "VoiceEngine.h": "986f5b55fa993a45d519982126310fa63b5cff01dd9ceea73fb04b3f0e614890",
+          "VoxShift.cpp": "ab199ff8d1ed92cc9f3d0bcd422676861f0d74456fa5cd935bfb3c338e4bd15f"
+        },
+        "v3_plugin_manifest_sha256": "3f784e682141fe121de9f36013aa565b5ebc9b719c9444d3981d3bcc5536bbf5"
+      },
+      {
+        "id": "T026",
+        "complete_v2_v3_source_and_manifest_equal": true,
+        "v3_sources": {
+          "ReferenceWet.h": "821a79e1c2e91ac55683b5a0083f01057ef7cd9e7f73b2fa9144a795076962cb",
+          "VoiceEngine.h": "d7a6ca1716205838d532dba9a315bdce4f0570618d2c47e2b3f3937ab42c0f1f",
+          "VoxShift.cpp": "ab199ff8d1ed92cc9f3d0bcd422676861f0d74456fa5cd935bfb3c338e4bd15f"
+        },
+        "v3_plugin_manifest_sha256": "3f784e682141fe121de9f36013aa565b5ebc9b719c9444d3981d3bcc5536bbf5"
+      },
+      {
+        "id": "T027",
+        "complete_v2_v3_source_and_manifest_equal": true,
+        "v3_sources": {
+          "ReferenceWet.h": "821a79e1c2e91ac55683b5a0083f01057ef7cd9e7f73b2fa9144a795076962cb",
+          "VoiceEngine.h": "b35914a117443b1b417775877dd26b7832c0e6bdbcd3586f6a76764293f71b9f",
+          "VoxShift.cpp": "ab199ff8d1ed92cc9f3d0bcd422676861f0d74456fa5cd935bfb3c338e4bd15f"
+        },
+        "v3_plugin_manifest_sha256": "3f784e682141fe121de9f36013aa565b5ebc9b719c9444d3981d3bcc5536bbf5"
+      },
+      {
+        "id": "T028",
+        "complete_v2_v3_source_and_manifest_equal": true,
+        "v3_sources": {
+          "ReferenceWet.h": "821a79e1c2e91ac55683b5a0083f01057ef7cd9e7f73b2fa9144a795076962cb",
+          "VoiceEngine.h": "5a22608d455ee05ceb0e7bdcc2ebdcc77394be43e64808e3ce86d8e90dd706dd",
+          "VoxShift.cpp": "ab199ff8d1ed92cc9f3d0bcd422676861f0d74456fa5cd935bfb3c338e4bd15f"
+        },
+        "v3_plugin_manifest_sha256": "3f784e682141fe121de9f36013aa565b5ebc9b719c9444d3981d3bcc5536bbf5"
+      },
+      {
+        "id": "T029",
+        "complete_v2_v3_source_and_manifest_equal": true,
+        "v3_sources": {
+          "ReferenceWet.h": "821a79e1c2e91ac55683b5a0083f01057ef7cd9e7f73b2fa9144a795076962cb",
+          "VoiceEngine.h": "f16a7aea5dc6761999e8dd0f095925a18895ef8d1a79c0230e8b30478b9148f3",
+          "VoxShift.cpp": "ab199ff8d1ed92cc9f3d0bcd422676861f0d74456fa5cd935bfb3c338e4bd15f"
+        },
+        "v3_plugin_manifest_sha256": "3f784e682141fe121de9f36013aa565b5ebc9b719c9444d3981d3bcc5536bbf5"
+      },
+      {
+        "id": "T030",
+        "complete_v2_v3_source_and_manifest_equal": true,
+        "v3_sources": {
+          "ReferenceWet.h": "821a79e1c2e91ac55683b5a0083f01057ef7cd9e7f73b2fa9144a795076962cb",
+          "VoiceEngine.h": "555227fe2dc2f5c1260d2039c774d24930e6ddf985d28f44f06b2d8fd090e25b",
+          "VoxShift.cpp": "ab199ff8d1ed92cc9f3d0bcd422676861f0d74456fa5cd935bfb3c338e4bd15f"
+        },
+        "v3_plugin_manifest_sha256": "3f784e682141fe121de9f36013aa565b5ebc9b719c9444d3981d3bcc5536bbf5"
+      },
+      {
+        "id": "T031",
+        "complete_v2_v3_source_and_manifest_equal": true,
+        "v3_sources": {
+          "ReferenceWet.h": "821a79e1c2e91ac55683b5a0083f01057ef7cd9e7f73b2fa9144a795076962cb",
+          "VoiceEngine.h": "9eb2aaba3fd4612f2ead44b149c8d854772724a60ef7d05b0e36b2ab0294ed6f",
+          "VoxShift.cpp": "ab199ff8d1ed92cc9f3d0bcd422676861f0d74456fa5cd935bfb3c338e4bd15f"
+        },
+        "v3_plugin_manifest_sha256": "3f784e682141fe121de9f36013aa565b5ebc9b719c9444d3981d3bcc5536bbf5"
+      },
+      {
+        "id": "T032",
+        "complete_v2_v3_source_and_manifest_equal": true,
+        "v3_sources": {
+          "ReferenceWet.h": "821a79e1c2e91ac55683b5a0083f01057ef7cd9e7f73b2fa9144a795076962cb",
+          "VoiceEngine.h": "02c127112ab17eefba5188364a91f6eee94ffbf1eebf46327dd66468424af37e",
+          "VoxShift.cpp": "ab199ff8d1ed92cc9f3d0bcd422676861f0d74456fa5cd935bfb3c338e4bd15f"
+        },
+        "v3_plugin_manifest_sha256": "3f784e682141fe121de9f36013aa565b5ebc9b719c9444d3981d3bcc5536bbf5"
+      },
+      {
+        "id": "T033",
+        "complete_v2_v3_source_and_manifest_equal": true,
+        "v3_sources": {
+          "ReferenceWet.h": "821a79e1c2e91ac55683b5a0083f01057ef7cd9e7f73b2fa9144a795076962cb",
+          "VoiceEngine.h": "cb38e4452dd92b478c3457cf5fb7c63c2caba583d3b4b0b0995d9ac4f0df2275",
+          "VoxShift.cpp": "ab199ff8d1ed92cc9f3d0bcd422676861f0d74456fa5cd935bfb3c338e4bd15f"
+        },
+        "v3_plugin_manifest_sha256": "3f784e682141fe121de9f36013aa565b5ebc9b719c9444d3981d3bcc5536bbf5"
+      },
+      {
+        "id": "T034",
+        "complete_v2_v3_source_and_manifest_equal": true,
+        "v3_sources": {
+          "ReferenceWet.h": "821a79e1c2e91ac55683b5a0083f01057ef7cd9e7f73b2fa9144a795076962cb",
+          "VoiceEngine.h": "a9abc29f689ab80550a8b6f8c8c40ac4240b398e391dd36f180f513552b2e562",
+          "VoxShift.cpp": "ab199ff8d1ed92cc9f3d0bcd422676861f0d74456fa5cd935bfb3c338e4bd15f"
+        },
+        "v3_plugin_manifest_sha256": "3f784e682141fe121de9f36013aa565b5ebc9b719c9444d3981d3bcc5536bbf5"
+      },
+      {
+        "id": "T035",
+        "complete_v2_v3_source_and_manifest_equal": true,
+        "v3_sources": {
+          "ReferenceWet.h": "821a79e1c2e91ac55683b5a0083f01057ef7cd9e7f73b2fa9144a795076962cb",
+          "VoiceEngine.h": "ec2ec4b1febdb5877a23f636a30b2b73596b52a563fca563ca70c8bb3b6eae45",
+          "VoxShift.cpp": "ab199ff8d1ed92cc9f3d0bcd422676861f0d74456fa5cd935bfb3c338e4bd15f"
+        },
+        "v3_plugin_manifest_sha256": "3f784e682141fe121de9f36013aa565b5ebc9b719c9444d3981d3bcc5536bbf5"
+      },
+      {
+        "id": "T036",
+        "complete_v2_v3_source_and_manifest_equal": true,
+        "v3_sources": {
+          "ReferenceWet.h": "821a79e1c2e91ac55683b5a0083f01057ef7cd9e7f73b2fa9144a795076962cb",
+          "VoiceEngine.h": "9ef56d1ca7fc49d25104f247859eccef54b90d229cd4fe54c32e48a2eea5bca3",
+          "VoxShift.cpp": "ab199ff8d1ed92cc9f3d0bcd422676861f0d74456fa5cd935bfb3c338e4bd15f"
+        },
+        "v3_plugin_manifest_sha256": "3f784e682141fe121de9f36013aa565b5ebc9b719c9444d3981d3bcc5536bbf5"
+      },
+      {
+        "id": "T037",
+        "complete_v2_v3_source_and_manifest_equal": true,
+        "v3_sources": {
+          "ReferenceWet.h": "821a79e1c2e91ac55683b5a0083f01057ef7cd9e7f73b2fa9144a795076962cb",
+          "VoiceEngine.h": "a49db228b3ccdd258da26dd250cd777ff76b043634a54916940b46c8a12a8314",
+          "VoxShift.cpp": "ab199ff8d1ed92cc9f3d0bcd422676861f0d74456fa5cd935bfb3c338e4bd15f"
+        },
+        "v3_plugin_manifest_sha256": "3f784e682141fe121de9f36013aa565b5ebc9b719c9444d3981d3bcc5536bbf5"
+      },
+      {
+        "id": "T038",
+        "complete_v2_v3_source_and_manifest_equal": true,
+        "v3_sources": {
+          "ReferenceWet.h": "821a79e1c2e91ac55683b5a0083f01057ef7cd9e7f73b2fa9144a795076962cb",
+          "VoiceEngine.h": "4a9493e479c532684eb56c16a0a6066e2f82650ec99022f657a91f840f200c48",
+          "VoxShift.cpp": "ab199ff8d1ed92cc9f3d0bcd422676861f0d74456fa5cd935bfb3c338e4bd15f"
+        },
+        "v3_plugin_manifest_sha256": "3f784e682141fe121de9f36013aa565b5ebc9b719c9444d3981d3bcc5536bbf5"
+      },
+      {
+        "id": "T039",
+        "complete_v2_v3_source_and_manifest_equal": true,
+        "v3_sources": {
+          "ReferenceWet.h": "821a79e1c2e91ac55683b5a0083f01057ef7cd9e7f73b2fa9144a795076962cb",
+          "VoiceEngine.h": "1e8b80f848c88a5dee9442d518771db4fb9e53b8ba98456c76434a417ed7fe8c",
+          "VoxShift.cpp": "ab199ff8d1ed92cc9f3d0bcd422676861f0d74456fa5cd935bfb3c338e4bd15f"
+        },
+        "v3_plugin_manifest_sha256": "3f784e682141fe121de9f36013aa565b5ebc9b719c9444d3981d3bcc5536bbf5"
+      },
+      {
+        "id": "T040",
+        "complete_v2_v3_source_and_manifest_equal": true,
+        "v3_sources": {
+          "ReferenceWet.h": "821a79e1c2e91ac55683b5a0083f01057ef7cd9e7f73b2fa9144a795076962cb",
+          "VoiceEngine.h": "2a6d5c9a54167d901fddd15c2391f9bdf9f40ab0dc242d7a5f380abf0529cd1b",
+          "VoxShift.cpp": "ab199ff8d1ed92cc9f3d0bcd422676861f0d74456fa5cd935bfb3c338e4bd15f"
+        },
+        "v3_plugin_manifest_sha256": "3f784e682141fe121de9f36013aa565b5ebc9b719c9444d3981d3bcc5536bbf5"
+      },
+      {
+        "id": "T041",
+        "complete_v2_v3_source_and_manifest_equal": true,
+        "v3_sources": {
+          "ReferenceWet.h": "821a79e1c2e91ac55683b5a0083f01057ef7cd9e7f73b2fa9144a795076962cb",
+          "VoiceEngine.h": "0c7b2402c3ac3b888fac7cc1297c1c61fae5e85d9b92a4e55d16385cc866130a",
+          "VoxShift.cpp": "ab199ff8d1ed92cc9f3d0bcd422676861f0d74456fa5cd935bfb3c338e4bd15f"
+        },
+        "v3_plugin_manifest_sha256": "3f784e682141fe121de9f36013aa565b5ebc9b719c9444d3981d3bcc5536bbf5"
+      },
+      {
+        "id": "T042",
+        "complete_v2_v3_source_and_manifest_equal": true,
+        "v3_sources": {
+          "ReferenceWet.h": "821a79e1c2e91ac55683b5a0083f01057ef7cd9e7f73b2fa9144a795076962cb",
+          "VoiceEngine.h": "99af57cef6255c1cb2082a05bde10993dbf6bec8f05a5963b372c05a002b1f1c",
+          "VoxShift.cpp": "ab199ff8d1ed92cc9f3d0bcd422676861f0d74456fa5cd935bfb3c338e4bd15f"
+        },
+        "v3_plugin_manifest_sha256": "3f784e682141fe121de9f36013aa565b5ebc9b719c9444d3981d3bcc5536bbf5"
+      },
+      {
+        "id": "T043",
+        "complete_v2_v3_source_and_manifest_equal": true,
+        "v3_sources": {
+          "ReferenceWet.h": "821a79e1c2e91ac55683b5a0083f01057ef7cd9e7f73b2fa9144a795076962cb",
+          "VoiceEngine.h": "b667c7e4e64cd1080fab2147d29c16d6f5c37b9cedaa3a01c2fcd0e526f46330",
+          "VoxShift.cpp": "ab199ff8d1ed92cc9f3d0bcd422676861f0d74456fa5cd935bfb3c338e4bd15f"
+        },
+        "v3_plugin_manifest_sha256": "3f784e682141fe121de9f36013aa565b5ebc9b719c9444d3981d3bcc5536bbf5"
+      },
+      {
+        "id": "T044",
+        "complete_v2_v3_source_and_manifest_equal": true,
+        "v3_sources": {
+          "ReferenceWet.h": "821a79e1c2e91ac55683b5a0083f01057ef7cd9e7f73b2fa9144a795076962cb",
+          "VoiceEngine.h": "ba530f27acca154bbda4555b88c1aa98375179e531bfea4e766cc76a8023a8b2",
+          "VoxShift.cpp": "ab199ff8d1ed92cc9f3d0bcd422676861f0d74456fa5cd935bfb3c338e4bd15f"
+        },
+        "v3_plugin_manifest_sha256": "3f784e682141fe121de9f36013aa565b5ebc9b719c9444d3981d3bcc5536bbf5"
+      },
+      {
+        "id": "T045",
+        "complete_v2_v3_source_and_manifest_equal": true,
+        "v3_sources": {
+          "ReferenceWet.h": "821a79e1c2e91ac55683b5a0083f01057ef7cd9e7f73b2fa9144a795076962cb",
+          "VoiceEngine.h": "6ec4d7daaa479279b1cd3fa576f4781eb86333875438fa9e4d70e823ddcc7fb4",
+          "VoxShift.cpp": "ab199ff8d1ed92cc9f3d0bcd422676861f0d74456fa5cd935bfb3c338e4bd15f"
+        },
+        "v3_plugin_manifest_sha256": "3f784e682141fe121de9f36013aa565b5ebc9b719c9444d3981d3bcc5536bbf5"
+      },
+      {
+        "id": "T046",
+        "complete_v2_v3_source_and_manifest_equal": true,
+        "v3_sources": {
+          "ReferenceWet.h": "821a79e1c2e91ac55683b5a0083f01057ef7cd9e7f73b2fa9144a795076962cb",
+          "VoiceEngine.h": "125954317cfb19a01d4aa8905b0f3ab1892211cc5c4dab30a52a1442e8449598",
+          "VoxShift.cpp": "ab199ff8d1ed92cc9f3d0bcd422676861f0d74456fa5cd935bfb3c338e4bd15f"
+        },
+        "v3_plugin_manifest_sha256": "3f784e682141fe121de9f36013aa565b5ebc9b719c9444d3981d3bcc5536bbf5"
+      },
+      {
+        "id": "T047",
+        "complete_v2_v3_source_and_manifest_equal": true,
+        "v3_sources": {
+          "ReferenceWet.h": "821a79e1c2e91ac55683b5a0083f01057ef7cd9e7f73b2fa9144a795076962cb",
+          "VoiceEngine.h": "f88a7db0ad9dd86d4e8521e47be19cfb26c3243701f1bf0f1b5fa4d705cac5de",
+          "VoxShift.cpp": "ab199ff8d1ed92cc9f3d0bcd422676861f0d74456fa5cd935bfb3c338e4bd15f"
+        },
+        "v3_plugin_manifest_sha256": "3f784e682141fe121de9f36013aa565b5ebc9b719c9444d3981d3bcc5536bbf5"
+      },
+      {
+        "id": "T048",
+        "complete_v2_v3_source_and_manifest_equal": true,
+        "v3_sources": {
+          "ReferenceWet.h": "821a79e1c2e91ac55683b5a0083f01057ef7cd9e7f73b2fa9144a795076962cb",
+          "VoiceEngine.h": "06cb82caf152486f48b7cca891059b59bf232cff402398a103e05718b9e07ae7",
+          "VoxShift.cpp": "ab199ff8d1ed92cc9f3d0bcd422676861f0d74456fa5cd935bfb3c338e4bd15f"
+        },
+        "v3_plugin_manifest_sha256": "3f784e682141fe121de9f36013aa565b5ebc9b719c9444d3981d3bcc5536bbf5"
+      },
+      {
+        "id": "T049",
+        "complete_v2_v3_source_and_manifest_equal": true,
+        "v3_sources": {
+          "ReferenceWet.h": "821a79e1c2e91ac55683b5a0083f01057ef7cd9e7f73b2fa9144a795076962cb",
+          "VoiceEngine.h": "b42c51f5c2610edb388f6e4e13b72b69df98b44d2ed499c702017f332e58593a",
+          "VoxShift.cpp": "ab199ff8d1ed92cc9f3d0bcd422676861f0d74456fa5cd935bfb3c338e4bd15f"
+        },
+        "v3_plugin_manifest_sha256": "3f784e682141fe121de9f36013aa565b5ebc9b719c9444d3981d3bcc5536bbf5"
+      },
+      {
+        "id": "T050",
+        "complete_v2_v3_source_and_manifest_equal": true,
+        "v3_sources": {
+          "ReferenceWet.h": "821a79e1c2e91ac55683b5a0083f01057ef7cd9e7f73b2fa9144a795076962cb",
+          "VoiceEngine.h": "2edcda4576bd8cdecc161e6298f48500377f9d4269d47ba42673ff31a2a4d33a",
+          "VoxShift.cpp": "ab199ff8d1ed92cc9f3d0bcd422676861f0d74456fa5cd935bfb3c338e4bd15f"
+        },
+        "v3_plugin_manifest_sha256": "3f784e682141fe121de9f36013aa565b5ebc9b719c9444d3981d3bcc5536bbf5"
+      },
+      {
+        "id": "T051",
+        "complete_v2_v3_source_and_manifest_equal": true,
+        "v3_sources": {
+          "ReferenceWet.h": "821a79e1c2e91ac55683b5a0083f01057ef7cd9e7f73b2fa9144a795076962cb",
+          "VoiceEngine.h": "a8765007e7d983a37a3864cd0e15b4cb8e41b3dba8d231cf93ffeab66ea4e646",
+          "VoxShift.cpp": "ab199ff8d1ed92cc9f3d0bcd422676861f0d74456fa5cd935bfb3c338e4bd15f"
+        },
+        "v3_plugin_manifest_sha256": "3f784e682141fe121de9f36013aa565b5ebc9b719c9444d3981d3bcc5536bbf5"
+      },
+      {
+        "id": "T052",
+        "complete_v2_v3_source_and_manifest_equal": true,
+        "v3_sources": {
+          "ReferenceWet.h": "821a79e1c2e91ac55683b5a0083f01057ef7cd9e7f73b2fa9144a795076962cb",
+          "VoiceEngine.h": "b9c9ce7606f6ae3503a736ab98fd854991701c0416e7a4b9628c13afe96c45b9",
+          "VoxShift.cpp": "ab199ff8d1ed92cc9f3d0bcd422676861f0d74456fa5cd935bfb3c338e4bd15f"
+        },
+        "v3_plugin_manifest_sha256": "3f784e682141fe121de9f36013aa565b5ebc9b719c9444d3981d3bcc5536bbf5"
+      },
+      {
+        "id": "T053",
+        "complete_v2_v3_source_and_manifest_equal": true,
+        "v3_sources": {
+          "ReferenceWet.h": "821a79e1c2e91ac55683b5a0083f01057ef7cd9e7f73b2fa9144a795076962cb",
+          "VoiceEngine.h": "0511fb0222d7840621dd09cad760f53499a4937c8bcdc043786ba1f1da831687",
+          "VoxShift.cpp": "ab199ff8d1ed92cc9f3d0bcd422676861f0d74456fa5cd935bfb3c338e4bd15f"
+        },
+        "v3_plugin_manifest_sha256": "3f784e682141fe121de9f36013aa565b5ebc9b719c9444d3981d3bcc5536bbf5"
+      },
+      {
+        "id": "T054",
+        "complete_v2_v3_source_and_manifest_equal": true,
+        "v3_sources": {
+          "ReferenceWet.h": "821a79e1c2e91ac55683b5a0083f01057ef7cd9e7f73b2fa9144a795076962cb",
+          "VoiceEngine.h": "78665d1e06ff6334c985df4a4cd17fa703812642860172c6a7876226d835f8c4",
+          "VoxShift.cpp": "ab199ff8d1ed92cc9f3d0bcd422676861f0d74456fa5cd935bfb3c338e4bd15f"
+        },
+        "v3_plugin_manifest_sha256": "3f784e682141fe121de9f36013aa565b5ebc9b719c9444d3981d3bcc5536bbf5"
+      },
+      {
+        "id": "T055",
+        "complete_v2_v3_source_and_manifest_equal": true,
+        "v3_sources": {
+          "ReferenceWet.h": "821a79e1c2e91ac55683b5a0083f01057ef7cd9e7f73b2fa9144a795076962cb",
+          "VoiceEngine.h": "d11b1bbd25391eccc5115e18a544828fe16f18edaca60029768461882c46863a",
+          "VoxShift.cpp": "ab199ff8d1ed92cc9f3d0bcd422676861f0d74456fa5cd935bfb3c338e4bd15f"
+        },
+        "v3_plugin_manifest_sha256": "3f784e682141fe121de9f36013aa565b5ebc9b719c9444d3981d3bcc5536bbf5"
+      },
+      {
+        "id": "T056",
+        "complete_v2_v3_source_and_manifest_equal": true,
+        "v3_sources": {
+          "ReferenceWet.h": "821a79e1c2e91ac55683b5a0083f01057ef7cd9e7f73b2fa9144a795076962cb",
+          "VoiceEngine.h": "402747a2c6b5cc823dbf5ff12ee3a7b19204c7be6297e86717d1fc465d34ea68",
+          "VoxShift.cpp": "ab199ff8d1ed92cc9f3d0bcd422676861f0d74456fa5cd935bfb3c338e4bd15f"
+        },
+        "v3_plugin_manifest_sha256": "3f784e682141fe121de9f36013aa565b5ebc9b719c9444d3981d3bcc5536bbf5"
+      },
+      {
+        "id": "T057",
+        "complete_v2_v3_source_and_manifest_equal": true,
+        "v3_sources": {
+          "ReferenceWet.h": "821a79e1c2e91ac55683b5a0083f01057ef7cd9e7f73b2fa9144a795076962cb",
+          "VoiceEngine.h": "516dffa592660f7e65b6c3b3637b91aebabdc0588197936edd117392ce9fe4f6",
+          "VoxShift.cpp": "ab199ff8d1ed92cc9f3d0bcd422676861f0d74456fa5cd935bfb3c338e4bd15f"
+        },
+        "v3_plugin_manifest_sha256": "3f784e682141fe121de9f36013aa565b5ebc9b719c9444d3981d3bcc5536bbf5"
+      },
+      {
+        "id": "T058",
+        "complete_v2_v3_source_and_manifest_equal": true,
+        "v3_sources": {
+          "ReferenceWet.h": "821a79e1c2e91ac55683b5a0083f01057ef7cd9e7f73b2fa9144a795076962cb",
+          "VoiceEngine.h": "ad91a225d1251867e7d54e0fc8090aa10b6f020888cb8e0581166de8234a0e3d",
+          "VoxShift.cpp": "ab199ff8d1ed92cc9f3d0bcd422676861f0d74456fa5cd935bfb3c338e4bd15f"
+        },
+        "v3_plugin_manifest_sha256": "3f784e682141fe121de9f36013aa565b5ebc9b719c9444d3981d3bcc5536bbf5"
+      },
+      {
+        "id": "T059",
+        "complete_v2_v3_source_and_manifest_equal": true,
+        "v3_sources": {
+          "ReferenceWet.h": "821a79e1c2e91ac55683b5a0083f01057ef7cd9e7f73b2fa9144a795076962cb",
+          "VoiceEngine.h": "797fbb7e992443afeb043b1b92f66cd644ce496009e386c19ec1696446001203",
+          "VoxShift.cpp": "ab199ff8d1ed92cc9f3d0bcd422676861f0d74456fa5cd935bfb3c338e4bd15f"
+        },
+        "v3_plugin_manifest_sha256": "3f784e682141fe121de9f36013aa565b5ebc9b719c9444d3981d3bcc5536bbf5"
+      },
+      {
+        "id": "T060",
+        "complete_v2_v3_source_and_manifest_equal": true,
+        "v3_sources": {
+          "ReferenceWet.h": "821a79e1c2e91ac55683b5a0083f01057ef7cd9e7f73b2fa9144a795076962cb",
+          "VoiceEngine.h": "141f3f3c6eab2df640c59c70ab15c56766d705a57a20b0141abe3d2618bed390",
+          "VoxShift.cpp": "ab199ff8d1ed92cc9f3d0bcd422676861f0d74456fa5cd935bfb3c338e4bd15f"
+        },
+        "v3_plugin_manifest_sha256": "3f784e682141fe121de9f36013aa565b5ebc9b719c9444d3981d3bcc5536bbf5"
+      },
+      {
+        "id": "T061",
+        "complete_v2_v3_source_and_manifest_equal": true,
+        "v3_sources": {
+          "ReferenceWet.h": "821a79e1c2e91ac55683b5a0083f01057ef7cd9e7f73b2fa9144a795076962cb",
+          "VoiceEngine.h": "f688b28a830b5565791c8319167f5d1c3f02fa8ebf287e0b9569f6ed91303837",
+          "VoxShift.cpp": "ab199ff8d1ed92cc9f3d0bcd422676861f0d74456fa5cd935bfb3c338e4bd15f"
+        },
+        "v3_plugin_manifest_sha256": "3f784e682141fe121de9f36013aa565b5ebc9b719c9444d3981d3bcc5536bbf5"
+      },
+      {
+        "id": "T062",
+        "complete_v2_v3_source_and_manifest_equal": true,
+        "v3_sources": {
+          "ReferenceWet.h": "821a79e1c2e91ac55683b5a0083f01057ef7cd9e7f73b2fa9144a795076962cb",
+          "VoiceEngine.h": "8e5ef08f6f6fedff5c25eb45ee51629cb7987f0a0440d079290939c74afd375c",
+          "VoxShift.cpp": "ab199ff8d1ed92cc9f3d0bcd422676861f0d74456fa5cd935bfb3c338e4bd15f"
+        },
+        "v3_plugin_manifest_sha256": "3f784e682141fe121de9f36013aa565b5ebc9b719c9444d3981d3bcc5536bbf5"
+      },
+      {
+        "id": "T063",
+        "complete_v2_v3_source_and_manifest_equal": true,
+        "v3_sources": {
+          "ReferenceWet.h": "821a79e1c2e91ac55683b5a0083f01057ef7cd9e7f73b2fa9144a795076962cb",
+          "VoiceEngine.h": "9fd934f5d2237fb15d095ad46cbc604574cb44219cac826b85ee5ee8f567f610",
+          "VoxShift.cpp": "ab199ff8d1ed92cc9f3d0bcd422676861f0d74456fa5cd935bfb3c338e4bd15f"
+        },
+        "v3_plugin_manifest_sha256": "3f784e682141fe121de9f36013aa565b5ebc9b719c9444d3981d3bcc5536bbf5"
+      },
+      {
+        "id": "T064",
+        "complete_v2_v3_source_and_manifest_equal": true,
+        "v3_sources": {
+          "ReferenceWet.h": "821a79e1c2e91ac55683b5a0083f01057ef7cd9e7f73b2fa9144a795076962cb",
+          "VoiceEngine.h": "ee235156471c66e800fd618b67dfa997183ec8678cda669237257472f63c7f4a",
+          "VoxShift.cpp": "ab199ff8d1ed92cc9f3d0bcd422676861f0d74456fa5cd935bfb3c338e4bd15f"
+        },
+        "v3_plugin_manifest_sha256": "3f784e682141fe121de9f36013aa565b5ebc9b719c9444d3981d3bcc5536bbf5"
+      },
+      {
+        "id": "T065",
+        "complete_v2_v3_source_and_manifest_equal": true,
+        "v3_sources": {
+          "ReferenceWet.h": "821a79e1c2e91ac55683b5a0083f01057ef7cd9e7f73b2fa9144a795076962cb",
+          "VoiceEngine.h": "0bc40cc48e29a30e51cca10a5fa386b499f2dd441e3d88cb42be1d4c59b9249c",
+          "VoxShift.cpp": "ab199ff8d1ed92cc9f3d0bcd422676861f0d74456fa5cd935bfb3c338e4bd15f"
+        },
+        "v3_plugin_manifest_sha256": "3f784e682141fe121de9f36013aa565b5ebc9b719c9444d3981d3bcc5536bbf5"
+      },
+      {
+        "id": "T066",
+        "complete_v2_v3_source_and_manifest_equal": true,
+        "v3_sources": {
+          "ReferenceWet.h": "821a79e1c2e91ac55683b5a0083f01057ef7cd9e7f73b2fa9144a795076962cb",
+          "VoiceEngine.h": "5d68a2479776d8e1593aba11a084d6d2f95f89a8651c0f27eeb1f760b34cc13d",
+          "VoxShift.cpp": "ab199ff8d1ed92cc9f3d0bcd422676861f0d74456fa5cd935bfb3c338e4bd15f"
+        },
+        "v3_plugin_manifest_sha256": "3f784e682141fe121de9f36013aa565b5ebc9b719c9444d3981d3bcc5536bbf5"
+      },
+      {
+        "id": "T067",
+        "complete_v2_v3_source_and_manifest_equal": true,
+        "v3_sources": {
+          "ReferenceWet.h": "821a79e1c2e91ac55683b5a0083f01057ef7cd9e7f73b2fa9144a795076962cb",
+          "VoiceEngine.h": "3f32a2b0251e9ded2108687400262419c90eb2dd0822d1c8c11e9ce42d428b47",
+          "VoxShift.cpp": "ab199ff8d1ed92cc9f3d0bcd422676861f0d74456fa5cd935bfb3c338e4bd15f"
+        },
+        "v3_plugin_manifest_sha256": "3f784e682141fe121de9f36013aa565b5ebc9b719c9444d3981d3bcc5536bbf5"
+      },
+      {
+        "id": "T068",
+        "complete_v2_v3_source_and_manifest_equal": true,
+        "v3_sources": {
+          "ReferenceWet.h": "821a79e1c2e91ac55683b5a0083f01057ef7cd9e7f73b2fa9144a795076962cb",
+          "VoiceEngine.h": "d3c05ad9c1ed0118511f81895f365631865098562ab436236095169185265a18",
+          "VoxShift.cpp": "ab199ff8d1ed92cc9f3d0bcd422676861f0d74456fa5cd935bfb3c338e4bd15f"
+        },
+        "v3_plugin_manifest_sha256": "3f784e682141fe121de9f36013aa565b5ebc9b719c9444d3981d3bcc5536bbf5"
+      },
+      {
+        "id": "T069",
+        "complete_v2_v3_source_and_manifest_equal": true,
+        "v3_sources": {
+          "ReferenceWet.h": "821a79e1c2e91ac55683b5a0083f01057ef7cd9e7f73b2fa9144a795076962cb",
+          "VoiceEngine.h": "023a23c0dc746fc139b4fe15c66567ec738b0574b917cb06762906befd0a7532",
+          "VoxShift.cpp": "ab199ff8d1ed92cc9f3d0bcd422676861f0d74456fa5cd935bfb3c338e4bd15f"
+        },
+        "v3_plugin_manifest_sha256": "3f784e682141fe121de9f36013aa565b5ebc9b719c9444d3981d3bcc5536bbf5"
+      },
+      {
+        "id": "T070",
+        "complete_v2_v3_source_and_manifest_equal": true,
+        "v3_sources": {
+          "ReferenceWet.h": "821a79e1c2e91ac55683b5a0083f01057ef7cd9e7f73b2fa9144a795076962cb",
+          "VoiceEngine.h": "83fc50c6e95f72c7c4e645834fb1abaf722b908d1caa9108a32166630ef3d339",
+          "VoxShift.cpp": "ab199ff8d1ed92cc9f3d0bcd422676861f0d74456fa5cd935bfb3c338e4bd15f"
+        },
+        "v3_plugin_manifest_sha256": "3f784e682141fe121de9f36013aa565b5ebc9b719c9444d3981d3bcc5536bbf5"
+      },
+      {
+        "id": "T071",
+        "complete_v2_v3_source_and_manifest_equal": true,
+        "v3_sources": {
+          "ReferenceWet.h": "821a79e1c2e91ac55683b5a0083f01057ef7cd9e7f73b2fa9144a795076962cb",
+          "VoiceEngine.h": "2321cb6eaf84a55631bcfbab46848e55207e80f73dc0b0f08cd25f48873f83ed",
+          "VoxShift.cpp": "ab199ff8d1ed92cc9f3d0bcd422676861f0d74456fa5cd935bfb3c338e4bd15f"
+        },
+        "v3_plugin_manifest_sha256": "3f784e682141fe121de9f36013aa565b5ebc9b719c9444d3981d3bcc5536bbf5"
+      },
+      {
+        "id": "T072",
+        "complete_v2_v3_source_and_manifest_equal": true,
+        "v3_sources": {
+          "ReferenceWet.h": "821a79e1c2e91ac55683b5a0083f01057ef7cd9e7f73b2fa9144a795076962cb",
+          "VoiceEngine.h": "9cd0bddfc0a8a24026d7c0670d01f5afeec1de954edbbab312927c96419d6e03",
+          "VoxShift.cpp": "ab199ff8d1ed92cc9f3d0bcd422676861f0d74456fa5cd935bfb3c338e4bd15f"
+        },
+        "v3_plugin_manifest_sha256": "3f784e682141fe121de9f36013aa565b5ebc9b719c9444d3981d3bcc5536bbf5"
+      },
+      {
+        "id": "T073",
+        "complete_v2_v3_source_and_manifest_equal": true,
+        "v3_sources": {
+          "ReferenceWet.h": "821a79e1c2e91ac55683b5a0083f01057ef7cd9e7f73b2fa9144a795076962cb",
+          "VoiceEngine.h": "cae0b72cd7a25bbec98800fe646d578dfdb25f9c8d41c5b801099d401a8dbec9",
+          "VoxShift.cpp": "ab199ff8d1ed92cc9f3d0bcd422676861f0d74456fa5cd935bfb3c338e4bd15f"
+        },
+        "v3_plugin_manifest_sha256": "3f784e682141fe121de9f36013aa565b5ebc9b719c9444d3981d3bcc5536bbf5"
+      },
+      {
+        "id": "T074",
+        "complete_v2_v3_source_and_manifest_equal": true,
+        "v3_sources": {
+          "ReferenceWet.h": "821a79e1c2e91ac55683b5a0083f01057ef7cd9e7f73b2fa9144a795076962cb",
+          "VoiceEngine.h": "71d8a34196c2275a716345576f8a068569765e63d2516d30cd234e1668a3c4e8",
+          "VoxShift.cpp": "ab199ff8d1ed92cc9f3d0bcd422676861f0d74456fa5cd935bfb3c338e4bd15f"
+        },
+        "v3_plugin_manifest_sha256": "3f784e682141fe121de9f36013aa565b5ebc9b719c9444d3981d3bcc5536bbf5"
+      },
+      {
+        "id": "T075",
+        "complete_v2_v3_source_and_manifest_equal": true,
+        "v3_sources": {
+          "ReferenceWet.h": "821a79e1c2e91ac55683b5a0083f01057ef7cd9e7f73b2fa9144a795076962cb",
+          "VoiceEngine.h": "aca826dff3d9c447302b34588debed9fd172daceb153526b48d2fb1c291ad7a2",
+          "VoxShift.cpp": "ab199ff8d1ed92cc9f3d0bcd422676861f0d74456fa5cd935bfb3c338e4bd15f"
+        },
+        "v3_plugin_manifest_sha256": "3f784e682141fe121de9f36013aa565b5ebc9b719c9444d3981d3bcc5536bbf5"
+      },
+      {
+        "id": "T076",
+        "complete_v2_v3_source_and_manifest_equal": true,
+        "v3_sources": {
+          "ReferenceWet.h": "821a79e1c2e91ac55683b5a0083f01057ef7cd9e7f73b2fa9144a795076962cb",
+          "VoiceEngine.h": "e684ed4b47612bf67a1ba01328e2606b4e92f63e6e766ac44b341cf2a8bba476",
+          "VoxShift.cpp": "ab199ff8d1ed92cc9f3d0bcd422676861f0d74456fa5cd935bfb3c338e4bd15f"
+        },
+        "v3_plugin_manifest_sha256": "3f784e682141fe121de9f36013aa565b5ebc9b719c9444d3981d3bcc5536bbf5"
+      },
+      {
+        "id": "T077",
+        "complete_v2_v3_source_and_manifest_equal": true,
+        "v3_sources": {
+          "ReferenceWet.h": "821a79e1c2e91ac55683b5a0083f01057ef7cd9e7f73b2fa9144a795076962cb",
+          "VoiceEngine.h": "1b516074c0833916fc70df1f5318d86a89118dc0d235e126ceaaeba3f9b4bfbf",
+          "VoxShift.cpp": "ab199ff8d1ed92cc9f3d0bcd422676861f0d74456fa5cd935bfb3c338e4bd15f"
+        },
+        "v3_plugin_manifest_sha256": "3f784e682141fe121de9f36013aa565b5ebc9b719c9444d3981d3bcc5536bbf5"
+      },
+      {
+        "id": "T078",
+        "complete_v2_v3_source_and_manifest_equal": true,
+        "v3_sources": {
+          "ReferenceWet.h": "821a79e1c2e91ac55683b5a0083f01057ef7cd9e7f73b2fa9144a795076962cb",
+          "VoiceEngine.h": "ad17e95a616733b8e6dd62acb2d51b4c53d3953065580f43bb6031faa5336970",
+          "VoxShift.cpp": "ab199ff8d1ed92cc9f3d0bcd422676861f0d74456fa5cd935bfb3c338e4bd15f"
+        },
+        "v3_plugin_manifest_sha256": "3f784e682141fe121de9f36013aa565b5ebc9b719c9444d3981d3bcc5536bbf5"
+      },
+      {
+        "id": "T079",
+        "complete_v2_v3_source_and_manifest_equal": true,
+        "v3_sources": {
+          "ReferenceWet.h": "821a79e1c2e91ac55683b5a0083f01057ef7cd9e7f73b2fa9144a795076962cb",
+          "VoiceEngine.h": "6d3c22b6d880ff33f97079ece3ded56e5f534668ff554f85c6e79c41052c735b",
+          "VoxShift.cpp": "ab199ff8d1ed92cc9f3d0bcd422676861f0d74456fa5cd935bfb3c338e4bd15f"
+        },
+        "v3_plugin_manifest_sha256": "3f784e682141fe121de9f36013aa565b5ebc9b719c9444d3981d3bcc5536bbf5"
+      },
+      {
+        "id": "T080",
+        "complete_v2_v3_source_and_manifest_equal": true,
+        "v3_sources": {
+          "ReferenceWet.h": "821a79e1c2e91ac55683b5a0083f01057ef7cd9e7f73b2fa9144a795076962cb",
+          "VoiceEngine.h": "7c86ff57b1b45180acb714d021a04a83c9690f2bff9a7ceabad1a6f71ca65a57",
+          "VoxShift.cpp": "ab199ff8d1ed92cc9f3d0bcd422676861f0d74456fa5cd935bfb3c338e4bd15f"
+        },
+        "v3_plugin_manifest_sha256": "3f784e682141fe121de9f36013aa565b5ebc9b719c9444d3981d3bcc5536bbf5"
+      },
+      {
+        "id": "T081",
+        "complete_v2_v3_source_and_manifest_equal": true,
+        "v3_sources": {
+          "ReferenceWet.h": "821a79e1c2e91ac55683b5a0083f01057ef7cd9e7f73b2fa9144a795076962cb",
+          "VoiceEngine.h": "afa8af5b72fd6ba8b7e15146acfbdbee3405e5a4fcf17243c6a88126e403d56e",
+          "VoxShift.cpp": "ab199ff8d1ed92cc9f3d0bcd422676861f0d74456fa5cd935bfb3c338e4bd15f"
+        },
+        "v3_plugin_manifest_sha256": "3f784e682141fe121de9f36013aa565b5ebc9b719c9444d3981d3bcc5536bbf5"
+      },
+      {
+        "id": "T082",
+        "complete_v2_v3_source_and_manifest_equal": true,
+        "v3_sources": {
+          "ReferenceWet.h": "821a79e1c2e91ac55683b5a0083f01057ef7cd9e7f73b2fa9144a795076962cb",
+          "VoiceEngine.h": "f671dcec4bf5dc69e7830b73cd61fee2bce4d2726ca49e59ff85c47ad972790d",
+          "VoxShift.cpp": "ab199ff8d1ed92cc9f3d0bcd422676861f0d74456fa5cd935bfb3c338e4bd15f"
+        },
+        "v3_plugin_manifest_sha256": "3f784e682141fe121de9f36013aa565b5ebc9b719c9444d3981d3bcc5536bbf5"
+      },
+      {
+        "id": "T083",
+        "complete_v2_v3_source_and_manifest_equal": true,
+        "v3_sources": {
+          "ReferenceWet.h": "821a79e1c2e91ac55683b5a0083f01057ef7cd9e7f73b2fa9144a795076962cb",
+          "VoiceEngine.h": "a238ebd385e42fa7d65aa61f4ec59b674d8726d5e58f1ff806460459d600c032",
+          "VoxShift.cpp": "ab199ff8d1ed92cc9f3d0bcd422676861f0d74456fa5cd935bfb3c338e4bd15f"
+        },
+        "v3_plugin_manifest_sha256": "3f784e682141fe121de9f36013aa565b5ebc9b719c9444d3981d3bcc5536bbf5"
+      },
+      {
+        "id": "T084",
+        "complete_v2_v3_source_and_manifest_equal": true,
+        "v3_sources": {
+          "ReferenceWet.h": "821a79e1c2e91ac55683b5a0083f01057ef7cd9e7f73b2fa9144a795076962cb",
+          "VoiceEngine.h": "0e83edf269c1d60dd878cf8ba937b42ed257253879654d9a277c29cb38750ea8",
+          "VoxShift.cpp": "ab199ff8d1ed92cc9f3d0bcd422676861f0d74456fa5cd935bfb3c338e4bd15f"
+        },
+        "v3_plugin_manifest_sha256": "3f784e682141fe121de9f36013aa565b5ebc9b719c9444d3981d3bcc5536bbf5"
+      },
+      {
+        "id": "S003-control",
+        "complete_v2_v3_source_and_manifest_equal": true,
+        "v3_sources": {
+          "ReferenceWet.h": "821a79e1c2e91ac55683b5a0083f01057ef7cd9e7f73b2fa9144a795076962cb",
+          "VoiceEngine.h": "9d74f91724597b638f1ef059c51c3c1a5fee56dbca0866e409cbd70e67a58933",
+          "VoxShift.cpp": "ab199ff8d1ed92cc9f3d0bcd422676861f0d74456fa5cd935bfb3c338e4bd15f"
+        },
+        "v3_plugin_manifest_sha256": "3f784e682141fe121de9f36013aa565b5ebc9b719c9444d3981d3bcc5536bbf5"
+      },
+      {
+        "id": "B088-control",
+        "complete_v2_v3_source_and_manifest_equal": true,
+        "v3_sources": {
+          "ReferenceWet.h": "821a79e1c2e91ac55683b5a0083f01057ef7cd9e7f73b2fa9144a795076962cb",
+          "VoiceEngine.h": "c1bd49983c95c98ec73401f806c69a4424f35c73d8990d08da79279a8507ee5b",
+          "VoxShift.cpp": "ab199ff8d1ed92cc9f3d0bcd422676861f0d74456fa5cd935bfb3c338e4bd15f"
+        },
+        "v3_plugin_manifest_sha256": "3f784e682141fe121de9f36013aa565b5ebc9b719c9444d3981d3bcc5536bbf5"
+      }
+    ]
+  },
+  "native_audio_preflight": {
+    "compiled_binaries_verified": 82,
+    "basic_cases": 400,
+    "matrix_cases": 144,
+    "exact_neutral_dry_bypass": 240,
+    "formant_peak_checks": 288,
+    "maximum_recorded_matrix_absolute_pitch_cents": 0.00029204629551738526,
+    "native_binaries": [
+      {
+        "id": "T005",
+        "path": "/private/tmp/voxshift-f500-models-v2/T005/build/native/voxshift.dylib",
+        "sha256": "9399db4dec16ab7d97596628d0de2782346bcb00c7bacdd7d3ce893f7dc9ea23"
+      },
+      {
+        "id": "T006",
+        "path": "/private/tmp/voxshift-f500-models-v2/T006/build/native/voxshift.dylib",
+        "sha256": "ff9af55a447aece64019969138edc251b77ef9f1cf5387bbc60a04f39a096475"
+      },
+      {
+        "id": "T007",
+        "path": "/private/tmp/voxshift-f500-models-v2/T007/build/native/voxshift.dylib",
+        "sha256": "c18f9935d97e553166db031bfc3ef9f6a78e90d10d415cdae9df2a7a3bb17120"
+      },
+      {
+        "id": "T008",
+        "path": "/private/tmp/voxshift-f500-models-v2/T008/build/native/voxshift.dylib",
+        "sha256": "6734c9fbef357a4a42c34887f1bd23a89d9a9582c3cc37dc913405707b070703"
+      },
+      {
+        "id": "T009",
+        "path": "/private/tmp/voxshift-f500-models-v2/T009/build/native/voxshift.dylib",
+        "sha256": "bf0d77555eb7e18b74d14b7000ec20f4b4aad24e39fb5c007a8c3619798202d3"
+      },
+      {
+        "id": "T010",
+        "path": "/private/tmp/voxshift-f500-models-v2/T010/build/native/voxshift.dylib",
+        "sha256": "204b1f3b0b30bf9e1a51e4d46c80cd850d75a6693f5055296b15f55ab853ee0a"
+      },
+      {
+        "id": "T011",
+        "path": "/private/tmp/voxshift-f500-models-v2/T011/build/native/voxshift.dylib",
+        "sha256": "2d7917d0a239b32d7083bff55642ae291d6b2bcee1bcb5204ef8e264f9066f9c"
+      },
+      {
+        "id": "T012",
+        "path": "/private/tmp/voxshift-f500-models-v2/T012/build/native/voxshift.dylib",
+        "sha256": "4ab45b287873ea69b091024eb6d54e3c7aa35e2d42ed2b65c0e1f568cca3332a"
+      },
+      {
+        "id": "T013",
+        "path": "/private/tmp/voxshift-f500-models-v2/T013/build/native/voxshift.dylib",
+        "sha256": "a8ad8dac3cfc58711815454fcdf079c44c482e793343ef4f5bd2119443c8c42f"
+      },
+      {
+        "id": "T014",
+        "path": "/private/tmp/voxshift-f500-models-v2/T014/build/native/voxshift.dylib",
+        "sha256": "338ee4b9aac9f8c271bf578bc36c4eb0edd12477a754867c9e16f039246e6946"
+      },
+      {
+        "id": "T015",
+        "path": "/private/tmp/voxshift-f500-models-v2/T015/build/native/voxshift.dylib",
+        "sha256": "4a69906509e9dc46da6d94e9b803438cb0a3d8db02c7ed5f8a2d70f4c499799e"
+      },
+      {
+        "id": "T016",
+        "path": "/private/tmp/voxshift-f500-models-v2/T016/build/native/voxshift.dylib",
+        "sha256": "7afc53622e9eb536ec713115ceef93db2932456e57031c09b7f806fd9d55701f"
+      },
+      {
+        "id": "T017",
+        "path": "/private/tmp/voxshift-f500-models-v2/T017/build/native/voxshift.dylib",
+        "sha256": "821b31cc5654034bb5bd9ddc1c7972d8557e3604aec19a53d8f8a19354e1699b"
+      },
+      {
+        "id": "T018",
+        "path": "/private/tmp/voxshift-f500-models-v2/T018/build/native/voxshift.dylib",
+        "sha256": "c6ce0dee8aa5bf6b0c721513bceb6aa4361e9ca6132d6ea96e25121658b2609e"
+      },
+      {
+        "id": "T019",
+        "path": "/private/tmp/voxshift-f500-models-v2/T019/build/native/voxshift.dylib",
+        "sha256": "94bc860f7164c89771daef869c9ba1d14893ae4c7f35d53adf36ba1bcb2fa225"
+      },
+      {
+        "id": "T020",
+        "path": "/private/tmp/voxshift-f500-models-v2/T020/build/native/voxshift.dylib",
+        "sha256": "a83b75d07b875777e62a6b270c7b173ed072b404490e05d24c474bbfa504e185"
+      },
+      {
+        "id": "T021",
+        "path": "/private/tmp/voxshift-f500-models-v2/T021/build/native/voxshift.dylib",
+        "sha256": "d87c185417dffd4dc2acacc518df24168869ed9358e27f7c0595f981d4b663e5"
+      },
+      {
+        "id": "T022",
+        "path": "/private/tmp/voxshift-f500-models-v2/T022/build/native/voxshift.dylib",
+        "sha256": "fea1a2c552c7f9179f7b9be393c6facc4926f738db595c35317d07d8c30278cc"
+      },
+      {
+        "id": "T023",
+        "path": "/private/tmp/voxshift-f500-models-v2/T023/build/native/voxshift.dylib",
+        "sha256": "4c9b47174afbfb7c8680a3982e8872c33828368a31530587d90c7955d0143887"
+      },
+      {
+        "id": "T024",
+        "path": "/private/tmp/voxshift-f500-models-v2/T024/build/native/voxshift.dylib",
+        "sha256": "bef209c432f2f886a16dd5891fd68e1a62c95437de42c3f62b0b10326f6d34df"
+      },
+      {
+        "id": "T025",
+        "path": "/private/tmp/voxshift-f500-models-v2/T025/build/native/voxshift.dylib",
+        "sha256": "e298606fd009cdab5f908b781934218075f248a6a99771bcb75636d7d1015f32"
+      },
+      {
+        "id": "T026",
+        "path": "/private/tmp/voxshift-f500-models-v2/T026/build/native/voxshift.dylib",
+        "sha256": "e339b473df765c121dcdc63ed44950034998e475e44b577bb07c4dc895ff4c2c"
+      },
+      {
+        "id": "T027",
+        "path": "/private/tmp/voxshift-f500-models-v2/T027/build/native/voxshift.dylib",
+        "sha256": "f63486e407bafe70156e03639a19e5509a60a6913881ada01a937db2bd135607"
+      },
+      {
+        "id": "T028",
+        "path": "/private/tmp/voxshift-f500-models-v2/T028/build/native/voxshift.dylib",
+        "sha256": "cb5c491f04f5158fcbfbb6b01887e799c2a072817bf059875234a148e6cca932"
+      },
+      {
+        "id": "T029",
+        "path": "/private/tmp/voxshift-f500-models-v2/T029/build/native/voxshift.dylib",
+        "sha256": "83607390253bb7739f648ae2bdd926c05d69a0672ca014031ad52a7a0702de25"
+      },
+      {
+        "id": "T030",
+        "path": "/private/tmp/voxshift-f500-models-v2/T030/build/native/voxshift.dylib",
+        "sha256": "6625a3ba7279934311a79b63112d8ec6d343ef8fdf97238ab0f71c50b4ed9c41"
+      },
+      {
+        "id": "T031",
+        "path": "/private/tmp/voxshift-f500-models-v2/T031/build/native/voxshift.dylib",
+        "sha256": "699966a2d88725c386a4e9c4469d44746307bd5f3644b03fd412e5d1b635aea4"
+      },
+      {
+        "id": "T032",
+        "path": "/private/tmp/voxshift-f500-models-v2/T032/build/native/voxshift.dylib",
+        "sha256": "60b2515af33a05a47905149e9adb1ba030516cbebd3c530ed11212f3a870822a"
+      },
+      {
+        "id": "T033",
+        "path": "/private/tmp/voxshift-f500-models-v2/T033/build/native/voxshift.dylib",
+        "sha256": "8a6c2c68222e62a94bf7adff6d98ed09e4121e86076f7d2573190f12bb48acee"
+      },
+      {
+        "id": "T034",
+        "path": "/private/tmp/voxshift-f500-models-v2/T034/build/native/voxshift.dylib",
+        "sha256": "be0c1fea9fb3834d82cce8efce93e6e3eaf4de8b714e9e6d4a68bf8d85e68949"
+      },
+      {
+        "id": "T035",
+        "path": "/private/tmp/voxshift-f500-models-v2/T035/build/native/voxshift.dylib",
+        "sha256": "fb33f551271801f0670cb4b833fa2a54b3ab895e5663aa858745e8ea9ec1c3b8"
+      },
+      {
+        "id": "T036",
+        "path": "/private/tmp/voxshift-f500-models-v2/T036/build/native/voxshift.dylib",
+        "sha256": "ef5be45cf503201edd1470676fbb267d277cb8d6a9ef19b1c9ee38834ccd6a3f"
+      },
+      {
+        "id": "T037",
+        "path": "/private/tmp/voxshift-f500-models-v2/T037/build/native/voxshift.dylib",
+        "sha256": "98c9aba0ce4b94baf9c3bd0a7bbef4b1809fc3033f74d8427c7b8d339e71900d"
+      },
+      {
+        "id": "T038",
+        "path": "/private/tmp/voxshift-f500-models-v2/T038/build/native/voxshift.dylib",
+        "sha256": "431eb4107cfa399ddcf9cae9c38daa6f70d7e8997130287a19d1928041c6ac83"
+      },
+      {
+        "id": "T039",
+        "path": "/private/tmp/voxshift-f500-models-v2/T039/build/native/voxshift.dylib",
+        "sha256": "04dbf5364ab477c54394d92a77464c444085dffa2f410782663aff277b236c6a"
+      },
+      {
+        "id": "T040",
+        "path": "/private/tmp/voxshift-f500-models-v2/T040/build/native/voxshift.dylib",
+        "sha256": "975795400a19787d06f763317924a34a40ea148f53b1415e602de1f7474ed240"
+      },
+      {
+        "id": "T041",
+        "path": "/private/tmp/voxshift-f500-models-v2/T041/build/native/voxshift.dylib",
+        "sha256": "db14033f97726cf71c7964348a7e19cb6d2d5b36a85862b9213603f452ed25b1"
+      },
+      {
+        "id": "T042",
+        "path": "/private/tmp/voxshift-f500-models-v2/T042/build/native/voxshift.dylib",
+        "sha256": "a6be50014b940510ddaa8b7bd1885edbe0a7286573bcb3835ef454d71022770b"
+      },
+      {
+        "id": "T043",
+        "path": "/private/tmp/voxshift-f500-models-v2/T043/build/native/voxshift.dylib",
+        "sha256": "61ff4bb536afcbfbdbd5285e0069bc4800e09c30717c90b86235d97a366e2865"
+      },
+      {
+        "id": "T044",
+        "path": "/private/tmp/voxshift-f500-models-v2/T044/build/native/voxshift.dylib",
+        "sha256": "051d1b0fefcbbb369c586d2c9d9991a041e694862f03b54312af6a3e854a92f8"
+      },
+      {
+        "id": "T045",
+        "path": "/private/tmp/voxshift-f500-models-v2/T045/build/native/voxshift.dylib",
+        "sha256": "4bf3fbd7ae90225b854b6939213d3aa044d85fc97e7c34504593787d5cb31ed8"
+      },
+      {
+        "id": "T046",
+        "path": "/private/tmp/voxshift-f500-models-v2/T046/build/native/voxshift.dylib",
+        "sha256": "c90de372d4b281aa8b9b8b0ea0b4f60e3d8414e0ad2c940da909fd27fc08fd1d"
+      },
+      {
+        "id": "T047",
+        "path": "/private/tmp/voxshift-f500-models-v2/T047/build/native/voxshift.dylib",
+        "sha256": "f8bee2743da239dfd23b6bb2d84b19607e2ad198a657bb4f3908f931e0c41c10"
+      },
+      {
+        "id": "T048",
+        "path": "/private/tmp/voxshift-f500-models-v2/T048/build/native/voxshift.dylib",
+        "sha256": "a5794c2cd3f53807fba84298ad8a2f545ca4d87672c77788047e0fd9d243951b"
+      },
+      {
+        "id": "T049",
+        "path": "/private/tmp/voxshift-f500-models-v2/T049/build/native/voxshift.dylib",
+        "sha256": "67db9e1025f878e108fa659ef65d50b334d3d69a7894816796150a9e9df27f27"
+      },
+      {
+        "id": "T050",
+        "path": "/private/tmp/voxshift-f500-models-v2/T050/build/native/voxshift.dylib",
+        "sha256": "ab4f6ac150b4c9a875fc2ff4243651b39665755aba91f460e4a59b65b6174480"
+      },
+      {
+        "id": "T051",
+        "path": "/private/tmp/voxshift-f500-models-v2/T051/build/native/voxshift.dylib",
+        "sha256": "44f452cabd789476f8843df14d251777a4b4d1cc7d8b8d2fa814963751d35c39"
+      },
+      {
+        "id": "T052",
+        "path": "/private/tmp/voxshift-f500-models-v2/T052/build/native/voxshift.dylib",
+        "sha256": "a46930e1cf99780e49752e3cef1b4755eba309a39d3fdec635370ccfdbbc8c66"
+      },
+      {
+        "id": "T053",
+        "path": "/private/tmp/voxshift-f500-models-v2/T053/build/native/voxshift.dylib",
+        "sha256": "8207200cfc3aee7352e16191368d5c2529eaedf109333a84bd6645136faa7b8c"
+      },
+      {
+        "id": "T054",
+        "path": "/private/tmp/voxshift-f500-models-v2/T054/build/native/voxshift.dylib",
+        "sha256": "85ddae607c969c69bb703cd684bc00b301bb378d4585a7f88a3feccc316d44b3"
+      },
+      {
+        "id": "T055",
+        "path": "/private/tmp/voxshift-f500-models-v2/T055/build/native/voxshift.dylib",
+        "sha256": "eac4b0ee228c2dad1874ca470ac12adf6ade2fa52f0bc89aa579caeff81c2bcd"
+      },
+      {
+        "id": "T056",
+        "path": "/private/tmp/voxshift-f500-models-v2/T056/build/native/voxshift.dylib",
+        "sha256": "5b6a7080f22caae2206f5ca4d8a4ee6dd959f48b1c19be5f0562f4c8dca7d422"
+      },
+      {
+        "id": "T057",
+        "path": "/private/tmp/voxshift-f500-models-v2/T057/build/native/voxshift.dylib",
+        "sha256": "1a8245fb0ca2eac42a0c265015e8a0290c4b7ec1eee0692f52255164b41c6e8e"
+      },
+      {
+        "id": "T058",
+        "path": "/private/tmp/voxshift-f500-models-v2/T058/build/native/voxshift.dylib",
+        "sha256": "ecadd896cd09e64eb707d77eaa595810bdffa3ca278f5d462411253a2b8b6fcb"
+      },
+      {
+        "id": "T059",
+        "path": "/private/tmp/voxshift-f500-models-v2/T059/build/native/voxshift.dylib",
+        "sha256": "bed18e4555f01a49b360476c9e2cddd19943ab67eb3b4bea8dc2c8c3d98c011e"
+      },
+      {
+        "id": "T060",
+        "path": "/private/tmp/voxshift-f500-models-v2/T060/build/native/voxshift.dylib",
+        "sha256": "d2767bc1c50178dfc8eb478d093bc284a83f166202f67a580064268f8899184e"
+      },
+      {
+        "id": "T061",
+        "path": "/private/tmp/voxshift-f500-models-v2/T061/build/native/voxshift.dylib",
+        "sha256": "b936c2bcdb1cc448d3c6903a819fccf298ca98152475bb3325d6b976108b6fbb"
+      },
+      {
+        "id": "T062",
+        "path": "/private/tmp/voxshift-f500-models-v2/T062/build/native/voxshift.dylib",
+        "sha256": "29f3187bdc83bc34d160fa42589213849416dfad9c310956c8c8fec004376465"
+      },
+      {
+        "id": "T063",
+        "path": "/private/tmp/voxshift-f500-models-v2/T063/build/native/voxshift.dylib",
+        "sha256": "090b4cb54ae8e5ac6bded232f61fecc61472fea71d85cc3b73df1186f84200b2"
+      },
+      {
+        "id": "T064",
+        "path": "/private/tmp/voxshift-f500-models-v2/T064/build/native/voxshift.dylib",
+        "sha256": "27e5c2d5904a22d5f1820bf2ef708bfe2f0f5191d6301f059070480ffcd39a51"
+      },
+      {
+        "id": "T065",
+        "path": "/private/tmp/voxshift-f500-models-v2/T065/build/native/voxshift.dylib",
+        "sha256": "2c6c7582c2df78d17a06e7821e3aeb345e8f7b563fef39cd7c5169cf0a579cd6"
+      },
+      {
+        "id": "T066",
+        "path": "/private/tmp/voxshift-f500-models-v2/T066/build/native/voxshift.dylib",
+        "sha256": "1a8c2a734e3650be923bf0f2e93922bf5a6adee0e46643ee35ddc51361fb79ed"
+      },
+      {
+        "id": "T067",
+        "path": "/private/tmp/voxshift-f500-models-v2/T067/build/native/voxshift.dylib",
+        "sha256": "23ffe3caa20bb3d15f11de91a1dd4e0be1fb02cc4f736b098d44d53792e042f9"
+      },
+      {
+        "id": "T068",
+        "path": "/private/tmp/voxshift-f500-models-v2/T068/build/native/voxshift.dylib",
+        "sha256": "9e7a5847c329596614549baa0bb76a00ccde6c0629b157ab4f0296d74800e91c"
+      },
+      {
+        "id": "T069",
+        "path": "/private/tmp/voxshift-f500-models-v2/T069/build/native/voxshift.dylib",
+        "sha256": "21a7fec99550bb4d4e1213dd2a1114fab0f678e47c88c96294364cc7a0386330"
+      },
+      {
+        "id": "T070",
+        "path": "/private/tmp/voxshift-f500-models-v2/T070/build/native/voxshift.dylib",
+        "sha256": "4763b0c816ec6191f373072d6da678a794a1a59741d9a12f9451f55ffcf3d1e1"
+      },
+      {
+        "id": "T071",
+        "path": "/private/tmp/voxshift-f500-models-v2/T071/build/native/voxshift.dylib",
+        "sha256": "81bb17bbe2c1a6a243784a46fccc6c142842a1118321ed000d230f22351a8369"
+      },
+      {
+        "id": "T072",
+        "path": "/private/tmp/voxshift-f500-models-v2/T072/build/native/voxshift.dylib",
+        "sha256": "d9c6015781af2d808cb1916382e63ef1a904b24433e2f17498818a90de6674b6"
+      },
+      {
+        "id": "T073",
+        "path": "/private/tmp/voxshift-f500-models-v2/T073/build/native/voxshift.dylib",
+        "sha256": "3b3c4776852e2a1594b4fe3b740a3f043cb0a54b8be7ad608c01a5f154cf7c2f"
+      },
+      {
+        "id": "T074",
+        "path": "/private/tmp/voxshift-f500-models-v2/T074/build/native/voxshift.dylib",
+        "sha256": "95f2432934bde513e8ab7ab29e2aa3045d2870cf63353f887565a964470ee2a5"
+      },
+      {
+        "id": "T075",
+        "path": "/private/tmp/voxshift-f500-models-v2/T075/build/native/voxshift.dylib",
+        "sha256": "6b1442dfbcf51931ae6b64e306c8f6c7ef21499539bfd4993148c0f54911e6d3"
+      },
+      {
+        "id": "T076",
+        "path": "/private/tmp/voxshift-f500-models-v2/T076/build/native/voxshift.dylib",
+        "sha256": "ae8a813d5f7ff2a141b14e1c21203ef049e4749487b719c42b7d6489ead04719"
+      },
+      {
+        "id": "T077",
+        "path": "/private/tmp/voxshift-f500-models-v2/T077/build/native/voxshift.dylib",
+        "sha256": "91af3ba6079de4a4dabc1d3f998f32d58f13ca6e785a415c754362526513bc61"
+      },
+      {
+        "id": "T078",
+        "path": "/private/tmp/voxshift-f500-models-v2/T078/build/native/voxshift.dylib",
+        "sha256": "89c6b40fc28931e68050f6f5ce34e56df06460881fe7d40b27d928b9bd11dd70"
+      },
+      {
+        "id": "T079",
+        "path": "/private/tmp/voxshift-f500-models-v2/T079/build/native/voxshift.dylib",
+        "sha256": "a2b33becba1ff0cf6086845cd4a84f76b91343e81947840bf6a38c4f84782ae3"
+      },
+      {
+        "id": "T080",
+        "path": "/private/tmp/voxshift-f500-models-v2/T080/build/native/voxshift.dylib",
+        "sha256": "6aa31fe10adea492271f2f1317bdd6f002f2b5148b7185fe11f865611bbcbe49"
+      },
+      {
+        "id": "T081",
+        "path": "/private/tmp/voxshift-f500-models-v2/T081/build/native/voxshift.dylib",
+        "sha256": "8afb66d87c5f882c572d62dd19cb3d1f3cff02172ef7937bbddd5ec03a4df50b"
+      },
+      {
+        "id": "T082",
+        "path": "/private/tmp/voxshift-f500-models-v2/T082/build/native/voxshift.dylib",
+        "sha256": "d2f217a15eda267428afe867d23e5851480b5fa68c265f08072f272966de7531"
+      },
+      {
+        "id": "T083",
+        "path": "/private/tmp/voxshift-f500-models-v2/T083/build/native/voxshift.dylib",
+        "sha256": "2614e1c72be961ef5c48dd69d492d7209d9a2c28db0240bd2e58eb5469552e17"
+      },
+      {
+        "id": "T084",
+        "path": "/private/tmp/voxshift-f500-models-v2/T084/build/native/voxshift.dylib",
+        "sha256": "69241edcea0ed0180f240ccda73abb132d5f51b12806f869786595636b759bd7"
+      },
+      {
+        "id": "S003-control",
+        "path": "/private/tmp/voxshift-f500-models-v2/S003-control/build/native/voxshift.dylib",
+        "sha256": "ad8eb70237a7b46e767024504b3dc4f5c2a0fad2ad8a22e1fde3d6f76dc12555"
+      },
+      {
+        "id": "B088-control",
+        "path": "/private/tmp/voxshift-f500-models-v2/B088-control/build/native/voxshift.dylib",
+        "sha256": "44d5de9b0b045ae6e7d505e645c5c88e5ac6a22045f87528faa3f42220322c08"
+      }
+    ],
+    "all_physical_readbacks_and144000_frame_lengths_verified": true,
+    "metrics_recomputed_from_audio": false
+  },
+  "instrumented_audit": {
+    "cases": 140,
+    "groups": {
+      "observational_p1_gap_exact": 16,
+      "rate_automation_state": 48,
+      "fresh_reset_actual_ratio_and_q": 30,
+      "ordinary_pitch_only_live": 16,
+      "settled_formant_automation_actual_ratio_and_q": 30
+    },
+    "ratio_table": [
+      {
+        "formant_semitones": -12,
+        "expected_ratio": 0.5,
+        "fresh_actual_ratios": [
+          0.5
+        ],
+        "fresh_fixture_max_slope_error": 0.0,
+        "settled_actual_ratios": [
+          0.5
+        ],
+        "settled_max_ratio_error": 0.0,
+        "settled_fixture_max_slope_error": 0.0
+      },
+      {
+        "formant_semitones": -6,
+        "expected_ratio": 0.7071067811865476,
+        "fresh_actual_ratios": [
+          0.7071067690849304
+        ],
+        "fresh_fixture_max_slope_error": 0.0,
+        "settled_actual_ratios": [
+          0.7071067690849304
+        ],
+        "settled_max_ratio_error": 1.2101617152815436e-08,
+        "settled_fixture_max_slope_error": 0.0
+      },
+      {
+        "formant_semitones": 0,
+        "expected_ratio": 1.0,
+        "fresh_actual_ratios": [
+          1.0
+        ],
+        "fresh_fixture_max_slope_error": 0.0,
+        "settled_actual_ratios": [
+          1.0
+        ],
+        "settled_max_ratio_error": 0.0,
+        "settled_fixture_max_slope_error": 0.0
+      },
+      {
+        "formant_semitones": 6,
+        "expected_ratio": 1.4142135623730951,
+        "fresh_actual_ratios": [
+          1.4142135381698608
+        ],
+        "fresh_fixture_max_slope_error": 0.0,
+        "settled_actual_ratios": [
+          1.4142135381698608
+        ],
+        "settled_max_ratio_error": 2.4203234305630872e-08,
+        "settled_fixture_max_slope_error": 0.0
+      },
+      {
+        "formant_semitones": 12,
+        "expected_ratio": 2.0,
+        "fresh_actual_ratios": [
+          2.0
+        ],
+        "fresh_fixture_max_slope_error": 0.0,
+        "settled_actual_ratios": [
+          1.9999998807907104
+        ],
+        "settled_max_ratio_error": 1.1920928955078125e-07,
+        "settled_fixture_max_slope_error": 0.0
+      }
+    ],
+    "independently_reconstructed_instrumented_headers": 18,
+    "verified_binaries": [
+      {
+        "id": "T005",
+        "audit_root": "/private/tmp/voxshift-f500-agent085-native-v2",
+        "binary_sha256": "21a13ff0d8196cc62dc04c5567facd1c4ec45aa77d63704afd0269ada7e28c51",
+        "instrumented_header_reconstructed_exact": true
+      },
+      {
+        "id": "T006",
+        "audit_root": "/private/tmp/voxshift-f500-agent085-native-v2",
+        "binary_sha256": "5130bdbf7017677f33d8c0efe42026056a06176fd63eb7c8cf5deb9d582aba40",
+        "instrumented_header_reconstructed_exact": true
+      },
+      {
+        "id": "T011",
+        "audit_root": "/private/tmp/voxshift-f500-agent085-native-v2",
+        "binary_sha256": "eb7c8b31de6d3ecc83f1f6869e531b778215b2d20eb695fd8ca200ca9c821696",
+        "instrumented_header_reconstructed_exact": true
+      },
+      {
+        "id": "T012",
+        "audit_root": "/private/tmp/voxshift-f500-agent085-native-v2",
+        "binary_sha256": "0715b56ed4c2f54885580fd134afdc8bc2aa8c12ef922ba321085b0f900454ad",
+        "instrumented_header_reconstructed_exact": true
+      },
+      {
+        "id": "T037",
+        "audit_root": "/private/tmp/voxshift-f500-agent085-native-v2",
+        "binary_sha256": "decef9bfb7cf4c26d19a67cb2ebbff742ed901784f9d514115188cdf909a48d3",
+        "instrumented_header_reconstructed_exact": true
+      },
+      {
+        "id": "T038",
+        "audit_root": "/private/tmp/voxshift-f500-agent085-native-v2",
+        "binary_sha256": "53b32fe568c16df264163c979f320e5aeced9268f9cf791bd9bbfd19b2109339",
+        "instrumented_header_reconstructed_exact": true
+      },
+      {
+        "id": "T043",
+        "audit_root": "/private/tmp/voxshift-f500-agent085-native-v2",
+        "binary_sha256": "5fe2734f4bbcb9c9d09cb6c5d4c5e641a6a37cc2a5d7f0b77b8fbae83485e239",
+        "instrumented_header_reconstructed_exact": true
+      },
+      {
+        "id": "T044",
+        "audit_root": "/private/tmp/voxshift-f500-agent085-native-v2",
+        "binary_sha256": "c68c9996b5201a890d3aa494ba5c35665b8aff378a650ad473a2d464ab8cd109",
+        "instrumented_header_reconstructed_exact": true
+      },
+      {
+        "id": "T045",
+        "audit_root": "/private/tmp/voxshift-f500-agent085-native-v2",
+        "binary_sha256": "d3dd197f58883f582c5a94e41cc00475222df8eed53122c236ff38b98f587263",
+        "instrumented_header_reconstructed_exact": true
+      },
+      {
+        "id": "T046",
+        "audit_root": "/private/tmp/voxshift-f500-agent085-native-v2",
+        "binary_sha256": "d7c47b811391ec018a39dda24b089fbbaf2811849dfa645868eb67dc036f9a5c",
+        "instrumented_header_reconstructed_exact": true
+      },
+      {
+        "id": "T051",
+        "audit_root": "/private/tmp/voxshift-f500-agent085-native-v2",
+        "binary_sha256": "a62d866ca429ac34fb528528e68bbed288dbc27667294853be581b721b13f434",
+        "instrumented_header_reconstructed_exact": true
+      },
+      {
+        "id": "T052",
+        "audit_root": "/private/tmp/voxshift-f500-agent085-native-v2",
+        "binary_sha256": "946dd1ae62fd1e14ca79cfb87489aa33a2856fdcfe982fbffe56d1bf1f08f544",
+        "instrumented_header_reconstructed_exact": true
+      },
+      {
+        "id": "T077",
+        "audit_root": "/private/tmp/voxshift-f500-agent085-native-v2",
+        "binary_sha256": "5b1b27d477ca2ccfe3ff4900a262b2f07cdef4957a79099acddbe301224a6606",
+        "instrumented_header_reconstructed_exact": true
+      },
+      {
+        "id": "T078",
+        "audit_root": "/private/tmp/voxshift-f500-agent085-native-v2",
+        "binary_sha256": "2de36e89a616891d284b8eff692385974d5c802cb537a7fa04377dc534049fe7",
+        "instrumented_header_reconstructed_exact": true
+      },
+      {
+        "id": "T083",
+        "audit_root": "/private/tmp/voxshift-f500-agent085-native-v2",
+        "binary_sha256": "29d5f5a4cb3576a221cf82fb510d05725d3fbeec4317026341c9f4e21d8b7f32",
+        "instrumented_header_reconstructed_exact": true
+      },
+      {
+        "id": "T084",
+        "audit_root": "/private/tmp/voxshift-f500-agent085-native-v2",
+        "binary_sha256": "02379365de46b735817fdab25b9ede2d8d24e01aba68764e699f599df66d43f6",
+        "instrumented_header_reconstructed_exact": true
+      },
+      {
+        "id": "T005",
+        "audit_root": "/private/tmp/voxshift-f500-agent085-settled-v1",
+        "binary_sha256": "f1f73053c06ed2e4784e2b8f03225a5b2908adabdfc8f752a2bb3ba058fa4ffe",
+        "instrumented_header_reconstructed_exact": true
+      },
+      {
+        "id": "T084",
+        "audit_root": "/private/tmp/voxshift-f500-agent085-settled-v1",
+        "binary_sha256": "dc4f6c0d19a1ecd77697cb456b62a714cb8a48e9a98f90f3608f55b87b4d8bea",
+        "instrumented_header_reconstructed_exact": true
+      }
+    ],
+    "ring_rate_rows": [
+      {
+        "sample_rate": 8000,
+        "cases": 16,
+        "maximum_analysis_count": 303.0,
+        "maximum_synthesis_count": 575.0,
+        "analysis_capacity": 512,
+        "synthesis_capacity": 1024,
+        "analysis_analytic_bound": 305,
+        "synthesis_analytic_bound": 577,
+        "grain_calls": 1448028.0,
+        "source_bound_false_channel_ticks": 0.0
+      },
+      {
+        "sample_rate": 48000,
+        "cases": 16,
+        "maximum_analysis_count": 89.0,
+        "maximum_synthesis_count": 148.0,
+        "analysis_capacity": 512,
+        "synthesis_capacity": 1024,
+        "analysis_analytic_bound": 91,
+        "synthesis_analytic_bound": 150,
+        "grain_calls": 8636998.0,
+        "source_bound_false_channel_ticks": 0.0
+      },
+      {
+        "sample_rate": 192000,
+        "cases": 16,
+        "maximum_analysis_count": 57.0,
+        "maximum_synthesis_count": 83.0,
+        "analysis_capacity": 512,
+        "synthesis_capacity": 1024,
+        "analysis_analytic_bound": 59,
+        "synthesis_analytic_bound": 85,
+        "grain_calls": 0.0,
+        "source_bound_false_channel_ticks": 41472000.0
+      }
+    ],
+    "excluded_counters": {
+      "phase_bad_accepted": "Declared but never incremented; zero supplies no native evidence",
+      "read_bad_accepted": "Declared but never incremented; zero supplies no native evidence"
+    },
+    "meaningful_bad_counter_totals": {
+      "reseed_bad": 0.0,
+      "innovation_bad": 0.0,
+      "analysis_overwrite_live": 0.0,
+      "synthesis_overwrite_live": 0.0,
+      "mark_future": 0.0,
+      "period_bad": 0.0,
+      "anchor_bad": 0.0,
+      "unity_bad": 0.0,
+      "phase_range_bad": 0.0,
+      "clock_bad": 0.0
+    },
+    "unsupported_grain_calls_supplement": {
+      "total": 1100482.0,
+      "min_per_case": 6628.0,
+      "max_per_case": 131760.0,
+      "scope": "30 supplemental cases only; descriptive, no onset-quality threshold"
+    },
+    "baseline_plugin_and_manifest_bindings_independently_verified": 16,
+    "all140_meaningful_checks_pass": true,
+    "mapping_measurement_detail": "grainSample entry extrema record actual passed arguments. Per-read fixture F is reevaluated from current smoothed Formant; actual historySample q differences independently cross-check it. Fresh captures hold F fixed; settled captures retain trajectory extrema separately from the isolated two-tick q slope."
+  },
+  "source_review": {
+    "formant_law": "F=2^(clamp(smoothed Formant,-12,+12)/12)",
+    "pitch_law": "P=2^(clamp(smoothed Pitch,-12,+12)/12)",
+    "analysis_increment": "f/sr",
+    "synthesis_increment": "P*f/sr",
+    "source_cursor": "t=n-2048, one sample per tick",
+    "grain_source_argument": "q=a+F*(t-s)+(F-1)*Ta+8.75*min(1,abs(smoothed Formant))",
+    "source_period_snapshot_separate_from_pitch": true,
+    "no_pitch_factor_in_formant_ratio": true,
+    "causal_cubic_guard_preserved": true,
+    "analysis_phase_stencil_guard_preserved": true,
+    "added_state_reset_clear_source_reviewed": true
+  },
+  "control_replay_gate": {
+    "ready_for_exact210_source_controls": true,
+    "required_controls": [
+      "S003-control",
+      "B088-control"
+    ],
+    "required_all210_candidate_arrays_byte_equal": true
+  },
+  "broad_grid_gate": {
+    "ready": false,
+    "remaining": [
+      "Root complete development source/runtime/build seal",
+      "Agent088 actual dirty-state reset/replay passes",
+      "Both exact210-case S003/B088 source controls pass"
+    ],
+    "known_dsp_defects": []
+  },
+  "limitations": [
+    "Review rechecked source, binary, report, manifest and readback identities; no audio was generated or reread. Successful native preflight audio has been disposed, so F0/envelope measurements cannot be independently recomputed from this evidence.",
+    "The native F0 estimator selects the largest FFT peak only inside the expected frequency +/-2%; tiny reported cent error is a conditional frequency-bin result, not an unrestricted global F0, octave-confusion, or perceptual-quality guarantee.",
+    "The synthetic envelope check selects a peak inside +/-30% of the expected center and permits one output harmonic spacing plus 5% of the expected center; 288 passes establish only that predeclared coarse diagnostic.",
+    "Mapping fixtures deliberately inject a stable source grain for two ticks. They directly validate the compiled local ratio and q slope; ordinary audio activation is checked separately in sixteen live Pitch-only cases and the native144-case audio matrix.",
+    "After settled automation, +12 produces 1.9999998807907104 due to existing float smoothing, within predeclared1e-6; fresh-reset +12 is exactly2.0. -12 and0 are exactly.5 and1.0 in both mapping families. No global bit-exact settled2.0 claim.",
+    "phase_bad_accepted and read_bad_accepted never increment and are excluded. Reviewed source guards and actual request eligibility classification remain; there is no independent post-guard accepted-read trace.",
+    "192kHz rows have zero grainSample calls because the declared conservative source bound disables grains. State/ring checks there do not establish full-range TD-PSOLA audio. Fidelity scope remains48kHz.",
+    "F>2P creates declared triangle-support holes, notably Pitch-12/Formant+12. Supplemental unsupported-grain-call counts are descriptive and include acquisition/release; no onset, tail or artifact acceptance follows.",
+    "The existing cases start with a fresh reset and verify first seed; they do not perform an in-process dirty-state reset/replay. Agent088 is assigned that distinct remaining pre-grid evidence gate.",
+    "No reference plugin/audio, reserved inputs/identities/outputs, protected binary implementation, licensing mechanism, install or merge was accessed. No sonic identity, listening, hardware or release verdict."
+  ],
+  "renders_or_builds_by_reviewer": 0,
+  "private_f500_access": false,
+  "implementation_files_changed": false,
+  "review_finalization": {
+    "utc": "2026-12-21T08:04:26.081027+00:00",
+    "reason": "Agent085 final retained report completed after initial review serialization, adding meaningful_checks exclusions, mapping measurement detail, and baseline binary/manifest bindings. Rebound final report and independently checked those additions. Same140 source/capture rows; no build or render.",
+    "initial_review": {
+      "path": "/private/tmp/voxshift-f500-agent087-initial-review/agent087-preflight-review.json",
+      "sha256": "e7d0b46d61161bac19bb6f3f03769aa695e21ea2a0c387f33cb940792b6c197c"
+    },
+    "initial_summary": {
+      "path": "/private/tmp/voxshift-f500-agent087-initial-review/agent087-preflight-review.md",
+      "sha256": "8093d318566b369a0be263244bd3d3ca6978392d840667003bb54c0333c70eaa"
+    }
+  }
+}

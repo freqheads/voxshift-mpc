@@ -1,0 +1,231 @@
+{
+  "schema": "voxshift-f500-agent100-final-audit-v1",
+  "agent": 100,
+  "created_utc": "2026-12-21T12:29:00.039423+00:00",
+  "status": "complete_research_evidence_review_with_explicit_qualification_failures",
+  "audit_source_and_claim_integrity_pass": true,
+  "ready_for_staged_research_review": true,
+  "release_or_hardware_qualification": false,
+  "scope": "Completed original F500 research payload. Subsequent separately declared signal-content verification requested by the user is outside this snapshot.",
+  "source_integrity": {
+    "final_seal_sha256": "a9a2f473541627b2ae20ce91abf1acd9a41d72be2fd9fa67c95e86b3b7ddcbe1",
+    "sealed_records_independently_rehashed": 6656,
+    "prepared_execution_records_independently_rehashed": 5058,
+    "sealed_checkout_files_equal_staged_bytes": 132,
+    "archived_finalist_source_files_equal_actual_sealed_built_sources": 12,
+    "finalist_count": 3,
+    "new_builds_captures_host_loads_or_audio_reads_by_this_agent": 0,
+    "reference_audit_scope": "Normal bundle identity hashing only; no protected-code inspection.",
+    "full_local_integrity_report_sha256": "847224f28cc118a811552534c796c4f720e2dd05bbeb98af1b99d7ee01315a8b"
+  },
+  "claims": {
+    "ratio_formula": "F=2^(Formant/12)",
+    "formant_endpoints": {
+      "minus12": 0.5,
+      "zero": 1.0,
+      "plus12": 2.0
+    },
+    "implementation_scope": "Actual compiled experimental TD-PSOLA on voiced Transpose/Link-off path; separate analysis/synthesis clocks and one-sample-per-sample source cursor. Other paths/fallback remain scoped.",
+    "fresh_reference_qualification": [
+      {
+        "id": "T045",
+        "qualifies": false,
+        "B088": {
+          "component_means_db": {
+            "residual_rms_dbfs": -1.0693142540541496,
+            "spectral_magnitude_rmse_db": 0.1540699240006916
+          },
+          "component_medians_db": {
+            "residual_rms_dbfs": -1.2677177814402043,
+            "spectral_magnitude_rmse_db": 0.08668218707816022
+          },
+          "mixed_mean_db": -0.457622165026729,
+          "worst_component_regression_db": {
+            "residual_rms_dbfs": 2.1300210658993954,
+            "spectral_magnitude_rmse_db": 2.8424153243017924
+          },
+          "individual_guard_breaches": 9
+        }
+      },
+      {
+        "id": "T040",
+        "qualifies": false,
+        "B088": {
+          "component_means_db": {
+            "residual_rms_dbfs": -0.8071866663633993,
+            "spectral_magnitude_rmse_db": 0.27931941637876234
+          },
+          "component_medians_db": {
+            "residual_rms_dbfs": -0.7305061011508549,
+            "spectral_magnitude_rmse_db": 0.2112132615647755
+          },
+          "mixed_mean_db": -0.2639336249923185,
+          "worst_component_regression_db": {
+            "residual_rms_dbfs": 2.473260071169303,
+            "spectral_magnitude_rmse_db": 2.163568117800449
+          },
+          "individual_guard_breaches": 9
+        }
+      },
+      {
+        "id": "T077",
+        "qualifies": false,
+        "B088": {
+          "component_means_db": {
+            "residual_rms_dbfs": -0.9688669706692014,
+            "spectral_magnitude_rmse_db": 0.1786770357499445
+          },
+          "component_medians_db": {
+            "residual_rms_dbfs": -0.9697421355734939,
+            "spectral_magnitude_rmse_db": 0.07633406242418594
+          },
+          "mixed_mean_db": -0.3950949674596284,
+          "worst_component_regression_db": {
+            "residual_rms_dbfs": 1.8795568806324852,
+            "spectral_magnitude_rmse_db": 2.8279327539693506
+          },
+          "individual_guard_breaches": 9
+        }
+      }
+    ],
+    "reference_policy_not_relaxed": true,
+    "reference_fidelity_is_distinct_from_functional_operation": true,
+    "failed_full_functional_property_conjunction_is_not_a_blanket_unusable_verdict": true,
+    "exact_own_observational_audio_comparison_is_not_bit_exactness_to_reference": true,
+    "development_configurations": 80,
+    "development_comparisons": 16800,
+    "phase_alternatives_all_worse_than_B088_MAE": 16,
+    "phase_per_contrast_regressions": 212,
+    "research_incumbent": "B088",
+    "production_default": "Released original outside this experiment; unchanged by this research patch."
+  },
+  "native_functional": {
+    "ordinary_capture_count": 228,
+    "observational_capture_count": 366,
+    "observational_static_byte_equivalence_rows": 225,
+    "named_rows_including_reused": 147,
+    "new_named_captures": 141,
+    "per_finalist_selected_pitch_pass": {
+      "passed": 72,
+      "total": 75
+    },
+    "per_finalist_envelope_pass": {
+      "passed": 32,
+      "total": 50
+    },
+    "selected_pitch_octave_interpretation": "Multiple YIN minima remain unresolved; selected-estimate failures do not independently prove physical octave error.",
+    "strict_ABI_invalid_and_malformed_gate_pass": false,
+    "strict_stereo_independence_pass": false,
+    "routing_state_and_unknown_ID_compatibility_pass": true,
+    "support_hole_corner": "Pitch -12/Formant +12: about 51.9\u201353.3 percent unsupported active grain calls, minimum overlap zero. Guarded zero-extension fraction is zero; no claim of full-output silence or memory fault.",
+    "high_rate_scope": "At 96 kHz two tested extreme settings/model have source guard false and zero actual grain calls despite voiced periods: fallback only.",
+    "all_requested_functional_properties_pass": false,
+    "clock_or_phase_observations_not_assigned_undeclared_tolerances": true
+  },
+  "retention_and_listening": {
+    "planned_all_raw_retention_satisfied": false,
+    "families_without_new_raw_audio": [
+      "neutral",
+      "ABI",
+      "reset",
+      "rates"
+    ],
+    "missing_historical_neutral_waveform_bounds": 3,
+    "historical_original_reset_baseline": {
+      "completed": 2,
+      "planned": 32
+    },
+    "retained_functional_audio_files_second_read": 1434,
+    "functional_result_artifacts": 7171,
+    "broad_development_audio": "Disposed after original independent readback; later scalar reconstruction is not an unavailable-audio rehash.",
+    "listening_trials_prepared": 144,
+    "listening_copies_verified": 432,
+    "listener_responses": 0,
+    "listening_or_sonic_identity_verdict": null,
+    "natural_scope": "Six song groups in four conservative collection groups with two linked pairs; six independent singers/sessions are not established."
+  },
+  "documentation_and_shared_API": {
+    "final_results_and_build_functional_companion_reviewed": true,
+    "compiled_generated_project_recipe_and_macros_documented": true,
+    "shared_yin_is_target_independent_DSP_Lab_API": true,
+    "yin_source_and_installed_test_counts": {
+      "source": 65,
+      "installed": 65
+    },
+    "local_shared_patch_unpublished_and_consumer_pin_unchanged": true,
+    "prepared_native_audit_executor": "Agent097 prepared methods and completed fresh/engineering audits. Root ran unchanged native audit/finalizer after agent097 was unavailable; disclosure reviewed.",
+    "misleading_broad_control_independence_wording_corrected_before_completion": true
+  },
+  "privacy_and_staging_snapshot_before_this_report": {
+    "staged_blobs_screened_both_repositories": 394,
+    "staged_bytes_screened": 175045058,
+    "identity_hash_basename_seed_key_pair_and_assignment_tokens_screened": 193,
+    "unresolved_private_token_hits": 0,
+    "historical_anonymous_basename_token_file_matches_adjudicated": 16,
+    "adjudication": "Two stricter screening attempts flagged only public numbered prepared basenames. Parsed JSON confines all 48 string occurrences to historical path fields, outside new private roots. Original identity/hash/seed/key restrictions remain unchanged.",
+    "privacy_scan_media_reads": false,
+    "private_manifest_and_key_metadata_read_for_screening_only": true,
+    "full_local_final_privacy_report_sha256": "85cdf47da7cac0c2cf6fc0b812a6108ed1c22aede80d32a98e6ccc80b58fd507",
+    "shared_DSP_Lab_no_audio_index_check_both_repositories_pass": true,
+    "whitespace": "Pass except exact immutable original failure-log line2 trailing-space exception documented by root-whitespace-check.json.",
+    "large_anonymous_native_audit_bytes": 83891372,
+    "large_evidence_size_note": "Above GitHub large-file warning size, below 100 MiB file limit; preserved unchanged. No push performed.",
+    "all_existing_delivery_changes_staged_at_snapshot": true
+  },
+  "agent_accounting": {
+    "registry_unique_launches": 100,
+    "completed_before_this_final_agent": 99,
+    "running_final_audit": 1,
+    "coordinator_maintained_spawn_receipts": 99,
+    "missing_raw_receipt_number": 86,
+    "receipt_limitation": "086 was inherited active and later registered from environment/messages. No fabricated raw spawn receipt and no independently signed spawn attestation is claimed.",
+    "root_native_audit_continuation_is_an_extra_launch": false
+  },
+  "terminal_public_reports_and_docs": [
+    {
+      "path": "evidence/formant-500/agent093-native-functional-results.json",
+      "sha256": "90969e52d0915a09cd847edd242bd733f9c5836ae572fa5e664704137f1cf66a"
+    },
+    {
+      "path": "evidence/formant-500/agent093-native-result-artifacts.json",
+      "sha256": "88c69011fac19f3b58f35c3c6982a137b7a5b6f35c04b1f0da00b2a55219140a"
+    },
+    {
+      "path": "evidence/formant-500/agent093-retention-deviation.json",
+      "sha256": "ebb2405561bd9a6d9fcf6caf5aa42f89a6d7e711fbafda4e1cef51a78213d55d"
+    },
+    {
+      "path": "evidence/formant-500/agent097-audit.json",
+      "sha256": "e9dbd3e674b313f00560a5a982c671ee0e46fbcfa414d2ff141e709cc664b371"
+    },
+    {
+      "path": "evidence/formant-500/agent097-audit.md",
+      "sha256": "bdfd765f703bd2b89942cf13acd9311c48d36439929df14ab0fa86e60138af89"
+    },
+    {
+      "path": "evidence/formant-500/root-independent-audit-continuation.json",
+      "sha256": "759a7fba86800b52fbfaa89cc4bd0506e642a2fda8588fe2fe14d569406d2418"
+    },
+    {
+      "path": "evidence/formant-500/agent098-report.json",
+      "sha256": "62fb0c29a12e8bddcf696a640f53083ffe340c74164bbc1c1404e5b4ffd93edf"
+    },
+    {
+      "path": "evidence/formant-500/agent099-report.json",
+      "sha256": "947185375ed9fc102d87f8dc0f2486b4e56322b10121806004353c78cecbc2cc"
+    },
+    {
+      "path": "evidence/formant-500/blind-listening-plan.json",
+      "sha256": "428816d72c0b35d7f239515549de5ca3af1f9811ce54d2f230594fb0d56bf0b3"
+    },
+    {
+      "path": "docs/FORMANT500_RESULTS.md",
+      "sha256": "67a17609a48baffe852e3ca1fac50e8015bf4b9675a3d527d672157583db5a5f"
+    },
+    {
+      "path": "docs/FORMANT500_FUNCTIONAL_API.md",
+      "sha256": "bd7cd1e3ee447d76b1f5593fabea8e3152ef4ad85812aa6d8d7121a2116e166d"
+    }
+  ],
+  "delivery": "User requested staged changes only in VoxShift and DSP Lab worktrees; no commit, publish, pin, push, merge or install."
+}
