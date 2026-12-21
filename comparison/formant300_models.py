@@ -201,7 +201,7 @@ def generate(*, output, frozen_project=None, color_path=wet.COLOR,
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', type=Path, required=True)
-    parser.add_argument('--frozen-project', type=Path, default=wet.ROOT/'plugins/VoxShift')
+    parser.add_argument('--frozen-project', type=Path, default=wet.FROZEN_PARENT)
     args = parser.parse_args()
     manifest = generate(output=args.output, frozen_project=args.frozen_project)
     print(json.dumps({'manifest': str(args.output/'candidates.json'),

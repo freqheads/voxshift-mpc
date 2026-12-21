@@ -73,6 +73,28 @@ def restore(dispatch,data):
 
 @unittest.skipUnless(CANDIDATE.exists(),'Build the native plugin first')
 class ConceptPluginTests(unittest.TestCase):
+    @unittest.skipUnless((ROOT/'plugins/VoxShift/skins/TUI.json').exists(),'Generate the skin first')
+    def test_skin_press_targets_write_native_modes_and_presets(self):
+        page=json.loads((ROOT/'plugins/VoxShift/skins/TUI.json').read_text())['pageData']
+        definitions={d['key']:d['value'] for d in page['componentDefinitions']['localComponentDefinitions']}
+        targets=[entry for entry in definitions['Concept surface']['componentsData']
+                 if ' hit ' in entry['componentData']['name']]
+        self.assertEqual(len(targets),17)
+        with loaded() as (effect,dispatch,events,cache):
+            for entry in targets:
+                name=entry['componentData']['name'];data=entry['componentData']['data']
+                parameter=int(entry['handle remapping']['map'][0]['value'].split()[-1])
+                if parameter==10:
+                    selected=int(name.split()[-1]);effect.contents.setParameter(effect,10,selected/6)
+                value=data['buttonId']/(data['numButtonsInGroup']-1)
+                effect.contents.setParameter(effect,parameter,value)
+                with self.subTest(target=name):
+                    self.assertAlmostEqual(effect.contents.getParameter(effect,parameter),value,places=6)
+                    if parameter==10:
+                        self.assertEqual(dispatch(3),data['buttonId'])
+                        for index,(physical,(low,high)) in enumerate(zip(PROGRAMS[data['buttonId']],RANGES)):
+                            self.assertAlmostEqual(effect.contents.getParameter(effect,index),(physical-low)/(high-low),places=6)
+
     def test_original_controls_and_preset_routes(self):
         with loaded() as (effect,d,events,cache):
             e=effect.contents
@@ -135,6 +157,39 @@ class ConceptPluginTests(unittest.TestCase):
 
 @unittest.skipUnless((ROOT/'plugins/VoxShift/skins/concept-layout.json').exists(),'Generate the skin first')
 class SkinAssetsTests(unittest.TestCase):
+    def test_mode_and_preset_press_targets_cover_faces_and_captions(self):
+        root=ROOT/'plugins/VoxShift/skins'
+        page=json.loads((root/'TUI.json').read_text())['pageData']
+        definitions={d['key']:d['value'] for d in page['componentDefinitions']['localComponentDefinitions']}
+        entries=definitions['Concept surface']['componentsData']
+        layout=json.loads((root/'concept-layout.json').read_text())
+
+        def target_at(x,y,selected=0):
+            # Firmware dispatches a press to the last visible component at it.
+            for entry in reversed(entries):
+                handles=entry['bounds'].get('additionalInvalidatingHandles',[])
+                if handles and handles!=[f'IndexedEnabling/{selected}/7/Data']:continue
+                left,top,width,height=map(int,entry['bounds']['bounds'].split())
+                if left<=x<left+width and top<=y<top+height:return entry
+            self.fail('No touch target')
+
+        for name,parameter,choices in [('transpose',4,3),('quantize',4,3),('robot',4,3),('previous',10,7),('next',10,7)]:
+            left,top,width,height=layout['buttons'][name]
+            points=[(left+1,top+1),(left+width-1,top+height-1),(left+width/2,top+height/2)]
+            for selected in range(7) if parameter==10 else [0]:
+                for point in points:
+                    with self.subTest(name=name,selected=selected,point=point):
+                        entry=target_at(*point,selected)
+                        data=entry['componentData']['data']
+                        target=(selected+(-1 if name=='previous' else 1))%7 if parameter==10 else ['transpose','quantize','robot'].index(name)
+                        self.assertEqual(entry['componentData']['type'],'Button')
+                        self.assertEqual(entry['bounds']['acceptsHWFocus'],'No')
+                        self.assertEqual(entry['handle remapping']['map'],[{'key':'Data','value':f'Parameter {parameter}'}])
+                        self.assertEqual((data['buttonId'],data['numButtonsInGroup']),(target,choices))
+                        self.assertEqual((data['onImage'],data['offImage']),('hit.png','hit.png'))
+        actions=definitions['readout-Preset']['actions']
+        self.assertIn({'version':1,'onAction':'Mouse Down','handler':'Show Overlay','handleName':'Data','additionalData':'preset menu'},actions)
+
     def test_animation_atlases_are_live_and_within_memory_budget(self):
         root=ROOT/'plugins/VoxShift/skins'
         layout=json.loads((root/'concept-layout.json').read_text())

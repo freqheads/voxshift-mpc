@@ -1,0 +1,25 @@
+{
+  "schema": "voxshift-p100-agent069-mix-cancellation-v1",
+  "status": "source_and_retained_scalar_audit_complete",
+  "hash_bindings": {
+    "plugins/VoxShift/src/VoiceEngine.h": "0360b2663e9927ced5c9b96cb18a91e69342c14c859cdbf4fb72e3eb40f20ad6",
+    "evidence/parameter-100/agent066-mix-baseline.json": "b68d823c60ff0bfb28ca918d4b2308b88416694930473bc35317c3abc2109e21",
+    "evidence/parameter-100/agent072-bypass-dry.json": "0d6953c78702f1e6c99157aa6aa859934a810939375657645e510785600850b2"
+  },
+  "baseline_report_sha256": "b22d94c7125c40e5c29a0c27cddacdbd9d55210e678f2d77b77b76c08b5ab4e3",
+  "source_findings": [
+    "VoiceEngine.h:274 neutral synthesis copies the input spectrum when smoothed shift and Formant are below 1e-5; dry is the N=2048 sample ring at :360. Settled neutral wet approximates the same delayed signal, subject to numerical/OLA startup effects.",
+    "At :367, Bypass off and unity Output give y=(1-m)d+m*w. Drive modifies wet before this sum. Fixed N latency aligns the nominal paths; it does not impose equal instantaneous phase after shifted spectral synthesis (:250-266)."
+  ],
+  "analytic_findings": [
+    "For a fixed unchanged window, RMS(y)^2=(1-m)^2*RMS(d)^2+m^2*RMS(w)^2+2*m*(1-m)*mean(d*w). The cross term can reduce level when overlapping components oppose phase; differing shifted frequencies can beat. Disjoint components do not cancel each other.",
+    "If neutral endpoints are identical d=w, y=d for every Mix value. The endpoint regression has rank 1, so separate dry/wet coefficients cannot be identified. That degeneracy does not establish a bad Mix law; near equality is ill-conditioned. This is an analytic limit, not a claimed measured rank-deficient row."
+  ],
+  "retained_evidence": {
+    "agent066": "Actual Mix rows are Pitch+7, not a neutral Mix sweep: H125/H250 at 0/10/25/50/75/90/100%; D001-D004 at 0/50/100%. All 312 global/channel fits are rank 2. Native maximum coefficient error 2.57e-8; reference 0.001572. This supports coefficient/readback correctness, not phase coherence or waveform fidelity.",
+    "impulse_peaks": "Native neutral/dry+7/wet+7: 2048/2048/2392 frames; reference: 2419/2417/2637. Wet-minus-dry is 344 versus 220. These peaks describe these impulses, not universal group delay; retain the original fixed-neutral comparison.",
+    "agent072": "Eight Bypass-on logical rows pass original +/-0.1dB body gain budget. Native max body deviation 3.66e-9dB and residual peak 5.97e-8; reference residual zero with bypass-context alignment. Neutral reference 2419 versus bypass 2417 explains the retained two-frame global-neutral residual; it is not evidence of native neutral Mix cancellation."
+  },
+  "decision": "Preserve linear Mix and fixed latency. Existing evidence supplies no neutral Mix cancellation failure or cancellation/listening acceptance gate.",
+  "limits": "No new PCM, capture, host, build or tests. No new neutral Mix sweep, dynamic automation, shared-partial phase measurement or listening verdict."
+}

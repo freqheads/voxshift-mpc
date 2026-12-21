@@ -17,6 +17,7 @@ SCRATCH=Path('/private/tmp/voxshift-f100-wet-v2')
 COLOR=ROOT/'evidence/formant-100/neutral-color-fit.json'
 FIT=ROOT/'evidence/formant-100/startup-fit.json'
 FIT_SOURCE=ROOT/'evidence/formant-100/fit_startup.py'
+FROZEN_PARENT=ROOT/'evidence/formant-100/sources/released-parent'
 
 def replace_checked(s,old,new):
     if s.count(old)!=1: raise ValueError('Expected unique frozen engine patch anchor: '+old[:90])
@@ -100,7 +101,9 @@ def generate(best_parent=None, *, output=SCRATCH, frozen_project=None, color_pat
     """Generate opt-in projects; explicit paths never alter frozen candidate math."""
     SCRATCH=Path(output)
     COLOR=Path(color_path);FIT=Path(fit_path);FIT_SOURCE=Path(fit_source)
-    source=Path(frozen_project) if frozen_project else ROOT/'plugins/VoxShift'
+    # Historical B086/B088 hashes must survive subsequent production fixes.
+    # SOURCE.json records the original parent revision and its file hashes.
+    source=Path(frozen_project) if frozen_project else FROZEN_PARENT
     SCRATCH.mkdir(parents=True,exist_ok=True)
     frozen=SCRATCH/'frozen-central'
     if not frozen.exists():
@@ -142,7 +145,7 @@ def generate(best_parent=None, *, output=SCRATCH, frozen_project=None, color_pat
 def main():
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--best-parent',type=int)
     parser.add_argument('--output',type=Path,required=True,help='output directory for generated projects')
-    parser.add_argument('--frozen-project',type=Path,default=ROOT/'plugins/VoxShift')
+    parser.add_argument('--frozen-project',type=Path,default=FROZEN_PARENT)
     parser.add_argument('--color-fit',type=Path,default=COLOR)
     parser.add_argument('--startup-fit',type=Path,default=FIT)
     parser.add_argument('--evaluate-b081',action='store_true');args=parser.parse_args()

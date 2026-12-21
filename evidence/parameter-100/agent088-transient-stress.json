@@ -1,0 +1,31 @@
+{
+ "schema": "p100-agent088-transient-stress-audit-v1",
+ "status": "complete_read_only_audit",
+ "evidence": {
+  "files": [
+   "agent034-report.json",
+   "agent049-voicing-scalars.json",
+   "agent053-robot-natural-scalars.json",
+   "agent027-summary.json",
+   "agent061-report.json",
+   "agent060-source-checks.json",
+   "production-full-matrix-descriptors.json",
+   "grain-full-matrix-descriptors.json",
+   "capture-catalog-final.json"
+  ],
+  "source_report_link_checks": 21,
+  "all_links_match": true,
+  "ordered_name_sha256_pairs_digest": "4d88b3241e7d516bbcf9020a40c74d8d1b983c5f1b1463f5d7a9aa7eafcf6331",
+  "hash_method": "SHA256 compact JSON [basename,sha256] pairs:034 analysis/publisher/capture;049 analysis/method;053 analysis/method/family;7 catalog reports;027/061 capture+analysis;060 template/generator;listed files."
+ },
+ "observed": [
+  "034:34 outputs retained. At amplitude .001 reference raw centroids59.66..79.68ms are startup/DC-confounded; odd centroids.0201...0220ms do not identify physical kernels. At .25/Drive100 odd centroid reference.43358ms vs native.005212ms remains different.",
+  "049:native raw preroll/full tail zero; off intervals retain residuals then zero suffixes. Reference raw preroll-48.45dBFS/full tail-79.44dBFS remains nonzero. Fixed native wholly-on voiced43/48 vs48/48 reference; first-voiced envelopes bound detector windows, not tracker reacquisition.",
+  "D002 retained:79/96 source windows below1e-6 RMS,14 no minimum,3 voiced. 053 Robot fixed families native20/384,reference8/384,joint2/384; only1 joint source-confirmed. Unresolved frames stay explicit.",
+  "r4 A=1 still has H65 peak1.245725 and Formant+12 startup1.119654 with10 above-unit samples/channel. r5 zero/prerolls pass, but RH65 peaks1.194 and up to2134 above-unit samples/channel persist; these are float headroom observations.",
+  "Fresh178-output matrices each preserve22 D002 logical rows. Grain D002/Formant-12 absolute-band error worsens2.346729dB despite shape improving.104703dB. Broad successful audio disposed after recorded checks; descriptors are not retained listening evidence."
+ ],
+ "source_derived_risk": "r5 selects delayed generation-tagged grains or aligned STFT directly; no edge crossfade. Immutable birth F/P, overlapping constant-amplitude grains and eligibility/generation changes can create discontinuity/headroom. Static pilots and natural descriptors do not measure causal birth-edge continuity.",
+ "action": "Keep grain path unpromoted pending an authorized raw-level burst/gap and D002 sequence across mode/Link/F eligibility edges; retain startup/full tails and failed/inconclusive cases at fixed2048 delay. Measure boundary steps/peaks separately from detector support; no gain/timing fit or new passing threshold.",
+ "limits": "No capture,PCM,private manifest,heldout,host,build,test,binary access or source/runtime changes. No listening/transient acceptance. Ledger1255 preserves failed pair; selected links verified, not entire archives."
+}

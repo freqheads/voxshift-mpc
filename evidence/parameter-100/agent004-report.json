@@ -1,0 +1,147 @@
+{
+  "schema": "voxshift-p100-agent004-harness-report-v1",
+  "agent_launch": 4,
+  "status": "tested_harness_and_frozen_plan_ready_for_root_authorization",
+  "created_utc": "2026-12-21T14:32:30.846490+00:00",
+  "objective": "Measure intended control behavior and close reference features; raw waveform identity is not an acceptance condition.",
+  "scope": {
+    "plugin_owned": [
+      "case matrix and control mappings",
+      "fixture profiles and feature equations",
+      "source/runtime/input bindings",
+      "retention and public export policy"
+    ],
+    "shared_dsp_lab": [
+      "signals and metrics primitives",
+      "normal native host transport",
+      "finite float32 WAV reading",
+      "capture archive validation",
+      "hashing and JSON",
+      "owned audio workspace"
+    ],
+    "dsp_lab_commit": "63643e8aa908042e96864ad5cbc1815e4a34211c",
+    "no_shared_runtime_fork": true
+  },
+  "final_sources": [
+    {
+      "path": "comparison/parameter100.py",
+      "sha256": "061a21f80f28ef07938f2e34220c2345bc18a4e4e96f042d19f3886317cd8645"
+    },
+    {
+      "path": "comparison/parameter100_features.py",
+      "sha256": "969d9b4bc098935ec2a469f82072301cfec03d158b3c71ec93f8f6c22d1d0f08"
+    },
+    {
+      "path": "comparison/candidate_host.py",
+      "sha256": "45c97c1aec5e026d9aa326969e0fc0f45a11430d4f7ee9cba248477f7d786690"
+    },
+    {
+      "path": "comparison/run.py",
+      "sha256": "ecafb107852730f51ac877f7d12b4439bb38778d10bd9d8a64ff5ee5e56ae152"
+    },
+    {
+      "path": "tests/test_parameter100.py",
+      "sha256": "da73162ec1884fa0f24903ea780b92071715f1769037bf45345895c1d03988ba"
+    },
+    {
+      "path": "docs/PARAMETER100_API.md",
+      "sha256": "83f5f3bd92a12c83e1fd57f18369e5bd67422065112962c77b18c4d77e521ee3"
+    }
+  ],
+  "verification": {
+    "focused_suite": {
+      "tests": 18,
+      "passed": 18,
+      "skipped": 0,
+      "seconds": 3.941,
+      "local_log_basename": "voxshift-p100-agent004-tests-final.log",
+      "log_sha256": "eccd9550dd1ecda4c3e4c166f1014197d1b26101d78f8a5e0fc98ba6286faa93"
+    },
+    "repository_suite": {
+      "tests": 121,
+      "passed": 113,
+      "skipped": 8,
+      "seconds": 19.004,
+      "local_log_basename": "voxshift-p100-agent004-full-tests-final.log",
+      "log_sha256": "12ca5e70572b283a7feae065fccc5e59fc3a315e56de001e611d272e182f9ead"
+    },
+    "skipped_scope": "3 optional actual-native plugin checks and 5 optional native research-model checks; required fresh-worktree artifacts are absent.",
+    "test_scope": "Ctypes host doubles execute actual optional order and observer paths. Synthetic/fake runners execute capture, provenance, retention, failure and privacy paths. No actual target plugin was loaded.",
+    "owned_text_whitespace": "pass",
+    "existing_host_git_diff_check": "pass",
+    "final_plan_source_records_rechecked": true
+  },
+  "local_plan": {
+    "full_plan_committed": false,
+    "sha256": "8e1f36793a78a7abd33cf4f00e5cc59407b7bf49ef15116d1a3231c5557faba1",
+    "protocol": {
+      "path": "evidence/parameter-100/protocol-v2.json",
+      "sha256": "95d86518bbdca850c1052a7377c7659c2483f7195097e2278c45fb65654fc956"
+    },
+    "baseline_build_record": {
+      "path": "evidence/parameter-100/baseline-build.json",
+      "sha256": "90fcb450793024ab0ad3a5ed5c4f9b992781d552c95a71c7f6b6acfe348cedda"
+    },
+    "runtime_record": {
+      "path": "evidence/parameter-100/runtime-attestation.json",
+      "sha256": "0087cafda995d939fc8a23b38d8216e7450f07dcbe330c029eb53c6db311c4a7"
+    },
+    "native_sonic_outputs": 173,
+    "reference_sonic_outputs": 155,
+    "impulse_and_silence_outputs": 10,
+    "owned_total_outputs": 338,
+    "auxiliary_outputs_owned_by_separate_driver": 22,
+    "planned_audio_bytes": 438571392,
+    "planned_audio_gib": 0.4084514379501343,
+    "private_primary_natural_sources": 4,
+    "all_primary_natural_sources_equal_input_status": true,
+    "minimum_free_reserve_gib": 1,
+    "persistent_new_capture_budget_gib": 3,
+    "shared_new_capture_storage_accounting": true,
+    "old_files_deleted": 0
+  },
+  "host_api": {
+    "legacy_default_setter_order_preserved": true,
+    "explicit_order": "Link off first; declared controls; Link last; full readback before audio",
+    "unavailable_coupled_state": "Complete requested/actual control and setter-trace manifest; no audio and no control restoration.",
+    "native_program": 0,
+    "reference_program": "Fresh default backend instance; seven exposed sonic controls explicit. No unavailable selector invented.",
+    "observer": "Optional imported-render callback after stop/suspend and before close; detached finite JSON; default None adds no calls; invalid results still close."
+  },
+  "measurement_policy": {
+    "raw_peak_rms_dc_and_startup_tail_retained": true,
+    "raw_and_fixed_neutral_delay_feature_views_separate": true,
+    "reference_archive_validated_before_enrichment_or_reuse": true,
+    "successful_outputs_reread_and_features_independently_recomputed": true,
+    "broad_success_metadata_persists_before_owned_workspace_cleanup": true,
+    "candidate_reference_recapture": false,
+    "natural_spectral_body_complete": true,
+    "natural_pitch_ambiguity_and_missing_coverage_retained": true,
+    "calibrated_shape_equations_unchanged": {
+      "path": "evidence/parameter-100/agent004-calibration-source-equivalence.json",
+      "sha256": "525d5a3def7bd6553167be4371a09749a363693e2777277c8456e0efbb4a4431"
+    },
+    "shape_diagnostic_no_uncalibrated_pass_flag": true,
+    "public_export": "Anonymous numeric whitelist; full input identities, paths, hashes, configs and audio remain local."
+  },
+  "execution_by_agent004": {
+    "actual_native_plugin_loads": 0,
+    "actual_reference_plugin_loads": 0,
+    "actual_audio_captures": 0,
+    "native_builds": 0,
+    "installs": 0,
+    "commits": 0,
+    "merges": 0,
+    "pushes": 0,
+    "plan_generation_only": true
+  },
+  "limits": [
+    "Host-double tests and input-side planning do not establish target audio behavior or sonic equivalence.",
+    "Shape offset profiling and mix endpoint least squares are labeled diagnostics; neither modifies stored audio.",
+    "The 22 preset/meter/state auxiliary outputs are not executed by this sonic driver.",
+    "Current shared transport exposes nonzero CalledProcessError.output, but not rejected zero-exit malformed stdout or in-process crash buffers. Only accessible bytes are preserved; preservation failures are explicit.",
+    "Hard process or machine termination can prevent Python cleanup and failure preservation.",
+    "Real capture requires the root coordinator to authorize this exact frozen plan and mode."
+  ],
+  "next_step": "Coordinator may authorize first baseline with this exact plan digest. No source change to a bound module is allowed without regenerating the plan."
+}

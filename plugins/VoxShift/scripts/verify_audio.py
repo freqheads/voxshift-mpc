@@ -71,7 +71,8 @@ for sr in (44100, 48000, 96000):
         ('up', dict(Pitch=12, Link='On'), 440),
         ('down', dict(Pitch=-12, Link='On'), 110),
         ('formant', dict(Formant=-5), 220),
-        ('robot', dict(Mode='Robot', Pitch=0, Link='On'), 523.2511306),
+        # Robot holds MIDI60 (middle C), then applies the Pitch offset.
+        ('robot', dict(Mode='Robot', Pitch=0, Link='On'), 261.6255653),
     ):
         y = render(f'{name}-{sr}', source, sr, **settings)
         freq = dominant(y, sr)

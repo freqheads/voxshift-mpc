@@ -1,0 +1,73 @@
+--- C010/LegacyEngine.h
++++ C010-r2/LegacyEngine.h
+@@ -59,7 +59,8 @@
+     int pos_=0,decimate_=0,clock_=0,decimation_=4;
+     float a_=0,b_=0,c_=0,coef_=0.5f,sr_=44100;
+     void analyse(){
+-        const int hi=std::min(250,int(sr_/(decimation_*65))),lo=std::max(2,int(sr_/(decimation_*1000)));
++        // Include the 65 Hz threshold crossing and its parabolic neighbour.
++        const int hi=std::min(250,int(std::ceil(sr_/(decimation_*65)))+1),lo=std::max(2,int(sr_/(decimation_*1000)));
+         float energy=0;
+         for(int j=0;j<256;++j){float v=ring_[(pos_+j)%512];energy+=v*v;}
+         if(energy<256*1.e-8f){voiced=false;return;}
+@@ -242,7 +243,8 @@
+         pitch_+=frameCoef_*(c.pitch-pitch_);
+         formant_+=frameCoef_*((c.formant+(c.link?pitch_:0))-formant_);
+         float shift=pitch_;
+-        if(tracker_.voiced&&c.mode){float note=69+12*std::log2(tracker_.hz/440);shift+=(c.mode==1?std::round(note):72)-note;}
++        // Robot holds MIDI 60 (middle C), then applies the Pitch offset.
++        if(tracker_.voiced&&c.mode){float note=69+12*std::log2(tracker_.hz/440);shift+=(c.mode==1?std::round(note):60)-note;}
+         float ratio=std::pow(2.f,bound(shift,-36,36)/12),fr=std::pow(2.f,bound(formant_,-24,24)/12);
+         int radius=std::max(4,std::min(60,int((tracker_.voiced?tracker_.hz:180)*N/sr_*0.7f)));
+         for(auto& s:ch_){
+--- C010/Parameter100Engine.h
++++ C010-r2/Parameter100Engine.h
+@@ -1,5 +1,5 @@
+ // Original VoxShift research DSP. SPDX-License-Identifier: MIT
+-// C010: localized source-centered pulse TD-PSOLA; opt-in native experiment only.
++// C010-r2: localized pulse law with an explicit tracker-estimate margin only.
+ #pragma once
+ #include "LegacyEngine.h"
+ #include <cstring>
+@@ -44,7 +44,8 @@
+ 
+ class Engine {
+     static constexpr int History=32768, GrainCapacity=1024, EpochCapacity=512;
+-    static constexpr double MinimumHz=65., MaximumHz=1000.;
++    // Accepted tracker estimates only; true-audio target evidence stays 65..1000 Hz.
++    static constexpr double MinimumHz=60., MaximumHz=1100.;
+     // Integer+fraction timestamps retain local precision after long uptimes.
+     struct Stamp { std::int64_t whole=0; double fraction=0; };
+     struct Epoch { Stamp at{}; double period=0; std::uint64_t generation=0; };
+@@ -64,7 +65,7 @@
+     std::array<std::array<std::uint64_t,History>,2> generations_{};
+     std::array<float,2> dcX_{},dcY_{};
+     std::int64_t clock_=0,previousSourceClock_=-1;
+-    double sr_=48000,S_=2*48000./65.,anchorAgeBound_=48000./65.+1;
++    double sr_=48000,S_=2*48000./60.,anchorAgeBound_=48000./60.+1;
+     int delay_=2048;
+     float coef_=0.01f,dcCoef_=0.999f,pitch_=0,formant_=0,drive_=0,mix_=1,gain_=1,bypass_=0;
+     bool validRate_=true;
+@@ -154,7 +155,7 @@
+         }
+         const double increment=hz/sr_,synthesisIncrement=P*increment;
+         s.analysisPhase+=increment;s.synthesisPhase+=synthesisIncrement;
+-        // For this declared domain each increment is <= .25 (8 kHz, 2 kHz).
++        // Accepted estimate domain: synthesis increment <= .275 (8 kHz, 2.2 kHz).
+         if(s.analysisPhase>=1){
+             s.analysisPhase-=1;++observation_.analysisCrossings[ch];
+             addEpoch(ch,crossing(clock_,s.analysisPhase,increment),sr_/hz);
+@@ -224,8 +225,11 @@
+         validRate_=std::isfinite(sr)&&sr>=8000&&sr<=192000;
+         sr_=validRate_?sr:48000.;
+         delay_=std::max(N,static_cast<int>(std::ceil(2048*sr_/48000.)));
+-        // S<=2*Tmax; |q-t|<=Tmax+(Tmax+1). D>S+1+4
+-        // schedules every future contributing center before source-time use.
++        // Estimate margin 60..1100 Hz: Tmax=sr/60, S<=2*Tmax,
++        // |q-t|<=2*Tmax+1. D>=2*Tmax+1+4 over 8..192 kHz;
++        // 32768 history covers D+2*Tmax+1+4 plus its inclusive oldest slot.
++        // Persistent-generation queue bounds use synthesis Hz<=2*1100;
++        // arbitrarily fast generation toggles retain the original capacity risk.
+         S_=2*sr_/MinimumHz;anchorAgeBound_=sr_/MinimumHz+1;
+         coef_=1-std::exp(-1/(.01f*static_cast<float>(sr_)));
+         dcCoef_=std::exp(-2*pi*10/static_cast<float>(sr_));

@@ -1,0 +1,232 @@
+{
+  "schema": "voxshift-agent023-c010-r2-six-pair-prospective-v1",
+  "status": "PROPOSED_ONLY_ROOT_AUTHORIZATION_REQUIRED_NO_EXECUTION",
+  "candidate_id": "C010",
+  "revision": "C010-r2",
+  "objective": "Native noninterference and corrected endpoint/grain eligibility smoke, plus an intended zero-support interval; own-source engineering only.",
+  "query_build": {
+    "path": "/private/tmp/voxshift-parameter-100/evidence/parameter-100/agent023-build.json",
+    "sha256": "2b91acd09acf0dcb1e4e7d8cba6444e6fc785100d24a1302e13d242362cd5cbf"
+  },
+  "exportoff_build": {
+    "path": "/private/tmp/voxshift-parameter-100/evidence/parameter-100/agent023-exportoff-build.json",
+    "sha256": "b6ebe4fdbe1728dad0c356ba45c5833bb85e12ac95176d5f5ec9acfad4b0ff21"
+  },
+  "abi": {
+    "path": "/private/tmp/voxshift-parameter-100/evidence/parameter-100/agent023-abi-layout.json",
+    "sha256": "7043def368f2630d50706a09d132ed750e32c3cce32d1a612a3a0be0982be361"
+  },
+  "source_verification": {
+    "path": "/private/tmp/voxshift-parameter-100/evidence/parameter-100/agent023-source-checks.json",
+    "sha256": "fc636c369f9a60ad61c5e6ce53b76be9f4324c76550ca8cd756aa59cbeccb6f4"
+  },
+  "geometry": {
+    "path": "/private/tmp/voxshift-parameter-100/evidence/parameter-100/agent023-geometry.json",
+    "sha256": "18b3cf85ab05a82c529ca16398e55d5e299d84f335a2ad2d52305346d6fe97bb"
+  },
+  "public_fixture_and_analysis_parent": {
+    "path": "/private/tmp/voxshift-parameter-100/evidence/parameter-100/agent010-prospective-plan.json",
+    "sha256": "dd791262edc95dc81ad12094b1bfd5a5848a7d9db8d785a17b10c89bd985004f"
+  },
+  "unchanged_input_policy": "Use exactly the parent public OBSH65/OBSH250/OBSH1000 known-harmonic-envelope preparations and retained input identities. No new recipe, gain, resampling, private input, normalization, or public PCM hash publication.",
+  "cases": [
+    {
+      "id": "H250-P-12-F+0",
+      "profile": "OBSH250",
+      "input_hz": 250,
+      "controls": {
+        "Output": 0,
+        "Pitch": -12,
+        "Formant": 0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "expected_P": 0.5,
+      "expected_F": 1.0,
+      "index": 0
+    },
+    {
+      "id": "H250-P+0-F+12",
+      "profile": "OBSH250",
+      "input_hz": 250,
+      "controls": {
+        "Output": 0,
+        "Pitch": 0,
+        "Formant": 12,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "expected_P": 1.0,
+      "expected_F": 2.0,
+      "index": 1
+    },
+    {
+      "id": "H250-P+0-F+0",
+      "profile": "OBSH250",
+      "input_hz": 250,
+      "controls": {
+        "Output": 0,
+        "Pitch": 0,
+        "Formant": 0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "expected_P": 1.0,
+      "expected_F": 1.0,
+      "index": 2
+    },
+    {
+      "id": "H65-P-12-F-12",
+      "profile": "OBSH65",
+      "input_hz": 65,
+      "controls": {
+        "Output": 0,
+        "Pitch": -12,
+        "Formant": -12,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "expected_P": 0.5,
+      "expected_F": 0.5,
+      "index": 3
+    },
+    {
+      "id": "H1000-P+0-F+0",
+      "profile": "OBSH1000",
+      "input_hz": 1000,
+      "controls": {
+        "Output": 0,
+        "Pitch": 0,
+        "Formant": 0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "expected_P": 1.0,
+      "expected_F": 1.0,
+      "index": 4
+    },
+    {
+      "id": "H250-P-12-F+12",
+      "profile": "OBSH250",
+      "input_hz": 250,
+      "controls": {
+        "Output": 0,
+        "Pitch": -12,
+        "Formant": 12,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "expected_P": 0.5,
+      "expected_F": 2.0,
+      "index": 5
+    }
+  ],
+  "sample_rate": 48000,
+  "block_size": 128,
+  "frames_per_output": 156000,
+  "preroll_frames": 12000,
+  "body_frames": 96000,
+  "tail_frames": 48000,
+  "source_feature_window_frames": [
+    36000,
+    96000
+  ],
+  "output_feature_window_frames": [
+    38048,
+    98048
+  ],
+  "delay_samples": 2048,
+  "delay_or_gain_fit": false,
+  "input_count": 3,
+  "planned_query_outputs": 6,
+  "planned_exportoff_outputs": 6,
+  "planned_audio_bytes_upper_including_three_inputs": 18720000,
+  "storage_root": "/private/tmp/voxshift-p100-runs",
+  "proposed_run_directory": "/private/tmp/voxshift-p100-runs/agent023-c010-r2-smoke-run001",
+  "storage_policy": {
+    "cumulative_limit_bytes": 3221225472,
+    "free_reserve_bytes": 1073741824,
+    "metadata_reserve_bytes": 1048576,
+    "retain_all_outputs_and_failures": true,
+    "delete_old_files": false
+  },
+  "processing": "Use unchanged existing candidate_host.render and ABI3 adapter. Fresh instance per output, existing double-open lifecycle/reset/program/control order and complete readbacks. Exportoff then query per case. Query suspended and live before close: size then 8-byte prefix then 800-byte snapshot. No added host or transport.",
+  "execution_order": "Indices 0..5 in listed order, each pair at most once. No automatic retry or overwrite. Stop immediately on any named engineering failure; preserve all partials. No additional cases or rates authorized by this proposal.",
+  "required_engineering_checks": [
+    "Both WAVs independently reread: finite float32 stereo, 156000 frames, same 48k rate and exact controls/readbacks.",
+    "Exportoff/query PCM exactly equal for every case; trust counters only after this passes.",
+    "Counter samples=sourceTicks=inputClock=156000; sourceClock=inputClock-2048; sourceTimeDiscontinuities=counterOverflowResets=invalidRateSamples=0.",
+    "Per channel: grainContributions>0, qualifiedSamples>0, finalizedGrains>0; qualified+fallback+safetyZero=156000. All-fallback is failure.",
+    "Per channel staleReads=futureReads=capacityFailures=anchorAgeFailures=supportBoundFailures=missingEpochBirths=safetyZeroSamples=lowWeightSamples=divisionGuards=lateFinalizations=0.",
+    "48k bounds: actual half-support<=1600+1e-7, anchor age<=801+1e-7, absolute read excursion<=1601+1e-7; no rate/geometry bound inherited from 65/1000.",
+    "Per channel observed pulse gain .25-1e-7<=minimum<=maximum<=4+1e-7; unused sentinels do not pass.",
+    "Index 5 specifically must have pulseZeroSamples>0 on each channel; zero support remains qualified with no divide, fill or fallback.",
+    "Runtime inventory and all build/source/provenance bindings verified before/after; all protected originals remain byte-identical; enforce storage limit/free reserve before every output."
+  ],
+  "raw_diagnostics": "Retain all period candidates and primitive-family witnesses, raw peak/RMS/DC/headroom/clipping counts, known-grid envelope fit with its explicit descriptive level nuisance parameter, off-grid/high-band energy, pulse/fallback counts and every failure. Expected pitch cannot select the observed family. Compare three H250 outputs with retained C010 pilots separately without pooling evidence; report any byte/numeric difference.",
+  "limits": [
+    "48k six-pair smoke only; no continuous 65..1000 true-audio frequency detection claim.",
+    "60..1100 is an accepted internal estimate margin, not a source-frequency claim.",
+    "8..192k source geometry proof is separate from native audio/rate evidence.",
+    "1024-grain capacity proof covers persistent generations; arbitrary rapid generation toggles remain unqualified.",
+    "No perceptual/reference/listening/hardware/antialias or resource acceptance follows."
+  ],
+  "forbidden_accesses": [
+    "reference plugins or outputs",
+    "natural or held-out inputs/manifests",
+    "production edits",
+    "DSP Lab or host/runtime changes",
+    "new vendors",
+    "installs/commits",
+    "public PCM hashes"
+  ],
+  "source_records": [
+    {
+      "path": "/private/tmp/voxshift-parameter-100/comparison/parameter100_grain_domain.py",
+      "sha256": "6fd88613d122f40b7ad53adce7cd9f41d3c5a5bb5775e8b7a81b412a2ea86fc5"
+    },
+    {
+      "path": "/private/tmp/voxshift-parameter-100/comparison/native_templates/Parameter100QualifiedPulseEngine.h",
+      "sha256": "9f5260c8b3daf1a3cfc7a6027f4d5acc344fff844b911ecc268d364ebbf8846c"
+    },
+    {
+      "path": "/private/tmp/voxshift-parameter-100/comparison/parameter100_pulse_observer.py",
+      "sha256": "d73c1032c1168b004fa977ea2b74eb0f561b91fcf45344913f5725651c85b105"
+    },
+    {
+      "path": "/private/tmp/voxshift-parameter-100/comparison/candidate_host.py",
+      "sha256": "45c97c1aec5e026d9aa326969e0fc0f45a11430d4f7ee9cba248477f7d786690"
+    },
+    {
+      "path": "/private/tmp/voxshift-parameter-100/comparison/parameter100_features.py",
+      "sha256": "969d9b4bc098935ec2a469f82072301cfec03d158b3c71ec93f8f6c22d1d0f08"
+    },
+    {
+      "path": "/private/tmp/voxshift-parameter-100/evidence/parameter-100/agent023_verify.py",
+      "sha256": "1824c13824dd64780c0ca67380d78ca3d2f1a3a2d6f4e181f033a92bc50a22c6"
+    }
+  ],
+  "execution_driver_status": "Not created or run. Root must approve this exact plan hash before a thin case-specific adapter may execute it.",
+  "host_loads": 0,
+  "audio_renders": 0,
+  "reference_accesses": 0,
+  "natural_or_heldout_accesses": 0
+}

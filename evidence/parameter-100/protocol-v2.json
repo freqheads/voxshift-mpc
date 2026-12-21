@@ -1,0 +1,1672 @@
+{
+  "schema": "voxshift-parameter100-adopted-protocol-v2",
+  "status": "adopted_before_first_signal_capture",
+  "created_utc": "2026-12-21T13:48:30.003818+00:00",
+  "base_commit": "a6bdc5ffb18e923c7a9c212cb7f3092525f8e3b9",
+  "dsp_lab_commit": "63643e8aa908042e96864ad5cbc1815e4a34211c",
+  "objective": "Intended signal behavior and close per-control reference features; no bit-exact/per-sample identity requirement, no sonic-equivalence claim without listening evidence.",
+  "sample_rate": 48000,
+  "block_size": 128,
+  "program": 0,
+  "preroll_seconds": 0.25,
+  "tail_seconds": 1.0,
+  "fresh_instance_each_physical_capture": true,
+  "defaults": {
+    "Output": 0,
+    "Pitch": 0,
+    "Formant": 0,
+    "Link": 0,
+    "Mode": 0,
+    "Drive": 0,
+    "Mix": 100,
+    "Bypass": 0
+  },
+  "audible_context": {
+    "Output": 0,
+    "Pitch": 7,
+    "Formant": -3,
+    "Link": 0,
+    "Mode": 0,
+    "Drive": 25,
+    "Mix": 60,
+    "Bypass": 0
+  },
+  "sonic_parameter_order": [
+    "Output",
+    "Pitch",
+    "Formant",
+    "Link",
+    "Mode",
+    "Drive",
+    "Mix",
+    "Bypass"
+  ],
+  "static_setting_order": [
+    "Link=0",
+    "Mode",
+    "Pitch",
+    "Formant",
+    "Drive",
+    "Mix",
+    "Output",
+    "Bypass",
+    "Link=requested",
+    "read_all"
+  ],
+  "readback_tolerances": {
+    "native_physical_absolute": 0.0001,
+    "native_normalized_absolute": 1e-06,
+    "reference_numeric_absolute": 0.05,
+    "bool_enum": "exact; record coupled changes instead of silently restoring them"
+  },
+  "reference_mapping": {
+    "Output": null,
+    "Pitch": "pitch_semitones",
+    "Formant": "formant_semitones",
+    "Link": "formantlink",
+    "Mode": [
+      "Transpose",
+      "Quantize",
+      "Robot"
+    ],
+    "Drive": "drive=VoxShift_Drive/10",
+    "Mix": "mix",
+    "Bypass": "bypass"
+  },
+  "auxiliary_parameters": [
+    {
+      "index": 8,
+      "name": "Output Meter L",
+      "purpose": "output telemetry",
+      "automatable": false
+    },
+    {
+      "index": 9,
+      "name": "Output Meter R",
+      "purpose": "output telemetry",
+      "automatable": false
+    },
+    {
+      "index": 10,
+      "name": "Preset",
+      "purpose": "seven-program selector/state binding",
+      "automatable": false
+    }
+  ],
+  "cases": [
+    {
+      "id": "pitch--12",
+      "family": "Pitch",
+      "varied_control": "Pitch",
+      "value": -12,
+      "controls": {
+        "Output": 0,
+        "Pitch": -12,
+        "Formant": 0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "profiles": [
+        "H125",
+        "H250"
+      ],
+      "natural_anchor": true
+    },
+    {
+      "id": "pitch--9",
+      "family": "Pitch",
+      "varied_control": "Pitch",
+      "value": -9,
+      "controls": {
+        "Output": 0,
+        "Pitch": -9,
+        "Formant": 0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "profiles": [
+        "H125",
+        "H250"
+      ],
+      "natural_anchor": false
+    },
+    {
+      "id": "pitch--6",
+      "family": "Pitch",
+      "varied_control": "Pitch",
+      "value": -6,
+      "controls": {
+        "Output": 0,
+        "Pitch": -6,
+        "Formant": 0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "profiles": [
+        "H125",
+        "H250"
+      ],
+      "natural_anchor": false
+    },
+    {
+      "id": "pitch--3",
+      "family": "Pitch",
+      "varied_control": "Pitch",
+      "value": -3,
+      "controls": {
+        "Output": 0,
+        "Pitch": -3,
+        "Formant": 0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "profiles": [
+        "H125",
+        "H250"
+      ],
+      "natural_anchor": false
+    },
+    {
+      "id": "pitch-+0",
+      "family": "Pitch",
+      "varied_control": "Pitch",
+      "value": 0,
+      "controls": {
+        "Output": 0,
+        "Pitch": 0,
+        "Formant": 0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "profiles": [
+        "H125",
+        "H250"
+      ],
+      "natural_anchor": false
+    },
+    {
+      "id": "pitch-+3",
+      "family": "Pitch",
+      "varied_control": "Pitch",
+      "value": 3,
+      "controls": {
+        "Output": 0,
+        "Pitch": 3,
+        "Formant": 0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "profiles": [
+        "H125",
+        "H250"
+      ],
+      "natural_anchor": false
+    },
+    {
+      "id": "pitch-+6",
+      "family": "Pitch",
+      "varied_control": "Pitch",
+      "value": 6,
+      "controls": {
+        "Output": 0,
+        "Pitch": 6,
+        "Formant": 0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "profiles": [
+        "H125",
+        "H250"
+      ],
+      "natural_anchor": false
+    },
+    {
+      "id": "pitch-+9",
+      "family": "Pitch",
+      "varied_control": "Pitch",
+      "value": 9,
+      "controls": {
+        "Output": 0,
+        "Pitch": 9,
+        "Formant": 0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "profiles": [
+        "H125",
+        "H250"
+      ],
+      "natural_anchor": false
+    },
+    {
+      "id": "pitch-+12",
+      "family": "Pitch",
+      "varied_control": "Pitch",
+      "value": 12,
+      "controls": {
+        "Output": 0,
+        "Pitch": 12,
+        "Formant": 0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "profiles": [
+        "H125",
+        "H250"
+      ],
+      "natural_anchor": true
+    },
+    {
+      "id": "formant--12",
+      "family": "Formant",
+      "varied_control": "Formant",
+      "value": -12,
+      "controls": {
+        "Output": 0,
+        "Pitch": 0,
+        "Formant": -12,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "profiles": [
+        "H125",
+        "H250"
+      ],
+      "natural_anchor": true
+    },
+    {
+      "id": "formant--9",
+      "family": "Formant",
+      "varied_control": "Formant",
+      "value": -9,
+      "controls": {
+        "Output": 0,
+        "Pitch": 0,
+        "Formant": -9,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "profiles": [
+        "H125",
+        "H250"
+      ],
+      "natural_anchor": false
+    },
+    {
+      "id": "formant--6",
+      "family": "Formant",
+      "varied_control": "Formant",
+      "value": -6,
+      "controls": {
+        "Output": 0,
+        "Pitch": 0,
+        "Formant": -6,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "profiles": [
+        "H125",
+        "H250"
+      ],
+      "natural_anchor": false
+    },
+    {
+      "id": "formant--3",
+      "family": "Formant",
+      "varied_control": "Formant",
+      "value": -3,
+      "controls": {
+        "Output": 0,
+        "Pitch": 0,
+        "Formant": -3,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "profiles": [
+        "H125",
+        "H250"
+      ],
+      "natural_anchor": false
+    },
+    {
+      "id": "formant-+0",
+      "family": "Formant",
+      "varied_control": "Formant",
+      "value": 0,
+      "controls": {
+        "Output": 0,
+        "Pitch": 0,
+        "Formant": 0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "profiles": [
+        "H125",
+        "H250"
+      ],
+      "natural_anchor": false
+    },
+    {
+      "id": "formant-+3",
+      "family": "Formant",
+      "varied_control": "Formant",
+      "value": 3,
+      "controls": {
+        "Output": 0,
+        "Pitch": 0,
+        "Formant": 3,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "profiles": [
+        "H125",
+        "H250"
+      ],
+      "natural_anchor": false
+    },
+    {
+      "id": "formant-+6",
+      "family": "Formant",
+      "varied_control": "Formant",
+      "value": 6,
+      "controls": {
+        "Output": 0,
+        "Pitch": 0,
+        "Formant": 6,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "profiles": [
+        "H125",
+        "H250"
+      ],
+      "natural_anchor": false
+    },
+    {
+      "id": "formant-+9",
+      "family": "Formant",
+      "varied_control": "Formant",
+      "value": 9,
+      "controls": {
+        "Output": 0,
+        "Pitch": 0,
+        "Formant": 9,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "profiles": [
+        "H125",
+        "H250"
+      ],
+      "natural_anchor": false
+    },
+    {
+      "id": "formant-+12",
+      "family": "Formant",
+      "varied_control": "Formant",
+      "value": 12,
+      "controls": {
+        "Output": 0,
+        "Pitch": 0,
+        "Formant": 12,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "profiles": [
+        "H125",
+        "H250"
+      ],
+      "natural_anchor": true
+    },
+    {
+      "id": "drive-0",
+      "family": "Drive",
+      "varied_control": "Drive",
+      "value": 0,
+      "controls": {
+        "Output": 0,
+        "Pitch": 0,
+        "Formant": 0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "profiles": [
+        "H125",
+        "D220"
+      ],
+      "natural_anchor": true
+    },
+    {
+      "id": "drive-5",
+      "family": "Drive",
+      "varied_control": "Drive",
+      "value": 5,
+      "controls": {
+        "Output": 0,
+        "Pitch": 0,
+        "Formant": 0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 5,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "profiles": [
+        "H125",
+        "D220"
+      ],
+      "natural_anchor": false
+    },
+    {
+      "id": "drive-10",
+      "family": "Drive",
+      "varied_control": "Drive",
+      "value": 10,
+      "controls": {
+        "Output": 0,
+        "Pitch": 0,
+        "Formant": 0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 10,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "profiles": [
+        "H125",
+        "D220"
+      ],
+      "natural_anchor": false
+    },
+    {
+      "id": "drive-25",
+      "family": "Drive",
+      "varied_control": "Drive",
+      "value": 25,
+      "controls": {
+        "Output": 0,
+        "Pitch": 0,
+        "Formant": 0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 25,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "profiles": [
+        "H125",
+        "D220"
+      ],
+      "natural_anchor": false
+    },
+    {
+      "id": "drive-50",
+      "family": "Drive",
+      "varied_control": "Drive",
+      "value": 50,
+      "controls": {
+        "Output": 0,
+        "Pitch": 0,
+        "Formant": 0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 50,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "profiles": [
+        "H125",
+        "D220"
+      ],
+      "natural_anchor": true
+    },
+    {
+      "id": "drive-75",
+      "family": "Drive",
+      "varied_control": "Drive",
+      "value": 75,
+      "controls": {
+        "Output": 0,
+        "Pitch": 0,
+        "Formant": 0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 75,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "profiles": [
+        "H125",
+        "D220"
+      ],
+      "natural_anchor": false
+    },
+    {
+      "id": "drive-100",
+      "family": "Drive",
+      "varied_control": "Drive",
+      "value": 100,
+      "controls": {
+        "Output": 0,
+        "Pitch": 0,
+        "Formant": 0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 100,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "profiles": [
+        "H125",
+        "D220"
+      ],
+      "natural_anchor": true
+    },
+    {
+      "id": "mix-0",
+      "family": "Mix",
+      "varied_control": "Mix",
+      "value": 0,
+      "controls": {
+        "Output": 0,
+        "Pitch": 7,
+        "Formant": 0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 0,
+        "Bypass": 0
+      },
+      "profiles": [
+        "H125",
+        "H250"
+      ],
+      "natural_anchor": true
+    },
+    {
+      "id": "mix-10",
+      "family": "Mix",
+      "varied_control": "Mix",
+      "value": 10,
+      "controls": {
+        "Output": 0,
+        "Pitch": 7,
+        "Formant": 0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 10,
+        "Bypass": 0
+      },
+      "profiles": [
+        "H125",
+        "H250"
+      ],
+      "natural_anchor": false
+    },
+    {
+      "id": "mix-25",
+      "family": "Mix",
+      "varied_control": "Mix",
+      "value": 25,
+      "controls": {
+        "Output": 0,
+        "Pitch": 7,
+        "Formant": 0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 25,
+        "Bypass": 0
+      },
+      "profiles": [
+        "H125",
+        "H250"
+      ],
+      "natural_anchor": false
+    },
+    {
+      "id": "mix-50",
+      "family": "Mix",
+      "varied_control": "Mix",
+      "value": 50,
+      "controls": {
+        "Output": 0,
+        "Pitch": 7,
+        "Formant": 0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 50,
+        "Bypass": 0
+      },
+      "profiles": [
+        "H125",
+        "H250"
+      ],
+      "natural_anchor": true
+    },
+    {
+      "id": "mix-75",
+      "family": "Mix",
+      "varied_control": "Mix",
+      "value": 75,
+      "controls": {
+        "Output": 0,
+        "Pitch": 7,
+        "Formant": 0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 75,
+        "Bypass": 0
+      },
+      "profiles": [
+        "H125",
+        "H250"
+      ],
+      "natural_anchor": false
+    },
+    {
+      "id": "mix-90",
+      "family": "Mix",
+      "varied_control": "Mix",
+      "value": 90,
+      "controls": {
+        "Output": 0,
+        "Pitch": 7,
+        "Formant": 0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 90,
+        "Bypass": 0
+      },
+      "profiles": [
+        "H125",
+        "H250"
+      ],
+      "natural_anchor": false
+    },
+    {
+      "id": "mix-100",
+      "family": "Mix",
+      "varied_control": "Mix",
+      "value": 100,
+      "controls": {
+        "Output": 0,
+        "Pitch": 7,
+        "Formant": 0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "profiles": [
+        "H125",
+        "H250"
+      ],
+      "natural_anchor": true
+    },
+    {
+      "id": "link-p-7-0",
+      "family": "Link",
+      "varied_control": "Link",
+      "value": 0,
+      "controls": {
+        "Output": 0,
+        "Pitch": -7,
+        "Formant": 0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "profiles": [
+        "H125",
+        "H250"
+      ],
+      "natural_anchor": true
+    },
+    {
+      "id": "link-p-7-1",
+      "family": "Link",
+      "varied_control": "Link",
+      "value": 1,
+      "controls": {
+        "Output": 0,
+        "Pitch": -7,
+        "Formant": 0,
+        "Link": 1,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "profiles": [
+        "H125",
+        "H250"
+      ],
+      "natural_anchor": true
+    },
+    {
+      "id": "link-p+0-0",
+      "family": "Link",
+      "varied_control": "Link",
+      "value": 0,
+      "controls": {
+        "Output": 0,
+        "Pitch": 0,
+        "Formant": 0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "profiles": [
+        "H125",
+        "H250"
+      ],
+      "natural_anchor": false
+    },
+    {
+      "id": "link-p+0-1",
+      "family": "Link",
+      "varied_control": "Link",
+      "value": 1,
+      "controls": {
+        "Output": 0,
+        "Pitch": 0,
+        "Formant": 0,
+        "Link": 1,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "profiles": [
+        "H125",
+        "H250"
+      ],
+      "natural_anchor": false
+    },
+    {
+      "id": "link-p+7-0",
+      "family": "Link",
+      "varied_control": "Link",
+      "value": 0,
+      "controls": {
+        "Output": 0,
+        "Pitch": 7,
+        "Formant": 0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "profiles": [
+        "H125",
+        "H250"
+      ],
+      "natural_anchor": true
+    },
+    {
+      "id": "link-p+7-1",
+      "family": "Link",
+      "varied_control": "Link",
+      "value": 1,
+      "controls": {
+        "Output": 0,
+        "Pitch": 7,
+        "Formant": 0,
+        "Link": 1,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "profiles": [
+        "H125",
+        "H250"
+      ],
+      "natural_anchor": true
+    },
+    {
+      "id": "mode-p+0-0",
+      "family": "Mode",
+      "varied_control": "Mode",
+      "value": 0,
+      "controls": {
+        "Output": 0,
+        "Pitch": 0,
+        "Formant": 0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "profiles": [
+        "H125",
+        "CSTEP"
+      ],
+      "natural_anchor": true
+    },
+    {
+      "id": "mode-p+0-1",
+      "family": "Mode",
+      "varied_control": "Mode",
+      "value": 1,
+      "controls": {
+        "Output": 0,
+        "Pitch": 0,
+        "Formant": 0,
+        "Link": 0,
+        "Mode": 1,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "profiles": [
+        "H125",
+        "CSTEP"
+      ],
+      "natural_anchor": true
+    },
+    {
+      "id": "mode-p+0-2",
+      "family": "Mode",
+      "varied_control": "Mode",
+      "value": 2,
+      "controls": {
+        "Output": 0,
+        "Pitch": 0,
+        "Formant": 0,
+        "Link": 0,
+        "Mode": 2,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "profiles": [
+        "H125",
+        "CSTEP"
+      ],
+      "natural_anchor": true
+    },
+    {
+      "id": "mode-p+7-0",
+      "family": "Mode",
+      "varied_control": "Mode",
+      "value": 0,
+      "controls": {
+        "Output": 0,
+        "Pitch": 7,
+        "Formant": 0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "profiles": [
+        "H125",
+        "CSTEP"
+      ],
+      "natural_anchor": false
+    },
+    {
+      "id": "mode-p+7-1",
+      "family": "Mode",
+      "varied_control": "Mode",
+      "value": 1,
+      "controls": {
+        "Output": 0,
+        "Pitch": 7,
+        "Formant": 0,
+        "Link": 0,
+        "Mode": 1,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "profiles": [
+        "H125",
+        "CSTEP"
+      ],
+      "natural_anchor": false
+    },
+    {
+      "id": "mode-p+7-2",
+      "family": "Mode",
+      "varied_control": "Mode",
+      "value": 2,
+      "controls": {
+        "Output": 0,
+        "Pitch": 7,
+        "Formant": 0,
+        "Link": 0,
+        "Mode": 2,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "profiles": [
+        "H125",
+        "CSTEP"
+      ],
+      "natural_anchor": false
+    },
+    {
+      "id": "bypass-neutral-0",
+      "family": "Bypass",
+      "varied_control": "Bypass",
+      "value": 0,
+      "controls": {
+        "Output": 0,
+        "Pitch": 0,
+        "Formant": 0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "profiles": [
+        "H125",
+        "BURST"
+      ],
+      "natural_anchor": false
+    },
+    {
+      "id": "bypass-neutral-1",
+      "family": "Bypass",
+      "varied_control": "Bypass",
+      "value": 1,
+      "controls": {
+        "Output": 0,
+        "Pitch": 0,
+        "Formant": 0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 1
+      },
+      "profiles": [
+        "H125",
+        "BURST"
+      ],
+      "natural_anchor": false
+    },
+    {
+      "id": "bypass-audible-0",
+      "family": "Bypass",
+      "varied_control": "Bypass",
+      "value": 0,
+      "controls": {
+        "Output": 0,
+        "Pitch": 7,
+        "Formant": -3,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 25,
+        "Mix": 60,
+        "Bypass": 0
+      },
+      "profiles": [
+        "H125",
+        "BURST"
+      ],
+      "natural_anchor": true
+    },
+    {
+      "id": "bypass-audible-1",
+      "family": "Bypass",
+      "varied_control": "Bypass",
+      "value": 1,
+      "controls": {
+        "Output": 0,
+        "Pitch": 7,
+        "Formant": -3,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 25,
+        "Mix": 60,
+        "Bypass": 1
+      },
+      "profiles": [
+        "H125",
+        "BURST"
+      ],
+      "natural_anchor": true
+    },
+    {
+      "id": "output--24",
+      "family": "Output",
+      "varied_control": "Output",
+      "value": -24,
+      "controls": {
+        "Output": -24,
+        "Pitch": 7,
+        "Formant": -3,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 25,
+        "Mix": 60,
+        "Bypass": 0
+      },
+      "profiles": [
+        "H125",
+        "H250"
+      ],
+      "natural_anchor": true
+    },
+    {
+      "id": "output--12",
+      "family": "Output",
+      "varied_control": "Output",
+      "value": -12,
+      "controls": {
+        "Output": -12,
+        "Pitch": 7,
+        "Formant": -3,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 25,
+        "Mix": 60,
+        "Bypass": 0
+      },
+      "profiles": [
+        "H125",
+        "H250"
+      ],
+      "natural_anchor": false
+    },
+    {
+      "id": "output--6",
+      "family": "Output",
+      "varied_control": "Output",
+      "value": -6,
+      "controls": {
+        "Output": -6,
+        "Pitch": 7,
+        "Formant": -3,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 25,
+        "Mix": 60,
+        "Bypass": 0
+      },
+      "profiles": [
+        "H125",
+        "H250"
+      ],
+      "natural_anchor": false
+    },
+    {
+      "id": "output-+0",
+      "family": "Output",
+      "varied_control": "Output",
+      "value": 0,
+      "controls": {
+        "Output": 0,
+        "Pitch": 7,
+        "Formant": -3,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 25,
+        "Mix": 60,
+        "Bypass": 0
+      },
+      "profiles": [
+        "H125",
+        "H250"
+      ],
+      "natural_anchor": true
+    },
+    {
+      "id": "output-+6",
+      "family": "Output",
+      "varied_control": "Output",
+      "value": 6,
+      "controls": {
+        "Output": 6,
+        "Pitch": 7,
+        "Formant": -3,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 25,
+        "Mix": 60,
+        "Bypass": 0
+      },
+      "profiles": [
+        "H125",
+        "H250"
+      ],
+      "natural_anchor": false
+    },
+    {
+      "id": "output-+12",
+      "family": "Output",
+      "varied_control": "Output",
+      "value": 12,
+      "controls": {
+        "Output": 12,
+        "Pitch": 7,
+        "Formant": -3,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 25,
+        "Mix": 60,
+        "Bypass": 0
+      },
+      "profiles": [
+        "H125",
+        "H250"
+      ],
+      "natural_anchor": true
+    }
+  ],
+  "natural_anchor_case_ids": [
+    "pitch--12",
+    "pitch-+12",
+    "formant--12",
+    "formant-+12",
+    "drive-0",
+    "drive-50",
+    "drive-100",
+    "mix-0",
+    "mix-50",
+    "mix-100",
+    "link-p-7-0",
+    "link-p-7-1",
+    "link-p+7-0",
+    "link-p+7-1",
+    "mode-p+0-0",
+    "mode-p+0-1",
+    "mode-p+0-2",
+    "bypass-audible-0",
+    "bypass-audible-1",
+    "output--24",
+    "output-+0",
+    "output-+12"
+  ],
+  "profiles": {
+    "H125": {
+      "kind": "known_harmonic_envelope",
+      "f0_hz": 125,
+      "body_seconds": 2.0,
+      "frames": 156000,
+      "body_rms_dbfs_before_fade": -18,
+      "edge_fade_seconds": 0.01
+    },
+    "H250": {
+      "kind": "known_harmonic_envelope",
+      "f0_hz": 250,
+      "body_seconds": 2.0,
+      "frames": 156000,
+      "body_rms_dbfs_before_fade": -18,
+      "edge_fade_seconds": 0.01
+    },
+    "D220": {
+      "kind": "phase_continuous_sine_level_ladder",
+      "f0_hz": 220,
+      "body_seconds": 3.0,
+      "frames": 204000,
+      "plateau_peak_dbfs": [
+        -30,
+        -18,
+        -6
+      ],
+      "plateau_seconds": 1.0,
+      "transition_seconds": 0.005
+    },
+    "CSTEP": {
+      "kind": "phase_continuous_harmonic_note_steps",
+      "midi_A440": [
+        56.65,
+        57.35,
+        57.45,
+        57.55,
+        60.2,
+        64.65
+      ],
+      "body_seconds": 3.0,
+      "frames": 204000,
+      "plateau_seconds": 0.5,
+      "body_rms_dbfs_before_fade": -18,
+      "edge_fade_seconds": 0.01
+    },
+    "BURST": {
+      "kind": "gated_H125",
+      "body_seconds": 2.0,
+      "frames": 156000,
+      "body_on_intervals_seconds": [
+        [
+          0,
+          0.4
+        ],
+        [
+          0.7,
+          1.1
+        ],
+        [
+          1.4,
+          1.8
+        ]
+      ],
+      "edge_fade_seconds": 0.005
+    },
+    "ZERO": {
+      "kind": "zero",
+      "body_seconds": 2.0,
+      "frames": 156000
+    },
+    "IMPULSE": {
+      "kind": "impulse",
+      "frames": 48000,
+      "impulse_frame": 12000,
+      "amplitudes": [
+        0.25,
+        -0.125
+      ]
+    },
+    "METER": {
+      "kind": "asymmetric_fixed_stereo",
+      "body_seconds": 1.0,
+      "frames": 108000,
+      "left_f0_hz": 125,
+      "right_f0_hz": 250,
+      "left_peak": 0.25,
+      "right_peak": 0.0625
+    },
+    "DEV-N01": {
+      "kind": "private_clean_monophonic_vocal",
+      "body_seconds": 2.0,
+      "frames": 156000,
+      "selection": "reservation owner",
+      "gain_normalization": "none",
+      "new_private_identity_in_public_plan": false
+    },
+    "DEV-N02": {
+      "kind": "private_clean_monophonic_vocal",
+      "body_seconds": 2.0,
+      "frames": 156000,
+      "selection": "reservation owner",
+      "gain_normalization": "none",
+      "new_private_identity_in_public_plan": false
+    }
+  },
+  "harmonic_profile": {
+    "envelope": "0.03*exp(-f/9000)+exp(-0.5*((f-800)/180)^2)+0.7*exp(-0.5*((f-1600)/240)^2)+0.5*exp(-0.5*((f-3200)/360)^2)",
+    "harmonic_indices": "1..floor(0.45*sample_rate/f0)",
+    "phases": "cosines; continuous integrated phase for CSTEP",
+    "gain": "one fixed gain from sum of squared harmonic magnitudes before edge fades; no output normalization"
+  },
+  "analysis": {
+    "H_source_time_frames": [
+      36000,
+      96000
+    ],
+    "D220_source_time_plateau_frames": [
+      [
+        40800,
+        60000
+      ],
+      [
+        88800,
+        108000
+      ],
+      [
+        136800,
+        156000
+      ]
+    ],
+    "CSTEP_source_time_plateau_frames": [
+      [
+        26400,
+        36000
+      ],
+      [
+        50400,
+        60000
+      ],
+      [
+        74400,
+        84000
+      ],
+      [
+        98400,
+        108000
+      ],
+      [
+        122400,
+        132000
+      ],
+      [
+        146400,
+        156000
+      ]
+    ],
+    "feature_window_conversion": "Add each processor neutral measured impulse delay once to source-time windows; no per-case fitted alignment. Preserve raw views.",
+    "natural_pitch_frames": 4096,
+    "natural_pitch_hop": 960,
+    "natural_pitch_source_body_frames": [
+      12000,
+      108000
+    ],
+    "yin": {
+      "fmin_hz": 30,
+      "fmax_hz": 2200,
+      "threshold": 0.15,
+      "rms_floor": 1e-06,
+      "selection_warning": "Keep all periods; first minimum is not a fundamental-family verdict."
+    },
+    "bands": {
+      "edges_hz": [
+        0.0,
+        31.25,
+        39.37253280921479,
+        49.60628287400623,
+        62.5,
+        78.74506561842958,
+        99.21256574801248,
+        125.0,
+        157.49013123685916,
+        198.42513149602493,
+        250.0,
+        314.9802624737183,
+        396.85026299204986,
+        500.0,
+        629.9605249474365,
+        793.7005259841,
+        1000.0,
+        1259.921049894873,
+        1587.4010519682,
+        2000.0,
+        2519.842099789746,
+        3174.8021039364,
+        4000.0,
+        5039.684199579492,
+        6349.6042078728,
+        8000.0,
+        10079.36839915899,
+        12699.208415745592,
+        16000.0,
+        24000.0
+      ],
+      "nperseg": 4096,
+      "noverlap": 3072,
+      "power_floor": 1e-20,
+      "shape_floor_dbfs": -100,
+      "active_absolute_floor_dbfs": -80,
+      "active_within_each_output_peak_db": 50,
+      "active_mask": "union of reference-active and candidate-active; preserve all raw bands",
+      "shape_band_indices": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28
+      ],
+      "shape_only": "subtract one mean candidate-minus-reference band dB offset over active union, retain offset and raw absolute errors"
+    },
+    "shape_fixture_fit": {
+      "shift_grid_st": [
+        -18,
+        18,
+        0.05
+      ],
+      "frequency_band_hz": [
+        200,
+        8000
+      ],
+      "method": "Compare measured harmonic dB levels to E(f/F) with one explicitly profiled common dB level offset; preserve full losses locally and raw absolute levels. Calibrate ideal grids before target/candidate capture.",
+      "unresolved": "Do not turn low confidence/sparse grids into a pass or physical-direction verdict."
+    },
+    "drive_harmonics": {
+      "fundamental_hz": 220,
+      "harmonics": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "comparison_harmonics": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "active_relative_floor_dbc": -40,
+      "active_absolute_floor_dbfs": -80,
+      "mask": "union; retain candidate-only excess/spurious energy"
+    },
+    "mix_law": "Unconstrained two-basis endpoint coefficient diagnostic in fixed steady window; record conditioning, coefficients and raw reconstruction residual. No fitted gain is applied to stored audio or generic comparison.",
+    "natural_feature_source_time_frames": [
+      12000,
+      108000
+    ]
+  },
+  "proposed_screening_budgets": {
+    "stationary_target_pitch_abs_cents": 20,
+    "cross_formant_pitch_spread_cents": 10,
+    "reference_pitch_median_abs_cents": 10,
+    "reference_pitch_p95_abs_cents": 35,
+    "resolvable_formant_shift_abs_st": 1,
+    "reference_shape_rms_db": 3,
+    "reference_rms_level_delta_db": 1.5,
+    "reference_prominent_harmonic_rms_delta_db": 3,
+    "mix_coefficient_delta": 0.03,
+    "mix_endpoint_model_residual_relative_db": -35,
+    "bypass_gain_delta_db": 0.1,
+    "output_gain_delta_db": 0.05,
+    "mode_settle_time_delta_ms": 50,
+    "silence_peak_linear": 1e-05,
+    "meter_normalized_error": 0.001,
+    "meter_write_audio_peak_delta": 1e-07,
+    "headroom": "descriptive floating peak/exceedance count, not a hard-clipping verdict"
+  },
+  "impulse_contexts": [
+    {
+      "id": "neutral",
+      "controls": {
+        "Output": 0,
+        "Pitch": 0,
+        "Formant": 0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      }
+    },
+    {
+      "id": "dry-p7",
+      "controls": {
+        "Output": 0,
+        "Pitch": 7,
+        "Formant": 0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 0,
+        "Bypass": 0
+      }
+    },
+    {
+      "id": "bypass-audible",
+      "controls": {
+        "Output": 0,
+        "Pitch": 7,
+        "Formant": -3,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 25,
+        "Mix": 60,
+        "Bypass": 1
+      }
+    },
+    {
+      "id": "wet-p7",
+      "controls": {
+        "Output": 0,
+        "Pitch": 7,
+        "Formant": 0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      }
+    }
+  ],
+  "auxiliary_capture_budget": {
+    "preset_selected": 7,
+    "manual_preset_equivalents": 7,
+    "meter_cases": 4,
+    "state_cases": 4,
+    "total_native": 22,
+    "retain_outputs": true
+  },
+  "counts": {
+    "tagged_states": 54,
+    "unique_control_vectors": 46,
+    "tagged_synthetic_rows": 108,
+    "distinct_native_synthetic": 97,
+    "tagged_natural_rows": 88,
+    "distinct_native_natural": 76,
+    "distinct_native_sonic": 173,
+    "distinct_reference_sonic": 155,
+    "impulse_plus_silence_per_processor": 5,
+    "auxiliary_native": 22,
+    "baseline_retained_outputs": 360
+  },
+  "retention": {
+    "baseline_and_finalists": "retain all raw audio/configs/manifests locally; verified aliases instead of copied reference WAVs",
+    "broad_development_disposable_only_after": "independent second WAV read/metric recomputation and finite/length/readback/file/input/output/reference identity checks, with compact permanent scalars/provenance",
+    "failure": "preserve entire partial owned workspace; no hidden retry or overwrite",
+    "persistent_new_budget_gib": 3,
+    "planned_target_gib": 2.5,
+    "stop_free_space_gib": 1,
+    "old_files_deletion": false,
+    "baseline_estimate_gib_upper": 0.65,
+    "metadata": "compact; full analyzer curves local only when specifically diagnostic"
+  },
+  "heldout": "Up to four distinct unused songs from one unused collection, per reservation owner/root update; not four independent singers or groups. Exact sources/binaries/runtime/adapters/rules freeze and independent attestation before heldout target access.",
+  "perceptual_claim": "Blind real-vocal sessions may be prepared; without participant responses no listening, sonic-identity or equivalence verdict.",
+  "proposal_markdown_sha256": "ae4ef026dced6aefc08ba9ebc76880bcb44c70ba50d65fd632cc8b53c533bc71",
+  "performed": {
+    "normal_reference_metadata_loads_by_root": 1,
+    "target_signal_captures": 0,
+    "candidate_signal_captures": 0,
+    "heldout_target_access": false
+  },
+  "adopted_utc": "2026-12-21T13:56:02.979906+00:00",
+  "source_proposal_sha256": "2996c2333c6fa2801dfb44f65e20173d6a7d576a64f396dd58298a2126ef426f",
+  "natural_primary_ids": [
+    "D001",
+    "D002",
+    "D003",
+    "D004"
+  ],
+  "input_only_amendment": {
+    "before_target_signal_captures": true,
+    "reason": "Independent input characterization found D002 mostly silent. Retain it unchanged and include ALL four already-selected development sources at equal input weight to improve vocal coverage without activity-based replacement. Natural feature windows span the full fixed two-second body. This is a prospective matrix amendment, not a result-driven exclusion.",
+    "development_target_measurements_before_amendment": 0,
+    "heldout_target_access": false
+  },
+  "heldout_scope": "Four directory-defined unused song groups within ONE unused collection; no established independent singers/sessions."
+}

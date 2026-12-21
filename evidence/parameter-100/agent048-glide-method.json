@@ -1,0 +1,22 @@
+{
+  "schema": "voxshift-p100-agent048-glide-method-v1",
+  "declared_before_QGLIDE_audio_interpretation": true,
+  "objective": "Describe actual Mode1 Pitch0 output plateaus, voicing/family coverage and native/reference differences for the retained QGLIDE, independently of nominal targets. This is numerical diagnostic evidence, with no fidelity or listening gate.",
+  "capture_report_sha256": "22a61914087b05dd5cb607eb69e16b2b4d7600904a71acc89a6062d56e451af2",
+  "plan_sha256": "7e7d9b0b45b50ba17e04c52ae5a2f3911faf140ae6adf8a42d73ff90fac8b0dd",
+  "prospective_protocol_sha256": "71ba32331f7380539035ae2546ef924f0363f8f839c09f3f0bf9a89cfd15c916",
+  "source": "QGLIDE: unchanged phase-continuous harmonic E, 400 notes held240 frames each at48kHz, MIDI55+5j/399 inclusive j0..399. Preserve original fixed input gain and fades.",
+  "windows": {"count": 96, "length_frames": 4096, "hop_frames": 960, "start_frame_equation": "12000+960*j, j=0..95", "end_exclusive": true, "center_frames": "start+2047.5"},
+  "views": {"source": 0, "raw_outputs": 0, "fixed_neutral_time_native": 2048, "fixed_neutral_time_reference": 2419},
+  "observer": "Use unchanged parameter100_features._pitch_observation (DSP Lab yin_f0 plus its existing Hann spectral observations) and unchanged parameter100_pitch_family.measure_pitch_family. All YIN candidates and every family grid are retained; no intended_frequency_hz is supplied. Retain full DSP Lab YIN curves locally and check their compact fields equal the core observation.",
+  "descriptive_metrics": [
+    "Count voicing/reason/family status and unresolved indices; preserve contiguous runs including unresolved frames.",
+    "Only independently adjudicated present fundamentals get MIDI69+12log2(f/440) and a descriptive nearest-integer label floor(MIDI+0.5). For each observed label report count, range and signed/absolute cents distribution to that label; no closeness threshold or stationary pass is created.",
+    "Compare native/reference cents only when both families resolve in matching windows. Retain missingness and descriptive label disagreements; no target substitutes for missing frequencies.",
+    "For every independently observed adjacent increasing label pair, retain last-lower and first-subsequent-upper indices, all intervening unresolved/reverting labels, and the envelope from the last-lower window start to the first-upper window stop. This is an observation envelope, not a physical switching-time estimate.",
+    "After all independent observations are fixed, attach a separate known-input witness containing each window's held-step MIDI range and all round(input) labels traversed. Compare descriptive labels and cents only, with mixed nominal-label windows explicitly marked and no20cent pass.",
+    "For the five known-input witness boundaries, report nearest-label source/output observation envelopes relative to the nominal boundary. These include the85.333ms observation window and20ms hop; internal tracker decisions and detector/algorithm latency cannot be separated or fitted. No narrower timing claim is permitted."
+  ],
+  "prohibited": "No new capture, host/build/install/framework/source/runtime change, delay/gain/polarity/frequency fit, window/hop optimization, normalization, family selection from targets, mixed-frame20cent screen, held-out access or sonic-equivalence verdict.",
+  "retention": "Compact scalar whitelist, method, reproduction script and Markdown under100KB; full curves and all family diagnostics remain local, bound by aggregate digests."
+}

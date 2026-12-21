@@ -1,0 +1,118 @@
+--- C010-r4-uncompensated/Parameter100Engine.h
++++ C010-r5-modes-link/Parameter100Engine.h
+@@ -1,5 +1,5 @@
+ // Original VoxShift research DSP. SPDX-License-Identifier: MIT
+-// C010-r2: localized pulse law with an explicit tracker-estimate margin only.
++// C010-r5: independent mode clocks and bounded Link; physical pulse amplitude A=1.
+ #pragma once
+ #include "LegacyEngine.h"
+ #include <cstring>
+@@ -46,6 +46,10 @@
+     static constexpr int History=32768, GrainCapacity=1024, EpochCapacity=512;
+     // Accepted tracker estimates only; true-audio target evidence stays 65..1000 Hz.
+     static constexpr double MinimumHz=60., MaximumHz=1100.;
++    static constexpr double QuantizeMargin=1.029302236643492;
++    static constexpr double RobotHz=261.6255653005986347; // A440 MIDI 60
++    static constexpr double MinimumQuantizeP=.5/QuantizeMargin,MaximumQuantizeP=2*QuantizeMargin;
++    static constexpr double MinimumRobotP=RobotHz*.5/MaximumHz,MaximumRobotP=RobotHz*2/MinimumHz;
+     // Integer+fraction timestamps retain local precision after long uptimes.
+     struct Stamp { std::int64_t whole=0; double fraction=0; };
+     struct Epoch { Stamp at{}; double period=0; std::uint64_t generation=0; };
+@@ -55,6 +59,7 @@
+         std::array<Grain,GrainCapacity> grains{};
+         int epochHead=0,epochCount=0,grainHead=0,grainCount=0;
+         double analysisPhase=0,synthesisPhase=0;
++        double quantInputHz=0,quantTargetHz=0;
+         std::uint64_t generation=0;
+         bool active=false;
+     };
+@@ -125,8 +130,8 @@
+         if(age< -1.e-9||age>anchorAgeBound_){++observation_.anchorAgeFailures[ch];return;}
+         if(s.grainCount==GrainCapacity){++observation_.capacityFailures[ch];return;}
+         // T/F is an immutable localized source window, never extended to
+-        // cover a synthesis gap. The fixed F/P gain preserves DC pulse area:
+-        // (F/P)*(T/F)/(T/P)=1. It does not equalize instantaneous weights or RMS.
++        // cover a synthesis gap. A=1 preserves physical per-pulse amplitude;
++        // coherent area, overlap peaks and output RMS may vary.
+         const double support=anchor->period/F,pulseGain=1.0;
+         if(!std::isfinite(support)||support<=0||support>S_+1.e-9||
+            !std::isfinite(pulseGain)||pulseGain<=0){
+@@ -140,6 +145,22 @@
+         observation_.maximumPulseGain[ch]=std::max(observation_.maximumPulseGain[ch],pulseGain);
+         s.grainHead=(s.grainHead+1)%GrainCapacity;++s.grainCount;
+         observation_.maximumGrains[ch]=std::max(observation_.maximumGrains[ch],static_cast<std::uint32_t>(s.grainCount));
++    }
++    double modePitchRatio(int ch,int mode,double hz,double nominalP){
++        if(mode==0)return nominalP;
++        auto& s=clocks_[ch];
++        if(mode==1){
++            // Tracker Hz is piecewise constant. Recompute only when its actual
++            // value changes, retaining the cache across mode/Link/voicing edges.
++            // ClockState{} clears both cache fields on the existing full reset.
++            if(s.quantInputHz!=hz){
++                const double midi=69.+12.*std::log2(hz/440.);
++                s.quantTargetHz=440.*std::pow(2.,(std::round(midi)-69.)/12.);
++                s.quantInputHz=hz;
++            }
++            return nominalP*s.quantTargetHz/hz;
++        }
++        return nominalP*RobotHz/hz;
+     }
+     void advanceClocks(int ch,bool active,double P,double F){
+         auto& s=clocks_[ch];
+@@ -155,7 +176,7 @@
+         }
+         const double increment=hz/sr_,synthesisIncrement=P*increment;
+         s.analysisPhase+=increment;s.synthesisPhase+=synthesisIncrement;
+-        // Accepted estimate domain: synthesis increment <= .275 (8 kHz, 2.2 kHz).
++        // All three modes: synthesis increment <= .283059 (8 kHz, 2264.465 Hz).
+         if(s.analysisPhase>=1){
+             s.analysisPhase-=1;++observation_.analysisCrossings[ch];
+             addEpoch(ch,crossing(clock_,s.analysisPhase,increment),sr_/hz);
+@@ -228,7 +249,7 @@
+         // Estimate margin 60..1100 Hz: Tmax=sr/60, S<=2*Tmax,
+         // |q-t|<=2*Tmax+1. D>=2*Tmax+1+4 over 8..192 kHz;
+         // 32768 history covers D+2*Tmax+1+4 plus its inclusive oldest slot.
+-        // Persistent-generation queue bounds use synthesis Hz<=2*1100;
++        // Persistent-generation queue bounds use synthesis Hz<=1100*2*2^(1/24);
+         // arbitrarily fast generation toggles retain the original capacity risk.
+         S_=2*sr_/MinimumHz;anchorAgeBound_=sr_/MinimumHz+1;
+         coef_=1-std::exp(-1/(.01f*static_cast<float>(sr_)));
+@@ -263,20 +284,31 @@
+         formant_+=coef_*((c.formant+(c.link?pitch_:0))-formant_);
+         drive_+=coef_*(c.drive-drive_);mix_+=coef_*(c.mix-mix_);gain_+=coef_*(c.gain-gain_);
+         bypass_+=coef_*((c.bypass?1.f:0.f)-bypass_);
+-        const double P=std::pow(2.,static_cast<double>(pitch_)/12.),F=std::pow(2.,static_cast<double>(formant_)/12.);
+-        observation_.latestP=P;observation_.latestF=F;
+-        // Link, Quantize, Robot and ratios outside [.5,2] remain original STFT.
+-        const bool supported=validRate_&&c.mode==0&&!c.link&&P>=.5-1.e-8&&P<=2+1.e-8&&F>=.5-1.e-8&&F<=2+1.e-8;
++        const double nominalP=std::pow(2.,static_cast<double>(pitch_)/12.),F=std::pow(2.,static_cast<double>(formant_)/12.);
++        // ABI3 latestP retains the nominal Pitch ratio; each channel's birth P
++        // includes its own accepted tracker Hz and selected mode law.
++        observation_.latestP=nominalP;observation_.latestF=F;
++        const bool modeSupported=c.mode>=0&&c.mode<=2;
++        // Link uses the existing smoothed nominal Pitch contribution to F.
++        // Combined effective F outside [.5,2] explicitly selects aligned STFT;
++        // it is never clamped. Qualified mode/Link changes do not reset clocks.
++        const bool supported=validRate_&&modeSupported&&nominalP>=.5&&nominalP<=2&&F>=.5&&F<=2;
+         if(!validRate_)++observation_.invalidRateSamples;
+         for(int ch=0;ch<2;++ch){
+             history_[ch][static_cast<std::size_t>(clock_)%History]=input[ch];
+             trackers_[ch].push(input[ch]);prune(ch,t);
+             const double hz=static_cast<double>(trackers_[ch].hz);
+             const bool frequencySupported=std::isfinite(hz)&&hz>=MinimumHz&&hz<=MaximumHz;
+-            const bool active=supported&&trackers_[ch].voiced&&frequencySupported;
++            const double P=frequencySupported&&modeSupported?modePitchRatio(ch,c.mode,hz,nominalP):nominalP;
++            const double minimumP=c.mode==1?MinimumQuantizeP:(c.mode==2?MinimumRobotP:.5);
++            const double maximumP=c.mode==1?MaximumQuantizeP:(c.mode==2?MaximumRobotP:2.);
++            // Only ratio arithmetic gets a roundoff guard; effective F has
++            // strict bounds. No nominal [.5,2] clamp is applied to mode P.
++            const bool ratioSupported=std::isfinite(P)&&P>=minimumP-1.e-12&&P<=maximumP+1.e-12;
++            const bool active=supported&&ratioSupported&&trackers_[ch].voiced&&frequencySupported;
+             advanceClocks(ch,active,P,F);
+             generations_[ch][static_cast<std::size_t>(clock_)%History]=active?clocks_[ch].generation:0;
+-            if(!supported||(trackers_[ch].voiced&&!frequencySupported))++observation_.unsupportedSamples[ch];
++            if(!supported||!ratioSupported||(trackers_[ch].voiced&&!frequencySupported))++observation_.unsupportedSamples[ch];
+             else if(!trackers_[ch].voiced)++observation_.unvoicedSamples[ch];
+             if(trackers_[ch].voiced&&!frequencySupported)++observation_.unsupportedFrequencySamples[ch];
+         }

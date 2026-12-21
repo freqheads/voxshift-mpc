@@ -1,0 +1,2060 @@
+{
+  "schema": "voxshift-p100-agent052-robot-pitch-law-v1",
+  "status": "actual_retained_family_ratio_analysis_no_new_render",
+  "analysis_source_sha256": "4cca16e829035515c766108afbc2373767d9930ebee1a7fb8c940d8d55c4bacb",
+  "bindings": {
+    "capture_report_sha256": "b42752b49b0ec2ffcd3a4b8f5d801d5cae309c75c365fa3153cc7c07d331b659",
+    "plan_sha256": "f2e18f5d33e155daf80f2d4e7a5b8d7ba9e8664f4178bb2f61344bb9b832579e",
+    "agent051_public_observations_sha256": "7e72451cb1b47ac956bf97ab2db7644d3e9e36e55975fef5db96dcaf8850fde9",
+    "all_alternatives_local_families_sha256": "6e16694c318e2c8ada6394cc3224997b97fdb39688261744bda285c63954713d",
+    "root_verified_original_artifacts": 391,
+    "native_binary_sha256": "adfe5b1fc3c09027dde6115e9957209a8436a7ab6889d1c50e01e6965fb8b1ec",
+    "captured_build_source_sha256_by_name": {
+      "VoiceEngine.h": "0360b2663e9927ced5c9b96cb18a91e69342c14c859cdbf4fb72e3eb40f20ad6",
+      "VoxShift.cpp": "158f1a3b104015ebe899172797d2fa5c63932ab788e75181f4a1d7bf1e22cfb5"
+    }
+  },
+  "method": "Divide already adjudicated upper/lower frequencies for the same processor/source/view. Expected ratio=2**((upperPitch-lowerPitch)/12); error=1200*log2(observedRatio/expectedRatio). Absolute target=440*2**((60+Pitch-69)/12). No fit, intercept correction, target-based family selection, new threshold, estimator, WAV read, host load or render.",
+  "checked_public_vs_full_family_observations": 60,
+  "source_relation": {
+    "physical_pitch_range_semitones": [
+      -12,
+      12
+    ],
+    "measured_pitch_values_semitones": [
+      -12,
+      0,
+      12
+    ],
+    "voiced_steady_shift": "Pitch + 60 - tracked_MIDI; clamped to [-36,+36] before 2**(shift/12)",
+    "conditional_unclamped_target": "MIDI 60 + Pitch when tracked frequency equals the source fundamental and smoothed Pitch has settled",
+    "unvoiced_shift": "Pitch",
+    "monotonicity_scope": "Source target increases with Pitch before saturation; clamp can produce plateaus. Actual monotonicity is observed only for resolved endpoint pairs at the three measured settings. Fractional settings and complete source invariance are unproved.",
+    "tracker_limits": "Approximately65..1000Hz, energy and0.15periodicity gates; subharmonic/ambiguous estimates possible. No tracker telemetry captured.",
+    "65hz_pitch_plus12_nominal_shift_semitones": 36.10790280595446,
+    "65hz_pitch_plus12_theoretical_clamped_hz": 520,
+    "65hz_pitch_plus12_theoretical_target_error_cents": -10.790280595445989,
+    "clamp_interpretation": "Theoretical conditional limit only; the actual65/+12 families remain unresolved for both processors and are not assigned520Hz."
+  },
+  "timing": {
+    "views": [
+      "raw",
+      "fixed_neutral_time"
+    ],
+    "source_time_frames": [
+      36000,
+      96000
+    ],
+    "fixed_neutral_delay_frames": {
+      "native": 2048,
+      "reference": 2419
+    },
+    "per_case_alignment_or_gain_fit": false
+  },
+  "readbacks": [
+    {
+      "processor": "native",
+      "steady_host_manifests_hash_checked": 15,
+      "states": [
+        {
+          "requested_semitones": -12,
+          "observed_physical_semitones": [
+            -12.0
+          ],
+          "count": 5
+        },
+        {
+          "requested_semitones": 0,
+          "observed_physical_semitones": [
+            0.0
+          ],
+          "count": 5
+        },
+        {
+          "requested_semitones": 12,
+          "observed_physical_semitones": [
+            12.0
+          ],
+          "count": 5
+        }
+      ],
+      "agent051_all_capture_readbacks_verified": 35,
+      "agent051_readback_aggregate_sha256": "821290d0270ad71c8738c12c98d62a37557411dbd2a5d8b0a20091e58052c3fe"
+    },
+    {
+      "processor": "reference",
+      "steady_host_manifests_hash_checked": 15,
+      "states": [
+        {
+          "requested_semitones": -12,
+          "observed_physical_semitones": [
+            -12.0
+          ],
+          "count": 5
+        },
+        {
+          "requested_semitones": 0,
+          "observed_physical_semitones": [
+            0.0
+          ],
+          "count": 5
+        },
+        {
+          "requested_semitones": 12,
+          "observed_physical_semitones": [
+            12.0
+          ],
+          "count": 5
+        }
+      ],
+      "agent051_all_capture_readbacks_verified": 35,
+      "agent051_readback_aggregate_sha256": "b095e1ad4b2ea7557f4d67331ef2f016b2d1a801fda9cddf868fae9b3eee93a3"
+    }
+  ],
+  "summaries": [
+    {
+      "processor": "native",
+      "view": "raw",
+      "resolved_pitch_states": 10,
+      "total_pitch_states": 15,
+      "unresolved_status_counts": {
+        "unresolved_multiple_primitive_families": 2,
+        "unresolved_insufficient_or_offgrid_evidence": 1,
+        "unresolved_missing_fundamental": 2
+      },
+      "complete_three_state_sources_hz": [
+        440,
+        880
+      ],
+      "resolved_observed_frequency_range_hz": [
+        130.67574128078718,
+        522.8646429779837
+      ],
+      "max_absolute_target_error_cents": 1.8265480478327407,
+      "pairwise_knob_law": [
+        {
+          "from_pitch": -12,
+          "to_pitch": 0,
+          "total_sources": 5,
+          "resolved": 4,
+          "unresolved": 1,
+          "strictly_increasing": 4,
+          "observed_ratio_range": [
+            1.9999712812863446,
+            2.0000213524698416
+          ],
+          "max_absolute_ratio_error_cents": 0.024859585947069465
+        },
+        {
+          "from_pitch": 0,
+          "to_pitch": 12,
+          "total_sources": 5,
+          "resolved": 2,
+          "unresolved": 3,
+          "strictly_increasing": 2,
+          "observed_ratio_range": [
+            2.0000510192947467,
+            2.00006476180452
+          ],
+          "max_absolute_ratio_error_cents": 0.05605801293237224
+        },
+        {
+          "from_pitch": -12,
+          "to_pitch": 12,
+          "total_sources": 5,
+          "resolved": 2,
+          "unresolved": 3,
+          "strictly_increasing": 2,
+          "observed_ratio_range": [
+            4.000044599696975,
+            4.000101955289153
+          ],
+          "max_absolute_ratio_error_cents": 0.044126554651281374
+        }
+      ]
+    },
+    {
+      "processor": "native",
+      "view": "fixed_neutral_time",
+      "resolved_pitch_states": 10,
+      "total_pitch_states": 15,
+      "unresolved_status_counts": {
+        "unresolved_multiple_primitive_families": 2,
+        "unresolved_insufficient_or_offgrid_evidence": 1,
+        "unresolved_missing_fundamental": 2
+      },
+      "complete_three_state_sources_hz": [
+        440,
+        880
+      ],
+      "resolved_observed_frequency_range_hz": [
+        130.67585664667368,
+        522.864591585756
+      ],
+      "max_absolute_target_error_cents": 1.8257931324878967,
+      "pairwise_knob_law": [
+        {
+          "from_pitch": -12,
+          "to_pitch": 0,
+          "total_sources": 5,
+          "resolved": 4,
+          "unresolved": 1,
+          "strictly_increasing": 4,
+          "observed_ratio_range": [
+            1.9999709747666172,
+            2.0000212315725867
+          ],
+          "max_absolute_ratio_error_cents": 0.02512491847177976
+        },
+        {
+          "from_pitch": 0,
+          "to_pitch": 12,
+          "total_sources": 5,
+          "resolved": 2,
+          "unresolved": 3,
+          "strictly_increasing": 2,
+          "observed_ratio_range": [
+            2.000051262013218,
+            2.000064971880263
+          ],
+          "max_absolute_ratio_error_cents": 0.056239852174306125
+        },
+        {
+          "from_pitch": -12,
+          "to_pitch": 12,
+          "total_sources": 5,
+          "resolved": 2,
+          "unresolved": 3,
+          "strictly_increasing": 2,
+          "observed_ratio_range": [
+            4.000044472071778,
+            4.000100588255249
+          ],
+          "max_absolute_ratio_error_cents": 0.0435349057204701
+        }
+      ]
+    },
+    {
+      "processor": "reference",
+      "view": "raw",
+      "resolved_pitch_states": 14,
+      "total_pitch_states": 15,
+      "unresolved_status_counts": {
+        "unresolved_no_voiced_periodicity": 1
+      },
+      "complete_three_state_sources_hz": [
+        110,
+        220,
+        440,
+        880
+      ],
+      "resolved_observed_frequency_range_hz": [
+        130.59807062237772,
+        523.919689519553
+      ],
+      "max_absolute_target_error_cents": 5.779670478503952,
+      "pairwise_knob_law": [
+        {
+          "from_pitch": -12,
+          "to_pitch": 0,
+          "total_sources": 5,
+          "resolved": 5,
+          "unresolved": 0,
+          "strictly_increasing": 5,
+          "observed_ratio_range": [
+            1.9999781660417135,
+            2.001058568287567
+          ],
+          "max_absolute_ratio_error_cents": 0.9160723214519835
+        },
+        {
+          "from_pitch": 0,
+          "to_pitch": 12,
+          "total_sources": 5,
+          "resolved": 4,
+          "unresolved": 1,
+          "strictly_increasing": 4,
+          "observed_ratio_range": [
+            1.990781831893703,
+            2.0046901914680126
+          ],
+          "max_absolute_ratio_error_cents": 7.997848817898047
+        },
+        {
+          "from_pitch": -12,
+          "to_pitch": 12,
+          "total_sources": 5,
+          "resolved": 4,
+          "unresolved": 1,
+          "strictly_increasing": 4,
+          "observed_ratio_range": [
+            3.98166622627147,
+            4.009336612614008
+          ],
+          "max_absolute_ratio_error_cents": 7.953253931895724
+        }
+      ]
+    },
+    {
+      "processor": "reference",
+      "view": "fixed_neutral_time",
+      "resolved_pitch_states": 14,
+      "total_pitch_states": 15,
+      "unresolved_status_counts": {
+        "unresolved_no_voiced_periodicity": 1
+      },
+      "complete_three_state_sources_hz": [
+        110,
+        220,
+        440,
+        880
+      ],
+      "resolved_observed_frequency_range_hz": [
+        130.59930717324798,
+        523.9198669834174
+      ],
+      "max_absolute_target_error_cents": 5.781535676491797,
+      "pairwise_knob_law": [
+        {
+          "from_pitch": -12,
+          "to_pitch": 0,
+          "total_sources": 5,
+          "resolved": 5,
+          "unresolved": 0,
+          "strictly_increasing": 5,
+          "observed_ratio_range": [
+            1.999972404780282,
+            2.001047443718442
+          ],
+          "max_absolute_ratio_error_cents": 0.9064477723807358
+        },
+        {
+          "from_pitch": 0,
+          "to_pitch": 12,
+          "total_sources": 5,
+          "resolved": 4,
+          "unresolved": 1,
+          "strictly_increasing": 4,
+          "observed_ratio_range": [
+            1.9907741926723974,
+            2.0046918789128614
+          ],
+          "max_absolute_ratio_error_cents": 8.00449209000117
+        },
+        {
+          "from_pitch": -12,
+          "to_pitch": 12,
+          "total_sources": 5,
+          "resolved": 4,
+          "unresolved": 1,
+          "strictly_increasing": 4,
+          "observed_ratio_range": [
+            3.9816608575083707,
+            4.009328437912858
+          ],
+          "max_absolute_ratio_error_cents": 7.955588279180799
+        }
+      ]
+    }
+  ],
+  "joint_native_reference": [
+    {
+      "view": "raw",
+      "jointly_resolved_states": 10,
+      "total_states": 15,
+      "max_absolute_native_minus_reference_cents": 2.313127872472888
+    },
+    {
+      "view": "fixed_neutral_time",
+      "jointly_resolved_states": 10,
+      "total_states": 15,
+      "max_absolute_native_minus_reference_cents": 2.3183414434244827
+    }
+  ],
+  "curves": [
+    {
+      "processor": "native",
+      "view": "raw",
+      "source_hz": 65,
+      "samples": [
+        {
+          "pitch_semitones": -12,
+          "expected_midi_A440": 48,
+          "expected_hz": 130.8127826502993,
+          "status": "unresolved_multiple_primitive_families",
+          "observed_hz": null,
+          "target_error_cents": null,
+          "original_20cent_screen": null,
+          "supported_family_alternatives_hz": [
+            130.81704622957724,
+            65.40745024372957
+          ]
+        },
+        {
+          "pitch_semitones": 0,
+          "expected_midi_A440": 60,
+          "expected_hz": 261.6255653005986,
+          "status": "unresolved_multiple_primitive_families",
+          "observed_hz": null,
+          "target_error_cents": null,
+          "original_20cent_screen": null,
+          "supported_family_alternatives_hz": [
+            130.8165323477207,
+            65.40787386740357,
+            37.37575729959029
+          ]
+        },
+        {
+          "pitch_semitones": 12,
+          "expected_midi_A440": 72,
+          "expected_hz": 523.2511306011972,
+          "status": "unresolved_insufficient_or_offgrid_evidence",
+          "observed_hz": null,
+          "target_error_cents": null,
+          "original_20cent_screen": null,
+          "supported_family_alternatives_hz": []
+        }
+      ],
+      "pairwise_knob_ratios": [
+        {
+          "from_pitch": -12,
+          "to_pitch": 0,
+          "expected_ratio": 2.0,
+          "observed_ratio": null,
+          "ratio_over_expected_minus_one": null,
+          "ratio_error_cents": null,
+          "strictly_increasing": null,
+          "endpoint_statuses": [
+            "unresolved_multiple_primitive_families",
+            "unresolved_multiple_primitive_families"
+          ]
+        },
+        {
+          "from_pitch": 0,
+          "to_pitch": 12,
+          "expected_ratio": 2.0,
+          "observed_ratio": null,
+          "ratio_over_expected_minus_one": null,
+          "ratio_error_cents": null,
+          "strictly_increasing": null,
+          "endpoint_statuses": [
+            "unresolved_multiple_primitive_families",
+            "unresolved_insufficient_or_offgrid_evidence"
+          ]
+        },
+        {
+          "from_pitch": -12,
+          "to_pitch": 12,
+          "expected_ratio": 4.0,
+          "observed_ratio": null,
+          "ratio_over_expected_minus_one": null,
+          "ratio_error_cents": null,
+          "strictly_increasing": null,
+          "endpoint_statuses": [
+            "unresolved_multiple_primitive_families",
+            "unresolved_insufficient_or_offgrid_evidence"
+          ]
+        }
+      ]
+    },
+    {
+      "processor": "native",
+      "view": "raw",
+      "source_hz": 110,
+      "samples": [
+        {
+          "pitch_semitones": -12,
+          "expected_midi_A440": 48,
+          "expected_hz": 130.8127826502993,
+          "status": "supported_present_fundamental",
+          "observed_hz": 130.80425032545057,
+          "target_error_cents": -0.11292423228770508,
+          "original_20cent_screen": true,
+          "supported_family_alternatives_hz": [
+            130.80425032545057
+          ]
+        },
+        {
+          "pitch_semitones": 0,
+          "expected_midi_A440": 60,
+          "expected_hz": 261.6255653005986,
+          "status": "supported_present_fundamental",
+          "observed_hz": 261.61121683969344,
+          "target_error_cents": -0.0949495330788872,
+          "original_20cent_screen": true,
+          "supported_family_alternatives_hz": [
+            261.61121683969344
+          ]
+        },
+        {
+          "pitch_semitones": 12,
+          "expected_midi_A440": 72,
+          "expected_hz": 523.2511306011972,
+          "status": "unresolved_missing_fundamental",
+          "observed_hz": null,
+          "target_error_cents": null,
+          "original_20cent_screen": null,
+          "supported_family_alternatives_hz": [
+            37.37294525462164
+          ]
+        }
+      ],
+      "pairwise_knob_ratios": [
+        {
+          "from_pitch": -12,
+          "to_pitch": 0,
+          "expected_ratio": 2.0,
+          "observed_ratio": 2.000020765294595,
+          "ratio_over_expected_minus_one": 1.038264729746885e-05,
+          "ratio_error_cents": 0.0179746992085094,
+          "strictly_increasing": true,
+          "endpoint_statuses": [
+            "supported_present_fundamental",
+            "supported_present_fundamental"
+          ]
+        },
+        {
+          "from_pitch": 0,
+          "to_pitch": 12,
+          "expected_ratio": 2.0,
+          "observed_ratio": null,
+          "ratio_over_expected_minus_one": null,
+          "ratio_error_cents": null,
+          "strictly_increasing": null,
+          "endpoint_statuses": [
+            "supported_present_fundamental",
+            "unresolved_missing_fundamental"
+          ]
+        },
+        {
+          "from_pitch": -12,
+          "to_pitch": 12,
+          "expected_ratio": 4.0,
+          "observed_ratio": null,
+          "ratio_over_expected_minus_one": null,
+          "ratio_error_cents": null,
+          "strictly_increasing": null,
+          "endpoint_statuses": [
+            "supported_present_fundamental",
+            "unresolved_missing_fundamental"
+          ]
+        }
+      ]
+    },
+    {
+      "processor": "native",
+      "view": "raw",
+      "source_hz": 220,
+      "samples": [
+        {
+          "pitch_semitones": -12,
+          "expected_midi_A440": 48,
+          "expected_hz": 130.8127826502993,
+          "status": "supported_present_fundamental",
+          "observed_hz": 130.81120009659864,
+          "target_error_cents": -0.020944340211881816,
+          "original_20cent_screen": true,
+          "supported_family_alternatives_hz": [
+            130.81120009659864
+          ]
+        },
+        {
+          "pitch_semitones": 0,
+          "expected_midi_A440": 60,
+          "expected_hz": 261.6255653005986,
+          "status": "supported_present_fundamental",
+          "observed_hz": 261.6251933354023,
+          "target_error_cents": -0.0024613774651339893,
+          "original_20cent_screen": true,
+          "supported_family_alternatives_hz": [
+            261.6251933354023
+          ]
+        },
+        {
+          "pitch_semitones": 12,
+          "expected_midi_A440": 72,
+          "expected_hz": 523.2511306011972,
+          "status": "unresolved_missing_fundamental",
+          "observed_hz": null,
+          "target_error_cents": null,
+          "original_20cent_screen": null,
+          "supported_family_alternatives_hz": [
+            37.37473380652313
+          ]
+        }
+      ],
+      "pairwise_knob_ratios": [
+        {
+          "from_pitch": -12,
+          "to_pitch": 0,
+          "expected_ratio": 2.0,
+          "observed_ratio": 2.0000213524698416,
+          "ratio_over_expected_minus_one": 1.0676234920792282e-05,
+          "ratio_error_cents": 0.018482962746660524,
+          "strictly_increasing": true,
+          "endpoint_statuses": [
+            "supported_present_fundamental",
+            "supported_present_fundamental"
+          ]
+        },
+        {
+          "from_pitch": 0,
+          "to_pitch": 12,
+          "expected_ratio": 2.0,
+          "observed_ratio": null,
+          "ratio_over_expected_minus_one": null,
+          "ratio_error_cents": null,
+          "strictly_increasing": null,
+          "endpoint_statuses": [
+            "supported_present_fundamental",
+            "unresolved_missing_fundamental"
+          ]
+        },
+        {
+          "from_pitch": -12,
+          "to_pitch": 12,
+          "expected_ratio": 4.0,
+          "observed_ratio": null,
+          "ratio_over_expected_minus_one": null,
+          "ratio_error_cents": null,
+          "strictly_increasing": null,
+          "endpoint_statuses": [
+            "supported_present_fundamental",
+            "unresolved_missing_fundamental"
+          ]
+        }
+      ]
+    },
+    {
+      "processor": "native",
+      "view": "raw",
+      "source_hz": 440,
+      "samples": [
+        {
+          "pitch_semitones": -12,
+          "expected_midi_A440": 48,
+          "expected_hz": 130.8127826502993,
+          "status": "supported_present_fundamental",
+          "observed_hz": 130.71470328545678,
+          "target_error_cents": -1.2985124166130446,
+          "original_20cent_screen": true,
+          "supported_family_alternatives_hz": [
+            130.71470328545678
+          ]
+        },
+        {
+          "pitch_semitones": 0,
+          "expected_midi_A440": 60,
+          "expected_hz": 261.6255653005986,
+          "status": "supported_present_fundamental",
+          "observed_hz": 261.42565261277934,
+          "target_error_cents": -1.3233720025602607,
+          "original_20cent_screen": true,
+          "supported_family_alternatives_hz": [
+            261.42565261277934
+          ]
+        },
+        {
+          "pitch_semitones": 12,
+          "expected_midi_A440": 72,
+          "expected_hz": 523.2511306011972,
+          "status": "supported_present_fundamental",
+          "observed_hz": 522.8646429779837,
+          "target_error_cents": -1.2792093957314152,
+          "original_20cent_screen": true,
+          "supported_family_alternatives_hz": [
+            522.8646429779837
+          ]
+        }
+      ],
+      "pairwise_knob_ratios": [
+        {
+          "from_pitch": -12,
+          "to_pitch": 0,
+          "expected_ratio": 2.0,
+          "observed_ratio": 1.9999712812863446,
+          "ratio_over_expected_minus_one": -1.4359356827697844e-05,
+          "ratio_error_cents": -0.024859585947069465,
+          "strictly_increasing": true,
+          "endpoint_statuses": [
+            "supported_present_fundamental",
+            "supported_present_fundamental"
+          ]
+        },
+        {
+          "from_pitch": 0,
+          "to_pitch": 12,
+          "expected_ratio": 2.0,
+          "observed_ratio": 2.0000510192947467,
+          "ratio_over_expected_minus_one": 2.550964737335626e-05,
+          "ratio_error_cents": 0.04416260682857189,
+          "strictly_increasing": true,
+          "endpoint_statuses": [
+            "supported_present_fundamental",
+            "supported_present_fundamental"
+          ]
+        },
+        {
+          "from_pitch": -12,
+          "to_pitch": 12,
+          "expected_ratio": 4.0,
+          "observed_ratio": 4.000044599696975,
+          "ratio_over_expected_minus_one": 1.1149924243669673e-05,
+          "ratio_error_cents": 0.019303020881745566,
+          "strictly_increasing": true,
+          "endpoint_statuses": [
+            "supported_present_fundamental",
+            "supported_present_fundamental"
+          ]
+        }
+      ]
+    },
+    {
+      "processor": "native",
+      "view": "raw",
+      "source_hz": 880,
+      "samples": [
+        {
+          "pitch_semitones": -12,
+          "expected_midi_A440": 48,
+          "expected_hz": 130.8127826502993,
+          "status": "supported_present_fundamental",
+          "observed_hz": 130.67574128078718,
+          "target_error_cents": -1.8146165895518311,
+          "original_20cent_screen": true,
+          "supported_family_alternatives_hz": [
+            130.67574128078718
+          ]
+        },
+        {
+          "pitch_semitones": 0,
+          "expected_midi_A440": 60,
+          "expected_hz": 261.6255653005986,
+          "status": "supported_present_fundamental",
+          "observed_hz": 261.3496813645802,
+          "target_error_cents": -1.8265480478327407,
+          "original_20cent_screen": true,
+          "supported_family_alternatives_hz": [
+            261.3496813645802
+          ]
+        },
+        {
+          "pitch_semitones": 12,
+          "expected_midi_A440": 72,
+          "expected_hz": 523.2511306011972,
+          "status": "supported_present_fundamental",
+          "observed_hz": 522.7162882061363,
+          "target_error_cents": -1.7704900349003552,
+          "original_20cent_screen": true,
+          "supported_family_alternatives_hz": [
+            522.7162882061363
+          ]
+        }
+      ],
+      "pairwise_knob_ratios": [
+        {
+          "from_pitch": -12,
+          "to_pitch": 0,
+          "expected_ratio": 2.0,
+          "observed_ratio": 1.9999862162863855,
+          "ratio_over_expected_minus_one": -6.891856807245134e-06,
+          "ratio_error_cents": -0.011931458280993493,
+          "strictly_increasing": true,
+          "endpoint_statuses": [
+            "supported_present_fundamental",
+            "supported_present_fundamental"
+          ]
+        },
+        {
+          "from_pitch": 0,
+          "to_pitch": 12,
+          "expected_ratio": 2.0,
+          "observed_ratio": 2.00006476180452,
+          "ratio_over_expected_minus_one": 3.2380902259987465e-05,
+          "ratio_error_cents": 0.05605801293237224,
+          "strictly_increasing": true,
+          "endpoint_statuses": [
+            "supported_present_fundamental",
+            "supported_present_fundamental"
+          ]
+        },
+        {
+          "from_pitch": -12,
+          "to_pitch": 12,
+          "expected_ratio": 4.0,
+          "observed_ratio": 4.000101955289153,
+          "ratio_over_expected_minus_one": 2.548882228814442e-05,
+          "ratio_error_cents": 0.044126554651281374,
+          "strictly_increasing": true,
+          "endpoint_statuses": [
+            "supported_present_fundamental",
+            "supported_present_fundamental"
+          ]
+        }
+      ]
+    },
+    {
+      "processor": "native",
+      "view": "fixed_neutral_time",
+      "source_hz": 65,
+      "samples": [
+        {
+          "pitch_semitones": -12,
+          "expected_midi_A440": 48,
+          "expected_hz": 130.8127826502993,
+          "status": "unresolved_multiple_primitive_families",
+          "observed_hz": null,
+          "target_error_cents": null,
+          "original_20cent_screen": null,
+          "supported_family_alternatives_hz": [
+            130.81654181713216,
+            65.407419688958
+          ]
+        },
+        {
+          "pitch_semitones": 0,
+          "expected_midi_A440": 60,
+          "expected_hz": 261.6255653005986,
+          "status": "unresolved_multiple_primitive_families",
+          "observed_hz": null,
+          "target_error_cents": null,
+          "original_20cent_screen": null,
+          "supported_family_alternatives_hz": [
+            130.8164784374222,
+            65.40787785069068,
+            37.37574063893286
+          ]
+        },
+        {
+          "pitch_semitones": 12,
+          "expected_midi_A440": 72,
+          "expected_hz": 523.2511306011972,
+          "status": "unresolved_insufficient_or_offgrid_evidence",
+          "observed_hz": null,
+          "target_error_cents": null,
+          "original_20cent_screen": null,
+          "supported_family_alternatives_hz": []
+        }
+      ],
+      "pairwise_knob_ratios": [
+        {
+          "from_pitch": -12,
+          "to_pitch": 0,
+          "expected_ratio": 2.0,
+          "observed_ratio": null,
+          "ratio_over_expected_minus_one": null,
+          "ratio_error_cents": null,
+          "strictly_increasing": null,
+          "endpoint_statuses": [
+            "unresolved_multiple_primitive_families",
+            "unresolved_multiple_primitive_families"
+          ]
+        },
+        {
+          "from_pitch": 0,
+          "to_pitch": 12,
+          "expected_ratio": 2.0,
+          "observed_ratio": null,
+          "ratio_over_expected_minus_one": null,
+          "ratio_error_cents": null,
+          "strictly_increasing": null,
+          "endpoint_statuses": [
+            "unresolved_multiple_primitive_families",
+            "unresolved_insufficient_or_offgrid_evidence"
+          ]
+        },
+        {
+          "from_pitch": -12,
+          "to_pitch": 12,
+          "expected_ratio": 4.0,
+          "observed_ratio": null,
+          "ratio_over_expected_minus_one": null,
+          "ratio_error_cents": null,
+          "strictly_increasing": null,
+          "endpoint_statuses": [
+            "unresolved_multiple_primitive_families",
+            "unresolved_insufficient_or_offgrid_evidence"
+          ]
+        }
+      ]
+    },
+    {
+      "processor": "native",
+      "view": "fixed_neutral_time",
+      "source_hz": 110,
+      "samples": [
+        {
+          "pitch_semitones": -12,
+          "expected_midi_A440": 48,
+          "expected_hz": 130.8127826502993,
+          "status": "supported_present_fundamental",
+          "observed_hz": 130.80422917610358,
+          "target_error_cents": -0.11320415035214312,
+          "original_20cent_screen": true,
+          "supported_family_alternatives_hz": [
+            130.80422917610358
+          ]
+        },
+        {
+          "pitch_semitones": 0,
+          "expected_midi_A440": 60,
+          "expected_hz": 261.6255653005986,
+          "status": "supported_present_fundamental",
+          "observed_hz": 261.611151030658,
+          "target_error_cents": -0.0953850299151851,
+          "original_20cent_screen": true,
+          "supported_family_alternatives_hz": [
+            261.611151030658
+          ]
+        },
+        {
+          "pitch_semitones": 12,
+          "expected_midi_A440": 72,
+          "expected_hz": 523.2511306011972,
+          "status": "unresolved_missing_fundamental",
+          "observed_hz": null,
+          "target_error_cents": null,
+          "original_20cent_screen": null,
+          "supported_family_alternatives_hz": [
+            37.37295142522134
+          ]
+        }
+      ],
+      "pairwise_knob_ratios": [
+        {
+          "from_pitch": -12,
+          "to_pitch": 0,
+          "expected_ratio": 2.0,
+          "observed_ratio": 2.000020585561092,
+          "ratio_over_expected_minus_one": 1.029278054609506e-05,
+          "ratio_error_cents": 0.01781912043698091,
+          "strictly_increasing": true,
+          "endpoint_statuses": [
+            "supported_present_fundamental",
+            "supported_present_fundamental"
+          ]
+        },
+        {
+          "from_pitch": 0,
+          "to_pitch": 12,
+          "expected_ratio": 2.0,
+          "observed_ratio": null,
+          "ratio_over_expected_minus_one": null,
+          "ratio_error_cents": null,
+          "strictly_increasing": null,
+          "endpoint_statuses": [
+            "supported_present_fundamental",
+            "unresolved_missing_fundamental"
+          ]
+        },
+        {
+          "from_pitch": -12,
+          "to_pitch": 12,
+          "expected_ratio": 4.0,
+          "observed_ratio": null,
+          "ratio_over_expected_minus_one": null,
+          "ratio_error_cents": null,
+          "strictly_increasing": null,
+          "endpoint_statuses": [
+            "supported_present_fundamental",
+            "unresolved_missing_fundamental"
+          ]
+        }
+      ]
+    },
+    {
+      "processor": "native",
+      "view": "fixed_neutral_time",
+      "source_hz": 220,
+      "samples": [
+        {
+          "pitch_semitones": -12,
+          "expected_midi_A440": 48,
+          "expected_hz": 130.8127826502993,
+          "status": "supported_present_fundamental",
+          "observed_hz": 130.81118618956032,
+          "target_error_cents": -0.021128394325872258,
+          "original_20cent_screen": true,
+          "supported_family_alternatives_hz": [
+            130.81118618956032
+          ]
+        },
+        {
+          "pitch_semitones": 0,
+          "expected_midi_A440": 60,
+          "expected_hz": 261.6255653005986,
+          "status": "supported_present_fundamental",
+          "observed_hz": 261.62514970631537,
+          "target_error_cents": -0.0027500811871591247,
+          "original_20cent_screen": true,
+          "supported_family_alternatives_hz": [
+            261.62514970631537
+          ]
+        },
+        {
+          "pitch_semitones": 12,
+          "expected_midi_A440": 72,
+          "expected_hz": 523.2511306011972,
+          "status": "unresolved_missing_fundamental",
+          "observed_hz": null,
+          "target_error_cents": null,
+          "original_20cent_screen": null,
+          "supported_family_alternatives_hz": [
+            37.3747404694584
+          ]
+        }
+      ],
+      "pairwise_knob_ratios": [
+        {
+          "from_pitch": -12,
+          "to_pitch": 0,
+          "expected_ratio": 2.0,
+          "observed_ratio": 2.0000212315725867,
+          "ratio_over_expected_minus_one": 1.0615786293355356e-05,
+          "ratio_error_cents": 0.0183783131387232,
+          "strictly_increasing": true,
+          "endpoint_statuses": [
+            "supported_present_fundamental",
+            "supported_present_fundamental"
+          ]
+        },
+        {
+          "from_pitch": 0,
+          "to_pitch": 12,
+          "expected_ratio": 2.0,
+          "observed_ratio": null,
+          "ratio_over_expected_minus_one": null,
+          "ratio_error_cents": null,
+          "strictly_increasing": null,
+          "endpoint_statuses": [
+            "supported_present_fundamental",
+            "unresolved_missing_fundamental"
+          ]
+        },
+        {
+          "from_pitch": -12,
+          "to_pitch": 12,
+          "expected_ratio": 4.0,
+          "observed_ratio": null,
+          "ratio_over_expected_minus_one": null,
+          "ratio_error_cents": null,
+          "strictly_increasing": null,
+          "endpoint_statuses": [
+            "supported_present_fundamental",
+            "unresolved_missing_fundamental"
+          ]
+        }
+      ]
+    },
+    {
+      "processor": "native",
+      "view": "fixed_neutral_time",
+      "source_hz": 440,
+      "samples": [
+        {
+          "pitch_semitones": -12,
+          "expected_midi_A440": 48,
+          "expected_hz": 130.8127826502993,
+          "status": "supported_present_fundamental",
+          "observed_hz": 130.71469460811872,
+          "target_error_cents": -1.2986273425030805,
+          "original_20cent_screen": true,
+          "supported_family_alternatives_hz": [
+            130.71469460811872
+          ]
+        },
+        {
+          "pitch_semitones": 0,
+          "expected_midi_A440": 60,
+          "expected_hz": 261.6255653005986,
+          "status": "supported_present_fundamental",
+          "observed_hz": 261.4255951917199,
+          "target_error_cents": -1.3237522609747612,
+          "original_20cent_screen": true,
+          "supported_family_alternatives_hz": [
+            261.4255951917199
+          ]
+        },
+        {
+          "pitch_semitones": 12,
+          "expected_midi_A440": 72,
+          "expected_hz": 523.2511306011972,
+          "status": "supported_present_fundamental",
+          "observed_hz": 522.864591585756,
+          "target_error_cents": -1.2793795582776544,
+          "original_20cent_screen": true,
+          "supported_family_alternatives_hz": [
+            522.864591585756
+          ]
+        }
+      ],
+      "pairwise_knob_ratios": [
+        {
+          "from_pitch": -12,
+          "to_pitch": 0,
+          "expected_ratio": 2.0,
+          "observed_ratio": 1.9999709747666172,
+          "ratio_over_expected_minus_one": -1.4512616691386704e-05,
+          "ratio_error_cents": -0.02512491847177976,
+          "strictly_increasing": true,
+          "endpoint_statuses": [
+            "supported_present_fundamental",
+            "supported_present_fundamental"
+          ]
+        },
+        {
+          "from_pitch": 0,
+          "to_pitch": 12,
+          "expected_ratio": 2.0,
+          "observed_ratio": 2.000051262013218,
+          "ratio_over_expected_minus_one": 2.563100660890605e-05,
+          "ratio_error_cents": 0.044372702697104346,
+          "strictly_increasing": true,
+          "endpoint_statuses": [
+            "supported_present_fundamental",
+            "supported_present_fundamental"
+          ]
+        },
+        {
+          "from_pitch": -12,
+          "to_pitch": 12,
+          "expected_ratio": 4.0,
+          "observed_ratio": 4.000044472071778,
+          "ratio_over_expected_minus_one": 1.1118017944511394e-05,
+          "ratio_error_cents": 0.019247784225266375,
+          "strictly_increasing": true,
+          "endpoint_statuses": [
+            "supported_present_fundamental",
+            "supported_present_fundamental"
+          ]
+        }
+      ]
+    },
+    {
+      "processor": "native",
+      "view": "fixed_neutral_time",
+      "source_hz": 880,
+      "samples": [
+        {
+          "pitch_semitones": -12,
+          "expected_midi_A440": 48,
+          "expected_hz": 130.8127826502993,
+          "status": "supported_present_fundamental",
+          "observed_hz": 130.67585664667368,
+          "target_error_cents": -1.8130881860341166,
+          "original_20cent_screen": true,
+          "supported_family_alternatives_hz": [
+            130.67585664667368
+          ]
+        },
+        {
+          "pitch_semitones": 0,
+          "expected_midi_A440": 60,
+          "expected_hz": 261.6255653005986,
+          "status": "supported_present_fundamental",
+          "observed_hz": 261.3497953277546,
+          "target_error_cents": -1.8257931324878967,
+          "original_20cent_screen": true,
+          "supported_family_alternatives_hz": [
+            261.3497953277546
+          ]
+        },
+        {
+          "pitch_semitones": 12,
+          "expected_midi_A440": 72,
+          "expected_hz": 523.2511306011972,
+          "status": "supported_present_fundamental",
+          "observed_hz": 522.7165710431179,
+          "target_error_cents": -1.7695532803136163,
+          "original_20cent_screen": true,
+          "supported_family_alternatives_hz": [
+            522.7165710431179
+          ]
+        }
+      ],
+      "pairwise_knob_ratios": [
+        {
+          "from_pitch": -12,
+          "to_pitch": 0,
+          "expected_ratio": 2.0,
+          "observed_ratio": 1.9999853227241664,
+          "ratio_over_expected_minus_one": -7.338637916798341e-06,
+          "ratio_error_cents": -0.012704946453891523,
+          "strictly_increasing": true,
+          "endpoint_statuses": [
+            "supported_present_fundamental",
+            "supported_present_fundamental"
+          ]
+        },
+        {
+          "from_pitch": 0,
+          "to_pitch": 12,
+          "expected_ratio": 2.0,
+          "observed_ratio": 2.000064971880263,
+          "ratio_over_expected_minus_one": 3.248594013149919e-05,
+          "ratio_error_cents": 0.056239852174306125,
+          "strictly_increasing": true,
+          "endpoint_statuses": [
+            "supported_present_fundamental",
+            "supported_present_fundamental"
+          ]
+        },
+        {
+          "from_pitch": -12,
+          "to_pitch": 12,
+          "expected_ratio": 4.0,
+          "observed_ratio": 4.000100588255249,
+          "ratio_over_expected_minus_one": 2.5147063812180903e-05,
+          "ratio_error_cents": 0.0435349057204701,
+          "strictly_increasing": true,
+          "endpoint_statuses": [
+            "supported_present_fundamental",
+            "supported_present_fundamental"
+          ]
+        }
+      ]
+    },
+    {
+      "processor": "reference",
+      "view": "raw",
+      "source_hz": 65,
+      "samples": [
+        {
+          "pitch_semitones": -12,
+          "expected_midi_A440": 48,
+          "expected_hz": 130.8127826502993,
+          "status": "supported_present_fundamental",
+          "observed_hz": 131.02504731181332,
+          "target_error_cents": 2.8069274022105,
+          "original_20cent_screen": true,
+          "supported_family_alternatives_hz": [
+            131.02504731181332
+          ]
+        },
+        {
+          "pitch_semitones": 0,
+          "expected_midi_A440": 60,
+          "expected_hz": 261.6255653005986,
+          "status": "supported_present_fundamental",
+          "observed_hz": 262.05525971339193,
+          "target_error_cents": 2.841050233410228,
+          "original_20cent_screen": true,
+          "supported_family_alternatives_hz": [
+            262.05525971339193
+          ]
+        },
+        {
+          "pitch_semitones": 12,
+          "expected_midi_A440": 72,
+          "expected_hz": 523.2511306011972,
+          "status": "unresolved_no_voiced_periodicity",
+          "observed_hz": null,
+          "target_error_cents": null,
+          "original_20cent_screen": null,
+          "supported_family_alternatives_hz": []
+        }
+      ],
+      "pairwise_knob_ratios": [
+        {
+          "from_pitch": -12,
+          "to_pitch": 0,
+          "expected_ratio": 2.0,
+          "observed_ratio": 2.000039420628889,
+          "ratio_over_expected_minus_one": 1.9710314444587596e-05,
+          "ratio_error_cents": 0.03412283119952072,
+          "strictly_increasing": true,
+          "endpoint_statuses": [
+            "supported_present_fundamental",
+            "supported_present_fundamental"
+          ]
+        },
+        {
+          "from_pitch": 0,
+          "to_pitch": 12,
+          "expected_ratio": 2.0,
+          "observed_ratio": null,
+          "ratio_over_expected_minus_one": null,
+          "ratio_error_cents": null,
+          "strictly_increasing": null,
+          "endpoint_statuses": [
+            "supported_present_fundamental",
+            "unresolved_no_voiced_periodicity"
+          ]
+        },
+        {
+          "from_pitch": -12,
+          "to_pitch": 12,
+          "expected_ratio": 4.0,
+          "observed_ratio": null,
+          "ratio_over_expected_minus_one": null,
+          "ratio_error_cents": null,
+          "strictly_increasing": null,
+          "endpoint_statuses": [
+            "supported_present_fundamental",
+            "unresolved_no_voiced_periodicity"
+          ]
+        }
+      ]
+    },
+    {
+      "processor": "reference",
+      "view": "raw",
+      "source_hz": 110,
+      "samples": [
+        {
+          "pitch_semitones": -12,
+          "expected_midi_A440": 48,
+          "expected_hz": 130.8127826502993,
+          "status": "supported_present_fundamental",
+          "observed_hz": 130.97712268625952,
+          "target_error_cents": 2.173583453391597,
+          "original_20cent_screen": true,
+          "supported_family_alternatives_hz": [
+            130.97712268625952
+          ]
+        },
+        {
+          "pitch_semitones": 0,
+          "expected_midi_A440": 60,
+          "expected_hz": 261.6255653005986,
+          "status": "supported_present_fundamental",
+          "observed_hz": 261.9609931430899,
+          "target_error_cents": 2.218178339394015,
+          "original_20cent_screen": true,
+          "supported_family_alternatives_hz": [
+            261.9609931430899
+          ]
+        },
+        {
+          "pitch_semitones": 12,
+          "expected_midi_A440": 72,
+          "expected_hz": 523.2511306011972,
+          "status": "supported_present_fundamental",
+          "observed_hz": 521.5071858140943,
+          "target_error_cents": -5.779670478503952,
+          "original_20cent_screen": true,
+          "supported_family_alternatives_hz": [
+            521.5071858140943
+          ]
+        }
+      ],
+      "pairwise_knob_ratios": [
+        {
+          "from_pitch": -12,
+          "to_pitch": 0,
+          "expected_ratio": 2.0,
+          "observed_ratio": 2.0000515186960324,
+          "ratio_over_expected_minus_one": 2.5759348016185513e-05,
+          "ratio_error_cents": 0.044594886002252275,
+          "strictly_increasing": true,
+          "endpoint_statuses": [
+            "supported_present_fundamental",
+            "supported_present_fundamental"
+          ]
+        },
+        {
+          "from_pitch": 0,
+          "to_pitch": 12,
+          "expected_ratio": 2.0,
+          "observed_ratio": 1.990781831893703,
+          "ratio_over_expected_minus_one": -0.004609084053148527,
+          "ratio_error_cents": -7.997848817898047,
+          "strictly_increasing": true,
+          "endpoint_statuses": [
+            "supported_present_fundamental",
+            "supported_present_fundamental"
+          ]
+        },
+        {
+          "from_pitch": -12,
+          "to_pitch": 12,
+          "expected_ratio": 4.0,
+          "observed_ratio": 3.98166622627147,
+          "ratio_over_expected_minus_one": -0.004583443432132461,
+          "ratio_error_cents": -7.953253931895724,
+          "strictly_increasing": true,
+          "endpoint_statuses": [
+            "supported_present_fundamental",
+            "supported_present_fundamental"
+          ]
+        }
+      ]
+    },
+    {
+      "processor": "reference",
+      "view": "raw",
+      "source_hz": 220,
+      "samples": [
+        {
+          "pitch_semitones": -12,
+          "expected_midi_A440": 48,
+          "expected_hz": 130.8127826502993,
+          "status": "supported_present_fundamental",
+          "observed_hz": 130.67490713331944,
+          "target_error_cents": -1.8256676774818013,
+          "original_20cent_screen": true,
+          "supported_family_alternatives_hz": [
+            130.67490713331944
+          ]
+        },
+        {
+          "pitch_semitones": 0,
+          "expected_midi_A440": 60,
+          "expected_hz": 261.6255653005986,
+          "status": "supported_present_fundamental",
+          "observed_hz": 261.34696111616745,
+          "target_error_cents": -1.8445676266527822,
+          "original_20cent_screen": true,
+          "supported_family_alternatives_hz": [
+            261.34696111616745
+          ]
+        },
+        {
+          "pitch_semitones": 12,
+          "expected_midi_A440": 72,
+          "expected_hz": 523.2511306011972,
+          "status": "supported_present_fundamental",
+          "observed_hz": 523.919689519553,
+          "target_error_cents": 2.21058894744863,
+          "original_20cent_screen": true,
+          "supported_family_alternatives_hz": [
+            523.919689519553
+          ]
+        }
+      ],
+      "pairwise_knob_ratios": [
+        {
+          "from_pitch": -12,
+          "to_pitch": 0,
+          "expected_ratio": 2.0,
+          "observed_ratio": 1.9999781660417135,
+          "ratio_over_expected_minus_one": -1.0916979143238414e-05,
+          "ratio_error_cents": -0.01889994917108913,
+          "strictly_increasing": true,
+          "endpoint_statuses": [
+            "supported_present_fundamental",
+            "supported_present_fundamental"
+          ]
+        },
+        {
+          "from_pitch": 0,
+          "to_pitch": 12,
+          "expected_ratio": 2.0,
+          "observed_ratio": 2.0046901914680126,
+          "ratio_over_expected_minus_one": 0.0023450957340063194,
+          "ratio_error_cents": 4.0551565741014155,
+          "strictly_increasing": true,
+          "endpoint_statuses": [
+            "supported_present_fundamental",
+            "supported_present_fundamental"
+          ]
+        },
+        {
+          "from_pitch": -12,
+          "to_pitch": 12,
+          "expected_ratio": 4.0,
+          "observed_ratio": 4.009336612614008,
+          "ratio_over_expected_minus_one": 0.002334153153501939,
+          "ratio_error_cents": 4.036256624930457,
+          "strictly_increasing": true,
+          "endpoint_statuses": [
+            "supported_present_fundamental",
+            "supported_present_fundamental"
+          ]
+        }
+      ]
+    },
+    {
+      "processor": "reference",
+      "view": "raw",
+      "source_hz": 440,
+      "samples": [
+        {
+          "pitch_semitones": -12,
+          "expected_midi_A440": 48,
+          "expected_hz": 130.8127826502993,
+          "status": "supported_present_fundamental",
+          "observed_hz": 130.59807062237772,
+          "target_error_cents": -2.84392826402452,
+          "original_20cent_screen": true,
+          "supported_family_alternatives_hz": [
+            130.59807062237772
+          ]
+        },
+        {
+          "pitch_semitones": 0,
+          "expected_midi_A440": 60,
+          "expected_hz": 261.6255653005986,
+          "status": "supported_present_fundamental",
+          "observed_hz": 261.3343882207337,
+          "target_error_cents": -1.9278559425727029,
+          "original_20cent_screen": true,
+          "supported_family_alternatives_hz": [
+            261.3343882207337
+          ]
+        },
+        {
+          "pitch_semitones": 12,
+          "expected_midi_A440": 72,
+          "expected_hz": 523.2511306011972,
+          "status": "supported_present_fundamental",
+          "observed_hz": 522.7278323918991,
+          "target_error_cents": -1.7322561645891401,
+          "original_20cent_screen": true,
+          "supported_family_alternatives_hz": [
+            522.7278323918991
+          ]
+        }
+      ],
+      "pairwise_knob_ratios": [
+        {
+          "from_pitch": -12,
+          "to_pitch": 0,
+          "expected_ratio": 2.0,
+          "observed_ratio": 2.001058568287567,
+          "ratio_over_expected_minus_one": 0.0005292841437833928,
+          "ratio_error_cents": 0.9160723214519835,
+          "strictly_increasing": true,
+          "endpoint_statuses": [
+            "supported_present_fundamental",
+            "supported_present_fundamental"
+          ]
+        },
+        {
+          "from_pitch": 0,
+          "to_pitch": 12,
+          "expected_ratio": 2.0,
+          "observed_ratio": 2.000225978489987,
+          "ratio_over_expected_minus_one": 0.00011298924499358876,
+          "ratio_error_cents": 0.1955997779837118,
+          "strictly_increasing": true,
+          "endpoint_statuses": [
+            "supported_present_fundamental",
+            "supported_present_fundamental"
+          ]
+        },
+        {
+          "from_pitch": -12,
+          "to_pitch": 12,
+          "expected_ratio": 4.0,
+          "observed_ratio": 4.00256933276877,
+          "ratio_over_expected_minus_one": 0.0006423331921925346,
+          "ratio_error_cents": 1.1116720994352798,
+          "strictly_increasing": true,
+          "endpoint_statuses": [
+            "supported_present_fundamental",
+            "supported_present_fundamental"
+          ]
+        }
+      ]
+    },
+    {
+      "processor": "reference",
+      "view": "raw",
+      "source_hz": 880,
+      "samples": [
+        {
+          "pitch_semitones": -12,
+          "expected_midi_A440": 48,
+          "expected_hz": 130.8127826502993,
+          "status": "supported_present_fundamental",
+          "observed_hz": 130.6754214939345,
+          "target_error_cents": -1.8188532333220286,
+          "original_20cent_screen": true,
+          "supported_family_alternatives_hz": [
+            130.6754214939345
+          ]
+        },
+        {
+          "pitch_semitones": 0,
+          "expected_midi_A440": 60,
+          "expected_hz": 261.6255653005986,
+          "status": "supported_present_fundamental",
+          "observed_hz": 261.3483313104458,
+          "target_error_cents": -1.8354911072239126,
+          "original_20cent_screen": true,
+          "supported_family_alternatives_hz": [
+            261.3483313104458
+          ]
+        },
+        {
+          "pitch_semitones": 12,
+          "expected_midi_A440": 72,
+          "expected_hz": 523.2511306011972,
+          "status": "supported_present_fundamental",
+          "observed_hz": 522.7284049850224,
+          "target_error_cents": -1.7303597816019092,
+          "original_20cent_screen": true,
+          "supported_family_alternatives_hz": [
+            522.7284049850224
+          ]
+        }
+      ],
+      "pairwise_knob_ratios": [
+        {
+          "from_pitch": -12,
+          "to_pitch": 0,
+          "expected_ratio": 2.0,
+          "observed_ratio": 1.999980779266717,
+          "ratio_over_expected_minus_one": -9.610366641488177e-06,
+          "ratio_error_cents": -0.016637873901921882,
+          "strictly_increasing": true,
+          "endpoint_statuses": [
+            "supported_present_fundamental",
+            "supported_present_fundamental"
+          ]
+        },
+        {
+          "from_pitch": 0,
+          "to_pitch": 12,
+          "expected_ratio": 2.0,
+          "observed_ratio": 2.000121456157656,
+          "ratio_over_expected_minus_one": 6.072807882806508e-05,
+          "ratio_error_cents": 0.10513132562214991,
+          "strictly_increasing": true,
+          "endpoint_statuses": [
+            "supported_present_fundamental",
+            "supported_present_fundamental"
+          ]
+        },
+        {
+          "from_pitch": -12,
+          "to_pitch": 12,
+          "expected_ratio": 4.0,
+          "observed_ratio": 4.000204468514269,
+          "ratio_over_expected_minus_one": 5.1117128567312875e-05,
+          "ratio_error_cents": 0.08849345171994923,
+          "strictly_increasing": true,
+          "endpoint_statuses": [
+            "supported_present_fundamental",
+            "supported_present_fundamental"
+          ]
+        }
+      ]
+    },
+    {
+      "processor": "reference",
+      "view": "fixed_neutral_time",
+      "source_hz": 65,
+      "samples": [
+        {
+          "pitch_semitones": -12,
+          "expected_midi_A440": 48,
+          "expected_hz": 130.8127826502993,
+          "status": "supported_present_fundamental",
+          "observed_hz": 131.02508550322233,
+          "target_error_cents": 2.8074320252529863,
+          "original_20cent_screen": true,
+          "supported_family_alternatives_hz": [
+            131.02508550322233
+          ]
+        },
+        {
+          "pitch_semitones": 0,
+          "expected_midi_A440": 60,
+          "expected_hz": 261.6255653005986,
+          "status": "supported_present_fundamental",
+          "observed_hz": 262.0549350102334,
+          "target_error_cents": 2.8389051228227076,
+          "original_20cent_screen": true,
+          "supported_family_alternatives_hz": [
+            262.0549350102334
+          ]
+        },
+        {
+          "pitch_semitones": 12,
+          "expected_midi_A440": 72,
+          "expected_hz": 523.2511306011972,
+          "status": "unresolved_no_voiced_periodicity",
+          "observed_hz": null,
+          "target_error_cents": null,
+          "original_20cent_screen": null,
+          "supported_family_alternatives_hz": []
+        }
+      ],
+      "pairwise_knob_ratios": [
+        {
+          "from_pitch": -12,
+          "to_pitch": 0,
+          "expected_ratio": 2.0,
+          "observed_ratio": 2.000036359478572,
+          "ratio_over_expected_minus_one": 1.817973928597283e-05,
+          "ratio_error_cents": 0.03147309756954537,
+          "strictly_increasing": true,
+          "endpoint_statuses": [
+            "supported_present_fundamental",
+            "supported_present_fundamental"
+          ]
+        },
+        {
+          "from_pitch": 0,
+          "to_pitch": 12,
+          "expected_ratio": 2.0,
+          "observed_ratio": null,
+          "ratio_over_expected_minus_one": null,
+          "ratio_error_cents": null,
+          "strictly_increasing": null,
+          "endpoint_statuses": [
+            "supported_present_fundamental",
+            "unresolved_no_voiced_periodicity"
+          ]
+        },
+        {
+          "from_pitch": -12,
+          "to_pitch": 12,
+          "expected_ratio": 4.0,
+          "observed_ratio": null,
+          "ratio_over_expected_minus_one": null,
+          "ratio_error_cents": null,
+          "strictly_increasing": null,
+          "endpoint_statuses": [
+            "supported_present_fundamental",
+            "unresolved_no_voiced_periodicity"
+          ]
+        }
+      ]
+    },
+    {
+      "processor": "reference",
+      "view": "fixed_neutral_time",
+      "source_hz": 110,
+      "samples": [
+        {
+          "pitch_semitones": -12,
+          "expected_midi_A440": 48,
+          "expected_hz": 130.8127826502993,
+          "status": "supported_present_fundamental",
+          "observed_hz": 130.9771581799199,
+          "target_error_cents": 2.1740526026888833,
+          "original_20cent_screen": true,
+          "supported_family_alternatives_hz": [
+            130.9771581799199
+          ]
+        },
+        {
+          "pitch_semitones": 0,
+          "expected_midi_A440": 60,
+          "expected_hz": 261.6255653005986,
+          "status": "supported_present_fundamental",
+          "observed_hz": 261.96171613647635,
+          "target_error_cents": 2.2229564135095874,
+          "original_20cent_screen": true,
+          "supported_family_alternatives_hz": [
+            261.96171613647635
+          ]
+        },
+        {
+          "pitch_semitones": 12,
+          "expected_midi_A440": 72,
+          "expected_hz": 523.2511306011972,
+          "status": "supported_present_fundamental",
+          "observed_hz": 521.5066239526694,
+          "target_error_cents": -5.781535676491797,
+          "original_20cent_screen": true,
+          "supported_family_alternatives_hz": [
+            521.5066239526694
+          ]
+        }
+      ],
+      "pairwise_knob_ratios": [
+        {
+          "from_pitch": -12,
+          "to_pitch": 0,
+          "expected_ratio": 2.0,
+          "observed_ratio": 2.0000564966956023,
+          "ratio_over_expected_minus_one": 2.8248347801129725e-05,
+          "ratio_error_cents": 0.04890381082051931,
+          "strictly_increasing": true,
+          "endpoint_statuses": [
+            "supported_present_fundamental",
+            "supported_present_fundamental"
+          ]
+        },
+        {
+          "from_pitch": 0,
+          "to_pitch": 12,
+          "expected_ratio": 2.0,
+          "observed_ratio": 1.9907741926723974,
+          "ratio_over_expected_minus_one": -0.004612903663801293,
+          "ratio_error_cents": -8.00449209000117,
+          "strictly_increasing": true,
+          "endpoint_statuses": [
+            "supported_present_fundamental",
+            "supported_present_fundamental"
+          ]
+        },
+        {
+          "from_pitch": -12,
+          "to_pitch": 12,
+          "expected_ratio": 4.0,
+          "observed_ratio": 3.9816608575083707,
+          "ratio_over_expected_minus_one": -0.004584785622907317,
+          "ratio_error_cents": -7.955588279180799,
+          "strictly_increasing": true,
+          "endpoint_statuses": [
+            "supported_present_fundamental",
+            "supported_present_fundamental"
+          ]
+        }
+      ]
+    },
+    {
+      "processor": "reference",
+      "view": "fixed_neutral_time",
+      "source_hz": 220,
+      "samples": [
+        {
+          "pitch_semitones": -12,
+          "expected_midi_A440": 48,
+          "expected_hz": 130.8127826502993,
+          "status": "supported_present_fundamental",
+          "observed_hz": 130.6752178317811,
+          "target_error_cents": -1.8215514234266261,
+          "original_20cent_screen": true,
+          "supported_family_alternatives_hz": [
+            130.6752178317811
+          ]
+        },
+        {
+          "pitch_semitones": 0,
+          "expected_midi_A440": 60,
+          "expected_hz": 261.6255653005986,
+          "status": "supported_present_fundamental",
+          "observed_hz": 261.34682965221447,
+          "target_error_cents": -1.8454384802028252,
+          "original_20cent_screen": true,
+          "supported_family_alternatives_hz": [
+            261.34682965221447
+          ]
+        },
+        {
+          "pitch_semitones": 12,
+          "expected_midi_A440": 72,
+          "expected_hz": 523.2511306011972,
+          "status": "supported_present_fundamental",
+          "observed_hz": 523.9198669834174,
+          "target_error_cents": 2.2111753568519386,
+          "original_20cent_screen": true,
+          "supported_family_alternatives_hz": [
+            523.9198669834174
+          ]
+        }
+      ],
+      "pairwise_knob_ratios": [
+        {
+          "from_pitch": -12,
+          "to_pitch": 0,
+          "expected_ratio": 2.0,
+          "observed_ratio": 1.999972404780282,
+          "ratio_over_expected_minus_one": -1.379760985897871e-05,
+          "ratio_error_cents": -0.023887056776127104,
+          "strictly_increasing": true,
+          "endpoint_statuses": [
+            "supported_present_fundamental",
+            "supported_present_fundamental"
+          ]
+        },
+        {
+          "from_pitch": 0,
+          "to_pitch": 12,
+          "expected_ratio": 2.0,
+          "observed_ratio": 2.0046918789128614,
+          "ratio_over_expected_minus_one": 0.00234593945643069,
+          "ratio_error_cents": 4.056613837054551,
+          "strictly_increasing": true,
+          "endpoint_statuses": [
+            "supported_present_fundamental",
+            "supported_present_fundamental"
+          ]
+        },
+        {
+          "from_pitch": -12,
+          "to_pitch": 12,
+          "expected_ratio": 4.0,
+          "observed_ratio": 4.009328437912858,
+          "ratio_over_expected_minus_one": 0.0023321094782144947,
+          "ratio_error_cents": 4.032726780278693,
+          "strictly_increasing": true,
+          "endpoint_statuses": [
+            "supported_present_fundamental",
+            "supported_present_fundamental"
+          ]
+        }
+      ]
+    },
+    {
+      "processor": "reference",
+      "view": "fixed_neutral_time",
+      "source_hz": 440,
+      "samples": [
+        {
+          "pitch_semitones": -12,
+          "expected_midi_A440": 48,
+          "expected_hz": 130.8127826502993,
+          "status": "supported_present_fundamental",
+          "observed_hz": 130.59930717324798,
+          "target_error_cents": -2.8275363768771284,
+          "original_20cent_screen": true,
+          "supported_family_alternatives_hz": [
+            130.59930717324798
+          ]
+        },
+        {
+          "pitch_semitones": 0,
+          "expected_midi_A440": 60,
+          "expected_hz": 261.6255653005986,
+          "status": "supported_present_fundamental",
+          "observed_hz": 261.3354097704274,
+          "target_error_cents": -1.9210886044964262,
+          "original_20cent_screen": true,
+          "supported_family_alternatives_hz": [
+            261.3354097704274
+          ]
+        },
+        {
+          "pitch_semitones": 12,
+          "expected_midi_A440": 72,
+          "expected_hz": 523.2511306011972,
+          "status": "supported_present_fundamental",
+          "observed_hz": 522.7267271466578,
+          "target_error_cents": -1.7359166549985963,
+          "original_20cent_screen": true,
+          "supported_family_alternatives_hz": [
+            522.7267271466578
+          ]
+        }
+      ],
+      "pairwise_knob_ratios": [
+        {
+          "from_pitch": -12,
+          "to_pitch": 0,
+          "expected_ratio": 2.0,
+          "observed_ratio": 2.001047443718442,
+          "ratio_over_expected_minus_one": 0.0005237218592208936,
+          "ratio_error_cents": 0.9064477723807358,
+          "strictly_increasing": true,
+          "endpoint_statuses": [
+            "supported_present_fundamental",
+            "supported_present_fundamental"
+          ]
+        },
+        {
+          "from_pitch": 0,
+          "to_pitch": 12,
+          "expected_ratio": 2.0,
+          "observed_ratio": 2.000213930465267,
+          "ratio_over_expected_minus_one": 0.00010696523263353797,
+          "ratio_error_cents": 0.18517194949774507,
+          "strictly_increasing": true,
+          "endpoint_statuses": [
+            "supported_present_fundamental",
+            "supported_present_fundamental"
+          ]
+        },
+        {
+          "from_pitch": -12,
+          "to_pitch": 12,
+          "expected_ratio": 4.0,
+          "observed_ratio": 4.00252297244754,
+          "ratio_over_expected_minus_one": 0.000630743111885046,
+          "ratio_error_cents": 1.0916197218786667,
+          "strictly_increasing": true,
+          "endpoint_statuses": [
+            "supported_present_fundamental",
+            "supported_present_fundamental"
+          ]
+        }
+      ]
+    },
+    {
+      "processor": "reference",
+      "view": "fixed_neutral_time",
+      "source_hz": 880,
+      "samples": [
+        {
+          "pitch_semitones": -12,
+          "expected_midi_A440": 48,
+          "expected_hz": 130.8127826502993,
+          "status": "supported_present_fundamental",
+          "observed_hz": 130.6751004955427,
+          "target_error_cents": -1.8231059383967274,
+          "original_20cent_screen": true,
+          "supported_family_alternatives_hz": [
+            130.6751004955427
+          ]
+        },
+        {
+          "pitch_semitones": 0,
+          "expected_midi_A440": 60,
+          "expected_hz": 261.6255653005986,
+          "status": "supported_present_fundamental",
+          "observed_hz": 261.34836594863054,
+          "target_error_cents": -1.8352616555931807,
+          "original_20cent_screen": true,
+          "supported_family_alternatives_hz": [
+            261.34836594863054
+          ]
+        },
+        {
+          "pitch_semitones": 12,
+          "expected_midi_A440": 72,
+          "expected_hz": 523.2511306011972,
+          "status": "supported_present_fundamental",
+          "observed_hz": 522.7274118230284,
+          "target_error_cents": -1.7336490566388472,
+          "original_20cent_screen": true,
+          "supported_family_alternatives_hz": [
+            522.7274118230284
+          ]
+        }
+      ],
+      "pairwise_knob_ratios": [
+        {
+          "from_pitch": -12,
+          "to_pitch": 0,
+          "expected_ratio": 2.0,
+          "observed_ratio": 1.9999859572141296,
+          "ratio_over_expected_minus_one": -7.021392935180337e-06,
+          "ratio_error_cents": -0.012155717196344333,
+          "strictly_increasing": true,
+          "endpoint_statuses": [
+            "supported_present_fundamental",
+            "supported_present_fundamental"
+          ]
+        },
+        {
+          "from_pitch": 0,
+          "to_pitch": 12,
+          "expected_ratio": 2.0,
+          "observed_ratio": 2.00011739092248,
+          "ratio_over_expected_minus_one": 5.8695461240043656e-05,
+          "ratio_error_cents": 0.10161259895443166,
+          "strictly_increasing": true,
+          "endpoint_statuses": [
+            "supported_present_fundamental",
+            "supported_present_fundamental"
+          ]
+        },
+        {
+          "from_pitch": -12,
+          "to_pitch": 12,
+          "expected_ratio": 4.0,
+          "observed_ratio": 4.0002066946247234,
+          "ratio_over_expected_minus_one": 5.167365618086173e-05,
+          "ratio_error_cents": 0.08945688175790605,
+          "strictly_increasing": true,
+          "endpoint_statuses": [
+            "supported_present_fundamental",
+            "supported_present_fundamental"
+          ]
+        }
+      ]
+    }
+  ],
+  "limits": "All unresolved cases and every supported alternative remain explicit. Full YIN/grid alternatives, levels, timing, masks and failed cases remain in bound Agent051 archives. Missing-fundamental alternatives are not promoted to output notes. No new pairwise pass threshold is introduced. These data establish working resolved subsets, not complete invariance, continuous monotonicity, sonic identity, listening acceptance or hardware qualification.",
+  "analysis_audio_reads": 0,
+  "analysis_estimator_runs": 0,
+  "analysis_plugin_loads": 0,
+  "analysis_audio_renders": 0,
+  "source_or_runtime_changes": 0
+}

@@ -1,0 +1,358 @@
+{
+  "schema": "voxshift-p100-agent085-domain-selection-v1",
+  "status": "selection_from_retained_scalar_evidence_not_campaign_acceptance",
+  "objective": "Intended isolated behavior and closer Little AlterBoy sound; bit-exact reference output is unnecessary.",
+  "decision": {
+    "integrate_source_fixes": [
+      "C011 Tracker65Hz search-bound repair",
+      "Robot MIDI60+Pitch",
+      "mode/preset press-target and single-press menu fixes"
+    ],
+    "production_engine": "Preserve current STFT default while qualifying TD-PSOLA; no grain replacement is qualified yet.",
+    "preferred_grain_continuation": "C010-r5 based on r4 A=1; supported investigation candidate, no promotion.",
+    "drive": "C035-r2 is useful exploration, C033 a phase-orientation experiment; do not globally promote either.",
+    "neutral": "Preserve transparent native neutral and exact-zero silence. No universal-2.7dB pad or synthetic reference startup."
+  },
+  "controls": [
+    {
+      "control": "Pitch/Transpose",
+      "disposition": "preserve frequency law",
+      "evidence": "Baseline32/36 native stationary families resolve; all resolved errors below.100cent. Four ambiguous/missing-H1 rows stay unresolved.",
+      "remaining": "Wet-path levels, timing and dynamic/stereo behavior remain distinct."
+    },
+    {
+      "control": "Formant",
+      "disposition": "preserve2^(semitones/12)",
+      "evidence": "All18 isolated Formant rows preserve input pitch. Native fitted ratios at-12 are.5000/.5029 and at+12 are2.0000/1.9942.",
+      "remaining": "Actual natural+12 level excess6.06..7.09dB and upper-band differences remain; shape fits are model diagnostics."
+    },
+    {
+      "control": "Quantize",
+      "disposition": "preserve round(input MIDI)+Pitch",
+      "evidence": "Fractional order audit supports law. Twelve boundary plateaus native within20cent; reference10/12.",
+      "remaining": "QGLIDE fixed native68/96/reference10/96 families resolve; do not infer full lag or hysteresis from unresolved contours."
+    },
+    {
+      "control": "Robot",
+      "disposition": "keep MIDI60 correction then Pitch",
+      "evidence": "C04336/42 diagnostic windows resolve and28 non-Robot sentinels remain equal; C011 Robot10/15 native cases resolve and all resolved meet20cent.",
+      "remaining": "65Hz and+12 missing/ambiguous families, acquisition and model-envelope mismatch remain."
+    },
+    {
+      "control": "Link",
+      "disposition": "preserve Formant+Link*Pitch",
+      "evidence": "28 logical rows realize requested states; linked synthetic envelope directions agree. Resolved on/off native Pitch changes at most.011cent.",
+      "remaining": "Toggle dynamics and combined extremes need separate qualification; r5 F outside[.5,2] explicitly falls back."
+    },
+    {
+      "control": "Drive",
+      "disposition": "keep production pending candidate acceptance",
+      "evidence": "C035-r2 improves relative gain/compression and all8 natural shape metrics, but14/18 absolute H1 errors worsen.",
+      "remaining": "Even harmonics, recovery, absolute level, alias and CPU limit general promotion."
+    },
+    {
+      "control": "Mix",
+      "disposition": "keep linear law",
+      "evidence": "Native coefficients within2.57e-8 of(1-m,m); LAB deviations at most.0015712. Equal-power conflicts with measured endpoint mixtures.",
+      "remaining": "Wet-engine timing and levels remain separate. Impulse wet-minus-dry peak gaps344native/220LAB frames are descriptive."
+    },
+    {
+      "control": "Bypass",
+      "disposition": "keep aligned dry precedence over Output/Mix",
+      "evidence": "All8 on rows meet original+/-.1dB body gain budget; native max deviation3.66e-9dB.",
+      "remaining": "Toggle/recovery and independent stereo tests absent from adopted static matrix."
+    },
+    {
+      "control": "Output",
+      "disposition": "keep post-mix10^(dB/20)",
+      "evidence": "282 measurable channel/scope observations pass original.05dB budget; max error.000002424dB.",
+      "remaining": "No LAB counterpart; automation/natural intermediate trims untested. Above-unit float samples are headroom observations."
+    },
+    {
+      "control": "Mode/preset UI",
+      "disposition": "keep press-target/menu fixes",
+      "evidence": "8 Chrome and9 native/asset checks pass; one historical-binary check skipped. All7 factory/manual preset audio pairs match.",
+      "remaining": "Installed MPC click/touch/reload verification remains absent for these edits."
+    },
+    {
+      "control": "Meters/state",
+      "disposition": "no speculative source change",
+      "evidence": "Static channel/release behavior supported; meter writes preserve paired audio.",
+      "remaining": "157notification expectation observed158 due first-block reset; original failed screen retained. Exact amplitude equality diagnostic fails by float rounding. Four original auxiliary state outputs pending per checkpoint."
+    }
+  ],
+  "candidate_dispositions": [
+    {
+      "id": "C006/C007",
+      "decision": "do not promote",
+      "reason": "C006 actual Pitch-12 retains source family and Formant+12 doubles it; C007 has no actual-native audio qualification."
+    },
+    {
+      "id": "C010original",
+      "decision": "retain as historical pilot",
+      "reason": "H250 pulse behavior demonstrated;65Hz had zero qualification and complete fallback."
+    },
+    {
+      "id": "C010-r2 A=F/P",
+      "decision": "frozen comparison",
+      "reason": "Repaired endpoint engineering; area gain causes systematic20log10(F/P) level swing. Counter safety is not sound acceptance."
+    },
+    {
+      "id": "C010-r3 A=sqrt(F/P)",
+      "decision": "no promotion",
+      "reason": "Reduced area gain swing but not a uniform level winner. H65 peak1.245725 remains above unity."
+    },
+    {
+      "id": "C010-r4 A=1",
+      "decision": "preferred fixed-gain continuation",
+      "reason": "Five exact H250 isolated steady level errors narrow to+2.03..+2.37dB; it worsens the two r3 states near-.68dB. No overall winner implied.",
+      "case_order": [
+        "P-12/F0",
+        "P0/F+12",
+        "P0/F0",
+        "P+12/F0",
+        "P0/F-12"
+      ],
+      "r3_minus_LAB_steady_db": [
+        5.042435269,
+        5.04461332,
+        2.371468479,
+        -0.6821075113,
+        -0.6784347664
+      ],
+      "r4_minus_LAB_steady_db": [
+        2.032135245,
+        2.034313357,
+        2.371468479,
+        2.32819237,
+        2.331865179
+      ]
+    },
+    {
+      "id": "C010-r5 modes/link A=1",
+      "decision": "continue qualification",
+      "reason": "14static query/off pairs pass engineering/readbacks and PCM equality.22/23 fixed family windows within20cent,0 supported failures,1 unresolved. Neutral equals frozenr4. Quantize boundary/reference history mismatch and RH65 headroom remain.",
+      "finish_record": {
+        "path": "/private/tmp/voxshift-p100-runs/agent061-c010-r5-modes-link-001/agent061-execution-finished.json",
+        "sha256": "a55b7df72582a08ee7dfe9c96ac6d988abbc21cced104546f5c946af5b0cc373",
+        "completed_pairs": 14,
+        "actual_outputs": 28,
+        "retry_count": 0,
+        "driver_sha256": "60a8a8082abcb9f56580667706a349d3b0a52e99fa7f955d9a99ecb73027530d",
+        "plan_sha256": "d563a90ae005fc593272a3748eed56fded4a4efdbcbb74205fe98678ef4d0dcb"
+      },
+      "limits": [
+        "F outside[.5,2] explicitly falls back",
+        "geometry8..192k does not prove all-rate native sound",
+        "rapid forced generation toggles outside capacity proof",
+        "natural/unvoiced/stereo/automation/resource/alias/listening not qualified"
+      ],
+      "final_analysis": {
+        "path": "evidence/parameter-100/agent061-report.json",
+        "sha256": "f129a0c33b89002347382dccffb14cb4599ed378248681ec43ba962141316f09"
+      }
+    },
+    {
+      "id": "C033 bias sign",
+      "decision": "retain research",
+      "reason": "Five qualified H2 phases improve141.3..175.6deg, while H125 shape worsens7.26->8.78/4.02->5.52/2.71->4.49dB at Drive50/75/100."
+    },
+    {
+      "id": "C035-r2 taper/compression",
+      "decision": "retain research",
+      "reason": "Actual relative D220 H1 error2.561->.588dB and8/8 natural shape metrics improve;14/18 absoluteH1 errors worsen. Drive100 high-input H2-44.56dBc vs LAB-22.17. Offset100ms recovery-93.11dBFS vs LAB-54.70. No general fidelity verdict."
+    }
+  ],
+  "next_requirements": [
+    "Complete target-independent r5 analysis before recommending sound",
+    "Freeze integration/source/build/runtime/rules before fresh full matrix or heldout opening",
+    "Measure actual rates/blocks, automation/reset, asymmetric stereo, unvoiced/transients, latency and resources for changed default",
+    "Keep unfitted absolute metrics and natural exceptions alongside shape diagnostics",
+    "Listening acceptance requires actual listener responses"
+  ],
+  "checked_capture_report_records": [
+    {
+      "path": "/private/tmp/voxshift-p100-runs/baseline-001/report.json",
+      "sha256": "b22d94c7125c40e5c29a0c27cddacdbd9d55210e678f2d77b77b76c08b5ab4e3"
+    },
+    {
+      "path": "/private/tmp/voxshift-p100-runs/C033-drive-001/report.json",
+      "sha256": "0d0e47cf8510b4676b49c8819d00862eda090b4d52d01a4fe7729f781204e1f1"
+    },
+    {
+      "path": "/private/tmp/voxshift-p100-runs/C035-drive-001/report.json",
+      "sha256": "1be8ae2cda45a32e5465feca22958986947c6292755102c3992d552227b8d8fd"
+    },
+    {
+      "path": "/private/tmp/voxshift-p100-runs/C043-mode-001/report.json",
+      "sha256": "a57e92facf156c7411b0b1d8933c5d7de222130eb507f7d6f72cd8638a0cbfce"
+    },
+    {
+      "path": "/private/tmp/voxshift-p100-runs/C010-r2-matrix-001/report.json",
+      "sha256": "0f542df87d4c7098a017a046c41cc8c062333bcbc690224b344b545058a52a4a"
+    },
+    {
+      "path": "/private/tmp/voxshift-p100-runs/agent051-robot-001/report.json",
+      "sha256": "b42752b49b0ec2ffcd3a4b8f5d801d5cae309c75c365fa3153cc7c07d331b659"
+    }
+  ],
+  "checked_declared_digest_count": 8,
+  "digest_check_scope": "Six capture reports match declared immutable digests, plus protocol-v2 and pitch-family helper; metadata/scalar hashing only, no WAV access.",
+  "read_source_records": [
+    {
+      "path": "evidence/parameter-100/AGENT_CONTRACT.md",
+      "sha256": "01df81f2daac28e33469d968394957047f257b36733202b80db07d5b279080fe"
+    },
+    {
+      "path": "evidence/parameter-100/PROTOCOL.md",
+      "sha256": "ecbed87e45ca100376e80c9adf4bdf6f7a4f69459d5549f8fac6897ddb5774c2"
+    },
+    {
+      "path": "evidence/parameter-100/protocol-v2.json",
+      "sha256": "95d86518bbdca850c1052a7377c7659c2483f7195097e2278c45fb65654fc956"
+    },
+    {
+      "path": "evidence/parameter-100/agent011-report.md",
+      "sha256": "359140348b6e91e352b484c01a80099486f4a5cc6b4b4802c0158908d2509503"
+    },
+    {
+      "path": "evidence/parameter-100/agent011-production-functional.json",
+      "sha256": "7beb657786b444c7deccc8a39ab2d1591183f93344cd3c49a1cb918fd89d4504"
+    },
+    {
+      "path": "evidence/parameter-100/agent012-findings.md",
+      "sha256": "ba28e57584dac9ebc1cdff94ae29cad47fafc0284164aacbb592eee1d591fc47"
+    },
+    {
+      "path": "evidence/parameter-100/agent017-findings.md",
+      "sha256": "ce1b69761439b9edcd837cc65a22d30b39cb16daeb1c25df93fe9a034a03b65e"
+    },
+    {
+      "path": "evidence/parameter-100/agent019-actual-neutral.md",
+      "sha256": "f285d6cd5c92624afcc8ff765a5aef7caf8cd11a95f0eb5c9ef3cf00b48d93f7"
+    },
+    {
+      "path": "evidence/parameter-100/agent021-report.md",
+      "sha256": "5a0408ead140025a55bdbc5925b19811bc3991eb5c5f2d48846055f577c41f88"
+    },
+    {
+      "path": "evidence/parameter-100/agent022-report.md",
+      "sha256": "fb3c3b5acf30d9a1556fd980c0297c7591c9c977ccbad99297b213f5905689e3"
+    },
+    {
+      "path": "evidence/parameter-100/agent023-report.md",
+      "sha256": "c1aef51baa79676f6a3e5e24d0547710145fb3390f83b5a5512d4a0184eb3ab7"
+    },
+    {
+      "path": "evidence/parameter-100/agent024-compact-report.json",
+      "sha256": "396d6db1359de1cf1c3d5fb36e91e953373b361cecb31886003d0965a1b2398f"
+    },
+    {
+      "path": "evidence/parameter-100/agent027-summary.json",
+      "sha256": "7a9acab32da037feee1a82959319a3427d6bd936a4d31dc0be2c5017bf8c180f"
+    },
+    {
+      "path": "evidence/parameter-100/agent032-c033-validation.md",
+      "sha256": "7574473f88f47c36b8dbee1189986908d4aef9f25673246e12081b675a5ccbdf"
+    },
+    {
+      "path": "evidence/parameter-100/agent032-c033-validation.json",
+      "sha256": "b1b50c62901e1b8dc940d6c458a395217583e83fcd41e5f835df598844ef6340"
+    },
+    {
+      "path": "evidence/parameter-100/agent034-report.md",
+      "sha256": "0a41a52a331023a7157fc139893d4d68014ad1b49c3b9ac750537f6e54139ff0"
+    },
+    {
+      "path": "evidence/parameter-100/agent035-report.md",
+      "sha256": "c494c468a5f0059f3097a905d6b6f68b1bd43baf92bfb96c3aaee8e74a518ce0"
+    },
+    {
+      "path": "evidence/parameter-100/agent036-c035-validation.md",
+      "sha256": "0c075972de17999bc59064095b372db189c1d6485eeda9e5b5021d33ce1b4bd9"
+    },
+    {
+      "path": "evidence/parameter-100/agent036-c035-validation.json",
+      "sha256": "541217b245899900165487bfb8be44fb1d4295428836095043f1da0c12179bcb"
+    },
+    {
+      "path": "evidence/parameter-100/agent043-report.md",
+      "sha256": "3cb374c27fb9e427534a06938ba3eec3d00de5e2005aef364d3f6416fbc8bdc9"
+    },
+    {
+      "path": "evidence/parameter-100/agent043-corrected-mode-verification.json",
+      "sha256": "d6a44327dbcef498f45ae6f26d8a0c6c20ed99e4743d264eaddf1093cba6a9dc"
+    },
+    {
+      "path": "evidence/parameter-100/agent045-report.md",
+      "sha256": "a8ea97a427b24e0874795d701d3b77b8fb43ba0b5536391171f328ff8fd02077"
+    },
+    {
+      "path": "evidence/parameter-100/agent048-glide-report.md",
+      "sha256": "09320b8503a7e53c8e19c7c15429978d6cafd3d5354ba5d3b2d1c34bb58bab9c"
+    },
+    {
+      "path": "evidence/parameter-100/agent049-voicing-report.md",
+      "sha256": "fa741d0cc37624025afca159b9b53633a10a08eee8e47c8c854f6ae22fc09443"
+    },
+    {
+      "path": "evidence/parameter-100/agent051-report.md",
+      "sha256": "a4d43e374bab062d111791e5f828f76e940774beb01f79e53bc8ae68098f6570"
+    },
+    {
+      "path": "evidence/parameter-100/agent054-report.md",
+      "sha256": "8ab84aa6175ab4f4a5f000fcf3f249138242c3881968b3fb473571d9f105b021"
+    },
+    {
+      "path": "evidence/parameter-100/agent059-link-order.md",
+      "sha256": "7b27ebf9c2a249dbb400060717f28325abc6ea1df7e3bfcca41e31a3a468abc3"
+    },
+    {
+      "path": "evidence/parameter-100/agent060-report.md",
+      "sha256": "d0e1dd1ac47217d5b699dce4895e6909984a49f6e94702249637fc5e1b140450"
+    },
+    {
+      "path": "evidence/parameter-100/agent064-link-semantics.md",
+      "sha256": "1089d5553503ce48fc771bd6199be08207506f5e629c4097eaa74c8228423928"
+    },
+    {
+      "path": "evidence/parameter-100/agent066-mix-recommendation.md",
+      "sha256": "53fbd9213e44a978f2eed158326f5aa7231aa15f1defe84c3dd80a75635fd593"
+    },
+    {
+      "path": "evidence/parameter-100/agent072-bypass-dry.md",
+      "sha256": "fe6286261919af75f9044231389c88a89302674f5f9020c9f550258561bfa4dc"
+    },
+    {
+      "path": "evidence/parameter-100/agent076-output-baseline.md",
+      "sha256": "aa3a9391cf531c8784554688d9f23c871ae3adafc1fa16abe8efd92cb31c001a"
+    },
+    {
+      "path": "evidence/parameter-100/agent079-native-meters.md",
+      "sha256": "4089eac6f9046ae2482c7e256919c1baded9508aeb55348dbd236561e8795839"
+    },
+    {
+      "path": "evidence/parameter-100/agent080-native-presets.md",
+      "sha256": "529ef77ffa8deffc385a463e372ef03d928dc311f6e3dcc5b837db8296439d84"
+    },
+    {
+      "path": "evidence/parameter-100/ui-button-verification.json",
+      "sha256": "c9e81f4f79e24af5c6f39692e6b34ace88c1683bd4dae0eed94c4810278f5ff0"
+    },
+    {
+      "path": "evidence/parameter-100/agent061-report.json",
+      "sha256": "f129a0c33b89002347382dccffb14cb4599ed378248681ec43ba962141316f09"
+    }
+  ],
+  "scope": {
+    "new_hosts": 0,
+    "new_renders": 0,
+    "audio_reads": 0,
+    "heldout_reads": 0,
+    "builds": 0,
+    "source_changes": 0,
+    "installs": 0,
+    "commits": 0
+  },
+  "limits": "Decision synthesis from existing measured reports. Original audio was not independently recomputed here. Hashes attest identity, not vendor implementation. This report authorizes no merge/push/install/new audio/threshold changes."
+}

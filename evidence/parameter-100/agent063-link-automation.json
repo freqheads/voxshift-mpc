@@ -1,0 +1,23 @@
+{
+  "schema": "voxshift-p100-agent063-v1",
+  "status": "source_and_retained_report_audit_no_execution",
+  "provenance": {
+    "method": "Frozen Python hashlib: 37/38 source/report links match; no binary/audio/private-manifest reads.",
+    "historical_mismatch": "064 current_engine predates Tracker ceil+1. Frozen/current diff has only Tracker and Robot fixes; Link unchanged.",
+    "production_engine_sha256": "0360b2663e9927ced5c9b96cb18a91e69342c14c859cdbf4fb72e3eb40f20ad6",
+    "r5_template_and_built_header_sha256": "e161f1b9046295fbd1cb769be3dcafada333b024075f0dfbcfa125ab63e7fb29",
+    "report_sha256": {
+      "059": "241eb1d8342a566937910ea42c4affdc944448e88e0f98d6a9b13d7330899c37",
+      "060": "cbcdff3257c2c64bb45e164d418f69924925f7cc401a37783a422cd4f8bd4b43",
+      "061": "f129a0c33b89002347382dccffb14cb4599ed378248681ec43ba962141316f09",
+      "064": "737bcd532ddbab427fff5ccca2a48bfd946d7fc903c3298e49d274451c4e2789"
+    }
+  },
+  "source_findings": [
+    "VoiceEngine.h:243-247 updates Pitch then Formant every H=256 frame with 1-exp(-H/(.01*sr)). R5:283-295 cascades per sample with 1-exp(-1/(.01*sr)). Held-Pitch Link toggle has one pole; concurrent linked Pitch changes have two. Reset seeds the unsmoothed linked sum.",
+    "Link adds nominal smoothed Pitch, never Quantize/Robot correction. Knobs remain independent. VoxShift.cpp:81 snapshots controls per process call. 059/064 unlinks, sets knobs, applies Link last, reads final state before processing; no in-flight ordering proof.",
+    "R5:165-185 preserves both clock phases while active. Births snapshot period/P/F/support/generation at140; controls never retune live grains. Ineligibility clears active; reacquisition seeds a generation and zero phases. Delayed eligibility selects grain/STFT at323-333 without crossfade."
+  ],
+  "actionable_risk_and_next_contract": "Unqualified: Link can move smoothed F across strict [.5,2], causing a direct delayed grain/STFT edge and reseed. Prospective root-authorized test: sustained H250, Transpose, Pitch+12/Formant+1, Drive0/Mix100/Output0; settle, Link off/on/off, >=100ms holds. On-edge crosses +12 effective semitones after about24.85ms under ideal sample smoothing. Preserve raw amplitude/time; record applied event offsets, F, eligibility/generation/seeds, safety counters and boundary first differences/short-window energy. Compare identical event timelines across callbacks1/37/128/511; expose block quantization. Require finite output, no safety failures, unchanged latency; report discontinuities without inventing sonic thresholds. Add in-domain Formant0 toggle to distinguish phase preservation from reseeding. ABI3 lacks direct phase/birth snapshots; separate source proof from counters.",
+  "limits": "059 readbacks and 061 fourteen static pairs/28 outputs do not qualify automation. Static178 matrices/source smoothing cannot prove continuity, reference gestures or listening acceptance. No host/build/test/capture/runtime changes."
+}

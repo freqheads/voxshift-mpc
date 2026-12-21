@@ -1,0 +1,572 @@
+{
+  "schema": "voxshift-p100-quantize-order-protocol-v1",
+  "status": "adopted_before_first_signal_capture",
+  "created_utc": "2026-12-21T15:23:51.917449+00:00",
+  "base_commit": "a6bdc5ffb18e923c7a9c212cb7f3092525f8e3b9",
+  "dsp_lab_commit": "63643e8aa908042e96864ad5cbc1815e4a34211c",
+  "objective": "Prospectively distinguish round(input MIDI)+Pitch from round(input MIDI+Pitch) using six stationary Quantize states. Intended native control behavior and descriptive reference observations remain separate; no listening or equivalence claim.",
+  "sample_rate": 48000,
+  "block_size": 128,
+  "program": 0,
+  "preroll_seconds": 0.25,
+  "tail_seconds": 1.0,
+  "fresh_instance_each_physical_capture": true,
+  "defaults": {
+    "Output": 0,
+    "Pitch": 0,
+    "Formant": 0,
+    "Link": 0,
+    "Mode": 0,
+    "Drive": 0,
+    "Mix": 100,
+    "Bypass": 0
+  },
+  "audible_context": {
+    "Output": 0,
+    "Pitch": 7,
+    "Formant": -3,
+    "Link": 0,
+    "Mode": 0,
+    "Drive": 25,
+    "Mix": 60,
+    "Bypass": 0
+  },
+  "sonic_parameter_order": [
+    "Output",
+    "Pitch",
+    "Formant",
+    "Link",
+    "Mode",
+    "Drive",
+    "Mix",
+    "Bypass"
+  ],
+  "static_setting_order": [
+    "Link=0",
+    "Mode",
+    "Pitch",
+    "Formant",
+    "Drive",
+    "Mix",
+    "Output",
+    "Bypass",
+    "Link=requested",
+    "read_all"
+  ],
+  "readback_tolerances": {
+    "native_physical_absolute": 0.0001,
+    "native_normalized_absolute": 1e-06,
+    "reference_numeric_absolute": 0.05,
+    "bool_enum": "exact; record coupled changes instead of silently restoring them"
+  },
+  "reference_mapping": {
+    "Output": null,
+    "Pitch": "pitch_semitones",
+    "Formant": "formant_semitones",
+    "Link": "formantlink",
+    "Mode": [
+      "Transpose",
+      "Quantize",
+      "Robot"
+    ],
+    "Drive": "drive=VoxShift_Drive/10",
+    "Mix": "mix",
+    "Bypass": "bypass"
+  },
+  "auxiliary_parameters": [],
+  "cases": [
+    {
+      "id": "quantize-p-0.4",
+      "family": "Mode",
+      "varied_control": "Pitch",
+      "value": -0.4,
+      "controls": {
+        "Output": 0,
+        "Pitch": -0.4,
+        "Formant": 0,
+        "Link": 0,
+        "Mode": 1,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "profiles": [
+        "Q223",
+        "Q230"
+      ],
+      "natural_anchor": false
+    },
+    {
+      "id": "quantize-p+0.0",
+      "family": "Mode",
+      "varied_control": "Pitch",
+      "value": 0.0,
+      "controls": {
+        "Output": 0,
+        "Pitch": 0.0,
+        "Formant": 0,
+        "Link": 0,
+        "Mode": 1,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "profiles": [
+        "Q223",
+        "Q230"
+      ],
+      "natural_anchor": false
+    },
+    {
+      "id": "quantize-p+0.4",
+      "family": "Mode",
+      "varied_control": "Pitch",
+      "value": 0.4,
+      "controls": {
+        "Output": 0,
+        "Pitch": 0.4,
+        "Formant": 0,
+        "Link": 0,
+        "Mode": 1,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "profiles": [
+        "Q223",
+        "Q230"
+      ],
+      "natural_anchor": false
+    }
+  ],
+  "natural_anchor_case_ids": [],
+  "profiles": {
+    "IMPULSE": {
+      "kind": "impulse",
+      "frames": 48000,
+      "impulse_frame": 12000,
+      "amplitudes": [
+        0.25,
+        -0.125
+      ]
+    },
+    "ZERO": {
+      "kind": "zero",
+      "body_seconds": 2.0,
+      "frames": 156000
+    },
+    "Q223": {
+      "kind": "known_harmonic_envelope",
+      "f0_hz": 223,
+      "body_seconds": 2.0,
+      "frames": 156000,
+      "body_rms_dbfs_before_fade": -18,
+      "edge_fade_seconds": 0.01
+    },
+    "Q230": {
+      "kind": "known_harmonic_envelope",
+      "f0_hz": 230,
+      "body_seconds": 2.0,
+      "frames": 156000,
+      "body_rms_dbfs_before_fade": -18,
+      "edge_fade_seconds": 0.01
+    }
+  },
+  "harmonic_profile": {
+    "envelope": "0.03*exp(-f/9000)+exp(-0.5*((f-800)/180)^2)+0.7*exp(-0.5*((f-1600)/240)^2)+0.5*exp(-0.5*((f-3200)/360)^2)",
+    "harmonic_indices": "1..floor(0.45*sample_rate/f0)",
+    "phases": "cosines; continuous integrated phase for CSTEP",
+    "gain": "one fixed gain from sum of squared harmonic magnitudes before edge fades; no output normalization"
+  },
+  "analysis": {
+    "H_source_time_frames": [
+      36000,
+      96000
+    ],
+    "D220_source_time_plateau_frames": [
+      [
+        40800,
+        60000
+      ],
+      [
+        88800,
+        108000
+      ],
+      [
+        136800,
+        156000
+      ]
+    ],
+    "CSTEP_source_time_plateau_frames": [
+      [
+        26400,
+        36000
+      ],
+      [
+        50400,
+        60000
+      ],
+      [
+        74400,
+        84000
+      ],
+      [
+        98400,
+        108000
+      ],
+      [
+        122400,
+        132000
+      ],
+      [
+        146400,
+        156000
+      ]
+    ],
+    "feature_window_conversion": "Add each processor neutral measured impulse delay once to source-time windows; no per-case fitted alignment. Preserve raw views.",
+    "natural_pitch_frames": 4096,
+    "natural_pitch_hop": 960,
+    "natural_pitch_source_body_frames": [
+      12000,
+      108000
+    ],
+    "yin": {
+      "fmin_hz": 30,
+      "fmax_hz": 2200,
+      "threshold": 0.15,
+      "rms_floor": 1e-06,
+      "selection_warning": "Keep all periods; first minimum is not a fundamental-family verdict."
+    },
+    "bands": {
+      "edges_hz": [
+        0.0,
+        31.25,
+        39.37253280921479,
+        49.60628287400623,
+        62.5,
+        78.74506561842958,
+        99.21256574801248,
+        125.0,
+        157.49013123685916,
+        198.42513149602493,
+        250.0,
+        314.9802624737183,
+        396.85026299204986,
+        500.0,
+        629.9605249474365,
+        793.7005259841,
+        1000.0,
+        1259.921049894873,
+        1587.4010519682,
+        2000.0,
+        2519.842099789746,
+        3174.8021039364,
+        4000.0,
+        5039.684199579492,
+        6349.6042078728,
+        8000.0,
+        10079.36839915899,
+        12699.208415745592,
+        16000.0,
+        24000.0
+      ],
+      "nperseg": 4096,
+      "noverlap": 3072,
+      "power_floor": 1e-20,
+      "shape_floor_dbfs": -100,
+      "active_absolute_floor_dbfs": -80,
+      "active_within_each_output_peak_db": 50,
+      "active_mask": "union of reference-active and candidate-active; preserve all raw bands",
+      "shape_band_indices": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28
+      ],
+      "shape_only": "subtract one mean candidate-minus-reference band dB offset over active union, retain offset and raw absolute errors"
+    },
+    "shape_fixture_fit": {
+      "shift_grid_st": [
+        -18,
+        18,
+        0.05
+      ],
+      "frequency_band_hz": [
+        200,
+        8000
+      ],
+      "method": "Compare measured harmonic dB levels to E(f/F) with one explicitly profiled common dB level offset; preserve full losses locally and raw absolute levels. Calibrate ideal grids before target/candidate capture.",
+      "unresolved": "Do not turn low confidence/sparse grids into a pass or physical-direction verdict."
+    },
+    "drive_harmonics": {
+      "fundamental_hz": 220,
+      "harmonics": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "comparison_harmonics": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "active_relative_floor_dbc": -40,
+      "active_absolute_floor_dbfs": -80,
+      "mask": "union; retain candidate-only excess/spurious energy"
+    },
+    "mix_law": "Unconstrained two-basis endpoint coefficient diagnostic in fixed steady window; record conditioning, coefficients and raw reconstruction residual. No fitted gain is applied to stored audio or generic comparison.",
+    "natural_feature_source_time_frames": [
+      12000,
+      108000
+    ]
+  },
+  "proposed_screening_budgets": {
+    "stationary_target_pitch_abs_cents": 20,
+    "cross_formant_pitch_spread_cents": 10,
+    "reference_pitch_median_abs_cents": 10,
+    "reference_pitch_p95_abs_cents": 35,
+    "resolvable_formant_shift_abs_st": 1,
+    "reference_shape_rms_db": 3,
+    "reference_rms_level_delta_db": 1.5,
+    "reference_prominent_harmonic_rms_delta_db": 3,
+    "mix_coefficient_delta": 0.03,
+    "mix_endpoint_model_residual_relative_db": -35,
+    "bypass_gain_delta_db": 0.1,
+    "output_gain_delta_db": 0.05,
+    "mode_settle_time_delta_ms": 50,
+    "silence_peak_linear": 1e-05,
+    "meter_normalized_error": 0.001,
+    "meter_write_audio_peak_delta": 1e-07,
+    "headroom": "descriptive floating peak/exceedance count, not a hard-clipping verdict"
+  },
+  "impulse_contexts": [
+    {
+      "id": "neutral",
+      "controls": {
+        "Output": 0,
+        "Pitch": 0,
+        "Formant": 0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      }
+    },
+    {
+      "id": "dry-p7",
+      "controls": {
+        "Output": 0,
+        "Pitch": 7,
+        "Formant": 0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 0,
+        "Bypass": 0
+      }
+    },
+    {
+      "id": "bypass-audible",
+      "controls": {
+        "Output": 0,
+        "Pitch": 7,
+        "Formant": -3,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 25,
+        "Mix": 60,
+        "Bypass": 1
+      }
+    },
+    {
+      "id": "wet-p7",
+      "controls": {
+        "Output": 0,
+        "Pitch": 7,
+        "Formant": 0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      }
+    }
+  ],
+  "auxiliary_capture_budget": {
+    "total_native": 0,
+    "retain_outputs": true
+  },
+  "counts": {
+    "auxiliary_native": 0,
+    "baseline_retained_outputs": 22,
+    "distinct_native_natural": 0,
+    "distinct_native_sonic": 6,
+    "distinct_native_synthetic": 6,
+    "distinct_reference_sonic": 6,
+    "impulse_plus_silence_per_processor": 5,
+    "tagged_natural_rows": 0,
+    "tagged_states": 3,
+    "tagged_synthetic_rows": 6,
+    "unique_control_vectors": 3
+  },
+  "retention": {
+    "baseline_and_finalists": "retain all raw audio/configs/manifests locally; verified aliases instead of copied reference WAVs",
+    "broad_development_disposable_only_after": "independent second WAV read/metric recomputation and finite/length/readback/file/input/output/reference identity checks, with compact permanent scalars/provenance",
+    "failure": "preserve entire partial owned workspace; no hidden retry or overwrite",
+    "persistent_new_budget_gib": 3,
+    "planned_target_gib": 2.5,
+    "stop_free_space_gib": 1,
+    "old_files_deletion": false,
+    "baseline_estimate_gib_upper": 0.65,
+    "metadata": "compact; full analyzer curves local only when specifically diagnostic"
+  },
+  "heldout": "No natural or held-out input access in this synthetic-only probe.",
+  "perceptual_claim": "Blind real-vocal sessions may be prepared; without participant responses no listening, sonic-identity or equivalence verdict.",
+  "performed": {
+    "plugin_host_loads": 0,
+    "signal_captures": 0,
+    "heldout_target_access": false
+  },
+  "natural_primary_ids": [],
+  "heldout_scope": "Not applicable; no natural inputs selected.",
+  "derived_from_protocol": {
+    "path": "/private/tmp/voxshift-parameter-100/evidence/parameter-100/protocol-v2.json",
+    "sha256": "95d86518bbdca850c1052a7377c7659c2483f7195097e2278c45fb65654fc956"
+  },
+  "execution_authorization": "Preparation only under root delegation; exact plan SHA authorization is required before normal hosting.",
+  "quantize_order_measurement_policy": {
+    "native_source_law": "With voiced tracker: shift=Pitch+round(tracked MIDI)-tracked MIDI. Robot MIDI60 and tracker ceil+1 changes are already in the supplied frozen C011-tracker build.",
+    "hypotheses": [
+      {
+        "profile": "Q223",
+        "source_hz": 223,
+        "source_midi_A440": 57.23448223674774,
+        "pitch_semitones": -0.4,
+        "source_intended_round_input_then_add_pitch_midi": 56.6,
+        "source_intended_round_input_then_add_pitch_hz": 214.97519305553413,
+        "alternative_add_pitch_then_round_midi": 57.0,
+        "alternative_add_pitch_then_round_hz": 220.0,
+        "hypothesis_separation_cents": -39.99999999999986
+      },
+      {
+        "profile": "Q223",
+        "source_hz": 223,
+        "source_midi_A440": 57.23448223674774,
+        "pitch_semitones": 0.0,
+        "source_intended_round_input_then_add_pitch_midi": 57.0,
+        "source_intended_round_input_then_add_pitch_hz": 220.0,
+        "alternative_add_pitch_then_round_midi": 57.0,
+        "alternative_add_pitch_then_round_hz": 220.0,
+        "hypothesis_separation_cents": 0.0
+      },
+      {
+        "profile": "Q223",
+        "source_hz": 223,
+        "source_midi_A440": 57.23448223674774,
+        "pitch_semitones": 0.4,
+        "source_intended_round_input_then_add_pitch_midi": 57.4,
+        "source_intended_round_input_then_add_pitch_hz": 225.14225623929045,
+        "alternative_add_pitch_then_round_midi": 58.0,
+        "alternative_add_pitch_then_round_hz": 233.08188075904496,
+        "hypothesis_separation_cents": -60.00000000000014
+      },
+      {
+        "profile": "Q230",
+        "source_hz": 230,
+        "source_midi_A440": 57.76956404903659,
+        "pitch_semitones": -0.4,
+        "source_intended_round_input_then_add_pitch_midi": 57.6,
+        "source_intended_round_input_then_add_pitch_hz": 227.75828324510306,
+        "alternative_add_pitch_then_round_midi": 57.0,
+        "alternative_add_pitch_then_round_hz": 220.0,
+        "hypothesis_separation_cents": 60.00000000000014
+      },
+      {
+        "profile": "Q230",
+        "source_hz": 230,
+        "source_midi_A440": 57.76956404903659,
+        "pitch_semitones": 0.0,
+        "source_intended_round_input_then_add_pitch_midi": 58.0,
+        "source_intended_round_input_then_add_pitch_hz": 233.08188075904496,
+        "alternative_add_pitch_then_round_midi": 58.0,
+        "alternative_add_pitch_then_round_hz": 233.08188075904496,
+        "hypothesis_separation_cents": 0.0
+      },
+      {
+        "profile": "Q230",
+        "source_hz": 230,
+        "source_midi_A440": 57.76956404903659,
+        "pitch_semitones": 0.4,
+        "source_intended_round_input_then_add_pitch_midi": 58.4,
+        "source_intended_round_input_then_add_pitch_hz": 238.52991146631206,
+        "alternative_add_pitch_then_round_midi": 58.0,
+        "alternative_add_pitch_then_round_hz": 233.08188075904496,
+        "hypothesis_separation_cents": 39.99999999999986
+      }
+    ],
+    "interpretation": "Every YIN candidate is interpreted by unchanged measure_pitch_family before either target is considered. Both target grids are separate witnesses; no target-guided roster, frequency selection or fit.",
+    "family_policy": {
+      "analysis_ceiling_hz": 8000.0,
+      "harmonic_absolute_floor_dbfs": -80.0,
+      "harmonic_relative_floor_db": -40.0,
+      "spectral_absolute_floor_dbfs_per_hz": -100.0,
+      "spectral_relative_floor_db": -40.0,
+      "grid_match_radius_bins": 1.5,
+      "grid_rms_residual_limit_bins": 1.25,
+      "minimum_matched_spectral_power_fraction": 0.95,
+      "minimum_prominent_harmonics": 2,
+      "minimum_matched_spectral_peaks": 2,
+      "equivalent_family_tolerance_cents": 5.0
+    },
+    "source_time_frames": [
+      36000,
+      96000
+    ],
+    "views": [
+      "raw",
+      "fixed_neutral_time"
+    ],
+    "neutral_delay_policy": "One freshly measured left-channel neutral impulse delay per processor, added once to the fixed source-time window; both impulse-channel peaks and all reported delays retained. No per-case alignment.",
+    "stationary_source_intended_abs_cents_screen": 20,
+    "screen_source": "Unchanged original proposed_screening_budgets.stationary_target_pitch_abs_cents; unresolved family evidence stays unresolved and cannot pass.",
+    "reference_hypotheses": "Both quantization orders are descriptive prospective alternatives, evaluated independently against measured reference families; neither is assumed from native source.",
+    "raw_observations": "Retain all complete float32 stereo WAVs, full raw levels/DC/peaks/startup/tail/headroom/bands, both timing views, all YIN candidates/spectral partials, every family grid and both intended-grid witnesses. No output normalization, gain/time/polarity/frequency fitting, waveform score or listening verdict.",
+    "capture_count": "Exactly 6 native+6 reference sonic outputs plus the unchanged 4 impulse contexts and silence per processor =22. All 10 calibration/silence outputs are explicit fresh repeat observations, not retries. No auxiliary output.",
+    "failure_policy": "No hidden retry, overwrite or deletion; preserve accessible partial outputs and report failures/unavailable states as inconclusive.",
+    "retention": "All22 outputs and selected full diagnostics retained under the common storage root; minimum1GiB free and maximum3GiB cumulative new captures."
+  }
+}

@@ -1,0 +1,2441 @@
+{
+  "schema": "voxshift-agent011-C010-Tracker-only-original-ceil-plus-one-v1",
+  "status": "component_only_complete_no_plugin_renders",
+  "root_followup_authorization": "Root requested exact before/after fresh Tracker-only own-header variants for proposed hi=min(250,ceil(sr/(decimation*65))+1), several rates65/66/125/1000/noise/silence; do not modify production or rerender existing VST cases; separate tracker fix from Engine qualification floor.",
+  "unchanged_original_header": {
+    "path": "/private/tmp/voxshift-p100-models/C010/project/src/LegacyEngine.h",
+    "sha256": "c53703711c880b109a0cdd4555c3021d82a15ef9dfb7c3a1e62ca0b8b41784e3"
+  },
+  "source_expression_before": "std::min(250,int(sr_/(decimation_*65)))",
+  "source_expression_after": "std::min(250,int(std::ceil(sr_/(decimation_*65)))+1)",
+  "single_expression_change": true,
+  "variants": {
+    "original": {
+      "header": {
+        "path": "/private/tmp/voxshift-p100-runs/agent010-c010-pulse-grid-run001/agent011-tracker-variants/original-LegacyEngine.h",
+        "sha256": "c53703711c880b109a0cdd4555c3021d82a15ef9dfb7c3a1e62ca0b8b41784e3"
+      },
+      "binary": {
+        "path": "/private/tmp/voxshift-p100-runs/agent010-c010-pulse-grid-run001/agent011-tracker-variants/original-Tracker-only",
+        "sha256": "4f2ea80ad4b18d617dfa76707d64a4608c24d66919b7bb6cf7202bfbf68ab900"
+      }
+    },
+    "ceil_plus_one": {
+      "header": {
+        "path": "/private/tmp/voxshift-p100-runs/agent010-c010-pulse-grid-run001/agent011-tracker-variants/ceil_plus_one-LegacyEngine.h",
+        "sha256": "d818c816b7b113b235fe34bf69bf1ad98ebf7497703a1518698a2dc885ff45b0"
+      },
+      "binary": {
+        "path": "/private/tmp/voxshift-p100-runs/agent010-c010-pulse-grid-run001/agent011-tracker-variants/ceil_plus_one-Tracker-only",
+        "sha256": "a6b316a9c9ca35da3a0928dedb350287bcb6c95cc9ee138acda9d4526d575b5f"
+      }
+    }
+  },
+  "source_records": [
+    {
+      "path": "/private/tmp/voxshift-parameter-100/evidence/parameter-100/agent011_tracker_variants.py",
+      "sha256": "2ea99d06eee3b56a3be0983cb10a8f88e97f174ae351daba2627f45cdadace58"
+    },
+    {
+      "path": "/private/tmp/voxshift-parameter-100/evidence/parameter-100/agent011-tracker-variant-probe.cpp",
+      "sha256": "f120badbcccd8ecbfe29f996124e2698ae7314b4c4a17693a0adb72d6d582754"
+    },
+    {
+      "path": "/private/tmp/voxshift-parameter-100/comparison/parameter100_features.py",
+      "sha256": "969d9b4bc098935ec2a469f82072301cfec03d158b3c71ec93f8f6c22d1d0f08"
+    }
+  ],
+  "compile_records": [
+    {
+      "variant": "original",
+      "command": [
+        "/usr/bin/c++",
+        "-isystem",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+        "-std=c++17",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-DTRACKER_VARIANT_HEADER=\"/private/tmp/voxshift-p100-runs/agent010-c010-pulse-grid-run001/agent011-tracker-variants/original-LegacyEngine.h\"",
+        "/private/tmp/voxshift-parameter-100/evidence/parameter-100/agent011-tracker-variant-probe.cpp",
+        "-o",
+        "/private/tmp/voxshift-p100-runs/agent010-c010-pulse-grid-run001/agent011-tracker-variants/original-Tracker-only"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "header": {
+        "path": "/private/tmp/voxshift-p100-runs/agent010-c010-pulse-grid-run001/agent011-tracker-variants/original-LegacyEngine.h",
+        "sha256": "c53703711c880b109a0cdd4555c3021d82a15ef9dfb7c3a1e62ca0b8b41784e3"
+      }
+    },
+    {
+      "variant": "ceil_plus_one",
+      "command": [
+        "/usr/bin/c++",
+        "-isystem",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+        "-std=c++17",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-DTRACKER_VARIANT_HEADER=\"/private/tmp/voxshift-p100-runs/agent010-c010-pulse-grid-run001/agent011-tracker-variants/ceil_plus_one-LegacyEngine.h\"",
+        "/private/tmp/voxshift-parameter-100/evidence/parameter-100/agent011-tracker-variant-probe.cpp",
+        "-o",
+        "/private/tmp/voxshift-p100-runs/agent010-c010-pulse-grid-run001/agent011-tracker-variants/ceil_plus_one-Tracker-only"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "header": {
+        "path": "/private/tmp/voxshift-p100-runs/agent010-c010-pulse-grid-run001/agent011-tracker-variants/ceil_plus_one-LegacyEngine.h",
+        "sha256": "d818c816b7b113b235fe34bf69bf1ad98ebf7497703a1518698a2dc885ff45b0"
+      }
+    }
+  ],
+  "native_plugin_loads": 0,
+  "native_plugin_renders": 0,
+  "native_tracker_component_runs": 60,
+  "input_cases": 30,
+  "python": "/private/tmp/voxshift-main-pin-verify-env/bin/python",
+  "dsp_lab": {
+    "package": "freqheads-dsp-lab",
+    "version": "1.2.0.dev0",
+    "source_commit": "63643e8aa908042e96864ad5cbc1815e4a34211c"
+  },
+  "runtime_records_verified_before_after": 3478,
+  "sample_rates": [
+    8000,
+    44100,
+    48000,
+    96000,
+    192000
+  ],
+  "rows": [
+    {
+      "rate": 8000,
+      "case": "H65",
+      "recipe": {
+        "kind": "same_public_known_harmonic_envelope",
+        "f0_hz": 65,
+        "preparation": {
+          "profile": "COMPONENT-H65",
+          "kind": "known_harmonic_envelope",
+          "sample_rate": 8000,
+          "preparation": "P100 profile; input gain only; no captured-output normalization",
+          "fixed_input_gain": 0.05213580784642243
+        },
+        "matches_retained_48k_PCM_when_available": false
+      },
+      "input_mono": {
+        "path": "/private/tmp/voxshift-p100-runs/agent010-c010-pulse-grid-run001/agent011-tracker-variants/8000-H65.mono.f32",
+        "sha256": "44249354677fb5501d12a95ad8fbd07e6ca86c47bd029172a4a1181245872e21"
+      },
+      "input_peak": 1.085793137550354,
+      "frames": 26000,
+      "measurements": {
+        "original": {
+          "sample_rate": 8000,
+          "frames": 26000,
+          "voiced_samples": 0,
+          "unvoiced_samples": 26000,
+          "engine_strict_65_1000_eligible_samples": 0,
+          "voiced_below_65_samples": 0,
+          "voiced_above_1000_samples": 0,
+          "minimum_voiced_hz": 0,
+          "maximum_voiced_hz": 0,
+          "steady_frames": [
+            6000,
+            16000
+          ],
+          "steady_total_samples": 10000,
+          "steady_voiced_samples": 0,
+          "steady_unvoiced_samples": 10000,
+          "steady_engine_eligible_samples": 0,
+          "steady_minimum_voiced_hz": 0,
+          "steady_maximum_voiced_hz": 0,
+          "final_stored_hz": 220,
+          "final_voiced": false,
+          "analysis_events_full_local": {
+            "path": "/private/tmp/voxshift-p100-runs/agent010-c010-pulse-grid-run001/agent011-tracker-variants/8000-H65-original.json",
+            "sha256": "a7e90d840fcdd5ab02b23190493b3b51985d2fe73a1fa41940e38add252eb460"
+          }
+        },
+        "ceil_plus_one": {
+          "sample_rate": 8000,
+          "frames": 26000,
+          "voiced_samples": 15616,
+          "unvoiced_samples": 10384,
+          "engine_strict_65_1000_eligible_samples": 14848,
+          "voiced_below_65_samples": 768,
+          "voiced_above_1000_samples": 0,
+          "minimum_voiced_hz": 64.9964752197,
+          "maximum_voiced_hz": 65.0118179321,
+          "steady_frames": [
+            6000,
+            16000
+          ],
+          "steady_total_samples": 10000,
+          "steady_voiced_samples": 10000,
+          "steady_unvoiced_samples": 0,
+          "steady_engine_eligible_samples": 9744,
+          "steady_minimum_voiced_hz": 64.9964752197,
+          "steady_maximum_voiced_hz": 65.0118179321,
+          "final_stored_hz": 65.0060348511,
+          "final_voiced": false,
+          "analysis_events_full_local": {
+            "path": "/private/tmp/voxshift-p100-runs/agent010-c010-pulse-grid-run001/agent011-tracker-variants/8000-H65-ceil_plus_one.json",
+            "sha256": "bc8adeb54c5b8f603b5d85b782eda37a9b3c32e12ffd14f24cbd5d201a7f828d"
+          }
+        }
+      }
+    },
+    {
+      "rate": 8000,
+      "case": "H66",
+      "recipe": {
+        "kind": "same_public_known_harmonic_envelope",
+        "f0_hz": 66,
+        "preparation": {
+          "profile": "COMPONENT-H66",
+          "kind": "known_harmonic_envelope",
+          "sample_rate": 8000,
+          "preparation": "P100 profile; input gain only; no captured-output normalization",
+          "fixed_input_gain": 0.05256533160658821
+        },
+        "matches_retained_48k_PCM_when_available": false
+      },
+      "input_mono": {
+        "path": "/private/tmp/voxshift-p100-runs/agent010-c010-pulse-grid-run001/agent011-tracker-variants/8000-H66.mono.f32",
+        "sha256": "06b5a451d8f9120174e97ab9a6eee4ded5bc589df4ec0389c517ed0f1312d565"
+      },
+      "input_peak": 1.0757360458374023,
+      "frames": 26000,
+      "measurements": {
+        "original": {
+          "sample_rate": 8000,
+          "frames": 26000,
+          "voiced_samples": 15616,
+          "unvoiced_samples": 10384,
+          "engine_strict_65_1000_eligible_samples": 15616,
+          "voiced_below_65_samples": 0,
+          "voiced_above_1000_samples": 0,
+          "minimum_voiced_hz": 65.994102478,
+          "maximum_voiced_hz": 66.0310668945,
+          "steady_frames": [
+            6000,
+            16000
+          ],
+          "steady_total_samples": 10000,
+          "steady_voiced_samples": 10000,
+          "steady_unvoiced_samples": 0,
+          "steady_engine_eligible_samples": 10000,
+          "steady_minimum_voiced_hz": 66.0038909912,
+          "steady_maximum_voiced_hz": 66.0223007202,
+          "final_stored_hz": 66.0115814209,
+          "final_voiced": false,
+          "analysis_events_full_local": {
+            "path": "/private/tmp/voxshift-p100-runs/agent010-c010-pulse-grid-run001/agent011-tracker-variants/8000-H66-original.json",
+            "sha256": "6ef82bcecd0308f6aa49470147f9564c1978ec3627c146ebedb7bb4c59fb8791"
+          }
+        },
+        "ceil_plus_one": {
+          "sample_rate": 8000,
+          "frames": 26000,
+          "voiced_samples": 15616,
+          "unvoiced_samples": 10384,
+          "engine_strict_65_1000_eligible_samples": 15616,
+          "voiced_below_65_samples": 0,
+          "voiced_above_1000_samples": 0,
+          "minimum_voiced_hz": 65.994102478,
+          "maximum_voiced_hz": 66.0310668945,
+          "steady_frames": [
+            6000,
+            16000
+          ],
+          "steady_total_samples": 10000,
+          "steady_voiced_samples": 10000,
+          "steady_unvoiced_samples": 0,
+          "steady_engine_eligible_samples": 10000,
+          "steady_minimum_voiced_hz": 66.0038909912,
+          "steady_maximum_voiced_hz": 66.0223007202,
+          "final_stored_hz": 66.0115814209,
+          "final_voiced": false,
+          "analysis_events_full_local": {
+            "path": "/private/tmp/voxshift-p100-runs/agent010-c010-pulse-grid-run001/agent011-tracker-variants/8000-H66-ceil_plus_one.json",
+            "sha256": "6ef82bcecd0308f6aa49470147f9564c1978ec3627c146ebedb7bb4c59fb8791"
+          }
+        }
+      }
+    },
+    {
+      "rate": 8000,
+      "case": "H125",
+      "recipe": {
+        "kind": "same_public_known_harmonic_envelope",
+        "f0_hz": 125,
+        "preparation": {
+          "profile": "COMPONENT-H125",
+          "kind": "known_harmonic_envelope",
+          "sample_rate": 8000,
+          "preparation": "P100 profile; input gain only; no captured-output normalization",
+          "fixed_input_gain": 0.0724848606084382
+        },
+        "matches_retained_48k_PCM_when_available": false
+      },
+      "input_mono": {
+        "path": "/private/tmp/voxshift-p100-runs/agent010-c010-pulse-grid-run001/agent011-tracker-variants/8000-H125.mono.f32",
+        "sha256": "c6df9169bfa8ad5b65326c88c43023bda47ef4325f25104ac672fbd634b5355a"
+      },
+      "input_peak": 0.7768089175224304,
+      "frames": 26000,
+      "measurements": {
+        "original": {
+          "sample_rate": 8000,
+          "frames": 26000,
+          "voiced_samples": 15872,
+          "unvoiced_samples": 10128,
+          "engine_strict_65_1000_eligible_samples": 15872,
+          "voiced_below_65_samples": 0,
+          "voiced_above_1000_samples": 0,
+          "minimum_voiced_hz": 125.008483887,
+          "maximum_voiced_hz": 125.013343811,
+          "steady_frames": [
+            6000,
+            16000
+          ],
+          "steady_total_samples": 10000,
+          "steady_voiced_samples": 10000,
+          "steady_unvoiced_samples": 0,
+          "steady_engine_eligible_samples": 10000,
+          "steady_minimum_voiced_hz": 125.013343811,
+          "steady_maximum_voiced_hz": 125.013343811,
+          "final_stored_hz": 125.008529663,
+          "final_voiced": false,
+          "analysis_events_full_local": {
+            "path": "/private/tmp/voxshift-p100-runs/agent010-c010-pulse-grid-run001/agent011-tracker-variants/8000-H125-original.json",
+            "sha256": "abdc396fcaa390f6fd9e5b1afdebda7d582b850359afc38be37fee1736703e54"
+          }
+        },
+        "ceil_plus_one": {
+          "sample_rate": 8000,
+          "frames": 26000,
+          "voiced_samples": 15872,
+          "unvoiced_samples": 10128,
+          "engine_strict_65_1000_eligible_samples": 15872,
+          "voiced_below_65_samples": 0,
+          "voiced_above_1000_samples": 0,
+          "minimum_voiced_hz": 125.008483887,
+          "maximum_voiced_hz": 125.013343811,
+          "steady_frames": [
+            6000,
+            16000
+          ],
+          "steady_total_samples": 10000,
+          "steady_voiced_samples": 10000,
+          "steady_unvoiced_samples": 0,
+          "steady_engine_eligible_samples": 10000,
+          "steady_minimum_voiced_hz": 125.013343811,
+          "steady_maximum_voiced_hz": 125.013343811,
+          "final_stored_hz": 125.008529663,
+          "final_voiced": false,
+          "analysis_events_full_local": {
+            "path": "/private/tmp/voxshift-p100-runs/agent010-c010-pulse-grid-run001/agent011-tracker-variants/8000-H125-ceil_plus_one.json",
+            "sha256": "abdc396fcaa390f6fd9e5b1afdebda7d582b850359afc38be37fee1736703e54"
+          }
+        }
+      }
+    },
+    {
+      "rate": 8000,
+      "case": "H1000",
+      "recipe": {
+        "kind": "same_public_known_harmonic_envelope",
+        "f0_hz": 1000,
+        "preparation": {
+          "profile": "COMPONENT-H1000",
+          "kind": "known_harmonic_envelope",
+          "sample_rate": 8000,
+          "preparation": "P100 profile; input gain only; no captured-output normalization",
+          "fixed_input_gain": 0.23001696740352226
+        },
+        "matches_retained_48k_PCM_when_available": false
+      },
+      "input_mono": {
+        "path": "/private/tmp/voxshift-p100-runs/agent010-c010-pulse-grid-run001/agent011-tracker-variants/8000-H1000.mono.f32",
+        "sha256": "663f4b4075456983de6abc23bb5cddc240c4068bfdcb8916587cb5371199fe79"
+      },
+      "input_peak": 0.28694722056388855,
+      "frames": 26000,
+      "measurements": {
+        "original": {
+          "sample_rate": 8000,
+          "frames": 26000,
+          "voiced_samples": 16384,
+          "unvoiced_samples": 9616,
+          "engine_strict_65_1000_eligible_samples": 0,
+          "voiced_below_65_samples": 0,
+          "voiced_above_1000_samples": 16384,
+          "minimum_voiced_hz": 1001.59326172,
+          "maximum_voiced_hz": 1014.27276611,
+          "steady_frames": [
+            6000,
+            16000
+          ],
+          "steady_total_samples": 10000,
+          "steady_voiced_samples": 10000,
+          "steady_unvoiced_samples": 0,
+          "steady_engine_eligible_samples": 0,
+          "steady_minimum_voiced_hz": 1006.58068848,
+          "steady_maximum_voiced_hz": 1006.58068848,
+          "final_stored_hz": 1001.59326172,
+          "final_voiced": false,
+          "analysis_events_full_local": {
+            "path": "/private/tmp/voxshift-p100-runs/agent010-c010-pulse-grid-run001/agent011-tracker-variants/8000-H1000-original.json",
+            "sha256": "49049e0f544bb0fdaab77d0f774f3ceb053954de6bd0b28e970567bcb096ec84"
+          }
+        },
+        "ceil_plus_one": {
+          "sample_rate": 8000,
+          "frames": 26000,
+          "voiced_samples": 16384,
+          "unvoiced_samples": 9616,
+          "engine_strict_65_1000_eligible_samples": 0,
+          "voiced_below_65_samples": 0,
+          "voiced_above_1000_samples": 16384,
+          "minimum_voiced_hz": 1001.59326172,
+          "maximum_voiced_hz": 1014.27276611,
+          "steady_frames": [
+            6000,
+            16000
+          ],
+          "steady_total_samples": 10000,
+          "steady_voiced_samples": 10000,
+          "steady_unvoiced_samples": 0,
+          "steady_engine_eligible_samples": 0,
+          "steady_minimum_voiced_hz": 1006.58068848,
+          "steady_maximum_voiced_hz": 1006.58068848,
+          "final_stored_hz": 1001.59326172,
+          "final_voiced": false,
+          "analysis_events_full_local": {
+            "path": "/private/tmp/voxshift-p100-runs/agent010-c010-pulse-grid-run001/agent011-tracker-variants/8000-H1000-ceil_plus_one.json",
+            "sha256": "49049e0f544bb0fdaab77d0f774f3ceb053954de6bd0b28e970567bcb096ec84"
+          }
+        }
+      }
+    },
+    {
+      "rate": 8000,
+      "case": "noise",
+      "recipe": {
+        "kind": "noise",
+        "normal_noise_sigma": 0.12589254117941673,
+        "seed": 11065,
+        "body_seconds": 2.0,
+        "preroll_seconds": 0.25,
+        "tail_seconds": 1.0
+      },
+      "input_mono": {
+        "path": "/private/tmp/voxshift-p100-runs/agent010-c010-pulse-grid-run001/agent011-tracker-variants/8000-noise.mono.f32",
+        "sha256": "a66681674942b330cb3cdcfe1ffceafffe888ea74c6681c48bdfbbd739d19d37"
+      },
+      "input_peak": 0.48910120129585266,
+      "frames": 26000,
+      "measurements": {
+        "original": {
+          "sample_rate": 8000,
+          "frames": 26000,
+          "voiced_samples": 0,
+          "unvoiced_samples": 26000,
+          "engine_strict_65_1000_eligible_samples": 0,
+          "voiced_below_65_samples": 0,
+          "voiced_above_1000_samples": 0,
+          "minimum_voiced_hz": 0,
+          "maximum_voiced_hz": 0,
+          "steady_frames": [
+            6000,
+            16000
+          ],
+          "steady_total_samples": 10000,
+          "steady_voiced_samples": 0,
+          "steady_unvoiced_samples": 10000,
+          "steady_engine_eligible_samples": 0,
+          "steady_minimum_voiced_hz": 0,
+          "steady_maximum_voiced_hz": 0,
+          "final_stored_hz": 220,
+          "final_voiced": false,
+          "analysis_events_full_local": {
+            "path": "/private/tmp/voxshift-p100-runs/agent010-c010-pulse-grid-run001/agent011-tracker-variants/8000-noise-original.json",
+            "sha256": "a7e90d840fcdd5ab02b23190493b3b51985d2fe73a1fa41940e38add252eb460"
+          }
+        },
+        "ceil_plus_one": {
+          "sample_rate": 8000,
+          "frames": 26000,
+          "voiced_samples": 0,
+          "unvoiced_samples": 26000,
+          "engine_strict_65_1000_eligible_samples": 0,
+          "voiced_below_65_samples": 0,
+          "voiced_above_1000_samples": 0,
+          "minimum_voiced_hz": 0,
+          "maximum_voiced_hz": 0,
+          "steady_frames": [
+            6000,
+            16000
+          ],
+          "steady_total_samples": 10000,
+          "steady_voiced_samples": 0,
+          "steady_unvoiced_samples": 10000,
+          "steady_engine_eligible_samples": 0,
+          "steady_minimum_voiced_hz": 0,
+          "steady_maximum_voiced_hz": 0,
+          "final_stored_hz": 220,
+          "final_voiced": false,
+          "analysis_events_full_local": {
+            "path": "/private/tmp/voxshift-p100-runs/agent010-c010-pulse-grid-run001/agent011-tracker-variants/8000-noise-ceil_plus_one.json",
+            "sha256": "a7e90d840fcdd5ab02b23190493b3b51985d2fe73a1fa41940e38add252eb460"
+          }
+        }
+      }
+    },
+    {
+      "rate": 8000,
+      "case": "silence",
+      "recipe": {
+        "kind": "silence",
+        "normal_noise_sigma": null,
+        "seed": null,
+        "body_seconds": 2.0,
+        "preroll_seconds": 0.25,
+        "tail_seconds": 1.0
+      },
+      "input_mono": {
+        "path": "/private/tmp/voxshift-p100-runs/agent010-c010-pulse-grid-run001/agent011-tracker-variants/8000-silence.mono.f32",
+        "sha256": "df4c8fb53c1900a495cc652cac110dfc218e1416f9d884c880c8ebad89ab3d14"
+      },
+      "input_peak": 0.0,
+      "frames": 26000,
+      "measurements": {
+        "original": {
+          "sample_rate": 8000,
+          "frames": 26000,
+          "voiced_samples": 0,
+          "unvoiced_samples": 26000,
+          "engine_strict_65_1000_eligible_samples": 0,
+          "voiced_below_65_samples": 0,
+          "voiced_above_1000_samples": 0,
+          "minimum_voiced_hz": 0,
+          "maximum_voiced_hz": 0,
+          "steady_frames": [
+            6000,
+            16000
+          ],
+          "steady_total_samples": 10000,
+          "steady_voiced_samples": 0,
+          "steady_unvoiced_samples": 10000,
+          "steady_engine_eligible_samples": 0,
+          "steady_minimum_voiced_hz": 0,
+          "steady_maximum_voiced_hz": 0,
+          "final_stored_hz": 220,
+          "final_voiced": false,
+          "analysis_events_full_local": {
+            "path": "/private/tmp/voxshift-p100-runs/agent010-c010-pulse-grid-run001/agent011-tracker-variants/8000-silence-original.json",
+            "sha256": "a7e90d840fcdd5ab02b23190493b3b51985d2fe73a1fa41940e38add252eb460"
+          }
+        },
+        "ceil_plus_one": {
+          "sample_rate": 8000,
+          "frames": 26000,
+          "voiced_samples": 0,
+          "unvoiced_samples": 26000,
+          "engine_strict_65_1000_eligible_samples": 0,
+          "voiced_below_65_samples": 0,
+          "voiced_above_1000_samples": 0,
+          "minimum_voiced_hz": 0,
+          "maximum_voiced_hz": 0,
+          "steady_frames": [
+            6000,
+            16000
+          ],
+          "steady_total_samples": 10000,
+          "steady_voiced_samples": 0,
+          "steady_unvoiced_samples": 10000,
+          "steady_engine_eligible_samples": 0,
+          "steady_minimum_voiced_hz": 0,
+          "steady_maximum_voiced_hz": 0,
+          "final_stored_hz": 220,
+          "final_voiced": false,
+          "analysis_events_full_local": {
+            "path": "/private/tmp/voxshift-p100-runs/agent010-c010-pulse-grid-run001/agent011-tracker-variants/8000-silence-ceil_plus_one.json",
+            "sha256": "a7e90d840fcdd5ab02b23190493b3b51985d2fe73a1fa41940e38add252eb460"
+          }
+        }
+      }
+    },
+    {
+      "rate": 44100,
+      "case": "H65",
+      "recipe": {
+        "kind": "same_public_known_harmonic_envelope",
+        "f0_hz": 65,
+        "preparation": {
+          "profile": "COMPONENT-H65",
+          "kind": "known_harmonic_envelope",
+          "sample_rate": 44100,
+          "preparation": "P100 profile; input gain only; no captured-output normalization",
+          "fixed_input_gain": 0.0517044011082334
+        },
+        "matches_retained_48k_PCM_when_available": false
+      },
+      "input_mono": {
+        "path": "/private/tmp/voxshift-p100-runs/agent010-c010-pulse-grid-run001/agent011-tracker-variants/44100-H65.mono.f32",
+        "sha256": "efc070fdd25691ef5e72fe42ee07c2bdb9ed2c9d0838110aa3f55e3466b1cadd"
+      },
+      "input_peak": 1.2431293725967407,
+      "frames": 143325,
+      "measurements": {
+        "original": {
+          "sample_rate": 44100,
+          "frames": 143325,
+          "voiced_samples": 0,
+          "unvoiced_samples": 143325,
+          "engine_strict_65_1000_eligible_samples": 0,
+          "voiced_below_65_samples": 0,
+          "voiced_above_1000_samples": 0,
+          "minimum_voiced_hz": 0,
+          "maximum_voiced_hz": 0,
+          "steady_frames": [
+            33075,
+            88200
+          ],
+          "steady_total_samples": 55125,
+          "steady_voiced_samples": 0,
+          "steady_unvoiced_samples": 55125,
+          "steady_engine_eligible_samples": 0,
+          "steady_minimum_voiced_hz": 0,
+          "steady_maximum_voiced_hz": 0,
+          "final_stored_hz": 220,
+          "final_voiced": false,
+          "analysis_events_full_local": {
+            "path": "/private/tmp/voxshift-p100-runs/agent010-c010-pulse-grid-run001/agent011-tracker-variants/44100-H65-original.json",
+            "sha256": "93c1d18f370fb60667c68609a24d61f40394821f79f774e1727ddb82f3190132"
+          }
+        },
+        "ceil_plus_one": {
+          "sample_rate": 44100,
+          "frames": 143325,
+          "voiced_samples": 87040,
+          "unvoiced_samples": 56285,
+          "engine_strict_65_1000_eligible_samples": 2048,
+          "voiced_below_65_samples": 84992,
+          "voiced_above_1000_samples": 0,
+          "minimum_voiced_hz": 64.9873809814,
+          "maximum_voiced_hz": 65.0086135864,
+          "steady_frames": [
+            33075,
+            88200
+          ],
+          "steady_total_samples": 55125,
+          "steady_voiced_samples": 55125,
+          "steady_unvoiced_samples": 0,
+          "steady_engine_eligible_samples": 1024,
+          "steady_minimum_voiced_hz": 64.9873809814,
+          "steady_maximum_voiced_hz": 65.0086135864,
+          "final_stored_hz": 64.9982070923,
+          "final_voiced": false,
+          "analysis_events_full_local": {
+            "path": "/private/tmp/voxshift-p100-runs/agent010-c010-pulse-grid-run001/agent011-tracker-variants/44100-H65-ceil_plus_one.json",
+            "sha256": "ef52617b09c7cbcc4ecd8e150976f33edc49150ade9c161bab22acf4680fce65"
+          }
+        }
+      }
+    },
+    {
+      "rate": 44100,
+      "case": "H66",
+      "recipe": {
+        "kind": "same_public_known_harmonic_envelope",
+        "f0_hz": 66,
+        "preparation": {
+          "profile": "COMPONENT-H66",
+          "kind": "known_harmonic_envelope",
+          "sample_rate": 44100,
+          "preparation": "P100 profile; input gain only; no captured-output normalization",
+          "fixed_input_gain": 0.05210063348265664
+        },
+        "matches_retained_48k_PCM_when_available": false
+      },
+      "input_mono": {
+        "path": "/private/tmp/voxshift-p100-runs/agent010-c010-pulse-grid-run001/agent011-tracker-variants/44100-H66.mono.f32",
+        "sha256": "a977060c4a33b2c84a56c585e18ca9f4c41f50407a443db464e03e9be93f72da"
+      },
+      "input_peak": 1.2336004972457886,
+      "frames": 143325,
+      "measurements": {
+        "original": {
+          "sample_rate": 44100,
+          "frames": 143325,
+          "voiced_samples": 87040,
+          "unvoiced_samples": 56285,
+          "engine_strict_65_1000_eligible_samples": 87040,
+          "voiced_below_65_samples": 0,
+          "voiced_above_1000_samples": 0,
+          "minimum_voiced_hz": 65.9912490845,
+          "maximum_voiced_hz": 66.0116195679,
+          "steady_frames": [
+            33075,
+            88200
+          ],
+          "steady_total_samples": 55125,
+          "steady_voiced_samples": 55125,
+          "steady_unvoiced_samples": 0,
+          "steady_engine_eligible_samples": 55125,
+          "steady_minimum_voiced_hz": 65.9912490845,
+          "steady_maximum_voiced_hz": 66.0116195679,
+          "final_stored_hz": 66.0000457764,
+          "final_voiced": false,
+          "analysis_events_full_local": {
+            "path": "/private/tmp/voxshift-p100-runs/agent010-c010-pulse-grid-run001/agent011-tracker-variants/44100-H66-original.json",
+            "sha256": "37281a5edc82120714435dbd42c77d21247ff86460f46bdbe6789e8d53507be7"
+          }
+        },
+        "ceil_plus_one": {
+          "sample_rate": 44100,
+          "frames": 143325,
+          "voiced_samples": 87040,
+          "unvoiced_samples": 56285,
+          "engine_strict_65_1000_eligible_samples": 87040,
+          "voiced_below_65_samples": 0,
+          "voiced_above_1000_samples": 0,
+          "minimum_voiced_hz": 65.9912490845,
+          "maximum_voiced_hz": 66.0116195679,
+          "steady_frames": [
+            33075,
+            88200
+          ],
+          "steady_total_samples": 55125,
+          "steady_voiced_samples": 55125,
+          "steady_unvoiced_samples": 0,
+          "steady_engine_eligible_samples": 55125,
+          "steady_minimum_voiced_hz": 65.9912490845,
+          "steady_maximum_voiced_hz": 66.0116195679,
+          "final_stored_hz": 66.0000457764,
+          "final_voiced": false,
+          "analysis_events_full_local": {
+            "path": "/private/tmp/voxshift-p100-runs/agent010-c010-pulse-grid-run001/agent011-tracker-variants/44100-H66-ceil_plus_one.json",
+            "sha256": "37281a5edc82120714435dbd42c77d21247ff86460f46bdbe6789e8d53507be7"
+          }
+        }
+      }
+    },
+    {
+      "rate": 44100,
+      "case": "H125",
+      "recipe": {
+        "kind": "same_public_known_harmonic_envelope",
+        "f0_hz": 125,
+        "preparation": {
+          "profile": "COMPONENT-H125",
+          "kind": "known_harmonic_envelope",
+          "sample_rate": 44100,
+          "preparation": "P100 profile; input gain only; no captured-output normalization",
+          "fixed_input_gain": 0.07170238083718943
+        },
+        "matches_retained_48k_PCM_when_available": false
+      },
+      "input_mono": {
+        "path": "/private/tmp/voxshift-p100-runs/agent010-c010-pulse-grid-run001/agent011-tracker-variants/44100-H125.mono.f32",
+        "sha256": "adb0c1383a612b732454c4c5c50aaea222d53fdf63f9f88cfc607ff7e0beca90"
+      },
+      "input_peak": 0.8958480358123779,
+      "frames": 143325,
+      "measurements": {
+        "original": {
+          "sample_rate": 44100,
+          "frames": 143325,
+          "voiced_samples": 87040,
+          "unvoiced_samples": 56285,
+          "engine_strict_65_1000_eligible_samples": 87040,
+          "voiced_below_65_samples": 0,
+          "voiced_above_1000_samples": 0,
+          "minimum_voiced_hz": 125.001800537,
+          "maximum_voiced_hz": 125.036842346,
+          "steady_frames": [
+            33075,
+            88200
+          ],
+          "steady_total_samples": 55125,
+          "steady_voiced_samples": 55125,
+          "steady_unvoiced_samples": 0,
+          "steady_engine_eligible_samples": 55125,
+          "steady_minimum_voiced_hz": 125.001800537,
+          "steady_maximum_voiced_hz": 125.036842346,
+          "final_stored_hz": 125.016052246,
+          "final_voiced": false,
+          "analysis_events_full_local": {
+            "path": "/private/tmp/voxshift-p100-runs/agent010-c010-pulse-grid-run001/agent011-tracker-variants/44100-H125-original.json",
+            "sha256": "56b34d61015b63ef1d6d561e5c0a70cff909e7622288182ed43b04f7219b1955"
+          }
+        },
+        "ceil_plus_one": {
+          "sample_rate": 44100,
+          "frames": 143325,
+          "voiced_samples": 87040,
+          "unvoiced_samples": 56285,
+          "engine_strict_65_1000_eligible_samples": 87040,
+          "voiced_below_65_samples": 0,
+          "voiced_above_1000_samples": 0,
+          "minimum_voiced_hz": 125.001800537,
+          "maximum_voiced_hz": 125.036842346,
+          "steady_frames": [
+            33075,
+            88200
+          ],
+          "steady_total_samples": 55125,
+          "steady_voiced_samples": 55125,
+          "steady_unvoiced_samples": 0,
+          "steady_engine_eligible_samples": 55125,
+          "steady_minimum_voiced_hz": 125.001800537,
+          "steady_maximum_voiced_hz": 125.036842346,
+          "final_stored_hz": 125.016052246,
+          "final_voiced": false,
+          "analysis_events_full_local": {
+            "path": "/private/tmp/voxshift-p100-runs/agent010-c010-pulse-grid-run001/agent011-tracker-variants/44100-H125-ceil_plus_one.json",
+            "sha256": "56b34d61015b63ef1d6d561e5c0a70cff909e7622288182ed43b04f7219b1955"
+          }
+        }
+      }
+    },
+    {
+      "rate": 44100,
+      "case": "H1000",
+      "recipe": {
+        "kind": "same_public_known_harmonic_envelope",
+        "f0_hz": 1000,
+        "preparation": {
+          "profile": "COMPONENT-H1000",
+          "kind": "known_harmonic_envelope",
+          "sample_rate": 44100,
+          "preparation": "P100 profile; input gain only; no captured-output normalization",
+          "fixed_input_gain": 0.22902064938354655
+        },
+        "matches_retained_48k_PCM_when_available": false
+      },
+      "input_mono": {
+        "path": "/private/tmp/voxshift-p100-runs/agent010-c010-pulse-grid-run001/agent011-tracker-variants/44100-H1000.mono.f32",
+        "sha256": "dff374259471bcc1e6275d97503127b3c5830357e4cc3476a601378d9c6f1c1b"
+      },
+      "input_peak": 0.33020997047424316,
+      "frames": 143325,
+      "measurements": {
+        "original": {
+          "sample_rate": 44100,
+          "frames": 143325,
+          "voiced_samples": 89088,
+          "unvoiced_samples": 54237,
+          "engine_strict_65_1000_eligible_samples": 0,
+          "voiced_below_65_samples": 0,
+          "voiced_above_1000_samples": 89088,
+          "minimum_voiced_hz": 1003.41998291,
+          "maximum_voiced_hz": 1004.85089111,
+          "steady_frames": [
+            33075,
+            88200
+          ],
+          "steady_total_samples": 55125,
+          "steady_voiced_samples": 55125,
+          "steady_unvoiced_samples": 0,
+          "steady_engine_eligible_samples": 0,
+          "steady_minimum_voiced_hz": 1003.59002686,
+          "steady_maximum_voiced_hz": 1004.24291992,
+          "final_stored_hz": 1003.41998291,
+          "final_voiced": false,
+          "analysis_events_full_local": {
+            "path": "/private/tmp/voxshift-p100-runs/agent010-c010-pulse-grid-run001/agent011-tracker-variants/44100-H1000-original.json",
+            "sha256": "27f224c4981d03c27e4d0d2458eff7ac21b5b86c8d68ea440f0f657dfcacade1"
+          }
+        },
+        "ceil_plus_one": {
+          "sample_rate": 44100,
+          "frames": 143325,
+          "voiced_samples": 89088,
+          "unvoiced_samples": 54237,
+          "engine_strict_65_1000_eligible_samples": 0,
+          "voiced_below_65_samples": 0,
+          "voiced_above_1000_samples": 89088,
+          "minimum_voiced_hz": 1003.41998291,
+          "maximum_voiced_hz": 1004.85089111,
+          "steady_frames": [
+            33075,
+            88200
+          ],
+          "steady_total_samples": 55125,
+          "steady_voiced_samples": 55125,
+          "steady_unvoiced_samples": 0,
+          "steady_engine_eligible_samples": 0,
+          "steady_minimum_voiced_hz": 1003.59002686,
+          "steady_maximum_voiced_hz": 1004.24291992,
+          "final_stored_hz": 1003.41998291,
+          "final_voiced": false,
+          "analysis_events_full_local": {
+            "path": "/private/tmp/voxshift-p100-runs/agent010-c010-pulse-grid-run001/agent011-tracker-variants/44100-H1000-ceil_plus_one.json",
+            "sha256": "27f224c4981d03c27e4d0d2458eff7ac21b5b86c8d68ea440f0f657dfcacade1"
+          }
+        }
+      }
+    },
+    {
+      "rate": 44100,
+      "case": "noise",
+      "recipe": {
+        "kind": "noise",
+        "normal_noise_sigma": 0.12589254117941673,
+        "seed": 11065,
+        "body_seconds": 2.0,
+        "preroll_seconds": 0.25,
+        "tail_seconds": 1.0
+      },
+      "input_mono": {
+        "path": "/private/tmp/voxshift-p100-runs/agent010-c010-pulse-grid-run001/agent011-tracker-variants/44100-noise.mono.f32",
+        "sha256": "271cec25b8ee7905e5e306f89f828e016ce736b8d0ae8433474caa54f0851109"
+      },
+      "input_peak": 0.5444545149803162,
+      "frames": 143325,
+      "measurements": {
+        "original": {
+          "sample_rate": 44100,
+          "frames": 143325,
+          "voiced_samples": 0,
+          "unvoiced_samples": 143325,
+          "engine_strict_65_1000_eligible_samples": 0,
+          "voiced_below_65_samples": 0,
+          "voiced_above_1000_samples": 0,
+          "minimum_voiced_hz": 0,
+          "maximum_voiced_hz": 0,
+          "steady_frames": [
+            33075,
+            88200
+          ],
+          "steady_total_samples": 55125,
+          "steady_voiced_samples": 0,
+          "steady_unvoiced_samples": 55125,
+          "steady_engine_eligible_samples": 0,
+          "steady_minimum_voiced_hz": 0,
+          "steady_maximum_voiced_hz": 0,
+          "final_stored_hz": 220,
+          "final_voiced": false,
+          "analysis_events_full_local": {
+            "path": "/private/tmp/voxshift-p100-runs/agent010-c010-pulse-grid-run001/agent011-tracker-variants/44100-noise-original.json",
+            "sha256": "93c1d18f370fb60667c68609a24d61f40394821f79f774e1727ddb82f3190132"
+          }
+        },
+        "ceil_plus_one": {
+          "sample_rate": 44100,
+          "frames": 143325,
+          "voiced_samples": 0,
+          "unvoiced_samples": 143325,
+          "engine_strict_65_1000_eligible_samples": 0,
+          "voiced_below_65_samples": 0,
+          "voiced_above_1000_samples": 0,
+          "minimum_voiced_hz": 0,
+          "maximum_voiced_hz": 0,
+          "steady_frames": [
+            33075,
+            88200
+          ],
+          "steady_total_samples": 55125,
+          "steady_voiced_samples": 0,
+          "steady_unvoiced_samples": 55125,
+          "steady_engine_eligible_samples": 0,
+          "steady_minimum_voiced_hz": 0,
+          "steady_maximum_voiced_hz": 0,
+          "final_stored_hz": 220,
+          "final_voiced": false,
+          "analysis_events_full_local": {
+            "path": "/private/tmp/voxshift-p100-runs/agent010-c010-pulse-grid-run001/agent011-tracker-variants/44100-noise-ceil_plus_one.json",
+            "sha256": "93c1d18f370fb60667c68609a24d61f40394821f79f774e1727ddb82f3190132"
+          }
+        }
+      }
+    },
+    {
+      "rate": 44100,
+      "case": "silence",
+      "recipe": {
+        "kind": "silence",
+        "normal_noise_sigma": null,
+        "seed": null,
+        "body_seconds": 2.0,
+        "preroll_seconds": 0.25,
+        "tail_seconds": 1.0
+      },
+      "input_mono": {
+        "path": "/private/tmp/voxshift-p100-runs/agent010-c010-pulse-grid-run001/agent011-tracker-variants/44100-silence.mono.f32",
+        "sha256": "4e3d16ddd85233a7eb8fe7ccfa6ae505a2e9aa782a862011347449723f27b509"
+      },
+      "input_peak": 0.0,
+      "frames": 143325,
+      "measurements": {
+        "original": {
+          "sample_rate": 44100,
+          "frames": 143325,
+          "voiced_samples": 0,
+          "unvoiced_samples": 143325,
+          "engine_strict_65_1000_eligible_samples": 0,
+          "voiced_below_65_samples": 0,
+          "voiced_above_1000_samples": 0,
+          "minimum_voiced_hz": 0,
+          "maximum_voiced_hz": 0,
+          "steady_frames": [
+            33075,
+            88200
+          ],
+          "steady_total_samples": 55125,
+          "steady_voiced_samples": 0,
+          "steady_unvoiced_samples": 55125,
+          "steady_engine_eligible_samples": 0,
+          "steady_minimum_voiced_hz": 0,
+          "steady_maximum_voiced_hz": 0,
+          "final_stored_hz": 220,
+          "final_voiced": false,
+          "analysis_events_full_local": {
+            "path": "/private/tmp/voxshift-p100-runs/agent010-c010-pulse-grid-run001/agent011-tracker-variants/44100-silence-original.json",
+            "sha256": "93c1d18f370fb60667c68609a24d61f40394821f79f774e1727ddb82f3190132"
+          }
+        },
+        "ceil_plus_one": {
+          "sample_rate": 44100,
+          "frames": 143325,
+          "voiced_samples": 0,
+          "unvoiced_samples": 143325,
+          "engine_strict_65_1000_eligible_samples": 0,
+          "voiced_below_65_samples": 0,
+          "voiced_above_1000_samples": 0,
+          "minimum_voiced_hz": 0,
+          "maximum_voiced_hz": 0,
+          "steady_frames": [
+            33075,
+            88200
+          ],
+          "steady_total_samples": 55125,
+          "steady_voiced_samples": 0,
+          "steady_unvoiced_samples": 55125,
+          "steady_engine_eligible_samples": 0,
+          "steady_minimum_voiced_hz": 0,
+          "steady_maximum_voiced_hz": 0,
+          "final_stored_hz": 220,
+          "final_voiced": false,
+          "analysis_events_full_local": {
+            "path": "/private/tmp/voxshift-p100-runs/agent010-c010-pulse-grid-run001/agent011-tracker-variants/44100-silence-ceil_plus_one.json",
+            "sha256": "93c1d18f370fb60667c68609a24d61f40394821f79f774e1727ddb82f3190132"
+          }
+        }
+      }
+    },
+    {
+      "rate": 48000,
+      "case": "H65",
+      "recipe": {
+        "kind": "same_public_known_harmonic_envelope",
+        "f0_hz": 65,
+        "preparation": {
+          "profile": "COMPONENT-H65",
+          "kind": "known_harmonic_envelope",
+          "sample_rate": 48000,
+          "preparation": "P100 profile; input gain only; no captured-output normalization",
+          "fixed_input_gain": 0.05170386932487655
+        },
+        "matches_retained_48k_PCM_when_available": true
+      },
+      "input_mono": {
+        "path": "/private/tmp/voxshift-p100-runs/agent010-c010-pulse-grid-run001/agent011-tracker-variants/48000-H65.mono.f32",
+        "sha256": "02ff88fd721079aeca62575b5b3e2b4d4417e0482de16a0f1fb14b048d06b057"
+      },
+      "input_peak": 1.2473057508468628,
+      "frames": 156000,
+      "measurements": {
+        "original": {
+          "sample_rate": 48000,
+          "frames": 156000,
+          "voiced_samples": 0,
+          "unvoiced_samples": 156000,
+          "engine_strict_65_1000_eligible_samples": 0,
+          "voiced_below_65_samples": 0,
+          "voiced_above_1000_samples": 0,
+          "minimum_voiced_hz": 0,
+          "maximum_voiced_hz": 0,
+          "steady_frames": [
+            36000,
+            96000
+          ],
+          "steady_total_samples": 60000,
+          "steady_voiced_samples": 0,
+          "steady_unvoiced_samples": 60000,
+          "steady_engine_eligible_samples": 0,
+          "steady_minimum_voiced_hz": 0,
+          "steady_maximum_voiced_hz": 0,
+          "final_stored_hz": 220,
+          "final_voiced": false,
+          "analysis_events_full_local": {
+            "path": "/private/tmp/voxshift-p100-runs/agent010-c010-pulse-grid-run001/agent011-tracker-variants/48000-H65-original.json",
+            "sha256": "a02225991d10424ab1e258835bb3f8dd6ab97341417aabdd3e2ab52f2ebf82f5"
+          }
+        },
+        "ceil_plus_one": {
+          "sample_rate": 48000,
+          "frames": 156000,
+          "voiced_samples": 94208,
+          "unvoiced_samples": 61792,
+          "engine_strict_65_1000_eligible_samples": 3072,
+          "voiced_below_65_samples": 91136,
+          "voiced_above_1000_samples": 0,
+          "minimum_voiced_hz": 64.9895858765,
+          "maximum_voiced_hz": 65.0074539185,
+          "steady_frames": [
+            36000,
+            96000
+          ],
+          "steady_total_samples": 60000,
+          "steady_voiced_samples": 60000,
+          "steady_unvoiced_samples": 0,
+          "steady_engine_eligible_samples": 1024,
+          "steady_minimum_voiced_hz": 64.9895858765,
+          "steady_maximum_voiced_hz": 65.0074539185,
+          "final_stored_hz": 64.998664856,
+          "final_voiced": false,
+          "analysis_events_full_local": {
+            "path": "/private/tmp/voxshift-p100-runs/agent010-c010-pulse-grid-run001/agent011-tracker-variants/48000-H65-ceil_plus_one.json",
+            "sha256": "41e17892ccd0ba44d3eec85ec5bc09df361a8d5a102340edd0fb5f29bba06a4c"
+          }
+        }
+      }
+    },
+    {
+      "rate": 48000,
+      "case": "H66",
+      "recipe": {
+        "kind": "same_public_known_harmonic_envelope",
+        "f0_hz": 66,
+        "preparation": {
+          "profile": "COMPONENT-H66",
+          "kind": "known_harmonic_envelope",
+          "sample_rate": 48000,
+          "preparation": "P100 profile; input gain only; no captured-output normalization",
+          "fixed_input_gain": 0.05210008794126517
+        },
+        "matches_retained_48k_PCM_when_available": false
+      },
+      "input_mono": {
+        "path": "/private/tmp/voxshift-p100-runs/agent010-c010-pulse-grid-run001/agent011-tracker-variants/48000-H66.mono.f32",
+        "sha256": "8cc0b153f9073d10f2bc2eb9746e7444b761f1d4235675967a085a9a44b7228d"
+      },
+      "input_peak": 1.2378143072128296,
+      "frames": 156000,
+      "measurements": {
+        "original": {
+          "sample_rate": 48000,
+          "frames": 156000,
+          "voiced_samples": 94208,
+          "unvoiced_samples": 61792,
+          "engine_strict_65_1000_eligible_samples": 94208,
+          "voiced_below_65_samples": 0,
+          "voiced_above_1000_samples": 0,
+          "minimum_voiced_hz": 65.9849472046,
+          "maximum_voiced_hz": 66.0133132935,
+          "steady_frames": [
+            36000,
+            96000
+          ],
+          "steady_total_samples": 60000,
+          "steady_voiced_samples": 60000,
+          "steady_unvoiced_samples": 0,
+          "steady_engine_eligible_samples": 60000,
+          "steady_minimum_voiced_hz": 65.9849472046,
+          "steady_maximum_voiced_hz": 66.0133132935,
+          "final_stored_hz": 65.9990615845,
+          "final_voiced": false,
+          "analysis_events_full_local": {
+            "path": "/private/tmp/voxshift-p100-runs/agent010-c010-pulse-grid-run001/agent011-tracker-variants/48000-H66-original.json",
+            "sha256": "845904db512f57ddf381810f055a08bd701f948dbf945dfe8bb830c4429b3e55"
+          }
+        },
+        "ceil_plus_one": {
+          "sample_rate": 48000,
+          "frames": 156000,
+          "voiced_samples": 94208,
+          "unvoiced_samples": 61792,
+          "engine_strict_65_1000_eligible_samples": 94208,
+          "voiced_below_65_samples": 0,
+          "voiced_above_1000_samples": 0,
+          "minimum_voiced_hz": 65.9849472046,
+          "maximum_voiced_hz": 66.0133132935,
+          "steady_frames": [
+            36000,
+            96000
+          ],
+          "steady_total_samples": 60000,
+          "steady_voiced_samples": 60000,
+          "steady_unvoiced_samples": 0,
+          "steady_engine_eligible_samples": 60000,
+          "steady_minimum_voiced_hz": 65.9849472046,
+          "steady_maximum_voiced_hz": 66.0133132935,
+          "final_stored_hz": 65.9990615845,
+          "final_voiced": false,
+          "analysis_events_full_local": {
+            "path": "/private/tmp/voxshift-p100-runs/agent010-c010-pulse-grid-run001/agent011-tracker-variants/48000-H66-ceil_plus_one.json",
+            "sha256": "845904db512f57ddf381810f055a08bd701f948dbf945dfe8bb830c4429b3e55"
+          }
+        }
+      }
+    },
+    {
+      "rate": 48000,
+      "case": "H125",
+      "recipe": {
+        "kind": "same_public_known_harmonic_envelope",
+        "f0_hz": 125,
+        "preparation": {
+          "profile": "COMPONENT-H125",
+          "kind": "known_harmonic_envelope",
+          "sample_rate": 48000,
+          "preparation": "P100 profile; input gain only; no captured-output normalization",
+          "fixed_input_gain": 0.07170163768875798
+        },
+        "matches_retained_48k_PCM_when_available": true
+      },
+      "input_mono": {
+        "path": "/private/tmp/voxshift-p100-runs/agent010-c010-pulse-grid-run001/agent011-tracker-variants/48000-H125.mono.f32",
+        "sha256": "f1effed7c6e261d15a6cd68b5d2b5ea5fdbc8961395007a26e699c43adcc3ece"
+      },
+      "input_peak": 0.8988669514656067,
+      "frames": 156000,
+      "measurements": {
+        "original": {
+          "sample_rate": 48000,
+          "frames": 156000,
+          "voiced_samples": 95232,
+          "unvoiced_samples": 60768,
+          "engine_strict_65_1000_eligible_samples": 95232,
+          "voiced_below_65_samples": 0,
+          "voiced_above_1000_samples": 0,
+          "minimum_voiced_hz": 124.993247986,
+          "maximum_voiced_hz": 125.007232666,
+          "steady_frames": [
+            36000,
+            96000
+          ],
+          "steady_total_samples": 60000,
+          "steady_voiced_samples": 60000,
+          "steady_unvoiced_samples": 0,
+          "steady_engine_eligible_samples": 60000,
+          "steady_minimum_voiced_hz": 125.005355835,
+          "steady_maximum_voiced_hz": 125.007232666,
+          "final_stored_hz": 124.993247986,
+          "final_voiced": false,
+          "analysis_events_full_local": {
+            "path": "/private/tmp/voxshift-p100-runs/agent010-c010-pulse-grid-run001/agent011-tracker-variants/48000-H125-original.json",
+            "sha256": "16aaaba60db64c3c7c3c4e100eb15a70fa4de01d6cfe8c50fe7774f944d16805"
+          }
+        },
+        "ceil_plus_one": {
+          "sample_rate": 48000,
+          "frames": 156000,
+          "voiced_samples": 95232,
+          "unvoiced_samples": 60768,
+          "engine_strict_65_1000_eligible_samples": 95232,
+          "voiced_below_65_samples": 0,
+          "voiced_above_1000_samples": 0,
+          "minimum_voiced_hz": 124.993247986,
+          "maximum_voiced_hz": 125.007232666,
+          "steady_frames": [
+            36000,
+            96000
+          ],
+          "steady_total_samples": 60000,
+          "steady_voiced_samples": 60000,
+          "steady_unvoiced_samples": 0,
+          "steady_engine_eligible_samples": 60000,
+          "steady_minimum_voiced_hz": 125.005355835,
+          "steady_maximum_voiced_hz": 125.007232666,
+          "final_stored_hz": 124.993247986,
+          "final_voiced": false,
+          "analysis_events_full_local": {
+            "path": "/private/tmp/voxshift-p100-runs/agent010-c010-pulse-grid-run001/agent011-tracker-variants/48000-H125-ceil_plus_one.json",
+            "sha256": "16aaaba60db64c3c7c3c4e100eb15a70fa4de01d6cfe8c50fe7774f944d16805"
+          }
+        }
+      }
+    },
+    {
+      "rate": 48000,
+      "case": "H1000",
+      "recipe": {
+        "kind": "same_public_known_harmonic_envelope",
+        "f0_hz": 1000,
+        "preparation": {
+          "profile": "COMPONENT-H1000",
+          "kind": "known_harmonic_envelope",
+          "sample_rate": 48000,
+          "preparation": "P100 profile; input gain only; no captured-output normalization",
+          "fixed_input_gain": 0.22901704319131394
+        },
+        "matches_retained_48k_PCM_when_available": true
+      },
+      "input_mono": {
+        "path": "/private/tmp/voxshift-p100-runs/agent010-c010-pulse-grid-run001/agent011-tracker-variants/48000-H1000.mono.f32",
+        "sha256": "f7d352918b71fbafe36e0256cbd6d4d3096e56034cae4bb82a6eaf95c88c0be2"
+      },
+      "input_peak": 0.3316155672073364,
+      "frames": 156000,
+      "measurements": {
+        "original": {
+          "sample_rate": 48000,
+          "frames": 156000,
+          "voiced_samples": 97280,
+          "unvoiced_samples": 58720,
+          "engine_strict_65_1000_eligible_samples": 0,
+          "voiced_below_65_samples": 0,
+          "voiced_above_1000_samples": 97280,
+          "minimum_voiced_hz": 1001.42230225,
+          "maximum_voiced_hz": 1005.58660889,
+          "steady_frames": [
+            36000,
+            96000
+          ],
+          "steady_total_samples": 60000,
+          "steady_voiced_samples": 60000,
+          "steady_unvoiced_samples": 0,
+          "steady_engine_eligible_samples": 0,
+          "steady_minimum_voiced_hz": 1003.02941895,
+          "steady_maximum_voiced_hz": 1003.43377686,
+          "final_stored_hz": 1001.42230225,
+          "final_voiced": false,
+          "analysis_events_full_local": {
+            "path": "/private/tmp/voxshift-p100-runs/agent010-c010-pulse-grid-run001/agent011-tracker-variants/48000-H1000-original.json",
+            "sha256": "0448c1cc8891a518ab226a2f96d2275fe637d09297bf58773109208c1167caa2"
+          }
+        },
+        "ceil_plus_one": {
+          "sample_rate": 48000,
+          "frames": 156000,
+          "voiced_samples": 97280,
+          "unvoiced_samples": 58720,
+          "engine_strict_65_1000_eligible_samples": 0,
+          "voiced_below_65_samples": 0,
+          "voiced_above_1000_samples": 97280,
+          "minimum_voiced_hz": 1001.42230225,
+          "maximum_voiced_hz": 1005.58660889,
+          "steady_frames": [
+            36000,
+            96000
+          ],
+          "steady_total_samples": 60000,
+          "steady_voiced_samples": 60000,
+          "steady_unvoiced_samples": 0,
+          "steady_engine_eligible_samples": 0,
+          "steady_minimum_voiced_hz": 1003.02941895,
+          "steady_maximum_voiced_hz": 1003.43377686,
+          "final_stored_hz": 1001.42230225,
+          "final_voiced": false,
+          "analysis_events_full_local": {
+            "path": "/private/tmp/voxshift-p100-runs/agent010-c010-pulse-grid-run001/agent011-tracker-variants/48000-H1000-ceil_plus_one.json",
+            "sha256": "0448c1cc8891a518ab226a2f96d2275fe637d09297bf58773109208c1167caa2"
+          }
+        }
+      }
+    },
+    {
+      "rate": 48000,
+      "case": "noise",
+      "recipe": {
+        "kind": "noise",
+        "normal_noise_sigma": 0.12589254117941673,
+        "seed": 11065,
+        "body_seconds": 2.0,
+        "preroll_seconds": 0.25,
+        "tail_seconds": 1.0
+      },
+      "input_mono": {
+        "path": "/private/tmp/voxshift-p100-runs/agent010-c010-pulse-grid-run001/agent011-tracker-variants/48000-noise.mono.f32",
+        "sha256": "7242413c45af38305580a134d26e68fa649686e2e0cb45d3c0628bb781658edd"
+      },
+      "input_peak": 0.5444545149803162,
+      "frames": 156000,
+      "measurements": {
+        "original": {
+          "sample_rate": 48000,
+          "frames": 156000,
+          "voiced_samples": 0,
+          "unvoiced_samples": 156000,
+          "engine_strict_65_1000_eligible_samples": 0,
+          "voiced_below_65_samples": 0,
+          "voiced_above_1000_samples": 0,
+          "minimum_voiced_hz": 0,
+          "maximum_voiced_hz": 0,
+          "steady_frames": [
+            36000,
+            96000
+          ],
+          "steady_total_samples": 60000,
+          "steady_voiced_samples": 0,
+          "steady_unvoiced_samples": 60000,
+          "steady_engine_eligible_samples": 0,
+          "steady_minimum_voiced_hz": 0,
+          "steady_maximum_voiced_hz": 0,
+          "final_stored_hz": 220,
+          "final_voiced": false,
+          "analysis_events_full_local": {
+            "path": "/private/tmp/voxshift-p100-runs/agent010-c010-pulse-grid-run001/agent011-tracker-variants/48000-noise-original.json",
+            "sha256": "a02225991d10424ab1e258835bb3f8dd6ab97341417aabdd3e2ab52f2ebf82f5"
+          }
+        },
+        "ceil_plus_one": {
+          "sample_rate": 48000,
+          "frames": 156000,
+          "voiced_samples": 0,
+          "unvoiced_samples": 156000,
+          "engine_strict_65_1000_eligible_samples": 0,
+          "voiced_below_65_samples": 0,
+          "voiced_above_1000_samples": 0,
+          "minimum_voiced_hz": 0,
+          "maximum_voiced_hz": 0,
+          "steady_frames": [
+            36000,
+            96000
+          ],
+          "steady_total_samples": 60000,
+          "steady_voiced_samples": 0,
+          "steady_unvoiced_samples": 60000,
+          "steady_engine_eligible_samples": 0,
+          "steady_minimum_voiced_hz": 0,
+          "steady_maximum_voiced_hz": 0,
+          "final_stored_hz": 220,
+          "final_voiced": false,
+          "analysis_events_full_local": {
+            "path": "/private/tmp/voxshift-p100-runs/agent010-c010-pulse-grid-run001/agent011-tracker-variants/48000-noise-ceil_plus_one.json",
+            "sha256": "a02225991d10424ab1e258835bb3f8dd6ab97341417aabdd3e2ab52f2ebf82f5"
+          }
+        }
+      }
+    },
+    {
+      "rate": 48000,
+      "case": "silence",
+      "recipe": {
+        "kind": "silence",
+        "normal_noise_sigma": null,
+        "seed": null,
+        "body_seconds": 2.0,
+        "preroll_seconds": 0.25,
+        "tail_seconds": 1.0
+      },
+      "input_mono": {
+        "path": "/private/tmp/voxshift-p100-runs/agent010-c010-pulse-grid-run001/agent011-tracker-variants/48000-silence.mono.f32",
+        "sha256": "a312ef0acb9b557c07a3ade135ba7acb93823f9f358c09e7d7e66f50757d332f"
+      },
+      "input_peak": 0.0,
+      "frames": 156000,
+      "measurements": {
+        "original": {
+          "sample_rate": 48000,
+          "frames": 156000,
+          "voiced_samples": 0,
+          "unvoiced_samples": 156000,
+          "engine_strict_65_1000_eligible_samples": 0,
+          "voiced_below_65_samples": 0,
+          "voiced_above_1000_samples": 0,
+          "minimum_voiced_hz": 0,
+          "maximum_voiced_hz": 0,
+          "steady_frames": [
+            36000,
+            96000
+          ],
+          "steady_total_samples": 60000,
+          "steady_voiced_samples": 0,
+          "steady_unvoiced_samples": 60000,
+          "steady_engine_eligible_samples": 0,
+          "steady_minimum_voiced_hz": 0,
+          "steady_maximum_voiced_hz": 0,
+          "final_stored_hz": 220,
+          "final_voiced": false,
+          "analysis_events_full_local": {
+            "path": "/private/tmp/voxshift-p100-runs/agent010-c010-pulse-grid-run001/agent011-tracker-variants/48000-silence-original.json",
+            "sha256": "a02225991d10424ab1e258835bb3f8dd6ab97341417aabdd3e2ab52f2ebf82f5"
+          }
+        },
+        "ceil_plus_one": {
+          "sample_rate": 48000,
+          "frames": 156000,
+          "voiced_samples": 0,
+          "unvoiced_samples": 156000,
+          "engine_strict_65_1000_eligible_samples": 0,
+          "voiced_below_65_samples": 0,
+          "voiced_above_1000_samples": 0,
+          "minimum_voiced_hz": 0,
+          "maximum_voiced_hz": 0,
+          "steady_frames": [
+            36000,
+            96000
+          ],
+          "steady_total_samples": 60000,
+          "steady_voiced_samples": 0,
+          "steady_unvoiced_samples": 60000,
+          "steady_engine_eligible_samples": 0,
+          "steady_minimum_voiced_hz": 0,
+          "steady_maximum_voiced_hz": 0,
+          "final_stored_hz": 220,
+          "final_voiced": false,
+          "analysis_events_full_local": {
+            "path": "/private/tmp/voxshift-p100-runs/agent010-c010-pulse-grid-run001/agent011-tracker-variants/48000-silence-ceil_plus_one.json",
+            "sha256": "a02225991d10424ab1e258835bb3f8dd6ab97341417aabdd3e2ab52f2ebf82f5"
+          }
+        }
+      }
+    },
+    {
+      "rate": 96000,
+      "case": "H65",
+      "recipe": {
+        "kind": "same_public_known_harmonic_envelope",
+        "f0_hz": 65,
+        "preparation": {
+          "profile": "COMPONENT-H65",
+          "kind": "known_harmonic_envelope",
+          "sample_rate": 96000,
+          "preparation": "P100 profile; input gain only; no captured-output normalization",
+          "fixed_input_gain": 0.05170276369887514
+        },
+        "matches_retained_48k_PCM_when_available": false
+      },
+      "input_mono": {
+        "path": "/private/tmp/voxshift-p100-runs/agent010-c010-pulse-grid-run001/agent011-tracker-variants/96000-H65.mono.f32",
+        "sha256": "71a1f3896b875d6fd3b08b94c28eed5993dfbd986aab8fef8aad7eae3fb89a30"
+      },
+      "input_peak": 1.2649661302566528,
+      "frames": 312000,
+      "measurements": {
+        "original": {
+          "sample_rate": 96000,
+          "frames": 312000,
+          "voiced_samples": 0,
+          "unvoiced_samples": 312000,
+          "engine_strict_65_1000_eligible_samples": 0,
+          "voiced_below_65_samples": 0,
+          "voiced_above_1000_samples": 0,
+          "minimum_voiced_hz": 0,
+          "maximum_voiced_hz": 0,
+          "steady_frames": [
+            72000,
+            192000
+          ],
+          "steady_total_samples": 120000,
+          "steady_voiced_samples": 0,
+          "steady_unvoiced_samples": 120000,
+          "steady_engine_eligible_samples": 0,
+          "steady_minimum_voiced_hz": 0,
+          "steady_maximum_voiced_hz": 0,
+          "final_stored_hz": 220,
+          "final_voiced": false,
+          "analysis_events_full_local": {
+            "path": "/private/tmp/voxshift-p100-runs/agent010-c010-pulse-grid-run001/agent011-tracker-variants/96000-H65-original.json",
+            "sha256": "ffe0301db3f10701d224a03c2660030446cdc93607f0df0453e61ec0d62a005c"
+          }
+        },
+        "ceil_plus_one": {
+          "sample_rate": 96000,
+          "frames": 312000,
+          "voiced_samples": 188416,
+          "unvoiced_samples": 123584,
+          "engine_strict_65_1000_eligible_samples": 6144,
+          "voiced_below_65_samples": 182272,
+          "voiced_above_1000_samples": 0,
+          "minimum_voiced_hz": 64.9895782471,
+          "maximum_voiced_hz": 65.0076217651,
+          "steady_frames": [
+            72000,
+            192000
+          ],
+          "steady_total_samples": 120000,
+          "steady_voiced_samples": 120000,
+          "steady_unvoiced_samples": 0,
+          "steady_engine_eligible_samples": 2048,
+          "steady_minimum_voiced_hz": 64.9895782471,
+          "steady_maximum_voiced_hz": 65.0076217651,
+          "final_stored_hz": 64.9986801147,
+          "final_voiced": false,
+          "analysis_events_full_local": {
+            "path": "/private/tmp/voxshift-p100-runs/agent010-c010-pulse-grid-run001/agent011-tracker-variants/96000-H65-ceil_plus_one.json",
+            "sha256": "69530ad3d99c670a2c2df97999e1a1de4abdf50eb9cd0340699a33ef099f7bce"
+          }
+        }
+      }
+    },
+    {
+      "rate": 96000,
+      "case": "H66",
+      "recipe": {
+        "kind": "same_public_known_harmonic_envelope",
+        "f0_hz": 66,
+        "preparation": {
+          "profile": "COMPONENT-H66",
+          "kind": "known_harmonic_envelope",
+          "sample_rate": 96000,
+          "preparation": "P100 profile; input gain only; no captured-output normalization",
+          "fixed_input_gain": 0.05209897445690253
+        },
+        "matches_retained_48k_PCM_when_available": false
+      },
+      "input_mono": {
+        "path": "/private/tmp/voxshift-p100-runs/agent010-c010-pulse-grid-run001/agent011-tracker-variants/96000-H66.mono.f32",
+        "sha256": "07eac859a1539cddec741bc3dfa9d327aa9eb8acefa555ca4827fdd184e81845"
+      },
+      "input_peak": 1.2553359270095825,
+      "frames": 312000,
+      "measurements": {
+        "original": {
+          "sample_rate": 96000,
+          "frames": 312000,
+          "voiced_samples": 188416,
+          "unvoiced_samples": 123584,
+          "engine_strict_65_1000_eligible_samples": 188416,
+          "voiced_below_65_samples": 0,
+          "voiced_above_1000_samples": 0,
+          "minimum_voiced_hz": 65.98487854,
+          "maximum_voiced_hz": 66.013671875,
+          "steady_frames": [
+            72000,
+            192000
+          ],
+          "steady_total_samples": 120000,
+          "steady_voiced_samples": 120000,
+          "steady_unvoiced_samples": 0,
+          "steady_engine_eligible_samples": 120000,
+          "steady_minimum_voiced_hz": 65.98487854,
+          "steady_maximum_voiced_hz": 66.013671875,
+          "final_stored_hz": 65.9990921021,
+          "final_voiced": false,
+          "analysis_events_full_local": {
+            "path": "/private/tmp/voxshift-p100-runs/agent010-c010-pulse-grid-run001/agent011-tracker-variants/96000-H66-original.json",
+            "sha256": "9ad11dd0179c9ee752878e0006fd43b608704eb47fcafc90bcc893388edaca72"
+          }
+        },
+        "ceil_plus_one": {
+          "sample_rate": 96000,
+          "frames": 312000,
+          "voiced_samples": 188416,
+          "unvoiced_samples": 123584,
+          "engine_strict_65_1000_eligible_samples": 188416,
+          "voiced_below_65_samples": 0,
+          "voiced_above_1000_samples": 0,
+          "minimum_voiced_hz": 65.98487854,
+          "maximum_voiced_hz": 66.013671875,
+          "steady_frames": [
+            72000,
+            192000
+          ],
+          "steady_total_samples": 120000,
+          "steady_voiced_samples": 120000,
+          "steady_unvoiced_samples": 0,
+          "steady_engine_eligible_samples": 120000,
+          "steady_minimum_voiced_hz": 65.98487854,
+          "steady_maximum_voiced_hz": 66.013671875,
+          "final_stored_hz": 65.9990921021,
+          "final_voiced": false,
+          "analysis_events_full_local": {
+            "path": "/private/tmp/voxshift-p100-runs/agent010-c010-pulse-grid-run001/agent011-tracker-variants/96000-H66-ceil_plus_one.json",
+            "sha256": "9ad11dd0179c9ee752878e0006fd43b608704eb47fcafc90bcc893388edaca72"
+          }
+        }
+      }
+    },
+    {
+      "rate": 96000,
+      "case": "H125",
+      "recipe": {
+        "kind": "same_public_known_harmonic_envelope",
+        "f0_hz": 125,
+        "preparation": {
+          "profile": "COMPONENT-H125",
+          "kind": "known_harmonic_envelope",
+          "sample_rate": 96000,
+          "preparation": "P100 profile; input gain only; no captured-output normalization",
+          "fixed_input_gain": 0.0717000871563602
+        },
+        "matches_retained_48k_PCM_when_available": false
+      },
+      "input_mono": {
+        "path": "/private/tmp/voxshift-p100-runs/agent010-c010-pulse-grid-run001/agent011-tracker-variants/96000-H125.mono.f32",
+        "sha256": "b2b629e6ba3e1dbe673ae5ef73a650cb7e696956832919eb4901782aa97ca19a"
+      },
+      "input_peak": 0.9116793870925903,
+      "frames": 312000,
+      "measurements": {
+        "original": {
+          "sample_rate": 96000,
+          "frames": 312000,
+          "voiced_samples": 190464,
+          "unvoiced_samples": 121536,
+          "engine_strict_65_1000_eligible_samples": 190464,
+          "voiced_below_65_samples": 0,
+          "voiced_above_1000_samples": 0,
+          "minimum_voiced_hz": 124.993003845,
+          "maximum_voiced_hz": 125.007339478,
+          "steady_frames": [
+            72000,
+            192000
+          ],
+          "steady_total_samples": 120000,
+          "steady_voiced_samples": 120000,
+          "steady_unvoiced_samples": 0,
+          "steady_engine_eligible_samples": 120000,
+          "steady_minimum_voiced_hz": 125.005203247,
+          "steady_maximum_voiced_hz": 125.007339478,
+          "final_stored_hz": 124.993003845,
+          "final_voiced": false,
+          "analysis_events_full_local": {
+            "path": "/private/tmp/voxshift-p100-runs/agent010-c010-pulse-grid-run001/agent011-tracker-variants/96000-H125-original.json",
+            "sha256": "2db714735d6e1e2a7bc5ff37e4cc2e45d50608cc6fd8038d5c25ac438faf49d5"
+          }
+        },
+        "ceil_plus_one": {
+          "sample_rate": 96000,
+          "frames": 312000,
+          "voiced_samples": 190464,
+          "unvoiced_samples": 121536,
+          "engine_strict_65_1000_eligible_samples": 190464,
+          "voiced_below_65_samples": 0,
+          "voiced_above_1000_samples": 0,
+          "minimum_voiced_hz": 124.993003845,
+          "maximum_voiced_hz": 125.007339478,
+          "steady_frames": [
+            72000,
+            192000
+          ],
+          "steady_total_samples": 120000,
+          "steady_voiced_samples": 120000,
+          "steady_unvoiced_samples": 0,
+          "steady_engine_eligible_samples": 120000,
+          "steady_minimum_voiced_hz": 125.005203247,
+          "steady_maximum_voiced_hz": 125.007339478,
+          "final_stored_hz": 124.993003845,
+          "final_voiced": false,
+          "analysis_events_full_local": {
+            "path": "/private/tmp/voxshift-p100-runs/agent010-c010-pulse-grid-run001/agent011-tracker-variants/96000-H125-ceil_plus_one.json",
+            "sha256": "2db714735d6e1e2a7bc5ff37e4cc2e45d50608cc6fd8038d5c25ac438faf49d5"
+          }
+        }
+      }
+    },
+    {
+      "rate": 96000,
+      "case": "H1000",
+      "recipe": {
+        "kind": "same_public_known_harmonic_envelope",
+        "f0_hz": 1000,
+        "preparation": {
+          "profile": "COMPONENT-H1000",
+          "kind": "known_harmonic_envelope",
+          "sample_rate": 96000,
+          "preparation": "P100 profile; input gain only; no captured-output normalization",
+          "fixed_input_gain": 0.22901064817044955
+        },
+        "matches_retained_48k_PCM_when_available": false
+      },
+      "input_mono": {
+        "path": "/private/tmp/voxshift-p100-runs/agent010-c010-pulse-grid-run001/agent011-tracker-variants/96000-H1000.mono.f32",
+        "sha256": "551d07eca4540e6d15a133fcd2f62ce79b8d6d08093e56e8677da0155eda4fa5"
+      },
+      "input_peak": 0.3367834687232971,
+      "frames": 312000,
+      "measurements": {
+        "original": {
+          "sample_rate": 96000,
+          "frames": 312000,
+          "voiced_samples": 194560,
+          "unvoiced_samples": 117440,
+          "engine_strict_65_1000_eligible_samples": 0,
+          "voiced_below_65_samples": 0,
+          "voiced_above_1000_samples": 194560,
+          "minimum_voiced_hz": 1001.50701904,
+          "maximum_voiced_hz": 1005.47808838,
+          "steady_frames": [
+            72000,
+            192000
+          ],
+          "steady_total_samples": 120000,
+          "steady_voiced_samples": 120000,
+          "steady_unvoiced_samples": 0,
+          "steady_engine_eligible_samples": 0,
+          "steady_minimum_voiced_hz": 1003.04199219,
+          "steady_maximum_voiced_hz": 1003.4163208,
+          "final_stored_hz": 1001.50701904,
+          "final_voiced": false,
+          "analysis_events_full_local": {
+            "path": "/private/tmp/voxshift-p100-runs/agent010-c010-pulse-grid-run001/agent011-tracker-variants/96000-H1000-original.json",
+            "sha256": "029528529df01215915ceb16c4311971d3589d921c7a4ccb2264c25af0786e30"
+          }
+        },
+        "ceil_plus_one": {
+          "sample_rate": 96000,
+          "frames": 312000,
+          "voiced_samples": 194560,
+          "unvoiced_samples": 117440,
+          "engine_strict_65_1000_eligible_samples": 0,
+          "voiced_below_65_samples": 0,
+          "voiced_above_1000_samples": 194560,
+          "minimum_voiced_hz": 1001.50701904,
+          "maximum_voiced_hz": 1005.47808838,
+          "steady_frames": [
+            72000,
+            192000
+          ],
+          "steady_total_samples": 120000,
+          "steady_voiced_samples": 120000,
+          "steady_unvoiced_samples": 0,
+          "steady_engine_eligible_samples": 0,
+          "steady_minimum_voiced_hz": 1003.04199219,
+          "steady_maximum_voiced_hz": 1003.4163208,
+          "final_stored_hz": 1001.50701904,
+          "final_voiced": false,
+          "analysis_events_full_local": {
+            "path": "/private/tmp/voxshift-p100-runs/agent010-c010-pulse-grid-run001/agent011-tracker-variants/96000-H1000-ceil_plus_one.json",
+            "sha256": "029528529df01215915ceb16c4311971d3589d921c7a4ccb2264c25af0786e30"
+          }
+        }
+      }
+    },
+    {
+      "rate": 96000,
+      "case": "noise",
+      "recipe": {
+        "kind": "noise",
+        "normal_noise_sigma": 0.12589254117941673,
+        "seed": 11065,
+        "body_seconds": 2.0,
+        "preroll_seconds": 0.25,
+        "tail_seconds": 1.0
+      },
+      "input_mono": {
+        "path": "/private/tmp/voxshift-p100-runs/agent010-c010-pulse-grid-run001/agent011-tracker-variants/96000-noise.mono.f32",
+        "sha256": "e5ef91bef5c59f1c066e37c5dabbc0b4b046bc9085c1563e62832b2dae1078eb"
+      },
+      "input_peak": 0.5444545149803162,
+      "frames": 312000,
+      "measurements": {
+        "original": {
+          "sample_rate": 96000,
+          "frames": 312000,
+          "voiced_samples": 0,
+          "unvoiced_samples": 312000,
+          "engine_strict_65_1000_eligible_samples": 0,
+          "voiced_below_65_samples": 0,
+          "voiced_above_1000_samples": 0,
+          "minimum_voiced_hz": 0,
+          "maximum_voiced_hz": 0,
+          "steady_frames": [
+            72000,
+            192000
+          ],
+          "steady_total_samples": 120000,
+          "steady_voiced_samples": 0,
+          "steady_unvoiced_samples": 120000,
+          "steady_engine_eligible_samples": 0,
+          "steady_minimum_voiced_hz": 0,
+          "steady_maximum_voiced_hz": 0,
+          "final_stored_hz": 220,
+          "final_voiced": false,
+          "analysis_events_full_local": {
+            "path": "/private/tmp/voxshift-p100-runs/agent010-c010-pulse-grid-run001/agent011-tracker-variants/96000-noise-original.json",
+            "sha256": "ffe0301db3f10701d224a03c2660030446cdc93607f0df0453e61ec0d62a005c"
+          }
+        },
+        "ceil_plus_one": {
+          "sample_rate": 96000,
+          "frames": 312000,
+          "voiced_samples": 0,
+          "unvoiced_samples": 312000,
+          "engine_strict_65_1000_eligible_samples": 0,
+          "voiced_below_65_samples": 0,
+          "voiced_above_1000_samples": 0,
+          "minimum_voiced_hz": 0,
+          "maximum_voiced_hz": 0,
+          "steady_frames": [
+            72000,
+            192000
+          ],
+          "steady_total_samples": 120000,
+          "steady_voiced_samples": 0,
+          "steady_unvoiced_samples": 120000,
+          "steady_engine_eligible_samples": 0,
+          "steady_minimum_voiced_hz": 0,
+          "steady_maximum_voiced_hz": 0,
+          "final_stored_hz": 220,
+          "final_voiced": false,
+          "analysis_events_full_local": {
+            "path": "/private/tmp/voxshift-p100-runs/agent010-c010-pulse-grid-run001/agent011-tracker-variants/96000-noise-ceil_plus_one.json",
+            "sha256": "ffe0301db3f10701d224a03c2660030446cdc93607f0df0453e61ec0d62a005c"
+          }
+        }
+      }
+    },
+    {
+      "rate": 96000,
+      "case": "silence",
+      "recipe": {
+        "kind": "silence",
+        "normal_noise_sigma": null,
+        "seed": null,
+        "body_seconds": 2.0,
+        "preroll_seconds": 0.25,
+        "tail_seconds": 1.0
+      },
+      "input_mono": {
+        "path": "/private/tmp/voxshift-p100-runs/agent010-c010-pulse-grid-run001/agent011-tracker-variants/96000-silence.mono.f32",
+        "sha256": "9710c520335fde63c5718facc8a36b7e6f2ca0bcd6ff848a593a747330dd9f34"
+      },
+      "input_peak": 0.0,
+      "frames": 312000,
+      "measurements": {
+        "original": {
+          "sample_rate": 96000,
+          "frames": 312000,
+          "voiced_samples": 0,
+          "unvoiced_samples": 312000,
+          "engine_strict_65_1000_eligible_samples": 0,
+          "voiced_below_65_samples": 0,
+          "voiced_above_1000_samples": 0,
+          "minimum_voiced_hz": 0,
+          "maximum_voiced_hz": 0,
+          "steady_frames": [
+            72000,
+            192000
+          ],
+          "steady_total_samples": 120000,
+          "steady_voiced_samples": 0,
+          "steady_unvoiced_samples": 120000,
+          "steady_engine_eligible_samples": 0,
+          "steady_minimum_voiced_hz": 0,
+          "steady_maximum_voiced_hz": 0,
+          "final_stored_hz": 220,
+          "final_voiced": false,
+          "analysis_events_full_local": {
+            "path": "/private/tmp/voxshift-p100-runs/agent010-c010-pulse-grid-run001/agent011-tracker-variants/96000-silence-original.json",
+            "sha256": "ffe0301db3f10701d224a03c2660030446cdc93607f0df0453e61ec0d62a005c"
+          }
+        },
+        "ceil_plus_one": {
+          "sample_rate": 96000,
+          "frames": 312000,
+          "voiced_samples": 0,
+          "unvoiced_samples": 312000,
+          "engine_strict_65_1000_eligible_samples": 0,
+          "voiced_below_65_samples": 0,
+          "voiced_above_1000_samples": 0,
+          "minimum_voiced_hz": 0,
+          "maximum_voiced_hz": 0,
+          "steady_frames": [
+            72000,
+            192000
+          ],
+          "steady_total_samples": 120000,
+          "steady_voiced_samples": 0,
+          "steady_unvoiced_samples": 120000,
+          "steady_engine_eligible_samples": 0,
+          "steady_minimum_voiced_hz": 0,
+          "steady_maximum_voiced_hz": 0,
+          "final_stored_hz": 220,
+          "final_voiced": false,
+          "analysis_events_full_local": {
+            "path": "/private/tmp/voxshift-p100-runs/agent010-c010-pulse-grid-run001/agent011-tracker-variants/96000-silence-ceil_plus_one.json",
+            "sha256": "ffe0301db3f10701d224a03c2660030446cdc93607f0df0453e61ec0d62a005c"
+          }
+        }
+      }
+    },
+    {
+      "rate": 192000,
+      "case": "H65",
+      "recipe": {
+        "kind": "same_public_known_harmonic_envelope",
+        "f0_hz": 65,
+        "preparation": {
+          "profile": "COMPONENT-H65",
+          "kind": "known_harmonic_envelope",
+          "sample_rate": 192000,
+          "preparation": "P100 profile; input gain only; no captured-output normalization",
+          "fixed_input_gain": 0.05170275448406048
+        },
+        "matches_retained_48k_PCM_when_available": false
+      },
+      "input_mono": {
+        "path": "/private/tmp/voxshift-p100-runs/agent010-c010-pulse-grid-run001/agent011-tracker-variants/192000-H65.mono.f32",
+        "sha256": "8bfc252d674be6505381f6ad44e170873b808abe3a22c8b479d8795f6f66401f"
+      },
+      "input_peak": 1.2667202949523926,
+      "frames": 624000,
+      "measurements": {
+        "original": {
+          "sample_rate": 192000,
+          "frames": 624000,
+          "voiced_samples": 0,
+          "unvoiced_samples": 624000,
+          "engine_strict_65_1000_eligible_samples": 0,
+          "voiced_below_65_samples": 0,
+          "voiced_above_1000_samples": 0,
+          "minimum_voiced_hz": 0,
+          "maximum_voiced_hz": 0,
+          "steady_frames": [
+            144000,
+            384000
+          ],
+          "steady_total_samples": 240000,
+          "steady_voiced_samples": 0,
+          "steady_unvoiced_samples": 240000,
+          "steady_engine_eligible_samples": 0,
+          "steady_minimum_voiced_hz": 0,
+          "steady_maximum_voiced_hz": 0,
+          "final_stored_hz": 220,
+          "final_voiced": false,
+          "analysis_events_full_local": {
+            "path": "/private/tmp/voxshift-p100-runs/agent010-c010-pulse-grid-run001/agent011-tracker-variants/192000-H65-original.json",
+            "sha256": "d45bd6fb66545c27a8557108e5715a164ae520eee9d042f905790de6dfb1ec59"
+          }
+        },
+        "ceil_plus_one": {
+          "sample_rate": 192000,
+          "frames": 624000,
+          "voiced_samples": 376832,
+          "unvoiced_samples": 247168,
+          "engine_strict_65_1000_eligible_samples": 12288,
+          "voiced_below_65_samples": 364544,
+          "voiced_above_1000_samples": 0,
+          "minimum_voiced_hz": 64.9895706177,
+          "maximum_voiced_hz": 65.0076904297,
+          "steady_frames": [
+            144000,
+            384000
+          ],
+          "steady_total_samples": 240000,
+          "steady_voiced_samples": 240000,
+          "steady_unvoiced_samples": 0,
+          "steady_engine_eligible_samples": 4096,
+          "steady_minimum_voiced_hz": 64.9895706177,
+          "steady_maximum_voiced_hz": 65.0076904297,
+          "final_stored_hz": 64.9986801147,
+          "final_voiced": false,
+          "analysis_events_full_local": {
+            "path": "/private/tmp/voxshift-p100-runs/agent010-c010-pulse-grid-run001/agent011-tracker-variants/192000-H65-ceil_plus_one.json",
+            "sha256": "5dde3af7910a8f5dfc2126bd04a0716380f4882e46fce8ce3c3c9d15c3ecc298"
+          }
+        }
+      }
+    },
+    {
+      "rate": 192000,
+      "case": "H66",
+      "recipe": {
+        "kind": "same_public_known_harmonic_envelope",
+        "f0_hz": 66,
+        "preparation": {
+          "profile": "COMPONENT-H66",
+          "kind": "known_harmonic_envelope",
+          "sample_rate": 192000,
+          "preparation": "P100 profile; input gain only; no captured-output normalization",
+          "fixed_input_gain": 0.05209896518074971
+        },
+        "matches_retained_48k_PCM_when_available": false
+      },
+      "input_mono": {
+        "path": "/private/tmp/voxshift-p100-runs/agent010-c010-pulse-grid-run001/agent011-tracker-variants/192000-H66.mono.f32",
+        "sha256": "a96e94df87312c028ae29ae6e6a00cc3673c15aa3f65753c4a39f5738204f087"
+      },
+      "input_peak": 1.2570759057998657,
+      "frames": 624000,
+      "measurements": {
+        "original": {
+          "sample_rate": 192000,
+          "frames": 624000,
+          "voiced_samples": 376832,
+          "unvoiced_samples": 247168,
+          "engine_strict_65_1000_eligible_samples": 376832,
+          "voiced_below_65_samples": 0,
+          "voiced_above_1000_samples": 0,
+          "minimum_voiced_hz": 65.9848480225,
+          "maximum_voiced_hz": 66.0138397217,
+          "steady_frames": [
+            144000,
+            384000
+          ],
+          "steady_total_samples": 240000,
+          "steady_voiced_samples": 240000,
+          "steady_unvoiced_samples": 0,
+          "steady_engine_eligible_samples": 240000,
+          "steady_minimum_voiced_hz": 65.9848480225,
+          "steady_maximum_voiced_hz": 66.0138397217,
+          "final_stored_hz": 65.9991073608,
+          "final_voiced": false,
+          "analysis_events_full_local": {
+            "path": "/private/tmp/voxshift-p100-runs/agent010-c010-pulse-grid-run001/agent011-tracker-variants/192000-H66-original.json",
+            "sha256": "31799fe3bfee78090553731fc4574eb4e376c4aef347b3003164b0daedddaff6"
+          }
+        },
+        "ceil_plus_one": {
+          "sample_rate": 192000,
+          "frames": 624000,
+          "voiced_samples": 376832,
+          "unvoiced_samples": 247168,
+          "engine_strict_65_1000_eligible_samples": 376832,
+          "voiced_below_65_samples": 0,
+          "voiced_above_1000_samples": 0,
+          "minimum_voiced_hz": 65.9848480225,
+          "maximum_voiced_hz": 66.0138397217,
+          "steady_frames": [
+            144000,
+            384000
+          ],
+          "steady_total_samples": 240000,
+          "steady_voiced_samples": 240000,
+          "steady_unvoiced_samples": 0,
+          "steady_engine_eligible_samples": 240000,
+          "steady_minimum_voiced_hz": 65.9848480225,
+          "steady_maximum_voiced_hz": 66.0138397217,
+          "final_stored_hz": 65.9991073608,
+          "final_voiced": false,
+          "analysis_events_full_local": {
+            "path": "/private/tmp/voxshift-p100-runs/agent010-c010-pulse-grid-run001/agent011-tracker-variants/192000-H66-ceil_plus_one.json",
+            "sha256": "31799fe3bfee78090553731fc4574eb4e376c4aef347b3003164b0daedddaff6"
+          }
+        }
+      }
+    },
+    {
+      "rate": 192000,
+      "case": "H125",
+      "recipe": {
+        "kind": "same_public_known_harmonic_envelope",
+        "f0_hz": 125,
+        "preparation": {
+          "profile": "COMPONENT-H125",
+          "kind": "known_harmonic_envelope",
+          "sample_rate": 192000,
+          "preparation": "P100 profile; input gain only; no captured-output normalization",
+          "fixed_input_gain": 0.07170007436312902
+        },
+        "matches_retained_48k_PCM_when_available": false
+      },
+      "input_mono": {
+        "path": "/private/tmp/voxshift-p100-runs/agent010-c010-pulse-grid-run001/agent011-tracker-variants/192000-H125.mono.f32",
+        "sha256": "50d08749749eb374dcea18ea33ac179172848c902704dcd47fdba27f69b98a0e"
+      },
+      "input_peak": 0.9129450917243958,
+      "frames": 624000,
+      "measurements": {
+        "original": {
+          "sample_rate": 192000,
+          "frames": 624000,
+          "voiced_samples": 380928,
+          "unvoiced_samples": 243072,
+          "engine_strict_65_1000_eligible_samples": 380928,
+          "voiced_below_65_samples": 0,
+          "voiced_above_1000_samples": 0,
+          "minimum_voiced_hz": 124.992904663,
+          "maximum_voiced_hz": 125.007400513,
+          "steady_frames": [
+            144000,
+            384000
+          ],
+          "steady_total_samples": 240000,
+          "steady_voiced_samples": 240000,
+          "steady_unvoiced_samples": 0,
+          "steady_engine_eligible_samples": 240000,
+          "steady_minimum_voiced_hz": 125.005126953,
+          "steady_maximum_voiced_hz": 125.007400513,
+          "final_stored_hz": 124.992904663,
+          "final_voiced": false,
+          "analysis_events_full_local": {
+            "path": "/private/tmp/voxshift-p100-runs/agent010-c010-pulse-grid-run001/agent011-tracker-variants/192000-H125-original.json",
+            "sha256": "b1d7c9981aa70e9ac5fd3d30bcb3cd12c1eec6e8837819d5e7402ef4f4b8eab6"
+          }
+        },
+        "ceil_plus_one": {
+          "sample_rate": 192000,
+          "frames": 624000,
+          "voiced_samples": 380928,
+          "unvoiced_samples": 243072,
+          "engine_strict_65_1000_eligible_samples": 380928,
+          "voiced_below_65_samples": 0,
+          "voiced_above_1000_samples": 0,
+          "minimum_voiced_hz": 124.992904663,
+          "maximum_voiced_hz": 125.007400513,
+          "steady_frames": [
+            144000,
+            384000
+          ],
+          "steady_total_samples": 240000,
+          "steady_voiced_samples": 240000,
+          "steady_unvoiced_samples": 0,
+          "steady_engine_eligible_samples": 240000,
+          "steady_minimum_voiced_hz": 125.005126953,
+          "steady_maximum_voiced_hz": 125.007400513,
+          "final_stored_hz": 124.992904663,
+          "final_voiced": false,
+          "analysis_events_full_local": {
+            "path": "/private/tmp/voxshift-p100-runs/agent010-c010-pulse-grid-run001/agent011-tracker-variants/192000-H125-ceil_plus_one.json",
+            "sha256": "b1d7c9981aa70e9ac5fd3d30bcb3cd12c1eec6e8837819d5e7402ef4f4b8eab6"
+          }
+        }
+      }
+    },
+    {
+      "rate": 192000,
+      "case": "H1000",
+      "recipe": {
+        "kind": "same_public_known_harmonic_envelope",
+        "f0_hz": 1000,
+        "preparation": {
+          "profile": "COMPONENT-H1000",
+          "kind": "known_harmonic_envelope",
+          "sample_rate": 192000,
+          "preparation": "P100 profile; input gain only; no captured-output normalization",
+          "fixed_input_gain": 0.22901059965747153
+        },
+        "matches_retained_48k_PCM_when_available": false
+      },
+      "input_mono": {
+        "path": "/private/tmp/voxshift-p100-runs/agent010-c010-pulse-grid-run001/agent011-tracker-variants/192000-H1000.mono.f32",
+        "sha256": "91584f87eae4cc3845e0b263fdbe0b82f83fb791d489f1e95ee1c50a48ef149d"
+      },
+      "input_peak": 0.33727121353149414,
+      "frames": 624000,
+      "measurements": {
+        "original": {
+          "sample_rate": 192000,
+          "frames": 624000,
+          "voiced_samples": 389120,
+          "unvoiced_samples": 234880,
+          "engine_strict_65_1000_eligible_samples": 0,
+          "voiced_below_65_samples": 0,
+          "voiced_above_1000_samples": 389120,
+          "minimum_voiced_hz": 1001.55297852,
+          "maximum_voiced_hz": 1005.42333984,
+          "steady_frames": [
+            144000,
+            384000
+          ],
+          "steady_total_samples": 240000,
+          "steady_voiced_samples": 240000,
+          "steady_unvoiced_samples": 0,
+          "steady_engine_eligible_samples": 0,
+          "steady_minimum_voiced_hz": 1003.04852295,
+          "steady_maximum_voiced_hz": 1003.40698242,
+          "final_stored_hz": 1001.55297852,
+          "final_voiced": false,
+          "analysis_events_full_local": {
+            "path": "/private/tmp/voxshift-p100-runs/agent010-c010-pulse-grid-run001/agent011-tracker-variants/192000-H1000-original.json",
+            "sha256": "70a4fd1d54e606c35cf619f561208c0f1fdd4c1fcd89a90ea9187384e5875a46"
+          }
+        },
+        "ceil_plus_one": {
+          "sample_rate": 192000,
+          "frames": 624000,
+          "voiced_samples": 389120,
+          "unvoiced_samples": 234880,
+          "engine_strict_65_1000_eligible_samples": 0,
+          "voiced_below_65_samples": 0,
+          "voiced_above_1000_samples": 389120,
+          "minimum_voiced_hz": 1001.55297852,
+          "maximum_voiced_hz": 1005.42333984,
+          "steady_frames": [
+            144000,
+            384000
+          ],
+          "steady_total_samples": 240000,
+          "steady_voiced_samples": 240000,
+          "steady_unvoiced_samples": 0,
+          "steady_engine_eligible_samples": 0,
+          "steady_minimum_voiced_hz": 1003.04852295,
+          "steady_maximum_voiced_hz": 1003.40698242,
+          "final_stored_hz": 1001.55297852,
+          "final_voiced": false,
+          "analysis_events_full_local": {
+            "path": "/private/tmp/voxshift-p100-runs/agent010-c010-pulse-grid-run001/agent011-tracker-variants/192000-H1000-ceil_plus_one.json",
+            "sha256": "70a4fd1d54e606c35cf619f561208c0f1fdd4c1fcd89a90ea9187384e5875a46"
+          }
+        }
+      }
+    },
+    {
+      "rate": 192000,
+      "case": "noise",
+      "recipe": {
+        "kind": "noise",
+        "normal_noise_sigma": 0.12589254117941673,
+        "seed": 11065,
+        "body_seconds": 2.0,
+        "preroll_seconds": 0.25,
+        "tail_seconds": 1.0
+      },
+      "input_mono": {
+        "path": "/private/tmp/voxshift-p100-runs/agent010-c010-pulse-grid-run001/agent011-tracker-variants/192000-noise.mono.f32",
+        "sha256": "5921f711380c7b1282fb915ef2278ba262a0f74888281812017bce256f41e308"
+      },
+      "input_peak": 0.5604881644248962,
+      "frames": 624000,
+      "measurements": {
+        "original": {
+          "sample_rate": 192000,
+          "frames": 624000,
+          "voiced_samples": 0,
+          "unvoiced_samples": 624000,
+          "engine_strict_65_1000_eligible_samples": 0,
+          "voiced_below_65_samples": 0,
+          "voiced_above_1000_samples": 0,
+          "minimum_voiced_hz": 0,
+          "maximum_voiced_hz": 0,
+          "steady_frames": [
+            144000,
+            384000
+          ],
+          "steady_total_samples": 240000,
+          "steady_voiced_samples": 0,
+          "steady_unvoiced_samples": 240000,
+          "steady_engine_eligible_samples": 0,
+          "steady_minimum_voiced_hz": 0,
+          "steady_maximum_voiced_hz": 0,
+          "final_stored_hz": 220,
+          "final_voiced": false,
+          "analysis_events_full_local": {
+            "path": "/private/tmp/voxshift-p100-runs/agent010-c010-pulse-grid-run001/agent011-tracker-variants/192000-noise-original.json",
+            "sha256": "d45bd6fb66545c27a8557108e5715a164ae520eee9d042f905790de6dfb1ec59"
+          }
+        },
+        "ceil_plus_one": {
+          "sample_rate": 192000,
+          "frames": 624000,
+          "voiced_samples": 0,
+          "unvoiced_samples": 624000,
+          "engine_strict_65_1000_eligible_samples": 0,
+          "voiced_below_65_samples": 0,
+          "voiced_above_1000_samples": 0,
+          "minimum_voiced_hz": 0,
+          "maximum_voiced_hz": 0,
+          "steady_frames": [
+            144000,
+            384000
+          ],
+          "steady_total_samples": 240000,
+          "steady_voiced_samples": 0,
+          "steady_unvoiced_samples": 240000,
+          "steady_engine_eligible_samples": 0,
+          "steady_minimum_voiced_hz": 0,
+          "steady_maximum_voiced_hz": 0,
+          "final_stored_hz": 220,
+          "final_voiced": false,
+          "analysis_events_full_local": {
+            "path": "/private/tmp/voxshift-p100-runs/agent010-c010-pulse-grid-run001/agent011-tracker-variants/192000-noise-ceil_plus_one.json",
+            "sha256": "d45bd6fb66545c27a8557108e5715a164ae520eee9d042f905790de6dfb1ec59"
+          }
+        }
+      }
+    },
+    {
+      "rate": 192000,
+      "case": "silence",
+      "recipe": {
+        "kind": "silence",
+        "normal_noise_sigma": null,
+        "seed": null,
+        "body_seconds": 2.0,
+        "preroll_seconds": 0.25,
+        "tail_seconds": 1.0
+      },
+      "input_mono": {
+        "path": "/private/tmp/voxshift-p100-runs/agent010-c010-pulse-grid-run001/agent011-tracker-variants/192000-silence.mono.f32",
+        "sha256": "01bde47d2cf9e04e03e23d3e83004c4db207341079eb524d3f3a02599870f2a4"
+      },
+      "input_peak": 0.0,
+      "frames": 624000,
+      "measurements": {
+        "original": {
+          "sample_rate": 192000,
+          "frames": 624000,
+          "voiced_samples": 0,
+          "unvoiced_samples": 624000,
+          "engine_strict_65_1000_eligible_samples": 0,
+          "voiced_below_65_samples": 0,
+          "voiced_above_1000_samples": 0,
+          "minimum_voiced_hz": 0,
+          "maximum_voiced_hz": 0,
+          "steady_frames": [
+            144000,
+            384000
+          ],
+          "steady_total_samples": 240000,
+          "steady_voiced_samples": 0,
+          "steady_unvoiced_samples": 240000,
+          "steady_engine_eligible_samples": 0,
+          "steady_minimum_voiced_hz": 0,
+          "steady_maximum_voiced_hz": 0,
+          "final_stored_hz": 220,
+          "final_voiced": false,
+          "analysis_events_full_local": {
+            "path": "/private/tmp/voxshift-p100-runs/agent010-c010-pulse-grid-run001/agent011-tracker-variants/192000-silence-original.json",
+            "sha256": "d45bd6fb66545c27a8557108e5715a164ae520eee9d042f905790de6dfb1ec59"
+          }
+        },
+        "ceil_plus_one": {
+          "sample_rate": 192000,
+          "frames": 624000,
+          "voiced_samples": 0,
+          "unvoiced_samples": 624000,
+          "engine_strict_65_1000_eligible_samples": 0,
+          "voiced_below_65_samples": 0,
+          "voiced_above_1000_samples": 0,
+          "minimum_voiced_hz": 0,
+          "maximum_voiced_hz": 0,
+          "steady_frames": [
+            144000,
+            384000
+          ],
+          "steady_total_samples": 240000,
+          "steady_voiced_samples": 0,
+          "steady_unvoiced_samples": 240000,
+          "steady_engine_eligible_samples": 0,
+          "steady_minimum_voiced_hz": 0,
+          "steady_maximum_voiced_hz": 0,
+          "final_stored_hz": 220,
+          "final_voiced": false,
+          "analysis_events_full_local": {
+            "path": "/private/tmp/voxshift-p100-runs/agent010-c010-pulse-grid-run001/agent011-tracker-variants/192000-silence-ceil_plus_one.json",
+            "sha256": "d45bd6fb66545c27a8557108e5715a164ae520eee9d042f905790de6dfb1ec59"
+          }
+        }
+      }
+    }
+  ],
+  "storage_before": {
+    "cumulative_storage_bytes": 970901533,
+    "free_bytes": 2671419392,
+    "limit_bytes": 3221225472,
+    "reserve_bytes": 1073741824
+  },
+  "storage_after": {
+    "cumulative_storage_bytes": 1002023384,
+    "free_bytes": 2639429632,
+    "limit_bytes": 3221225472,
+    "reserve_bytes": 1073741824
+  },
+  "original_failed_native_case_untouched": {
+    "path": "/private/tmp/voxshift-p100-runs/agent010-c010-pulse-grid-run001/000-H65-P-12-F-12/pair-result.json",
+    "sha256": "bc755d5a90b50ed71699c9aeddb9950333e2e3794f16cd568ee04de77fe03c8a"
+  },
+  "reference_accesses": 0,
+  "natural_or_heldout_accesses": 0,
+  "limits": [
+    "Tracker component only; candidate header differs from failed original native build.",
+    "Voiced state and strict Engine65..1000 eligibility are independently counted; no engine grains or output qualification is implied.",
+    "One seeded noise sample per rate does not characterize false-positive rates generally.",
+    "The capped250lag budget may constrain the lowest supported frequency differently at low rates.",
+    "No production source/template edits, existing output overwrites, native plugin rerenders, installs or commits."
+  ]
+}

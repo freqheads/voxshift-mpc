@@ -21,10 +21,10 @@ octave doubles or harmony layers useful in house production.
 | Control | Range | Behavior |
 | --- | --- | --- |
 | Output | -24 to +12 dB | Gain after the wet/dry blend. Start at 0 dB and reduce to leave headroom. |
-| Pitch | -12 to +12 semitones | Continuous transpose; in Robot mode, offset from C5 (523.25 Hz). |
-| Formant | -12 to +12 semitones | Moves the vocal spectral envelope independently of fundamental pitch. |
+| Pitch | -12 to +12 semitones | Continuous transpose; in Robot mode, offset from MIDI60 (middle C, 261.63 Hz). |
+| Formant | -12 to +12 semitones | Moves the vocal spectral envelope independently of fundamental pitch: 0.5× at −12, 1× at zero and 2× at +12. |
 | Link | Off/On | Adds the pitch setting to the formant shift, for sample-speed-like character. The Formant knob remains an additional offset; its displayed value does not move with Pitch. |
-| Mode | Transpose / Quantize / Robot | Transpose follows the input; Quantize targets the nearest chromatic note plus Pitch; Robot targets C5 plus Pitch. |
+| Mode | Transpose / Quantize / Robot | Transpose follows the input; Quantize targets the nearest chromatic note plus Pitch; Robot targets MIDI60 plus Pitch. |
 | Drive | 0–100% | Original asymmetric soft saturation with DC filtering. This is an approximation, not Soundtoys' Decapitator model. |
 | Mix | 0–100% wet | Blends processed audio with a latency-aligned dry path. |
 | Bypass | Off/On | Smoothly selects aligned dry audio, bypassing Output as well. Latency remains. |
@@ -32,7 +32,7 @@ octave doubles or harmony layers useful in house production.
 The VOICE page recreates the concept panel using its original artwork and live
 chrome knobs, violet/cyan arcs, numeric displays, Link/Bypass lights, three mode
 buttons, output fader and stereo peak meters. The preset arrows step through all
-seven programs, wrapping at each end. Double-tap the preset name for its menu.
+seven programs, wrapping at each end. Press the preset name once for its menu.
 The top Q-Link row controls Pitch, Formant, Drive and Mix; the next row controls
 Output, Link, Mode and Bypass. Original audio parameter IDs and saved projects
 remain compatible. Meters reflect the actual stereo output, with a 250 ms release.
@@ -74,8 +74,10 @@ Prepare/reset allocate no dynamic DSP memory; all DSP buffers are fixed arrays.
 - Tracker target range is approximately 65–1000 Hz; very low notes take longer to
   settle. Unvoiced frames fall back to the requested transpose rather than forcing
   noisy consonants to a detected pitch. This behavior is not reference-matched.
-- Quantize is chromatic, with no scale/key selector. Robot zero is MIDI note 72
-  (C5, using middle C = C4). These choices follow the published reference manual.
+- Quantize is chromatic, with no scale/key selector. Robot zero is MIDI note60
+  (middle C, using A4 = MIDI69). Licensed reference measurements establish this
+  target and the Quantize order: round the detected note, then add Pitch.
+  The historical factory preset name “Robot C5” is retained.
 - Link adds the pitch knob's offset to Formant; automatic Quantize/Robot correction
   is not also added. This interaction needs comparison with the reference.
 - MPC insert effects receive no MIDI, so MIDI melody control is not implemented.
@@ -186,7 +188,7 @@ pass first, then the following matrix with Drive=0 and Mix=100 unless stated:
 | Bright | 0 | +3 | Off | Transpose | |
 | Linked | -5 | 0 | On | Transpose | See Link display difference above |
 | Quantize | 0 | 0 | Off | Quantize | Use bends and slides |
-| Robot | 0 | 0 | Off | Robot | C5 target |
+| Robot | 0 | 0 | Off | Robot | MIDI60 target |
 | Drive sweep | 0 | 0 | Off | Transpose | Separate 0%, 25%, 50%, 100% exports |
 | Double | +12 | 0 | Off | Transpose | Mix=50% |
 

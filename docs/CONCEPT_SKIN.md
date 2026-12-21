@@ -20,12 +20,15 @@ they do not reproduce the static illustration's inconsistent pointer/value poses
   their existing indices, IDs, ranges and defaults.
 - Link and Bypass: source button faces, with on/off illumination.
 - Transpose, Quantize and Robot: mutually exclusive buttons with active glow.
+  Each complete button face and caption has a final, transparent touch target
+  that sets Mode directly, without taking hardware focus on the first press.
 - Output: a 49-frame source-chrome fader and live dB readout.
 - Stereo output meters: independent post-mix/output levels, 30 Hz host
   notifications, 250 ms release, -60..0 dB display range and held peak markers.
   Silent audio releases both meters to zero.
 - Preset strip: live name, previous/next arrows with wrap through all seven
-  programs, and a menu on double-tap. Preset edits survive project save/reload.
+  programs, and a menu on a single press of the name. The arrows have full-face
+  touch targets. Preset edits survive project save/reload.
 
 The same assets are used on standalone MPC hardware. Native overlays use the
 MPC's standard editing UI, since the concept does not depict those overlays.
@@ -53,6 +56,14 @@ visual state and can replay captured meter motion; it does not run plugin DSP.
 
 `scripts/concept_art.py` owns the source slicing, atlas frames and measured
 geometry; `scripts/generate_skin.py` owns the native bindings and Q-Link map.
+The browser preview also opens the preset menu with one click; every choice
+loads the complete factory control state. Its mode buttons expose their
+selected state to keyboard and accessibility tools.
+
+For a source worktree using an already compiled plugin and SDK host, pass
+`--plugin /absolute/voxshift.dylib --host /absolute/host_sim` to
+`mpc-skin/scripts/preview_concept.py`. Generate and assemble the skin first;
+the default paths still use the local build.
 The earlier generic `ui.json` and frozen `skin-params.json` are retired. The build
 generates `skins/`, removes obsolete output skin files, and copies the new assets
 into the package. No image service or downloaded assets are needed to rebuild.
@@ -88,6 +99,19 @@ integration/asset tests. DSP Lab's shared browser driver passes all seven
 VoxShift preview checks using the published dependency pin. Its own suite passes
 26 Python tests, including six JavaScript protocol tests, and its built wheel
 was exercised with real Chrome outside the source checkout.
+
+The P100 button update adds full-face mode and preset-arrow touch targets and
+the single-press preset menu described above. Its retained
+[button verification](../evidence/parameter-100/ui-button-verification.json)
+records eight real-Chrome checks and nine passing native/asset checks; the
+previous-binary audio comparison was skipped because that older binary was not
+available in the isolated worktree. These checks cover exclusive mode selection,
+all seven preset choices and complete native program control state. They do not
+establish actual MPC touch behavior or sonic parity. The
+[independent source review](../evidence/parameter-100/agent081-ui-review.json)
+confirms that the reviewed sources, generated skin, native binary and browser
+preview still match the retained verification hashes, without repeating audio
+captures or already-passed tests.
 
 The dependency upgrade reproduces all 70 archived 48 kHz baseline comparisons
 exactly from the retained WAVs, including raw and fixed-delay metrics. A fresh

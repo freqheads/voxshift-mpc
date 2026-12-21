@@ -1,0 +1,256 @@
+{
+  "schema": "voxshift-p100-native-state-report-v1",
+  "started_utc": "2026-12-21T17:07:31.312458+00:00",
+  "plan": {
+    "path": "/private/tmp/voxshift-parameter-100/evidence/parameter-100/agent082-prospective-plan.json",
+    "sha256": "c9de377f090ce14393134b2acf2a5af8c24fb18b8083b584180a0e25d8b8ca29"
+  },
+  "driver": {
+    "path": "/private/tmp/voxshift-parameter-100/evidence/parameter-100/agent082_state_routes.py",
+    "sha256": "ef9d73346b071e8a5569cd79610e7789335bd15abe7a18abad5086100ea08b43"
+  },
+  "authorization": {
+    "path": "/private/tmp/voxshift-parameter-100/evidence/parameter-100/agent082-root-authorization.json",
+    "sha256": "ba4056ccd9be69d7b412e6f5d0b0a64a2ee41a55d710cae83976e2bf99bec5e2"
+  },
+  "native_binary": {
+    "path": "/private/tmp/voxshift-p100-models/C011-tracker/project/build/native/voxshift.dylib",
+    "sha256": "adfe5b1fc3c09027dde6115e9957209a8436a7ab6889d1c50e01e6965fb8b1ec"
+  },
+  "runtime": {
+    "path": "/private/tmp/voxshift-parameter-100/evidence/parameter-100/runtime-attestation.json",
+    "sha256": "0087cafda995d939fc8a23b38d8216e7450f07dcbe330c029eb53c6db311c4a7"
+  },
+  "source_boundary_audit": {
+    "path": "/private/tmp/voxshift-parameter-100/evidence/parameter-100/agent082-state-boundary-audit.md",
+    "sha256": "2107e3841e6dc8b5b381269800ba27fa5897efdc70b639eac28f6bc45a5164f5"
+  },
+  "cases": [
+    {
+      "id": "S01-edited-direct",
+      "config": {
+        "path": "/private/tmp/voxshift-p100-runs/agent082-state-001/S01-edited-direct/config.json",
+        "sha256": "7d1ca038d6baf2f7336ecfbff3c800971988c5336f575892d68e532f738c40a2"
+      },
+      "input": {
+        "path": "/private/tmp/voxshift-p100-runs/baseline-001/inputs/H125.wav",
+        "sha256": "a70dd249b99cbf4c6b674f808fa6eb30de2edc60b02ea93d5f35e0328ef794bc"
+      },
+      "route_checks": {
+        "edited_requested_controls": true,
+        "edited_chunk_preserved_after_final_reset": true
+      },
+      "processed_frames": 156000,
+      "output": {
+        "path": "/private/tmp/voxshift-p100-runs/agent082-state-001/S01-edited-direct/output.wav",
+        "sha256": "a59197e7d1a5e18c3bc9bb78cec1baed32210818b802e174579ce7ae88ec39ca"
+      },
+      "wav_readback_exact": true,
+      "measurements": {
+        "finite": true,
+        "frames": 156000,
+        "peak_linear": 0.11526177823543549,
+        "peak_dbfs": -18.76629368990848,
+        "headroom_db": 18.76629368990848,
+        "rms_full_dbfs": -38.746493337998544,
+        "absolute_samples_ge_unity": 0,
+        "headroom_pass": true
+      },
+      "status": "completed",
+      "all_functional_checks_pass": true,
+      "evidence": {
+        "path": "/private/tmp/voxshift-p100-runs/agent082-state-001/S01-edited-direct/native-evidence.json",
+        "sha256": "3ecb81b13bf6b7baa1ab54862f24b6ecf7a35fb80f5ce801180b52f8ec995255"
+      }
+    },
+    {
+      "id": "S02-edited-restored",
+      "config": {
+        "path": "/private/tmp/voxshift-p100-runs/agent082-state-001/S02-edited-restored/config.json",
+        "sha256": "3ef0cd08cb9bbfa0139a78502f2eafb62d8c2ceafdc364c1b04d7d65fd3858f7"
+      },
+      "input": {
+        "path": "/private/tmp/voxshift-p100-runs/baseline-001/inputs/H125.wav",
+        "sha256": "a70dd249b99cbf4c6b674f808fa6eb30de2edc60b02ea93d5f35e0328ef794bc"
+      },
+      "route_checks": {
+        "edited_requested_controls": true,
+        "intervening_robot_requested_controls": true,
+        "restore_return_one": true,
+        "edited_chunk_restored_exact": true,
+        "edited_chunk_preserved_after_final_reset": true
+      },
+      "processed_frames": 156000,
+      "restore_return": 1,
+      "output": {
+        "path": "/private/tmp/voxshift-p100-runs/agent082-state-001/S02-edited-restored/output.wav",
+        "sha256": "a59197e7d1a5e18c3bc9bb78cec1baed32210818b802e174579ce7ae88ec39ca"
+      },
+      "wav_readback_exact": true,
+      "measurements": {
+        "finite": true,
+        "frames": 156000,
+        "peak_linear": 0.11526177823543549,
+        "peak_dbfs": -18.76629368990848,
+        "headroom_db": 18.76629368990848,
+        "rms_full_dbfs": -38.746493337998544,
+        "absolute_samples_ge_unity": 0,
+        "headroom_pass": true
+      },
+      "status": "completed",
+      "all_functional_checks_pass": true,
+      "evidence": {
+        "path": "/private/tmp/voxshift-p100-runs/agent082-state-001/S02-edited-restored/native-evidence.json",
+        "sha256": "454f1f787837edd4966321a4bfb24d103177664418cbb847ee07a611b7d96efe"
+      }
+    },
+    {
+      "id": "S03-legacy-restored",
+      "config": {
+        "path": "/private/tmp/voxshift-p100-runs/agent082-state-001/S03-legacy-restored/config.json",
+        "sha256": "9a870c78ec4c9d90fbc4ff918206f410449638a090d7b7884862e78045c38514"
+      },
+      "input": {
+        "path": "/private/tmp/voxshift-p100-runs/baseline-001/inputs/H125.wav",
+        "sha256": "a70dd249b99cbf4c6b674f808fa6eb30de2edc60b02ea93d5f35e0328ef794bc"
+      },
+      "route_checks": {
+        "restore_return_one": true
+      },
+      "processed_frames": 156000,
+      "legacy_input_chunk": {
+        "path": "/private/tmp/voxshift-p100-runs/agent082-state-001/S03-legacy-restored/legacy-input.chunk",
+        "sha256": "09951792bb6f844e341f3311b314d100212ab785d2f7355fcf8992ad7be8a93b"
+      },
+      "restore_return": 1,
+      "output": {
+        "path": "/private/tmp/voxshift-p100-runs/agent082-state-001/S03-legacy-restored/output.wav",
+        "sha256": "a59197e7d1a5e18c3bc9bb78cec1baed32210818b802e174579ce7ae88ec39ca"
+      },
+      "wav_readback_exact": true,
+      "measurements": {
+        "finite": true,
+        "frames": 156000,
+        "peak_linear": 0.11526177823543549,
+        "peak_dbfs": -18.76629368990848,
+        "headroom_db": 18.76629368990848,
+        "rms_full_dbfs": -38.746493337998544,
+        "absolute_samples_ge_unity": 0,
+        "headroom_pass": true
+      },
+      "status": "completed",
+      "all_functional_checks_pass": true,
+      "evidence": {
+        "path": "/private/tmp/voxshift-p100-runs/agent082-state-001/S03-legacy-restored/native-evidence.json",
+        "sha256": "f6a6bfff58f081b2afe1cd204871e6b64c11baf8bb6aad5d2f709fb2e3ea1177"
+      }
+    },
+    {
+      "id": "S04-legacy-manual",
+      "config": {
+        "path": "/private/tmp/voxshift-p100-runs/agent082-state-001/S04-legacy-manual/config.json",
+        "sha256": "34e453b87e4df22518e1299ccd5844844ff749ece8f3cbca694ff5852a34d9e3"
+      },
+      "input": {
+        "path": "/private/tmp/voxshift-p100-runs/baseline-001/inputs/H125.wav",
+        "sha256": "a70dd249b99cbf4c6b674f808fa6eb30de2edc60b02ea93d5f35e0328ef794bc"
+      },
+      "route_checks": {},
+      "processed_frames": 156000,
+      "output": {
+        "path": "/private/tmp/voxshift-p100-runs/agent082-state-001/S04-legacy-manual/output.wav",
+        "sha256": "a59197e7d1a5e18c3bc9bb78cec1baed32210818b802e174579ce7ae88ec39ca"
+      },
+      "wav_readback_exact": true,
+      "measurements": {
+        "finite": true,
+        "frames": 156000,
+        "peak_linear": 0.11526177823543549,
+        "peak_dbfs": -18.76629368990848,
+        "headroom_db": 18.76629368990848,
+        "rms_full_dbfs": -38.746493337998544,
+        "absolute_samples_ge_unity": 0,
+        "headroom_pass": true
+      },
+      "status": "completed",
+      "all_functional_checks_pass": true,
+      "evidence": {
+        "path": "/private/tmp/voxshift-p100-runs/agent082-state-001/S04-legacy-manual/native-evidence.json",
+        "sha256": "d7c459ce10017e9b0e73c5a95af68587b276b54dfaad160c44c7b192972aa41f"
+      }
+    }
+  ],
+  "pairs": [
+    {
+      "pair": "edited_Deep_House",
+      "case_ids": [
+        "S01-edited-direct",
+        "S02-edited-restored"
+      ],
+      "raw_audio_exact": true,
+      "maximum_absolute_sample_difference": 0.0,
+      "differing_sample_count": 0,
+      "before_state": {
+        "normalized_all_eleven_exact": true,
+        "program_exact": true,
+        "program_name_exact": true,
+        "decoded_plain_state_exact": true,
+        "extra_bytes_exact": true,
+        "full_serialized_chunk_exact": true,
+        "metadata_exact": true
+      },
+      "after_state": {
+        "normalized_all_eleven_exact": true,
+        "program_exact": true,
+        "program_name_exact": true,
+        "decoded_plain_state_exact": true,
+        "extra_bytes_exact": true,
+        "full_serialized_chunk_exact": true,
+        "metadata_exact": true
+      },
+      "pass": true
+    },
+    {
+      "pair": "legacy_0_1_controls",
+      "case_ids": [
+        "S03-legacy-restored",
+        "S04-legacy-manual"
+      ],
+      "raw_audio_exact": true,
+      "maximum_absolute_sample_difference": 0.0,
+      "differing_sample_count": 0,
+      "before_state": {
+        "normalized_all_eleven_exact": true,
+        "program_exact": true,
+        "program_name_exact": true,
+        "decoded_plain_state_exact": true,
+        "extra_bytes_exact": true,
+        "full_serialized_chunk_exact": true,
+        "metadata_exact": true
+      },
+      "after_state": {
+        "normalized_all_eleven_exact": true,
+        "program_exact": true,
+        "program_name_exact": true,
+        "decoded_plain_state_exact": true,
+        "extra_bytes_exact": true,
+        "full_serialized_chunk_exact": true,
+        "metadata_exact": true
+      },
+      "pass": true
+    }
+  ],
+  "completed_audio_outputs": 4,
+  "plugin_host_loads_attempted": 4,
+  "reference_host_loads": 0,
+  "malformed_state_host_calls": 0,
+  "status": "complete_native_functional_pass",
+  "normalization": "none",
+  "delay_gain_polarity_fit": "none",
+  "finished_utc": "2026-12-21T17:07:32.352002+00:00",
+  "retained_report": {
+    "path": "/private/tmp/voxshift-p100-runs/agent082-state-001/report.json",
+    "sha256": "c7552cab542bf29d8acf2ab09fd228232d6deac1c20768a3797ca61c0f275e96"
+  },
+  "scope": "Four original auxiliary STATE outputs only, C011 own-build functional route equality, original controls/programs/IDs preserved. No malformed-state runtime, reference fidelity, listener, hardware or ARM claim."
+}

@@ -1,0 +1,81 @@
+{
+  "schema": "voxshift-parameter-100-agent002-native-family-proposal-v1",
+  "base_commit": "a6bdc5ffb18e923c7a9c212cb7f3092525f8e3b9",
+  "status": "source_design_only_before_new_baseline_audio",
+  "native_variants_required": false,
+  "principle": "Measure gaps first; retain correct behavior. Each middle slot is a distinct source/probe/candidate/verification contribution, not an arbitrary parameter grid point.",
+  "middle_agent_count": 80,
+  "families": [
+    {
+      "agent_range": [5, 16],
+      "count": 12,
+      "domain": "Pitch and clean independent-clock engine",
+      "work": ["clock/source-time contract", "epoch acquisition", "support-aware windows", "history and causal bounds", "rate-dependent latency/alignment", "gain/overlap behavior", "voiced-unvoiced transitions", "period ambiguity calibration", "asymmetric stereo tracking", "fractional shift spectral artifacts", "automation and reset", "independent native observation audit"]
+    },
+    {
+      "agent_range": [17, 28],
+      "count": 12,
+      "domain": "Formant and neutral tonal behavior",
+      "work": ["dense-grid envelope measurement", "sparse-grid uncertainty", "source-driven neutral response", "STFT envelope bandwidth", "gain correction limits", "minimum-phase alternative review", "clean grain formant law", "low-F0 endpoints", "high-F0 endpoints", "unvoiced/consonant behavior", "headroom across inputs", "independent envelope/native controls review"]
+    },
+    {
+      "agent_range": [29, 42],
+      "count": 14,
+      "domain": "Drive",
+      "work": ["small-signal gain law", "input-level compression", "H2/H3 balance", "higher harmonics", "bias and DC behavior", "attack/recovery", "reference parameter taper", "input pre-emphasis", "output compensation", "alias products", "oversampled candidate", "analytic antialias candidate", "real-vocal level dependence", "independent nonlinear-feature verification"]
+    },
+    {
+      "agent_range": [43, 50],
+      "count": 8,
+      "domain": "Quantize",
+      "work": ["tuning anchor", "rounding versus transposition order", "note boundaries", "hysteresis", "vibrato behavior", "glide/note transitions", "voicing and gaps", "independent contour verification"]
+    },
+    {
+      "agent_range": [51, 58],
+      "count": 8,
+      "domain": "Robot",
+      "work": ["fixed-note intercept", "Pitch-knob target law", "input-note invariance", "formant envelope behavior", "acquisition", "gaps/restarts", "high/low input notes", "independent harmonic-family verification"]
+    },
+    {
+      "agent_range": [59, 64],
+      "count": 6,
+      "domain": "Link",
+      "work": ["normal-host control order/readback", "linked envelope law", "positive/negative shifts", "nonzero Formant context", "toggle/automation smoothing", "state and independent semantic audit"]
+    },
+    {
+      "agent_range": [65, 70],
+      "count": 6,
+      "domain": "Mix",
+      "work": ["linear/equal-power law identification", "endpoint timing", "pitched wet context", "driven wet context", "phase-cancellation response", "automation and channel verification"]
+    },
+    {
+      "agent_range": [71, 74],
+      "count": 4,
+      "domain": "Bypass",
+      "work": ["plugin versus host semantics", "dry gain and latency", "toggle/recovery", "Output/Mix precedence and state"]
+    },
+    {
+      "agent_range": [75, 78],
+      "count": 4,
+      "domain": "Output",
+      "work": ["analytic dB gain contract", "ramp and headroom", "post-mix placement", "independent range/nonfinite-state verification"],
+      "reference_counterpart": null,
+      "preserve_correct_law": true
+    },
+    {
+      "agent_range": [79, 84],
+      "count": 6,
+      "domain": "Wrapper and integration contracts",
+      "work": ["meter rate/release/channel binding", "Preset and edited-state restoration", "parameter IDs/order/ranges", "invalid-control/state boundary", "block/automation ordering", "cross-domain combination regression checks"]
+    }
+  ],
+  "final_agent_range": [85, 100],
+  "final_roles": ["domain integration and source selection", "source-exact baseline controls", "API/framework/hygiene review", "transient/unvoiced stress", "ABI/state/invalid inputs", "rates/blocks/resources", "independent selection protocol", "reference repeat/calibration audit", "native functional gates", "source/binary/runtime attestation", "fresh campaign preparation", "fresh licensed validation", "independent retained-audio audit", "blind listening preparation", "documentation and API contracts", "final results/privacy/staging audit"],
+  "storage": "Minimal src+plugin.json snapshots, native targets only, verified reference reuse, sequential owned workspaces, prospective second-read disposal for broad successes only; preserve baseline/finalist/failure audio and all prior rounds.",
+  "forbidden_inferences": ["candidate proposal identifies vendor algorithm", "correct metadata proves audio behavior", "strongest partial equals fundamental", "failed descriptor confidence proves DSP failure", "bit identity to reference is required", "finite fallback proves actual TD-PSOLA coverage", "no listening responses proves perceptual equivalence"],
+  "vendor_access": "Normal licensed audio API and readable metadata only; no protected implementation, licensing, encryption or cryptographic inspection/circumvention.",
+  "builds": 0,
+  "host_loads": 0,
+  "audio_renders": 0,
+  "production_source_changes": false
+}

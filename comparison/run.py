@@ -17,9 +17,9 @@ from scipy.io import wavfile
 import probe_recipes
 from dsp_lab.audio import read_float32_stereo
 from dsp_lab.hosts import load_plugin, render_float32
-from dsp_lab.provenance import sha256, toolchain, write_json
+from dsp_lab.provenance import bundle_hashes, sha256, toolchain, write_json
 from dsp_lab.waveform import compare
-from candidate_host import DEFAULTS
+from candidate_host import DEFAULTS, control_actions
 
 ROOT = Path(__file__).resolve().parents[1]
 REFERENCE = Path('/Library/Audio/Plug-Ins/VST3/Soundtoys/LittleAlterBoy.vst3')
@@ -57,34 +57,74 @@ def reference_worker(config):
         plugin = load_plugin(path)
         if plugin.is_instrument:
             raise ValueError('Expected an effect')
-        for key, value in config['controls'].items():
+        application_trace = []
+        explicit_order = config.get('control_order')
+        if explicit_order is None:
+            actions = list(config['controls'].items())
+        else:
+            native = config['native_controls']
+            if reference_controls(native) != config['controls']:
+                raise ValueError('Native/reference control declaration differs')
+            names = {'Pitch': 'pitch_semitones', 'Formant': 'formant_semitones',
+                     'Link': 'formantlink', 'Mode': 'shiftmode', 'Drive': 'drive',
+                     'Mix': 'mix', 'Bypass': 'bypass'}
+            actions = []
+            for name, value in control_actions(native, explicit_order):
+                if name == 'Output':
+                    continue  # No invented reference output-trim parameter.
+                mapped = names[name]
+                actions.append((mapped, reference_controls({**native, name: value})[mapped]))
+        for key, value in actions:
             if key not in plugin.parameters:
                 raise ValueError('Unknown reference parameter: '+key)
             setattr(plugin, key, value)
+            application_trace.append({'name': key, 'value': value})
         applied = {}
+        unavailable = []
         for key, value in config['controls'].items():
             actual = getattr(plugin, key)
             actual = bool(actual) if isinstance(value, bool) else (str(actual) if isinstance(value, str) else float(actual))
+            if not isinstance(actual, (bool, str)) and not np.isfinite(actual):
+                raise ValueError('Nonfinite reference readback: ' + key)
             if isinstance(value, (bool, str)):
                 valid = actual == value
             else:
                 valid = abs(actual-value) <= .05
             if not valid:
-                raise ValueError(f'{key}: requested {value!r}, read back {actual!r}')
+                if explicit_order is None:
+                    raise ValueError(f'{key}: requested {value!r}, read back {actual!r}')
+                unavailable.append(key)
             applied[key] = actual
+        if explicit_order is not None and unavailable:
+            write_json(directory/'manifest.json', {
+                'status': 'control_state_unavailable', 'settings': config['controls'],
+                'readback': applied, 'unavailable_controls': unavailable,
+                'control_application_order': explicit_order,
+                'control_application_trace': application_trace,
+                'audio_processed': False, 'sample_rate': config['rate'],
+                'block_size': config['block'], 'frames': len(source),
+                'plugin_sha256': bundle_hashes(path),
+                'input_sha256': sha256(config['input']), 'dsp_lab': toolchain(),
+                'reported_latency_samples': int(plugin.reported_latency_samples)})
+            return
         output = np.asarray(plugin(source.T.copy(), config['rate'], buffer_size=config['block'], reset=False)).T
         if output.shape != source.shape or not np.isfinite(output).all():
             raise ValueError('Invalid reference output')
         wavfile.write(directory/'output.wav', config['rate'], output.astype('float32'))
         files = sorted(p for p in path.rglob('*') if p.is_file()) if path.is_dir() else [path]
-        write_json(directory/'manifest.json', {
+        manifest = {
             'status': 'captured', 'dsp_lab': toolchain(), 'pedalboard': metadata.version('pedalboard'),
             'plugin_sha256': {str(p.relative_to(path)) if path.is_dir() else p.name: sha256(p) for p in files},
             'settings': config['controls'], 'readback': applied, 'sample_rate': config['rate'],
             'block_size': config['block'], 'reset': 'fresh instance, reset=False',
             'host_latency_compensation': False, 'reported_latency_samples': int(plugin.reported_latency_samples),
             'input_sha256': sha256(config['input']), 'output_sha256': sha256(directory/'output.wav'),
-            'normalization': 'none'})
+            'normalization': 'none'}
+        if explicit_order is not None:
+            manifest.update(control_application_order=explicit_order,
+                            control_application_trace=application_trace,
+                            requested_state_available=True)
+        write_json(directory/'manifest.json', manifest)
     except Exception as error:
         write_json(directory/'failure.json', {'status': 'failed', 'error': str(error)})
         raise

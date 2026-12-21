@@ -1,0 +1,485 @@
+{
+  "schema": 1,
+  "agent": "P100-agent008",
+  "scope": "independent source audit and synthetic arithmetic; no native execution, audio, hosting or vendor inspection",
+  "command": "/private/tmp/voxshift-main-pin-verify-env/bin/python -B /private/tmp/voxshift-parameter-100/evidence/parameter-100/agent008_check.py",
+  "dsp_lab": {
+    "package": "freqheads-dsp-lab",
+    "version": "1.2.0.dev0",
+    "source_commit": "63643e8aa908042e96864ad5cbc1815e4a34211c"
+  },
+  "source_sha256": {
+    "comparison/native_templates/Parameter100Engine.h": "e877f88575e6a4e9a44aa47a09c377524e0bdc3184cddc876bad73b8791b4ec0",
+    "comparison/native_templates/Parameter100AdaptiveEngine.h": "52403066d415502786eba8389b12bfda76a33713b2ac9ff553656c640accb71b",
+    "comparison/parameter100_native.py": "a69806439db737c782cfa32abc06ad0eee08542c80d394a2cb9f545cbefca2ef",
+    "comparison/parameter100_support.py": "ef6ece21b14ab490eb9c75254c849b8e5ff46d5c21ea330956e3f6083a33ae39",
+    "plugins/VoxShift/src/VoiceEngine.h": "687d600afdebb6bca05bccfdc5db92226320a10b945b5d81f683451d7345dfed",
+    "plugins/VoxShift/src/VoxShift.cpp": "158f1a3b104015ebe899172797d2fa5c63932ab788e75181f4a1d7bf1e22cfb5",
+    "requirements-dsp-lab.txt": "e2cb3244fa00dc3eb1669dba17b6d2e26498d5993033f22eb7ffb5f141ab0d16",
+    "evidence/parameter-100/agent005-clock-support-contract.md": "a1f506a9dd28b0c2be06d9ff98f317551b395cd7b3b1fc9c597dcb351796ecc3",
+    "evidence/parameter-100/agent006-native-core.md": "2fdb9a250383f72909788c617cb472dfe7f3edbd0fc948b3b7a57b084945aad7",
+    "evidence/parameter-100/agent007-adaptive-support.md": "8d3a91978326dc72f8bf9f1078592bf4d508699d8d0fb5e16ba74e3481778163",
+    "evidence/parameter-100/agent008_check.py": "7a9e09f48ac80c9009dffcc59ddc801ed1d735e93638762de654e363a41700f0"
+  },
+  "stable_sources": true,
+  "domain": {
+    "rate_hz": [
+      8000,
+      192000
+    ],
+    "analysis_hz": [
+      65,
+      1000
+    ],
+    "P": [
+      0.5,
+      2
+    ],
+    "F": [
+      0.5,
+      2
+    ],
+    "mode": "Transpose",
+    "link": false
+  },
+  "equations": {
+    "cursor": "t=n-D; source step is exactly1, independent of P/F",
+    "read": "q-t=-age+(F-1)*u",
+    "stencil": "floor(q)-1 through floor(q)+2",
+    "history": "H>=ceil(D+A+S+4)+1",
+    "counter_overflow": "full reset at INT64_MAX-4*History"
+  },
+  "bounds": [
+    {
+      "candidate": "C006",
+      "rate": 8000,
+      "D": 2048,
+      "S": 246.15384615384616,
+      "A": 124.07692307692308,
+      "required_D": 252,
+      "required_H": 2424,
+      "history_margin": 30344,
+      "source_step": 1,
+      "fallback_extra_delay": 0
+    },
+    {
+      "candidate": "C006",
+      "rate": 24000,
+      "D": 2048,
+      "S": 738.4615384615385,
+      "A": 370.2307692307692,
+      "required_D": 744,
+      "required_H": 3162,
+      "history_margin": 29606,
+      "source_step": 1,
+      "fallback_extra_delay": 0
+    },
+    {
+      "candidate": "C006",
+      "rate": 44100,
+      "D": 2048,
+      "S": 1356.923076923077,
+      "A": 679.4615384615385,
+      "required_D": 1362,
+      "required_H": 4090,
+      "history_margin": 28678,
+      "source_step": 1,
+      "fallback_extra_delay": 0
+    },
+    {
+      "candidate": "C006",
+      "rate": 48000,
+      "D": 2048,
+      "S": 1476.923076923077,
+      "A": 739.4615384615385,
+      "required_D": 1482,
+      "required_H": 4270,
+      "history_margin": 28498,
+      "source_step": 1,
+      "fallback_extra_delay": 0
+    },
+    {
+      "candidate": "C006",
+      "rate": 96000,
+      "D": 4096,
+      "S": 2953.846153846154,
+      "A": 1477.923076923077,
+      "required_D": 2959,
+      "required_H": 8533,
+      "history_margin": 24235,
+      "source_step": 1,
+      "fallback_extra_delay": 2048
+    },
+    {
+      "candidate": "C006",
+      "rate": 192000,
+      "D": 8192,
+      "S": 5907.692307692308,
+      "A": 2954.846153846154,
+      "required_D": 5913,
+      "required_H": 17060,
+      "history_margin": 15708,
+      "source_step": 1,
+      "fallback_extra_delay": 6144
+    },
+    {
+      "candidate": "C007",
+      "rate": 8000,
+      "D": 2048,
+      "S": 247.15384615384616,
+      "A": 124.07692307692308,
+      "required_D": 500,
+      "required_H": 2425,
+      "history_margin": 30343,
+      "source_step": 1,
+      "fallback_extra_delay": 0
+    },
+    {
+      "candidate": "C007",
+      "rate": 24000,
+      "D": 2048,
+      "S": 739.4615384615385,
+      "A": 370.2307692307692,
+      "required_D": 1484,
+      "required_H": 3163,
+      "history_margin": 29605,
+      "source_step": 1,
+      "fallback_extra_delay": 0
+    },
+    {
+      "candidate": "C007",
+      "rate": 44100,
+      "D": 3764,
+      "S": 1357.923076923077,
+      "A": 679.4615384615385,
+      "required_D": 2721,
+      "required_H": 5807,
+      "history_margin": 26961,
+      "source_step": 1,
+      "fallback_extra_delay": 1716
+    },
+    {
+      "candidate": "C007",
+      "rate": 48000,
+      "D": 4096,
+      "S": 1477.923076923077,
+      "A": 739.4615384615385,
+      "required_D": 2961,
+      "required_H": 6319,
+      "history_margin": 26449,
+      "source_step": 1,
+      "fallback_extra_delay": 2048
+    },
+    {
+      "candidate": "C007",
+      "rate": 96000,
+      "D": 8192,
+      "S": 2954.846153846154,
+      "A": 1477.923076923077,
+      "required_D": 5915,
+      "required_H": 12630,
+      "history_margin": 20138,
+      "source_step": 1,
+      "fallback_extra_delay": 6144
+    },
+    {
+      "candidate": "C007",
+      "rate": 192000,
+      "D": 16384,
+      "S": 5908.692307692308,
+      "A": 2954.846153846154,
+      "required_D": 11823,
+      "required_H": 25253,
+      "history_margin": 7515,
+      "source_step": 1,
+      "fallback_extra_delay": 14336
+    }
+  ],
+  "extremal_stencils": [
+    {
+      "candidate": "C006",
+      "rate": 8000,
+      "input_clock": 98321,
+      "oldest_available": 65554,
+      "minimum_stencil_index": 95901,
+      "maximum_stencil_index": 96521,
+      "obsolete_16384_ring_oldest": 81938,
+      "obsolete_ring_stale_samples": 0
+    },
+    {
+      "candidate": "C006",
+      "rate": 24000,
+      "input_clock": 98321,
+      "oldest_available": 65554,
+      "minimum_stencil_index": 95163,
+      "maximum_stencil_index": 97013,
+      "obsolete_16384_ring_oldest": 81938,
+      "obsolete_ring_stale_samples": 0
+    },
+    {
+      "candidate": "C006",
+      "rate": 44100,
+      "input_clock": 98321,
+      "oldest_available": 65554,
+      "minimum_stencil_index": 94235,
+      "maximum_stencil_index": 97631,
+      "obsolete_16384_ring_oldest": 81938,
+      "obsolete_ring_stale_samples": 0
+    },
+    {
+      "candidate": "C006",
+      "rate": 48000,
+      "input_clock": 98321,
+      "oldest_available": 65554,
+      "minimum_stencil_index": 94055,
+      "maximum_stencil_index": 97751,
+      "obsolete_16384_ring_oldest": 81938,
+      "obsolete_ring_stale_samples": 0
+    },
+    {
+      "candidate": "C006",
+      "rate": 96000,
+      "input_clock": 98321,
+      "oldest_available": 65554,
+      "minimum_stencil_index": 89792,
+      "maximum_stencil_index": 97180,
+      "obsolete_16384_ring_oldest": 81938,
+      "obsolete_ring_stale_samples": 0
+    },
+    {
+      "candidate": "C006",
+      "rate": 192000,
+      "input_clock": 98321,
+      "oldest_available": 65554,
+      "minimum_stencil_index": 81265,
+      "maximum_stencil_index": 96038,
+      "obsolete_16384_ring_oldest": 81938,
+      "obsolete_ring_stale_samples": 673
+    },
+    {
+      "candidate": "C007",
+      "rate": 8000,
+      "input_clock": 98321,
+      "oldest_available": 65554,
+      "minimum_stencil_index": 95900,
+      "maximum_stencil_index": 96522,
+      "obsolete_16384_ring_oldest": 81938,
+      "obsolete_ring_stale_samples": 0
+    },
+    {
+      "candidate": "C007",
+      "rate": 24000,
+      "input_clock": 98321,
+      "oldest_available": 65554,
+      "minimum_stencil_index": 95162,
+      "maximum_stencil_index": 97014,
+      "obsolete_16384_ring_oldest": 81938,
+      "obsolete_ring_stale_samples": 0
+    },
+    {
+      "candidate": "C007",
+      "rate": 44100,
+      "input_clock": 98321,
+      "oldest_available": 65554,
+      "minimum_stencil_index": 92518,
+      "maximum_stencil_index": 95916,
+      "obsolete_16384_ring_oldest": 81938,
+      "obsolete_ring_stale_samples": 0
+    },
+    {
+      "candidate": "C007",
+      "rate": 48000,
+      "input_clock": 98321,
+      "oldest_available": 65554,
+      "minimum_stencil_index": 92006,
+      "maximum_stencil_index": 95704,
+      "obsolete_16384_ring_oldest": 81938,
+      "obsolete_ring_stale_samples": 0
+    },
+    {
+      "candidate": "C007",
+      "rate": 96000,
+      "input_clock": 98321,
+      "oldest_available": 65554,
+      "minimum_stencil_index": 85695,
+      "maximum_stencil_index": 93085,
+      "obsolete_16384_ring_oldest": 81938,
+      "obsolete_ring_stale_samples": 0
+    },
+    {
+      "candidate": "C007",
+      "rate": 192000,
+      "input_clock": 98321,
+      "oldest_available": 65554,
+      "minimum_stencil_index": 73072,
+      "maximum_stencil_index": 87847,
+      "obsolete_16384_ring_oldest": 81938,
+      "obsolete_ring_stale_samples": 8866
+    }
+  ],
+  "continuous_rate_argument": {
+    "C006_minimum_delay_margin_samples": 566.0769230769231,
+    "C007_minimum_finalization_budget_margin_samples": 564.0769230769231,
+    "explanation": "For sr below crossover the fixed delay margin decreases; above it the lower bound coefficient*sr/48000 grows faster than required support. Ceil only increases delay."
+  },
+  "reseed_counterexamples": [
+    {
+      "candidate": "C006",
+      "rate": 8000,
+      "first_failure_samples_after_first_seed": 2048,
+      "retained_grains": 1024,
+      "attempted_seed": 1025,
+      "oldest_center": 0,
+      "source_clock": 0,
+      "oldest_prunable": false
+    },
+    {
+      "candidate": "C006",
+      "rate": 24000,
+      "first_failure_samples_after_first_seed": 2048,
+      "retained_grains": 1024,
+      "attempted_seed": 1025,
+      "oldest_center": 0,
+      "source_clock": 0,
+      "oldest_prunable": false
+    },
+    {
+      "candidate": "C006",
+      "rate": 44100,
+      "first_failure_samples_after_first_seed": 2048,
+      "retained_grains": 1024,
+      "attempted_seed": 1025,
+      "oldest_center": 0,
+      "source_clock": 0,
+      "oldest_prunable": false
+    },
+    {
+      "candidate": "C006",
+      "rate": 48000,
+      "first_failure_samples_after_first_seed": 2048,
+      "retained_grains": 1024,
+      "attempted_seed": 1025,
+      "oldest_center": 0,
+      "source_clock": 0,
+      "oldest_prunable": false
+    },
+    {
+      "candidate": "C006",
+      "rate": 96000,
+      "first_failure_samples_after_first_seed": 2048,
+      "retained_grains": 1024,
+      "attempted_seed": 1025,
+      "oldest_center": 0,
+      "source_clock": -2048,
+      "oldest_prunable": false
+    },
+    {
+      "candidate": "C006",
+      "rate": 192000,
+      "first_failure_samples_after_first_seed": 2048,
+      "retained_grains": 1024,
+      "attempted_seed": 1025,
+      "oldest_center": 0,
+      "source_clock": -6144,
+      "oldest_prunable": false
+    },
+    {
+      "candidate": "C007",
+      "rate": 8000,
+      "first_failure_samples_after_first_seed": 2048,
+      "retained_grains": 1024,
+      "attempted_seed": 1025,
+      "oldest_center": 0,
+      "source_clock": 0,
+      "oldest_prunable": false
+    },
+    {
+      "candidate": "C007",
+      "rate": 24000,
+      "first_failure_samples_after_first_seed": 2048,
+      "retained_grains": 1024,
+      "attempted_seed": 1025,
+      "oldest_center": 0,
+      "source_clock": 0,
+      "oldest_prunable": false
+    },
+    {
+      "candidate": "C007",
+      "rate": 44100,
+      "first_failure_samples_after_first_seed": 2048,
+      "retained_grains": 1024,
+      "attempted_seed": 1025,
+      "oldest_center": 0,
+      "source_clock": -1716,
+      "oldest_prunable": false
+    },
+    {
+      "candidate": "C007",
+      "rate": 48000,
+      "first_failure_samples_after_first_seed": 2048,
+      "retained_grains": 1024,
+      "attempted_seed": 1025,
+      "oldest_center": 0,
+      "source_clock": -2048,
+      "oldest_prunable": false
+    },
+    {
+      "candidate": "C007",
+      "rate": 96000,
+      "first_failure_samples_after_first_seed": 2048,
+      "retained_grains": 1024,
+      "attempted_seed": 1025,
+      "oldest_center": 0,
+      "source_clock": -6144,
+      "oldest_prunable": false
+    },
+    {
+      "candidate": "C007",
+      "rate": 192000,
+      "first_failure_samples_after_first_seed": 2048,
+      "retained_grains": 1024,
+      "attempted_seed": 1025,
+      "oldest_center": 0,
+      "source_clock": -14336,
+      "oldest_prunable": false
+    }
+  ],
+  "defects": [
+    {
+      "id": "D008-1",
+      "severity": "diagnostic",
+      "candidates": [
+        "C006",
+        "C007"
+      ],
+      "source": "P100Observation.minimumRead default 0; interpolate uses min(previous,i-1)",
+      "counterexample": {
+        "actual_requested_lower_indices": [
+          104,
+          109,
+          117
+        ],
+        "true_minimum": 104,
+        "reported_minimum": 0
+      },
+      "implication": "Positive-only read ranges report a fictitious zero minimum; this does not alter DSP reads."
+    },
+    {
+      "id": "D008-2",
+      "severity": "bounded fallback / incomplete capacity proof",
+      "candidates": [
+        "C006",
+        "C007"
+      ],
+      "source": "advanceClocks reseeds after every inactive interval; old generations remain in the retained grain queue",
+      "counterexample": "Sustained voiced input, Link false/true on alternating ticks: 1025th seed rejected 2048 samples after the first voiced seed at every checked rate. Synthetic queue origin is the first seed, not plugin reset.",
+      "implication": "The stated <=579 retained-center bound applies to a continuous generation, not arbitrary eligibility changes. Rejections are counted and safe; coverage/transition behavior needs native qualification."
+    }
+  ],
+  "conclusions": [
+    "32768 history, delayed dry/generation reads, fallback history, and checked Catmull-Rom indexing are conditionally safe under the reviewed source bounds.",
+    "C007 finalization has ample lookahead; pending grains are excluded from interpolation and retained at maximum possible support.",
+    "No source cursor multiplication by P/F, positive overwritten-as-zero case, or unguarded future ring read was found.",
+    "Analytical bounds do not establish native observations, tracker correctness, audible timing, alias quality, or Little AlterBoy fidelity."
+  ]
+}

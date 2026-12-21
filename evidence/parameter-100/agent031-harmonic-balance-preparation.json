@@ -1,0 +1,259 @@
+{
+  "schema": "voxshift-p100-agent031-preparation-v1",
+  "status": "preparation_complete_pending_verified_actual_baseline",
+  "scope": "Existing core feature interpretation plus generated mathematical signal calibration only",
+  "native_plugin_outputs": 0,
+  "reference_plugin_outputs": 0,
+  "baseline_audio_reads": 0,
+  "binary_reads": 0,
+  "dsp_changes": [],
+  "prospective_policy_sha256": "ae6bc681bd560a91e359138e71a24526c6d1799c5156b16fa2208612a8937486",
+  "adopted_protocol_sha256": "95d86518bbdca850c1052a7377c7659c2483f7195097e2278c45fb65654fc956",
+  "runtime_attestation_sha256": "0087cafda995d939fc8a23b38d8216e7450f07dcbe330c029eb53c6db311c4a7",
+  "source_sha256": {
+    "comparison/parameter100_harmonic_balance.py": "995d5c724da0862a4bd1be6abe38a5b6df6fbea677f212fc5e5b43849f39b2d8",
+    "comparison/parameter100_compression.py": "cd8299d5866c287feff71752725c63782f7ddd133b4c61796192b580aadfcb7d",
+    "comparison/parameter100_drive.py": "74c84aabcd001a7e2165224b13382bcc5a673ce3f2be085f3b27704975309e85",
+    "comparison/parameter100_features.py": "969d9b4bc098935ec2a469f82072301cfec03d158b3c71ec93f8f6c22d1d0f08",
+    "tests/test_parameter100_harmonic_balance.py": "7efab7dd71b1656d1c0cadf984dde3832f8e5d78781f049b7d0a76aa0d50fc75",
+    "evidence/parameter-100/agent031_reproduce.py": "6132f935c5e98dac3820c7c85fb6e456d2294a7609a45247793b03956f42482d",
+    "docs/PARAMETER100_DRIVE_BALANCE_API.md": "fe97ed0d16e1035efd2d440d4c628f4b8b93ab0ab5c517cc4218f3bf396460e4"
+  },
+  "tests": {
+    "command": "/private/tmp/voxshift-main-pin-verify-env/bin/python -B tests/test_parameter100_harmonic_balance.py",
+    "passed": 14,
+    "failed": 0,
+    "scope": "Analytic feature identities, exact harmonic signals and generated sine polynomial; no plugin hosting"
+  },
+  "mathematical_signal": "0.8*x+0.3*x**2+0.2*x**3+0.001, where x is the fixed adopted D220 source; neither plugin output",
+  "fitted_parameters": [],
+  "calibration": [
+    {
+      "input_peak_dbfs": -30,
+      "analytic_h1_h2_h3_peak_amplitudes": [
+        0.02530296469783729,
+        0.00014999999999999996,
+        1.5811388300841896e-06
+      ],
+      "expected_h2_minus_h3_db": 39.542425094393245,
+      "observed_h2_minus_h3_db": 39.54233240473795,
+      "h2_h3_balance_error_db": -9.268965529685147e-05,
+      "expected_relative_h2_h3_phase_degrees": [
+        0,
+        0
+      ],
+      "observed_relative_h2_h3_phase_degrees": [
+        1.0231815394945443e-12,
+        -1.8394530343357474e-10
+      ],
+      "phase_observation": {
+        "source_time_frames": [
+          40800,
+          60000
+        ],
+        "observed_frames": [
+          40800,
+          60000
+        ],
+        "cycles_in_window": 88,
+        "complex_peak_amplitudes_h1_h3": [
+          {
+            "real": -8.342053899509003e-16,
+            "imag": -0.025302965119575017
+          },
+          {
+            "real": -0.00015000006340623953,
+            "imag": 7.274273775929411e-18
+          },
+          {
+            "real": 5.233082485863369e-18,
+            "imag": 1.5811881722504567e-06
+          }
+        ],
+        "raw_phase_h1_h3_degrees": [
+          -90.00000000000189,
+          179.99999999999721,
+          89.99999999981037
+        ],
+        "raw_relative_phase_h2_h3_degrees": [
+          1.0231815394945443e-12,
+          -1.8394530343357474e-10
+        ]
+      },
+      "balance_observation": {
+        "input_peak_dbfs": -30,
+        "source_time_frames": [
+          40800,
+          60000
+        ],
+        "raw_h2_minus_h3_db": 39.54233240473795,
+        "h2_h3_balance_status": "inconclusive_one_or_both_harmonics_weak",
+        "raw_even_h2_h8_mean_square": 1.125000869531098e-08,
+        "raw_odd_h3_h7_mean_square": 1.2500276448216677e-12,
+        "raw_even_minus_odd_db": 39.54233240423984,
+        "prominent_even_harmonics": [],
+        "prominent_odd_harmonics": [],
+        "even_odd_balance_status": "inconclusive_one_or_both_groups_weak"
+      }
+    },
+    {
+      "input_peak_dbfs": -18,
+      "analytic_h1_h2_h3_peak_amplitudes": [
+        0.10101332229077872,
+        0.0023773397886916706,
+        9.976311574844399e-05
+      ],
+      "expected_h2_minus_h3_db": 27.542425094393252,
+      "observed_h2_minus_h3_db": 27.54245053714199,
+      "h2_h3_balance_error_db": 2.544274873628183e-05,
+      "expected_relative_h2_h3_phase_degrees": [
+        0,
+        0
+      ],
+      "observed_relative_h2_h3_phase_degrees": [
+        -2.2737367544323206e-13,
+        -1.6689227777533233e-10
+      ],
+      "phase_observation": {
+        "source_time_frames": [
+          88800,
+          108000
+        ],
+        "observed_frames": [
+          88800,
+          108000
+        ],
+        "cycles_in_window": 88,
+        "complex_peak_amplitudes_h1_h3": [
+          {
+            "real": -6.518049988635255e-15,
+            "imag": -0.10101332397646495
+          },
+          {
+            "real": -0.002377341336402035,
+            "imag": 3.1336044870045046e-16
+          },
+          {
+            "real": 3.0989100174849684e-16,
+            "imag": 9.976301524677297e-05
+          }
+        ],
+        "raw_phase_h1_h3_degrees": [
+          -90.0000000000037,
+          179.99999999999244,
+          89.99999999982202
+        ],
+        "raw_relative_phase_h2_h3_degrees": [
+          -2.2737367544323206e-13,
+          -1.6689227777533233e-10
+        ]
+      },
+      "balance_observation": {
+        "input_peak_dbfs": -18,
+        "source_time_frames": [
+          88800,
+          108000
+        ],
+        "raw_h2_minus_h3_db": 27.54245053714199,
+        "h2_h3_balance_status": "inconclusive_one_or_both_harmonics_weak",
+        "raw_even_h2_h8_mean_square": 2.8258758747237234e-06,
+        "raw_odd_h3_h7_mean_square": 4.976316887278281e-09,
+        "raw_even_minus_odd_db": 27.542450537133224,
+        "prominent_even_harmonics": [
+          2
+        ],
+        "prominent_odd_harmonics": [],
+        "even_odd_balance_status": "inconclusive_one_or_both_groups_weak"
+      }
+    },
+    {
+      "input_peak_dbfs": -6,
+      "analytic_h1_h2_h3_peak_amplitudes": [
+        0.41983366807873035,
+        0.037678296472643695,
+        0.006294627058970836
+      ],
+      "expected_h2_minus_h3_db": 15.542425094393248,
+      "observed_h2_minus_h3_db": 15.542421293007,
+      "h2_h3_balance_error_db": -3.801386249335792e-06,
+      "expected_relative_h2_h3_phase_degrees": [
+        0,
+        0
+      ],
+      "observed_relative_h2_h3_phase_degrees": [
+        -1.1368683772161603e-13,
+        -3.888089850079268e-11
+      ],
+      "phase_observation": {
+        "source_time_frames": [
+          136800,
+          156000
+        ],
+        "observed_frames": [
+          136800,
+          156000
+        ],
+        "cycles_in_window": 88,
+        "complex_peak_amplitudes_h1_h3": [
+          {
+            "real": -4.030784965062632e-14,
+            "imag": -0.41983367379971825
+          },
+          {
+            "real": -0.03767828971944723,
+            "imag": 7.32673181384295e-15
+          },
+          {
+            "real": 6.08661269533665e-15,
+            "imag": 0.006294629194470864
+          }
+        ],
+        "raw_phase_h1_h3_degrees": [
+          -90.00000000000551,
+          179.99999999998886,
+          89.9999999999446
+        ],
+        "raw_relative_phase_h2_h3_degrees": [
+          -1.1368683772161603e-13,
+          -3.888089850079268e-11
+        ]
+      },
+      "balance_observation": {
+        "input_peak_dbfs": -6,
+        "source_time_frames": [
+          136800,
+          156000
+        ],
+        "raw_h2_minus_h3_db": 15.542421293007,
+        "h2_h3_balance_status": "descriptive_both_prominent",
+        "raw_even_h2_h8_mean_square": 0.0007098267527384822,
+        "raw_odd_h3_h7_mean_square": 1.9811174995483592e-05,
+        "raw_even_minus_odd_db": 15.542421293006402,
+        "prominent_even_harmonics": [
+          2
+        ],
+        "prominent_odd_harmonics": [
+          3
+        ],
+        "even_odd_balance_status": "descriptive_both_groups_present"
+      }
+    }
+  ],
+  "max_h2_h3_balance_error_db": 9.268965529685147e-05,
+  "max_relative_phase_error_degrees": 1.8394530343357474e-10,
+  "limitations": [
+    "Core magnitudes use Hann; new phase observations use rectangular absolute-time projection",
+    "Existing core levels qualify phase; both H1/Hn must meet adopted floors in both processors",
+    "H2..H8 even/odd energy excludes DC, higher harmonics and nonharmonic energy",
+    "Raw floor energy differs with unequal even/odd group sizes near silence; flagged inconclusive",
+    "Phase is descriptive; no universal phase or sonic-identity pass gate",
+    "Compilation, functional native behavior, reference fidelity and listening acceptance are untested by this preparation"
+  ],
+  "remaining_work": [
+    "Receive root authorization and verified seven-setting core baseline feature/audio paths",
+    "Reuse existing core magnitude/compression interpretations without descriptor duplication",
+    "Read only verified retained D220 baseline WAVs for new complex phase observations",
+    "Report per-Drive/per-input-level balance, raw complex phase, union magnitude and joint phase qualifications",
+    "Propose native shaper changes only if actual reference evidence supports them"
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "schema": "voxshift-p100-native-build-v1",
+  "status": "built_no_audio_capture",
+  "created_utc": "2026-12-21T14:51:24.903367+00:00",
+  "project": "/private/tmp/voxshift-p100-models/C043/project",
+  "binary": {
+    "path": "/private/tmp/voxshift-p100-models/C043/project/build/native/voxshift.dylib",
+    "sha256": "3d052127037c9c2d54bfe1d9fff773d88e275fc38c109de6adb4a24f0ce8a7ff"
+  },
+  "manifest": {
+    "path": "/private/tmp/voxshift-p100-models/C043/project/plugin.json",
+    "sha256": "3f784e682141fe121de9f36013aa565b5ebc9b719c9444d3981d3bcc5536bbf5"
+  },
+  "source_files": [
+    {
+      "path": "/private/tmp/voxshift-p100-models/C043/project/src/VoiceEngine.h",
+      "sha256": "24cb878b5ac5a1b4e30fd750b427cc6ccdad8a5b5c130f150a0d169a42c3a7c3"
+    },
+    {
+      "path": "/private/tmp/voxshift-p100-models/C043/project/src/VoxShift.cpp",
+      "sha256": "158f1a3b104015ebe899172797d2fa5c63932ab788e75181f4a1d7bf1e22cfb5"
+    }
+  ],
+  "framework_files": [
+    {
+      "path": "/private/tmp/voxshift-parameter-100/framework/mpc_plugin.h",
+      "sha256": "66855a26332c98e69d9e340c9f2a5d95cb2e5a394c3f034e8aae80f0795de782"
+    },
+    {
+      "path": "/private/tmp/voxshift-parameter-100/framework/mpc_vst2_abi.h",
+      "sha256": "92a6dd115535ed15f355790807543b48eeda5cb78a1918422ffae205b3ec786b"
+    },
+    {
+      "path": "/private/tmp/voxshift-parameter-100/framework/mpc_mpe.h",
+      "sha256": "e825a42345f3fc62307c8b39d9433b30efa87c505d02f32d2e2cee69cb3e8c35"
+    },
+    {
+      "path": "/private/tmp/voxshift-parameter-100/framework/mpc_resources.h",
+      "sha256": "fe6e8a06d565d661bbde8c36e5bac1476f22662cc05279372950aa3864bbf19f"
+    }
+  ],
+  "sdk_builder": {
+    "path": "/private/tmp/voxshift-parameter-100/scripts/build.py",
+    "sha256": "47ed0eaa9f0c32a629349d20bf764666781d6249cfc7b577f23965bc9608c44a",
+    "arguments": [
+      "/private/tmp/voxshift-p100-models/C043/project",
+      "--target",
+      "native",
+      "--toolchain",
+      "gcc",
+      "--native-toolchain",
+      "system",
+      "--no-ui",
+      "--define",
+      "P100_OBSERVER_EXPORT=0"
+    ],
+    "compile_commands": [
+      {
+        "label": "native",
+        "argv": [
+          "/usr/bin/c++",
+          "-isystem",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+          "-std=c++17",
+          "-fPIC",
+          "-shared",
+          "-fvisibility=hidden",
+          "-fvisibility-inlines-hidden",
+          "-ffunction-sections",
+          "-fdata-sections",
+          "-Wall",
+          "-Wextra",
+          "-O2",
+          "-I/private/tmp/voxshift-parameter-100/framework",
+          "-I/private/tmp/voxshift-p100-models/C043/project/src",
+          "-DP100_OBSERVER_EXPORT=0",
+          "-o",
+          "/private/tmp/voxshift-p100-models/C043/project/build/native/voxshift.dylib",
+          "/private/tmp/voxshift-p100-models/C043/project/src/VoxShift.cpp",
+          "-dynamiclib"
+        ],
+        "output": "/private/tmp/voxshift-p100-models/C043/project/build/native/voxshift.dylib"
+      }
+    ]
+  },
+  "dsp_lab": {
+    "package": "freqheads-dsp-lab",
+    "version": "1.2.0.dev0",
+    "source_commit": "63643e8aa908042e96864ad5cbc1815e4a34211c"
+  },
+  "build_definitions": [
+    "P100_OBSERVER_EXPORT=0"
+  ],
+  "model_provenance": {
+    "path": "/private/tmp/voxshift-p100-models/C043/project/model-provenance.json",
+    "sha256": "670088f5d0adf0816c071df9287999a57b3f959eeb6f9ac510a5760f5155dd40"
+  },
+  "definition": {
+    "candidate_id": "C043",
+    "algorithm": "verified-baseline-STFT-only-Robot-MIDI-target-correction",
+    "source_law": "Only Robot target 72 to 60 plus explanatory comment; Transpose/Quantize and ABI/state/presets unchanged.",
+    "robot_target_midi_A440": 60,
+    "robot_pitch_policy": "MIDI60 + Pitch, on voiced input; inherited unvoiced behavior",
+    "root_authorization": "Root agent explicit source/build approval in session; no fresh capture authorized by this script"
+  },
+  "observer_export": false,
+  "production_or_installed_artifact_changed": false,
+  "host_loads": 0,
+  "audio_renders": 0
+}

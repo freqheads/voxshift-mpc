@@ -1,0 +1,329 @@
+{
+  "schema": "voxshift-p100-agent009-latency-audit-v1",
+  "created_utc": "2026-12-21T14:44:57.200262+00:00",
+  "objective": "Independent own-source static audit of C006/C007 rate-dependent latency, dry/fallback source-time alignment, and tail metadata; no sonic or native runtime qualification.",
+  "status": "source_math_verified_runtime_unqualified",
+  "scope": {
+    "host_loads": 0,
+    "audio_renders": 0,
+    "reference_accesses": 0,
+    "private_or_heldout_accesses": 0,
+    "builds": 0,
+    "installs": 0,
+    "existing_source_runtime_framework_modifications": false,
+    "only_outputs": [
+      "evidence/parameter-100/agent009-latency-audit.json",
+      "evidence/parameter-100/agent009-latency-audit.md"
+    ]
+  },
+  "dsp_lab": {
+    "package": "freqheads-dsp-lab",
+    "version": "1.2.0.dev0",
+    "source_commit": "63643e8aa908042e96864ad5cbc1815e4a34211c"
+  },
+  "interpreter": "/private/tmp/voxshift-main-pin-verify-env/bin/python -B",
+  "source_inputs": [
+    {
+      "path": "comparison/parameter100_native.py",
+      "sha256": "a69806439db737c782cfa32abc06ad0eee08542c80d394a2cb9f545cbefca2ef"
+    },
+    {
+      "path": "comparison/parameter100_support.py",
+      "sha256": "ef6ece21b14ab490eb9c75254c849b8e5ff46d5c21ea330956e3f6083a33ae39"
+    },
+    {
+      "path": "comparison/native_templates/Parameter100Engine.h",
+      "sha256": "e877f88575e6a4e9a44aa47a09c377524e0bdc3184cddc876bad73b8791b4ec0"
+    },
+    {
+      "path": "comparison/native_templates/Parameter100AdaptiveEngine.h",
+      "sha256": "52403066d415502786eba8389b12bfda76a33713b2ac9ff553656c640accb71b"
+    },
+    {
+      "path": "plugins/VoxShift/src/VoiceEngine.h",
+      "sha256": "687d600afdebb6bca05bccfdc5db92226320a10b945b5d81f683451d7345dfed"
+    },
+    {
+      "path": "plugins/VoxShift/src/VoxShift.cpp",
+      "sha256": "158f1a3b104015ebe899172797d2fa5c63932ab788e75181f4a1d7bf1e22cfb5"
+    },
+    {
+      "path": "framework/mpc_plugin.h",
+      "sha256": "66855a26332c98e69d9e340c9f2a5d95cb2e5a394c3f034e8aae80f0795de782"
+    },
+    {
+      "path": "requirements-dsp-lab.txt",
+      "sha256": "e2cb3244fa00dc3eb1669dba17b6d2e26498d5993033f22eb7ffb5f141ab0d16"
+    },
+    {
+      "path": "evidence/parameter-100/agent005-clock-support-contract.md",
+      "sha256": "a1f506a9dd28b0c2be06d9ff98f317551b395cd7b3b1fc9c597dcb351796ecc3"
+    }
+  ],
+  "formulas": {
+    "N": 2048,
+    "C006_delay": "max(N,ceil(2048*sr/48000))",
+    "C007_delay": "max(N,ceil(4096*sr/48000))",
+    "C006_S": "2*sr/65",
+    "C007_G": "2*sr/65+1",
+    "anchor_age_A": "sr/65+1",
+    "C006_sufficient_lookahead": "S+4 (covers max(S+1 scheduling, S+4 stencil))",
+    "C007_sufficient_lookahead": "2*G+5",
+    "sufficient_history": "ceil(D+A+Smax+4)+1 <= 32768",
+    "dry": "x[n-D]",
+    "fallback": "legacy_output[n-(D-N)] ; legacy neutral source x[k-N] => x[n-D]",
+    "grain": "t=n-D; q=a+F*(t-s); q-t=-(s-a)+(F-1)*(t-s)"
+  },
+  "rates": [
+    {
+      "rate_hz": 8000,
+      "candidate": "C006",
+      "delay_samples": 2048,
+      "delay_ms": 256.0,
+      "legacy_stft_delay_samples": 2048,
+      "fallback_extra_delay_samples": 0,
+      "dry_source_index": "n-2048",
+      "fallback_identity_source_index": "n-2048",
+      "maximum_half_support_samples": 246.15384615384616,
+      "maximum_anchor_age_samples": 124.07692307692308,
+      "sufficient_lookahead_samples": 250.15384615384616,
+      "lookahead_margin_samples": 1797.8461538461538,
+      "sufficient_history_samples": 2424,
+      "history_capacity_samples": 32768,
+      "history_margin_samples": 30344
+    },
+    {
+      "rate_hz": 8000,
+      "candidate": "C007",
+      "delay_samples": 2048,
+      "delay_ms": 256.0,
+      "legacy_stft_delay_samples": 2048,
+      "fallback_extra_delay_samples": 0,
+      "dry_source_index": "n-2048",
+      "fallback_identity_source_index": "n-2048",
+      "maximum_half_support_samples": 247.15384615384616,
+      "maximum_anchor_age_samples": 124.07692307692308,
+      "sufficient_lookahead_samples": 499.3076923076923,
+      "lookahead_margin_samples": 1548.6923076923076,
+      "sufficient_history_samples": 2425,
+      "history_capacity_samples": 32768,
+      "history_margin_samples": 30343
+    },
+    {
+      "rate_hz": 44100,
+      "candidate": "C006",
+      "delay_samples": 2048,
+      "delay_ms": 46.439909297052154,
+      "legacy_stft_delay_samples": 2048,
+      "fallback_extra_delay_samples": 0,
+      "dry_source_index": "n-2048",
+      "fallback_identity_source_index": "n-2048",
+      "maximum_half_support_samples": 1356.923076923077,
+      "maximum_anchor_age_samples": 679.4615384615385,
+      "sufficient_lookahead_samples": 1360.923076923077,
+      "lookahead_margin_samples": 687.0769230769231,
+      "sufficient_history_samples": 4090,
+      "history_capacity_samples": 32768,
+      "history_margin_samples": 28678
+    },
+    {
+      "rate_hz": 44100,
+      "candidate": "C007",
+      "delay_samples": 3764,
+      "delay_ms": 85.3514739229025,
+      "legacy_stft_delay_samples": 2048,
+      "fallback_extra_delay_samples": 1716,
+      "dry_source_index": "n-3764",
+      "fallback_identity_source_index": "n-3764",
+      "maximum_half_support_samples": 1357.923076923077,
+      "maximum_anchor_age_samples": 679.4615384615385,
+      "sufficient_lookahead_samples": 2720.846153846154,
+      "lookahead_margin_samples": 1043.1538461538462,
+      "sufficient_history_samples": 5807,
+      "history_capacity_samples": 32768,
+      "history_margin_samples": 26961
+    },
+    {
+      "rate_hz": 48000,
+      "candidate": "C006",
+      "delay_samples": 2048,
+      "delay_ms": 42.666666666666664,
+      "legacy_stft_delay_samples": 2048,
+      "fallback_extra_delay_samples": 0,
+      "dry_source_index": "n-2048",
+      "fallback_identity_source_index": "n-2048",
+      "maximum_half_support_samples": 1476.923076923077,
+      "maximum_anchor_age_samples": 739.4615384615385,
+      "sufficient_lookahead_samples": 1480.923076923077,
+      "lookahead_margin_samples": 567.0769230769231,
+      "sufficient_history_samples": 4270,
+      "history_capacity_samples": 32768,
+      "history_margin_samples": 28498
+    },
+    {
+      "rate_hz": 48000,
+      "candidate": "C007",
+      "delay_samples": 4096,
+      "delay_ms": 85.33333333333333,
+      "legacy_stft_delay_samples": 2048,
+      "fallback_extra_delay_samples": 2048,
+      "dry_source_index": "n-4096",
+      "fallback_identity_source_index": "n-4096",
+      "maximum_half_support_samples": 1477.923076923077,
+      "maximum_anchor_age_samples": 739.4615384615385,
+      "sufficient_lookahead_samples": 2960.846153846154,
+      "lookahead_margin_samples": 1135.1538461538462,
+      "sufficient_history_samples": 6319,
+      "history_capacity_samples": 32768,
+      "history_margin_samples": 26449
+    },
+    {
+      "rate_hz": 96000,
+      "candidate": "C006",
+      "delay_samples": 4096,
+      "delay_ms": 42.666666666666664,
+      "legacy_stft_delay_samples": 2048,
+      "fallback_extra_delay_samples": 2048,
+      "dry_source_index": "n-4096",
+      "fallback_identity_source_index": "n-4096",
+      "maximum_half_support_samples": 2953.846153846154,
+      "maximum_anchor_age_samples": 1477.923076923077,
+      "sufficient_lookahead_samples": 2957.846153846154,
+      "lookahead_margin_samples": 1138.1538461538462,
+      "sufficient_history_samples": 8533,
+      "history_capacity_samples": 32768,
+      "history_margin_samples": 24235
+    },
+    {
+      "rate_hz": 96000,
+      "candidate": "C007",
+      "delay_samples": 8192,
+      "delay_ms": 85.33333333333333,
+      "legacy_stft_delay_samples": 2048,
+      "fallback_extra_delay_samples": 6144,
+      "dry_source_index": "n-8192",
+      "fallback_identity_source_index": "n-8192",
+      "maximum_half_support_samples": 2954.846153846154,
+      "maximum_anchor_age_samples": 1477.923076923077,
+      "sufficient_lookahead_samples": 5914.692307692308,
+      "lookahead_margin_samples": 2277.3076923076924,
+      "sufficient_history_samples": 12630,
+      "history_capacity_samples": 32768,
+      "history_margin_samples": 20138
+    },
+    {
+      "rate_hz": 192000,
+      "candidate": "C006",
+      "delay_samples": 8192,
+      "delay_ms": 42.666666666666664,
+      "legacy_stft_delay_samples": 2048,
+      "fallback_extra_delay_samples": 6144,
+      "dry_source_index": "n-8192",
+      "fallback_identity_source_index": "n-8192",
+      "maximum_half_support_samples": 5907.692307692308,
+      "maximum_anchor_age_samples": 2954.846153846154,
+      "sufficient_lookahead_samples": 5911.692307692308,
+      "lookahead_margin_samples": 2280.3076923076924,
+      "sufficient_history_samples": 17060,
+      "history_capacity_samples": 32768,
+      "history_margin_samples": 15708
+    },
+    {
+      "rate_hz": 192000,
+      "candidate": "C007",
+      "delay_samples": 16384,
+      "delay_ms": 85.33333333333333,
+      "legacy_stft_delay_samples": 2048,
+      "fallback_extra_delay_samples": 14336,
+      "dry_source_index": "n-16384",
+      "fallback_identity_source_index": "n-16384",
+      "maximum_half_support_samples": 5908.692307692308,
+      "maximum_anchor_age_samples": 2954.846153846154,
+      "sufficient_lookahead_samples": 11822.384615384615,
+      "lookahead_margin_samples": 4561.615384615385,
+      "sufficient_history_samples": 25253,
+      "history_capacity_samples": 32768,
+      "history_margin_samples": 7515
+    }
+  ],
+  "source_assertions": {
+    "generator_unique_latency_tail_anchors": true,
+    "both_templates_unique_expected_time_and_path_anchors": true,
+    "all_ten_rows_pass_sufficient_lookahead_history_and_extra_delay_ring_bounds": true
+  },
+  "findings": [
+    {
+      "id": "L001",
+      "kind": "verified_source_property",
+      "finding": "No delay-formula or ring-index alignment defect found at the five in-domain rates. Dry is x[n-D]; fallback is legacy[n-(D-N)], so its neutral identity path has the same n-D source index. Qualified grains are evaluated at t=n-D. All sufficient lookahead/history inequalities pass.",
+      "sources": [
+        "Parameter100Engine.h:184-193,214,239-256",
+        "Parameter100AdaptiveEngine.h:229-241,262,287-304",
+        "VoiceEngine.h:241-249,272,294-295,358-370"
+      ]
+    },
+    {
+      "id": "L002",
+      "kind": "measurement_limit",
+      "finding": "Reported D is the source cursor/dry delay, not a measured impulse peak or universal wet group delay. For grains q=a+F*(t-s), hence q-t=-(s-a)+(F-1)*(t-s); only unity P=F=1 since reset ensures a=s and q=t. Transformed STFT and switched paths need independent impulse/content timing measurements. No impulse was rendered in this audit.",
+      "sources": [
+        "Parameter100Engine.h:132-153,155-175,214",
+        "Parameter100AdaptiveEngine.h:170-192,262",
+        "parameter100_native.py:43-44"
+      ]
+    },
+    {
+      "id": "L003",
+      "kind": "host_lifecycle_limit",
+      "finding": "Constructor metadata initially reports N=2048 for both candidates. Generated prepare calls setLatency(engine_.latency()); SDK updates info and AEffect.initialDelay and requests audioMasterIOChanged. Latency must be observed after prepare/resume and after rate changes; a pre-prepare read is insufficient for rates where D differs. Host acceptance was not tested.",
+      "sources": [
+        "parameter100_native.py:87-90",
+        "parameter100_support.py:78-84",
+        "VoxShift.cpp:21,46-48",
+        "mpc_plugin.h:537-541,552-558,585-587,1096"
+      ]
+    },
+    {
+      "id": "L004",
+      "kind": "verified_tail_semantics_and_limit",
+      "finding": "Generated tailSamples=0 is SDK unknown tail, not zero samples and not no-tail (the SDK uses 1 for no-tail). It reaches effGetTailSize unchanged. A finite grains-only bound would omit fallback/delays and the DC blocker: dc[n]=driven[n]-driven[n-1]+r*dc[n-1], r=exp(-2*pi*10/sr), contributes for nonzero Drive and has no exact finite mathematical decay cutoff. Unknown is honest but does not give a host a finite flush duration.",
+      "sources": [
+        "parameter100_native.py:33-34,87-88",
+        "parameter100_support.py:27-39",
+        "Parameter100Engine.h:190,252-255",
+        "Parameter100AdaptiveEngine.h:238,300-303",
+        "mpc_plugin.h:308-309,1054"
+      ]
+    },
+    {
+      "id": "L005",
+      "kind": "source_visible_continuity_limitation",
+      "finding": "A qualified-to-unqualified transition sets grainMix to zero immediately; only entry fades over the 10 ms one-pole. Therefore aligned delays alone do not ensure waveform continuity: when grain and fallback differ, losing qualification can create a step. This is a possible source-level discontinuity, not an observed audible defect.",
+      "sources": [
+        "Parameter100Engine.h:248-251",
+        "Parameter100AdaptiveEngine.h:296-299"
+      ]
+    },
+    {
+      "id": "L006",
+      "kind": "control_timing_limit",
+      "finding": "Static signal delay alignment does not prove automation alignment: grains retain birth P/F, legacy pitch/formant are frame-smoothed then delayed D-N, and outer Drive/Mix/Gain/Bypass are smoothed at current tick n. Plugin controls are snapshotted once per process block. Rate/block/event and fallback-transition timing remain unqualified.",
+      "sources": [
+        "Parameter100Engine.h:104,217-221,235-256",
+        "Parameter100AdaptiveEngine.h:142,265-269,283-304",
+        "VoiceEngine.h:241-245",
+        "VoxShift.cpp:80-84"
+      ]
+    },
+    {
+      "id": "L007",
+      "kind": "declared_latency_cost",
+      "finding": "The fixed 2048-sample floor makes both candidates 256 ms at 8 kHz. At 48-192 kHz C006 is 42.667 ms and C007 is 85.333 ms; C007 at 44.1 kHz rounds to 3764 samples / 85.351 ms. This is an explicit design cost, not a hidden arithmetic error.",
+      "sources": [
+        "Parameter100Engine.h:187",
+        "Parameter100AdaptiveEngine.h:235"
+      ]
+    }
+  ],
+  "conclusion": "No in-domain latency arithmetic or dry/neutral-fallback indexing defect found. Unknown tail is deliberate and valid. Actual host reporting, impulse peaks, transformed-path content timing, automation and transition continuity are unmeasured."
+}

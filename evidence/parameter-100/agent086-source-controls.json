@@ -1,0 +1,58 @@
+{
+  "schema": "voxshift-p100-source-controls-review-v1",
+  "status": "complete_read_only_source_attestation",
+  "base_commit": "a6bdc5ffb18e923c7a9c212cb7f3092525f8e3b9",
+  "current_header_sha256": "0360b2663e9927ced5c9b96cb18a91e69342c14c859cdbf4fb72e3eb40f20ad6",
+  "entry_unchanged_from_base": true,
+  "exact_header_derivation_matches": true,
+  "executable_changes": [
+    "Tracker maximum lag floor -> ceil+1 to include 65Hz threshold crossing and parabolic neighbour",
+    "Robot target MIDI72 -> MIDI60; existing Pitch offset preserved"
+  ],
+  "controls_unchanged": [
+    "IDs/order/ranges",
+    "parameter count",
+    "program indices/values",
+    "state serialization",
+    "Transpose equation",
+    "Quantize nearest-note-then-Pitch equation",
+    "Formant ratio exp2(semitones/12)",
+    "Link nominal Pitch offset",
+    "Drive law",
+    "Mix law",
+    "Output law",
+    "Bypass law",
+    "latency constant"
+  ],
+  "verified_build_file_records": 8,
+  "source_exact_compiled_binary": {
+    "path": "/private/tmp/voxshift-p100-models/C011-tracker/project/build/native/voxshift.dylib",
+    "sha256": "adfe5b1fc3c09027dde6115e9957209a8436a7ab6889d1c50e01e6965fb8b1ec"
+  },
+  "functional_evidence": {
+    "path": "/private/tmp/voxshift-parameter-100/evidence/parameter-100/agent011-production-functional.json",
+    "sha256": "7beb657786b444c7deccc8a39ab2d1591183f93344cd3c49a1cb918fd89d4504"
+  },
+  "functional_checks_recorded_passed": 25,
+  "mode_evidence": {
+    "path": "/private/tmp/voxshift-parameter-100/evidence/parameter-100/agent043-corrected-mode-verification.json",
+    "sha256": "d6a44327dbcef498f45ae6f26d8a0c6c20ed99e4743d264eaddf1093cba6a9dc"
+  },
+  "own_script": {
+    "path": "/private/tmp/voxshift-parameter-100/evidence/parameter-100/agent086_source_controls.py",
+    "sha256": "1488ff5299b6733bdc0336c9ec0ba7fe52af9e3e18a2f52c32d1d0ec29b492f2"
+  },
+  "new_audio_renders": 0,
+  "new_test_runs": 0,
+  "new_vendor_access": 0,
+  "heldout_access": false,
+  "findings": [
+    "Factory program Robot C5 is an intentionally retained compatibility name at index5, documented by agent080; its vector has Output=-3dB and Pitch=0, so current target is MIDI60/C4."
+  ],
+  "limitations": [
+    "Verified existing functional report is evidence of its recorded execution; checks were not repeated.",
+    "65Hz tracker inclusion does not prove continuous eligibility/performance of the experimental grain engine.",
+    "Mode pitch evidence has unresolved fundamental families that must remain unresolved.",
+    "Native source/build checks do not establish actual MPC touch behavior, listening acceptance, hardware or reference identity."
+  ]
+}

@@ -1,0 +1,119 @@
+{
+  "schema": "voxshift-p100-agent064-link-source-semantics-v1",
+  "status": "complete_read_only_own_source_audit",
+  "scope": "Expected Link semantics and static setter/readback source only. Retained capture readbacks and measured features belong to agent059.",
+  "python": "/private/tmp/voxshift-main-pin-verify-env/bin/python",
+  "dsp_lab": {
+    "package": "freqheads-dsp-lab",
+    "version": "1.2.0.dev0",
+    "source_commit": "63643e8aa908042e96864ad5cbc1815e4a34211c"
+  },
+  "records": {
+    "frozen_engine": {
+      "path": "/private/tmp/voxshift-p100-baseline-project/src/VoiceEngine.h",
+      "sha256": "687d600afdebb6bca05bccfdc5db92226320a10b945b5d81f683451d7345dfed"
+    },
+    "frozen_entry": {
+      "path": "/private/tmp/voxshift-p100-baseline-project/src/VoxShift.cpp",
+      "sha256": "158f1a3b104015ebe899172797d2fa5c63932ab788e75181f4a1d7bf1e22cfb5"
+    },
+    "current_engine": {
+      "path": "/private/tmp/voxshift-parameter-100/plugins/VoxShift/src/VoiceEngine.h",
+      "sha256": "24cb878b5ac5a1b4e30fd750b427cc6ccdad8a5b5c130f150a0d169a42c3a7c3"
+    },
+    "current_entry": {
+      "path": "/private/tmp/voxshift-parameter-100/plugins/VoxShift/src/VoxShift.cpp",
+      "sha256": "158f1a3b104015ebe899172797d2fa5c63932ab788e75181f4a1d7bf1e22cfb5"
+    },
+    "native_host": {
+      "path": "/private/tmp/voxshift-parameter-100/comparison/candidate_host.py",
+      "sha256": "45c97c1aec5e026d9aa326969e0fc0f45a11430d4f7ee9cba248477f7d786690"
+    },
+    "reference_host": {
+      "path": "/private/tmp/voxshift-parameter-100/comparison/run.py",
+      "sha256": "ecafb107852730f51ac877f7d12b4439bb38778d10bd9d8a64ff5ee5e56ae152"
+    },
+    "protocol": {
+      "path": "/private/tmp/voxshift-parameter-100/evidence/parameter-100/protocol-v2.json",
+      "sha256": "95d86518bbdca850c1052a7377c7659c2483f7195097e2278c45fb65654fc956"
+    },
+    "build_manifest": {
+      "path": "/private/tmp/voxshift-parameter-100/evidence/parameter-100/baseline-build.json",
+      "sha256": "90fcb450793024ab0ad3a5ed5c4f9b992781d552c95a71c7f6b6acfe348cedda"
+    }
+  },
+  "frozen_build_source_hashes_match": true,
+  "semantics": {
+    "settled_transpose_pitch_ratio": "2 ** (Pitch / 12)",
+    "settled_transpose_formant_ratio": "2 ** ((Formant + Link * Pitch) / 12)",
+    "formant_internal_bound_semitones": [
+      -24,
+      24
+    ],
+    "pitch_internal_bound_semitones": [
+      -36,
+      36
+    ],
+    "frame_smoothing": "Pitch is smoothed first; effective formant then approaches Formant + (Link ? smoothed Pitch : 0). Reset initializes the corresponding unsmoothed sum.",
+    "frozen_engine_locations": {
+      "frame_law": [
+        242,
+        246
+      ],
+      "reset_law": 326
+    },
+    "native_stored_controls_independent": true,
+    "entry_locations": {
+      "control_mapping": [
+        16,
+        17
+      ],
+      "parameterChanged_only_preset": [
+        51,
+        57
+      ]
+    },
+    "setter_order": [
+      "Link=0",
+      "Mode",
+      "Pitch",
+      "Formant",
+      "Drive",
+      "Mix",
+      "Output",
+      "Bypass",
+      "Link=requested",
+      "read_all"
+    ],
+    "native_final_readback": "Explicit control order applies all actions and then checks every final normalized value; unavailable states are rejected before processing.",
+    "native_host_locations": [
+      156,
+      181
+    ],
+    "reference_final_readback": "Mapped actions are applied in the same order, then all exposed controls are checked; numeric tolerance is 0.05, boolean/enum values require equality; unavailable explicit states return without processing.",
+    "reference_host_locations": [
+      66,
+      108
+    ],
+    "reference_internal_setter_semantics": "Not inspected or inferred; actual retained final readbacks must establish represented state."
+  },
+  "current_vs_frozen": {
+    "entry_byte_identical": true,
+    "engine_exact_only_change": "Robot target MIDI 72 to MIDI 60 plus its explanatory comment",
+    "link_code_unchanged": true,
+    "meaning": "Baseline source identity remains the frozen build, not the later Robot amendment."
+  },
+  "limits": [
+    "Static own-source law does not establish sonic or reference equivalence.",
+    "Smoothing means transient effective formant depends on the smoothed Pitch state; this audit states settled Transpose behavior.",
+    "No claim about reference implementation internals or dynamic reference setter coupling."
+  ],
+  "actions": {
+    "host_loads": 0,
+    "audio_renders": 0,
+    "binary_reads": 0,
+    "vendor_implementation_reads": 0,
+    "private_manifest_reads": 0,
+    "dsp_or_host_source_edits": 0
+  }
+}

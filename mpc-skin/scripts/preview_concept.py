@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Render the actual plugin's values through its skin and build an asset-motion preview."""
+import argparse
 import json
 from pathlib import Path
 import subprocess
@@ -15,8 +16,12 @@ from run import CANDIDATE
 
 
 def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--plugin',type=Path,default=CANDIDATE,help='Compiled native plugin to query')
+    parser.add_argument('--host',type=Path,default=ROOT/'.sdk-tools/host_sim',help='Existing SDK host simulator')
+    args=parser.parse_args()
     out=PROJECT/'build/concept-preview';out.mkdir(parents=True,exist_ok=True)
-    description=json.loads(subprocess.check_output([str(ROOT/'.sdk-tools/host_sim'),str(CANDIDATE),'describe'],text=True))
+    description=json.loads(subprocess.check_output([str(args.host.resolve()),str(args.plugin.resolve()),'describe'],text=True))
     layout=json.loads((PROJECT/'skins/concept-layout.json').read_text())
     metadata=json.loads((PROJECT/'build/params.json').read_text())
     t=np.arange(96000)/48000
@@ -27,7 +32,7 @@ def main():
     for name,index,overrides in [('neutral',0,{}),('deep-house',1,{}),('robot',5,{}),('bypass',1,{'Bypass':1})]:
         controls=dict(zip(DEFAULTS,description['programs'][index]['values']))
         controls.update(overrides)
-        _,snapshot=render(CANDIDATE,source,48000,128,controls,program=index,telemetry=True)
+        _,snapshot=render(args.plugin.resolve(),source,48000,128,controls,program=index,telemetry=True)
         snapshots[name]=snapshot
         params=json.loads(json.dumps(metadata))
         for value,parameter in zip(snapshot['ui_snapshot'],params['params']):

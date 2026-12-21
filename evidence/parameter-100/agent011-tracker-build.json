@@ -1,0 +1,110 @@
+{
+  "schema": "voxshift-p100-native-build-v1",
+  "status": "built_no_audio_capture",
+  "created_utc": "2026-12-21T15:16:36.159551+00:00",
+  "project": "/private/tmp/voxshift-p100-models/C011-tracker/project",
+  "binary": {
+    "path": "/private/tmp/voxshift-p100-models/C011-tracker/project/build/native/voxshift.dylib",
+    "sha256": "adfe5b1fc3c09027dde6115e9957209a8436a7ab6889d1c50e01e6965fb8b1ec"
+  },
+  "manifest": {
+    "path": "/private/tmp/voxshift-p100-models/C011-tracker/project/plugin.json",
+    "sha256": "3f784e682141fe121de9f36013aa565b5ebc9b719c9444d3981d3bcc5536bbf5"
+  },
+  "source_files": [
+    {
+      "path": "/private/tmp/voxshift-p100-models/C011-tracker/project/src/VoiceEngine.h",
+      "sha256": "0360b2663e9927ced5c9b96cb18a91e69342c14c859cdbf4fb72e3eb40f20ad6"
+    },
+    {
+      "path": "/private/tmp/voxshift-p100-models/C011-tracker/project/src/VoxShift.cpp",
+      "sha256": "158f1a3b104015ebe899172797d2fa5c63932ab788e75181f4a1d7bf1e22cfb5"
+    }
+  ],
+  "framework_files": [
+    {
+      "path": "/private/tmp/voxshift-parameter-100/framework/mpc_plugin.h",
+      "sha256": "66855a26332c98e69d9e340c9f2a5d95cb2e5a394c3f034e8aae80f0795de782"
+    },
+    {
+      "path": "/private/tmp/voxshift-parameter-100/framework/mpc_vst2_abi.h",
+      "sha256": "92a6dd115535ed15f355790807543b48eeda5cb78a1918422ffae205b3ec786b"
+    },
+    {
+      "path": "/private/tmp/voxshift-parameter-100/framework/mpc_mpe.h",
+      "sha256": "e825a42345f3fc62307c8b39d9433b30efa87c505d02f32d2e2cee69cb3e8c35"
+    },
+    {
+      "path": "/private/tmp/voxshift-parameter-100/framework/mpc_resources.h",
+      "sha256": "fe6e8a06d565d661bbde8c36e5bac1476f22662cc05279372950aa3864bbf19f"
+    }
+  ],
+  "sdk_builder": {
+    "path": "/private/tmp/voxshift-parameter-100/scripts/build.py",
+    "sha256": "47ed0eaa9f0c32a629349d20bf764666781d6249cfc7b577f23965bc9608c44a",
+    "arguments": [
+      "/private/tmp/voxshift-p100-models/C011-tracker/project",
+      "--target",
+      "native",
+      "--toolchain",
+      "gcc",
+      "--native-toolchain",
+      "system",
+      "--no-ui",
+      "--define",
+      "P100_OBSERVER_EXPORT=0"
+    ],
+    "compile_commands": [
+      {
+        "label": "native",
+        "argv": [
+          "/usr/bin/c++",
+          "-isystem",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+          "-std=c++17",
+          "-fPIC",
+          "-shared",
+          "-fvisibility=hidden",
+          "-fvisibility-inlines-hidden",
+          "-ffunction-sections",
+          "-fdata-sections",
+          "-Wall",
+          "-Wextra",
+          "-O2",
+          "-I/private/tmp/voxshift-parameter-100/framework",
+          "-I/private/tmp/voxshift-p100-models/C011-tracker/project/src",
+          "-DP100_OBSERVER_EXPORT=0",
+          "-o",
+          "/private/tmp/voxshift-p100-models/C011-tracker/project/build/native/voxshift.dylib",
+          "/private/tmp/voxshift-p100-models/C011-tracker/project/src/VoxShift.cpp",
+          "-dynamiclib"
+        ],
+        "output": "/private/tmp/voxshift-p100-models/C011-tracker/project/build/native/voxshift.dylib"
+      }
+    ]
+  },
+  "dsp_lab": {
+    "package": "freqheads-dsp-lab",
+    "version": "1.2.0.dev0",
+    "source_commit": "63643e8aa908042e96864ad5cbc1815e4a34211c"
+  },
+  "build_definitions": [
+    "P100_OBSERVER_EXPORT=0"
+  ],
+  "model_provenance": {
+    "path": "/private/tmp/voxshift-p100-models/C011-tracker/project/model-provenance.json",
+    "sha256": "cefc88a7d859b6e59190ac4666b46191016d5a21795cf79f13dfcd7ae41201b6"
+  },
+  "definition": {
+    "candidate_id": "C011-tracker",
+    "algorithm": "C043-STFT-with-65Hz-tracker-boundary-correction",
+    "source_law": "Only ceil+1 tracker maximum-lag expression and comment differ from C043; original transparent neutral and all control laws retained.",
+    "robot_target_midi_A440": 60,
+    "tracker_search_minimum_hz": 65,
+    "scope_limit": "Does not change C010 experimental grain eligibility bounds or qualify either grain endpoint."
+  },
+  "observer_export": false,
+  "production_or_installed_artifact_changed": false,
+  "host_loads": 0,
+  "audio_renders": 0
+}

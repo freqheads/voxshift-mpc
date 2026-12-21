@@ -1,0 +1,205 @@
+{
+  "schema": "voxshift-p100-native-build-v1",
+  "status": "built_no_audio_capture",
+  "created_utc": "2026-12-21T15:25:43.395913+00:00",
+  "project": "/private/tmp/voxshift-p100-models/C010-r2/project-exportoff",
+  "binary": {
+    "path": "/private/tmp/voxshift-p100-models/C010-r2/project-exportoff/build/native/voxshift.dylib",
+    "sha256": "bd426ccd3ab8d371ee93c9329072b80550b99dd3ceea71fec28c7ecb0ac7e62c"
+  },
+  "manifest": {
+    "path": "/private/tmp/voxshift-p100-models/C010-r2/project-exportoff/plugin.json",
+    "sha256": "3f784e682141fe121de9f36013aa565b5ebc9b719c9444d3981d3bcc5536bbf5"
+  },
+  "source_files": [
+    {
+      "path": "/private/tmp/voxshift-p100-models/C010-r2/project-exportoff/src/LegacyEngine.h",
+      "sha256": "ced28d7a815d6557fa97218c7b9a9bfee239e8b4a4d5d92597c25dbb3e55c58f"
+    },
+    {
+      "path": "/private/tmp/voxshift-p100-models/C010-r2/project-exportoff/src/Parameter100Engine.h",
+      "sha256": "9f5260c8b3daf1a3cfc7a6027f4d5acc344fff844b911ecc268d364ebbf8846c"
+    },
+    {
+      "path": "/private/tmp/voxshift-p100-models/C010-r2/project-exportoff/src/VoxShift.cpp",
+      "sha256": "7e66cc732a368d762f9dab594e6c2e275c01b2656d2e7dcabbf881f5bceea30c"
+    }
+  ],
+  "framework_files": [
+    {
+      "path": "/private/tmp/voxshift-parameter-100/framework/mpc_plugin.h",
+      "sha256": "66855a26332c98e69d9e340c9f2a5d95cb2e5a394c3f034e8aae80f0795de782"
+    },
+    {
+      "path": "/private/tmp/voxshift-parameter-100/framework/mpc_vst2_abi.h",
+      "sha256": "92a6dd115535ed15f355790807543b48eeda5cb78a1918422ffae205b3ec786b"
+    },
+    {
+      "path": "/private/tmp/voxshift-parameter-100/framework/mpc_mpe.h",
+      "sha256": "e825a42345f3fc62307c8b39d9433b30efa87c505d02f32d2e2cee69cb3e8c35"
+    },
+    {
+      "path": "/private/tmp/voxshift-parameter-100/framework/mpc_resources.h",
+      "sha256": "fe6e8a06d565d661bbde8c36e5bac1476f22662cc05279372950aa3864bbf19f"
+    }
+  ],
+  "sdk_builder": {
+    "path": "/private/tmp/voxshift-parameter-100/scripts/build.py",
+    "sha256": "47ed0eaa9f0c32a629349d20bf764666781d6249cfc7b577f23965bc9608c44a",
+    "arguments": [
+      "/private/tmp/voxshift-p100-models/C010-r2/project-exportoff",
+      "--target",
+      "native",
+      "--toolchain",
+      "gcc",
+      "--native-toolchain",
+      "system",
+      "--no-ui",
+      "--define",
+      "P100_OBSERVER_EXPORT=0",
+      "--define",
+      "VOXSHIFT_EXPERIMENTAL_FORMANT=0"
+    ],
+    "compile_commands": [
+      {
+        "label": "native",
+        "argv": [
+          "/usr/bin/c++",
+          "-isystem",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+          "-std=c++17",
+          "-fPIC",
+          "-shared",
+          "-fvisibility=hidden",
+          "-fvisibility-inlines-hidden",
+          "-ffunction-sections",
+          "-fdata-sections",
+          "-Wall",
+          "-Wextra",
+          "-O2",
+          "-I/private/tmp/voxshift-parameter-100/framework",
+          "-I/private/tmp/voxshift-p100-models/C010-r2/project-exportoff/src",
+          "-DP100_OBSERVER_EXPORT=0",
+          "-DVOXSHIFT_EXPERIMENTAL_FORMANT=0",
+          "-o",
+          "/private/tmp/voxshift-p100-models/C010-r2/project-exportoff/build/native/voxshift.dylib",
+          "/private/tmp/voxshift-p100-models/C010-r2/project-exportoff/src/VoxShift.cpp",
+          "-dynamiclib"
+        ],
+        "output": "/private/tmp/voxshift-p100-models/C010-r2/project-exportoff/build/native/voxshift.dylib"
+      }
+    ]
+  },
+  "dsp_lab": {
+    "package": "freqheads-dsp-lab",
+    "version": "1.2.0.dev0",
+    "source_commit": "63643e8aa908042e96864ad5cbc1815e4a34211c"
+  },
+  "build_definitions": [
+    "P100_OBSERVER_EXPORT=0",
+    "VOXSHIFT_EXPERIMENTAL_FORMANT=0"
+  ],
+  "model_provenance": {
+    "path": "/private/tmp/voxshift-p100-models/C010-r2/project-exportoff/model-provenance.json",
+    "sha256": "9fec9d38d67ea63d4811cc7f6f1cc546c9e47d473ea3f7d043fe1552e8b1b81e"
+  },
+  "definition": {
+    "candidate_id": "C010",
+    "algorithm": "independent-clock-source-centered-localized-pulse-own-source-tdpsola",
+    "support_policy": "immutable S_k=T_k/F_k; no synthesis-gap or neighbor extension",
+    "qualified_domain": {
+      "rate_hz": [
+        8000,
+        192000
+      ],
+      "analysis_hz": [
+        60,
+        1100
+      ],
+      "P": [
+        0.5,
+        2.0
+      ],
+      "F": [
+        0.5,
+        2.0
+      ],
+      "mode": "Transpose",
+      "link": false
+    },
+    "fallback": "C011-corrected original own-source STFT for acquisition, unvoiced, unsupported modes/control ratios/rates or actual accepted tracker estimate outside [60,1100] Hz",
+    "latency_samples": "max(2048,ceil(2048*sample_rate/48000))",
+    "tail_samples": 0,
+    "tail_policy": "SDK unknown tail; includes DC blocker, not just finite grains",
+    "antialias_policy": "Catmull-Rom only; no antialias qualification; high-band alias energy remains a required test",
+    "maximum_anchor_age_samples": "sample_rate/60+1",
+    "scheduling_lag_samples": 1,
+    "history_samples": 32768,
+    "grain_capacity_per_channel": 1024,
+    "epoch_capacity_per_channel": 512,
+    "control_smoothing": "10 ms one-pole semitones per sample; immutable birth snapshots P/F/T/S/pulseGain",
+    "startup": "zero history, no voiced startup or added/generated noise; declared original STFT fallback",
+    "phase_policy": "analysis and synthesis persistent during qualified voiced generation; reset together on reacquisition",
+    "relock_policy": "no reset when returning to P=1; exact neutral reconstruction claim only for unity since reset",
+    "out_of_domain": [
+      "Link effective F may span [.25,4]",
+      "Quantize effective ratio may exceed nominal bounds",
+      "Robot target/source ratio may exceed 2"
+    ],
+    "gain_policy": "birth-snapshot pulseGain_k=F_k/P_k; fixed DC pulse-area compensation, no instantaneous weight or RMS normalization",
+    "window_policy": "Hann .5*(1+cos(pi*u/S_k)) for abs(u)<S_k; zero outside",
+    "pulse_equation": "y(t)=sum_k (F_k/P_k)*Hann((t-s_k)/(T_k/F_k))*x(a_k+F_k*(t-s_k)); t=n-D",
+    "pulse_area_identity": "(F/P)*(T/F)/(T/P)=1 for a stationary constant input and known period",
+    "support_bound_samples": "2*sample_rate/60",
+    "path_switching": "direct by delayed source-generation eligibility; no STFT crossfade/fill inside qualified pulse intervals",
+    "window_zero": "qualified literal zero pulse sample; no fallback and no divide",
+    "read_or_capacity_failure": "counted hard qualification failure; safe pulse zero on invalid stencil, no hidden STFT substitution",
+    "generation_pruning": "compact all grains only after their actual right support expires at delayed t; input reacquisition must preserve still-needed prior generations",
+    "minimum_delay_bound": "D>=2*sample_rate/60+1+4",
+    "source_excursion_bound": "abs(q-t)<=2*sample_rate/60+1",
+    "observer_abi_version": 3,
+    "headroom_risk": "F/P ranges [.25,4]; DC area alone does not preserve signal RMS/peaks; no gain fit, clipping or limiter",
+    "transition_risk": "direct grain/fallback eligibility edges and birth-snapshot controls can create discontinuities",
+    "revision": "C010-r2",
+    "source_law": "Original C010 source with only C011 ceil+1 tracker search, Robot MIDI 72->60, and accepted grain-estimate domain/bounds changed.",
+    "target_fixture_frequency_hz": [
+      65,
+      1000
+    ],
+    "estimate_domain_policy": "Internal accepted tracker estimate [60,1100] Hz is engineering margin; it makes no true-audio detection or continuous-frequency qualification claim.",
+    "tracker_search_minimum_hz": 65,
+    "tracker_search_policy": "min(250,ceil(sr/(decimation*65))+1); original tracker search target remains 65 Hz",
+    "robot_target_midi_A440": 60,
+    "minimum_history_samples": "ceil(D+2*sample_rate/60+1+4)+1",
+    "maximum_analysis_increment": "1100/8000=.1375",
+    "maximum_synthesis_increment": "2*1100/8000=.275",
+    "persistent_generation_grain_capacity_bound": "ceil((D+2*sample_rate/60+1)/(sample_rate/(2*1100)))+4",
+    "epoch_queue_policy": "Only current synthesis-center anchors are queried; at most the newest analysis epoch can be later than that center, so the preceding epoch is retained. No history-horizon retention claim.",
+    "capacity_limit": "1024-grain bound covers a persistent generation; arbitrarily fast forced generation toggles can add seeds and are not qualified."
+  },
+  "observer_export": false,
+  "production_or_installed_artifact_changed": false,
+  "host_loads": 0,
+  "audio_renders": 0,
+  "grain_domain_generator": {
+    "path": "/private/tmp/voxshift-parameter-100/comparison/parameter100_grain_domain.py",
+    "sha256": "6fd88613d122f40b7ad53adce7cd9f41d3c5a5bb5775e8b7a81b412a2ea86fc5"
+  },
+  "grain_domain_template": {
+    "path": "/private/tmp/voxshift-parameter-100/comparison/native_templates/Parameter100QualifiedPulseEngine.h",
+    "sha256": "9f5260c8b3daf1a3cfc7a6027f4d5acc344fff844b911ecc268d364ebbf8846c"
+  },
+  "parent_build_report": {
+    "path": "/private/tmp/voxshift-parameter-100/evidence/parameter-100/agent010-build.json",
+    "sha256": "471b07af97f07617a3133aa0ff867362473c2e384f15fe9eb07374551c829e21"
+  },
+  "tracker_build_report": {
+    "path": "/private/tmp/voxshift-parameter-100/evidence/parameter-100/agent011-tracker-build.json",
+    "sha256": "adfccab5a22c076018dd17b908f81505accbb3bad5ff19c3827c0612a6fc3ed3"
+  },
+  "builder_helper": {
+    "path": "/private/tmp/voxshift-parameter-100/comparison/parameter100_native.py",
+    "sha256": "a69806439db737c782cfa32abc06ad0eee08542c80d394a2cb9f545cbefca2ef"
+  },
+  "derivation_input_records_verified_before_after": 38
+}

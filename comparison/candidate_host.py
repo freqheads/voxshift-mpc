@@ -40,7 +40,50 @@ PARAMETERS = [
 DEFAULTS = dict(Output=0, Pitch=0, Formant=0, Link=0, Mode=0, Drive=0, Mix=100, Bypass=0)
 
 
-def render(plugin, source, rate, block, controls, *, program=0, telemetry=False):
+class ControlStateUnavailable(ValueError):
+    """The requested static state cannot be represented after coupled setters.
+
+    ``manifest`` retains all requested/actual controls and the applied sequence.
+    No audio is processed for this outcome. The ordinary legacy order keeps its
+    historical immediate-readback behavior unless an explicit order is supplied.
+    """
+    def __init__(self, manifest):
+        super().__init__('Requested static control state is unavailable')
+        self.manifest = manifest
+
+
+def control_actions(controls, order=None):
+    """Resolve VoxShift's explicit static setter order before loading a plugin.
+
+    Names mean their requested values; ``Link=0`` forces the initial unlink,
+    ``Link=requested`` applies its final state, and terminal ``read_all`` requests
+    a full readback. Every sonic control must end at its requested value.
+    This is the VoxShift parameter policy, not a generic host transport.
+    """
+    if order is None:
+        return [(name, controls[name]) for name, _, _ in PARAMETERS]
+    if not isinstance(order, list) or not order or order[-1] != 'read_all':
+        raise ValueError('Explicit control order must end with read_all')
+    actions = []
+    final = {}
+    for token in order[:-1]:
+        if token == 'Link=0':
+            name, value = 'Link', 0
+        elif token == 'Link=requested':
+            name, value = 'Link', controls['Link']
+        elif token in controls:
+            name, value = token, controls[token]
+        else:
+            raise ValueError('Unknown control-order token: ' + str(token))
+        actions.append((name, value))
+        final[name] = value
+    if final != controls:
+        raise ValueError('Control order must set all eight requested final values')
+    return actions
+
+
+def render(plugin, source, rate, block, controls, *, program=0, telemetry=False,
+           control_order=None, observation_callback=None):
     if set(controls) != set(DEFAULTS):
         raise ValueError('Every VoxShift control must be explicit')
     if rate <= 0 or block <= 0:
@@ -48,6 +91,9 @@ def render(plugin, source, rate, block, controls, *, program=0, telemetry=False)
     source = np.asarray(source, dtype=np.float32)
     if source.ndim != 2 or source.shape[1] != 2 or not len(source) or not np.isfinite(source).all():
         raise ValueError('Expected nonempty finite stereo audio')
+    if observation_callback is not None and not callable(observation_callback):
+        raise ValueError('Observation callback must be callable or None')
+    actions = control_actions(controls, control_order)
 
     meter_trace, rendered_frames = [], [0]
 
@@ -74,6 +120,7 @@ def render(plugin, source, rate, block, controls, *, program=0, telemetry=False)
     e = effect.contents
     dispatch = lambda op, index=0, value=0, ptr=None, opt=0: e.dispatcher(effect, op, index, value, ptr, opt)
     active = False
+    manifest = None
     try:
         if (e.magic != 0x56737450 or e.uniqueID != 0x467A6852 or
                 (e.numInputs, e.numOutputs) != (2, 2) or e.numParams < 8):
@@ -87,6 +134,7 @@ def render(plugin, source, rate, block, controls, *, program=0, telemetry=False)
             raise ValueError('Unknown program')
         dispatch(2, value=program)
         readback = {}
+        descriptions = {}
         for index, (name, lower, upper) in enumerate(PARAMETERS):
             advertised = C.create_string_buffer(64)
             dispatch(8, index=index, ptr=C.cast(advertised, C.c_void_p))
@@ -97,12 +145,41 @@ def render(plugin, source, rate, block, controls, *, program=0, telemetry=False)
                 raise ValueError('Out-of-range control: ' + name)
             if name in ('Link', 'Mode', 'Bypass') and value != round(value):
                 raise ValueError('Discrete control requires an integer: ' + name)
-            raw = (value-lower)/(upper-lower)
-            e.setParameter(effect, index, raw)
-            actual = float(e.getParameter(effect, index))
-            if abs(actual-raw) > 1e-6:
-                raise ValueError('Parameter readback failed: ' + name)
-            readback[name] = {'normalized': actual, 'units': lower+actual*(upper-lower)}
+            descriptions[name] = (index, lower, upper)
+            if control_order is None:
+                raw = (value-lower)/(upper-lower)
+                e.setParameter(effect, index, raw)
+                actual = float(e.getParameter(effect, index))
+                if abs(actual-raw) > 1e-6:
+                    raise ValueError('Parameter readback failed: ' + name)
+                readback[name] = {'normalized': actual, 'units': lower+actual*(upper-lower)}
+        application_trace = []
+        if control_order is not None:
+            for name, value in actions:
+                index, lower, upper = descriptions[name]
+                raw = (float(value)-lower)/(upper-lower)
+                e.setParameter(effect, index, raw)
+                application_trace.append({'name': name, 'units': float(value),
+                                          'normalized': raw})
+            unavailable = []
+            for name, (index, lower, upper) in descriptions.items():
+                actual = float(e.getParameter(effect, index))
+                if not np.isfinite(actual):
+                    raise ValueError('Nonfinite parameter readback: ' + name)
+                raw = (float(controls[name])-lower)/(upper-lower)
+                readback[name] = {'normalized': actual, 'units': lower+actual*(upper-lower)}
+                if abs(actual-raw) > 1e-6:
+                    unavailable.append(name)
+            if unavailable:
+                raise ControlStateUnavailable({
+                    'status': 'control_state_unavailable', 'settings': controls,
+                    'readback': readback, 'unavailable_controls': unavailable,
+                    'control_application_order': control_order,
+                    'control_application_trace': application_trace,
+                    'sample_rate': rate, 'block_size': block, 'frames': len(source),
+                    'program': int(dispatch(3)), 'plugin_sha256': sha256(plugin),
+                    'dsp_lab': toolchain(), 'audio_processed': False,
+                    'reported_latency_samples': int(e.initialDelay)})
         dispatch(12, value=1)
         active = True
         dispatch(71)  # startProcess
@@ -127,18 +204,31 @@ def render(plugin, source, rate, block, controls, *, program=0, telemetry=False)
                 dispatch(op,index=index,ptr=C.cast(text,C.c_void_p))
                 entry[key] = text.value.decode()
             snapshot.append(entry)
-        return output, {'settings': controls, 'readback': readback,
+        manifest = {'settings': controls, 'readback': readback,
                         'reported_latency_samples': int(e.initialDelay), 'sample_rate': rate,
                         'block_size': block, 'frames': len(source), 'program': int(dispatch(3)),
                         'reset': 'fresh instance; controls before mains-on',
                         'host_latency_compensation': False, 'normalization': 'none',
                         'plugin_sha256': sha256(plugin), 'dsp_lab': toolchain(),
                         'ui_snapshot': snapshot, 'meter_trace': meter_trace}
+        if control_order is not None:
+            manifest.update(control_application_order=control_order,
+                            control_application_trace=application_trace,
+                            requested_state_available=True)
+        return output, manifest
     finally:
-        if active:
-            dispatch(72)
-            dispatch(12, value=0)
-        dispatch(1)
+        try:
+            if active:
+                dispatch(72)
+                dispatch(12, value=0)
+            if observation_callback is not None and manifest is not None:
+                # Caller owns any own-plugin observer ABI and unit conversion.
+                # The instance is suspended but still alive; detach finite JSON
+                # so no pointer, mutable C buffer or library lifetime escapes.
+                observed = observation_callback(library, effect)
+                manifest['native_observation'] = json.loads(json.dumps(observed, allow_nan=False))
+        finally:
+            dispatch(1)
 
 
 def main():
@@ -148,7 +238,14 @@ def main():
     if len(raw) % 8:
         raise ValueError('Truncated interleaved stereo float32 input')
     source = np.frombuffer(raw, dtype='<f4').reshape(-1, 2)
-    output, manifest = render(config['plugin'], source, config['rate'], config['block'], config['controls'])
+    try:
+        output, manifest = render(config['plugin'], source, config['rate'], config['block'],
+                                  config['controls'], program=config.get('program', 0),
+                                  telemetry=config.get('telemetry', False),
+                                  control_order=config.get('control_order'))
+    except ControlStateUnavailable as error:
+        write_json(sys.argv[2], error.manifest)
+        raise SystemExit(3)
     write_json(sys.argv[2], manifest)
     sys.stdout.buffer.write(output.astype('<f4').tobytes())
 

@@ -1,0 +1,1645 @@
+{
+  "schema": "voxshift-p100-agent072-bypass-dry-v1",
+  "status": "complete_actual_retained_baseline_analysis",
+  "baseline_report_sha256": "b22d94c7125c40e5c29a0c27cddacdbd9d55210e678f2d77b77b76c08b5ab4e3",
+  "plan_sha256": "8e1f36793a78a7abd33cf4f00e5cc59407b7bf49ef15116d1a3231c5557faba1",
+  "protocol_sha256": "95d86518bbdca850c1052a7377c7659c2483f7195097e2278c45fb65654fc956",
+  "source_sha256": {
+    "comparison/run.py": "ecafb107852730f51ac877f7d12b4439bb38778d10bd9d8a64ff5ee5e56ae152",
+    "comparison/parameter100.py": "061a21f80f28ef07938f2e34220c2345bc18a4e4e96f042d19f3886317cd8645",
+    "comparison/parameter100_features.py": "969d9b4bc098935ec2a469f82072301cfec03d158b3c71ec93f8f6c22d1d0f08",
+    "evidence/parameter-100/protocol-v2.json": "95d86518bbdca850c1052a7377c7659c2483f7195097e2278c45fb65654fc956",
+    "plugins/VoxShift/src/VoiceEngine.h": "0360b2663e9927ced5c9b96cb18a91e69342c14c859cdbf4fb72e3eb40f20ad6",
+    "plugins/VoxShift/src/VoxShift.cpp": "158f1a3b104015ebe899172797d2fa5c63932ab788e75181f4a1d7bf1e22cfb5",
+    "plugins/VoxShift/scripts/verify_audio.py": "8f19b760faa69cc92a74a650de8c1f5ac55678cb8b3ed455b83885335737f665",
+    "evidence/parameter-100/agent011-production-functional.json": "7beb657786b444c7deccc8a39ab2d1591183f93344cd3c49a1cb918fd89d4504",
+    "evidence/parameter-100/agent072_bypass_dry.py": "b06760abf4ee702a231c193b3148d9b5e13b2c0a5e5d8e413e79b6cf441a5fda"
+  },
+  "dsp_lab": {
+    "package": "freqheads-dsp-lab",
+    "version": "1.2.0.dev0",
+    "source_commit": "63643e8aa908042e96864ad5cbc1815e4a34211c"
+  },
+  "python": "/private/tmp/voxshift-main-pin-verify-env/bin/python",
+  "scope": {
+    "logical_rows": 16,
+    "physical_captures": 36,
+    "calibration_captures": 4,
+    "bypass_on_logical_rows": 8,
+    "profiles": [
+      "BURST",
+      "D001",
+      "D002",
+      "D003",
+      "D004",
+      "H125"
+    ],
+    "STEREO": "Absent from frozen baseline inputs/captures/rows; not invented or rendered.",
+    "natural_neutral_context": "Absent; D001\u2013D004 have audible-context off/on only."
+  },
+  "verified_hashed_artifact_checks_before_audio": 183,
+  "method": {
+    "rate": 48000,
+    "block": 128,
+    "gain_budget_db": 0.1,
+    "gain": "20log10(RMS(output)/RMS(known delayed input)); undefined at zero input or output, never silently passed.",
+    "waveform_residual": "output minus original source delayed once; both channels, no per-case delay/gain/polarity/DC fit, no normalization.",
+    "functional_alignment": {
+      "native": 2048,
+      "reference": 2417
+    },
+    "original_global_neutral_alignment": {
+      "native": 2048,
+      "reference": 2419
+    },
+    "alignment_qualification": "Bypass-audible impulse offset is a functional routing test only; original global neutral feature comparisons retained separately.",
+    "scopes": "full; source preroll; first/last100ms of declared body; complete body; source tail; adopted H/natural feature window. Bounds shifted once for each named view.",
+    "quiet": "50ms body source windows whose both-channel RMS lies below each unchanged adopted -80dBFS active-band or1e-6 YIN floor. Silence ratios undefined; absolute output/residual retained.",
+    "db_floor_linear": 1e-12,
+    "residual_identity_requirement": false,
+    "new_thresholds_or_fitted_alignments": false
+  },
+  "independent_calibrations": {
+    "native": {
+      "neutral": {
+        "independent_peak_delay_per_channel": [
+          2048,
+          2048
+        ],
+        "reported_latency_samples": 2048,
+        "observed_peak_per_channel": [
+          0.25,
+          0.125
+        ],
+        "peak_decimal_identity_is_gate": false,
+        "fixed_calibration_context_delay": 2048,
+        "fixed_calibration_context_input_residual": [
+          {
+            "channel": 0,
+            "frames": 48000,
+            "input_rms": 0.001141088661469096,
+            "output_rms": 0.0011410886614690978,
+            "gain_db": 1.350058453174601e-14,
+            "within_original_0p1db_gain_budget": true,
+            "residual_rms": 6.15487980279611e-11,
+            "residual_rms_dbfs": -204.21560847769828,
+            "residual_peak": 6.523764195520698e-09,
+            "residual_relative_to_input_db": -145.36199627738316,
+            "output_peak": 0.25,
+            "input_dc": 5.208333333333333e-06,
+            "output_dc": 5.2083333147789934e-06,
+            "residual_dc": -1.8554340409457298e-14,
+            "input_left_right_max_difference": 0.375,
+            "residual_mid_rms": 1.5387199506990274e-11,
+            "residual_side_rms": 4.6161598520970826e-11
+          },
+          {
+            "channel": 1,
+            "frames": 48000,
+            "input_rms": 0.000570544330734548,
+            "output_rms": 0.0005705443307345489,
+            "gain_db": 1.350058453174601e-14,
+            "within_original_0p1db_gain_budget": true,
+            "residual_rms": 3.077439901398055e-11,
+            "residual_rms_dbfs": -210.2362083909779,
+            "residual_peak": 3.261882097760349e-09,
+            "residual_relative_to_input_db": -145.36199627738316,
+            "output_peak": 0.125,
+            "input_dc": -2.6041666666666666e-06,
+            "output_dc": -2.6041666573894967e-06,
+            "residual_dc": 9.277170204728649e-15,
+            "input_left_right_max_difference": 0.375,
+            "residual_mid_rms": 1.5387199506990274e-11,
+            "residual_side_rms": 4.6161598520970826e-11
+          }
+        ]
+      },
+      "bypass-audible": {
+        "independent_peak_delay_per_channel": [
+          2048,
+          2048
+        ],
+        "reported_latency_samples": 2048,
+        "observed_peak_per_channel": [
+          0.25,
+          0.125
+        ],
+        "peak_decimal_identity_is_gate": false,
+        "fixed_calibration_context_delay": 2048,
+        "fixed_calibration_context_input_residual": [
+          {
+            "channel": 0,
+            "frames": 48000,
+            "input_rms": 0.001141088661469096,
+            "output_rms": 0.001141088661469096,
+            "gain_db": 0.0,
+            "within_original_0p1db_gain_budget": true,
+            "residual_rms": 0.0,
+            "residual_rms_dbfs": -240.0,
+            "residual_peak": 0.0,
+            "residual_relative_to_input_db": -240.0,
+            "output_peak": 0.25,
+            "input_dc": 5.208333333333333e-06,
+            "output_dc": 5.208333333333333e-06,
+            "residual_dc": 0.0,
+            "input_left_right_max_difference": 0.375,
+            "residual_mid_rms": 0.0,
+            "residual_side_rms": 0.0
+          },
+          {
+            "channel": 1,
+            "frames": 48000,
+            "input_rms": 0.000570544330734548,
+            "output_rms": 0.000570544330734548,
+            "gain_db": 0.0,
+            "within_original_0p1db_gain_budget": true,
+            "residual_rms": 0.0,
+            "residual_rms_dbfs": -240.0,
+            "residual_peak": 0.0,
+            "residual_relative_to_input_db": -240.0,
+            "output_peak": 0.125,
+            "input_dc": -2.6041666666666666e-06,
+            "output_dc": -2.6041666666666666e-06,
+            "residual_dc": 0.0,
+            "input_left_right_max_difference": 0.375,
+            "residual_mid_rms": 0.0,
+            "residual_side_rms": 0.0
+          }
+        ]
+      }
+    },
+    "reference": {
+      "neutral": {
+        "independent_peak_delay_per_channel": [
+          2419,
+          2419
+        ],
+        "reported_latency_samples": 2417,
+        "observed_peak_per_channel": [
+          0.13329137861728668,
+          0.06450825929641724
+        ],
+        "peak_decimal_identity_is_gate": false,
+        "fixed_calibration_context_delay": 2419,
+        "fixed_calibration_context_input_residual": [
+          {
+            "channel": 0,
+            "frames": 48000,
+            "input_rms": 0.001141088661469096,
+            "output_rms": 0.002113440623752736,
+            "gain_db": 5.3534132205378135,
+            "within_original_0p1db_gain_budget": false,
+            "residual_rms": 0.0020929077244028105,
+            "residual_rms_dbfs": -53.58499838273514,
+            "residual_peak": 0.11789365112781525,
+            "residual_relative_to_input_db": 5.268613817579987,
+            "output_peak": 0.13329137861728668,
+            "input_dc": 5.208333333333333e-06,
+            "output_dc": -0.001110912959187958,
+            "residual_dc": -0.0011161212925212913,
+            "input_left_right_max_difference": 0.375,
+            "residual_mid_rms": 0.0019475853797511484,
+            "residual_side_rms": 0.0005891867283127875
+          },
+          {
+            "channel": 1,
+            "frames": 48000,
+            "input_rms": 0.000570544330734548,
+            "output_rms": 0.0019775380060699866,
+            "gain_db": 10.796708891682947,
+            "within_original_0p1db_gain_budget": false,
+            "residual_rms": 0.0019748916126247924,
+            "residual_rms_dbfs": -54.08913469270644,
+            "residual_peak": 0.060491740703582764,
+            "residual_relative_to_input_db": 10.785077420888303,
+            "output_peak": 0.06450825929641724,
+            "input_dc": -2.6041666666666666e-06,
+            "output_dc": -0.001110915447512105,
+            "residual_dc": -0.0011083112808454383,
+            "input_left_right_max_difference": 0.375,
+            "residual_mid_rms": 0.0019475853797511484,
+            "residual_side_rms": 0.0005891867283127875
+          }
+        ]
+      },
+      "bypass-audible": {
+        "independent_peak_delay_per_channel": [
+          2417,
+          2417
+        ],
+        "reported_latency_samples": 2417,
+        "observed_peak_per_channel": [
+          0.25,
+          0.125
+        ],
+        "peak_decimal_identity_is_gate": false,
+        "fixed_calibration_context_delay": 2417,
+        "fixed_calibration_context_input_residual": [
+          {
+            "channel": 0,
+            "frames": 48000,
+            "input_rms": 0.001141088661469096,
+            "output_rms": 0.001141088661469096,
+            "gain_db": 0.0,
+            "within_original_0p1db_gain_budget": true,
+            "residual_rms": 0.0,
+            "residual_rms_dbfs": -240.0,
+            "residual_peak": 0.0,
+            "residual_relative_to_input_db": -240.0,
+            "output_peak": 0.25,
+            "input_dc": 5.208333333333333e-06,
+            "output_dc": 5.208333333333333e-06,
+            "residual_dc": 0.0,
+            "input_left_right_max_difference": 0.375,
+            "residual_mid_rms": 0.0,
+            "residual_side_rms": 0.0
+          },
+          {
+            "channel": 1,
+            "frames": 48000,
+            "input_rms": 0.000570544330734548,
+            "output_rms": 0.000570544330734548,
+            "gain_db": 0.0,
+            "within_original_0p1db_gain_budget": true,
+            "residual_rms": 0.0,
+            "residual_rms_dbfs": -240.0,
+            "residual_peak": 0.0,
+            "residual_relative_to_input_db": -240.0,
+            "output_peak": 0.125,
+            "input_dc": -2.6041666666666666e-06,
+            "output_dc": -2.6041666666666666e-06,
+            "residual_dc": 0.0,
+            "input_left_right_max_difference": 0.375,
+            "residual_mid_rms": 0.0,
+            "residual_side_rms": 0.0
+          }
+        ]
+      }
+    }
+  },
+  "numeric_readback_max_absolute_error": {
+    "native_units": 2.384185791015625e-06,
+    "native_normalized": 2.384185793236071e-08,
+    "reference_numeric": 0.0
+  },
+  "exact_readback_states": [
+    {
+      "processor": "native",
+      "controls": {
+        "Output": 0.0,
+        "Pitch": 0.0,
+        "Formant": 0.0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0.0,
+        "Mix": 100.0,
+        "Bypass": 0
+      },
+      "physical_settings": {
+        "Output": 0.0,
+        "Pitch": 0.0,
+        "Formant": 0.0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0.0,
+        "Mix": 100.0,
+        "Bypass": 0
+      },
+      "manifest_readback": {
+        "Output": 7.152557373046875e-07,
+        "Pitch": 0.0,
+        "Formant": 0.0,
+        "Link": 0.0,
+        "Mode": 0.0,
+        "Drive": 0.0,
+        "Mix": 100.0,
+        "Bypass": 0.0
+      },
+      "host_readback": {
+        "Output": {
+          "normalized": 0.6666666865348816,
+          "units": 7.152557373046875e-07
+        },
+        "Pitch": {
+          "normalized": 0.5,
+          "units": 0.0
+        },
+        "Formant": {
+          "normalized": 0.5,
+          "units": 0.0
+        },
+        "Link": {
+          "normalized": 0.0,
+          "units": 0.0
+        },
+        "Mode": {
+          "normalized": 0.0,
+          "units": 0.0
+        },
+        "Drive": {
+          "normalized": 0.0,
+          "units": 0.0
+        },
+        "Mix": {
+          "normalized": 1.0,
+          "units": 100.0
+        },
+        "Bypass": {
+          "normalized": 0.0,
+          "units": 0.0
+        }
+      },
+      "reported_latency_samples": 2048
+    },
+    {
+      "processor": "native",
+      "controls": {
+        "Output": 0.0,
+        "Pitch": 7.0,
+        "Formant": -3.0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 25.0,
+        "Mix": 60.0,
+        "Bypass": 1
+      },
+      "physical_settings": {
+        "Output": 0.0,
+        "Pitch": 7.0,
+        "Formant": -3.0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 25.0,
+        "Mix": 60.0,
+        "Bypass": 1
+      },
+      "manifest_readback": {
+        "Output": 7.152557373046875e-07,
+        "Pitch": 7.000000476837158,
+        "Formant": -3.0,
+        "Link": 0.0,
+        "Mode": 0.0,
+        "Drive": 25.0,
+        "Mix": 60.00000238418579,
+        "Bypass": 1.0
+      },
+      "host_readback": {
+        "Output": {
+          "normalized": 0.6666666865348816,
+          "units": 7.152557373046875e-07
+        },
+        "Pitch": {
+          "normalized": 0.7916666865348816,
+          "units": 7.000000476837158
+        },
+        "Formant": {
+          "normalized": 0.375,
+          "units": -3.0
+        },
+        "Link": {
+          "normalized": 0.0,
+          "units": 0.0
+        },
+        "Mode": {
+          "normalized": 0.0,
+          "units": 0.0
+        },
+        "Drive": {
+          "normalized": 0.25,
+          "units": 25.0
+        },
+        "Mix": {
+          "normalized": 0.6000000238418579,
+          "units": 60.00000238418579
+        },
+        "Bypass": {
+          "normalized": 1.0,
+          "units": 1.0
+        }
+      },
+      "reported_latency_samples": 2048
+    },
+    {
+      "processor": "reference",
+      "controls": {
+        "Output": 0.0,
+        "Pitch": 0.0,
+        "Formant": 0.0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0.0,
+        "Mix": 100.0,
+        "Bypass": 0
+      },
+      "physical_settings": {
+        "pitch_semitones": 0.0,
+        "formant_semitones": 0.0,
+        "drive": 0.0,
+        "mix": 100.0,
+        "shiftmode": "Transpose",
+        "formantlink": false,
+        "bypass": false
+      },
+      "manifest_readback": {
+        "pitch_semitones": 0.0,
+        "formant_semitones": 0.0,
+        "drive": 0.0,
+        "mix": 100.0,
+        "shiftmode": "Transpose",
+        "formantlink": false,
+        "bypass": false
+      },
+      "host_readback": {
+        "pitch_semitones": 0.0,
+        "formant_semitones": 0.0,
+        "drive": 0.0,
+        "mix": 100.0,
+        "shiftmode": "Transpose",
+        "formantlink": false,
+        "bypass": false
+      },
+      "reported_latency_samples": 2417
+    },
+    {
+      "processor": "reference",
+      "controls": {
+        "Output": 0.0,
+        "Pitch": 7.0,
+        "Formant": -3.0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 25.0,
+        "Mix": 60.0,
+        "Bypass": 1
+      },
+      "physical_settings": {
+        "pitch_semitones": 7.0,
+        "formant_semitones": -3.0,
+        "drive": 2.5,
+        "mix": 60.0,
+        "shiftmode": "Transpose",
+        "formantlink": false,
+        "bypass": true
+      },
+      "manifest_readback": {
+        "pitch_semitones": 7.0,
+        "formant_semitones": -3.0,
+        "drive": 2.5,
+        "mix": 60.0,
+        "shiftmode": "Transpose",
+        "formantlink": false,
+        "bypass": true
+      },
+      "host_readback": {
+        "pitch_semitones": 7.0,
+        "formant_semitones": -3.0,
+        "drive": 2.5,
+        "mix": 60.0,
+        "shiftmode": "Transpose",
+        "formantlink": false,
+        "bypass": true
+      },
+      "reported_latency_samples": 2417
+    },
+    {
+      "processor": "native",
+      "controls": {
+        "Output": 0.0,
+        "Pitch": 0.0,
+        "Formant": 0.0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0.0,
+        "Mix": 100.0,
+        "Bypass": 1
+      },
+      "physical_settings": {
+        "Output": 0.0,
+        "Pitch": 0.0,
+        "Formant": 0.0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0.0,
+        "Mix": 100.0,
+        "Bypass": 1
+      },
+      "manifest_readback": {
+        "Output": 7.152557373046875e-07,
+        "Pitch": 0.0,
+        "Formant": 0.0,
+        "Link": 0.0,
+        "Mode": 0.0,
+        "Drive": 0.0,
+        "Mix": 100.0,
+        "Bypass": 1.0
+      },
+      "host_readback": {
+        "Output": {
+          "normalized": 0.6666666865348816,
+          "units": 7.152557373046875e-07
+        },
+        "Pitch": {
+          "normalized": 0.5,
+          "units": 0.0
+        },
+        "Formant": {
+          "normalized": 0.5,
+          "units": 0.0
+        },
+        "Link": {
+          "normalized": 0.0,
+          "units": 0.0
+        },
+        "Mode": {
+          "normalized": 0.0,
+          "units": 0.0
+        },
+        "Drive": {
+          "normalized": 0.0,
+          "units": 0.0
+        },
+        "Mix": {
+          "normalized": 1.0,
+          "units": 100.0
+        },
+        "Bypass": {
+          "normalized": 1.0,
+          "units": 1.0
+        }
+      },
+      "reported_latency_samples": 2048
+    },
+    {
+      "processor": "reference",
+      "controls": {
+        "Output": 0.0,
+        "Pitch": 0.0,
+        "Formant": 0.0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0.0,
+        "Mix": 100.0,
+        "Bypass": 1
+      },
+      "physical_settings": {
+        "pitch_semitones": 0.0,
+        "formant_semitones": 0.0,
+        "drive": 0.0,
+        "mix": 100.0,
+        "shiftmode": "Transpose",
+        "formantlink": false,
+        "bypass": true
+      },
+      "manifest_readback": {
+        "pitch_semitones": 0.0,
+        "formant_semitones": 0.0,
+        "drive": 0.0,
+        "mix": 100.0,
+        "shiftmode": "Transpose",
+        "formantlink": false,
+        "bypass": true
+      },
+      "host_readback": {
+        "pitch_semitones": 0.0,
+        "formant_semitones": 0.0,
+        "drive": 0.0,
+        "mix": 100.0,
+        "shiftmode": "Transpose",
+        "formantlink": false,
+        "bypass": true
+      },
+      "reported_latency_samples": 2417
+    },
+    {
+      "processor": "native",
+      "controls": {
+        "Output": 0.0,
+        "Pitch": 7.0,
+        "Formant": -3.0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 25.0,
+        "Mix": 60.0,
+        "Bypass": 0
+      },
+      "physical_settings": {
+        "Output": 0.0,
+        "Pitch": 7.0,
+        "Formant": -3.0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 25.0,
+        "Mix": 60.0,
+        "Bypass": 0
+      },
+      "manifest_readback": {
+        "Output": 7.152557373046875e-07,
+        "Pitch": 7.000000476837158,
+        "Formant": -3.0,
+        "Link": 0.0,
+        "Mode": 0.0,
+        "Drive": 25.0,
+        "Mix": 60.00000238418579,
+        "Bypass": 0.0
+      },
+      "host_readback": {
+        "Output": {
+          "normalized": 0.6666666865348816,
+          "units": 7.152557373046875e-07
+        },
+        "Pitch": {
+          "normalized": 0.7916666865348816,
+          "units": 7.000000476837158
+        },
+        "Formant": {
+          "normalized": 0.375,
+          "units": -3.0
+        },
+        "Link": {
+          "normalized": 0.0,
+          "units": 0.0
+        },
+        "Mode": {
+          "normalized": 0.0,
+          "units": 0.0
+        },
+        "Drive": {
+          "normalized": 0.25,
+          "units": 25.0
+        },
+        "Mix": {
+          "normalized": 0.6000000238418579,
+          "units": 60.00000238418579
+        },
+        "Bypass": {
+          "normalized": 0.0,
+          "units": 0.0
+        }
+      },
+      "reported_latency_samples": 2048
+    },
+    {
+      "processor": "reference",
+      "controls": {
+        "Output": 0.0,
+        "Pitch": 7.0,
+        "Formant": -3.0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 25.0,
+        "Mix": 60.0,
+        "Bypass": 0
+      },
+      "physical_settings": {
+        "pitch_semitones": 7.0,
+        "formant_semitones": -3.0,
+        "drive": 2.5,
+        "mix": 60.0,
+        "shiftmode": "Transpose",
+        "formantlink": false,
+        "bypass": false
+      },
+      "manifest_readback": {
+        "pitch_semitones": 7.0,
+        "formant_semitones": -3.0,
+        "drive": 2.5,
+        "mix": 60.0,
+        "shiftmode": "Transpose",
+        "formantlink": false,
+        "bypass": false
+      },
+      "host_readback": {
+        "pitch_semitones": 7.0,
+        "formant_semitones": -3.0,
+        "drive": 2.5,
+        "mix": 60.0,
+        "shiftmode": "Transpose",
+        "formantlink": false,
+        "bypass": false
+      },
+      "reported_latency_samples": 2417
+    }
+  ],
+  "capture_to_state": [
+    [
+      "native",
+      "CAL-neutral",
+      0
+    ],
+    [
+      "native",
+      "CAL-bypass-audible",
+      1
+    ],
+    [
+      "reference",
+      "CAL-neutral",
+      2
+    ],
+    [
+      "reference",
+      "CAL-bypass-audible",
+      3
+    ],
+    [
+      "native",
+      "N0013",
+      0
+    ],
+    [
+      "reference",
+      "R0013",
+      2
+    ],
+    [
+      "native",
+      "N0140",
+      0
+    ],
+    [
+      "reference",
+      "R0140",
+      2
+    ],
+    [
+      "native",
+      "N0141",
+      4
+    ],
+    [
+      "reference",
+      "R0141",
+      5
+    ],
+    [
+      "native",
+      "N0142",
+      4
+    ],
+    [
+      "reference",
+      "R0142",
+      5
+    ],
+    [
+      "native",
+      "N0143",
+      6
+    ],
+    [
+      "reference",
+      "R0143",
+      7
+    ],
+    [
+      "native",
+      "N0144",
+      6
+    ],
+    [
+      "reference",
+      "R0144",
+      7
+    ],
+    [
+      "native",
+      "N0145",
+      6
+    ],
+    [
+      "reference",
+      "R0145",
+      7
+    ],
+    [
+      "native",
+      "N0146",
+      6
+    ],
+    [
+      "reference",
+      "R0146",
+      7
+    ],
+    [
+      "native",
+      "N0147",
+      6
+    ],
+    [
+      "reference",
+      "R0147",
+      7
+    ],
+    [
+      "native",
+      "N0148",
+      6
+    ],
+    [
+      "reference",
+      "R0148",
+      7
+    ],
+    [
+      "native",
+      "N0149",
+      1
+    ],
+    [
+      "reference",
+      "R0149",
+      3
+    ],
+    [
+      "native",
+      "N0150",
+      1
+    ],
+    [
+      "reference",
+      "R0150",
+      3
+    ],
+    [
+      "native",
+      "N0151",
+      1
+    ],
+    [
+      "reference",
+      "R0151",
+      3
+    ],
+    [
+      "native",
+      "N0152",
+      1
+    ],
+    [
+      "reference",
+      "R0152",
+      3
+    ],
+    [
+      "native",
+      "N0153",
+      1
+    ],
+    [
+      "reference",
+      "R0153",
+      3
+    ],
+    [
+      "native",
+      "N0154",
+      1
+    ],
+    [
+      "reference",
+      "R0154",
+      3
+    ]
+  ],
+  "bypass_on_summary": {
+    "native": {
+      "full": {
+        "channel_observations": 16,
+        "gain_db_range": [
+          -2.4088080439494644e-09,
+          3.6549766050668736e-09
+        ],
+        "gain_budget_failures": 0,
+        "gain_undefined": 0,
+        "max_residual_peak": 5.960464477539063e-08,
+        "residual_rms_range": [
+          0.0,
+          3.500736196409889e-09
+        ],
+        "residual_relative_to_input_db_range": [
+          -240.0,
+          -154.02537743245807
+        ]
+      },
+      "preroll": {
+        "channel_observations": 16,
+        "gain_db_range": null,
+        "gain_budget_failures": 0,
+        "gain_undefined": 16,
+        "max_residual_peak": 0.0,
+        "residual_rms_range": [
+          0.0,
+          0.0
+        ],
+        "residual_relative_to_input_db_range": null
+      },
+      "onset_100ms": {
+        "channel_observations": 16,
+        "gain_db_range": [
+          -1.5042669514637963e-09,
+          1.4143420638674887e-08
+        ],
+        "gain_budget_failures": 0,
+        "gain_undefined": 2,
+        "max_residual_peak": 5.960464477539063e-08,
+        "residual_rms_range": [
+          0.0,
+          2.3725993869185246e-09
+        ],
+        "residual_relative_to_input_db_range": [
+          -240.0,
+          -153.73417525922792
+        ]
+      },
+      "body": {
+        "channel_observations": 16,
+        "gain_db_range": [
+          -2.408809008276931e-09,
+          3.6549766050668736e-09
+        ],
+        "gain_budget_failures": 0,
+        "gain_undefined": 0,
+        "max_residual_peak": 5.960464477539063e-08,
+        "residual_rms_range": [
+          0.0,
+          4.4625805443586525e-09
+        ],
+        "residual_relative_to_input_db_range": [
+          -240.0,
+          -154.02537743245807
+        ]
+      },
+      "body_end_100ms": {
+        "channel_observations": 16,
+        "gain_db_range": [
+          -4.0037912093053735e-09,
+          1.0060656802434889e-08
+        ],
+        "gain_budget_failures": 0,
+        "gain_undefined": 4,
+        "max_residual_peak": 5.960464477539063e-08,
+        "residual_rms_range": [
+          0.0,
+          6.709353754988648e-09
+        ],
+        "residual_relative_to_input_db_range": [
+          -240.0,
+          -152.45438319273777
+        ]
+      },
+      "tail": {
+        "channel_observations": 16,
+        "gain_db_range": null,
+        "gain_budget_failures": 0,
+        "gain_undefined": 16,
+        "max_residual_peak": 0.0,
+        "residual_rms_range": [
+          0.0,
+          0.0
+        ],
+        "residual_relative_to_input_db_range": null
+      },
+      "feature": {
+        "channel_observations": 16,
+        "gain_db_range": [
+          -2.8105979759920108e-09,
+          1.5233249549214506e-09
+        ],
+        "gain_budget_failures": 0,
+        "gain_undefined": 0,
+        "max_residual_peak": 5.960464477539063e-08,
+        "residual_rms_range": [
+          0.0,
+          4.4625805443586525e-09
+        ],
+        "residual_relative_to_input_db_range": [
+          -240.0,
+          -154.02480255560735
+        ]
+      }
+    },
+    "reference": {
+      "full": {
+        "channel_observations": 16,
+        "gain_db_range": [
+          0.0,
+          0.0
+        ],
+        "gain_budget_failures": 0,
+        "gain_undefined": 0,
+        "max_residual_peak": 0.0,
+        "residual_rms_range": [
+          0.0,
+          0.0
+        ],
+        "residual_relative_to_input_db_range": [
+          -240.0,
+          -240.0
+        ]
+      },
+      "preroll": {
+        "channel_observations": 16,
+        "gain_db_range": null,
+        "gain_budget_failures": 0,
+        "gain_undefined": 16,
+        "max_residual_peak": 0.0,
+        "residual_rms_range": [
+          0.0,
+          0.0
+        ],
+        "residual_relative_to_input_db_range": null
+      },
+      "onset_100ms": {
+        "channel_observations": 16,
+        "gain_db_range": [
+          0.0,
+          0.0
+        ],
+        "gain_budget_failures": 0,
+        "gain_undefined": 2,
+        "max_residual_peak": 0.0,
+        "residual_rms_range": [
+          0.0,
+          0.0
+        ],
+        "residual_relative_to_input_db_range": [
+          -240.0,
+          -240.0
+        ]
+      },
+      "body": {
+        "channel_observations": 16,
+        "gain_db_range": [
+          0.0,
+          0.0
+        ],
+        "gain_budget_failures": 0,
+        "gain_undefined": 0,
+        "max_residual_peak": 0.0,
+        "residual_rms_range": [
+          0.0,
+          0.0
+        ],
+        "residual_relative_to_input_db_range": [
+          -240.0,
+          -240.0
+        ]
+      },
+      "body_end_100ms": {
+        "channel_observations": 16,
+        "gain_db_range": [
+          0.0,
+          0.0
+        ],
+        "gain_budget_failures": 0,
+        "gain_undefined": 4,
+        "max_residual_peak": 0.0,
+        "residual_rms_range": [
+          0.0,
+          0.0
+        ],
+        "residual_relative_to_input_db_range": [
+          -240.0,
+          -240.0
+        ]
+      },
+      "tail": {
+        "channel_observations": 16,
+        "gain_db_range": null,
+        "gain_budget_failures": 0,
+        "gain_undefined": 16,
+        "max_residual_peak": 0.0,
+        "residual_rms_range": [
+          0.0,
+          0.0
+        ],
+        "residual_relative_to_input_db_range": null
+      },
+      "feature": {
+        "channel_observations": 16,
+        "gain_db_range": [
+          0.0,
+          0.0
+        ],
+        "gain_budget_failures": 0,
+        "gain_undefined": 0,
+        "max_residual_peak": 0.0,
+        "residual_rms_range": [
+          0.0,
+          0.0
+        ],
+        "residual_relative_to_input_db_range": [
+          -240.0,
+          -240.0
+        ]
+      }
+    }
+  },
+  "conclusions": [
+    "All8 Bypass-on rows, both processors and both channels: complete-body gain meets the original0.1dB budget. Native maximum absolute body gain deviation3.65498e-9dB; reference0dB.",
+    "Bypass-on full/body/onset/tail native maximum residual peak5.96046448e-8; reference0 in these retained files. Neither numeric identity nor a decimal peak value is an acceptance rule.",
+    "Independently remeasured bypass latency native2048/reference2417 differs from original reference neutral2419. Preserved global-neutral H125 Bypass-on feature residual RMS0.060812865 is a two-sample alignment effect; no global comparison was re-aligned.",
+    "Bypass-off rows are audible/neutral context descriptors, not dry-pass requirements. Reference neutral off has body gain about-2.785dB on H125; native neutral off about0dB. Audible off H125 native-6.734/reference-1.853dB. Enabling bypass returns the measured dry path in both contexts.",
+    "D002 keeps all original levels and all79200 quiet-body frames. Their source samples are zero, so silence residual is measurable but nonzero very-quiet gain remains unqualified by D002. D003 includes7200 source-body frames below1e-6 with nonzero RMS near1.5e-8; these raw values remain descriptive.",
+    "Preserve current Bypass routing. No source/runtime change follows from this bounded evidence; unresolved switching, independent STEREO and listening coverage remain."
+  ],
+  "quiet_coverage": [
+    {
+      "profile": "H125",
+      "body_input_rms_per_channel": [
+        0.12546030146116618,
+        0.12546030146116618
+      ],
+      "fixed_50ms_body_windows": 40,
+      "body_frames_below_source_RMS_threshold": {
+        "adopted_active_floor": 0,
+        "adopted_YIN_floor": 0
+      }
+    },
+    {
+      "profile": "BURST",
+      "body_input_rms_per_channel": [
+        0.0966360611662729,
+        0.0966360611662729
+      ],
+      "fixed_50ms_body_windows": 40,
+      "body_frames_below_source_RMS_threshold": {
+        "adopted_active_floor": 38400,
+        "adopted_YIN_floor": 38400
+      }
+    },
+    {
+      "profile": "D001",
+      "body_input_rms_per_channel": [
+        0.12318285365524224,
+        0.12318282547345533
+      ],
+      "fixed_50ms_body_windows": 40,
+      "body_frames_below_source_RMS_threshold": {
+        "adopted_active_floor": 43200,
+        "adopted_YIN_floor": 0
+      }
+    },
+    {
+      "profile": "D002",
+      "body_input_rms_per_channel": [
+        0.10398768208090513,
+        0.10710364389460131
+      ],
+      "fixed_50ms_body_windows": 40,
+      "body_frames_below_source_RMS_threshold": {
+        "adopted_active_floor": 79200,
+        "adopted_YIN_floor": 79200
+      }
+    },
+    {
+      "profile": "D003",
+      "body_input_rms_per_channel": [
+        0.13328010482238023,
+        0.131110527410093
+      ],
+      "fixed_50ms_body_windows": 40,
+      "body_frames_below_source_RMS_threshold": {
+        "adopted_active_floor": 9600,
+        "adopted_YIN_floor": 7200
+      }
+    },
+    {
+      "profile": "D004",
+      "body_input_rms_per_channel": [
+        0.2763326031005359,
+        0.2763326031005359
+      ],
+      "fixed_50ms_body_windows": 40,
+      "body_frames_below_source_RMS_threshold": {
+        "adopted_active_floor": 16800,
+        "adopted_YIN_floor": 0
+      }
+    }
+  ],
+  "functional_columns": [
+    "id",
+    "processor",
+    "scope",
+    "channel",
+    "input_rms",
+    "output_rms",
+    "gain_db",
+    "gain_budget_pass",
+    "residual_rms",
+    "residual_peak",
+    "residual_relative_input_db"
+  ],
+  "functional_rows": [
+    "H125/bypass-neutral-0,native,onset_100ms,0,0.121500967,0.121500976,6.25084013e-07,1,1.51957701e-08,1.1920929e-07,-138.05714",
+    "H125/bypass-neutral-0,native,onset_100ms,1,0.121500967,0.121500976,6.25084013e-07,1,1.51957701e-08,1.1920929e-07,-138.05714",
+    "H125/bypass-neutral-0,native,body,0,0.125460301,0.125460311,6.42753737e-07,1,1.58518134e-08,1.1920929e-07,-137.968547",
+    "H125/bypass-neutral-0,native,body,1,0.125460301,0.125460311,6.42753737e-07,1,1.58518134e-08,1.1920929e-07,-137.968547",
+    "H125/bypass-neutral-0,native,tail,0,0,2.60701478e-10,,,2.60701478e-10,1.24974786e-08,",
+    "H125/bypass-neutral-0,native,tail,1,0,2.60701478e-10,,,2.60701478e-10,1.24974786e-08,",
+    "H125/bypass-neutral-0,reference,onset_100ms,0,0.121500967,0.088335029,-2.76893556,0,0.0667702495,0.429640561,-5.19993469",
+    "H125/bypass-neutral-0,reference,onset_100ms,1,0.121500967,0.088335029,-2.76893556,0,0.0667702495,0.429640561,-5.19993469",
+    "H125/bypass-neutral-0,reference,body,0,0.125460301,0.0910444385,-2.7850581,0,0.0689616364,0.429640561,-5.19797537",
+    "H125/bypass-neutral-0,reference,body,1,0.125460301,0.0910444385,-2.7850581,0,0.0689616364,0.429640561,-5.19797537",
+    "H125/bypass-neutral-0,reference,tail,0,0,0.000271625839,,,0.000271625839,0.00178625621,",
+    "H125/bypass-neutral-0,reference,tail,1,0,0.000271625839,,,0.000271625839,0.00178625621,",
+    "BURST/bypass-neutral-0,native,onset_100ms,0,0.12337045,0.123370459,6.24331904e-07,1,1.54970257e-08,1.1920929e-07,-138.019256",
+    "BURST/bypass-neutral-0,native,onset_100ms,1,0.12337045,0.123370459,6.24331904e-07,1,1.54970257e-08,1.1920929e-07,-138.019256",
+    "BURST/bypass-neutral-0,native,body,0,0.0966360612,0.0966360682,6.3365949e-07,1,1.21963511e-08,1.1920929e-07,-137.978186",
+    "BURST/bypass-neutral-0,native,body,1,0.0966360612,0.0966360682,6.3365949e-07,1,1.21963511e-08,1.1920929e-07,-137.978186",
+    "BURST/bypass-neutral-0,native,tail,0,0,0,,,0,0,",
+    "BURST/bypass-neutral-0,native,tail,1,0,0,,,0,0,",
+    "BURST/bypass-neutral-0,reference,onset_100ms,0,0.12337045,0.0895115814,-2.78663838,0,0.0677809479,0.4296664,-5.20207022",
+    "BURST/bypass-neutral-0,reference,onset_100ms,1,0.12337045,0.0895115814,-2.78663838,0,0.0677809479,0.4296664,-5.20207022",
+    "BURST/bypass-neutral-0,reference,body,0,0.0966360612,0.0701375163,-2.78377674,0,0.0530986204,0.4296664,-5.20111965",
+    "BURST/bypass-neutral-0,reference,body,1,0.0966360612,0.0701375163,-2.78377674,0,0.0530986204,0.4296664,-5.20111965",
+    "BURST/bypass-neutral-0,reference,tail,0,0,7.35254923e-05,,,7.35254923e-05,0.000253952574,",
+    "BURST/bypass-neutral-0,reference,tail,1,0,7.35254923e-05,,,7.35254923e-05,0.000253952574,",
+    "H125/bypass-neutral-1,native,onset_100ms,0,0.121500967,0.121500967,0,1,0,0,-240",
+    "H125/bypass-neutral-1,native,onset_100ms,1,0.121500967,0.121500967,0,1,0,0,-240",
+    "H125/bypass-neutral-1,native,body,0,0.125460301,0.125460301,0,1,0,0,-240",
+    "H125/bypass-neutral-1,native,body,1,0.125460301,0.125460301,0,1,0,0,-240",
+    "H125/bypass-neutral-1,native,tail,0,0,0,,,0,0,",
+    "H125/bypass-neutral-1,native,tail,1,0,0,,,0,0,",
+    "H125/bypass-neutral-1,reference,onset_100ms,0,0.121500967,0.121500967,0,1,0,0,-240",
+    "H125/bypass-neutral-1,reference,onset_100ms,1,0.121500967,0.121500967,0,1,0,0,-240",
+    "H125/bypass-neutral-1,reference,body,0,0.125460301,0.125460301,0,1,0,0,-240",
+    "H125/bypass-neutral-1,reference,body,1,0.125460301,0.125460301,0,1,0,0,-240",
+    "H125/bypass-neutral-1,reference,tail,0,0,0,,,0,0,",
+    "H125/bypass-neutral-1,reference,tail,1,0,0,,,0,0,",
+    "BURST/bypass-neutral-1,native,onset_100ms,0,0.12337045,0.12337045,0,1,0,0,-240",
+    "BURST/bypass-neutral-1,native,onset_100ms,1,0.12337045,0.12337045,0,1,0,0,-240",
+    "BURST/bypass-neutral-1,native,body,0,0.0966360612,0.0966360612,0,1,0,0,-240",
+    "BURST/bypass-neutral-1,native,body,1,0.0966360612,0.0966360612,0,1,0,0,-240",
+    "BURST/bypass-neutral-1,native,tail,0,0,0,,,0,0,",
+    "BURST/bypass-neutral-1,native,tail,1,0,0,,,0,0,",
+    "BURST/bypass-neutral-1,reference,onset_100ms,0,0.12337045,0.12337045,0,1,0,0,-240",
+    "BURST/bypass-neutral-1,reference,onset_100ms,1,0.12337045,0.12337045,0,1,0,0,-240",
+    "BURST/bypass-neutral-1,reference,body,0,0.0966360612,0.0966360612,0,1,0,0,-240",
+    "BURST/bypass-neutral-1,reference,body,1,0.0966360612,0.0966360612,0,1,0,0,-240",
+    "BURST/bypass-neutral-1,reference,tail,0,0,0,,,0,0,",
+    "BURST/bypass-neutral-1,reference,tail,1,0,0,,,0,0,",
+    "H125/bypass-audible-0,native,onset_100ms,0,0.121500967,0.0592311558,-6.24059054,0,0.0745115438,0.535320312,-4.24712345",
+    "H125/bypass-audible-0,native,onset_100ms,1,0.121500967,0.0592311558,-6.24059054,0,0.0745115438,0.535320312,-4.24712345",
+    "H125/bypass-audible-0,native,body,0,0.125460301,0.057785376,-6.73376766,0,0.080946523,0.585572779,-3.80616257",
+    "H125/bypass-audible-0,native,body,1,0.125460301,0.057785376,-6.73376766,0,0.080946523,0.585572779,-3.80616257",
+    "H125/bypass-audible-0,native,tail,0,0,0.000795123234,,,0.000795123234,0.0332377255,",
+    "H125/bypass-audible-0,native,tail,1,0,0.000795123234,,,0.000795123234,0.0332377255,",
+    "H125/bypass-audible-0,reference,onset_100ms,0,0.121500967,0.10328426,-1.41091182,0,0.102354363,0.609213948,-1.48946752",
+    "H125/bypass-audible-0,reference,onset_100ms,1,0.121500967,0.10328426,-1.41091182,0,0.102354363,0.609213948,-1.48946752",
+    "H125/bypass-audible-0,reference,body,0,0.125460301,0.101355049,-1.85321878,0,0.117162114,0.737427413,-0.594382521",
+    "H125/bypass-audible-0,reference,body,1,0.125460301,0.101355049,-1.85321878,0,0.117162114,0.737427413,-0.594382521",
+    "H125/bypass-audible-0,reference,tail,0,0,0.00127006075,,,0.00127006075,0.00714348117,",
+    "H125/bypass-audible-0,reference,tail,1,0,0.00127006075,,,0.00127006075,0.00714348117,",
+    "BURST/bypass-audible-0,native,onset_100ms,0,0.12337045,0.0599970711,-6.26162198,0,0.0756475685,0.535320103,-4.24832351",
+    "BURST/bypass-audible-0,native,onset_100ms,1,0.12337045,0.0599970711,-6.26162198,0,0.0756475685,0.535320103,-4.24832351",
+    "BURST/bypass-audible-0,native,body,0,0.0966360612,0.0455997743,-6.52353053,0,0.0611318873,0.586788476,-3.97742833",
+    "BURST/bypass-audible-0,native,body,1,0.0966360612,0.0455997743,-6.52353053,0,0.0611318873,0.586788476,-3.97742833",
+    "BURST/bypass-audible-0,native,tail,0,0,2.89165721e-11,,,2.89165721e-11,3.16956489e-10,",
+    "BURST/bypass-audible-0,native,tail,1,0,2.89165721e-11,,,2.89165721e-11,3.16956489e-10,",
+    "BURST/bypass-audible-0,reference,onset_100ms,0,0.12337045,0.0887348067,-2.86234282,0,0.115367345,0.640439361,-0.582564983",
+    "BURST/bypass-audible-0,reference,onset_100ms,1,0.12337045,0.0887348067,-2.86234282,0,0.115367345,0.640439361,-0.582564983",
+    "BURST/bypass-audible-0,reference,body,0,0.0966360612,0.0706163151,-2.72468337,0,0.092469272,0.727405131,-0.382835627",
+    "BURST/bypass-audible-0,reference,body,1,0.0966360612,0.0706163151,-2.72468337,0,0.092469272,0.727405131,-0.382835627",
+    "BURST/bypass-audible-0,reference,tail,0,0,0.000267515964,,,0.000267515964,0.000924073858,",
+    "BURST/bypass-audible-0,reference,tail,1,0,0.000267515964,,,0.000267515964,0.000924073858,",
+    "D001/bypass-audible-0,native,onset_100ms,0,1.06924672e-06,4.33008153e-07,-7.85163707,0,6.37630314e-07,6.64542114e-07,-4.49017943",
+    "D001/bypass-audible-0,native,onset_100ms,1,9.50531244e-07,3.8493314e-07,-7.85162188,0,5.66835514e-07,5.90716098e-07,-4.49018689",
+    "D001/bypass-audible-0,native,body,0,0.123182854,0.0598033788,-6.27649078,0,0.0806393677,0.558435872,-3.68006294",
+    "D001/bypass-audible-0,native,body,1,0.123182825,0.0596527842,-6.29838886,0,0.0806006052,0.546649531,-3.68423717",
+    "D001/bypass-audible-0,native,tail,0,0,2.86084555e-05,,,2.86084555e-05,0.000980987679,",
+    "D001/bypass-audible-0,native,tail,1,0,2.84673172e-05,,,2.84673172e-05,0.000869851268,",
+    "D001/bypass-audible-0,reference,onset_100ms,0,1.06924672e-06,0.000310363627,49.2558578,0,0.000309315374,0.000410708162,49.2264716",
+    "D001/bypass-audible-0,reference,onset_100ms,1,9.50531244e-07,0.00031030982,50.2765825,0,0.000309377826,0.000410708162,50.2504557",
+    "D001/bypass-audible-0,reference,body,0,0.123182854,0.082643825,-3.46679703,0,0.0997970785,0.654049531,-1.82864866",
+    "D001/bypass-audible-0,reference,body,1,0.123182825,0.0826432893,-3.46685134,0,0.0997968518,0.654040828,-1.8286664",
+    "D001/bypass-audible-0,reference,tail,0,0,0.000748021998,,,0.000748021998,0.00618214905,",
+    "D001/bypass-audible-0,reference,tail,1,0,0.000747628531,,,0.000747628531,0.00617990922,",
+    "D002/bypass-audible-0,native,onset_100ms,0,0,0,,,0,0,",
+    "D002/bypass-audible-0,native,onset_100ms,1,0,0,,,0,0,",
+    "D002/bypass-audible-0,native,body,0,0.103987682,0.042236108,-7.82596012,0,0.0631520087,0.489241883,-4.33189458",
+    "D002/bypass-audible-0,native,body,1,0.107103644,0.0434764564,-7.83100215,0,0.0650152309,0.4967594,-4.33578274",
+    "D002/bypass-audible-0,native,tail,0,0,0.00534634497,,,0.00534634497,0.111676015,",
+    "D002/bypass-audible-0,native,tail,1,0,0.00546264084,,,0.00546264084,0.111286193,",
+    "D002/bypass-audible-0,reference,onset_100ms,0,0,0.000309904918,,,0.000309904918,0.000410708162,",
+    "D002/bypass-audible-0,reference,onset_100ms,1,0,0.000309904918,,,0.000309904918,0.000410708162,",
+    "D002/bypass-audible-0,reference,body,0,0.103987682,0.0464127442,-7.00689302,0,0.0678322478,0.620501056,-3.71091377",
+    "D002/bypass-audible-0,reference,body,1,0.107103644,0.0485373165,-6.8745697,0,0.0690193636,0.67427896,-3.81666593",
+    "D002/bypass-audible-0,reference,tail,0,0,0.010792298,,,0.010792298,0.292345732,",
+    "D002/bypass-audible-0,reference,tail,1,0,0.00685094205,,,0.00685094205,0.222330019,",
+    "D003/bypass-audible-0,native,onset_100ms,0,0.00772444525,0.00358532252,-6.6667814,0,0.00498207494,0.0264109075,-3.80914087",
+    "D003/bypass-audible-0,native,onset_100ms,1,0.00769969535,0.00361122008,-6.57639171,0,0.00493200811,0.0262596523,-3.86899521",
+    "D003/bypass-audible-0,native,body,0,0.133280105,0.0592533795,-7.04104401,0,0.0840956433,0.488659263,-3.99983657",
+    "D003/bypass-audible-0,native,body,1,0.131110527,0.0580686104,-7.07392263,0,0.0829958334,0.468489572,-3.97162549",
+    "D003/bypass-audible-0,native,tail,0,0,0.000131440787,,,0.000131440787,0.00395225035,",
+    "D003/bypass-audible-0,native,tail,1,0,0.000130581847,,,0.000130581847,0.00436873036,",
+    "D003/bypass-audible-0,reference,onset_100ms,0,0.00772444525,0.00783401483,0.122341796,0,0.00842880038,0.042250013,0.757969383",
+    "D003/bypass-audible-0,reference,onset_100ms,1,0.00769969535,0.00783009402,0.145868694,0,0.00841119095,0.0423960108,0.767679005",
+    "D003/bypass-audible-0,reference,body,0,0.133280105,0.102512544,-2.27976625,0,0.11737425,0.61828573,-1.10384989",
+    "D003/bypass-audible-0,reference,body,1,0.131110527,0.0995618161,-2.39089509,0,0.116778361,0.636128932,-1.00550376",
+    "D003/bypass-audible-0,reference,tail,0,0,0.000390744444,,,0.000390744444,0.0228695981,",
+    "D003/bypass-audible-0,reference,tail,1,0,0.000537073303,,,0.000537073303,0.0258034766,",
+    "D004/bypass-audible-0,native,onset_100ms,0,5.61751963e-05,2.61654833e-05,-6.63631675,0,3.58554453e-05,0.000117089057,-3.89978956",
+    "D004/bypass-audible-0,native,onset_100ms,1,5.61751963e-05,2.61654833e-05,-6.63631675,0,3.58554453e-05,0.000117089057,-3.89978956",
+    "D004/bypass-audible-0,native,body,0,0.276332603,0.119698024,-7.26690295,0,0.173879743,0.663119316,-4.02366276",
+    "D004/bypass-audible-0,native,body,1,0.276332603,0.119698024,-7.26690295,0,0.173879743,0.663119316,-4.02366276",
+    "D004/bypass-audible-0,native,tail,0,0,0.00447683177,,,0.00447683177,0.0963137299,",
+    "D004/bypass-audible-0,native,tail,1,0,0.00447683177,,,0.00447683177,0.0963137299,",
+    "D004/bypass-audible-0,reference,onset_100ms,0,5.61751963e-05,0.000314984773,14.9748992,0,0.000315664514,0.00058434924,14.9936233",
+    "D004/bypass-audible-0,reference,onset_100ms,1,5.61751963e-05,0.000314984773,14.9748992,0,0.000315664514,0.00058434924,14.9936233",
+    "D004/bypass-audible-0,reference,body,0,0.276332603,0.160555209,-4.71615456,0,0.203617695,0.776741147,-2.65233224",
+    "D004/bypass-audible-0,reference,body,1,0.276332603,0.160555209,-4.71615456,0,0.203617695,0.776741147,-2.65233224",
+    "D004/bypass-audible-0,reference,tail,0,0,0.0107370379,,,0.0107370379,0.273879826,",
+    "D004/bypass-audible-0,reference,tail,1,0,0.0107370379,,,0.0107370379,0.273879826,",
+    "H125/bypass-audible-1,native,onset_100ms,0,0.121500967,0.121500967,1.41434206e-08,1,1.98479498e-09,5.96046448e-08,-155.737282",
+    "H125/bypass-audible-1,native,onset_100ms,1,0.121500967,0.121500967,1.41434206e-08,1,1.98479498e-09,5.96046448e-08,-155.737282",
+    "H125/bypass-audible-1,native,body,0,0.125460301,0.125460301,-1.54381595e-09,1,2.49595905e-09,5.96046448e-08,-154.025377",
+    "H125/bypass-audible-1,native,body,1,0.125460301,0.125460301,-1.54381595e-09,1,2.49595905e-09,5.96046448e-08,-154.025377",
+    "H125/bypass-audible-1,native,tail,0,0,0,,,0,0,",
+    "H125/bypass-audible-1,native,tail,1,0,0,,,0,0,",
+    "H125/bypass-audible-1,reference,onset_100ms,0,0.121500967,0.121500967,0,1,0,0,-240",
+    "H125/bypass-audible-1,reference,onset_100ms,1,0.121500967,0.121500967,0,1,0,0,-240",
+    "H125/bypass-audible-1,reference,body,0,0.125460301,0.125460301,0,1,0,0,-240",
+    "H125/bypass-audible-1,reference,body,1,0.125460301,0.125460301,0,1,0,0,-240",
+    "H125/bypass-audible-1,reference,tail,0,0,0,,,0,0,",
+    "H125/bypass-audible-1,reference,tail,1,0,0,,,0,0,",
+    "BURST/bypass-audible-1,native,onset_100ms,0,0.12337045,0.12337045,8.62475199e-10,1,2.37259939e-09,5.96046448e-08,-154.319735",
+    "BURST/bypass-audible-1,native,onset_100ms,1,0.12337045,0.12337045,8.62475199e-10,1,2.37259939e-09,5.96046448e-08,-154.319735",
+    "BURST/bypass-audible-1,native,body,0,0.0966360612,0.0966360612,3.65497661e-09,1,1.85383994e-09,5.96046448e-08,-154.34134",
+    "BURST/bypass-audible-1,native,body,1,0.0966360612,0.0966360612,3.65497661e-09,1,1.85383994e-09,5.96046448e-08,-154.34134",
+    "BURST/bypass-audible-1,native,tail,0,0,0,,,0,0,",
+    "BURST/bypass-audible-1,native,tail,1,0,0,,,0,0,",
+    "BURST/bypass-audible-1,reference,onset_100ms,0,0.12337045,0.12337045,0,1,0,0,-240",
+    "BURST/bypass-audible-1,reference,onset_100ms,1,0.12337045,0.12337045,0,1,0,0,-240",
+    "BURST/bypass-audible-1,reference,body,0,0.0966360612,0.0966360612,0,1,0,0,-240",
+    "BURST/bypass-audible-1,reference,body,1,0.0966360612,0.0966360612,0,1,0,0,-240",
+    "BURST/bypass-audible-1,reference,tail,0,0,0,,,0,0,",
+    "BURST/bypass-audible-1,reference,tail,1,0,0,,,0,0,",
+    "D001/bypass-audible-1,native,onset_100ms,0,1.06924672e-06,1.06924672e-06,1.73287717e-10,1,1.7099845e-15,5.68434189e-14,-175.921715",
+    "D001/bypass-audible-1,native,onset_100ms,1,9.50531244e-07,9.50531244e-07,-1.50426695e-09,1,1.95549916e-14,5.68434189e-14,-153.734175",
+    "D001/bypass-audible-1,native,body,0,0.123182854,0.123182854,-1.27847546e-09,1,1.94262366e-09,2.98023224e-08,-156.043232",
+    "D001/bypass-audible-1,native,body,1,0.123182825,0.123182825,1.35717712e-09,1,1.99565873e-09,5.96046448e-08,-155.809278",
+    "D001/bypass-audible-1,native,tail,0,0,0,,,0,0,",
+    "D001/bypass-audible-1,native,tail,1,0,0,,,0,0,",
+    "D001/bypass-audible-1,reference,onset_100ms,0,1.06924672e-06,1.06924672e-06,0,1,0,0,-240",
+    "D001/bypass-audible-1,reference,onset_100ms,1,9.50531244e-07,9.50531244e-07,0,1,0,0,-240",
+    "D001/bypass-audible-1,reference,body,0,0.123182854,0.123182854,0,1,0,0,-240",
+    "D001/bypass-audible-1,reference,body,1,0.123182825,0.123182825,0,1,0,0,-240",
+    "D001/bypass-audible-1,reference,tail,0,0,0,,,0,0,",
+    "D001/bypass-audible-1,reference,tail,1,0,0,,,0,0,",
+    "D002/bypass-audible-1,native,onset_100ms,0,0,0,,,0,0,",
+    "D002/bypass-audible-1,native,onset_100ms,1,0,0,,,0,0,",
+    "D002/bypass-audible-1,native,body,0,0.103987682,0.103987682,-1.68216705e-09,1,1.52743457e-09,2.98023224e-08,-156.660386",
+    "D002/bypass-audible-1,native,body,1,0.107103644,0.107103644,-2.40880901e-09,1,1.45655089e-09,2.98023224e-08,-157.329572",
+    "D002/bypass-audible-1,native,tail,0,0,0,,,0,0,",
+    "D002/bypass-audible-1,native,tail,1,0,0,,,0,0,",
+    "D002/bypass-audible-1,reference,onset_100ms,0,0,0,,,0,0,",
+    "D002/bypass-audible-1,reference,onset_100ms,1,0,0,,,0,0,",
+    "D002/bypass-audible-1,reference,body,0,0.103987682,0.103987682,0,1,0,0,-240",
+    "D002/bypass-audible-1,reference,body,1,0.107103644,0.107103644,0,1,0,0,-240",
+    "D002/bypass-audible-1,reference,tail,0,0,0,,,0,0,",
+    "D002/bypass-audible-1,reference,tail,1,0,0,,,0,0,",
+    "D003/bypass-audible-1,native,onset_100ms,0,0.00772444525,0.00772444525,-4.61833782e-10,1,1.30467092e-10,1.86264515e-09,-155.447326",
+    "D003/bypass-audible-1,native,onset_100ms,1,0.00769969535,0.00769969536,7.97240375e-09,1,1.35984351e-10,1.86264515e-09,-155.059692",
+    "D003/bypass-audible-1,native,body,0,0.133280105,0.133280105,7.91714779e-10,1,2.23336451e-09,2.98023224e-08,-155.516114",
+    "D003/bypass-audible-1,native,body,1,0.131110527,0.131110527,-5.87835701e-10,1,2.17970655e-09,2.98023224e-08,-155.584791",
+    "D003/bypass-audible-1,native,tail,0,0,0,,,0,0,",
+    "D003/bypass-audible-1,native,tail,1,0,0,,,0,0,",
+    "D003/bypass-audible-1,reference,onset_100ms,0,0.00772444525,0.00772444525,0,1,0,0,-240",
+    "D003/bypass-audible-1,reference,onset_100ms,1,0.00769969535,0.00769969535,0,1,0,0,-240",
+    "D003/bypass-audible-1,reference,body,0,0.133280105,0.133280105,0,1,0,0,-240",
+    "D003/bypass-audible-1,reference,body,1,0.131110527,0.131110527,0,1,0,0,-240",
+    "D003/bypass-audible-1,reference,tail,0,0,0,,,0,0,",
+    "D003/bypass-audible-1,reference,tail,1,0,0,,,0,0,",
+    "D004/bypass-audible-1,native,onset_100ms,0,5.61751963e-05,5.61751963e-05,1.22815589e-09,1,9.5417364e-13,7.27595761e-12,-155.398344",
+    "D004/bypass-audible-1,native,onset_100ms,1,5.61751963e-05,5.61751963e-05,1.22815589e-09,1,9.5417364e-13,7.27595761e-12,-155.398344",
+    "D004/bypass-audible-1,native,body,0,0.276332603,0.276332603,-1.13564988e-10,1,4.46258054e-09,5.96046448e-08,-155.836921",
+    "D004/bypass-audible-1,native,body,1,0.276332603,0.276332603,-1.13564988e-10,1,4.46258054e-09,5.96046448e-08,-155.836921",
+    "D004/bypass-audible-1,native,tail,0,0,0,,,0,0,",
+    "D004/bypass-audible-1,native,tail,1,0,0,,,0,0,",
+    "D004/bypass-audible-1,reference,onset_100ms,0,5.61751963e-05,5.61751963e-05,0,1,0,0,-240",
+    "D004/bypass-audible-1,reference,onset_100ms,1,5.61751963e-05,5.61751963e-05,0,1,0,0,-240",
+    "D004/bypass-audible-1,reference,body,0,0.276332603,0.276332603,0,1,0,0,-240",
+    "D004/bypass-audible-1,reference,body,1,0.276332603,0.276332603,0,1,0,0,-240",
+    "D004/bypass-audible-1,reference,tail,0,0,0,,,0,0,",
+    "D004/bypass-audible-1,reference,tail,1,0,0,,,0,0,"
+  ],
+  "functional_scope_publication": "All16 logical rows and both channels publish onset/body/tail. Complete full/preroll/body-end/feature, all three alignment views, each BURST onset/offset/gap and contiguous50ms curves remain local under the bound full-report digest.",
+  "global_neutral_feature_columns": [
+    "id",
+    "processor",
+    "channel",
+    "gain_db",
+    "residual_rms",
+    "residual_peak",
+    "residual_relative_input_db"
+  ],
+  "global_neutral_feature_rows": [
+    "H125/bypass-neutral-0,native,0,6.44739189e-07,1.59119691e-08,1.1920929e-07,-137.958572",
+    "H125/bypass-neutral-0,native,1,6.44739189e-07,1.59119691e-08,1.1920929e-07,-137.958572",
+    "H125/bypass-neutral-0,reference,0,-2.78672933,0.0362348601,0.298297703,-10.8105192",
+    "H125/bypass-neutral-0,reference,1,-2.78672933,0.0362348601,0.298297703,-10.8105192",
+    "BURST/bypass-neutral-0,native,0,6.31069543e-07,1.22067045e-08,1.1920929e-07,-137.981518",
+    "BURST/bypass-neutral-0,native,1,6.31069543e-07,1.22067045e-08,1.1920929e-07,-137.981518",
+    "BURST/bypass-neutral-0,reference,0,-2.7821258,0.0278359275,0.29817307,-10.8213729",
+    "BURST/bypass-neutral-0,reference,1,-2.7821258,0.0278359275,0.29817307,-10.8213729",
+    "H125/bypass-neutral-1,native,0,0,0,0,-240",
+    "H125/bypass-neutral-1,native,1,0,0,0,-240",
+    "H125/bypass-neutral-1,reference,0,2.71704974e-06,0.060812865,0.311693788,-6.3131417",
+    "H125/bypass-neutral-1,reference,1,2.71704974e-06,0.060812865,0.311693788,-6.3131417",
+    "BURST/bypass-neutral-1,native,0,0,0,0,-240",
+    "BURST/bypass-neutral-1,native,1,0,0,0,-240",
+    "BURST/bypass-neutral-1,reference,0,4.61017399e-06,0.04677467,0.311693788,-6.31327223",
+    "BURST/bypass-neutral-1,reference,1,4.61017399e-06,0.04677467,0.311693788,-6.31327223",
+    "H125/bypass-audible-0,native,0,-6.69241781,0.0808901122,0.582590491,-3.83514222",
+    "H125/bypass-audible-0,native,1,-6.69241781,0.0808901122,0.582590491,-3.83514222",
+    "H125/bypass-audible-0,reference,0,-1.76344597,0.122304789,0.8320968,-0.244181733",
+    "H125/bypass-audible-0,reference,1,-1.76344597,0.122304789,0.8320968,-0.244181733",
+    "BURST/bypass-audible-0,native,0,-6.49008572,0.0610490448,0.586788476,-3.99990942",
+    "BURST/bypass-audible-0,native,1,-6.49008572,0.0610490448,0.586788476,-3.99990942",
+    "BURST/bypass-audible-0,reference,0,-2.74037654,0.0978435288,0.818708286,0.0971552675",
+    "BURST/bypass-audible-0,reference,1,-2.74037654,0.0978435288,0.818708286,0.0971552675",
+    "D001/bypass-audible-0,native,0,-6.27649078,0.0806393677,0.558435872,-3.68006294",
+    "D001/bypass-audible-0,native,1,-6.29838886,0.0806006052,0.546649531,-3.68423717",
+    "D001/bypass-audible-0,reference,0,-3.46679702,0.106713048,0.79668057,-1.24665471",
+    "D001/bypass-audible-0,reference,1,-3.46685133,0.106712844,0.796472967,-1.24666932",
+    "D002/bypass-audible-0,native,0,-7.82596012,0.0631520087,0.489241883,-4.33189458",
+    "D002/bypass-audible-0,native,1,-7.83100215,0.0650152309,0.4967594,-4.33578274",
+    "D002/bypass-audible-0,reference,0,-7.00687316,0.070306567,0.692574024,-3.39972011",
+    "D002/bypass-audible-0,reference,1,-6.87432024,0.0712293934,0.771966457,-3.54290002",
+    "D003/bypass-audible-0,native,0,-7.04104401,0.0840956433,0.488659263,-3.99983657",
+    "D003/bypass-audible-0,native,1,-7.07392263,0.0829958334,0.468489572,-3.97162549",
+    "D003/bypass-audible-0,reference,0,-2.27976588,0.125039657,0.707609177,-0.554351043",
+    "D003/bypass-audible-0,reference,1,-2.39089495,0.123515856,0.757245392,-0.518297004",
+    "D004/bypass-audible-0,native,0,-7.26690295,0.173879743,0.663119316,-4.02366276",
+    "D004/bypass-audible-0,native,1,-7.26690295,0.173879743,0.663119316,-4.02366276",
+    "D004/bypass-audible-0,reference,0,-4.7161366,0.210970777,0.937094554,-2.34419653",
+    "D004/bypass-audible-0,reference,1,-4.7161366,0.210970777,0.937094554,-2.34419653",
+    "H125/bypass-audible-1,native,0,-2.81059798e-09,2.5027209e-09,5.96046448e-08,-154.024803",
+    "H125/bypass-audible-1,native,1,-2.81059798e-09,2.5027209e-09,5.96046448e-08,-154.024803",
+    "H125/bypass-audible-1,reference,0,2.71704974e-06,0.060812865,0.311693788,-6.3131417",
+    "H125/bypass-audible-1,reference,1,2.71704974e-06,0.060812865,0.311693788,-6.3131417",
+    "BURST/bypass-audible-1,native,0,1.52332495e-09,1.87002351e-09,5.96046448e-08,-154.276546",
+    "BURST/bypass-audible-1,native,1,1.52332495e-09,1.87002351e-09,5.96046448e-08,-154.276546",
+    "BURST/bypass-audible-1,reference,0,4.61017399e-06,0.04677467,0.311693788,-6.31327223",
+    "BURST/bypass-audible-1,reference,1,4.61017399e-06,0.04677467,0.311693788,-6.31327223",
+    "D001/bypass-audible-1,native,0,-1.27847546e-09,1.94262366e-09,2.98023224e-08,-156.043232",
+    "D001/bypass-audible-1,native,1,1.35717712e-09,1.99565873e-09,5.96046448e-08,-155.809278",
+    "D001/bypass-audible-1,reference,0,0,0.0587005806,1.00254613,-6.43815728",
+    "D001/bypass-audible-1,reference,1,1.92865493e-15,0.0587005947,1.00254589,-6.43815321",
+    "D002/bypass-audible-1,native,0,-1.68216705e-09,1.52743457e-09,2.98023224e-08,-156.660386",
+    "D002/bypass-audible-1,native,1,-2.40880901e-09,1.45655089e-09,2.98023224e-08,-157.329572",
+    "D002/bypass-audible-1,reference,0,0,0.0303750571,0.559641551,-10.6892959",
+    "D002/bypass-audible-1,reference,1,0,0.0305020086,0.565131843,-10.9095161",
+    "D003/bypass-audible-1,native,0,7.91714779e-10,2.23336451e-09,2.98023224e-08,-155.516114",
+    "D003/bypass-audible-1,native,1,-5.87835701e-10,2.17970655e-09,2.98023224e-08,-155.584791",
+    "D003/bypass-audible-1,reference,0,0,0.0649443687,0.88613978,-6.24447652",
+    "D003/bypass-audible-1,reference,1,0,0.0644837602,0.889855802,-6.1637442",
+    "D004/bypass-audible-1,native,0,-1.13564988e-10,4.46258054e-09,5.96046448e-08,-155.836921",
+    "D004/bypass-audible-1,native,1,-1.13564988e-10,4.46258054e-09,5.96046448e-08,-155.836921",
+    "D004/bypass-audible-1,reference,0,-1.55256722e-12,0.0815063165,0.616286427,-10.6048172",
+    "D004/bypass-audible-1,reference,1,-1.55256722e-12,0.0815063165,0.616286427,-10.6048172"
+  ],
+  "quiet_columns": [
+    "id",
+    "processor",
+    "source_floor",
+    "channel",
+    "frames",
+    "input_rms",
+    "output_rms",
+    "gain_db",
+    "gain_budget_pass",
+    "residual_rms",
+    "residual_peak"
+  ],
+  "quiet_rows": [
+    "BURST/bypass-neutral-0,native,adopted_active_floor,0,38400,0,8.51091008e-10,,,8.51091008e-10,2.9592707e-08",
+    "BURST/bypass-neutral-0,native,adopted_active_floor,1,38400,0,8.51091008e-10,,,8.51091008e-10,2.9592707e-08",
+    "BURST/bypass-neutral-0,native,adopted_YIN_floor,0,38400,0,8.51091008e-10,,,8.51091008e-10,2.9592707e-08",
+    "BURST/bypass-neutral-0,native,adopted_YIN_floor,1,38400,0,8.51091008e-10,,,8.51091008e-10,2.9592707e-08",
+    "BURST/bypass-neutral-0,reference,adopted_active_floor,0,38400,0,0.000483124316,,,0.000483124316,0.00460765744",
+    "BURST/bypass-neutral-0,reference,adopted_active_floor,1,38400,0,0.000483124316,,,0.000483124316,0.00460765744",
+    "BURST/bypass-neutral-0,reference,adopted_YIN_floor,0,38400,0,0.000483124316,,,0.000483124316,0.00460765744",
+    "BURST/bypass-neutral-0,reference,adopted_YIN_floor,1,38400,0,0.000483124316,,,0.000483124316,0.00460765744",
+    "BURST/bypass-neutral-1,native,adopted_active_floor,0,38400,0,0,,,0,0",
+    "BURST/bypass-neutral-1,native,adopted_active_floor,1,38400,0,0,,,0,0",
+    "BURST/bypass-neutral-1,native,adopted_YIN_floor,0,38400,0,0,,,0,0",
+    "BURST/bypass-neutral-1,native,adopted_YIN_floor,1,38400,0,0,,,0,0",
+    "BURST/bypass-neutral-1,reference,adopted_active_floor,0,38400,0,0,,,0,0",
+    "BURST/bypass-neutral-1,reference,adopted_active_floor,1,38400,0,0,,,0,0",
+    "BURST/bypass-neutral-1,reference,adopted_YIN_floor,0,38400,0,0,,,0,0",
+    "BURST/bypass-neutral-1,reference,adopted_YIN_floor,1,38400,0,0,,,0,0",
+    "BURST/bypass-audible-0,native,adopted_active_floor,0,38400,0,0.00307326398,,,0.00307326398,0.0565733574",
+    "BURST/bypass-audible-0,native,adopted_active_floor,1,38400,0,0.00307326398,,,0.00307326398,0.0565733574",
+    "BURST/bypass-audible-0,native,adopted_YIN_floor,0,38400,0,0.00307326398,,,0.00307326398,0.0565733574",
+    "BURST/bypass-audible-0,native,adopted_YIN_floor,1,38400,0,0.00307326398,,,0.00307326398,0.0565733574",
+    "BURST/bypass-audible-0,reference,adopted_active_floor,0,38400,0,0.00630218654,,,0.00630218654,0.281947941",
+    "BURST/bypass-audible-0,reference,adopted_active_floor,1,38400,0,0.00630218654,,,0.00630218654,0.281947941",
+    "BURST/bypass-audible-0,reference,adopted_YIN_floor,0,38400,0,0.00630218654,,,0.00630218654,0.281947941",
+    "BURST/bypass-audible-0,reference,adopted_YIN_floor,1,38400,0,0.00630218654,,,0.00630218654,0.281947941",
+    "D001/bypass-audible-0,native,adopted_active_floor,0,43200,1.48226082e-05,2.74206284e-05,5.3430555,0,2.93122346e-05,0.000789139964",
+    "D001/bypass-audible-0,native,adopted_active_floor,1,43200,1.48187641e-05,2.54448282e-05,4.69575078,0,2.74348944e-05,0.00106373337",
+    "D001/bypass-audible-0,reference,adopted_active_floor,0,43200,1.48226082e-05,0.000131269624,18.9447923,0,0.000130460184,0.000449389358",
+    "D001/bypass-audible-0,reference,adopted_active_floor,1,43200,1.48187641e-05,0.000131222355,18.9439168,0,0.000130488096,0.000449178664",
+    "D002/bypass-audible-0,native,adopted_active_floor,0,79200,0,9.87615118e-08,,,9.87615118e-08,5.33997309e-06",
+    "D002/bypass-audible-0,native,adopted_active_floor,1,79200,0,9.87615732e-08,,,9.87615732e-08,5.33997036e-06",
+    "D002/bypass-audible-0,native,adopted_YIN_floor,0,79200,0,9.87615118e-08,,,9.87615118e-08,5.33997309e-06",
+    "D002/bypass-audible-0,native,adopted_YIN_floor,1,79200,0,9.87615732e-08,,,9.87615732e-08,5.33997036e-06",
+    "D002/bypass-audible-0,reference,adopted_active_floor,0,79200,0,9.02051927e-05,,,9.02051927e-05,0.000410708162",
+    "D002/bypass-audible-0,reference,adopted_active_floor,1,79200,0,9.02051927e-05,,,9.02051927e-05,0.000410708162",
+    "D002/bypass-audible-0,reference,adopted_YIN_floor,0,79200,0,9.02051927e-05,,,9.02051927e-05,0.000410708162",
+    "D002/bypass-audible-0,reference,adopted_YIN_floor,1,79200,0,9.02051927e-05,,,9.02051927e-05,0.000410708162",
+    "D003/bypass-audible-0,native,adopted_active_floor,0,9600,1.83189143e-05,9.54410696e-06,-5.66328869,0,1.88677605e-05,0.000241439582",
+    "D003/bypass-audible-0,native,adopted_active_floor,1,9600,1.90760096e-05,6.88250623e-06,-8.85481838,0,1.90887395e-05,0.000189225875",
+    "D003/bypass-audible-0,native,adopted_YIN_floor,0,7200,1.49798111e-08,8.10077597e-08,14.6604057,0,8.48519961e-08,6.28551529e-07",
+    "D003/bypass-audible-0,native,adopted_YIN_floor,1,7200,1.59200185e-08,7.7802692e-08,13.7810211,0,8.29507146e-08,6.42887803e-07",
+    "D003/bypass-audible-0,reference,adopted_active_floor,0,9600,1.83189143e-05,0.000109987694,15.5688873,0,0.000107723405,0.00032534526",
+    "D003/bypass-audible-0,reference,adopted_active_floor,1,9600,1.90760096e-05,4.6928797e-05,7.81903779,0,4.23845823e-05,0.000185296907",
+    "D003/bypass-audible-0,reference,adopted_YIN_floor,0,7200,1.49798111e-08,8.73357002e-05,75.3137094,0,8.73336134e-05,0.000130091792",
+    "D003/bypass-audible-0,reference,adopted_YIN_floor,1,7200,1.59200185e-08,3.34161857e-05,66.4402662,0,3.34137848e-05,4.85355313e-05",
+    "D004/bypass-audible-0,native,adopted_active_floor,0,16800,5.68345823e-05,2.63692411e-05,-6.67030082,0,3.63300945e-05,0.000139016018",
+    "D004/bypass-audible-0,native,adopted_active_floor,1,16800,5.68345823e-05,2.63692411e-05,-6.67030082,0,3.63300945e-05,0.000139016018",
+    "D004/bypass-audible-0,reference,adopted_active_floor,0,16800,5.68345823e-05,0.000203152891,11.0642067,0,0.000204565828,0.00058434924",
+    "D004/bypass-audible-0,reference,adopted_active_floor,1,16800,5.68345823e-05,0.000203152891,11.0642067,0,0.000204565828,0.00058434924",
+    "BURST/bypass-audible-1,native,adopted_active_floor,0,38400,0,0,,,0,0",
+    "BURST/bypass-audible-1,native,adopted_active_floor,1,38400,0,0,,,0,0",
+    "BURST/bypass-audible-1,native,adopted_YIN_floor,0,38400,0,0,,,0,0",
+    "BURST/bypass-audible-1,native,adopted_YIN_floor,1,38400,0,0,,,0,0",
+    "BURST/bypass-audible-1,reference,adopted_active_floor,0,38400,0,0,,,0,0",
+    "BURST/bypass-audible-1,reference,adopted_active_floor,1,38400,0,0,,,0,0",
+    "BURST/bypass-audible-1,reference,adopted_YIN_floor,0,38400,0,0,,,0,0",
+    "BURST/bypass-audible-1,reference,adopted_YIN_floor,1,38400,0,0,,,0,0",
+    "D001/bypass-audible-1,native,adopted_active_floor,0,43200,1.48226082e-05,1.48226082e-05,2.40724139e-08,1,7.70023629e-13,2.77395884e-11",
+    "D001/bypass-audible-1,native,adopted_active_floor,1,43200,1.48187641e-05,1.48187641e-05,-3.38802955e-09,1,6.7044226e-13,3.68345354e-11",
+    "D001/bypass-audible-1,reference,adopted_active_floor,0,43200,1.48226082e-05,1.48226082e-05,0,1,0,0",
+    "D001/bypass-audible-1,reference,adopted_active_floor,1,43200,1.48187641e-05,1.48187641e-05,0,1,0,0",
+    "D002/bypass-audible-1,native,adopted_active_floor,0,79200,0,0,,,0,0",
+    "D002/bypass-audible-1,native,adopted_active_floor,1,79200,0,0,,,0,0",
+    "D002/bypass-audible-1,native,adopted_YIN_floor,0,79200,0,0,,,0,0",
+    "D002/bypass-audible-1,native,adopted_YIN_floor,1,79200,0,0,,,0,0",
+    "D002/bypass-audible-1,reference,adopted_active_floor,0,79200,0,0,,,0,0",
+    "D002/bypass-audible-1,reference,adopted_active_floor,1,79200,0,0,,,0,0",
+    "D002/bypass-audible-1,reference,adopted_YIN_floor,0,79200,0,0,,,0,0",
+    "D002/bypass-audible-1,reference,adopted_YIN_floor,1,79200,0,0,,,0,0",
+    "D003/bypass-audible-1,native,adopted_active_floor,0,9600,1.83189143e-05,1.83189144e-05,3.15803802e-08,1,4.71183441e-13,1.45519152e-11",
+    "D003/bypass-audible-1,native,adopted_active_floor,1,9600,1.90760096e-05,1.90760096e-05,7.45336799e-09,1,4.89659136e-13,1.45519152e-11",
+    "D003/bypass-audible-1,native,adopted_YIN_floor,0,7200,1.49798111e-08,1.4979811e-08,-7.53017102e-08,1,2.13970049e-15,2.84217094e-14",
+    "D003/bypass-audible-1,native,adopted_YIN_floor,1,7200,1.59200185e-08,1.59200185e-08,2.9007678e-08,1,2.03477366e-15,2.84217094e-14",
+    "D003/bypass-audible-1,reference,adopted_active_floor,0,9600,1.83189143e-05,1.83189143e-05,0,1,0,0",
+    "D003/bypass-audible-1,reference,adopted_active_floor,1,9600,1.90760096e-05,1.90760096e-05,0,1,0,0",
+    "D003/bypass-audible-1,reference,adopted_YIN_floor,0,7200,1.49798111e-08,1.49798111e-08,0,1,0,0",
+    "D003/bypass-audible-1,reference,adopted_YIN_floor,1,7200,1.59200185e-08,1.59200185e-08,0,1,0,0",
+    "D004/bypass-audible-1,native,adopted_active_floor,0,16800,5.68345823e-05,5.68345823e-05,4.2951724e-10,1,9.48238406e-13,1.45519152e-11",
+    "D004/bypass-audible-1,native,adopted_active_floor,1,16800,5.68345823e-05,5.68345823e-05,4.2951724e-10,1,9.48238406e-13,1.45519152e-11",
+    "D004/bypass-audible-1,reference,adopted_active_floor,0,16800,5.68345823e-05,5.68345823e-05,0,1,0,0",
+    "D004/bypass-audible-1,reference,adopted_active_floor,1,16800,5.68345823e-05,5.68345823e-05,0,1,0,0"
+  ],
+  "compact_numbers": "CSV9significant figures; empty=null; exact source/measurement precision and contiguous curves retained in local full report.",
+  "separate_source_legacy_evidence": {
+    "source_formula": "effect=(dry+(wet-dry)*mix)*gain; output=effect+(dry-effect)*bypass",
+    "interpretation": "At static Bypass1 aligned dry takes precedence over Pitch/Formant/Drive/Mix and Output; at Bypass0 Output follows dry/wet Mix. Source interpretation, not a new reference claim.",
+    "source_lines": {
+      "VoiceEngine.h": [
+        358,
+        360,
+        367
+      ],
+      "VoxShift.cpp": [
+        16,
+        17
+      ]
+    },
+    "legacy_report_sha256": "7beb657786b444c7deccc8a39ab2d1591183f93344cd3c49a1cb918fd89d4504",
+    "legacy_status": "passed_25_actual_native_functional_checks",
+    "legacy_format": "Legacy SDK16bitWAV export; independent floatingpoint mode evidence is agent043-corrected-mode-verification.json",
+    "legacy_check": {
+      "name": "bypass preserves aligned dry",
+      "passed": true,
+      "max_error": 0.0
+    },
+    "legacy_settings": {
+      "Pitch": 12,
+      "Output": -12,
+      "Bypass": "On"
+    },
+    "legacy_qualification": "Existing25-check actual-native functional report;16bitWAV export and separate binary. Not re-rendered, pooled into float baseline, or treated as reference sonic evidence."
+  },
+  "full_precision_local": {
+    "path": "/private/tmp/voxshift-agent072-bypass-dry-full.json",
+    "sha256": "2c7f54d1d54c4f21420056684414ed527207bf291f196f1877e016048b5a6dbd",
+    "bytes": 11367671
+  },
+  "private_identity_aggregate_sha256": "0a1a532e9f7d15a8b35f19b41e8f0b9bc7e87593348728074d38fd5ca39b5d5c",
+  "changes": [],
+  "new_host_loads": 0,
+  "new_audio_renders": 0,
+  "limits": [
+    "Static freshly initialized states do not qualify switching, ramp/click, automation, state history or live hardware behavior.",
+    "Original gain budget remains0.1dB; waveform residuals are descriptors, not an exact LAB/sample/decimal-peak acceptance gate.",
+    "Quiet D002 remains included at original level. A numerical ratio below the adopted source floor does not qualify low-level listening/noise performance.",
+    "No STEREO evidence exists in338-output baseline. Impulse amplitudes differ by channel, while H125/BURST and natural source interchannel differences remain explicitly measured.",
+    "No sonic identity or listening verdict follows from retained numerical measurements."
+  ]
+}

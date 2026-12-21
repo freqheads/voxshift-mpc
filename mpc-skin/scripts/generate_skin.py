@@ -34,7 +34,7 @@ def style(height):
 def main():
     layout = build()
     skin = project/'skins'
-    children, definitions = [], []
+    children, definitions, hit_targets = [], [], []
     for name, parameter in [('pitch', 1), ('formant', 2), ('drive', 5), ('mix', 6)]:
         box = layout['knobs'][name]
         definition = 'concept-'+name
@@ -50,7 +50,12 @@ def main():
         definition = 'readout-'+name
         widget = ui.entry(name+' value', 'Knob', data, f'0 0 {box[2]} {box[3]}', 'No', 'Hide', 'Always')
         overlay = 'preset menu' if name == 'Preset' else 'number overlay'
-        definitions.append(component(definition, [widget], ui.control_actions(overlay)))
+        actions = ui.control_actions(overlay)
+        if name == 'Preset':
+            # Opening a choice menu is a single press, unlike a numeric editor.
+            actions = [ui.action('Mouse Down', 'Show Overlay', 'Data', overlay),
+                       ui.action('Enter Pressed', 'Show Overlay', 'Data', overlay)]
+        definitions.append(component(definition, [widget], actions))
         children.append(bound(name+' readout', definition, ui.obj(('version', 1), ('handleName', 'Data')), box, parameter))
 
     for name, parameter in [('link', 3), ('bypass', 7)]:
@@ -59,6 +64,10 @@ def main():
     for step, name in enumerate(('transpose', 'quantize', 'robot')):
         children.append(bound(name, 'Button', ui.button_data(name+'-on.png', name+'-off.png', step, 3),
                               layout['buttons'][name], 4))
+        # Keep the whole artwork clickable, including its painted caption.
+        # Touch targets do not consume a first press just to take HW focus.
+        hit_targets.append(bound(name+' hit target', 'Button', ui.button_data('hit.png', 'hit.png', step, 3),
+                                 layout['buttons'][name], 4, focus='No'))
 
     children.append(bound('Output fader', 'Knob', ui.knob_filmstrip_data('output-fader.png', layout['fader_frames'], 'Vertical'),
                           layout['fader'], 0))
@@ -78,6 +87,13 @@ def main():
             data = ui.button_data(name+'.png', name+'.png', (selected+delta)%7, 7)
             children.append(bound(f'{name} from {selected}', 'Button', data, layout['buttons'][name], 10,
                                   invalidating=[f'IndexedEnabling/{selected}/7/Data']))
+            hit_targets.append(bound(f'{name} preset hit {selected}', 'Button',
+                                     ui.button_data('hit.png', 'hit.png', (selected+delta)%7, 7),
+                                     layout['buttons'][name], 10, focus='No',
+                                     invalidating=[f'IndexedEnabling/{selected}/7/Data']))
+
+    # Later components receive presses first in the MPC skin renderer.
+    children.extend(hit_targets)
 
     definitions += [
         ui.obj(('key', 'number overlay'), ('value', ui.overlay_component('KnobOverlay', ui.knob_overlay_data(), 'ff14141a'))),

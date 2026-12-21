@@ -1,0 +1,189 @@
+{
+  "schema": "voxshift-p100-agent030-preparation-v1",
+  "status": "preparation_complete_pending_verified_actual_baseline",
+  "scope": "Own-source review, feature-only interpretation, analytic records and generated mathematical signals",
+  "native_plugin_outputs": 0,
+  "reference_plugin_outputs": 0,
+  "baseline_audio_reads": 0,
+  "dsp_changes": [],
+  "prospective_policy_sha256": "37d36f3dab8c1b0c76191ba7d877cab77aecd85fa67f205d36913abafea5618d",
+  "adopted_protocol_sha256": "95d86518bbdca850c1052a7377c7659c2483f7195097e2278c45fb65654fc956",
+  "runtime_attestation_sha256": "0087cafda995d939fc8a23b38d8216e7450f07dcbe330c029eb53c6db311c4a7",
+  "source_sha256": {
+    "comparison/parameter100_compression.py": "cd8299d5866c287feff71752725c63782f7ddd133b4c61796192b580aadfcb7d",
+    "comparison/parameter100_drive.py": "74c84aabcd001a7e2165224b13382bcc5a673ce3f2be085f3b27704975309e85",
+    "comparison/parameter100_features.py": "969d9b4bc098935ec2a469f82072301cfec03d158b3c71ec93f8f6c22d1d0f08",
+    "plugins/VoxShift/src/VoiceEngine.h": "687d600afdebb6bca05bccfdc5db92226320a10b945b5d81f683451d7345dfed",
+    "evidence/parameter-100/agent030_compression_test.py": "43e771cf8d2b61aff68a63e3676ed9ab2134570445004ad1208a01bf27d2c264",
+    "evidence/parameter-100/agent030_reproduce.py": "fcf69f8675cbdcc76fdf8aca2e3509ea20535a2d37844248ece93e9b191d4eaa"
+  },
+  "tests": {
+    "command": "/private/tmp/voxshift-main-pin-verify-env/bin/python -B evidence/parameter-100/agent030_compression_test.py",
+    "passed": 12,
+    "failed": 0,
+    "scope": "Analytic feature identities plus DSP Lab descriptors of a generated power-law signal; no native/reference hosting"
+  },
+  "mathematical_signal_example": {
+    "reference": "Generated adopted D220 source, not Little AlterBoy",
+    "candidate": "sign(source)*sqrt(abs(source)), not VoxShift",
+    "expected_output_per_input_slope": 0.5,
+    "fitted_parameters": [],
+    "input_peak_dbfs": [
+      -30,
+      -18,
+      -6
+    ],
+    "h1_gain_db": [
+      15.928621591248247,
+      9.928621563961906,
+      3.9286215865269267
+    ],
+    "rms_gain_db_per_channel": [
+      [
+        16.049098715051556,
+        16.049098715051556
+      ],
+      [
+        10.049098687806346,
+        10.049098687806346
+      ],
+      [
+        4.049098712035216,
+        4.049098712035216
+      ]
+    ],
+    "intervals": [
+      {
+        "window_indices": [
+          0,
+          1
+        ],
+        "input_peak_levels_dbfs": [
+          -30,
+          -18
+        ],
+        "input_level_span_db": 12,
+        "channel0_h1_output_per_input_slope": 0.49999999772613835,
+        "channel0_h1_gain_reduction_db": 6.00000002728634,
+        "rms_output_per_input_slope_per_channel": [
+          0.4999999977295658,
+          0.4999999977295658
+        ],
+        "rms_gain_reduction_db_per_channel": [
+          6.0000000272452105,
+          6.0000000272452105
+        ]
+      },
+      {
+        "window_indices": [
+          1,
+          2
+        ],
+        "input_peak_levels_dbfs": [
+          -18,
+          -6
+        ],
+        "input_level_span_db": 12,
+        "channel0_h1_output_per_input_slope": 0.5000000018804183,
+        "channel0_h1_gain_reduction_db": 5.99999997743498,
+        "rms_output_per_input_slope_per_channel": [
+          0.5000000020190725,
+          0.5000000020190725
+        ],
+        "rms_gain_reduction_db_per_channel": [
+          5.9999999757711295,
+          5.9999999757711295
+        ]
+      },
+      {
+        "window_indices": [
+          0,
+          2
+        ],
+        "input_peak_levels_dbfs": [
+          -30,
+          -6
+        ],
+        "input_level_span_db": 24,
+        "channel0_h1_output_per_input_slope": 0.49999999980327836,
+        "channel0_h1_gain_reduction_db": 12.00000000472132,
+        "rms_output_per_input_slope_per_channel": [
+          0.4999999998743192,
+          0.4999999998743192
+        ],
+        "rms_gain_reduction_db_per_channel": [
+          12.00000000301634,
+          12.00000000301634
+        ]
+      }
+    ],
+    "candidate_minus_analytic_identity_intervals": [
+      {
+        "window_indices": [
+          0,
+          1
+        ],
+        "input_peak_levels_dbfs": [
+          -30,
+          -18
+        ],
+        "channel0_h1_slope_delta": -0.5000000012865758,
+        "channel0_h1_gain_reduction_delta_db": 6.000000015438911,
+        "rms_slope_delta_per_channel": [
+          -0.500000001283148,
+          -0.500000001283148
+        ],
+        "rms_gain_reduction_delta_db_per_channel": [
+          6.000000015397777,
+          6.000000015397777
+        ]
+      },
+      {
+        "window_indices": [
+          1,
+          2
+        ],
+        "input_peak_levels_dbfs": [
+          -18,
+          -6
+        ],
+        "channel0_h1_slope_delta": -0.49999999793937755,
+        "channel0_h1_gain_reduction_delta_db": 5.999999975272529,
+        "rms_slope_delta_per_channel": [
+          -0.4999999978007239,
+          -0.4999999978007239
+        ],
+        "rms_gain_reduction_delta_db_per_channel": [
+          5.999999973608686,
+          5.999999973608686
+        ]
+      },
+      {
+        "window_indices": [
+          0,
+          2
+        ],
+        "input_peak_levels_dbfs": [
+          -30,
+          -6
+        ],
+        "channel0_h1_slope_delta": -0.4999999996129766,
+        "channel0_h1_gain_reduction_delta_db": 11.99999999071144,
+        "rms_slope_delta_per_channel": [
+          -0.49999999954193597,
+          -0.49999999954193597
+        ],
+        "rms_gain_reduction_delta_db_per_channel": [
+          11.999999989006463,
+          11.999999989006463
+        ]
+      }
+    ]
+  },
+  "remaining_work": [
+    "Receive verified completed core baseline record paths from root",
+    "Interpret all seven matched physical Drive settings without audio rereads",
+    "Report measured gain/compression/harmonic differences and preserve limitations",
+    "Only propose a candidate after actual source/reference evidence; qualify through the approved framework"
+  ]
+}

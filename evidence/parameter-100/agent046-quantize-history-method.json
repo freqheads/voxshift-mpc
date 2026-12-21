@@ -1,0 +1,25 @@
+{
+  "schema": "voxshift-p100-quantize-history-derived-method-v1",
+  "scope": "Agent046 assignment: reduce existing12 QBOUND late200ms families; no audio reads, new estimator, plugin load or render.",
+  "declaration_timing": "Declared after access to the already published Agent045 scalars and before paired reduction; method is assignment-specified and not a new target-blind preregistration.",
+  "inputs": {
+    "capture_report_sha256": "22a61914087b05dd5cb607eb69e16b2b4d7600904a71acc89a6062d56e451af2",
+    "scalar_whitelist_sha256": "d3b9e6985c05c94f3cb955fd6bd52e3001de92cb7a7203e99c523cd34ab06075",
+    "full_observations_sha256": "a1c4ae9696ca8b8785adaad06056f49bee620f5e413f5871c5ee87a0f11ae7f2",
+    "full_family_diagnostics_sha256": "256d4e8b5a446a580c59804bb0866b39dd8613905a5a0ec9ce312fe576742b82"
+  },
+  "views": [
+    "raw",
+    "fixed_neutral_time"
+  ],
+  "pairing": "Pair indices i and11-i for i0..5, preserving known source pitch, both input family results, all observed output family results and descending-minus-ascending cents. Label first57.4 startup endpoint and57.6 repeated turning endpoint separately; four interior pairs have opposing predecessor direction.",
+  "classification": "Reuse independently adjudicated supported_present_fundamental and existing nearest_note_options. Preserve missing/ambiguous rows without substituting nominal targets; do not change family policy or20-cent screens.",
+  "transition_brackets": "For each processor/view/direction, where independently observed classes are monotone57 then58, report closed conservative source-coordinate interval from highest57 source to lowest58 source. Endpoint inclusion intentionally unspecified. Do not interpolate an unobserved crossing.",
+  "coordinate_views": "Compute brackets in known fixture MIDI and separately in independently measured source MIDI. The latter is descriptive input-estimator coordinates, not an internal detector estimate or calibrated confidence interval.",
+  "hysteresis_interval": "Conditional on one monotone effective steady threshold for each direction under this500ms plateau schedule, signed theta_up-minus-theta_down interval is[L_up-U_down,U_up-L_down] converted to cents. Conventional nonnegative width, if assumed, is intersection with[0,infinity). Never claim zero hysteresis from same-class pairs.",
+  "threshold_bias": "Report direction-specific bracket relative to nominal57.5. A common bracket shift without class-disagreement on paired notes supports an effective threshold offset at this resolution; it does not identify tracker bias, quantizer bias or protected reference implementation.",
+  "uncertainty": "Near-boundary fixtures57.49/57.51 are only one cent from57.5. Preserve independent source families and unobserved internal tracker/detector uncertainty; no invented numerical error bound for internal estimates.",
+  "finite_horizon": "Only aggregate late200ms observations within500ms plateaus. No measured transition timestamp, sample-level stability, asymptotic settling, sub-grid hysteresis exclusion, dynamic-contour or listening conclusion.",
+  "source_audit": "Read only hash-checked captured native build source. Record hard std::round and tracker/frame memory mechanisms. Absence of explicit note-state hysteresis does not exclude history through tracking or synthesis.",
+  "outputs": "Compact numbered JSON, Markdown and reproduction script; detailed original observations/family alternatives remain retained and digest-bound."
+}

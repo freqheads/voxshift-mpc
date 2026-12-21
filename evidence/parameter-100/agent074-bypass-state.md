@@ -1,0 +1,14 @@
+# Agent 074: Bypass/state precedence audit
+
+Finding: preserve the existing output-trim bypass decision and state layout. At settled Bypass On, Engine tick returns the N=2048-sample aligned dry signal regardless of Mix or Output: `effect=(dry+(wet-dry)*mix_)*gain_; out=effect+(dry-effect)*bypass_` (VoiceEngine.h:358-367). Output gain is `10^(Output/20)` (VoxShift.cpp:16), before bypass. Transition values are smoothed, so this settled equation is not a claim of instantaneous bypass.
+
+Preset/state compatibility: the first eight IDs still include output/mix/bypass; all seven factory programs explicitly set bypass=0 (VoxShift.cpp:25-44). Selecting a factory preset therefore turns bypass off. During restoration, `isRestoringState()` blocks the preset selector callback from replacing restored edits; valid extra metadata selects the original program then reapplies all eight saved normalized controls, including Output/Mix/Bypass (52-73). Framework MPCP writer remains version 2, accepts the legacy plain-only version 1 layout, and restores by ID (mpc_plugin.h:625-689). Extra-state version remains byte 1; plugin info version 200 is separate.
+
+Actual retained support: agent072 has eight bypass-on logical rows, maximum native body-gain deviation 3.66e-9 dB, including Mix60%/Output0dB and no fitted gain. The separate older 16-bit functional check passed Pitch+12/Output-12/BypassOn; it is not pooled with that float baseline. Agent080 has 14 captures: seven factory/manual pairs exactly equal. New agent082 has four captures: edited Deep House and legacy 0.1 controls are two exact raw-audio/full-state pairs after identical suspend/prepare/resume reset; final verification records zero differing samples and exact before/after state. This audit reads scalar reports and source only, without loading a plugin or PCM.
+
+Remaining limit: all four agent082 cases request bypass=0; all seven factory programs do too. Thus restored Bypass On combined with nonunity Output and nonendpoint Mix is source-supported but has no dedicated state-route capture in these reports. Neither deterministic reset pairs nor agent072 steady states qualify seamless live restore/toggle, malformed-state handling, or MPC hardware.
+
+Hash links independently checked: current VoiceEngine/VoxShift sources match agent072 and 082 build records; framework matches 082 build record. Rehashed 080 plan/retained report, 082 plan/retained/public/verifier links, and baseline report; all match. No binary/WAV/private manifest read. Check-set digest: `d53962a61f77fa8cc5f1b3dc3b4706bd0736640d16e3c3b1604db1a71b4415ad`.
+
+Source hashes: VoiceEngine `0360b2663e9927ced5c9b96cb18a91e69342c14c859cdbf4fb72e3eb40f20ad6`; VoxShift `158f1a3b104015ebe899172797d2fa5c63932ab788e75181f4a1d7bf1e22cfb5`; framework `66855a26332c98e69d9e340c9f2a5d95cb2e5a394c3f034e8aae80f0795de782`.
+082 final-verification report SHA256: `9f87ccb53206b8643295fd6173cae2d72e5b6d3ffe6b1b0583f45a5ad9748cf1`.

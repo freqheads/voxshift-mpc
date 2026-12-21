@@ -50,6 +50,13 @@ The [installed-plugin signal measurements](docs/SIGNAL_BEHAVIOR.md) show actual
 Pitch and Formant behavior, raw spectra, estimator limits and output-level findings
 without requiring a reference-plugin match.
 
+The [all-control P100 work](docs/PARAMETER100_RESULTS.md) fixes mode/preset press
+targets, corrects Robot to middle C plus Pitch, and repairs the tracker's 65 Hz
+search boundary. Both the production fixes and a new TD-PSOLA candidate complete
+the full 178-output native development matrix. TD-PSOLA improves several measured
+families but remains experimental; this work has not changed the installed MPC
+plugin. See the [measurement API](docs/PARAMETER100_API.md) for reproduction.
+
 ## Build
 
 ```sh
@@ -136,5 +143,6 @@ The [fifth 100-agent round](docs/FORMANT500_RESULTS.md) tests an actual native
 TD-PSOLA engine with separate analysis/synthesis clocks and source-time progression.
 No finalist passes fresh qualification; strict functional failures and retention
 limits remain explicit. See the [functional and build guide](docs/FORMANT500_FUNCTIONAL_API.md).
-The released default and installed plugin remain unchanged; research changes
-remain staged without publication.
+That round's research did not replace the released engine. P100 production
+corrections and its separate native candidates are described above; their source
+and validation status are recorded independently of the historical F500 results.

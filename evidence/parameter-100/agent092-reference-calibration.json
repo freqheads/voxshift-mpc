@@ -1,0 +1,65 @@
+{
+  "schema": "voxshift-p100-agent092-reference-calibration-v1",
+  "status": "bounded_existing_scalar_audit_complete",
+  "method": "Read retained JSON metadata/calibration scalars only. No host, binary, PCM, private manifest, capture, build or test opened/executed.",
+  "evidence": {
+    "reference-metadata-unprepared.json": "65f077e167a258b0d32ca5620cf22ad0276625c4d697b45969e07b3118f6e248",
+    "reference-preflight.json": "75005e808243e4dd302d5aa26d181406b596fbb39c57238486166ebecb4a91b0",
+    "agent072-bypass-dry.json": "0d6953c78702f1e6c99157aa6aa859934a810939375657645e510785600850b2",
+    "agent066-mix-baseline.json": "b68d823c60ff0bfb28ca918d4b2308b88416694930473bc35317c3abc2109e21"
+  },
+  "baseline_report_sha256": "b22d94c7125c40e5c29a0c27cddacdbd9d55210e678f2d77b77b76c08b5ab4e3",
+  "timing": {
+    "prepared_rate_hz": 48000,
+    "block_frames": 128,
+    "columns": [
+      "context",
+      "reported_frames",
+      "peak_frames_both_channels"
+    ],
+    "reference": [
+      [
+        "neutral_P0_F0_Mix100_Bypass0",
+        2417,
+        2419
+      ],
+      [
+        "dry_P7_F0_Mix0_Bypass0",
+        2417,
+        2417
+      ],
+      [
+        "audible_P7_F-3_Drive25_Mix60_Bypass1",
+        2417,
+        2417
+      ],
+      [
+        "wet_P7_F0_Mix100_Bypass0",
+        2417,
+        2637
+      ]
+    ],
+    "native": [
+      [
+        "neutral_dry_bypass",
+        2048,
+        2048
+      ],
+      [
+        "wet_P7_F0_Mix100_Bypass0",
+        2048,
+        2392
+      ]
+    ]
+  },
+  "result": "Reference neutral peak is 2 frames (0.0416667 ms at 48kHz) later than prepared reported latency and dry/bypass peak. P7 wet peak is 218 frames after reference neutral (native:344); transformed impulse peaks do not define new processor latency.",
+  "reconciliation": "Unprepared metadata2225 has no explicit rate/block and zero renders; it is not a48k measurement or evidence of drift. Preparation reports2417; the2-frame neutral/dry difference is a processing-context observation, not an inferred protected implementation.",
+  "alignment_policy": "Keep original once-measured global neutral offsets reference2419/native2048 for feature comparisons. Agent072 separately uses reference2417/native2048 for bypass functional routing. No per-case delay/gain/polarity fit; do not substitute2637/2392 wet peaks.",
+  "source_links": {
+    "agent072-bypass-dry.json": "/source_sha256; /independent_calibrations; /method",
+    "agent066-mix-baseline.json": "/source_sha256; /impulse_timing; /neutral_delay_frames",
+    "reference-preflight.json": "/latency_limit; /metadata_sha256",
+    "baseline_report": "/calibrations/{reference,native}/*/{reported_latency_samples,impulse_peak_delay_samples_per_channel}"
+  },
+  "limits": "Existing static 48k/128 states only; no sample-rate law, switching, automation, hardware or listening acceptance inferred. Ledger remains1255=1012native+243reference; fresh matrices reuse reference, no new capture."
+}

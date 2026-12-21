@@ -17,8 +17,20 @@ export default async function checkVoxShift(page) {
     page.assert(await page.evaluate("document.querySelector('[aria-label=Preset]').textContent==='Neutral'"),'Wrap from last preset');
   });
   await page.check('Link, Bypass and mode buttons',async()=>{
-    await page.click('[aria-label="link"]');await page.click('[aria-label="bypass"]');await page.click('[aria-label="robot"]');
-    page.assert(await page.evaluate('state.values[3]===1&&state.values[7]===1&&state.values[4]===2'),'Toggle/radio binding');
+    await page.click('[aria-label="link"]');await page.click('[aria-label="bypass"]');
+    page.assert(await page.evaluate('state.values[3]===1&&state.values[7]===1'),'Toggle binding');
+    for(const [index,name] of ['robot','quantize','transpose','robot'].entries()){
+      const target=[2,1,0,2][index];await page.click(`[aria-label="${name}"]`);
+      page.assert(await page.evaluate(`state.values[4]===${target}&&document.querySelectorAll('[aria-pressed="true"]').length===1&&document.querySelector('[aria-label="${name}"]').getAttribute('aria-pressed')==='true'`),'Exclusive mode selection');
+    }
+  });
+  await page.check('One click opens the preset menu and every preset loads',async()=>{
+    for(let i=0;i<7;i++){
+      await page.click('[aria-label="Preset"]');
+      page.assert(await page.evaluate("!document.querySelector('#preset-menu').hidden&&document.querySelector('[aria-label=Preset]').getAttribute('aria-expanded')==='true'"),'Preset menu did not open');
+      await page.click(`#preset-menu button:nth-child(${i+1})`);
+      page.assert(await page.evaluate(`state.preset===${i}&&JSON.stringify(state.values)===JSON.stringify(plugin.programs[${i}].values)&&document.querySelector('#preset-menu').hidden`),'Preset did not load its complete control state');
+    }
   });
   await page.check('Dragging the native-sized dial changes pitch',async()=>{
     await page.select('#presets','0');await page.drag('[aria-label="pitch"]',{dy:-45});

@@ -59,7 +59,8 @@ class Tracker {
     int pos_=0,decimate_=0,clock_=0,decimation_=4;
     float a_=0,b_=0,c_=0,coef_=0.5f,sr_=44100;
     void analyse(){
-        const int hi=std::min(250,int(sr_/(decimation_*65))),lo=std::max(2,int(sr_/(decimation_*1000)));
+        // Include the 65 Hz threshold crossing and its parabolic neighbour.
+        const int hi=std::min(250,int(std::ceil(sr_/(decimation_*65)))+1),lo=std::max(2,int(sr_/(decimation_*1000)));
         float energy=0;
         for(int j=0;j<256;++j){float v=ring_[(pos_+j)%512];energy+=v*v;}
         if(energy<256*1.e-8f){voiced=false;return;}
@@ -242,7 +243,8 @@ class Engine {
         pitch_+=frameCoef_*(c.pitch-pitch_);
         formant_+=frameCoef_*((c.formant+(c.link?pitch_:0))-formant_);
         float shift=pitch_;
-        if(tracker_.voiced&&c.mode){float note=69+12*std::log2(tracker_.hz/440);shift+=(c.mode==1?std::round(note):72)-note;}
+        // Robot holds MIDI 60 (middle C), then applies the Pitch offset.
+        if(tracker_.voiced&&c.mode){float note=69+12*std::log2(tracker_.hz/440);shift+=(c.mode==1?std::round(note):60)-note;}
         float ratio=std::pow(2.f,bound(shift,-36,36)/12),fr=std::pow(2.f,bound(formant_,-24,24)/12);
         int radius=std::max(4,std::min(60,int((tracker_.voiced?tracker_.hz:180)*N/sr_*0.7f)));
         for(auto& s:ch_){

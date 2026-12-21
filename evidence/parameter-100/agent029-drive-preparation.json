@@ -1,0 +1,353 @@
+{
+  "schema": "voxshift-p100-agent029-drive-preparation-v1",
+  "status": "preparation_complete_awaiting_authorized_native_reference_capture",
+  "created_utc": "2026-12-21T14:10:05.469864+00:00",
+  "role": "Drive small-signal law, prospective supplement and diagnostic API",
+  "source_revision": {
+    "base_commit": "a6bdc5ffb18e923c7a9c212cb7f3092525f8e3b9",
+    "path": "plugins/VoxShift/src/VoiceEngine.h",
+    "sha256": "687d600afdebb6bca05bccfdc5db92226320a10b945b5d81f683451d7345dfed"
+  },
+  "adopted_core_protocol": {
+    "path": "evidence/parameter-100/protocol-v2.json",
+    "sha256": "95d86518bbdca850c1052a7377c7659c2483f7195097e2278c45fb65654fc956"
+  },
+  "derivation": {
+    "a": "Drive_percent/100, settled",
+    "g": "g(v)=v/(1+abs(v))",
+    "rational": "R_a(x)=[g((1+24a)*x+0.12a)-g(0.12a)]/(1+2a)",
+    "inner": "S_a(x)=(1-a)*x+a*R_a(x)",
+    "highpass": "H(z)=(1-z^-1)/(1-r*z^-1), r=exp(-2*pi*10/sample_rate)",
+    "final_wet": "y=(1-a)*x+a*H[S_a(x)]",
+    "small_signal": "G_a(f)=(1-a)+a*H(f)*[(1-a)+a*(1+24a)/((1+2a)*(1+0.12a)^2)]",
+    "unity_highpass_limit": "y=(1-a^2)*x+a^2*R_a(x)",
+    "steady_DC": "DC[y]=(1-a)*DC[x] after filter transient; generated shaper DC is removed at steady state",
+    "interpretation": "The two amount blends are source behavior, not an identified bug or vendor algorithm. Do not remove/tune a blend before actual reference evidence.",
+    "limits": "Real-arithmetic, infinitesimal-signal, settled-control prediction. Native float rounding, STFT response, finite-amplitude distortion, automation/filter memory and reference processing are not established by this derivation."
+  },
+  "predicted_source_at_220Hz_48k": [
+    {
+      "kind": "own_source_analytic_prediction_not_native_or_reference_measurement",
+      "drive_percent": 0.0,
+      "amount": 0.0,
+      "frequency_hz": 220.0,
+      "sample_rate": 48000.0,
+      "pre_gain": 1.0,
+      "bias": 0.0,
+      "compensation_denominator": 1.0,
+      "rational_slope_at_zero": 1.0,
+      "inner_saturate_slope_at_zero": 1.0,
+      "highpass_pole": 0.9986918594237979,
+      "highpass_complex": {
+        "real": 0.9985915783953854,
+        "imag": 0.04538738282372744
+      },
+      "total_gain_complex": {
+        "real": 1.0,
+        "imag": 0.0
+      },
+      "total_gain_linear": 1.0,
+      "total_gain_db": 0.0,
+      "total_gain_phase_degrees": 0.0,
+      "unity_highpass_limit_gain": 1.0,
+      "steady_dc_input_gain": 1.0,
+      "nonlinear_weight_when_highpass_is_unity": 0.0,
+      "positive_branch_peak_limit": 0.0,
+      "drive0_identity": true
+    },
+    {
+      "kind": "own_source_analytic_prediction_not_native_or_reference_measurement",
+      "drive_percent": 5.0,
+      "amount": 0.05,
+      "frequency_hz": 220.0,
+      "sample_rate": 48000.0,
+      "pre_gain": 2.2,
+      "bias": 0.006,
+      "compensation_denominator": 1.1,
+      "rational_slope_at_zero": 1.976214284867337,
+      "inner_saturate_slope_at_zero": 1.0488107142433667,
+      "highpass_pole": 0.9986918594237979,
+      "highpass_complex": {
+        "real": 0.9985915783953854,
+        "imag": 0.04538738282372744
+      },
+      "total_gain_complex": {
+        "real": 1.0023666773287137,
+        "imag": 0.0023801386698495343
+      },
+      "total_gain_linear": 1.0023695031669178,
+      "total_gain_db": 0.020556897794438287,
+      "total_gain_phase_degrees": 0.13604965849306752,
+      "unity_highpass_limit_gain": 1.0024405357121684,
+      "steady_dc_input_gain": 0.95,
+      "nonlinear_weight_when_highpass_is_unity": 0.0025000000000000005,
+      "positive_branch_peak_limit": 0.002727272727272727,
+      "drive0_identity": false
+    },
+    {
+      "kind": "own_source_analytic_prediction_not_native_or_reference_measurement",
+      "drive_percent": 10.0,
+      "amount": 0.1,
+      "frequency_hz": 220.0,
+      "sample_rate": 48000.0,
+      "pre_gain": 3.4000000000000004,
+      "bias": 0.012,
+      "compensation_denominator": 1.2,
+      "rational_slope_at_zero": 2.7665380389216105,
+      "inner_saturate_slope_at_zero": 1.176653803892161,
+      "highpass_pole": 0.9986918594237979,
+      "highpass_complex": {
+        "real": 0.9985915783953854,
+        "imag": 0.04538738282372744
+      },
+      "total_gain_complex": {
+        "real": 1.0174996579253608,
+        "imag": 0.0053405236648248625
+      },
+      "total_gain_linear": 1.017513673161811,
+      "total_gain_db": 0.15080507811864607,
+      "total_gain_phase_degrees": 0.3007240879044509,
+      "unity_highpass_limit_gain": 1.0176653803892162,
+      "steady_dc_input_gain": 0.9,
+      "nonlinear_weight_when_highpass_is_unity": 0.010000000000000002,
+      "positive_branch_peak_limit": 0.003529411764705882,
+      "drive0_identity": false
+    },
+    {
+      "kind": "own_source_analytic_prediction_not_native_or_reference_measurement",
+      "drive_percent": 25.0,
+      "amount": 0.25,
+      "frequency_hz": 220.0,
+      "sample_rate": 48000.0,
+      "pre_gain": 7.0,
+      "bias": 0.03,
+      "compensation_denominator": 1.5,
+      "rational_slope_at_zero": 4.3987809092908545,
+      "inner_saturate_slope_at_zero": 1.8496952273227136,
+      "highpass_pole": 0.9986918594237979,
+      "highpass_complex": {
+        "real": 0.9985915783953854,
+        "imag": 0.04538738282372744
+      },
+      "total_gain_complex": {
+        "real": 1.2117725191506499,
+        "imag": 0.020988206347429386
+      },
+      "total_gain_linear": 1.2119542660407587,
+      "total_gain_db": 1.6697246345445749,
+      "total_gain_phase_degrees": 0.9922781676221446,
+      "unity_highpass_limit_gain": 1.2124238068306785,
+      "steady_dc_input_gain": 0.75,
+      "nonlinear_weight_when_highpass_is_unity": 0.0625,
+      "positive_branch_peak_limit": 0.004285714285714286,
+      "drive0_identity": false
+    },
+    {
+      "kind": "own_source_analytic_prediction_not_native_or_reference_measurement",
+      "drive_percent": 50.0,
+      "amount": 0.5,
+      "frequency_hz": 220.0,
+      "sample_rate": 48000.0,
+      "pre_gain": 13.0,
+      "bias": 0.06,
+      "compensation_denominator": 2.0,
+      "rational_slope_at_zero": 5.784976860092558,
+      "inner_saturate_slope_at_zero": 3.392488430046279,
+      "highpass_pole": 0.9986918594237979,
+      "highpass_complex": {
+        "real": 0.9985915783953854,
+        "imag": 0.04538738282372744
+      },
+      "total_gain_complex": {
+        "real": 2.1938551880239983,
+        "imag": 0.07698808554978828
+      },
+      "total_gain_linear": 2.195205628485959,
+      "total_gain_db": 6.829504151098566,
+      "total_gain_phase_degrees": 2.0098331904188464,
+      "unity_highpass_limit_gain": 2.19624421502314,
+      "steady_dc_input_gain": 0.5,
+      "nonlinear_weight_when_highpass_is_unity": 0.25,
+      "positive_branch_peak_limit": 0.004615384615384615,
+      "drive0_identity": false
+    },
+    {
+      "kind": "own_source_analytic_prediction_not_native_or_reference_measurement",
+      "drive_percent": 75.0,
+      "amount": 0.75,
+      "frequency_hz": 220.0,
+      "sample_rate": 48000.0,
+      "pre_gain": 19.0,
+      "bias": 0.09,
+      "compensation_denominator": 2.5,
+      "rational_slope_at_zero": 6.396767948825856,
+      "inner_saturate_slope_at_zero": 5.047575961619392,
+      "highpass_pole": 0.9986918594237979,
+      "highpass_complex": {
+        "real": 0.9985915783953854,
+        "imag": 0.04538738282372744
+      },
+      "total_gain_complex": {
+        "real": 4.030350134938086,
+        "imag": 0.1718221968763976
+      },
+      "total_gain_linear": 4.03401104082957,
+      "total_gain_db": 12.114741650290492,
+      "total_gain_phase_degrees": 2.441159863087757,
+      "unity_highpass_limit_gain": 4.035681971214544,
+      "steady_dc_input_gain": 0.25,
+      "nonlinear_weight_when_highpass_is_unity": 0.5625,
+      "positive_branch_peak_limit": 0.004736842105263157,
+      "drive0_identity": false
+    },
+    {
+      "kind": "own_source_analytic_prediction_not_native_or_reference_measurement",
+      "drive_percent": 100.0,
+      "amount": 1.0,
+      "frequency_hz": 220.0,
+      "sample_rate": 48000.0,
+      "pre_gain": 25.0,
+      "bias": 0.12,
+      "compensation_denominator": 3.0,
+      "rational_slope_at_zero": 6.6432823129251695,
+      "inner_saturate_slope_at_zero": 6.6432823129251695,
+      "highpass_pole": 0.9986918594237979,
+      "highpass_complex": {
+        "real": 0.9985915783953854,
+        "imag": 0.04538738282372744
+      },
+      "total_gain_complex": {
+        "real": 6.633925770590092,
+        "imag": 0.30152119754283213
+      },
+      "total_gain_linear": 6.640774515240448,
+      "total_gain_db": 16.44437468398381,
+      "total_gain_phase_degrees": 2.60238221293787,
+      "unity_highpass_limit_gain": 6.6432823129251695,
+      "steady_dc_input_gain": 0.0,
+      "nonlinear_weight_when_highpass_is_unity": 1.0,
+      "positive_branch_peak_limit": 0.0048,
+      "drive0_identity": false
+    }
+  ],
+  "supplement": {
+    "profile_id": "P100-SS220-v1",
+    "sample_rate": 48000,
+    "f0_hz": 220.0,
+    "body_seconds": 4,
+    "preroll_frames": 12000,
+    "tail_frames": 48000,
+    "frames": 252000,
+    "channels": 2,
+    "dtype": "float32",
+    "plateau_seconds": 1,
+    "transition_seconds": 0.005,
+    "plateau_peak_dbfs": [
+      -72,
+      -60,
+      -48,
+      -36
+    ],
+    "source_time_windows": [
+      [
+        40800,
+        60000
+      ],
+      [
+        88800,
+        108000
+      ],
+      [
+        136800,
+        156000
+      ],
+      [
+        184800,
+        204000
+      ]
+    ],
+    "plateau_input_peaks_linear": [
+      0.00025118864315095795,
+      0.001,
+      0.003981071705534973,
+      0.015848931924611134
+    ],
+    "plateau_input_rms_linear": [
+      0.0001776171929290902,
+      0.0007071067811865475,
+      0.002815042799373674,
+      0.011206887238456493
+    ],
+    "cycles_per_analysis_window": 88,
+    "drive_percent": [
+      0,
+      5,
+      10,
+      25,
+      50,
+      75,
+      100
+    ],
+    "normalization": "Input design levels only; no output normalization or gain/delay fitting",
+    "level_history": "Ascending level ladder; fresh instance per Drive, not per plateau"
+  },
+  "supplement_prospective_root_approval": true,
+  "supplement_reference_drive_values": [
+    0.0,
+    0.5,
+    1.0,
+    2.5,
+    5.0,
+    7.5,
+    10.0
+  ],
+  "supplement_physical_outputs_planned": 14,
+  "supplement_retained_outputs_bytes_f32_only": 28224000,
+  "supplement_does_not_change_core_case_count": true,
+  "API": {
+    "module": "comparison/parameter100_drive.py",
+    "source_small_signal": "Own-source analytic prediction, detached finite JSON, not a render",
+    "supplement_fixture": "Only approved synthetic SS220 input, float32(252000,2), no files/hosting",
+    "measure_supplement": "Measures supplied retained SS220 output with shared primitives and one externally measured neutral delay",
+    "interpret_core_d220": "Consumes existing core D220 feature records without audio reread or metric recomputation",
+    "ownership": "Caller retains audio/files/processes. API never loads a plugin, normalizes output or mutates its input."
+  },
+  "verification": {
+    "current_tests_passed": 8,
+    "current_log": {
+      "path": "evidence/parameter-100/agent029-tests.log",
+      "sha256": "a82ef0a2b3fe03080d6dbab99ee07a26d504e89a14970ed73a02fd0b7fcb8aab"
+    },
+    "initial_7test_log_sha256": "516c50b180607ce46bbba17440f9969c0ed80840a368b4b6f9a3ac0d02e147e1",
+    "test_scope": "Known synthetic linear/polynomial signals, DC and harmonic identities, gain/channel ownership, fixed-level/frame contract, quiet-output inconclusive behavior, explicit delay and malformed input. Current extra test verifies consumption of existing core feature schema.",
+    "DSP_Lab": {
+      "package": "freqheads-dsp-lab",
+      "version": "1.2.0.dev0",
+      "source_commit": "63643e8aa908042e96864ad5cbc1815e4a34211c"
+    }
+  },
+  "current_source_files": [
+    {
+      "path": "comparison/parameter100_drive.py",
+      "sha256": "74c84aabcd001a7e2165224b13382bcc5a673ce3f2be085f3b27704975309e85"
+    },
+    {
+      "path": "tests/test_parameter100_drive.py",
+      "sha256": "669d40a369d9ef02456277cf7468c4a3f101c9773fa9a55dd398585478822aff"
+    },
+    {
+      "path": "evidence/parameter-100/agent029-small-signal-plan.md",
+      "sha256": "a9eb6f10fbc80eae2984e590f14a24a2065ea1c7c28eebcb9533a7ab5afc1142"
+    }
+  ],
+  "performed": {
+    "native_or_reference_plugins_hosted": 0,
+    "native_or_reference_audio_renders": 0,
+    "vendor_binary_or_protected_implementation_inspection": 0,
+    "private_or_heldout_input_access": 0,
+    "source_DSP_changes": 0,
+    "runtime_package_changes": 0,
+    "installs_commits_pushes": 0
+  },
+  "next_step": "Use the approved shared capture framework after root authorization, retain all14 outputs, then compare measured native/reference gains without hiding absolute levels or weak-harmonic limits."
+}

@@ -1,0 +1,11 @@
+--- C010-r2/Parameter100Engine.h
++++ C010-r4-uncompensated/Parameter100Engine.h
+@@ -127,7 +127,7 @@
+         // T/F is an immutable localized source window, never extended to
+         // cover a synthesis gap. The fixed F/P gain preserves DC pulse area:
+         // (F/P)*(T/F)/(T/P)=1. It does not equalize instantaneous weights or RMS.
+-        const double support=anchor->period/F,pulseGain=F/P;
++        const double support=anchor->period/F,pulseGain=1.0;
+         if(!std::isfinite(support)||support<=0||support>S_+1.e-9||
+            !std::isfinite(pulseGain)||pulseGain<=0){
+             ++observation_.supportBoundFailures[ch];return;

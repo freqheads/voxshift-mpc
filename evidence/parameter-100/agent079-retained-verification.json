@@ -1,0 +1,239 @@
+{
+  "schema": "voxshift-p100-native-meter-retained-verification-v1",
+  "method": {
+    "path": "/private/tmp/voxshift-parameter-100/evidence/parameter-100/agent079_verify_retained.py",
+    "sha256": "705736ddd0c42e41fa460ac16768681a1451f94c502b5b4ee90dce05bae260b3"
+  },
+  "retained_report": {
+    "path": "/private/tmp/voxshift-p100-runs/agent079-meters-001/continuation-report.json",
+    "sha256": "026e66362ff776a771e85a8cac710dc950c9d06fa0129b43d47ea551e6993090"
+  },
+  "original_failed_report": {
+    "path": "/private/tmp/voxshift-p100-runs/agent079-meters-001/report.json",
+    "sha256": "54167f4e0e09542ce25ee63779db38d76436f529d0f78a207631c021bd27cd2e"
+  },
+  "source_reset_diagnostic": {
+    "interpretation": "Existing loaded helper selects program zero before processing. Framework setProgram stores stateLoadPending=true; first internalProcess exchanges this flag and calls reset. Native VoxShift reset publishes an immediate zero meter pair, followed by the process counter every1600 samples at48k. This explains observed158 totals as one reset pair+157 periodic pairs; original157-total screen remains failed.",
+    "framework": {
+      "path": "/private/tmp/voxshift-parameter-100/framework/mpc_plugin.h",
+      "sha256": "66855a26332c98e69d9e340c9f2a5d95cb2e5a394c3f034e8aae80f0795de782"
+    },
+    "framework_lines": [
+      556,
+      587,
+      588,
+      822,
+      830,
+      831
+    ],
+    "plugin": {
+      "path": "/private/tmp/voxshift-p100-models/C011-tracker/project/src/VoxShift.cpp",
+      "sha256": "158f1a3b104015ebe899172797d2fa5c63932ab788e75181f4a1d7bf1e22cfb5"
+    },
+    "plugin_lines": [
+      10,
+      13,
+      50,
+      89
+    ],
+    "not_a_new_acceptance_gate": true
+  },
+  "cases": [
+    {
+      "id": "left-only",
+      "output": {
+        "path": "/private/tmp/voxshift-p100-runs/agent079-meters-001/left-only-output.wav",
+        "sha256": "9ebe80d7f426e834e215fad0cedd3899a13fb982509ffac6be3d99a199e99829"
+      },
+      "frames": 252000,
+      "finite": true,
+      "whole_output_peaks": [
+        0.5000000596046448,
+        0.0
+      ],
+      "only_meter_indices_notified": true,
+      "notifications": [
+        {
+          "parameter": 8,
+          "all_notifications": 158,
+          "first_notification": {
+            "parameter": 8,
+            "normalized": 0.0,
+            "consumed_frames_interval": [
+              1,
+              128
+            ]
+          },
+          "subsequent_notifications": 157,
+          "source_1600_frame_grid_wholly_consistent_with_host_intervals": true,
+          "original_157_total_count_screen_pass": false
+        },
+        {
+          "parameter": 9,
+          "all_notifications": 158,
+          "first_notification": {
+            "parameter": 9,
+            "normalized": 0.0,
+            "consumed_frames_interval": [
+              1,
+              128
+            ]
+          },
+          "subsequent_notifications": 157,
+          "source_1600_frame_grid_wholly_consistent_with_host_intervals": true,
+          "original_157_total_count_screen_pass": false
+        }
+      ]
+    },
+    {
+      "id": "right-only",
+      "output": {
+        "path": "/private/tmp/voxshift-p100-runs/agent079-meters-001/right-only-output.wav",
+        "sha256": "969044d1d79e8d603e3c517ee492eb0498d284748c3b43ae67f6b53aad633703"
+      },
+      "frames": 252000,
+      "finite": true,
+      "whole_output_peaks": [
+        0.0,
+        0.5000000596046448
+      ],
+      "only_meter_indices_notified": true,
+      "notifications": [
+        {
+          "parameter": 8,
+          "all_notifications": 158,
+          "first_notification": {
+            "parameter": 8,
+            "normalized": 0.0,
+            "consumed_frames_interval": [
+              1,
+              128
+            ]
+          },
+          "subsequent_notifications": 157,
+          "source_1600_frame_grid_wholly_consistent_with_host_intervals": true,
+          "original_157_total_count_screen_pass": false
+        },
+        {
+          "parameter": 9,
+          "all_notifications": 158,
+          "first_notification": {
+            "parameter": 9,
+            "normalized": 0.0,
+            "consumed_frames_interval": [
+              1,
+              128
+            ]
+          },
+          "subsequent_notifications": 157,
+          "source_1600_frame_grid_wholly_consistent_with_host_intervals": true,
+          "original_157_total_count_screen_pass": false
+        }
+      ]
+    },
+    {
+      "id": "asymmetric",
+      "output": {
+        "path": "/private/tmp/voxshift-p100-runs/agent079-meters-001/asymmetric-output.wav",
+        "sha256": "256632b2d711f6eacec8deda9a60fe12f49b067a91438e82ab475d430045eb37"
+      },
+      "frames": 252000,
+      "finite": true,
+      "whole_output_peaks": [
+        0.5000000596046448,
+        0.1250000149011612
+      ],
+      "only_meter_indices_notified": true,
+      "notifications": [
+        {
+          "parameter": 8,
+          "all_notifications": 158,
+          "first_notification": {
+            "parameter": 8,
+            "normalized": 0.0,
+            "consumed_frames_interval": [
+              1,
+              128
+            ]
+          },
+          "subsequent_notifications": 157,
+          "source_1600_frame_grid_wholly_consistent_with_host_intervals": true,
+          "original_157_total_count_screen_pass": false
+        },
+        {
+          "parameter": 9,
+          "all_notifications": 158,
+          "first_notification": {
+            "parameter": 9,
+            "normalized": 0.0,
+            "consumed_frames_interval": [
+              1,
+              128
+            ]
+          },
+          "subsequent_notifications": 157,
+          "source_1600_frame_grid_wholly_consistent_with_host_intervals": true,
+          "original_157_total_count_screen_pass": false
+        }
+      ]
+    },
+    {
+      "id": "asymmetric-meter-writes",
+      "output": {
+        "path": "/private/tmp/voxshift-p100-runs/agent079-meters-001/asymmetric-meter-writes-output.wav",
+        "sha256": "256632b2d711f6eacec8deda9a60fe12f49b067a91438e82ab475d430045eb37"
+      },
+      "frames": 252000,
+      "finite": true,
+      "whole_output_peaks": [
+        0.5000000596046448,
+        0.1250000149011612
+      ],
+      "only_meter_indices_notified": true,
+      "notifications": [
+        {
+          "parameter": 8,
+          "all_notifications": 158,
+          "first_notification": {
+            "parameter": 8,
+            "normalized": 0.0,
+            "consumed_frames_interval": [
+              1,
+              128
+            ]
+          },
+          "subsequent_notifications": 157,
+          "source_1600_frame_grid_wholly_consistent_with_host_intervals": true,
+          "original_157_total_count_screen_pass": false
+        },
+        {
+          "parameter": 9,
+          "all_notifications": 158,
+          "first_notification": {
+            "parameter": 9,
+            "normalized": 0.0,
+            "consumed_frames_interval": [
+              1,
+              128
+            ]
+          },
+          "subsequent_notifications": 157,
+          "source_1600_frame_grid_wholly_consistent_with_host_intervals": true,
+          "original_157_total_count_screen_pass": false
+        }
+      ]
+    }
+  ],
+  "native_channel_binding_pass": false,
+  "asymmetric_audio_sample_identical": true,
+  "native_metadata_state_evidence_cases": [
+    "right-only",
+    "asymmetric",
+    "asymmetric-meter-writes"
+  ],
+  "first_case_lost_snapshots_not_reconstructed": true,
+  "plugin_host_loads_in_verification": 0,
+  "no_retry": true,
+  "all_four_full_outputs_retained": true,
+  "screening_verdict": "Original exact count screen failed in all4 cases. Other scalar meter screens pass where evidence exists. First-case native metadata/state/final-readback snapshots unavailable."
+}

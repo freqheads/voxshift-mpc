@@ -1,0 +1,114 @@
+{
+  "accepted_estimate_hz": [
+    60,
+    1100
+  ],
+  "target_fixture_hz": [
+    65,
+    1000
+  ],
+  "target_range_is_detection_claim": false,
+  "rates": [
+    {
+      "rate_hz": 8000,
+      "delay_samples": 2048,
+      "minimum_period_samples": 7.2727272727272725,
+      "maximum_period_samples": 133.33333333333334,
+      "minimum_half_support_samples": 3.6363636363636362,
+      "maximum_half_support_samples": 266.6666666666667,
+      "maximum_anchor_age_samples": 134.33333333333334,
+      "maximum_synthesis_gap_samples": 267.6666666666667,
+      "maximum_absolute_source_excursion_samples": 267.6666666666667,
+      "causal_scheduling_margin_samples": 1776.3333333333333,
+      "required_history_samples": 2321,
+      "persistent_generation_grain_capacity_bound": 641,
+      "conservative_anchor_horizon_epoch_count": 23,
+      "fallback_extra_delay_samples": 0
+    },
+    {
+      "rate_hz": 44100,
+      "delay_samples": 2048,
+      "minimum_period_samples": 40.09090909090909,
+      "maximum_period_samples": 735.0,
+      "minimum_half_support_samples": 20.045454545454547,
+      "maximum_half_support_samples": 1470.0,
+      "maximum_anchor_age_samples": 736.0,
+      "maximum_synthesis_gap_samples": 1471.0,
+      "maximum_absolute_source_excursion_samples": 1471.0,
+      "causal_scheduling_margin_samples": 573.0,
+      "required_history_samples": 3524,
+      "persistent_generation_grain_capacity_bound": 180,
+      "conservative_anchor_horizon_epoch_count": 23,
+      "fallback_extra_delay_samples": 0
+    },
+    {
+      "rate_hz": 48000,
+      "delay_samples": 2048,
+      "minimum_period_samples": 43.63636363636363,
+      "maximum_period_samples": 800.0,
+      "minimum_half_support_samples": 21.818181818181817,
+      "maximum_half_support_samples": 1600.0,
+      "maximum_anchor_age_samples": 801.0,
+      "maximum_synthesis_gap_samples": 1601.0,
+      "maximum_absolute_source_excursion_samples": 1601.0,
+      "causal_scheduling_margin_samples": 443.0,
+      "required_history_samples": 3654,
+      "persistent_generation_grain_capacity_bound": 172,
+      "conservative_anchor_horizon_epoch_count": 23,
+      "fallback_extra_delay_samples": 0
+    },
+    {
+      "rate_hz": 96000,
+      "delay_samples": 4096,
+      "minimum_period_samples": 87.27272727272727,
+      "maximum_period_samples": 1600.0,
+      "minimum_half_support_samples": 43.63636363636363,
+      "maximum_half_support_samples": 3200.0,
+      "maximum_anchor_age_samples": 1601.0,
+      "maximum_synthesis_gap_samples": 3201.0,
+      "maximum_absolute_source_excursion_samples": 3201.0,
+      "causal_scheduling_margin_samples": 891.0,
+      "required_history_samples": 7302,
+      "persistent_generation_grain_capacity_bound": 172,
+      "conservative_anchor_horizon_epoch_count": 23,
+      "fallback_extra_delay_samples": 2048
+    },
+    {
+      "rate_hz": 192000,
+      "delay_samples": 8192,
+      "minimum_period_samples": 174.54545454545453,
+      "maximum_period_samples": 3200.0,
+      "minimum_half_support_samples": 87.27272727272727,
+      "maximum_half_support_samples": 6400.0,
+      "maximum_anchor_age_samples": 3201.0,
+      "maximum_synthesis_gap_samples": 6401.0,
+      "maximum_absolute_source_excursion_samples": 6401.0,
+      "causal_scheduling_margin_samples": 1787.0,
+      "required_history_samples": 14598,
+      "persistent_generation_grain_capacity_bound": 172,
+      "conservative_anchor_horizon_epoch_count": 23,
+      "fallback_extra_delay_samples": 6144
+    }
+  ],
+  "continuous_rate_domain_hz": [
+    8000,
+    192000
+  ],
+  "all_real_rates_proof": {
+    "delay": "For r<=48000, D=2048 and D-r/30-5>=443; for r>=48000, D>=(2048/48000)r gives D-r/30-5>=(7/750)r-5>=443.",
+    "history": "ceil(D+r/30+5)+1 is nondecreasing; at 192000 it is 14598<=32768.",
+    "grains": "For r<=48000, ceil((2049+r/30)*2200/r)+4 is largest at 8000: 641. For r>=48000, D<=2048r/48000+1 gives <=172.",
+    "epochs": "Clocks advance <1 cycle/tick. A synthesis center is in the current tick; at most one newer analysis epoch can follow it. The immediately preceding epoch is retained (capacity 512>=2). Seed inserts its epoch before its grain.",
+    "anchor_age": "Minimum accepted analysis increment 60/r bounds the preceding-epoch age by r/60+1 despite changing estimates.",
+    "source_read": "q-t=-age+(F-1)u; abs((F-1)u)<=Tmax, so abs(q-t)<=2*Tmax+1. Four-sample guard bounds floor(q)-1..floor(q)+2.",
+    "numerical_tolerance": "Original +/-1e-8 P/F comparisons retained. Explicit support guard still caps S at 2*r/60+1e-9; sub-sample tolerance is covered by the four-sample guard and four-entry queue padding."
+  },
+  "integer_rate_crosscheck_count": 184001,
+  "minimum_causal_margin_samples": 443.0,
+  "maximum_required_history_samples": 14598,
+  "maximum_persistent_generation_grains": 641,
+  "mathematical_stencil_corner_checks": 2625,
+  "minimum_newest_stencil_margin": 1246,
+  "minimum_oldest_stencil_margin": 18173,
+  "generation_toggle_limit": "Persistent-generation bound only. Arbitrarily rapid forced reacquisition seeds can exceed 1024 retained grains; capacity failures remain counted and no such workload is qualified."
+}

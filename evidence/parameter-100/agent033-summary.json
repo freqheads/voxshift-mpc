@@ -1,0 +1,1219 @@
+{
+  "schema": "voxshift-p100-agent033-drive-bias-candidate-v1",
+  "status": "compiled_source_candidate_awaiting_coordinator_capture_authorization",
+  "definition": {
+    "candidate_id": "C033",
+    "algorithm": "frozen-baseline-rational-drive-negative-bias",
+    "parent": "P100 frozen original STFT baseline, not C006/C007 or current production source",
+    "source_law": "bias=-0.12*a; g=1+24*a; c=1+2*a; S=(1-a)*x+a*((g*x+b)/(1+abs(g*x+b))-b/(1+abs(b)))/c",
+    "exact_real_law_identity": "S_minus(x,a)=-S_plus(-x,a)",
+    "unchanged": [
+      "pre-gain",
+      "compensation",
+      "inner and outer Drive blends",
+      "10 Hz DC blocker",
+      "control smoothing",
+      "STFT engine",
+      "eleven-parameter ABI",
+      "presets",
+      "meter/state code"
+    ],
+    "neutral_or_gain_correction": null,
+    "magnitude_or_compression_correction_claim": false,
+    "latency_samples": 2048,
+    "tail_samples": 2048,
+    "acceptance": "Source-law correctness and complete isolated native build only; no reference-fidelity or listening verdict"
+  },
+  "build_report": {
+    "path": "/private/tmp/voxshift-parameter-100/evidence/parameter-100/agent033-build.json",
+    "sha256": "cdfb96815aae2019b6826f50019cb0d86ea7d294cb880620962eee675e175785"
+  },
+  "analytic_calibration": {
+    "path": "/private/tmp/voxshift-parameter-100/evidence/parameter-100/agent033-source-calibration.json",
+    "sha256": "5da3252b99bcf7a7e02e8a05f9c17eb479c671e5861db8848b500dc6706351bc"
+  },
+  "source_tests": {
+    "path": "/private/tmp/voxshift-parameter-100/evidence/parameter-100/agent033_calibration.py",
+    "sha256": "5d3f0b1e0b220d5ee6f43ea2a9ede53b5e25871dfec35fe46277ee50031cf6c0"
+  },
+  "test_log": {
+    "path": "/private/tmp/voxshift-parameter-100/evidence/parameter-100/agent033-tests.log",
+    "sha256": "01784c86b6ce5c3ff3b1e43f1cf984ce5d2d7db35acf0a37e687c309c4778833"
+  },
+  "tests_passed": 8,
+  "binary": {
+    "path": "/private/tmp/voxshift-p100-c033-project/build/native/voxshift.dylib",
+    "sha256": "43c768cec8877c506e0ca7e337810ac322cf9dc0b4a3fe1aa0e0ef919d35882d"
+  },
+  "model_provenance": {
+    "path": "/private/tmp/voxshift-p100-c033-project/model-provenance.json",
+    "sha256": "53009d00d26c9f01ffe9dd63c27a450c3b58d913aee9d953ee5f81d5d098364d"
+  },
+  "candidate_source_files": [
+    {
+      "path": "/private/tmp/voxshift-p100-c033-project/src/VoiceEngine.h",
+      "sha256": "ceaf7275ae2004a8aed45a1dec88d9be171867528c93f622cd20c82cb5fbfb17"
+    },
+    {
+      "path": "/private/tmp/voxshift-p100-c033-project/src/VoxShift.cpp",
+      "sha256": "158f1a3b104015ebe899172797d2fa5c63932ab788e75181f4a1d7bf1e22cfb5"
+    }
+  ],
+  "baseline_report": {
+    "path": "/private/tmp/voxshift-p100-runs/baseline-001/report.json",
+    "sha256": "b22d94c7125c40e5c29a0c27cddacdbd9d55210e678f2d77b77b76c08b5ab4e3"
+  },
+  "baseline_completed_audio_outputs": 338,
+  "baseline_analysis": {
+    "path": "/private/tmp/voxshift-parameter-100/evidence/parameter-100/agent031-drive-baseline.json",
+    "sha256": "06f3b410f33837733679c831a2cbf1a3b2ebc6b4ca065f54d994edd5cf269934"
+  },
+  "all_source_law_check_symmetry_error_zero": true,
+  "all_source_law_zero_input_outputs_zero": true,
+  "periodic_sine_even_reversal_max_complex_error": 8.323741750563654e-17,
+  "periodic_sine_odd_preservation_max_complex_error": 2.250130944603393e-16,
+  "retained_measured_baseline_D220": {
+    "kind": "unchanged_prior_baseline_measurements_not_C033_capture",
+    "input_peak_dbfs_order": [
+      -30,
+      -18,
+      -6
+    ],
+    "slope_interval_order_dbfs": [
+      [
+        -30,
+        -18
+      ],
+      [
+        -18,
+        -6
+      ],
+      [
+        -30,
+        -6
+      ]
+    ],
+    "rows": [
+      {
+        "drive_percent": 0.0,
+        "reference_h1_gain_db": [
+          -2.7077166787085645,
+          -2.7061904914423387,
+          -2.7420916914934725
+        ],
+        "native_h1_gain_db": [
+          6.664060379080183e-07,
+          6.257680098542551e-07,
+          6.607042184469947e-07
+        ],
+        "rms_level_delta_db_left": [
+          2.70766956230713,
+          2.705170553993601,
+          2.73332125536309
+        ],
+        "reference_h2_dbc": [
+          -48.20565467484488,
+          -36.35910018736355,
+          -27.116532253298047
+        ],
+        "native_h2_dbc": [
+          -164.46691481709382,
+          -163.4141805690038,
+          -164.3876637895698
+        ],
+        "reference_h3_dbc": [
+          -106.74525524037163,
+          -83.9571541500794,
+          -42.009984978753394
+        ],
+        "native_h3_dbc": [
+          -169.3042046946548,
+          -171.2261931022535,
+          -171.2205448437201
+        ],
+        "reference_h1_slopes": [
+          1.0001271822721856,
+          0.9970082333290722,
+          0.9985677078006289
+        ],
+        "native_h1_slopes": [
+          0.9999999966134977,
+          1.0000000029113507,
+          0.9999999997624242
+        ],
+        "union_h2_h8_counts": [
+          0,
+          1,
+          1
+        ],
+        "prominent_absolute_level_rms_delta_db": [
+          null,
+          124.34888926442991,
+          134.52903918407407
+        ],
+        "phase": [
+          [
+            {
+              "harmonic": 2,
+              "raw_delta_degrees": 15.631876664456286,
+              "jointly_prominent": false,
+              "qualified_descriptive_delta_degrees": null,
+              "status": "inconclusive_weak_or_zero_component"
+            },
+            {
+              "harmonic": 3,
+              "raw_delta_degrees": 0.41153262777049804,
+              "jointly_prominent": false,
+              "qualified_descriptive_delta_degrees": null,
+              "status": "inconclusive_weak_or_zero_component"
+            }
+          ],
+          [
+            {
+              "harmonic": 2,
+              "raw_delta_degrees": 70.72659907894342,
+              "jointly_prominent": false,
+              "qualified_descriptive_delta_degrees": null,
+              "status": "inconclusive_weak_or_zero_component"
+            },
+            {
+              "harmonic": 3,
+              "raw_delta_degrees": 9.288395540353406,
+              "jointly_prominent": false,
+              "qualified_descriptive_delta_degrees": null,
+              "status": "inconclusive_weak_or_zero_component"
+            }
+          ],
+          [
+            {
+              "harmonic": 2,
+              "raw_delta_degrees": 50.209221006538826,
+              "jointly_prominent": false,
+              "qualified_descriptive_delta_degrees": null,
+              "status": "inconclusive_weak_or_zero_component"
+            },
+            {
+              "harmonic": 3,
+              "raw_delta_degrees": -174.29204023912723,
+              "jointly_prominent": false,
+              "qualified_descriptive_delta_degrees": null,
+              "status": "inconclusive_weak_or_zero_component"
+            }
+          ]
+        ],
+        "reference_even_minus_odd_db": [
+          58.51668314211791,
+          47.59787328696604,
+          14.788770425260529
+        ],
+        "native_even_minus_odd_db": [
+          -3.0561873589559707,
+          -1.8625146982294751,
+          -4.40187842612478
+        ]
+      },
+      {
+        "drive_percent": 5.0,
+        "reference_h1_gain_db": [
+          -1.8076577435401866,
+          -1.8053843394208897,
+          -1.9703263500502555
+        ],
+        "native_h1_gain_db": [
+          0.018640154805986242,
+          0.012883799835577747,
+          0.00038905116100806936
+        ],
+        "rms_level_delta_db_left": [
+          1.8262192280373113,
+          1.8167631297654867,
+          1.9597259872896104
+        ],
+        "reference_h2_dbc": [
+          -46.76980907943438,
+          -34.65338304464873,
+          -26.388553560705517
+        ],
+        "native_h2_dbc": [
+          -92.96651601798729,
+          -95.66907875859702,
+          -103.49649713240099
+        ],
+        "reference_h3_dbc": [
+          -105.43961379031167,
+          -80.53133409848834,
+          -37.155249913615634
+        ],
+        "native_h3_dbc": [
+          -85.6313710808594,
+          -75.77855196958507,
+          -70.57116883567315
+        ],
+        "reference_h1_slopes": [
+          1.0001894503432747,
+          0.9862548324475529,
+          0.9932221413954138
+        ],
+        "native_h1_slopes": [
+          0.9995203037524659,
+          0.9989587709437858,
+          0.9992395373481259
+        ],
+        "union_h2_h8_counts": [
+          0,
+          1,
+          2
+        ],
+        "prominent_absolute_level_rms_delta_db": [
+          null,
+          59.19742757469183,
+          57.59515553243539
+        ],
+        "phase": [
+          [
+            {
+              "harmonic": 2,
+              "raw_delta_degrees": -178.56041258483043,
+              "jointly_prominent": false,
+              "qualified_descriptive_delta_degrees": null,
+              "status": "inconclusive_weak_or_zero_component"
+            },
+            {
+              "harmonic": 3,
+              "raw_delta_degrees": -175.87176620024547,
+              "jointly_prominent": false,
+              "qualified_descriptive_delta_degrees": null,
+              "status": "inconclusive_weak_or_zero_component"
+            }
+          ],
+          [
+            {
+              "harmonic": 2,
+              "raw_delta_degrees": -178.58119815433156,
+              "jointly_prominent": false,
+              "qualified_descriptive_delta_degrees": null,
+              "status": "inconclusive_weak_or_zero_component"
+            },
+            {
+              "harmonic": 3,
+              "raw_delta_degrees": -178.96787355718652,
+              "jointly_prominent": false,
+              "qualified_descriptive_delta_degrees": null,
+              "status": "inconclusive_weak_or_zero_component"
+            }
+          ],
+          [
+            {
+              "harmonic": 2,
+              "raw_delta_degrees": 175.49910960135935,
+              "jointly_prominent": false,
+              "qualified_descriptive_delta_degrees": null,
+              "status": "inconclusive_weak_or_zero_component"
+            },
+            {
+              "harmonic": 3,
+              "raw_delta_degrees": 0.43339692406317454,
+              "jointly_prominent": false,
+              "qualified_descriptive_delta_degrees": null,
+              "status": "inconclusive_weak_or_zero_component"
+            }
+          ]
+        ],
+        "reference_even_minus_odd_db": [
+          58.6658092433645,
+          45.87793796652689,
+          10.75560369230644
+        ],
+        "native_even_minus_odd_db": [
+          -7.185846184877195,
+          -19.64219008195464,
+          -32.24596132036294
+        ]
+      },
+      {
+        "drive_percent": 10.0,
+        "reference_h1_gain_db": [
+          -1.0074446725562396,
+          -1.0044504446154683,
+          -1.3640186671491223
+        ],
+        "native_h1_gain_db": [
+          0.13602629587767012,
+          0.09244568730214553,
+          0.0144291059711259
+        ],
+        "rms_level_delta_db_left": [
+          1.143341300536056,
+          1.0947400552425948,
+          1.3655739837642769
+        ],
+        "reference_h2_dbc": [
+          -44.99502975534964,
+          -33.06817784694542,
+          -26.238107814516173
+        ],
+        "native_h2_dbc": [
+          -72.56092098435064,
+          -76.40612589800482,
+          -86.44955362423208
+        ],
+        "reference_h3_dbc": [
+          -101.12441975125711,
+          -79.3080380420948,
+          -32.919730980915865
+        ],
+        "native_h3_dbc": [
+          -67.48523462167535,
+          -58.512135152978345,
+          -55.33335146154652
+        ],
+        "reference_h1_slopes": [
+          1.0002495189950642,
+          0.9700359814555288,
+          0.9851427502252965
+        ],
+        "native_h1_slopes": [
+          0.9963682826187062,
+          0.993498618222415,
+          0.9949334504205607
+        ],
+        "union_h2_h8_counts": [
+          0,
+          1,
+          2
+        ],
+        "prominent_absolute_level_rms_delta_db": [
+          null,
+          42.24105191914178,
+          44.1803131994832
+        ],
+        "phase": [
+          [
+            {
+              "harmonic": 2,
+              "raw_delta_degrees": -178.88804559517962,
+              "jointly_prominent": false,
+              "qualified_descriptive_delta_degrees": null,
+              "status": "inconclusive_weak_or_zero_component"
+            },
+            {
+              "harmonic": 3,
+              "raw_delta_degrees": -178.81756387678809,
+              "jointly_prominent": false,
+              "qualified_descriptive_delta_degrees": null,
+              "status": "inconclusive_weak_or_zero_component"
+            }
+          ],
+          [
+            {
+              "harmonic": 2,
+              "raw_delta_degrees": -178.88170093053418,
+              "jointly_prominent": false,
+              "qualified_descriptive_delta_degrees": null,
+              "status": "inconclusive_weak_or_zero_component"
+            },
+            {
+              "harmonic": 3,
+              "raw_delta_degrees": -179.39636045745476,
+              "jointly_prominent": false,
+              "qualified_descriptive_delta_degrees": null,
+              "status": "inconclusive_weak_or_zero_component"
+            }
+          ],
+          [
+            {
+              "harmonic": 2,
+              "raw_delta_degrees": 174.05166659764723,
+              "jointly_prominent": false,
+              "qualified_descriptive_delta_degrees": null,
+              "status": "inconclusive_weak_or_zero_component"
+            },
+            {
+              "harmonic": 3,
+              "raw_delta_degrees": 1.1423781137726792,
+              "jointly_prominent": false,
+              "qualified_descriptive_delta_degrees": null,
+              "status": "inconclusive_weak_or_zero_component"
+            }
+          ]
+        ],
+        "reference_even_minus_odd_db": [
+          56.11577127192693,
+          46.08720904240312,
+          6.7758682922615945
+        ],
+        "native_even_minus_odd_db": [
+          -4.9054942741273,
+          -17.56598322204324,
+          -30.154333869062036
+        ]
+      },
+      {
+        "drive_percent": 25.0,
+        "reference_h1_gain_db": [
+          1.5927916050677169,
+          1.6374090536769295,
+          0.08539413459037348
+        ],
+        "native_h1_gain_db": [
+          1.451677660490457,
+          0.87008101633716,
+          0.11173812822823503
+        ],
+        "rms_level_delta_db_left": [
+          -0.1412708631278814,
+          -0.772014488170611,
+          -0.008990726513494834
+        ],
+        "reference_h2_dbc": [
+          -40.07064168894587,
+          -28.8064136693901,
+          -24.791043006401114
+        ],
+        "native_h2_dbc": [
+          -47.21820449064259,
+          -53.31105646358461,
+          -66.64348463738109
+        ],
+        "reference_h3_dbc": [
+          -91.43696257779278,
+          -57.68016909540225,
+          -23.40031233772747
+        ],
+        "native_h3_dbc": [
+          -43.75110255765739,
+          -36.55023066414432,
+          -36.50173476865616
+        ],
+        "reference_h1_slopes": [
+          1.0037181207174344,
+          0.8706654234094536,
+          0.9371917720634441
+        ],
+        "native_h1_slopes": [
+          0.9515336129872253,
+          0.9368047593242562,
+          0.9441691861557407
+        ],
+        "union_h2_h8_counts": [
+          0,
+          2,
+          3
+        ],
+        "prominent_absolute_level_rms_delta_db": [
+          null,
+          22.948947816451447,
+          33.358647418240025
+        ],
+        "phase": [
+          [
+            {
+              "harmonic": 2,
+              "raw_delta_degrees": 179.7933481778361,
+              "jointly_prominent": false,
+              "qualified_descriptive_delta_degrees": null,
+              "status": "inconclusive_weak_or_zero_component"
+            },
+            {
+              "harmonic": 3,
+              "raw_delta_degrees": 178.8289704093694,
+              "jointly_prominent": false,
+              "qualified_descriptive_delta_degrees": null,
+              "status": "inconclusive_weak_or_zero_component"
+            }
+          ],
+          [
+            {
+              "harmonic": 2,
+              "raw_delta_degrees": 178.18697937198414,
+              "jointly_prominent": false,
+              "qualified_descriptive_delta_degrees": null,
+              "status": "inconclusive_weak_or_zero_component"
+            },
+            {
+              "harmonic": 3,
+              "raw_delta_degrees": -45.74929398801186,
+              "jointly_prominent": false,
+              "qualified_descriptive_delta_degrees": null,
+              "status": "inconclusive_weak_or_zero_component"
+            }
+          ],
+          [
+            {
+              "harmonic": 2,
+              "raw_delta_degrees": 172.25149184328757,
+              "jointly_prominent": false,
+              "qualified_descriptive_delta_degrees": null,
+              "status": "inconclusive_weak_or_zero_component"
+            },
+            {
+              "harmonic": 3,
+              "raw_delta_degrees": -1.6927620595632789,
+              "jointly_prominent": true,
+              "qualified_descriptive_delta_degrees": -1.6927620595632789,
+              "status": "descriptive_no_pass_gate"
+            }
+          ]
+        ],
+        "reference_even_minus_odd_db": [
+          51.36587389174714,
+          28.05358642358761,
+          -0.753666603939928
+        ],
+        "native_even_minus_odd_db": [
+          -3.2367347802329154,
+          -16.192854324452277,
+          -28.540851688328175
+        ]
+      },
+      {
+        "drive_percent": 50.0,
+        "reference_h1_gain_db": [
+          5.895255970149037,
+          5.328254476552662,
+          -1.7070074823819237
+        ],
+        "native_h1_gain_db": [
+          5.797319689730731,
+          3.173594565989694,
+          0.08575503635960935
+        ],
+        "rms_level_delta_db_left": [
+          -0.09364984001792465,
+          -2.1464266739808764,
+          1.400950334211979
+        ],
+        "reference_h2_dbc": [
+          -31.912477427103738,
+          -26.266684123385343,
+          -17.89165530284191
+        ],
+        "native_h2_dbc": [
+          -32.89786280995659,
+          -40.06034019685473,
+          -54.13310734884038
+        ],
+        "reference_h3_dbc": [
+          -88.82407401667983,
+          -30.237619196946415,
+          -11.950745326501858
+        ],
+        "native_h3_dbc": [
+          -29.867551524660744,
+          -23.35473593851132,
+          -24.107506060472716
+        ],
+        "reference_h1_slopes": [
+          0.9527498755336353,
+          0.4137281700887846,
+          0.68323902281121
+        ],
+        "native_h1_slopes": [
+          0.7813562396882469,
+          0.742680039197493,
+          0.7620181394428699
+        ],
+        "union_h2_h8_counts": [
+          2,
+          4,
+          7
+        ],
+        "prominent_absolute_level_rms_delta_db": [
+          41.62635437228772,
+          12.617244484812709,
+          24.31345995002882
+        ],
+        "phase": [
+          [
+            {
+              "harmonic": 2,
+              "raw_delta_degrees": 177.82115857124865,
+              "jointly_prominent": true,
+              "qualified_descriptive_delta_degrees": 177.82115857124865,
+              "status": "descriptive_no_pass_gate"
+            },
+            {
+              "harmonic": 3,
+              "raw_delta_degrees": 175.51940791720062,
+              "jointly_prominent": false,
+              "qualified_descriptive_delta_degrees": null,
+              "status": "inconclusive_weak_or_zero_component"
+            }
+          ],
+          [
+            {
+              "harmonic": 2,
+              "raw_delta_degrees": 167.6969343160535,
+              "jointly_prominent": false,
+              "qualified_descriptive_delta_degrees": null,
+              "status": "inconclusive_weak_or_zero_component"
+            },
+            {
+              "harmonic": 3,
+              "raw_delta_degrees": -3.596501299931333,
+              "jointly_prominent": true,
+              "qualified_descriptive_delta_degrees": -3.596501299931333,
+              "status": "descriptive_no_pass_gate"
+            }
+          ],
+          [
+            {
+              "harmonic": 2,
+              "raw_delta_degrees": 177.2945227096593,
+              "jointly_prominent": false,
+              "qualified_descriptive_delta_degrees": null,
+              "status": "inconclusive_weak_or_zero_component"
+            },
+            {
+              "harmonic": 3,
+              "raw_delta_degrees": -1.0855490296823405,
+              "jointly_prominent": true,
+              "qualified_descriptive_delta_degrees": -1.0855490296823405,
+              "status": "descriptive_no_pass_gate"
+            }
+          ]
+        ],
+        "reference_even_minus_odd_db": [
+          49.1551408417035,
+          4.179832736221759,
+          -4.181063341434817
+        ],
+        "native_even_minus_odd_db": [
+          -2.6989477775793413,
+          -15.77296568316491,
+          -27.792031000027585
+        ]
+      },
+      {
+        "drive_percent": 75.0,
+        "reference_h1_gain_db": [
+          10.10478701475924,
+          6.010328195390857,
+          -5.562296937287746
+        ],
+        "native_h1_gain_db": [
+          10.258402799652274,
+          5.490263154988991,
+          -0.6023456551864594
+        ],
+        "rms_level_delta_db_left": [
+          0.16909151043903137,
+          -0.6475809559443126,
+          4.530318511319751
+        ],
+        "reference_h2_dbc": [
+          -26.72693737947344,
+          -17.894444127503128,
+          -39.232951977937574
+        ],
+        "native_h2_dbc": [
+          -27.42445126628502,
+          -34.52300806099694,
+          -47.158356060984445
+        ],
+        "reference_h3_dbc": [
+          -39.67654901716336,
+          -15.099422139649862,
+          -10.46479784523166
+        ],
+        "native_h3_dbc": [
+          -24.421722966302873,
+          -17.665174232789465,
+          -17.094282994536
+        ],
+        "reference_h1_slopes": [
+          0.6587950983859681,
+          0.03561457227678311,
+          0.3472048353313756
+        ],
+        "native_h1_slopes": [
+          0.6026550296113931,
+          0.49228259915204575,
+          0.5474688143817195
+        ],
+        "union_h2_h8_counts": [
+          4,
+          5,
+          5
+        ],
+        "prominent_absolute_level_rms_delta_db": [
+          12.521896713242382,
+          13.462189832801178,
+          4.084358430491986
+        ],
+        "phase": [
+          [
+            {
+              "harmonic": 2,
+              "raw_delta_degrees": 169.86303261414724,
+              "jointly_prominent": true,
+              "qualified_descriptive_delta_degrees": 169.86303261414724,
+              "status": "descriptive_no_pass_gate"
+            },
+            {
+              "harmonic": 3,
+              "raw_delta_degrees": -5.785337912184104,
+              "jointly_prominent": true,
+              "qualified_descriptive_delta_degrees": -5.785337912184104,
+              "status": "descriptive_no_pass_gate"
+            }
+          ],
+          [
+            {
+              "harmonic": 2,
+              "raw_delta_degrees": 177.53754009589682,
+              "jointly_prominent": true,
+              "qualified_descriptive_delta_degrees": 177.53754009589682,
+              "status": "descriptive_no_pass_gate"
+            },
+            {
+              "harmonic": 3,
+              "raw_delta_degrees": -5.586349956071899,
+              "jointly_prominent": true,
+              "qualified_descriptive_delta_degrees": -5.586349956071899,
+              "status": "descriptive_no_pass_gate"
+            }
+          ],
+          [
+            {
+              "harmonic": 2,
+              "raw_delta_degrees": 113.19802481270654,
+              "jointly_prominent": false,
+              "qualified_descriptive_delta_degrees": null,
+              "status": "inconclusive_weak_or_zero_component"
+            },
+            {
+              "harmonic": 3,
+              "raw_delta_degrees": -3.2267643791692535,
+              "jointly_prominent": true,
+              "qualified_descriptive_delta_degrees": -3.2267643791692535,
+              "status": "descriptive_no_pass_gate"
+            }
+          ]
+        ],
+        "reference_even_minus_odd_db": [
+          12.887784288527344,
+          -2.0035144941043708,
+          -25.967702528721848
+        ],
+        "native_even_minus_odd_db": [
+          -2.5700661394898647,
+          -15.618796261396168,
+          -27.458410763158167
+        ]
+      },
+      {
+        "drive_percent": 100.0,
+        "reference_h1_gain_db": [
+          12.572796452135819,
+          2.4044770025082265,
+          -9.651031162802836
+        ],
+        "native_h1_gain_db": [
+          13.933408702353027,
+          7.372513967099854,
+          -2.40945259032798
+        ],
+        "rms_level_delta_db_left": [
+          1.3639994196854452,
+          4.64311384210516,
+          7.243879925618259
+        ],
+        "reference_h2_dbc": [
+          -24.830260174598727,
+          -23.682945673725488,
+          -22.171400078823268
+        ],
+        "native_h2_dbc": [
+          -24.574546286724164,
+          -31.385532426216642,
+          -41.29421561916214
+        ],
+        "reference_h3_dbc": [
+          -21.685939940537715,
+          -10.674622663051448,
+          -11.421820924707548
+        ],
+        "native_h3_dbc": [
+          -21.510409111556747,
+          -14.376200042742903,
+          -11.183999981237452
+        ],
+        "reference_h1_slopes": [
+          0.1526400458643673,
+          -0.004625680442588598,
+          0.07400718271088935
+        ],
+        "native_h1_slopes": [
+          0.4532587720622355,
+          0.18483612021434714,
+          0.3190474461382914
+        ],
+        "union_h2_h8_counts": [
+          5,
+          7,
+          7
+        ],
+        "prominent_absolute_level_rms_delta_db": [
+          9.737428661086387,
+          3.8512668703712762,
+          11.723941066982036
+        ],
+        "phase": [
+          [
+            {
+              "harmonic": 2,
+              "raw_delta_degrees": 160.6718928447329,
+              "jointly_prominent": true,
+              "qualified_descriptive_delta_degrees": 160.6718928447329,
+              "status": "descriptive_no_pass_gate"
+            },
+            {
+              "harmonic": 3,
+              "raw_delta_degrees": -5.40630856401674,
+              "jointly_prominent": true,
+              "qualified_descriptive_delta_degrees": -5.40630856401674,
+              "status": "descriptive_no_pass_gate"
+            }
+          ],
+          [
+            {
+              "harmonic": 2,
+              "raw_delta_degrees": 166.6089013716504,
+              "jointly_prominent": true,
+              "qualified_descriptive_delta_degrees": 166.6089013716504,
+              "status": "descriptive_no_pass_gate"
+            },
+            {
+              "harmonic": 3,
+              "raw_delta_degrees": -5.592304138916745,
+              "jointly_prominent": true,
+              "qualified_descriptive_delta_degrees": -5.592304138916745,
+              "status": "descriptive_no_pass_gate"
+            }
+          ],
+          [
+            {
+              "harmonic": 2,
+              "raw_delta_degrees": 0.43063147787461276,
+              "jointly_prominent": false,
+              "qualified_descriptive_delta_degrees": null,
+              "status": "inconclusive_weak_or_zero_component"
+            },
+            {
+              "harmonic": 3,
+              "raw_delta_degrees": -5.2031130895801425,
+              "jointly_prominent": true,
+              "qualified_descriptive_delta_degrees": -5.2031130895801425,
+              "status": "descriptive_no_pass_gate"
+            }
+          ]
+        ],
+        "reference_even_minus_odd_db": [
+          -2.348503910067011,
+          -10.80189298266308,
+          -6.640195721295521
+        ],
+        "native_even_minus_odd_db": [
+          -2.5318254225438928,
+          -15.515489409820042,
+          -27.25876483012354
+        ]
+      }
+    ]
+  },
+  "retained_measured_baseline_H125_and_all_four_natural_anchors": [
+    {
+      "id": "H125/drive-0",
+      "rms_level_delta_db_per_channel": [
+        2.786729971431143,
+        2.786729971431143
+      ],
+      "shape_only_rms_error_db": 5.55471674794629,
+      "absolute_band_rms_error_db": 7.274640392585127,
+      "natural_pitch_diagnostic": null
+    },
+    {
+      "id": "D001/drive-0",
+      "rms_level_delta_db_per_channel": [
+        2.437271383109291,
+        2.4372048936032797
+      ],
+      "shape_only_rms_error_db": 0.9150295009654282,
+      "absolute_band_rms_error_db": 2.4061018186264893,
+      "natural_pitch_diagnostic": {
+        "jointly_selected_period_count": 26,
+        "total_frame_count": 96,
+        "first_minimum_median_absolute_cents": 0.327984055965686,
+        "first_minimum_p95_absolute_cents": 2.914453573307772,
+        "interpretation": "Unadjudicated first-period diagnostic; missing/unvoiced coverage retained, all hypotheses remain in per-processor observations."
+      }
+    },
+    {
+      "id": "D002/drive-0",
+      "rms_level_delta_db_per_channel": [
+        2.776487774051958,
+        2.8027094321859245
+      ],
+      "shape_only_rms_error_db": 1.4171414873487487,
+      "absolute_band_rms_error_db": 2.542196700954183,
+      "natural_pitch_diagnostic": {
+        "jointly_selected_period_count": 3,
+        "total_frame_count": 96,
+        "first_minimum_median_absolute_cents": 0.29821268070044504,
+        "first_minimum_p95_absolute_cents": 0.3274543527382693,
+        "interpretation": "Unadjudicated first-period diagnostic; missing/unvoiced coverage retained, all hypotheses remain in per-processor observations."
+      }
+    },
+    {
+      "id": "D003/drive-0",
+      "rms_level_delta_db_per_channel": [
+        2.5115576738601035,
+        2.511319307445401
+      ],
+      "shape_only_rms_error_db": 6.912330803792475,
+      "absolute_band_rms_error_db": 6.9367459975639605,
+      "natural_pitch_diagnostic": {
+        "jointly_selected_period_count": 41,
+        "total_frame_count": 96,
+        "first_minimum_median_absolute_cents": 0.20395755178173183,
+        "first_minimum_p95_absolute_cents": 0.7551972345745342,
+        "interpretation": "Unadjudicated first-period diagnostic; missing/unvoiced coverage retained, all hypotheses remain in per-processor observations."
+      }
+    },
+    {
+      "id": "D004/drive-0",
+      "rms_level_delta_db_per_channel": [
+        2.7462382028498205,
+        2.7462382028498205
+      ],
+      "shape_only_rms_error_db": 0.8866221884792618,
+      "absolute_band_rms_error_db": 2.479560422579541,
+      "natural_pitch_diagnostic": {
+        "jointly_selected_period_count": 71,
+        "total_frame_count": 96,
+        "first_minimum_median_absolute_cents": 0.1365071362730032,
+        "first_minimum_p95_absolute_cents": 0.9398864732287479,
+        "interpretation": "Unadjudicated first-period diagnostic; missing/unvoiced coverage retained, all hypotheses remain in per-processor observations."
+      }
+    },
+    {
+      "id": "H125/drive-5",
+      "rms_level_delta_db_per_channel": [
+        2.295846303435745,
+        2.295846303435745
+      ],
+      "shape_only_rms_error_db": 3.8426113885909072,
+      "absolute_band_rms_error_db": 5.595138180092745,
+      "natural_pitch_diagnostic": null
+    },
+    {
+      "id": "H125/drive-10",
+      "rms_level_delta_db_per_channel": [
+        1.989935586675692,
+        1.989935586675692
+      ],
+      "shape_only_rms_error_db": 5.459045165145907,
+      "absolute_band_rms_error_db": 7.365050434941026,
+      "natural_pitch_diagnostic": null
+    },
+    {
+      "id": "H125/drive-25",
+      "rms_level_delta_db_per_channel": [
+        1.3054936739332597,
+        1.3054936739332597
+      ],
+      "shape_only_rms_error_db": 12.226285601435482,
+      "absolute_band_rms_error_db": 12.969313013269852,
+      "natural_pitch_diagnostic": null
+    },
+    {
+      "id": "H125/drive-50",
+      "rms_level_delta_db_per_channel": [
+        0.39663203322231055,
+        0.39663203322231055
+      ],
+      "shape_only_rms_error_db": 7.263387769727306,
+      "absolute_band_rms_error_db": 8.326179789831972,
+      "natural_pitch_diagnostic": null
+    },
+    {
+      "id": "D001/drive-50",
+      "rms_level_delta_db_per_channel": [
+        -0.8383339816186925,
+        -0.8383474316035304
+      ],
+      "shape_only_rms_error_db": 1.8503188501232188,
+      "absolute_band_rms_error_db": 2.6459668917395556,
+      "natural_pitch_diagnostic": {
+        "jointly_selected_period_count": 26,
+        "total_frame_count": 96,
+        "first_minimum_median_absolute_cents": 0.8943188936709441,
+        "first_minimum_p95_absolute_cents": 8.543890152137392,
+        "interpretation": "Unadjudicated first-period diagnostic; missing/unvoiced coverage retained, all hypotheses remain in per-processor observations."
+      }
+    },
+    {
+      "id": "D002/drive-50",
+      "rms_level_delta_db_per_channel": [
+        2.6366464285592137,
+        2.8392951418119416
+      ],
+      "shape_only_rms_error_db": 3.9468080496181766,
+      "absolute_band_rms_error_db": 4.09467437653022,
+      "natural_pitch_diagnostic": {
+        "jointly_selected_period_count": 3,
+        "total_frame_count": 96,
+        "first_minimum_median_absolute_cents": 0.25325742425762876,
+        "first_minimum_p95_absolute_cents": 0.4116420762173986,
+        "interpretation": "Unadjudicated first-period diagnostic; missing/unvoiced coverage retained, all hypotheses remain in per-processor observations."
+      }
+    },
+    {
+      "id": "D003/drive-50",
+      "rms_level_delta_db_per_channel": [
+        -0.8276034917708337,
+        -0.8849968057455442
+      ],
+      "shape_only_rms_error_db": 3.256135204796824,
+      "absolute_band_rms_error_db": 4.747900792142418,
+      "natural_pitch_diagnostic": {
+        "jointly_selected_period_count": 39,
+        "total_frame_count": 96,
+        "first_minimum_median_absolute_cents": 0.44635383329718853,
+        "first_minimum_p95_absolute_cents": 2.098264738318776,
+        "interpretation": "Unadjudicated first-period diagnostic; missing/unvoiced coverage retained, all hypotheses remain in per-processor observations."
+      }
+    },
+    {
+      "id": "D004/drive-50",
+      "rms_level_delta_db_per_channel": [
+        1.0007396278652099,
+        1.0007396278652099
+      ],
+      "shape_only_rms_error_db": 1.9815539470973187,
+      "absolute_band_rms_error_db": 2.226642960128382,
+      "natural_pitch_diagnostic": {
+        "jointly_selected_period_count": 70,
+        "total_frame_count": 96,
+        "first_minimum_median_absolute_cents": 0.588046594479662,
+        "first_minimum_p95_absolute_cents": 7.425712130903949,
+        "interpretation": "Unadjudicated first-period diagnostic; missing/unvoiced coverage retained, all hypotheses remain in per-processor observations."
+      }
+    },
+    {
+      "id": "H125/drive-75",
+      "rms_level_delta_db_per_channel": [
+        1.577955933683775,
+        1.577955933683775
+      ],
+      "shape_only_rms_error_db": 4.021592774577456,
+      "absolute_band_rms_error_db": 4.0929723371650555,
+      "natural_pitch_diagnostic": null
+    },
+    {
+      "id": "H125/drive-100",
+      "rms_level_delta_db_per_channel": [
+        4.727115086339399,
+        4.727115086339399
+      ],
+      "shape_only_rms_error_db": 2.706371546446779,
+      "absolute_band_rms_error_db": 5.836574157934321,
+      "natural_pitch_diagnostic": null
+    },
+    {
+      "id": "D001/drive-100",
+      "rms_level_delta_db_per_channel": [
+        5.903381548516023,
+        5.903446004825803
+      ],
+      "shape_only_rms_error_db": 1.55128291629368,
+      "absolute_band_rms_error_db": 4.987384730516672,
+      "natural_pitch_diagnostic": {
+        "jointly_selected_period_count": 22,
+        "total_frame_count": 96,
+        "first_minimum_median_absolute_cents": 0.9048308400947577,
+        "first_minimum_p95_absolute_cents": 9.669913544046109,
+        "interpretation": "Unadjudicated first-period diagnostic; missing/unvoiced coverage retained, all hypotheses remain in per-processor observations."
+      }
+    },
+    {
+      "id": "D002/drive-100",
+      "rms_level_delta_db_per_channel": [
+        5.904574476852222,
+        5.91525927197933
+      ],
+      "shape_only_rms_error_db": 1.797146056127682,
+      "absolute_band_rms_error_db": 3.997447309756724,
+      "natural_pitch_diagnostic": {
+        "jointly_selected_period_count": 2,
+        "total_frame_count": 96,
+        "first_minimum_median_absolute_cents": 1.0322225440655621,
+        "first_minimum_p95_absolute_cents": 1.1480862280242303,
+        "interpretation": "Unadjudicated first-period diagnostic; missing/unvoiced coverage retained, all hypotheses remain in per-processor observations."
+      }
+    },
+    {
+      "id": "D003/drive-100",
+      "rms_level_delta_db_per_channel": [
+        5.528968777460564,
+        5.514824455092128
+      ],
+      "shape_only_rms_error_db": 1.1818655528340616,
+      "absolute_band_rms_error_db": 4.544060776464426,
+      "natural_pitch_diagnostic": {
+        "jointly_selected_period_count": 33,
+        "total_frame_count": 96,
+        "first_minimum_median_absolute_cents": 0.887476633354096,
+        "first_minimum_p95_absolute_cents": 4.758665931174012,
+        "interpretation": "Unadjudicated first-period diagnostic; missing/unvoiced coverage retained, all hypotheses remain in per-processor observations."
+      }
+    },
+    {
+      "id": "D004/drive-100",
+      "rms_level_delta_db_per_channel": [
+        6.9132363281720135,
+        6.9132363281720135
+      ],
+      "shape_only_rms_error_db": 1.7110096402591124,
+      "absolute_band_rms_error_db": 5.5818385358043185,
+      "natural_pitch_diagnostic": {
+        "jointly_selected_period_count": 67,
+        "total_frame_count": 96,
+        "first_minimum_median_absolute_cents": 0.6357154026456932,
+        "first_minimum_p95_absolute_cents": 4.227967216765845,
+        "interpretation": "Unadjudicated first-period diagnostic; missing/unvoiced coverage retained, all hypotheses remain in per-processor observations."
+      }
+    }
+  ],
+  "unresolved_measured_baseline_findings": [
+    "Neutral baseline differs: native D220 H1 gain is0dB; reference is about-2.71dB at all three levels. Keep this separate from Drive-induced behavior.",
+    "At Drive100 native raw RMS exceeds reference by1.36/4.64/7.24dB across-30/-18/-6dBFS inputs; a fixed output pad cannot remove the level-dependent gap.",
+    "At Drive100 high input, native H2 is about-41.3dBc versus reference-22.2dBc, while low-input H2 is close (-24.6vs-24.8dBc). Constant asymmetry scaling alone cannot match this level dependence.",
+    "Reference high-level compression is substantially stronger: Drive100 H1 output/input slope over-18to-6dBFS is approximately-0.005 versus native0.185.",
+    "At Drive50 and input-30dBFS, native H3 is about-29.9dBc versus reference-88.8dBc: excessive low-level odd distortion is also present, not only missing high-level even energy.",
+    "Jointly prominent H2 relative phases differ by160.7to177.8degrees in five settings/windows, while jointly prominent H3 differences are approximately-1.1to-5.8degrees. This supports an even-harmonic orientation hypothesis, not exact shaper identification.",
+    "Natural anchors exist only at Drive0/50/100. Drive100 native-minus-reference RMS differences are about5.5to6.9dB; all four anonymous development inputs remain represented.",
+    "H125 spectral shape errors do not move monotonically with Drive and include neutral engine coloration; they cannot alone identify a saturation algorithm."
+  ],
+  "capture_gate": {
+    "coordinator_exact_approval_required": true,
+    "proposed_unchanged_physical_controls": "Transpose, Pitch0, Formant0, Link0, Mix100, Output0, Bypass0; original P100 rate/block/reset/delay policy",
+    "required_coverage_if_approved": "D220 and H125 at Drive0/5/10/25/50/75/100; D001..D004 at Drive0/50/100; retain every level/window and startup/tail",
+    "reference_capture_policy": "Reuse verified baseline reference evidence where coordinator/harness permits; no extra reference access authorized here",
+    "no_gain_delay_polarity_fit": true
+  },
+  "host_loads": 0,
+  "audio_renders": 0,
+  "audio_reads": 0,
+  "reference_binary_accesses": 0,
+  "production_source_changed_by_this_work": false,
+  "installed_artifact_changed": false,
+  "limitations": [
+    "Complete native compilation and own-law numerical tests do not establish native runtime audio correctness or reference improvement.",
+    "Bias reversal preserves same-sine harmonic magnitudes and odd phase; every measured magnitude/compression gap remains unresolved.",
+    "C033 includes no neutral wet gain correction and no production Robot fix.",
+    "Own-law symmetry does not establish equal magnitudes for arbitrary non-sinusoidal inputs or account for time-varying controls/STFT.",
+    "No hosted native capture, reference access, listening test or sonic-identity verdict."
+  ]
+}

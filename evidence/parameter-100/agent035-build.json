@@ -1,0 +1,177 @@
+{
+  "schema": "voxshift-p100-native-build-v1",
+  "status": "built_no_audio_capture",
+  "created_utc": "2026-12-21T15:06:05.794215+00:00",
+  "project": "/private/tmp/voxshift-p100-models/C035/project",
+  "binary": {
+    "path": "/private/tmp/voxshift-p100-models/C035/project/build/native/voxshift.dylib",
+    "sha256": "76d6b8dfe0bd0465793fdd7e9dfb5860da7985c04b14ec2a362856023ee1887c"
+  },
+  "manifest": {
+    "path": "/private/tmp/voxshift-p100-models/C035/project/plugin.json",
+    "sha256": "3f784e682141fe121de9f36013aa565b5ebc9b719c9444d3981d3bcc5536bbf5"
+  },
+  "source_files": [
+    {
+      "path": "/private/tmp/voxshift-p100-models/C035/project/src/VoiceEngine.h",
+      "sha256": "7987130d51aa0de6a1342ba30fd332b9eb50a6f5e9ec8957bed238b434cbcee8"
+    },
+    {
+      "path": "/private/tmp/voxshift-p100-models/C035/project/src/VoxShift.cpp",
+      "sha256": "158f1a3b104015ebe899172797d2fa5c63932ab788e75181f4a1d7bf1e22cfb5"
+    }
+  ],
+  "framework_files": [
+    {
+      "path": "/private/tmp/voxshift-parameter-100/framework/mpc_plugin.h",
+      "sha256": "66855a26332c98e69d9e340c9f2a5d95cb2e5a394c3f034e8aae80f0795de782"
+    },
+    {
+      "path": "/private/tmp/voxshift-parameter-100/framework/mpc_vst2_abi.h",
+      "sha256": "92a6dd115535ed15f355790807543b48eeda5cb78a1918422ffae205b3ec786b"
+    },
+    {
+      "path": "/private/tmp/voxshift-parameter-100/framework/mpc_mpe.h",
+      "sha256": "e825a42345f3fc62307c8b39d9433b30efa87c505d02f32d2e2cee69cb3e8c35"
+    },
+    {
+      "path": "/private/tmp/voxshift-parameter-100/framework/mpc_resources.h",
+      "sha256": "fe6e8a06d565d661bbde8c36e5bac1476f22662cc05279372950aa3864bbf19f"
+    }
+  ],
+  "sdk_builder": {
+    "path": "/private/tmp/voxshift-parameter-100/scripts/build.py",
+    "sha256": "47ed0eaa9f0c32a629349d20bf764666781d6249cfc7b577f23965bc9608c44a",
+    "arguments": [
+      "/private/tmp/voxshift-p100-models/C035/project",
+      "--target",
+      "native",
+      "--toolchain",
+      "gcc",
+      "--native-toolchain",
+      "system",
+      "--no-ui",
+      "--define",
+      "P100_OBSERVER_EXPORT=0"
+    ],
+    "compile_commands": [
+      {
+        "label": "native",
+        "argv": [
+          "/usr/bin/c++",
+          "-isystem",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+          "-std=c++17",
+          "-fPIC",
+          "-shared",
+          "-fvisibility=hidden",
+          "-fvisibility-inlines-hidden",
+          "-ffunction-sections",
+          "-fdata-sections",
+          "-Wall",
+          "-Wextra",
+          "-O2",
+          "-I/private/tmp/voxshift-parameter-100/framework",
+          "-I/private/tmp/voxshift-p100-models/C035/project/src",
+          "-DP100_OBSERVER_EXPORT=0",
+          "-o",
+          "/private/tmp/voxshift-p100-models/C035/project/build/native/voxshift.dylib",
+          "/private/tmp/voxshift-p100-models/C035/project/src/VoxShift.cpp",
+          "-dynamiclib"
+        ],
+        "output": "/private/tmp/voxshift-p100-models/C035/project/build/native/voxshift.dylib"
+      }
+    ]
+  },
+  "dsp_lab": {
+    "package": "freqheads-dsp-lab",
+    "version": "1.2.0.dev0",
+    "source_commit": "63643e8aa908042e96864ad5cbc1815e4a34211c"
+  },
+  "build_definitions": [
+    "P100_OBSERVER_EXPORT=0"
+  ],
+  "model_provenance": {
+    "path": "/private/tmp/voxshift-p100-models/C035/project/model-provenance.json",
+    "sha256": "f130d5998faa3fde99a0851690d66bb6e14f19b3f26404b2f84162a1dc7a43b2"
+  },
+  "definition": {
+    "candidate_id": "C035",
+    "algorithm": "own-source-tanh-Drive-with-common-power-taper-and-two-retapered-blends",
+    "status": "exploratory_source_candidate_not_selected_or_promoted",
+    "parameters": {
+      "pre_gain_scale": 32.0,
+      "pre_gain_power": 1.5,
+      "compensation_scale": 4.2,
+      "compensation_power": 1.9,
+      "blend_power": 0.5,
+      "tanh_fraction": 1.0,
+      "bias_scale": -0.12
+    },
+    "equations": [
+      "d=clamp(smoothed_Drive_percent/100,0,1)",
+      "t=sqrt(d)",
+      "k=1+32*d^1.5",
+      "c=1+4.2*d^1.9",
+      "b=-0.12*t",
+      "s=(tanh(k*x+b)-tanh(b))/c",
+      "inner=(1-t)*x+t*s",
+      "output=(1-t)*x+t*HP10Hz(inner)"
+    ],
+    "Drive0": "Exactly original path; saturate returns x and outer blend is zero.",
+    "neutral_gain": "No neutral pad: absolute reference and neutral-relative Drive errors reported separately.",
+    "unchanged": "Frozen baseline STFT, all other controls, smoothing, 10Hz blocker, ABI/state/presets/manifest.",
+    "objective": "Reduce measured input-level-dependent Drive gain/compression error with one common control law; no waveform identity objective.",
+    "limits": "No oversampling/alias qualification, native render, natural-input assessment, listening acceptance or sonic identity claim."
+  },
+  "observer_export": false,
+  "production_or_installed_artifact_changed": false,
+  "host_loads": 0,
+  "audio_renders": 0,
+  "parent_build_report": {
+    "path": "/private/tmp/voxshift-parameter-100/evidence/parameter-100/baseline-build.json",
+    "sha256": "90fcb450793024ab0ad3a5ed5c4f9b992781d552c95a71c7f6b6acfe348cedda"
+  },
+  "parent_files": [
+    {
+      "path": "/private/tmp/voxshift-p100-baseline-project/src/VoiceEngine.h",
+      "sha256": "687d600afdebb6bca05bccfdc5db92226320a10b945b5d81f683451d7345dfed"
+    },
+    {
+      "path": "/private/tmp/voxshift-p100-baseline-project/src/VoxShift.cpp",
+      "sha256": "158f1a3b104015ebe899172797d2fa5c63932ab788e75181f4a1d7bf1e22cfb5"
+    },
+    {
+      "path": "/private/tmp/voxshift-p100-baseline-project/plugin.json",
+      "sha256": "3f784e682141fe121de9f36013aa565b5ebc9b719c9444d3981d3bcc5536bbf5"
+    },
+    {
+      "path": "/private/tmp/voxshift-p100-baseline-project/build/native/voxshift.dylib",
+      "sha256": "ab8ac3d22b01a7319a814a44020790a9db03c6aa4f282cbb622637e5ee708a2e"
+    },
+    {
+      "path": "/private/tmp/voxshift-parameter-100/framework/mpc_mpe.h",
+      "sha256": "e825a42345f3fc62307c8b39d9433b30efa87c505d02f32d2e2cee69cb3e8c35"
+    },
+    {
+      "path": "/private/tmp/voxshift-parameter-100/framework/mpc_plugin.h",
+      "sha256": "66855a26332c98e69d9e340c9f2a5d95cb2e5a394c3f034e8aae80f0795de782"
+    },
+    {
+      "path": "/private/tmp/voxshift-parameter-100/framework/mpc_resources.h",
+      "sha256": "fe6e8a06d565d661bbde8c36e5bac1476f22662cc05279372950aa3864bbf19f"
+    },
+    {
+      "path": "/private/tmp/voxshift-parameter-100/framework/mpc_vst2_abi.h",
+      "sha256": "92a6dd115535ed15f355790807543b48eeda5cb78a1918422ffae205b3ec786b"
+    },
+    {
+      "path": "/private/tmp/voxshift-parameter-100/scripts/build.py",
+      "sha256": "47ed0eaa9f0c32a629349d20bf764666781d6249cfc7b577f23965bc9608c44a"
+    }
+  ],
+  "builder_helper": {
+    "path": "/private/tmp/voxshift-parameter-100/comparison/parameter100_native.py",
+    "sha256": "a69806439db737c782cfa32abc06ad0eee08542c80d394a2cb9f545cbefca2ef"
+  }
+}

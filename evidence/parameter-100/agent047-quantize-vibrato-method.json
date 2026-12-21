@@ -1,0 +1,45 @@
+{
+  "schema": "voxshift-p100-agent047-prospective-qvib-method-v1",
+  "status": "declared_before_agent047_output_pitch_analysis",
+  "question": "Describe Quantize vibrato behavior in the already retained actual native/reference QVIB pair using independent family hypotheses and fixed source-time windows.",
+  "analysis_source_sha256": "76a2c40c6e7a5ef4f4925f6972de8a9c88d26eb24a1a5919361fdb5c1f9c4832",
+  "capture_report_sha256": "22a61914087b05dd5cb607eb69e16b2b4d7600904a71acc89a6062d56e451af2",
+  "parent_protocol_sha256": "71ba32331f7380539035ae2546ef924f0363f8f839c09f3f0bf9a89cfd15c916",
+  "dataset_status": "Root verified26retainedoutputs/147originalfiles. This audit rechecks report, plan, archive index, all indexed files, relevant source digests, independent QVIB WAV reads, core features and neutral delays.",
+  "controls": {
+    "Mode": 1,
+    "Pitch": 0,
+    "Formant": 0,
+    "Drive": 0,
+    "Mix": 100,
+    "Output": 0,
+    "Link": 0,
+    "Bypass": 0
+  },
+  "input_reference": "2s;400held5ms notes57.5+0.65*sin(2*pi*5*j*0.005); no source changes or output normalization.",
+  "schedule": "96windows j=0..95 source[12000+960j,16096+960j), channel0 pitch. Raw offset0 and fixedneutral offsets native2048/reference2419. Stereo raw levels preserved.",
+  "core_yin_policy": {
+    "fmin_hz": 30,
+    "fmax_hz": 2200,
+    "threshold": 0.15,
+    "rms_floor": 1e-06,
+    "selection_warning": "Keep all periods; first minimum is not a fundamental-family verdict."
+  },
+  "family_policy": "Unchanged parameter100_pitch_family.py and all core/DSP Lab YIN alternatives. No first-minimum or strongest-partial fundamental assumption. No intended-frequency witness or target enters output-family selection.",
+  "derived_descriptors_declared": [
+    "Per-window source/output family status, all YIN frequencies and supported primitive alternatives; all full records retained locally.",
+    "Coverage and status/reason counts; resolved MIDI quantiles(min,p05,median,p95,max); nearest-note window counts with mathematical half ties retained within1e-12semitones.",
+    "Signed and absolute cents to each resolved observed family own nearest note; min,p05,median,p95,max. No accuracy threshold or pass.",
+    "Adjacent resolved nearest-note changes only; unresolved gaps never bridged. Overlapping window counts are not literal time occupancy.",
+    "Time-aligned resolved native-minus-reference cents and same/different nearest-note counts. Unresolved one/both counts retained; no per-case temporal fit.",
+    "All windows stereo raw RMS/peak/DC, descriptor quantiles of RMS/peak, and verified unchanged core full raw startup/tail/level records.",
+    "Per-window nominal input MIDI range and ideal nearest-note sample counts with ties separated. This is input reference only and cannot choose output family/target."
+  ],
+  "limits": [
+    "4096frames=85.333ms windows and20ms hop smear transitions; cannot establish50ms settling, snap timing or a timing pass.",
+    "QVIB is changing within every window; stationary20cent screens are inapplicable. All dynamic observations are descriptive.",
+    "Family helper evidence is stationary spectral/periodic support applied descriptively to changing frames; unresolved, multiple-family, transient and missing evidence remain unresolved.",
+    "Resolved-window nearest-note counts/deviations can show clustering and broad changes only; they do not identify internal detector decisions, exact snap law, vibrato suppression or perceived pitch.",
+    "Raw/fixedneutral views include every predeclared window. No new audio, fitted delay/gain/polarity/frequency, host, runtime/install/source/heldout change, listening or sonic-equivalence claim."
+  ]
+}

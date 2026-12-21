@@ -1,0 +1,58 @@
+{
+  "schema": "voxshift-agent015-reset-clocks-audit-v1",
+  "status": "complete_source_audit_no_new_execution",
+  "scope": "Current production and canonical C010-r5 template; exact file/report hashes checked. No PCM, hosting, builds, tests or runtime mutation.",
+  "sha256": {
+    "plugins/VoxShift/src/VoiceEngine.h": "0360b2663e9927ced5c9b96cb18a91e69342c14c859cdbf4fb72e3eb40f20ad6",
+    "plugins/VoxShift/src/VoxShift.cpp": "158f1a3b104015ebe899172797d2fa5c63932ab788e75181f4a1d7bf1e22cfb5",
+    "evidence/parameter-100/agent060-modes-link-template.h": "e161f1b9046295fbd1cb769be3dcafada333b024075f0dfbcfa125ab63e7fb29",
+    "evidence/parameter-100/agent060-source-checks.json": "79444142ea7fa6c56f5adcf44650d6ddcec97cec28b1747e3eb62d40a67ca218",
+    "evidence/parameter-100/agent061-report.json": "f129a0c33b89002347382dccffb14cb4599ed378248681ec43ba962141316f09",
+    "evidence/parameter-100/agent061-final-verification.json": "889443920e596db5e8992652d9a80db59b9762f224c24990a5aa26906122a161"
+  },
+  "bindings_verified": "Template -> agent060 source proof -> completed agent061 report -> final verification digests match.",
+  "findings": [
+    {
+      "id": "015.1",
+      "source": "VoiceEngine.h:307-330; VoxShift.cpp:46-50",
+      "invariant": "prepare recomputes coefficients then resets; plugin reset supplies current controls. Full reset clears channels, OLA/dry/input/DC, tracker, cursors and first-frame phases. Smoothed values seed directly from controls, including linked formant=c.formant+c.pitch. Default reset() seeds default controls.",
+      "limit": "Reset discards state immediately. Host suspend/sample-rate lifecycle is separate."
+    },
+    {
+      "id": "015.2",
+      "source": "VoiceEngine.h:244-253,355-372; agent060 template:261-287",
+      "invariant": "Production Pitch/Formant advance every H=256 frame; Mix/Gain/Drive/Bypass once per stereo sample, with cadence-specific tau=10ms coefficients. R5 Pitch/Formant advance per sample before eligibility. Linked target consumes already-updated nominal Pitch. Reset seeds without a ramp.",
+      "limit": "Equal time constants do not give equal frame/sample automation trajectories. Mode is discrete. Linked Pitch changes cascade two one-poles; combined Formant does not have single-pole settling."
+    },
+    {
+      "id": "015.3",
+      "source": "agent060 template:57-66,150-187,298-310",
+      "invariant": "Per-channel analysis/synthesis phases advance at hz/sr and P*hz/sr. Ineligibility clears active; reentry increments nonzero generation, resets phases/epoch queue and seeds epoch/grain. Qualified Mode/Link changes preserve phases/generation. Full reset clears Quantize cache; edges retain it. Birth P/F/T/S/gain remain immutable.",
+      "limit": "New targets do not retune old grains. ABI3 latestP is nominal; dynamic Quantize phase-integral proof remains unobserved."
+    },
+    {
+      "id": "015.4",
+      "source": "agent060 template:101-147,213-237,297-333",
+      "invariant": "Input generation tag at n selects output at t=n-D. Old grains survive reacquisition until actual right support expires at t. Selection skips other generations; prune compacts every expired support despite nonmonotone right edges. Pulse gaps remain zero; invalid stencil gives counted safe zero, never STFT substitution.",
+      "limit": "Direct eligibility edges/birth changes can click. Mismatched-generation skips can be expected; the counter alone does not prove stale audible output."
+    },
+    {
+      "id": "015.5",
+      "source": "agent060 template:46,119-132,245-253,290-310",
+      "invariant": "Fixed capacity:1024 grains and512 epochs/channel. Persistent-generation rate/support bound excludes arbitrary seed pressure. Reentry adds seeds while earlier generations remain retained. Full grain queue counts capacityFailures and rejects birth.",
+      "limit": "Arbitrarily fast forced eligibility toggles are explicitly unqualified and can exceed capacity. Static pilots do not establish automation safety.",
+      "action": "Declare a minimum eligibility dwell/reseed-rate bound; prove occupancy including retained seeds. Never flush still-needed old generations to hide pressure."
+    }
+  ],
+  "current_measured_scope": {
+    "report": "agent061-report.json",
+    "pairs": 14,
+    "outputs": 28,
+    "rate_hz": 48000,
+    "block": 128,
+    "export_query_equal": true,
+    "engineering_readback_pass": true,
+    "limits": "Completed static Transpose/Quantize/Robot/Link pilot; no automation continuity, capacity stress, arbitrary-reset, CPU, hardware or listening acceptance."
+  },
+  "next_gate": "Prospective native sequence: reset with linked nonneutral controls; acquired in-domain Mode/Link changes; eligibility exit/reentry before prior supports expire; declared maximum reseeding rate. Verify delayed tags, retained old supports, birth snapshots, seed timing, capacity/read/source-time counters, raw transition peaks and zero preroll. No new execution by this audit."
+}

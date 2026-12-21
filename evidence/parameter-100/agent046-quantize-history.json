@@ -1,0 +1,2296 @@
+{
+  "schema": "voxshift-p100-quantize-history-observations-v1",
+  "status": "bounded_actual_retained_family_reduction_complete",
+  "analysis_source_sha256": "4d6f51336f307303d031163939c999ac4f1b695312afcd9c1279e38d9608b13a",
+  "method_sha256": "56aa65744828a1fe5191bf625125f41609994e4651e7839601180e6c73b52f4a",
+  "method": {
+    "schema": "voxshift-p100-quantize-history-derived-method-v1",
+    "scope": "Agent046 assignment: reduce existing12 QBOUND late200ms families; no audio reads, new estimator, plugin load or render.",
+    "declaration_timing": "Declared after access to the already published Agent045 scalars and before paired reduction; method is assignment-specified and not a new target-blind preregistration.",
+    "inputs": {
+      "capture_report_sha256": "22a61914087b05dd5cb607eb69e16b2b4d7600904a71acc89a6062d56e451af2",
+      "scalar_whitelist_sha256": "d3b9e6985c05c94f3cb955fd6bd52e3001de92cb7a7203e99c523cd34ab06075",
+      "full_observations_sha256": "a1c4ae9696ca8b8785adaad06056f49bee620f5e413f5871c5ee87a0f11ae7f2",
+      "full_family_diagnostics_sha256": "256d4e8b5a446a580c59804bb0866b39dd8613905a5a0ec9ce312fe576742b82"
+    },
+    "views": [
+      "raw",
+      "fixed_neutral_time"
+    ],
+    "pairing": "Pair indices i and11-i for i0..5, preserving known source pitch, both input family results, all observed output family results and descending-minus-ascending cents. Label first57.4 startup endpoint and57.6 repeated turning endpoint separately; four interior pairs have opposing predecessor direction.",
+    "classification": "Reuse independently adjudicated supported_present_fundamental and existing nearest_note_options. Preserve missing/ambiguous rows without substituting nominal targets; do not change family policy or20-cent screens.",
+    "transition_brackets": "For each processor/view/direction, where independently observed classes are monotone57 then58, report closed conservative source-coordinate interval from highest57 source to lowest58 source. Endpoint inclusion intentionally unspecified. Do not interpolate an unobserved crossing.",
+    "coordinate_views": "Compute brackets in known fixture MIDI and separately in independently measured source MIDI. The latter is descriptive input-estimator coordinates, not an internal detector estimate or calibrated confidence interval.",
+    "hysteresis_interval": "Conditional on one monotone effective steady threshold for each direction under this500ms plateau schedule, signed theta_up-minus-theta_down interval is[L_up-U_down,U_up-L_down] converted to cents. Conventional nonnegative width, if assumed, is intersection with[0,infinity). Never claim zero hysteresis from same-class pairs.",
+    "threshold_bias": "Report direction-specific bracket relative to nominal57.5. A common bracket shift without class-disagreement on paired notes supports an effective threshold offset at this resolution; it does not identify tracker bias, quantizer bias or protected reference implementation.",
+    "uncertainty": "Near-boundary fixtures57.49/57.51 are only one cent from57.5. Preserve independent source families and unobserved internal tracker/detector uncertainty; no invented numerical error bound for internal estimates.",
+    "finite_horizon": "Only aggregate late200ms observations within500ms plateaus. No measured transition timestamp, sample-level stability, asymptotic settling, sub-grid hysteresis exclusion, dynamic-contour or listening conclusion.",
+    "source_audit": "Read only hash-checked captured native build source. Record hard std::round and tracker/frame memory mechanisms. Absence of explicit note-state hysteresis does not exclude history through tracking or synthesis.",
+    "outputs": "Compact numbered JSON, Markdown and reproduction script; detailed original observations/family alternatives remain retained and digest-bound."
+  },
+  "evidence_binding": {
+    "report_sha256": "22a61914087b05dd5cb607eb69e16b2b4d7600904a71acc89a6062d56e451af2",
+    "plan_sha256": "7e7d9b0b45b50ba17e04c52ae5a2f3911faf140ae6adf8a42d73ff90fac8b0dd",
+    "scalars_sha256": "d3b9e6985c05c94f3cb955fd6bd52e3001de92cb7a7203e99c523cd34ab06075",
+    "observations_sha256": "a1c4ae9696ca8b8785adaad06056f49bee620f5e413f5871c5ee87a0f11ae7f2",
+    "diagnostics_sha256": "256d4e8b5a446a580c59804bb0866b39dd8613905a5a0ec9ce312fe576742b82",
+    "protocol_sha256": "71ba32331f7380539035ae2546ef924f0363f8f839c09f3f0bf9a89cfd15c916",
+    "native_binary_sha256": "adfe5b1fc3c09027dde6115e9957209a8436a7ab6889d1c50e01e6965fb8b1ec",
+    "native_captured_VoiceEngine_h_sha256": "0360b2663e9927ced5c9b96cb18a91e69342c14c859cdbf4fb72e3eb40f20ad6",
+    "root147_artifact_attestation_sha256": "61280f7691a0393138611b8e379f32383ffe4d95665a59dfff978a758444eba3"
+  },
+  "verification": {
+    "all_referenced_capture_input_records_hash_checked": 132,
+    "source_build_runtime_dependency_records_hash_checked": 18,
+    "root_original_archive_artifact_count": 147,
+    "retained_output_count": 26,
+    "new_audio_reads": 0,
+    "new_estimators": 0,
+    "plugin_loads": 0,
+    "new_renders": 0,
+    "target_adjudication_changes": 0,
+    "scalar_observation_full_family_consistency_checks": "all60 family results and24 scalar rows exact"
+  },
+  "family_retention": {
+    "source_family_count": 12,
+    "output_family_count": 48,
+    "status_counts": {
+      "supported_present_fundamental": 60
+    },
+    "missing_or_ambiguous": [],
+    "all_full_YIN_candidates_and_primitive_alternatives_retained": true,
+    "source_alternatives": [
+      {
+        "plateau_index": 0,
+        "source_time_frames": [
+          26400,
+          36000
+        ],
+        "status": "supported_present_fundamental",
+        "midi_A440": 57.40042498197207,
+        "supported_primitive_family_candidates_hz": [
+          225.14778308151637
+        ],
+        "nearest_note_options": [
+          57
+        ],
+        "yin_candidate_count": 7,
+        "rms": 0.12585302217740277
+      },
+      {
+        "plateau_index": 1,
+        "source_time_frames": [
+          50400,
+          60000
+        ],
+        "status": "supported_present_fundamental",
+        "midi_A440": 57.44989702546037,
+        "supported_primitive_family_candidates_hz": [
+          225.7920894309209
+        ],
+        "nearest_note_options": [
+          57
+        ],
+        "yin_candidate_count": 7,
+        "rms": 0.12549019344976137
+      },
+      {
+        "plateau_index": 2,
+        "source_time_frames": [
+          74400,
+          84000
+        ],
+        "status": "supported_present_fundamental",
+        "midi_A440": 57.49032766422732,
+        "supported_primitive_family_candidates_hz": [
+          226.32001264220364
+        ],
+        "nearest_note_options": [
+          57
+        ],
+        "yin_candidate_count": 7,
+        "rms": 0.12519564225310245
+      },
+      {
+        "plateau_index": 3,
+        "source_time_frames": [
+          98400,
+          108000
+        ],
+        "status": "supported_present_fundamental",
+        "midi_A440": 57.509962913552904,
+        "supported_primitive_family_candidates_hz": [
+          226.57684509567756
+        ],
+        "nearest_note_options": [
+          58
+        ],
+        "yin_candidate_count": 7,
+        "rms": 0.12526752895699145
+      },
+      {
+        "plateau_index": 4,
+        "source_time_frames": [
+          122400,
+          132000
+        ],
+        "status": "supported_present_fundamental",
+        "midi_A440": 57.55039167313991,
+        "supported_primitive_family_candidates_hz": [
+          227.10657848831403
+        ],
+        "nearest_note_options": [
+          58
+        ],
+        "yin_candidate_count": 7,
+        "rms": 0.12499466554771102
+      },
+      {
+        "plateau_index": 5,
+        "source_time_frames": [
+          146400,
+          156000
+        ],
+        "status": "supported_present_fundamental",
+        "midi_A440": 57.59986366694212,
+        "supported_primitive_family_candidates_hz": [
+          227.7564896770429
+        ],
+        "nearest_note_options": [
+          58
+        ],
+        "yin_candidate_count": 7,
+        "rms": 0.12570963113845438
+      },
+      {
+        "plateau_index": 6,
+        "source_time_frames": [
+          170400,
+          180000
+        ],
+        "status": "supported_present_fundamental",
+        "midi_A440": 57.599863542795035,
+        "supported_primitive_family_candidates_hz": [
+          227.75648804379722
+        ],
+        "nearest_note_options": [
+          58
+        ],
+        "yin_candidate_count": 7,
+        "rms": 0.12571134243545778
+      },
+      {
+        "plateau_index": 7,
+        "source_time_frames": [
+          194400,
+          204000
+        ],
+        "status": "supported_present_fundamental",
+        "midi_A440": 57.550389557677946,
+        "supported_primitive_family_candidates_hz": [
+          227.1065507372829
+        ],
+        "nearest_note_options": [
+          58
+        ],
+        "yin_candidate_count": 7,
+        "rms": 0.12480355382266667
+      },
+      {
+        "plateau_index": 8,
+        "source_time_frames": [
+          218400,
+          228000
+        ],
+        "status": "supported_present_fundamental",
+        "midi_A440": 57.50996238790751,
+        "supported_primitive_family_candidates_hz": [
+          226.5768382162453
+        ],
+        "nearest_note_options": [
+          58
+        ],
+        "yin_candidate_count": 7,
+        "rms": 0.12614653638453927
+      },
+      {
+        "plateau_index": 9,
+        "source_time_frames": [
+          242400,
+          252000
+        ],
+        "status": "supported_present_fundamental",
+        "midi_A440": 57.490324590742915,
+        "supported_primitive_family_candidates_hz": [
+          226.31997246329382
+        ],
+        "nearest_note_options": [
+          57
+        ],
+        "yin_candidate_count": 7,
+        "rms": 0.12628592325775254
+      },
+      {
+        "plateau_index": 10,
+        "source_time_frames": [
+          266400,
+          276000
+        ],
+        "status": "supported_present_fundamental",
+        "midi_A440": 57.44989664408421,
+        "supported_primitive_family_candidates_hz": [
+          225.79208445691302
+        ],
+        "nearest_note_options": [
+          57
+        ],
+        "yin_candidate_count": 7,
+        "rms": 0.12651882038486992
+      },
+      {
+        "plateau_index": 11,
+        "source_time_frames": [
+          290400,
+          300000
+        ],
+        "status": "supported_present_fundamental",
+        "midi_A440": 57.400423843235586,
+        "supported_primitive_family_candidates_hz": [
+          225.14776827219654
+        ],
+        "nearest_note_options": [
+          57
+        ],
+        "yin_candidate_count": 7,
+        "rms": 0.12396196502315977
+      }
+    ],
+    "unchanged_policy": {
+      "analysis_ceiling_hz": 8000.0,
+      "harmonic_absolute_floor_dbfs": -80.0,
+      "harmonic_relative_floor_db": -40.0,
+      "spectral_absolute_floor_dbfs_per_hz": -100.0,
+      "spectral_relative_floor_db": -40.0,
+      "grid_match_radius_bins": 1.5,
+      "grid_rms_residual_limit_bins": 1.25,
+      "minimum_matched_spectral_power_fraction": 0.95,
+      "minimum_prominent_harmonics": 2,
+      "minimum_matched_spectral_peaks": 2,
+      "equivalent_family_tolerance_cents": 5.0
+    },
+    "detailed_grids_reference": "retained Agent045 full family diagnostics, bound by diagnostics_sha256"
+  },
+  "timing_and_levels": {
+    "sample_rate": 48000,
+    "plateau_duration_ms": 500,
+    "source_late_window_relative_to_plateau_ms": [
+      300,
+      500
+    ],
+    "window_duration_ms": 200,
+    "raw_effective_source_age_window_ms": {
+      "native": [
+        257.3333333333333,
+        457.3333333333333
+      ],
+      "reference": [
+        249.60416666666666,
+        449.6041666666667
+      ]
+    },
+    "neutral_delay_samples": {
+      "native": [
+        2048,
+        2048
+      ],
+      "reference": [
+        2419,
+        2419
+      ]
+    },
+    "reported_latency_samples": {
+      "native": 2048,
+      "reference": 2417
+    },
+    "raw_levels_DC_peaks_startup_tail_masks": "Original complete outputs and measurement records remain retained; digest-bound capture report and Agent045 observations preserve all levels/timing. Pair RMS and exact windows are also included here.",
+    "gain_delay_polarity_frequency_fits": 0
+  },
+  "paired_same_physical_notes": [
+    {
+      "known_source_midi_A440": 57.4,
+      "role": "initial_startup_vs_descent_endpoint",
+      "ascending_source": {
+        "plateau_index": 0,
+        "source_time_frames": [
+          26400,
+          36000
+        ],
+        "status": "supported_present_fundamental",
+        "midi_A440": 57.40042498197207,
+        "supported_primitive_family_candidates_hz": [
+          225.14778308151637
+        ],
+        "nearest_note_options": [
+          57
+        ],
+        "yin_candidate_count": 7,
+        "rms": 0.12585302217740277
+      },
+      "descending_source": {
+        "plateau_index": 11,
+        "source_time_frames": [
+          290400,
+          300000
+        ],
+        "status": "supported_present_fundamental",
+        "midi_A440": 57.400423843235586,
+        "supported_primitive_family_candidates_hz": [
+          225.14776827219654
+        ],
+        "nearest_note_options": [
+          57
+        ],
+        "yin_candidate_count": 7,
+        "rms": 0.12396196502315977
+      },
+      "independent_source_descending_minus_ascending_cents": -0.00011387364864390292,
+      "views": {
+        "raw": {
+          "native": {
+            "statuses": [
+              "supported_present_fundamental",
+              "supported_present_fundamental"
+            ],
+            "ascending_descending_MIDI": [
+              56.996079130909024,
+              56.99608219403346
+            ],
+            "ascending_descending_nearest_note_options": [
+              [
+                57
+              ],
+              [
+                57
+              ]
+            ],
+            "same_observed_note_class": true,
+            "descending_minus_ascending_cents": 0.0003063124438540399,
+            "supported_primitive_family_candidates_hz": [
+              [
+                219.9501804202172
+              ],
+              [
+                219.95021933666712
+              ]
+            ],
+            "ascending_descending_rms": [
+              0.07025234997279273,
+              0.07016277277696194
+            ],
+            "ascending_descending_observed_frames": [
+              [
+                26400,
+                36000
+              ],
+              [
+                290400,
+                300000
+              ]
+            ]
+          },
+          "reference": {
+            "statuses": [
+              "supported_present_fundamental",
+              "supported_present_fundamental"
+            ],
+            "ascending_descending_MIDI": [
+              56.99948042746604,
+              56.99951763657857
+            ],
+            "ascending_descending_nearest_note_options": [
+              [
+                57
+              ],
+              [
+                57
+              ]
+            ],
+            "same_observed_note_class": true,
+            "descending_minus_ascending_cents": 0.0037209112527136767,
+            "supported_primitive_family_candidates_hz": [
+              [
+                219.99339752806435
+              ],
+              [
+                219.99387035655823
+              ]
+            ],
+            "ascending_descending_rms": [
+              0.08226944116986736,
+              0.08106749539819517
+            ],
+            "ascending_descending_observed_frames": [
+              [
+                26400,
+                36000
+              ],
+              [
+                290400,
+                300000
+              ]
+            ]
+          }
+        },
+        "fixed_neutral_time": {
+          "native": {
+            "statuses": [
+              "supported_present_fundamental",
+              "supported_present_fundamental"
+            ],
+            "ascending_descending_MIDI": [
+              56.99597813281738,
+              56.99618130892341
+            ],
+            "ascending_descending_nearest_note_options": [
+              [
+                57
+              ],
+              [
+                57
+              ]
+            ],
+            "same_observed_note_class": true,
+            "descending_minus_ascending_cents": 0.020317610603370895,
+            "supported_primitive_family_candidates_hz": [
+              [
+                219.94889726132283
+              ],
+              [
+                219.95147857739198
+              ]
+            ],
+            "ascending_descending_rms": [
+              0.0702913131747706,
+              0.06895580884021249
+            ],
+            "ascending_descending_observed_frames": [
+              [
+                28448,
+                38048
+              ],
+              [
+                292448,
+                302048
+              ]
+            ]
+          },
+          "reference": {
+            "statuses": [
+              "supported_present_fundamental",
+              "supported_present_fundamental"
+            ],
+            "ascending_descending_MIDI": [
+              56.99946490566967,
+              56.99951193633278
+            ],
+            "ascending_descending_nearest_note_options": [
+              [
+                57
+              ],
+              [
+                57
+              ]
+            ],
+            "same_observed_note_class": true,
+            "descending_minus_ascending_cents": 0.00470306631115136,
+            "supported_primitive_family_candidates_hz": [
+              [
+                219.9932002877668
+              ],
+              [
+                219.99379792158464
+              ]
+            ],
+            "ascending_descending_rms": [
+              0.08216115262477601,
+              0.07936096987822366
+            ],
+            "ascending_descending_observed_frames": [
+              [
+                28819,
+                38419
+              ],
+              [
+                292819,
+                302419
+              ]
+            ]
+          }
+        }
+      }
+    },
+    {
+      "known_source_midi_A440": 57.45,
+      "role": "opposing_predecessor_directions_interior",
+      "ascending_source": {
+        "plateau_index": 1,
+        "source_time_frames": [
+          50400,
+          60000
+        ],
+        "status": "supported_present_fundamental",
+        "midi_A440": 57.44989702546037,
+        "supported_primitive_family_candidates_hz": [
+          225.7920894309209
+        ],
+        "nearest_note_options": [
+          57
+        ],
+        "yin_candidate_count": 7,
+        "rms": 0.12549019344976137
+      },
+      "descending_source": {
+        "plateau_index": 10,
+        "source_time_frames": [
+          266400,
+          276000
+        ],
+        "status": "supported_present_fundamental",
+        "midi_A440": 57.44989664408421,
+        "supported_primitive_family_candidates_hz": [
+          225.79208445691302
+        ],
+        "nearest_note_options": [
+          57
+        ],
+        "yin_candidate_count": 7,
+        "rms": 0.12651882038486992
+      },
+      "independent_source_descending_minus_ascending_cents": -3.8137616087396964e-05,
+      "views": {
+        "raw": {
+          "native": {
+            "statuses": [
+              "supported_present_fundamental",
+              "supported_present_fundamental"
+            ],
+            "ascending_descending_MIDI": [
+              56.99617393898256,
+              56.996045492914554
+            ],
+            "ascending_descending_nearest_note_options": [
+              [
+                57
+              ],
+              [
+                57
+              ]
+            ],
+            "same_observed_note_class": true,
+            "descending_minus_ascending_cents": -0.01284460680039956,
+            "supported_primitive_family_candidates_hz": [
+              [
+                219.95138494308273
+              ],
+              [
+                219.94975305594662
+              ]
+            ],
+            "ascending_descending_rms": [
+              0.0849322742848074,
+              0.08489064752578313
+            ],
+            "ascending_descending_observed_frames": [
+              [
+                50400,
+                60000
+              ],
+              [
+                266400,
+                276000
+              ]
+            ]
+          },
+          "reference": {
+            "statuses": [
+              "supported_present_fundamental",
+              "supported_present_fundamental"
+            ],
+            "ascending_descending_MIDI": [
+              56.98233454439341,
+              56.98253924423856
+            ],
+            "ascending_descending_nearest_note_options": [
+              [
+                57
+              ],
+              [
+                57
+              ]
+            ],
+            "same_observed_note_class": true,
+            "descending_minus_ascending_cents": 0.020469984514903672,
+            "supported_primitive_family_candidates_hz": [
+              [
+                219.7756272137349
+              ],
+              [
+                219.7782258400068
+              ]
+            ],
+            "ascending_descending_rms": [
+              0.08119358883361419,
+              0.07767631925086979
+            ],
+            "ascending_descending_observed_frames": [
+              [
+                50400,
+                60000
+              ],
+              [
+                266400,
+                276000
+              ]
+            ]
+          }
+        },
+        "fixed_neutral_time": {
+          "native": {
+            "statuses": [
+              "supported_present_fundamental",
+              "supported_present_fundamental"
+            ],
+            "ascending_descending_MIDI": [
+              56.996167876693576,
+              56.99616228176516
+            ],
+            "ascending_descending_nearest_note_options": [
+              [
+                57
+              ],
+              [
+                57
+              ]
+            ],
+            "same_observed_note_class": true,
+            "descending_minus_ascending_cents": -0.0005594928417451683,
+            "supported_primitive_family_candidates_hz": [
+              [
+                219.95130792238035
+              ],
+              [
+                219.95123683946557
+              ]
+            ],
+            "ascending_descending_rms": [
+              0.08492514874246664,
+              0.08487416801853118
+            ],
+            "ascending_descending_observed_frames": [
+              [
+                52448,
+                62048
+              ],
+              [
+                268448,
+                278048
+              ]
+            ]
+          },
+          "reference": {
+            "statuses": [
+              "supported_present_fundamental",
+              "supported_present_fundamental"
+            ],
+            "ascending_descending_MIDI": [
+              56.98237898475189,
+              56.98207075082706
+            ],
+            "ascending_descending_nearest_note_options": [
+              [
+                57
+              ],
+              [
+                57
+              ]
+            ],
+            "same_observed_note_class": true,
+            "descending_minus_ascending_cents": -0.03082339248265953,
+            "supported_primitive_family_candidates_hz": [
+              [
+                219.77619137316788
+              ],
+              [
+                219.77227844902933
+              ]
+            ],
+            "ascending_descending_rms": [
+              0.08162034411319627,
+              0.0777068592231869
+            ],
+            "ascending_descending_observed_frames": [
+              [
+                52819,
+                62419
+              ],
+              [
+                268819,
+                278419
+              ]
+            ]
+          }
+        }
+      }
+    },
+    {
+      "known_source_midi_A440": 57.49,
+      "role": "opposing_predecessor_directions_interior",
+      "ascending_source": {
+        "plateau_index": 2,
+        "source_time_frames": [
+          74400,
+          84000
+        ],
+        "status": "supported_present_fundamental",
+        "midi_A440": 57.49032766422732,
+        "supported_primitive_family_candidates_hz": [
+          226.32001264220364
+        ],
+        "nearest_note_options": [
+          57
+        ],
+        "yin_candidate_count": 7,
+        "rms": 0.12519564225310245
+      },
+      "descending_source": {
+        "plateau_index": 9,
+        "source_time_frames": [
+          242400,
+          252000
+        ],
+        "status": "supported_present_fundamental",
+        "midi_A440": 57.490324590742915,
+        "supported_primitive_family_candidates_hz": [
+          226.31997246329382
+        ],
+        "nearest_note_options": [
+          57
+        ],
+        "yin_candidate_count": 7,
+        "rms": 0.12628592325775254
+      },
+      "independent_source_descending_minus_ascending_cents": -0.0003073484407423166,
+      "views": {
+        "raw": {
+          "native": {
+            "statuses": [
+              "supported_present_fundamental",
+              "supported_present_fundamental"
+            ],
+            "ascending_descending_MIDI": [
+              56.99718756034913,
+              56.99729057004707
+            ],
+            "ascending_descending_nearest_note_options": [
+              [
+                57
+              ],
+              [
+                57
+              ]
+            ],
+            "same_observed_note_class": true,
+            "descending_minus_ascending_cents": 0.010300969793775039,
+            "supported_primitive_family_candidates_hz": [
+              [
+                219.96426326824712
+              ],
+              [
+                219.96557207566912
+              ]
+            ],
+            "ascending_descending_rms": [
+              0.08381655720302676,
+              0.08381116466265504
+            ],
+            "ascending_descending_observed_frames": [
+              [
+                74400,
+                84000
+              ],
+              [
+                242400,
+                252000
+              ]
+            ]
+          },
+          "reference": {
+            "statuses": [
+              "supported_present_fundamental",
+              "supported_present_fundamental"
+            ],
+            "ascending_descending_MIDI": [
+              57.970826934998406,
+              57.97134870407804
+            ],
+            "ascending_descending_nearest_note_options": [
+              [
+                58
+              ],
+              [
+                58
+              ]
+            ],
+            "same_observed_note_class": true,
+            "descending_minus_ascending_cents": 0.05217690796328611,
+            "supported_primitive_family_candidates_hz": [
+              [
+                232.68944468302763
+              ],
+              [
+                232.69645771439912
+              ]
+            ],
+            "ascending_descending_rms": [
+              0.09021817594721199,
+              0.08302211572999907
+            ],
+            "ascending_descending_observed_frames": [
+              [
+                74400,
+                84000
+              ],
+              [
+                242400,
+                252000
+              ]
+            ]
+          }
+        },
+        "fixed_neutral_time": {
+          "native": {
+            "statuses": [
+              "supported_present_fundamental",
+              "supported_present_fundamental"
+            ],
+            "ascending_descending_MIDI": [
+              56.99716767077584,
+              56.997045315878424
+            ],
+            "ascending_descending_nearest_note_options": [
+              [
+                57
+              ],
+              [
+                57
+              ]
+            ],
+            "same_observed_note_class": true,
+            "descending_minus_ascending_cents": -0.012235489741385663,
+            "supported_primitive_family_candidates_hz": [
+              [
+                219.96401055875202
+              ],
+              [
+                219.96245596947776
+              ]
+            ],
+            "ascending_descending_rms": [
+              0.08382110509669279,
+              0.08384394057363515
+            ],
+            "ascending_descending_observed_frames": [
+              [
+                76448,
+                86048
+              ],
+              [
+                244448,
+                254048
+              ]
+            ]
+          },
+          "reference": {
+            "statuses": [
+              "supported_present_fundamental",
+              "supported_present_fundamental"
+            ],
+            "ascending_descending_MIDI": [
+              57.970788851289555,
+              57.97142108434909
+            ],
+            "ascending_descending_nearest_note_options": [
+              [
+                58
+              ],
+              [
+                58
+              ]
+            ],
+            "same_observed_note_class": true,
+            "descending_minus_ascending_cents": 0.06322330595338599,
+            "supported_primitive_family_candidates_hz": [
+              [
+                232.68893281305125
+              ],
+              [
+                232.69743058504582
+              ]
+            ],
+            "ascending_descending_rms": [
+              0.09077452628022668,
+              0.08222292201446388
+            ],
+            "ascending_descending_observed_frames": [
+              [
+                76819,
+                86419
+              ],
+              [
+                244819,
+                254419
+              ]
+            ]
+          }
+        }
+      }
+    },
+    {
+      "known_source_midi_A440": 57.51,
+      "role": "opposing_predecessor_directions_interior",
+      "ascending_source": {
+        "plateau_index": 3,
+        "source_time_frames": [
+          98400,
+          108000
+        ],
+        "status": "supported_present_fundamental",
+        "midi_A440": 57.509962913552904,
+        "supported_primitive_family_candidates_hz": [
+          226.57684509567756
+        ],
+        "nearest_note_options": [
+          58
+        ],
+        "yin_candidate_count": 7,
+        "rms": 0.12526752895699145
+      },
+      "descending_source": {
+        "plateau_index": 8,
+        "source_time_frames": [
+          218400,
+          228000
+        ],
+        "status": "supported_present_fundamental",
+        "midi_A440": 57.50996238790751,
+        "supported_primitive_family_candidates_hz": [
+          226.5768382162453
+        ],
+        "nearest_note_options": [
+          58
+        ],
+        "yin_candidate_count": 7,
+        "rms": 0.12614653638453927
+      },
+      "independent_source_descending_minus_ascending_cents": -5.2564539743116256e-05,
+      "views": {
+        "raw": {
+          "native": {
+            "statuses": [
+              "supported_present_fundamental",
+              "supported_present_fundamental"
+            ],
+            "ascending_descending_MIDI": [
+              57.99763389600017,
+              57.997673950249634
+            ],
+            "ascending_descending_nearest_note_options": [
+              [
+                58
+              ],
+              [
+                58
+              ]
+            ],
+            "same_observed_note_class": true,
+            "descending_minus_ascending_cents": 0.004005424946740277,
+            "supported_primitive_family_candidates_hz": [
+              [
+                233.05002727941468
+              ],
+              [
+                233.05056647021536
+              ]
+            ],
+            "ascending_descending_rms": [
+              0.08301688791418829,
+              0.0827317819759438
+            ],
+            "ascending_descending_observed_frames": [
+              [
+                98400,
+                108000
+              ],
+              [
+                218400,
+                228000
+              ]
+            ]
+          },
+          "reference": {
+            "statuses": [
+              "supported_present_fundamental",
+              "supported_present_fundamental"
+            ],
+            "ascending_descending_MIDI": [
+              57.99037825477055,
+              57.990760344457044
+            ],
+            "ascending_descending_nearest_note_options": [
+              [
+                58
+              ],
+              [
+                58
+              ]
+            ],
+            "same_observed_note_class": true,
+            "descending_minus_ascending_cents": 0.03820896864965562,
+            "supported_primitive_family_candidates_hz": [
+              [
+                232.9523759479183
+              ],
+              [
+                232.95751734879224
+              ]
+            ],
+            "ascending_descending_rms": [
+              0.09560626247351207,
+              0.08879064547555643
+            ],
+            "ascending_descending_observed_frames": [
+              [
+                98400,
+                108000
+              ],
+              [
+                218400,
+                228000
+              ]
+            ]
+          }
+        },
+        "fixed_neutral_time": {
+          "native": {
+            "statuses": [
+              "supported_present_fundamental",
+              "supported_present_fundamental"
+            ],
+            "ascending_descending_MIDI": [
+              57.997615094105214,
+              57.99766725357278
+            ],
+            "ascending_descending_nearest_note_options": [
+              [
+                58
+              ],
+              [
+                58
+              ]
+            ],
+            "same_observed_note_class": true,
+            "descending_minus_ascending_cents": 0.005215946756464973,
+            "supported_primitive_family_candidates_hz": [
+              [
+                233.0497741778912
+              ],
+              [
+                233.0504763227258
+              ]
+            ],
+            "ascending_descending_rms": [
+              0.0830156840121794,
+              0.08272175942516839
+            ],
+            "ascending_descending_observed_frames": [
+              [
+                100448,
+                110048
+              ],
+              [
+                220448,
+                230048
+              ]
+            ]
+          },
+          "reference": {
+            "statuses": [
+              "supported_present_fundamental",
+              "supported_present_fundamental"
+            ],
+            "ascending_descending_MIDI": [
+              57.99038194420558,
+              57.9907126712241
+            ],
+            "ascending_descending_nearest_note_options": [
+              [
+                58
+              ],
+              [
+                58
+              ]
+            ],
+            "same_observed_note_class": true,
+            "descending_minus_ascending_cents": 0.03307270185217703,
+            "supported_primitive_family_candidates_hz": [
+              [
+                232.95242559243326
+              ],
+              [
+                232.95687585131788
+              ]
+            ],
+            "ascending_descending_rms": [
+              0.09580651206018223,
+              0.08889418900238705
+            ],
+            "ascending_descending_observed_frames": [
+              [
+                100819,
+                110419
+              ],
+              [
+                220819,
+                230419
+              ]
+            ]
+          }
+        }
+      }
+    },
+    {
+      "known_source_midi_A440": 57.55,
+      "role": "opposing_predecessor_directions_interior",
+      "ascending_source": {
+        "plateau_index": 4,
+        "source_time_frames": [
+          122400,
+          132000
+        ],
+        "status": "supported_present_fundamental",
+        "midi_A440": 57.55039167313991,
+        "supported_primitive_family_candidates_hz": [
+          227.10657848831403
+        ],
+        "nearest_note_options": [
+          58
+        ],
+        "yin_candidate_count": 7,
+        "rms": 0.12499466554771102
+      },
+      "descending_source": {
+        "plateau_index": 7,
+        "source_time_frames": [
+          194400,
+          204000
+        ],
+        "status": "supported_present_fundamental",
+        "midi_A440": 57.550389557677946,
+        "supported_primitive_family_candidates_hz": [
+          227.1065507372829
+        ],
+        "nearest_note_options": [
+          58
+        ],
+        "yin_candidate_count": 7,
+        "rms": 0.12480355382266667
+      },
+      "independent_source_descending_minus_ascending_cents": -0.00021154619673779962,
+      "views": {
+        "raw": {
+          "native": {
+            "statuses": [
+              "supported_present_fundamental",
+              "supported_present_fundamental"
+            ],
+            "ascending_descending_MIDI": [
+              57.99899802899189,
+              57.999057345873844
+            ],
+            "ascending_descending_nearest_note_options": [
+              [
+                58
+              ],
+              [
+                58
+              ]
+            ],
+            "same_observed_note_class": true,
+            "descending_minus_ascending_cents": 0.005931688195204288,
+            "supported_primitive_family_candidates_hz": [
+              [
+                233.06839127568708
+              ],
+              [
+                233.06918983403006
+              ]
+            ],
+            "ascending_descending_rms": [
+              0.07967737445864766,
+              0.07970580682079993
+            ],
+            "ascending_descending_observed_frames": [
+              [
+                122400,
+                132000
+              ],
+              [
+                194400,
+                204000
+              ]
+            ]
+          },
+          "reference": {
+            "statuses": [
+              "supported_present_fundamental",
+              "supported_present_fundamental"
+            ],
+            "ascending_descending_MIDI": [
+              57.99561707815131,
+              57.99571921618634
+            ],
+            "ascending_descending_nearest_note_options": [
+              [
+                58
+              ],
+              [
+                58
+              ]
+            ],
+            "same_observed_note_class": true,
+            "descending_minus_ascending_cents": 0.010213803502523433,
+            "supported_primitive_family_candidates_hz": [
+              [
+                233.0228794724314
+              ],
+              [
+                233.02425424721966
+              ]
+            ],
+            "ascending_descending_rms": [
+              0.09559744934408933,
+              0.09493001038275058
+            ],
+            "ascending_descending_observed_frames": [
+              [
+                122400,
+                132000
+              ],
+              [
+                194400,
+                204000
+              ]
+            ]
+          }
+        },
+        "fixed_neutral_time": {
+          "native": {
+            "statuses": [
+              "supported_present_fundamental",
+              "supported_present_fundamental"
+            ],
+            "ascending_descending_MIDI": [
+              57.999007063360835,
+              57.99893917518204
+            ],
+            "ascending_descending_nearest_note_options": [
+              [
+                58
+              ],
+              [
+                58
+              ]
+            ],
+            "same_observed_note_class": true,
+            "descending_minus_ascending_cents": -0.006788817879765929,
+            "supported_primitive_family_candidates_hz": [
+              [
+                233.0685129014364
+              ],
+              [
+                233.0675989541939
+              ]
+            ],
+            "ascending_descending_rms": [
+              0.07964449940707359,
+              0.07974695463695369
+            ],
+            "ascending_descending_observed_frames": [
+              [
+                124448,
+                134048
+              ],
+              [
+                196448,
+                206048
+              ]
+            ]
+          },
+          "reference": {
+            "statuses": [
+              "supported_present_fundamental",
+              "supported_present_fundamental"
+            ],
+            "ascending_descending_MIDI": [
+              57.99554640755707,
+              57.99575731154126
+            ],
+            "ascending_descending_nearest_note_options": [
+              [
+                58
+              ],
+              [
+                58
+              ]
+            ],
+            "same_observed_note_class": true,
+            "descending_minus_ascending_cents": 0.021090398418976974,
+            "supported_primitive_family_candidates_hz": [
+              [
+                233.0219282531689
+              ],
+              [
+                233.02476701159392
+              ]
+            ],
+            "ascending_descending_rms": [
+              0.09567466936263436,
+              0.09382540666979276
+            ],
+            "ascending_descending_observed_frames": [
+              [
+                124819,
+                134419
+              ],
+              [
+                196819,
+                206419
+              ]
+            ]
+          }
+        }
+      }
+    },
+    {
+      "known_source_midi_A440": 57.6,
+      "role": "ascending_vs_same_pitch_turnaround_repeat",
+      "ascending_source": {
+        "plateau_index": 5,
+        "source_time_frames": [
+          146400,
+          156000
+        ],
+        "status": "supported_present_fundamental",
+        "midi_A440": 57.59986366694212,
+        "supported_primitive_family_candidates_hz": [
+          227.7564896770429
+        ],
+        "nearest_note_options": [
+          58
+        ],
+        "yin_candidate_count": 7,
+        "rms": 0.12570963113845438
+      },
+      "descending_source": {
+        "plateau_index": 6,
+        "source_time_frames": [
+          170400,
+          180000
+        ],
+        "status": "supported_present_fundamental",
+        "midi_A440": 57.599863542795035,
+        "supported_primitive_family_candidates_hz": [
+          227.75648804379722
+        ],
+        "nearest_note_options": [
+          58
+        ],
+        "yin_candidate_count": 7,
+        "rms": 0.12571134243545778
+      },
+      "independent_source_descending_minus_ascending_cents": -1.2414708550068099e-05,
+      "views": {
+        "raw": {
+          "native": {
+            "statuses": [
+              "supported_present_fundamental",
+              "supported_present_fundamental"
+            ],
+            "ascending_descending_MIDI": [
+              58.00010540348724,
+              58.000108473578166
+            ],
+            "ascending_descending_nearest_note_options": [
+              [
+                58
+              ],
+              [
+                58
+              ]
+            ],
+            "same_observed_note_class": true,
+            "descending_minus_ascending_cents": 0.00030700909263714493,
+            "supported_primitive_family_candidates_hz": [
+              [
+                233.08329984607406
+              ],
+              [
+                233.08334117999922
+              ]
+            ],
+            "ascending_descending_rms": [
+              0.06943467688143254,
+              0.06945577496409241
+            ],
+            "ascending_descending_observed_frames": [
+              [
+                146400,
+                156000
+              ],
+              [
+                170400,
+                180000
+              ]
+            ]
+          },
+          "reference": {
+            "statuses": [
+              "supported_present_fundamental",
+              "supported_present_fundamental"
+            ],
+            "ascending_descending_MIDI": [
+              57.97648594729001,
+              57.9762239134548
+            ],
+            "ascending_descending_nearest_note_options": [
+              [
+                58
+              ],
+              [
+                58
+              ]
+            ],
+            "same_observed_note_class": true,
+            "descending_minus_ascending_cents": -0.02620338352059548,
+            "supported_primitive_family_candidates_hz": [
+              [
+                232.7655180288915
+              ],
+              [
+                232.76199499398777
+              ]
+            ],
+            "ascending_descending_rms": [
+              0.09631145359304182,
+              0.09523102699818103
+            ],
+            "ascending_descending_observed_frames": [
+              [
+                146400,
+                156000
+              ],
+              [
+                170400,
+                180000
+              ]
+            ]
+          }
+        },
+        "fixed_neutral_time": {
+          "native": {
+            "statuses": [
+              "supported_present_fundamental",
+              "supported_present_fundamental"
+            ],
+            "ascending_descending_MIDI": [
+              58.00017367245345,
+              58.00013466131246
+            ],
+            "ascending_descending_nearest_note_options": [
+              [
+                58
+              ],
+              [
+                58
+              ]
+            ],
+            "same_observed_note_class": true,
+            "descending_minus_ascending_cents": -0.0039011140991362936,
+            "supported_primitive_family_candidates_hz": [
+              [
+                233.0842189816065
+              ],
+              [
+                233.08369375677682
+              ]
+            ],
+            "ascending_descending_rms": [
+              0.06968552820312097,
+              0.06944017977213596
+            ],
+            "ascending_descending_observed_frames": [
+              [
+                148448,
+                158048
+              ],
+              [
+                172448,
+                182048
+              ]
+            ]
+          },
+          "reference": {
+            "statuses": [
+              "supported_present_fundamental",
+              "supported_present_fundamental"
+            ],
+            "ascending_descending_MIDI": [
+              57.976487915683904,
+              57.97651412429381
+            ],
+            "ascending_descending_nearest_note_options": [
+              [
+                58
+              ],
+              [
+                58
+              ]
+            ],
+            "same_observed_note_class": true,
+            "descending_minus_ascending_cents": 0.0026208609902766966,
+            "supported_primitive_family_candidates_hz": [
+              [
+                232.76554449407408
+              ],
+              [
+                232.76589687080647
+              ]
+            ],
+            "ascending_descending_rms": [
+              0.09617039680254456,
+              0.09608239756914468
+            ],
+            "ascending_descending_observed_frames": [
+              [
+                148819,
+                158419
+              ],
+              [
+                172819,
+                182419
+              ]
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "paired_summary": {
+    "raw": {
+      "native": {
+        "same_observed_note_class_pairs": 6,
+        "opposing_predecessor_interior_pairs_same_class": 4,
+        "maximum_absolute_pair_output_delta_cents": 0.01284460680039956,
+        "note_classes_in_capture_order": [
+          [
+            57
+          ],
+          [
+            57
+          ],
+          [
+            57
+          ],
+          [
+            58
+          ],
+          [
+            58
+          ],
+          [
+            58
+          ],
+          [
+            58
+          ],
+          [
+            58
+          ],
+          [
+            58
+          ],
+          [
+            57
+          ],
+          [
+            57
+          ],
+          [
+            57
+          ]
+        ]
+      },
+      "reference": {
+        "same_observed_note_class_pairs": 6,
+        "opposing_predecessor_interior_pairs_same_class": 4,
+        "maximum_absolute_pair_output_delta_cents": 0.05217690796328611,
+        "note_classes_in_capture_order": [
+          [
+            57
+          ],
+          [
+            57
+          ],
+          [
+            58
+          ],
+          [
+            58
+          ],
+          [
+            58
+          ],
+          [
+            58
+          ],
+          [
+            58
+          ],
+          [
+            58
+          ],
+          [
+            58
+          ],
+          [
+            58
+          ],
+          [
+            57
+          ],
+          [
+            57
+          ]
+        ]
+      }
+    },
+    "fixed_neutral_time": {
+      "native": {
+        "same_observed_note_class_pairs": 6,
+        "opposing_predecessor_interior_pairs_same_class": 4,
+        "maximum_absolute_pair_output_delta_cents": 0.020317610603370895,
+        "note_classes_in_capture_order": [
+          [
+            57
+          ],
+          [
+            57
+          ],
+          [
+            57
+          ],
+          [
+            58
+          ],
+          [
+            58
+          ],
+          [
+            58
+          ],
+          [
+            58
+          ],
+          [
+            58
+          ],
+          [
+            58
+          ],
+          [
+            57
+          ],
+          [
+            57
+          ],
+          [
+            57
+          ]
+        ]
+      },
+      "reference": {
+        "same_observed_note_class_pairs": 6,
+        "opposing_predecessor_interior_pairs_same_class": 4,
+        "maximum_absolute_pair_output_delta_cents": 0.06322330595338599,
+        "note_classes_in_capture_order": [
+          [
+            57
+          ],
+          [
+            57
+          ],
+          [
+            58
+          ],
+          [
+            58
+          ],
+          [
+            58
+          ],
+          [
+            58
+          ],
+          [
+            58
+          ],
+          [
+            58
+          ],
+          [
+            58
+          ],
+          [
+            58
+          ],
+          [
+            57
+          ],
+          [
+            57
+          ]
+        ]
+      }
+    }
+  },
+  "conditional_effective_steady_transition_bounds": {
+    "raw": {
+      "native": {
+        "known_fixture_MIDI": {
+          "ascending": {
+            "status": "conditional_closed_conservative_interval",
+            "source_MIDI_interval": [
+              57.49,
+              57.51
+            ],
+            "width_cents": 1.999999999999602,
+            "relative_to_nominal_57_5_cents": [
+              -0.999999999999801,
+              0.999999999999801
+            ],
+            "bounding_plateau_indices": [
+              2,
+              3
+            ],
+            "labels_by_increasing_input": [
+              57,
+              57,
+              57,
+              58,
+              58,
+              58
+            ],
+            "endpoint_inclusion": "unspecified; closed interval is conservative"
+          },
+          "descending": {
+            "status": "conditional_closed_conservative_interval",
+            "source_MIDI_interval": [
+              57.49,
+              57.51
+            ],
+            "width_cents": 1.999999999999602,
+            "relative_to_nominal_57_5_cents": [
+              -0.999999999999801,
+              0.999999999999801
+            ],
+            "bounding_plateau_indices": [
+              9,
+              8
+            ],
+            "labels_by_increasing_input": [
+              57,
+              57,
+              57,
+              58,
+              58,
+              58
+            ],
+            "endpoint_inclusion": "unspecified; closed interval is conservative"
+          },
+          "conditional_signed_hysteresis_interval_cents": [
+            -1.999999999999602,
+            1.999999999999602
+          ],
+          "conditional_conventional_nonnegative_hysteresis_interval_cents": [
+            0,
+            1.999999999999602
+          ],
+          "zero_hysteresis_compatible": true
+        },
+        "independent_source_estimator_MIDI": {
+          "ascending": {
+            "status": "conditional_closed_conservative_interval",
+            "source_MIDI_interval": [
+              57.49032766422732,
+              57.509962913552904
+            ],
+            "width_cents": 1.9635249325581583,
+            "relative_to_nominal_57_5_cents": [
+              -0.9672335772677343,
+              0.996291355290424
+            ],
+            "bounding_plateau_indices": [
+              2,
+              3
+            ],
+            "labels_by_increasing_input": [
+              57,
+              57,
+              57,
+              58,
+              58,
+              58
+            ],
+            "endpoint_inclusion": "unspecified; closed interval is conservative"
+          },
+          "descending": {
+            "status": "conditional_closed_conservative_interval",
+            "source_MIDI_interval": [
+              57.490324590742915,
+              57.50996238790751
+            ],
+            "width_cents": 1.9637797164591575,
+            "relative_to_nominal_57_5_cents": [
+              -0.9675409257084766,
+              0.9962387907506809
+            ],
+            "bounding_plateau_indices": [
+              9,
+              8
+            ],
+            "labels_by_increasing_input": [
+              57,
+              57,
+              57,
+              58,
+              58,
+              58
+            ],
+            "endpoint_inclusion": "unspecified; closed interval is conservative"
+          },
+          "conditional_signed_hysteresis_interval_cents": [
+            -1.9634723680184152,
+            1.9638322809989006
+          ],
+          "conditional_conventional_nonnegative_hysteresis_interval_cents": [
+            0,
+            1.9638322809989006
+          ],
+          "zero_hysteresis_compatible": true
+        }
+      },
+      "reference": {
+        "known_fixture_MIDI": {
+          "ascending": {
+            "status": "conditional_closed_conservative_interval",
+            "source_MIDI_interval": [
+              57.45,
+              57.49
+            ],
+            "width_cents": 3.9999999999999147,
+            "relative_to_nominal_57_5_cents": [
+              -4.999999999999716,
+              -0.999999999999801
+            ],
+            "bounding_plateau_indices": [
+              1,
+              2
+            ],
+            "labels_by_increasing_input": [
+              57,
+              57,
+              58,
+              58,
+              58,
+              58
+            ],
+            "endpoint_inclusion": "unspecified; closed interval is conservative"
+          },
+          "descending": {
+            "status": "conditional_closed_conservative_interval",
+            "source_MIDI_interval": [
+              57.45,
+              57.49
+            ],
+            "width_cents": 3.9999999999999147,
+            "relative_to_nominal_57_5_cents": [
+              -4.999999999999716,
+              -0.999999999999801
+            ],
+            "bounding_plateau_indices": [
+              10,
+              9
+            ],
+            "labels_by_increasing_input": [
+              57,
+              57,
+              58,
+              58,
+              58,
+              58
+            ],
+            "endpoint_inclusion": "unspecified; closed interval is conservative"
+          },
+          "conditional_signed_hysteresis_interval_cents": [
+            -3.9999999999999147,
+            3.9999999999999147
+          ],
+          "conditional_conventional_nonnegative_hysteresis_interval_cents": [
+            0,
+            3.9999999999999147
+          ],
+          "zero_hysteresis_compatible": true
+        },
+        "independent_source_estimator_MIDI": {
+          "ascending": {
+            "status": "conditional_closed_conservative_interval",
+            "source_MIDI_interval": [
+              57.44989702546037,
+              57.49032766422732
+            ],
+            "width_cents": 4.04306387669493,
+            "relative_to_nominal_57_5_cents": [
+              -5.010297453962664,
+              -0.9672335772677343
+            ],
+            "bounding_plateau_indices": [
+              1,
+              2
+            ],
+            "labels_by_increasing_input": [
+              57,
+              57,
+              58,
+              58,
+              58,
+              58
+            ],
+            "endpoint_inclusion": "unspecified; closed interval is conservative"
+          },
+          "descending": {
+            "status": "conditional_closed_conservative_interval",
+            "source_MIDI_interval": [
+              57.44989664408421,
+              57.490324590742915
+            ],
+            "width_cents": 4.042794665870275,
+            "relative_to_nominal_57_5_cents": [
+              -5.010335591578752,
+              -0.9675409257084766
+            ],
+            "bounding_plateau_indices": [
+              10,
+              9
+            ],
+            "labels_by_increasing_input": [
+              57,
+              57,
+              58,
+              58,
+              58,
+              58
+            ],
+            "endpoint_inclusion": "unspecified; closed interval is conservative"
+          },
+          "conditional_signed_hysteresis_interval_cents": [
+            -4.042756528254188,
+            4.0431020143110175
+          ],
+          "conditional_conventional_nonnegative_hysteresis_interval_cents": [
+            0,
+            4.0431020143110175
+          ],
+          "zero_hysteresis_compatible": true
+        }
+      }
+    },
+    "fixed_neutral_time": {
+      "native": {
+        "known_fixture_MIDI": {
+          "ascending": {
+            "status": "conditional_closed_conservative_interval",
+            "source_MIDI_interval": [
+              57.49,
+              57.51
+            ],
+            "width_cents": 1.999999999999602,
+            "relative_to_nominal_57_5_cents": [
+              -0.999999999999801,
+              0.999999999999801
+            ],
+            "bounding_plateau_indices": [
+              2,
+              3
+            ],
+            "labels_by_increasing_input": [
+              57,
+              57,
+              57,
+              58,
+              58,
+              58
+            ],
+            "endpoint_inclusion": "unspecified; closed interval is conservative"
+          },
+          "descending": {
+            "status": "conditional_closed_conservative_interval",
+            "source_MIDI_interval": [
+              57.49,
+              57.51
+            ],
+            "width_cents": 1.999999999999602,
+            "relative_to_nominal_57_5_cents": [
+              -0.999999999999801,
+              0.999999999999801
+            ],
+            "bounding_plateau_indices": [
+              9,
+              8
+            ],
+            "labels_by_increasing_input": [
+              57,
+              57,
+              57,
+              58,
+              58,
+              58
+            ],
+            "endpoint_inclusion": "unspecified; closed interval is conservative"
+          },
+          "conditional_signed_hysteresis_interval_cents": [
+            -1.999999999999602,
+            1.999999999999602
+          ],
+          "conditional_conventional_nonnegative_hysteresis_interval_cents": [
+            0,
+            1.999999999999602
+          ],
+          "zero_hysteresis_compatible": true
+        },
+        "independent_source_estimator_MIDI": {
+          "ascending": {
+            "status": "conditional_closed_conservative_interval",
+            "source_MIDI_interval": [
+              57.49032766422732,
+              57.509962913552904
+            ],
+            "width_cents": 1.9635249325581583,
+            "relative_to_nominal_57_5_cents": [
+              -0.9672335772677343,
+              0.996291355290424
+            ],
+            "bounding_plateau_indices": [
+              2,
+              3
+            ],
+            "labels_by_increasing_input": [
+              57,
+              57,
+              57,
+              58,
+              58,
+              58
+            ],
+            "endpoint_inclusion": "unspecified; closed interval is conservative"
+          },
+          "descending": {
+            "status": "conditional_closed_conservative_interval",
+            "source_MIDI_interval": [
+              57.490324590742915,
+              57.50996238790751
+            ],
+            "width_cents": 1.9637797164591575,
+            "relative_to_nominal_57_5_cents": [
+              -0.9675409257084766,
+              0.9962387907506809
+            ],
+            "bounding_plateau_indices": [
+              9,
+              8
+            ],
+            "labels_by_increasing_input": [
+              57,
+              57,
+              57,
+              58,
+              58,
+              58
+            ],
+            "endpoint_inclusion": "unspecified; closed interval is conservative"
+          },
+          "conditional_signed_hysteresis_interval_cents": [
+            -1.9634723680184152,
+            1.9638322809989006
+          ],
+          "conditional_conventional_nonnegative_hysteresis_interval_cents": [
+            0,
+            1.9638322809989006
+          ],
+          "zero_hysteresis_compatible": true
+        }
+      },
+      "reference": {
+        "known_fixture_MIDI": {
+          "ascending": {
+            "status": "conditional_closed_conservative_interval",
+            "source_MIDI_interval": [
+              57.45,
+              57.49
+            ],
+            "width_cents": 3.9999999999999147,
+            "relative_to_nominal_57_5_cents": [
+              -4.999999999999716,
+              -0.999999999999801
+            ],
+            "bounding_plateau_indices": [
+              1,
+              2
+            ],
+            "labels_by_increasing_input": [
+              57,
+              57,
+              58,
+              58,
+              58,
+              58
+            ],
+            "endpoint_inclusion": "unspecified; closed interval is conservative"
+          },
+          "descending": {
+            "status": "conditional_closed_conservative_interval",
+            "source_MIDI_interval": [
+              57.45,
+              57.49
+            ],
+            "width_cents": 3.9999999999999147,
+            "relative_to_nominal_57_5_cents": [
+              -4.999999999999716,
+              -0.999999999999801
+            ],
+            "bounding_plateau_indices": [
+              10,
+              9
+            ],
+            "labels_by_increasing_input": [
+              57,
+              57,
+              58,
+              58,
+              58,
+              58
+            ],
+            "endpoint_inclusion": "unspecified; closed interval is conservative"
+          },
+          "conditional_signed_hysteresis_interval_cents": [
+            -3.9999999999999147,
+            3.9999999999999147
+          ],
+          "conditional_conventional_nonnegative_hysteresis_interval_cents": [
+            0,
+            3.9999999999999147
+          ],
+          "zero_hysteresis_compatible": true
+        },
+        "independent_source_estimator_MIDI": {
+          "ascending": {
+            "status": "conditional_closed_conservative_interval",
+            "source_MIDI_interval": [
+              57.44989702546037,
+              57.49032766422732
+            ],
+            "width_cents": 4.04306387669493,
+            "relative_to_nominal_57_5_cents": [
+              -5.010297453962664,
+              -0.9672335772677343
+            ],
+            "bounding_plateau_indices": [
+              1,
+              2
+            ],
+            "labels_by_increasing_input": [
+              57,
+              57,
+              58,
+              58,
+              58,
+              58
+            ],
+            "endpoint_inclusion": "unspecified; closed interval is conservative"
+          },
+          "descending": {
+            "status": "conditional_closed_conservative_interval",
+            "source_MIDI_interval": [
+              57.44989664408421,
+              57.490324590742915
+            ],
+            "width_cents": 4.042794665870275,
+            "relative_to_nominal_57_5_cents": [
+              -5.010335591578752,
+              -0.9675409257084766
+            ],
+            "bounding_plateau_indices": [
+              10,
+              9
+            ],
+            "labels_by_increasing_input": [
+              57,
+              57,
+              58,
+              58,
+              58,
+              58
+            ],
+            "endpoint_inclusion": "unspecified; closed interval is conservative"
+          },
+          "conditional_signed_hysteresis_interval_cents": [
+            -4.042756528254188,
+            4.0431020143110175
+          ],
+          "conditional_conventional_nonnegative_hysteresis_interval_cents": [
+            0,
+            4.0431020143110175
+          ],
+          "zero_hysteresis_compatible": true
+        }
+      }
+    }
+  },
+  "native_source_audit": {
+    "quantize_expression": "shift += std::round(tracked_MIDI) - tracked_MIDI, in Mode1 while voiced; Pitch offset is applied separately",
+    "explicit_note_hysteresis": "No separate selected-note latch or ascending/descending threshold in the audited Quantize expression.",
+    "history_mechanisms": [
+      "Three recursive input lowpass states feed a512-sample decimated tracker ring.",
+      "At48kHz the decimation is4; tracker analysis is every256 decimated samples, about21.333ms, with42.667ms ring span.",
+      "2048-sample STFT frames,256-sample hops, previous-frame phase/frequency and overlap-add state retain synthesis history."
+    ],
+    "limit": "Hard rounding has no explicit note hysteresis; tracker, recursive filters and frame/synthesis history still permit effective history dependence. No private reference implementation was inspected."
+  },
+  "interpretation": [
+    "All six physical-pitch pairs have the same observed note class in both views for both processors; the four interior pairs approach from opposing directions. The endpoint pair roles are explicitly limited.",
+    "Native nominal effective transition brackets are57.49..57.51 in both directions; reference brackets are57.45..57.49 in both directions. These are conditional sampled-response intervals, not internal quantizer thresholds.",
+    "The reference bracket is shifted below the nominal57.5 boundary in both directions. Its same MIDI58-class response at both57.49 plateaus does not demonstrate a history split; effective detector/threshold bias remains distinct from hysteresis.",
+    "The one-cent nominal boundary margins at57.49/57.51 and unknown internal tracker decisions prevent a quantization-law defect conclusion from nominal-side disagreement. No family or target adjudication changes are made.",
+    "Zero signed hysteresis is compatible; same-class pairs cannot establish its exact absence. Under a conventional nonnegative two-threshold model, the nominal-grid bounds are0..2cents native and0..4cents reference for this schedule only.",
+    "Only aggregate late200ms observations within500ms plateaus are measured. No transition timestamp, every-sample stability, asymptotic response, history below the source grid, dynamic-contour, listening or sonic-equivalence claim follows."
+  ]
+}
