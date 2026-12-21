@@ -1,0 +1,89 @@
+{
+  "schema": "voxshift-published-dsp-lab-main-integration-v1",
+  "created_utc": "2026-12-21T13:20:47.815769+00:00",
+  "status": "local_verification_passed_ready_to_publish_voxshift",
+  "published_dsp_lab_commit": "63643e8aa908042e96864ad5cbc1815e4a34211c",
+  "voxshift_research_commit": "362420a2c535efcdf962de97f2b9efb1541b99f1",
+  "voxshift_main_merge_commit": "023705c138c7f091b7d4409d15a72deb1f793c3f",
+  "source_scope": "Includes required F400 ancestry, F500 research and direct installed-plugin behavior verification. Production plugin DSP/build/skin/installer sources remain unchanged by the integration.",
+  "fresh_noneditable_install": {
+    "origin": {
+      "url": "https://github.com/freqheads/dsp-lab.git",
+      "vcs_info": {
+        "commit_id": "63643e8aa908042e96864ad5cbc1815e4a34211c",
+        "requested_revision": "63643e8aa908042e96864ad5cbc1815e4a34211c",
+        "vcs": "git"
+      }
+    },
+    "version": "1.2.0.dev0",
+    "packages": {
+      "numpy": "2.5.5",
+      "pip": "25.1.1",
+      "pedalboard": "0.9.26",
+      "freqheads-dsp-lab": "1.2.0.dev0",
+      "build": "1.6.1",
+      "packaging": "26.4",
+      "pillow": "13.0.0",
+      "pyproject_hooks": "1.3.3",
+      "mido": "1.3.3",
+      "scipy": "1.18.1"
+    }
+  },
+  "verification": {
+    "voxshift_suite": {
+      "run": 95,
+      "passed": 90,
+      "skipped": 5,
+      "status": "passed"
+    },
+    "skin_suite": {
+      "run": 8,
+      "passed": 8,
+      "status": "passed"
+    },
+    "dsp_lab_suite": {
+      "unique_tests_passed": 65,
+      "initial_discovery_run": 63,
+      "initial_errors": 2,
+      "initial_tests_passed": 61,
+      "environment_setup": "Added optional mido test dependency; supplied the macOS SDK libc++ include directory to the C++ test through its supported CXXFLAGS setting. No library/test source changes.",
+      "affected_followup_run": 4,
+      "affected_followup_passed": 4,
+      "status": "all_65_unique_tests_passed"
+    },
+    "cxxflags_for_cpp_test": "-isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk -isystem /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1"
+  },
+  "local_test_logs": [
+    {
+      "path": "/private/tmp/voxshift-main-merge-tests.log",
+      "sha256": "5ea47e461e0b436ad77876b52b35bee85d9362fe4b5067229cd0729a7029f28f"
+    },
+    {
+      "path": "/private/tmp/voxshift-main-merge-skin-tests.log",
+      "sha256": "4310d501d5db5523286be2d73ceeb7b92f69d8f8a3dfc803eb1b0b137abb2261"
+    },
+    {
+      "path": "/private/tmp/dsp-lab-published-pin-tests.log",
+      "sha256": "eb94905695d24e2be683df0cf4842988cc940fbd926992a78e7fe074bd80be1b"
+    },
+    {
+      "path": "/private/tmp/dsp-lab-published-pin-affected-tests.log",
+      "sha256": "2d354896b0a37dceaf59c552064edb529851fb0334ac6769d8078a5294b21b12"
+    }
+  ],
+  "independent_static_review": {
+    "reviewer": "existing f500_100 agent",
+    "frozen_checkout_files_unchanged": 132,
+    "published_runtime_resources_matching_experimental_package": 39,
+    "installed_plugin_bundle_files_unchanged": 4,
+    "main_merge_preserves_prior_main_and_F400_and_F500_ancestry": true
+  },
+  "frozen_research_requirements_sha256": "e8900bd6dec27e7c6f642d6c7bde8fbfb378534e625306ea2d96c007d00f0c2a",
+  "frozen_final_execution_seal_sha256": "a9a2f473541627b2ae20ce91abf1acd9a41d72be2fd9fa67c95e86b3b7ddcbe1",
+  "frozen_V3_runtime_sha256": "b05943ba108fc2235f0756a2838634f3987bcc01d8fee6f607715620a53ad331",
+  "historical_captures_criteria_or_reports_rewritten": false,
+  "plugin_installation_performed": false,
+  "unsigned_commits_explicitly_authorized_by_user": true,
+  "global_signing_setting_unchanged": true,
+  "delivery_state_note": "The user subsequently requested merge/push and authorized unsigned commits. Earlier staged-only/unpublished wording remains a historical capture/delivery snapshot. New consumer pin is changed only in main, not in the frozen research worktree."
+}
