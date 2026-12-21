@@ -83,7 +83,17 @@ def patch(s):
         if(ReferenceWet::pre){left=referenceWet_.color(0,left);right=referenceWet_.color(1,right);}
 #endif
 '''+anchor)
-    s=replace_checked(s,'float dry=s.dry[pos_];s.dry[pos_]=in[ch];s.input[pos_]=in[ch];','''float dry=s.dry[pos_];s.dry[pos_]=rawDry[ch];s.input[pos_]=in[ch];
+    # Frozen experiments still use the original statement. Current source uses
+    # the shared read-before-write kernel; accept exactly one reviewed layout.
+    legacy='float dry=s.dry[pos_];s.dry[pos_]=in[ch];s.input[pos_]=in[ch];'
+    shared='float dry=dsp_lab::runtime::exchangeDelay(s.dry,std::size_t(pos_),in[ch]);s.input[pos_]=in[ch];'
+    if s.count(legacy)+s.count(shared)!=1:
+        raise ValueError('Expected unique frozen engine dry-delay patch anchor')
+    anchor=legacy if legacy in s else shared
+    replacement=('float dry=s.dry[pos_];s.dry[pos_]=rawDry[ch];s.input[pos_]=in[ch];'
+                 if anchor==legacy else
+                 'float dry=dsp_lab::runtime::exchangeDelay(s.dry,std::size_t(pos_),rawDry[ch]);s.input[pos_]=in[ch];')
+    s=replace_checked(s,anchor,replacement+'''
 #if VOXSHIFT_EXPERIMENTAL_FORMANT == 2
             dry=referenceWet_.dryDelay(ch,dry);
 #endif''')
@@ -100,7 +110,9 @@ def generate(best_parent=None, *, output=SCRATCH, frozen_project=None, color_pat
     """Generate opt-in projects; explicit paths never alter frozen candidate math."""
     SCRATCH=Path(output)
     COLOR=Path(color_path);FIT=Path(fit_path);FIT_SOURCE=Path(fit_source)
-    source=Path(frozen_project) if frozen_project else ROOT/'plugins/VoxShift'
+    # Historical byte/hash anchors must not follow subsequent live refactors.
+    # This original source snapshot is pinned and recorded in SOURCE.json.
+    source=Path(frozen_project) if frozen_project else ROOT/'evidence/formant-100/sources/released-parent'
     SCRATCH.mkdir(parents=True,exist_ok=True)
     frozen=SCRATCH/'frozen-central'
     if not frozen.exists():

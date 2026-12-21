@@ -26,6 +26,10 @@
 #if F100_EPOCH < 0 || F100_EPOCH > 3 || F100_TAPER < 0 || F100_TAPER > 2 || F100_SUPPORT < 0 || F100_SUPPORT > 2 || F100_INTERPOLATION < 0 || F100_INTERPOLATION > 1
 #error Unsupported F100 grain research variant
 #endif
+#include <dsp_lab/runtime_fft.hpp>
+#include <dsp_lab/runtime_dynamics.hpp>
+#include <dsp_lab/runtime_filters.hpp>
+#include <dsp_lab/runtime_delay.hpp>
 #include <algorithm>
 #include <array>
 #include <cmath>
@@ -45,11 +49,9 @@ public:
         for(int k=0;k<N/2;++k)roots_[k]={std::cos(-2*pi*k/N),std::sin(-2*pi*k/N)};
     }
     void run(std::array<std::complex<float>,N>& a,bool inverse=false)const{
-        for(int i=0;i<N;++i)if(i<rev_[i])std::swap(a[i],a[rev_[i]]);
-        for(int len=2;len<=N;len*=2)for(int i=0;i<N;i+=len)for(int j=0;j<len/2;++j){
-            const auto w=inverse?std::conj(roots_[j*N/len]):roots_[j*N/len];
-            const auto u=a[i+j],v=a[i+j+len/2]*w;a[i+j]=u+v;a[i+j+len/2]=u-v;
-        }
+        // Forward twiddles and inverse 1/N normalization retain VoxShift's convention.
+        dsp_lab::runtime::fftBitReverse(a,N,rev_);
+        dsp_lab::runtime::fftButterflies(a,N,roots_,inverse);
         if(inverse)for(auto& v:a)v*=1.0f/N;
     }
 };
@@ -239,8 +241,8 @@ class Engine {
         for(int k=0;k<B;++k){int a=std::max(0,k-r),b=std::min(B-1,k+r);out[k]=(prefix[b]-(a?prefix[a-1]:0))/(b-a+1);}
     }
     void frame(const Controls& c){
-        pitch_+=frameCoef_*(c.pitch-pitch_);
-        formant_+=frameCoef_*((c.formant+(c.link?pitch_:0))-formant_);
+        pitch_=dsp_lab::runtime::smooth(pitch_,float(c.pitch),frameCoef_);
+        formant_=dsp_lab::runtime::smooth(formant_,float((c.formant+(c.link?pitch_:0))),frameCoef_);
         float shift=pitch_;
         if(tracker_.voiced&&c.mode){float note=69+12*std::log2(tracker_.hz/440);shift+=(c.mode==1?std::round(note):72)-note;}
         float ratio=std::pow(2.f,bound(shift,-36,36)/12),fr=std::pow(2.f,bound(formant_,-24,24)/12);
@@ -297,9 +299,7 @@ class Engine {
         first_=false;
     }
     static float saturate(float x,float amount){
-        float bias=0.12f*amount,v=x*(1+amount*24)+bias;
-        float clipped=(v/(1+std::fabs(v))-bias/(1+bias))/(1+amount*2);
-        return x+(clipped-x)*amount;
+        return dsp_lab::runtime::rationalDrive(x,amount,0.12f,24.f,2.f);
     }
 public:
     static constexpr int latency=N;
@@ -353,15 +353,15 @@ public:
             grainMix_[ch]+=coef_*((grainActive?1.f:0.f)-grainMix_[ch]);
         }
 #endif
-        mix_+=coef_*(c.mix-mix_);gain_+=coef_*(c.gain-gain_);drive_+=coef_*(c.drive-drive_);bypass_+=coef_*((c.bypass?1.f:0)-bypass_);
+        mix_=dsp_lab::runtime::smooth(mix_,float(c.mix),coef_);gain_=dsp_lab::runtime::smooth(gain_,float(c.gain),coef_);drive_=dsp_lab::runtime::smooth(drive_,float(c.drive),coef_);bypass_=dsp_lab::runtime::smooth(bypass_,float((c.bypass?1.f:0)),coef_);
         const float in[2]={left,right};float out[2];
-        for(int ch=0;ch<2;++ch){auto& s=ch_[ch];float dry=s.dry[pos_];s.dry[pos_]=in[ch];s.input[pos_]=in[ch];
+        for(int ch=0;ch<2;++ch){auto& s=ch_[ch];float dry=dsp_lab::runtime::exchangeDelay(s.dry,std::size_t(pos_),in[ch]);s.input[pos_]=in[ch];
             float wet=s.ola[outPos_];s.ola[outPos_]=0;
 #if VOXSHIFT_EXPERIMENTAL_FORMANT == 2
             if(grainMix_[ch]>1.e-7f)wet+=(grainSample(ch,ratio)-wet)*grainMix_[ch];
 #endif
             float driven=saturate(wet,drive_);
-            float dc=driven-s.dcX+dcCoef_*s.dcY;s.dcX=driven;s.dcY=dc;wet+=(dc-wet)*drive_;
+            float dc=dsp_lab::runtime::dcBlock(driven,s.dcX,s.dcY,dcCoef_);wet+=(dc-wet)*drive_;
             float effect=(dry+(wet-dry)*mix_)*gain_;out[ch]=effect+(dry-effect)*bypass_;}
         outL=out[0];outR=out[1];
 #if VOXSHIFT_EXPERIMENTAL_FORMANT == 2

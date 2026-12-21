@@ -1,0 +1,98 @@
+{
+  "schema": 1,
+  "objective": "Exact unfitted same-platform output against the immutable pre-extraction source; no gain/latency/polarity fitting.",
+  "platform": "macOS-26.7.3-arm64-arm-64bit-Mach-O",
+  "shared_runtime_commit": "95b79a7993f613fc8de7bf5129b38e9eeb21dcbd",
+  "reference_commit": "a6bdc5ffb18e923c7a9c212cb7f3092525f8e3b9",
+  "compiler": "Apple clang version 21.0.0 (clang-2100.3.34.2)",
+  "probe_sha256": "97585d86286d1c572fe83d2c61eb952d140b0f97e3e0990e4d469c930189a89d",
+  "runtime_headers_sha256": {
+    "runtime.hpp": "9d054e53a91e65c103f33d16b4d51533dac43d192ee991e5437588d7069929d8",
+    "runtime_delay.hpp": "9b47dd4c97ddd1450793c0f3ee9efd68cc42d7ceb38e9699efec9f474010f12a",
+    "runtime_dynamics.hpp": "4a6236ea2270d8d3efb7a0e2ca9a3331b9d6ebc6808f059201d87b0d88783726",
+    "runtime_fft.hpp": "06a4bcf5fad1c013d0f884504b33635d832bdf175ba21d457b9438898593a7d7",
+    "runtime_filters.hpp": "8b4cf3475cfc4d3ae8c75e83544634b512351cc62f4ee7fb6042dfbfe0a32e62",
+    "runtime_limiter.hpp": "3933995d31e9b3f1060db6bc4a16b49eb1e33f7223dad1a05dd4304784f2f9ae",
+    "runtime_smoothing.hpp": "604a824ec3980adf16dd5854e87f898e5eea53d26c53f58ade0cafb61301ad13"
+  },
+  "rates_hz": [
+    8000,
+    44100,
+    48000,
+    96000,
+    192000
+  ],
+  "callback_frames": null,
+  "normal_contraction": "compiler-default",
+  "alternate_contraction": "off",
+  "comparisons": [
+    {
+      "recipe": "normal",
+      "profile": 0,
+      "equal": true,
+      "bytes": 4320040,
+      "reference_sha256": "66cc2b6aea40039584512f5ad499eadd0c03c9c2ba4e7cff7a517f859e66f1e2",
+      "candidate_sha256": "66cc2b6aea40039584512f5ad499eadd0c03c9c2ba4e7cff7a517f859e66f1e2",
+      "first_differing_byte": null
+    },
+    {
+      "recipe": "normal",
+      "profile": 1,
+      "equal": true,
+      "bytes": 4320040,
+      "reference_sha256": "66cc2b6aea40039584512f5ad499eadd0c03c9c2ba4e7cff7a517f859e66f1e2",
+      "candidate_sha256": "66cc2b6aea40039584512f5ad499eadd0c03c9c2ba4e7cff7a517f859e66f1e2",
+      "first_differing_byte": null
+    },
+    {
+      "recipe": "normal",
+      "profile": 2,
+      "equal": true,
+      "bytes": 4320040,
+      "reference_sha256": "66cc2b6aea40039584512f5ad499eadd0c03c9c2ba4e7cff7a517f859e66f1e2",
+      "candidate_sha256": "66cc2b6aea40039584512f5ad499eadd0c03c9c2ba4e7cff7a517f859e66f1e2",
+      "first_differing_byte": null
+    },
+    {
+      "recipe": "alternate",
+      "profile": 0,
+      "equal": true,
+      "bytes": 4320040,
+      "reference_sha256": "4457d76f98f802daccde0a9ddcfde8d9ecffd5ebd08375348202ad94f5d2e8b8",
+      "candidate_sha256": "4457d76f98f802daccde0a9ddcfde8d9ecffd5ebd08375348202ad94f5d2e8b8",
+      "first_differing_byte": null
+    },
+    {
+      "recipe": "alternate",
+      "profile": 1,
+      "equal": true,
+      "bytes": 4320040,
+      "reference_sha256": "4457d76f98f802daccde0a9ddcfde8d9ecffd5ebd08375348202ad94f5d2e8b8",
+      "candidate_sha256": "4457d76f98f802daccde0a9ddcfde8d9ecffd5ebd08375348202ad94f5d2e8b8",
+      "first_differing_byte": null
+    },
+    {
+      "recipe": "alternate",
+      "profile": 2,
+      "equal": true,
+      "bytes": 4320040,
+      "reference_sha256": "4457d76f98f802daccde0a9ddcfde8d9ecffd5ebd08375348202ad94f5d2e8b8",
+      "candidate_sha256": "4457d76f98f802daccde0a9ddcfde8d9ecffd5ebd08375348202ad94f5d2e8b8",
+      "first_differing_byte": null
+    }
+  ],
+  "additional_checks": [
+    "95 Python tests (8 skipped before native model fixtures); 8 skin tests (1 skipped)",
+    "Native host/audio verification",
+    "5 compiled original/minimum-phase/PSOLA behavior checks after preserving all native models"
+  ],
+  "hardware_execution": false,
+  "listening_acceptance": false,
+  "limitations": "These deterministic source/adapter cohorts do not establish universal cross-platform, commercial-reference, hardware, CPU or perceptual equivalence.",
+  "rejected_implementation": {
+    "change": "Separate delta-smoothing temporaries",
+    "normal_contraction_equal": false,
+    "first_differing_byte": 144112,
+    "resolution": "Preserve the original single expression and caller contraction eligibility; all three profiles then match."
+  }
+}
