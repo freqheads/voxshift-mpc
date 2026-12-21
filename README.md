@@ -138,3 +138,5 @@ No finalist passes fresh qualification; strict functional failures and retention
 limits remain explicit. See the [functional and build guide](docs/FORMANT500_FUNCTIONAL_API.md).
 The released default and installed plugin remain unchanged; research changes
 remain staged without publication.
+
+Developer reference: [shared runtime DSP integration](docs/RUNTIME_DSP.md).
