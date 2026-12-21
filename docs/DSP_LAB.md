@@ -86,8 +86,8 @@ types, errors, ownership and reconstruction examples.
 VoxShift supplies concept extraction, occlusion policy, image naming/cross-control
 aliases, native component bindings and acceptance limits. Its static panel,
 native continuous pointers/fader, 65-state arcs and 25-state meters reduce PNG
-data from 20,544,872 to 1,690,247 bytes, and unique decoded RGBA pixels from
-52,678,084 to 5,112,604 bytes. Both retain more than a 10× reduction. The latter
+data from 20,544,872 to 1,683,137 bytes, and unique decoded RGBA pixels from
+52,678,084 to 5,096,584 bytes. Both retain more than a 10× reduction. The latter
 is a computed bitmap sum, not a total MPC RAM measurement. Wider live meter
 footprints replace fixed yellow/red/cyan halos, including bevel corners, with
 an OFF shell recovered from original neutral gray material. Original lit bevels
@@ -95,16 +95,27 @@ and halos appear only with their active cells. This artwork policy, the expanded
 footprint metadata and logical hold geometry belong to VoxShift; DSP Lab's
 factorer continues to reconstruct the supplied frames exactly.
 
+The meter's original top horizontal tick is labeled `0` and its bars `dBFS`.
+Normal levels use 21 whole cells below native panel row 237; the two cells above
+that zero line are reserved for red clipping. `meter_lit_count(step)` maps the
+25 level bindings with `(step * 21 + 12) // 24`; peak markers use the same count
+and stay in the highest lit normal cell. `meter_scale` records the boundary,
+cell counts and four label rectangles baked into the existing panel. This
+mapping and artwork policy stay local to VoxShift. The output fader/readout's
+0 dB means unity gain, independently of the meter's 0 dBFS clipping boundary.
+
 VoxShift also owns clip reporting: each channel latches actual post-output
 `|sample| >= 1` events until the existing 30 Hz publication. Meter value `1`
-selects a separate top-cell red overlay through native gate `1000..1000/1001`;
+selects the separate two-cell red overlay through native gate `1000..1000/1001`;
 non-clipping values stop at `.999` (about 0.06 dB of display headroom). The next
 publication clears red without a new event, and reset clears pending events.
 The 25 level states, release and hold remain, with no new parameter, saved-state
 field or audio change. Details and current validation are in
 [CONCEPT_SKIN.md](CONCEPT_SKIN.md) and
-[the meter bevel and clip record](../evidence/meter-bevel-clip.json). The earlier
-[image-cache record](../evidence/ui-image-cache.json) retains its historical
+[the meter zero-alignment record](../evidence/meter-zero-alignment.json).
+Zero alignment changes no C++ threshold, telemetry mapping or timing. The
+[meter bevel and clip record](../evidence/meter-bevel-clip.json) and earlier
+[image-cache record](../evidence/ui-image-cache.json) retain their historical
 export and hashes.
 
 For UI-only work, `preview_concept.py --reuse-snapshots REPORT

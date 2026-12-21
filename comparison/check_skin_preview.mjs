@@ -41,9 +41,10 @@ export default async function checkVoxShift(page) {
     await page.waitFor('state.left>0||state.right>0');
     page.assert(await page.evaluate('state.holdL>=state.left&&state.holdR>=state.right'),'Peak hold follows level');
   });
-  await page.check('Clip lamps distinguish near-unity levels independently',async()=>{
+  await page.check('Clip lamps align with zero and distinguish channels',async()=>{
     await page.evaluate('if(animation){clearInterval(animation);animation=null}state.left=1;state.right=.999;state.holdL=state.holdR=1;draw()');
     page.assert(await page.evaluate(`!document.querySelector('[data-meter-clip="meter-left"]').hidden&&document.querySelector('[data-meter-clip="meter-right"]').hidden`),'Left clip isolation');
+    page.assert(await page.evaluate(`(()=>{const panelRect=panel.getBoundingClientRect(),clipRect=document.querySelector('[data-meter-clip="meter-left"]').getBoundingClientRect();return Math.abs(clipRect.bottom-(panelRect.top+layout.meter_scale.zero_y*panelRect.width/1280))<.25})()`),'Red zone must start at the marked zero line');
     page.assert(await page.evaluate(`Array.from(document.querySelectorAll('[data-meter-hold="meter-left"]')).every(image=>image.hidden)&&Array.from(document.querySelectorAll('[data-meter-hold="meter-right"]')).filter(image=>!image.hidden).length===1`),'Clipping must suppress only its own white peak marker');
     await page.evaluate('state.left=.999;state.right=1;draw()');
     page.assert(await page.evaluate(`document.querySelector('[data-meter-clip="meter-left"]').hidden&&!document.querySelector('[data-meter-clip="meter-right"]').hidden`),'Right clip isolation');

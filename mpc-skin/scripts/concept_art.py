@@ -12,7 +12,7 @@ import shutil
 import struct
 
 import numpy as np
-from PIL import Image, ImageDraw, ImageFilter, __version__ as PILLOW_VERSION
+from PIL import Image, ImageDraw, ImageFilter, ImageFont, __version__ as PILLOW_VERSION
 
 ROOT = Path(__file__).resolve().parents[2]
 PROJECT = ROOT/'plugins/VoxShift'
@@ -40,6 +40,16 @@ METER_FOOTPRINTS = {'meter-left': (1493, 299, 1549, 705),
 # Source-pixel gutter boundaries for the 23 painted cells in each meter.
 METER_CELL_EDGES = (4, 20, 37, 53, 70, 88, 106, 124, 142, 158, 174, 192,
                     209, 227, 244, 262, 280, 298, 314, 332, 349, 366, 384, 402)
+METER_CLIP_CELLS = 2
+METER_NORMAL_CELLS = len(METER_CELL_EDGES)-1-METER_CLIP_CELLS
+# The original top tick has bright native rows 235..236. Its lower edge is
+# source y335 (local36), immediately below the two upper painted cell faces.
+METER_ZERO_SOURCE_Y = 36
+METER_ZERO_Y = 237
+METER_SCALE_LABELS = ({'text': '0', 'bounds': [1119, 231, 10, 12]},
+                      {'text': '0', 'bounds': [1196, 231, 10, 12]},
+                      {'text': 'dBFS', 'bounds': [1077, 195, 41, 12]},
+                      {'text': 'dBFS', 'bounds': [1206, 195, 43, 12]})
 FADER = (1564, 297, 1657, 707)
 BASELINE_RGBA_BYTES = 52_678_084
 MAX_RGBA_BYTES = BASELINE_RGBA_BYTES // 10
@@ -270,38 +280,70 @@ def meter_materials(source, box):
     return off, on
 
 
+def meter_lit_count(step):
+    """Map a 25-state level to whole normal cells using round-half-up."""
+    return (step*METER_NORMAL_CELLS+12)//24
+
+
+def _meter_frame(off, on, name, step):
+    """Fit whole normal cells while keeping the clip-only zone exactly OFF."""
+    data = np.asarray(off).copy()
+    count = meter_lit_count(step)
+    if count:
+        cutoff = METER_CELL_EDGES[len(METER_CELL_EDGES)-1-count]
+        data[cutoff:] = np.asarray(on)[cutoff:]
+    footprint = METER_FOOTPRINTS[name]
+    frame = fit(Image.fromarray(data), footprint)
+    base = fit(off, footprint)
+    pixels = np.asarray(frame).copy()
+    native_zero = METER_ZERO_Y-bounds(footprint)[1]
+    # Fitting a lit cell can ring across its source cutoff. The complete
+    # native clip zone stays OFF at every ordinary level, including .999.
+    pixels[:native_zero] = np.asarray(base)[:native_zero]
+    frame.close()
+    base.close()
+    return Image.fromarray(pixels)
+
+
 def meter_frames(source, box):
-    """Yield 25 full-footprint states with the original source-height cutoff."""
+    """Yield 25 whole-cell states below the tick-aligned 0 dBFS boundary.
+
+    The first two painted cells are clip-only. The remaining 21 cells retain
+    their original artwork and spacing; 25 level states reuse whole rows.
+    """
     name = next((name for name, logical in METERS.items() if logical == box), None)
     if name is None:
         raise ValueError('Unknown concept meter geometry')
     off, on = meter_materials(source, box)
-    dark, raw = np.asarray(off), np.asarray(on)
-    for step in range(25):
-        data = dark.copy()
-        cutoff = round(off.height*(1-step/24))
-        data[cutoff:] = raw[cutoff:]
-        yield fit(Image.fromarray(data), METER_FOOTPRINTS[name])
+    try:
+        for step in range(25):
+            yield _meter_frame(off, on, name, step)
+    finally:
+        off.close()
+        on.close()
 
 
 def meter_clip_image(source, name):
-    """Return a red top-cell difference patch and footprint-local bounds.
+    """Return a red two-cell clip difference and footprint-local bounds.
 
-    Preserve the original illuminated cell's bevel and alpha, changing only
-    its yellow hue for the requested clip indication. Fit before differencing
-    so resampling at the edge matches the normal meter artwork exactly.
+    Preserve the original illuminated cells' material above the original top
+    tick, changing their yellow hue to red. Compare against ordinary frame24,
+    whose two clip cells stay OFF. Fitted rows at/below 0 dBFS remain exactly
+    ordinary frame24; clip glow cannot cross that measured native boundary.
     """
     off, on = meter_materials(source, METERS[name])
     pixels = np.asarray(on).copy()
-    rgb = pixels[:20, :, :3].astype('int16')
+    rgb = pixels[:METER_ZERO_SOURCE_Y, :, :3].astype('int16')
     warm = np.minimum(rgb[:, :, 0], rgb[:, :, 1]) > rgb[:, :, 2]
     red = rgb.copy()
     red[:, :, 0] = np.maximum(rgb[:, :, 0], rgb[:, :, 1])
     red[:, :, 1] = np.rint(rgb[:, :, 2] + .1*(rgb[:, :, 1]-rgb[:, :, 2])).astype('int16')
-    pixels[:20, :, :3][warm] = red[warm].clip(0, 255).astype('uint8')
-    normal = fit(on, METER_FOOTPRINTS[name])
+    pixels[:METER_ZERO_SOURCE_Y, :, :3][warm] = red[warm].clip(0, 255).astype('uint8')
+    normal = _meter_frame(off, on, name, 24)
     colored = fit(Image.fromarray(pixels), METER_FOOTPRINTS[name])
-    before, after = np.asarray(normal), np.asarray(colored)
+    before, after = np.asarray(normal), np.asarray(colored).copy()
+    native_zero = METER_ZERO_Y-bounds(METER_FOOTPRINTS[name])[1]
+    after[native_zero:] = before[native_zero:]
     changed = np.any(before != after, axis=2)
     yy, xx = np.where(changed)
     left, top, right, bottom = int(xx.min()), int(yy.min()), int(xx.max()+1), int(yy.max()+1)
@@ -317,10 +359,11 @@ def meter_hold_geometry(name):
 
     The original source faces occupy x [1510, 1532) and [1689, 1711), excluding
     the dark side bevels. A three-native-pixel marker is centered vertically in
-    a physical source cell band, so the highest marker stays inside the first
-    cell instead of crossing the rounded cap. The 24 nonzero hold states map
-    to the 23 painted rows; their nearest-row mapping shares the middle row
-    between states 12 and 13. Marker color and level/hold behavior stay fixed.
+    a physical source cell band below 0 dBFS. The 24 nonzero hold states follow
+    the same rounded whole-cell count as the level display and map to its 21
+    normal painted rows. Repeated positions preserve all state bindings
+    without entering either clip-only row. Marker color and hold behavior
+    stay fixed.
     """
     left, right = {'meter-left': (1510, 1532),
                    'meter-right': (1689, 1711)}[name]
@@ -328,7 +371,7 @@ def meter_hold_geometry(name):
     source_y = METERS[name][1]
     positions = []
     for index in range(1, 25):
-        row = round((24-index)*(len(METER_CELL_EDGES)-2)/23)
+        row = len(METER_CELL_EDGES)-1-meter_lit_count(index)
         top, bottom = METER_CELL_EDGES[row:row+2]
         y = round((source_y+(top+bottom)/2)*SIZE[1]/887-1.5)
         positions.append({'index': index, 'bounds': [x, y, width, 3]})
@@ -389,7 +432,9 @@ def build():
     background = background.resize(SIZE, Image.Resampling.LANCZOS)
     layout = {'size': SIZE, 'frames': FRAMES, 'fader_frames': FADER_FRAMES, 'knobs': {}, 'readouts': {}, 'buttons': {}, 'meters': {},
               'fader': bounds(FADER), 'source_sha256': hashlib.sha256(SOURCE.read_bytes()).hexdigest(),
-              'layers': {}, 'pointers': {}, 'button_lights': {}, 'holds': {}, 'meter_footprints': {}, 'clips': {}}
+              'layers': {}, 'pointers': {}, 'button_lights': {}, 'holds': {}, 'meter_footprints': {}, 'clips': {},
+              'meter_scale': {'zero_y': METER_ZERO_Y, 'clip_cells': METER_CLIP_CELLS,
+                              'normal_cells': METER_NORMAL_CELLS, 'labels': list(METER_SCALE_LABELS)}}
     bitmaps, names = {}, {}
 
     def save_bitmap(image, preferred=None):
@@ -500,6 +545,12 @@ def build():
         marker = Image.new('RGBA', (width, 3), (220, 255, 250, 230))
         layout['holds'][name] = {'image': save_bitmap(marker), 'positions': positions}
         marker.close()
+    font = ImageFont.truetype(str(ROOT/'mpc-skin/fonts/Roboto.ttf'), 10)
+    draw = ImageDraw.Draw(background)
+    for label in METER_SCALE_LABELS:
+        x, y, width, height = label['bounds']
+        draw.text((x+width/2, y+height/2), label['text'], font=font,
+                  fill=(200, 202, 203, 255), anchor='mm')
     rail, cap = fader_parts(source)
     background.paste(rail, bounds(FADER)[:2])
     layout['fader_thumb'] = {'image': save_bitmap(cap, 'output-cap.png'),

@@ -312,6 +312,7 @@ class SkinAssetsTests(unittest.TestCase):
         # is checked separately against the original animation references.
         boxes=[box for group in ('readouts','knobs','buttons','meters') for box in layout[group].values()]
         boxes.extend(layout.get('meter_footprints',{}).values())
+        boxes.extend(label['bounds'] for label in layout.get('meter_scale',{}).get('labels',[]))
         boxes.append(layout['fader'])
         for x,y,w,h in boxes:keep[max(0,y-4):y+h+4,max(0,x-4):x+w+4]=False
         np.testing.assert_array_equal(original[keep],background[keep])

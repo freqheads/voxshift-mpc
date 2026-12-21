@@ -28,6 +28,13 @@ TEXTURE_KEYS = {'image', 'filmStrip', 'foregroundImage', 'backgroundImage',
                 'thumbImage', 'revealedImage', 'onImage', 'offImage'}
 PARAMETERS = {'pitch': 1, 'formant': 2, 'drive': 5, 'mix': 6,
               'meter-left': 8, 'meter-right': 9}
+METER_CELL_CENTERS = (12, 28.5, 45, 61.5, 79, 97, 115, 133, 150, 166, 183, 200.5,
+                      218, 235.5, 253, 271, 289, 306, 323, 340.5, 357.5, 375, 393)
+METER_SOURCE_FACES = {'meter-left': (1510, 1532), 'meter-right': (1689, 1711)}
+METER_SOURCE_EDGES = (4, 20, 37, 53, 70, 88, 106, 124, 142, 158, 174, 192,
+                      209, 227, 244, 262, 280, 298, 314, 332, 349, 366, 384, 402)
+NORMAL_CELL_COUNTS = (0, 1, 2, 3, 4, 4, 5, 6, 7, 8, 9, 10, 11,
+                      11, 12, 13, 14, 15, 16, 17, 18, 18, 19, 20, 21)
 
 
 def read_image(path):
@@ -139,6 +146,28 @@ class ImageCacheTests(unittest.TestCase):
                 x, y, _, _ = patch['bounds']
                 canvas.alpha_composite(self.images[patch['image']], (x - box[0], y - box[1]))
         return canvas
+
+    def meter_face_samples(self, name, image):
+        """Read original physical face centers, without a frame-generator oracle."""
+        face = METER_SOURCE_FACES[name]
+        source_x = round(sum(face)/2)
+        raw = np.asarray(self.source)
+
+        def sample(pixels, x, y):
+            return pixels[y-1:y+2, x-1:x+2, :3].astype(float).mean(axis=(0, 1))
+
+        gray = sample(raw, source_x, 327)
+        yellow = sample(raw, source_x, 396)
+        cyan = sample(raw, source_x, 432)
+        green_threshold = (gray[1] + min(yellow[1], cyan[1])) / 2
+        contrast_threshold = min(yellow[0]-yellow[2], cyan[2]-cyan[0]) / 2
+        bounds = self.layout['meter_footprints'][name]
+        native_x = round(source_x*self.panel.width/self.source.width)-bounds[0]
+        pixels = np.asarray(image)
+        samples = [sample(pixels, native_x,
+                          round((299+center)*self.panel.height/self.source.height)-bounds[1])
+                   for center in METER_CELL_CENTERS]
+        return samples, green_threshold, contrast_threshold
 
     def test_source_resolution_layout_and_inventory_are_preserved(self):
         self.assertEqual(hashlib.sha256(art.SOURCE.read_bytes()).hexdigest(), SOURCE_SHA256)
@@ -325,53 +354,71 @@ class ImageCacheTests(unittest.TestCase):
                         np.testing.assert_array_equal(cap[:, :, 0], expected_luma,
                                                       err_msg=name + ' original cap luminance geometry')
                     self.assertPixelsEqual(self.reconstruct(name, 0), art.fit(off, footprint), name + ' cached OFF')
-                    self.assertPixelsEqual(self.reconstruct(name, 24), art.fit(on, footprint), name + ' cached ON')
+                    normal_full = off.copy()
+                    normal_full.paste(on.crop((0, 37, on.width, on.height)), (0, 37))
+                    expected_full = art.fit(normal_full, footprint)
+                    fitted_off = art.fit(off, footprint)
+                    try:
+                        # Native zero is fixed by the adjacent tick, so the
+                        # final fitting cannot bleed light above that row.
+                        zero_row = 237-self.layout['meter_footprints'][name][1]
+                        expected_full.paste(fitted_off.crop((0, 0, fitted_off.width, zero_row)), (0, 0))
+                        self.assertPixelsEqual(self.reconstruct(name, 24), expected_full,
+                                               name + ' full normal level below the zero tick')
+                    finally:
+                        normal_full.close()
+                        expected_full.close()
+                        fitted_off.close()
                 finally:
                     original.close()
                     off.close()
                     on.close()
 
-    def test_meter_endpoints_light_all_23_cells_and_leave_all_off_cells_gray(self):
-        # Measured centers of the original painted cells, independent of the
-        # current frame generator and its cutoff calculation.
-        centers = (12, 28, 45, 61, 79, 97, 115, 133, 150, 166, 183, 200,
-                   218, 235, 253, 271, 289, 306, 323, 340, 357, 375, 393)
-        for name, box in art.METERS.items():
-            footprint = art.METER_FOOTPRINTS[name]
-            original = self.source.crop(footprint)
-            empty, full = self.reconstruct(name, 0), self.reconstruct(name, 24)
+    def test_all_normal_meter_states_light_whole_cells_below_the_zero_tick(self):
+        # Expected physical counts at the 25 normalized positions. The three
+        # repeated counts retain 25 UI states across 21 normal painted cells.
+        for name in art.METERS:
+            for state, count in enumerate(NORMAL_CELL_COUNTS):
+                actual = self.reconstruct(name, state)
+                try:
+                    samples, green_threshold, contrast_threshold = self.meter_face_samples(name, actual)
+                    illuminated = [row for row, rgb in enumerate(samples) if rgb[1] > green_threshold]
+                    with self.subTest(meter=name, state=state):
+                        self.assertEqual(illuminated, list(range(23-count, 23)))
+                        for row in illuminated:
+                            rgb = samples[row]
+                            contrast = rgb[0]-rgb[2] if row < 6 else rgb[2]-rgb[0]
+                            self.assertGreater(contrast, contrast_threshold,
+                                               'Normal cell lacks original yellow/cyan color')
+                finally:
+                    actual.close()
+
+    def test_meter_zero_matches_the_painted_ticks_and_all_normal_frames_stay_below_it(self):
+        scale = self.layout['meter_scale']
+        self.assertEqual((scale['zero_y'], scale['clip_cells'], scale['normal_cells']), (237, 2, 21))
+        panel = np.asarray(self.panel)
+        for left, right in ((1130, 1147), (1176, 1195)):
+            profile = panel[230:242, left:right, :3].min(axis=2).max(axis=1)
+            bright_rows = (np.flatnonzero(profile > 100)+230).tolist()
+            self.assertEqual(bright_rows, [235, 236], 'The original horizontal tick moved')
+            self.assertEqual(scale['zero_y'], bright_rows[-1]+1)
+        self.assertEqual(sorted(label['text'] for label in scale['labels']), ['0', '0', 'dBFS', 'dBFS'])
+        for name in art.METERS:
+            bounds = self.layout['meter_footprints'][name]
+            zero_row = scale['zero_y']-bounds[1]
+            off = self.reconstruct(name, 0)
             try:
-                source = np.asarray(original).astype(float)
-                left, right = (3, 33) if name == 'meter-left' else (10, 37)
-                source_x = (left + right) // 2 + box[0] - footprint[0]
-
-                def sample(pixels, x, y):
-                    return pixels[y-1:y+2, x-1:x+2, :3].mean(axis=(0, 1))
-
-                gray = sample(source, source_x, 28)
-                yellow = sample(source, source_x, 97)
-                cyan = sample(source, source_x, 133)
-                # Halfway between the original gray and lit materials gives
-                # a source-derived distinction between gray and illuminated
-                # cells, without depending on the regenerated ON image.
-                green_threshold = (gray[1] + min(yellow[1], cyan[1])) / 2
-                contrast_threshold = min(yellow[0]-yellow[2], cyan[2]-cyan[0]) / 2
-                dark, lit = np.asarray(empty).astype(float), np.asarray(full).astype(float)
-                native_x = round(source_x * full.width / original.width)
-                for index, source_y in enumerate(centers):
-                    native_y = round(source_y * full.height / original.height)
-                    with self.subTest(meter=name, cell=index):
-                        off_rgb = sample(dark, native_x, native_y)
-                        on_rgb = sample(lit, native_x, native_y)
-                        self.assertLess(off_rgb[1], green_threshold, 'OFF cell is illuminated')
-                        self.assertGreater(on_rgb[1], green_threshold, 'Full-scale cell remains gray')
-                        contrast = on_rgb[0]-on_rgb[2] if index < 6 else on_rgb[2]-on_rgb[0]
-                        self.assertGreater(contrast, contrast_threshold,
-                                           'Full-scale cell lacks original yellow/cyan color')
+                expected = np.asarray(off)[:zero_row]
+                for state in range(25):
+                    actual = self.reconstruct(name, state)
+                    try:
+                        with self.subTest(meter=name, state=state):
+                            np.testing.assert_array_equal(np.asarray(actual)[:zero_row], expected,
+                                                          err_msg='Normal level lights the clip-only zone')
+                    finally:
+                        actual.close()
             finally:
-                original.close()
-                empty.close()
-                full.close()
+                off.close()
 
     def test_meter_shells_and_static_panel_halos_are_neutral_while_unlit(self):
         # Fixed acquisition coordinates include the observed side halos and
@@ -419,7 +466,8 @@ class ImageCacheTests(unittest.TestCase):
             for index in range(25):
                 # Three native pixels exclude the LANCZOS transition into a
                 # genuinely lit row; zero is checked over the entire shell.
-                cutoff = round(406 * (1-index/24))
+                count = NORMAL_CELL_COUNTS[index]
+                cutoff = METER_SOURCE_EDGES[23-count] if count else 406
                 unlit_rows = bounds[3] if index == 0 else max(0, int(cutoff*bounds[3]/406)-3)
                 mask = np.zeros((bounds[3], bounds[2]), dtype=bool)
                 mask[:unlit_rows] = True
@@ -430,10 +478,8 @@ class ImageCacheTests(unittest.TestCase):
                 finally:
                     actual.close()
 
-    def test_clip_lights_are_separate_red_top_cells_with_channel_specific_native_gates(self):
+    def test_clip_lights_fill_both_reserved_top_cells_with_channel_specific_native_gates(self):
         self.assertEqual(set(self.layout['clips']), set(art.METERS))
-        centers = (12, 28, 45, 61, 79, 97, 115, 133, 150, 166, 183, 200,
-                   218, 235, 253, 271, 289, 306, 323, 340, 357, 375, 393)
         for name, clip in self.layout['clips'].items():
             with self.subTest(meter=name):
                 image = self.images[clip['image']]
@@ -443,7 +489,7 @@ class ImageCacheTests(unittest.TestCase):
                 bounds = self.layout['meter_footprints'][name]
                 self.assertEqual(intersection(bounds, clip['bounds']), clip['bounds'])
                 self.assertLessEqual(clip['bounds'][1] + clip['bounds'][3],
-                                     bounds[1] + int(np.ceil(20*bounds[3]/406)) + 3)
+                                     self.layout['meter_scale']['zero_y'])
                 controls = [entry for entry in self.scene if entry['name'] == name + ' clip']
                 self.assertEqual(len(controls), 1)
                 control = controls[0]
@@ -468,11 +514,11 @@ class ImageCacheTests(unittest.TestCase):
                     source_x = logical[0]-footprint[0] + (left+right)//2
                     native_x = round(source_x * bounds[2] / (footprint[2]-footprint[0]))
                     normal, red = np.asarray(full), np.asarray(clipped)
-                    for index, source_y in enumerate(centers):
+                    for index, source_y in enumerate(METER_CELL_CENTERS):
                         native_y = round(source_y * bounds[3] / 406)
                         before = normal[native_y-1:native_y+2, native_x-1:native_x+2]
                         after = red[native_y-1:native_y+2, native_x-1:native_x+2]
-                        if index == 0:
+                        if index < 2:
                             rgb = after[:, :, :3].astype(float).mean(axis=(0, 1))
                             self.assertGreater(rgb[0]-rgb[1], 80, 'Clip indication is not red')
                             self.assertGreater(rgb[0]-rgb[2], 80, 'Clip indication is not red')
@@ -480,6 +526,11 @@ class ImageCacheTests(unittest.TestCase):
                         else:
                             np.testing.assert_array_equal(after, before,
                                                           err_msg=f'{name} clip changes physical cell {index}')
+                    zero_row = self.layout['meter_scale']['zero_y']-bounds[1]
+                    np.testing.assert_array_equal(red[zero_row:], normal[zero_row:],
+                                                  err_msg=name + ' clipping changes pixels below the zero tick')
+                    self.assertTrue(np.any(red[zero_row-1] != normal[zero_row-1]),
+                                    'Clip indication does not reach the lower edge of the zero tick')
                 finally:
                     full.close()
                     clipped.close()
@@ -610,9 +661,8 @@ class ImageCacheTests(unittest.TestCase):
     def test_hold_marker_is_one_reused_rgba_bitmap_for_all_24_positions(self):
         # Acquisition coordinates of the painted cell faces and gutter bands,
         # independent of the hold-placement helper used by the generator.
-        source_faces = {'meter-left': (1510, 1532), 'meter-right': (1689, 1711)}
-        cell_edges = (4, 20, 37, 53, 70, 88, 106, 124, 142, 158, 174, 192,
-                      209, 227, 244, 262, 280, 298, 314, 332, 349, 366, 384, 402)
+        source_faces = METER_SOURCE_FACES
+        cell_edges = METER_SOURCE_EDGES
         for name, hold in self.layout['holds'].items():
             self.assertEqual([position['index'] for position in hold['positions']], list(range(1, 25)))
             entries = [entry for entry in self.scene if entry['name'].startswith(name + ' peak hold ')]
@@ -645,10 +695,19 @@ class ImageCacheTests(unittest.TestCase):
                 center = 299 + (cell_edges[row]+cell_edges[row+1])/2
                 expected_y = round(center * self.panel.height / self.source.height - height/2)
                 self.assertEqual(y, expected_y, 'Peak marker is not centered in the original painted cell')
-            self.assertEqual(set(observed_rows), set(range(23)))
+                self.assertGreaterEqual(y, self.layout['meter_scale']['zero_y'])
+                level = self.reconstruct(name, position['index'])
+                try:
+                    samples, threshold, _ = self.meter_face_samples(name, level)
+                    illuminated = [index for index, rgb in enumerate(samples) if rgb[1] > threshold]
+                    self.assertTrue(illuminated)
+                    self.assertEqual(row, min(illuminated), 'Peak marker does not match the highest normal lit cell')
+                finally:
+                    level.close()
+            self.assertEqual(set(observed_rows), set(range(2, 23)))
             self.assertTrue(all(a-b in (0, 1) for a, b in zip(observed_rows, observed_rows[1:])))
-            self.assertEqual(observed_rows[11:13], [11, 11])
-            self.assertEqual(len(set(tuple(position['bounds']) for position in hold['positions'])), 23)
+            self.assertEqual(observed_rows[11:13], [12, 12])
+            self.assertEqual(len(set(tuple(position['bounds']) for position in hold['positions'])), 21)
 
     def test_mode_and_preset_press_targets_keep_their_original_routes(self):
         definitions = {item['key']: item['value']

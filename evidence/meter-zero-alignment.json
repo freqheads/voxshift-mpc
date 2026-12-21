@@ -1,0 +1,168 @@
+{
+  "schema": "voxshift-meter-zero-alignment-v1",
+  "base_commit": "60db7b710b36327168d74e1770af9c609047625c",
+  "problem": "Only the highest painted cell became red, leaving another yellow cell between it and the top tick the user identified as the zero mark.",
+  "scale": {
+    "zero_y": 237,
+    "clip_cells": 2,
+    "normal_cells": 21,
+    "labels": [
+      {
+        "text": "0",
+        "bounds": [
+          1119,
+          231,
+          10,
+          12
+        ]
+      },
+      {
+        "text": "0",
+        "bounds": [
+          1196,
+          231,
+          10,
+          12
+        ]
+      },
+      {
+        "text": "dBFS",
+        "bounds": [
+          1077,
+          195,
+          41,
+          12
+        ]
+      },
+      {
+        "text": "dBFS",
+        "bounds": [
+          1206,
+          195,
+          43,
+          12
+        ]
+      }
+    ]
+  },
+  "geometry": {
+    "original_top_tick_bright_rows": [
+      235,
+      236
+    ],
+    "zero_boundary_y": 237,
+    "normal_region": "Normal25frames use round-half-up whole-cell counts over21normalcells and preserve exact OFF pixels abovezero, including fittedglow.",
+    "clip_region": "Bothupperphysicalcells fillred onlyforactualclip event, ending atnativey236; all pixels at/below237 equal ordinarymaximum.",
+    "peak_marker": "Matches the highest lit normalcellbelowzero, retaining24states and hiding onlywhileitschannelclips."
+  },
+  "threshold": "Per-channel actualpost-output abs(sample)>=1 (0dBFS), existing1sentinel/.999nonclipcap and30Hzeventpublication unchanged. Outputgain0dB is a separate control.",
+  "verification": {
+    "skin_suite": {
+      "run": 28,
+      "passed": 27,
+      "skipped": 1,
+      "skip_reason": "Historical pre-concept native binary unavailable"
+    },
+    "artifact_tests": 14,
+    "normal_meter_states": 50,
+    "unchanged_arc_states": 260,
+    "unchanged_frozen_knob_fader_frames": 309,
+    "independent_zero_oracle": "Paintedtick brightrows235/236; allnormalstates above237 exactlyOFF, two reserved faces never normallylit, two redfaces change no pixels>=237, red reachesrow236.",
+    "clip_hold_final_composites": "Bothchannels, hold23/24, normal.999/clip1; red hasno peakleak, nonclipholds visible belowzero.",
+    "browser": {
+      "status": "passed",
+      "checks": [
+        {
+          "name": "Concept panel and controls load",
+          "status": "passed",
+          "elapsed_ms": 0
+        },
+        {
+          "name": "Image and font assets load",
+          "status": "passed",
+          "elapsed_ms": 6
+        },
+        {
+          "name": "Deep House physical values display",
+          "status": "passed",
+          "elapsed_ms": 2
+        },
+        {
+          "name": "Preset arrows and wrap",
+          "status": "passed",
+          "elapsed_ms": 46
+        },
+        {
+          "name": "Link, Bypass and mode buttons",
+          "status": "passed",
+          "elapsed_ms": 100
+        },
+        {
+          "name": "One click opens the preset menu and every preset loads",
+          "status": "passed",
+          "elapsed_ms": 252
+        },
+        {
+          "name": "Dragging the native-sized dial changes pitch",
+          "status": "passed",
+          "elapsed_ms": 132
+        },
+        {
+          "name": "Captured stereo meter motion",
+          "status": "passed",
+          "elapsed_ms": 174
+        },
+        {
+          "name": "Clip lamps align with zero and distinguish channels",
+          "status": "passed",
+          "elapsed_ms": 9
+        }
+      ],
+      "report_sha256": "e23a2a7c08fdf3371a1e64ca8cf926c65f8a6c06cc88a155c0aebdff00f89153",
+      "geometry": "Actual DOM redbottom aligns withnativezero_y237 underpanelscale to .25px."
+    },
+    "unchanged_audio_engine_sources": {
+      "plugins/VoxShift/src/VoxShift.cpp": "127c4d0e171cb926e00d775ea5357ca6de724ae4647b5e9b851f92a61d7ae8e4",
+      "plugins/VoxShift/src/VoiceEngine.h": "a0b4346ac51a76ed2d178a62a43380c0cbc58b129b72927d785e5a90eac04029"
+    },
+    "native_binary_sha256": "e78ac6a81855597e8d3e7845b85be2e30c4d36255aee9c6a6aeabb910d271a23"
+  },
+  "cache": {
+    "images": 604,
+    "rgba_bytes": 5096584,
+    "file_bytes": 1683137,
+    "budgets_met": true,
+    "baseline_png_bytes": 20544872,
+    "baseline_rgba_bytes": 52678084
+  },
+  "source_records": {
+    "mpc-skin/scripts/concept_art.py": "c3f44338c3a86068d6e9366d3757f27711aa6613af22d1be254fb3d19f36fbf1",
+    "comparison/check_skin_preview.mjs": "8e81f0023f6785ade5225788894ba956967a709e85f0f3ab35f6cd34e2bce9d3",
+    "mpc-skin/tests/test_image_cache.py": "e1a80e03b3531155e352faca2e5e3755f525f780f67803592bb6ddb0155e04c3",
+    "mpc-skin/tests/test_concept_ui.py": "05228624624f8c4e886fedb5cca016eb910af240f5c28714856c679384366671"
+  },
+  "preview": {
+    "normal_contexts": "Reuse retained four-context native snapshots with report/binary/control guards; no newcapture.",
+    "both_clipping_context": {
+      "sample_rate": 48000,
+      "frames": 48000,
+      "actual_output_peaks": [
+        1.250000238418579,
+        1.100000262260437
+      ],
+      "meter_values": [
+        1.0,
+        1.0
+      ]
+    },
+    "fresh_native_snapshot_sha256": "7195a424c457243cda1c2a9e4b30d9f975ec62be3816ef7b4bdf1782a340015b",
+    "full_png_sha256": "b9499dc67423b727ec7fa508cfdc0765a97d1e1ad6ae5de795b170c7341a4688",
+    "crop_file": "mpc-skin/previews/meter-zero-alignment.png",
+    "crop_sha256": "1291bbf0a79b6b8ef5836955412fc16d82d878e2b0b325ab8a8bd9962613ba2d",
+    "scope": "Generated native-state skin previews, not MPC application or hardware screenshots. Both-clipping test uses actual native audio; no commercial reference capture."
+  },
+  "limits": [
+    "No hardware rendering/touch or total RAM/GPU measurement.",
+    "Prior acquisition records remain unchanged; this intentionally replaces the prior meter-cell color/position mapping, not DSP or detection thresholds."
+  ]
+}

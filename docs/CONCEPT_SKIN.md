@@ -7,7 +7,8 @@ patches reproduce the arc and meter states. The logo, brushed panel, chrome
 border, labels, button faces and preset strip retain the source artwork.
 
 The 1774 × 887 concept is fitted to the MPC's 1280 × 628 tab area. Static pixels
-outside the live artwork footprints and cleared numeric regions retain the fitted source.
+outside the live artwork footprints, cleared numeric regions and new meter-scale
+label rectangles retain the fitted source.
 Numeric readouts use the MPC's built-in Roboto font and actual plugin display
 values. Pointer positions and bipolar arcs follow the real parameter ranges;
 they do not reproduce the static illustration's inconsistent pointer/value poses.
@@ -26,11 +27,14 @@ they do not reproduce the static illustration's inconsistent pointer/value poses
   Each complete button face and caption has a final, transparent touch target
   that sets Mode directly, without taking hardware focus on the first press.
 - Output: one original chrome cap moved continuously by the native
-  `TrackAndThumb` widget over a static recovered rail, plus the live dB readout.
+  `TrackAndThumb` widget over a static recovered rail, plus the live gain readout
+  in dB. A gain of 0 dB leaves the signal level unchanged.
 - Stereo output meters: independent post-mix/output levels, 30 Hz host
-  notifications, 250 ms release, -60..0 dB display range and held peak markers.
-  Silent audio releases both meters to zero. The top cell turns red only when
-  that channel has an actual post-output sample with absolute value at least 1.
+  notifications, 250 ms release, a -60..0 dBFS level range and held peak markers.
+  The existing top horizontal ticks mark 0 dBFS, with new `0` and `dBFS` labels.
+  Normal levels fill 21 whole cells below that line. The two cells above it
+  turn red only when that channel has an actual output sample with absolute
+  value at least 1. Silent audio releases both meters to zero.
 - Preset strip: live name, previous/next arrows with wrap through all seven
   programs, and a menu on a single press of the name. The arrows have full-face
   touch targets. Preset edits survive project save/reload.
@@ -103,9 +107,9 @@ into the package. No image service or downloaded assets are needed to rebuild.
 | Export | PNG file bytes | Decoded RGBA pixel bytes |
 | --- | ---: | ---: |
 | Previous filmstrip export | 20,544,872 | 52,678,084 |
-| Current reuse export | 1,690,247 | 5,112,604 |
+| Current reuse export | 1,683,137 | 5,096,584 |
 
-The current export uses about 1.69 MB of PNG files and 4.88 MiB of RGBA pixels:
+The current export uses about 1.68 MB of PNG files and 4.86 MiB of RGBA pixels:
 12.2× less file data and 10.3× less decoded pixel storage. The decoded figure
 is the sum of `width × height × 4` for each unique PNG, rather than a measurement
 of total MPC process RAM. Image objects, renderer/GPU copies and other runtime
@@ -121,13 +125,15 @@ The savings come from image use rather than a new compression or quality setting
 - `dsp_lab.images.factor_opaque_frames` groups exact non-base pixel runs into
   cropped transparent patches with inclusive frame ranges. VoxShift selects
   the ranges and reuses identical bitmaps across controls. Arcs retain 65 states
-  and meters retain 25; source colors, alpha depth and native resolution remain.
+  and meters retain 25 state bindings; source colors, alpha depth and native
+  resolution remain. The requested meter alignment maps those states to whole
+  cells below the 0 dBFS tick and reserves the two upper cells for clipping.
 - Arc pixels hidden by a later opaque Link button are omitted from production
   layers. Their rectangles are recorded as `occlusions` in the layout. Visible
   arc pixels reconstruct exactly; the reference extraction still retains the
   complete original frames.
 - Button illumination stores the ON/OFF difference, and each meter reuses one
-  small peak marker at all 24 nonzero positions. Full-size hold strips and
+  small peak marker at all 24 nonzero hold states. Full-size hold strips and
   duplicate arrow/button backgrounds are unnecessary.
 
 The shared [image API](https://github.com/freqheads/dsp-lab/blob/76919894d8615ff39c78748efa365c09ef1eb96e/docs/api/images.md)
@@ -146,42 +152,63 @@ across each complete meter footprint, including the bevel and the surrounding
 painted halo. This removes fixed yellow, red and cyan casts at empty cells and
 bezel corners. Rounded end caps retain their original shading with neutral
 color. Wider live footprints preserve the original colored bevel and halo only
-where cells are on; the painted cell spacing and 24-step level geometry remain.
-At full scale, the four originally gray upper cells reuse the original yellow
-material alongside the two existing yellow cells. The fixed white concept cell
-uses neighboring cyan material, leaving the separate live hold marker as the
-white peak indication.
+where cells are on; the painted cell spacing remains. The fixed white concept
+cell uses neighboring cyan material, leaving the separate live hold marker as
+the white peak indication.
+
+The existing bright top ticks occupy native panel rows 235..236. Their lower
+edge is the meter's 0 dBFS boundary: `METER_ZERO_Y = 237`. Normal levels light
+only the 21 complete cells below this boundary. At the highest ordinary level,
+four yellow cells and 17 cyan cells reuse original lit material; the two cells
+above the tick remain OFF. Actual clipping lights those two reserved cells red, with the
+bottom of the red region meeting the existing tick. Neither normal resampling
+glow nor the red overlay crosses this measured boundary.
+
+Two `dBFS` captions above the bars and a small `0` beside each original top tick
+are baked into the existing panel. These four label rectangles are recorded in
+`meter_scale.labels`; they add no bitmap. `meter_scale` also records `zero_y`,
+`clip_cells = 2` and `normal_cells = 21`. These are signal-level markings.
+The central output fader/readout controls gain from -24 to +12 dB; its 0 dB
+position does not define the clipping threshold.
 
 `METER_FOOTPRINTS` records the expanded source rectangles.
 `meter_materials(source, logical_box)` accepts the original `METERS` rectangle
 and returns full-footprint source-size OFF/ON RGBA images;
-`meter_frames(source, logical_box)` yields 25 fitted full-footprint frames with
-the original source-height cutoffs. Generated `meter_footprints` layout bounds
-describe those layers. The logical `meters` bounds retain their existing
-geometry. DSP Lab factors these complete frames and bakes the
-neutral OFF shell into the static panel.
+`meter_frames(source, logical_box)` yields 25 fitted full-footprint frames.
+For integer `step` in `0..24`, `meter_lit_count(step)` is
+`(step * 21 + 12) // 24`, rounding the level to a whole-cell count. Three pairs
+of nonzero states share a count. Every ordinary frame keeps all native rows
+above 237 exactly equal to its OFF base. Generated `meter_footprints` bounds
+describe the layers; logical `meters` bounds retain their existing geometry.
+DSP Lab factors these complete frames and bakes the neutral OFF shell into the
+static panel. VoxShift owns the whole-cell mapping and zero-line policy.
 
 `meter_hold_geometry(name)` returns a native marker width and 24 indexed
-placement rectangles in panel pixels. Markers are centered inside the measured
-painted cell faces, including the highest position, rather than on the bezel.
-The 24 nonzero hold states share 23 physical rows; states 12 and 13 occupy the
-same middle row. Each channel still reuses one three-pixel-high RGBA bitmap.
+placement rectangles in panel pixels. They use the same `meter_lit_count`
+mapping, so each marker is centered inside the highest lit normal cell below
+0 dBFS. The 24 nonzero hold states share 21 physical rows, with three repeated
+positions. No hold marker enters the two clip-only cells. Each channel still
+reuses one three-pixel-high RGBA bitmap.
 
-Clipping uses a separate small red overlay on the top cell, not the last of the
-25 level states. Each channel latches any actual post-output `|sample| >= 1`
-event until the next existing 30 Hz notification. That publication uses meter
+`meter_clip_image(source, name)` returns a cropped native RGBA difference image
+and `[x, y, width, height]` bounds relative to the fitted footprint. Its two red
+cells are independent of the 25 ordinary level states. Each channel latches
+any actual post-output `|sample| >= 1` event until the next existing 30 Hz
+notification. That publication uses meter
 value `1`; non-clipping levels are capped at `.999`, reserving about 0.06 dB of
 display headroom. The native overlay gate is frame `1000..1000` of `1001`, so the
-ordinary last level bin cannot turn the cell red early. The latch clears after
-publication, the following publication clears red if no new event occurred,
-and reset discards pending events. Normal meter release and peak hold continue.
+ordinary last level bin cannot turn the reserved cells red early. The latch
+clears after publication, the following publication clears red if no new event
+occurred, and reset discards pending events. Normal meter release and peak hold continue.
 An active red clip indication hides that channel's white peak marker. Both
 native rendering and the browser use the complementary `0..999` of `1001`
 gate for the peak marker. This prevents it showing through the red overlay's
 transparent difference pixels as isolated white speckles. The marker returns
 inside its held cell when the clip indication clears.
-The [before/after crop](../mpc-skin/previews/meter-peak-correction.png) shows the
-correction in a native-state skin preview.
+The earlier [before/after crop](../mpc-skin/previews/meter-peak-correction.png)
+records the preceding peak-overlay correction. The subsequent zero alignment
+changes only artwork, frame/hold placement and scale labels. Its C++ clip
+threshold, telemetry mapping, release and publication timing are unchanged.
 
 This requested correction intentionally changes the two old meter strips'
 50 reference states. Knob and fader reference raster generation is retained.
@@ -211,19 +238,29 @@ its signal evidence is described in [PARAMETER100_RESULTS.md](PARAMETER100_RESUL
 
 ## Verification and historical evidence
 
-The local skin suite runs 27 tests: 26 pass and one historical-binary check
-skips. The main suite runs 169: 164 pass and five optional research-model checks
-skip. Nine real-Chrome checks, 20 native host checks and 25 functional audio
-checks pass.
+The current local skin suite runs 28 tests: 27 pass and one historical-binary
+check skips. All 14 artifact checks within that suite pass. Nine real-Chrome
+checks pass, including the rendered red overlay's lower edge matching
+`meter_scale.zero_y` within 0.25 pixels and independent per-channel clip/hold
+visibility. A native both-clipping context has actual post-output peaks of
+about 1.25 and 1.10, with both meter parameters reporting `1`.
+
+This visual alignment keeps the C++ wrapper and compiled binary unchanged.
+The preceding plugin cohort passed 164 of 169 main-suite tests, with five
+optional research-model skips, plus 20 native host checks and 25 functional
+audio checks. Those results retain their original source/runtime records.
 
 Current image checks cover source materials, neutral unlit bevels and halos,
 cached-frame reconstruction, native component bindings, budgets and the
 full-scale meter endpoint. Clip checks cover per-channel threshold events,
 publication and reset behavior, post-output gain/bypass, the independent native
 overlay gate and unchanged audio. The
-[peak-overlay record](../evidence/meter-peak-overlay.json) covers the final
-paint-order composites for clipped and near-clipped levels, corrected marker
-geometry and browser behavior. The preceding
+[zero-alignment record](../evidence/meter-zero-alignment.json) covers the current
+whole-cell mapping, tick/clip boundary, hold placements, scale labels, cache
+totals and visual checks. The preceding
+[peak-overlay record](../evidence/meter-peak-overlay.json) retains its clipped
+and near-clipped paint-order composites, marker geometry and browser behavior.
+The earlier
 [meter bevel and clip record](../evidence/meter-bevel-clip.json) retains its
 source/runtime cohort. The earlier
 [image-cache record](../evidence/ui-image-cache.json) remains evidence for its
