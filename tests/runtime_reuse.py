@@ -23,6 +23,7 @@ def main():
     parser.add_argument('--compiler',default='c++')
 
     parser.add_argument('--fp-contract',choices=['off','on','compiler-default'],default='compiler-default')
+    parser.add_argument('--component',choices=['audio','fft'],default='audio')
     args=parser.parse_args()
     flags=['-std=c++17','-O2']
     if args.fp_contract!='compiler-default':flags.append('-ffp-contract='+args.fp_contract)
@@ -34,7 +35,8 @@ def main():
     reports=[]
     for profile in [0,1,2]:
         extra=[f'-DVOXSHIFT_EXPERIMENTAL_FORMANT={profile}']
-        report=compare_git_revision(ROOT/'tests/runtime_reuse_probe.cpp',ROOT,args.reference,
+        source=ROOT/'tests'/('runtime_reuse_fft_probe.cpp' if args.component=='fft' else 'runtime_reuse_probe.cpp')
+        report=compare_git_revision(source,ROOT,args.reference,
             source_paths=['plugins/VoxShift/src'],include_subdirs=['plugins/VoxShift/src'],
             extra_includes=includes,compiler=args.compiler,flags=flags+extra,timeout=180)
         report['profile']=profile
