@@ -50,7 +50,25 @@ class CaptureAccessTests(unittest.TestCase):
                      **{name: artifact(name) for name in
                         ('source_archive', 'framework_archive', 'sdk_archive')}}
         reference = Path(artifact('reference.bundle')['path'])
-        metadata = capture.study.read_json(capture.PUBLIC / 'reserved-metadata.json')
+        # This is a synthetic public seal, independent of acquisition-machine
+        # paths embedded in the real F400 reservation metadata.
+        public = root / 'public'
+        schema = artifact('public/reserved-manifest-schema.json', '{}')
+        protocol = artifact('public/validation-protocol.md')
+        artifact('public/PROTOCOL.md')
+        metadata = {
+            'schema': 'voxshift-f400-reserved-metadata-v1',
+            'private_manifest_path': str(root / 'private-must-remain-unopened.json'),
+            'private_manifest_sha256': capture.PRIVATE_SHA256,
+            'validation_protocol_path': protocol['path'],
+            'validation_protocol_sha256': protocol['sha256'],
+            'manifest_schema_path': schema['path'],
+            'manifest_schema_sha256': schema['sha256'],
+        }
+        write_json(public / 'reserved-metadata.json', metadata)
+        public_patch = patch.object(capture, 'PUBLIC', public)
+        public_patch.start()
+        self.addCleanup(public_patch.stop)
         frozen = {'status': 'frozen_before_fresh_validation',
                   'capture_adapter': capture.record(capture.__file__),
                   'validation_adapter': capture.record(capture.common.__file__),
@@ -113,6 +131,16 @@ class CaptureAccessTests(unittest.TestCase):
                     patch.object(capture, 'reserved_inputs') as private:
                 self.assertTrue(capture.attest(frozen))
                 private.assert_not_called()
+                metadata_path = Path(frozen['reserved_metadata']['path'])
+                metadata = capture.study.read_json(metadata_path)
+                for field in ('validation_protocol_path', 'manifest_schema_path'):
+                    with self.subTest(changed_binding=field):
+                        write_json(metadata_path, {**metadata, field: str(Path(directory) / 'wrong-artifact')})
+                        frozen['reserved_metadata'] = capture.record(metadata_path)
+                        with self.assertRaisesRegex(ValueError, 'reserved manifest/protocol/schema identity differs'):
+                            capture.attest(frozen)
+                write_json(metadata_path, metadata)
+                frozen['reserved_metadata'] = capture.record(metadata_path)
                 amendment = Path(frozen['development_amendments'][0]['path'])
                 amendment.write_text('changed after declaration')
                 with self.assertRaises(ValueError):
@@ -123,7 +151,8 @@ class CaptureAccessTests(unittest.TestCase):
             frozen = self.public_fixture(Path(directory))
             frozen['candidates'][0]['source_sha256'].pop(str(Path(directory).resolve() / 'project/plugin.json'))
             with patch.object(capture.wrapper, 'attest', return_value={}), \
-                    patch.object(capture, 'reserved_inputs') as private, self.assertRaises(ValueError):
+                    patch.object(capture, 'reserved_inputs') as private, \
+                    self.assertRaisesRegex(ValueError, 'Finalist source/build/compiler linkage differs'):
                 capture.attest(frozen)
             private.assert_not_called()
 

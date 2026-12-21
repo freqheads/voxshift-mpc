@@ -191,6 +191,16 @@ attestation tests were also independently exercised. The unchanged skin checks
 pass four tests and skip four because generated assets and an earlier Mac
 fixture are absent. This round changes no skin or MPC installation.
 
+The first Linux CI build produced the package but exposed a capture-test fixture
+that reused acquisition-machine metadata paths. The fixture now creates coherent
+synthetic public artifacts within its own temporary checkout. An actual relocated
+copy reproduces the original failure and passes all six guard tests after the
+fixture-only fix; both cross-artifact binding mutations and the named missing-source
+guard remain exercised. All 62 local tests pass again. No captured DSP, comparison
+code, protocol, threshold, reference or measurement changed. See the
+[portability evidence](../evidence/formant-400/ci-portability.json) and
+[independent review](../evidence/formant-400/agent100-ci-portability.md).
+
 All 100 requested agent identities are recorded in the
 [registry](../evidence/formant-400/agents.json), with concurrency bounded to the
 coordinator plus three workers. Resuming an agent does not add another agent.
