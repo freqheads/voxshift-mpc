@@ -54,7 +54,9 @@ show all three selections. The current [artwork record](../evidence/mix-mode-art
 contains 37 passing local checks, nine real-Chrome passes and 245 exact unaffected
 cached frames. The `0f407d8` UI is installed and reloaded with all 617 package
 hashes verified. The user accepted Mix alignment but rejected the first
-selected-mode treatment. The complete shared-face retry awaits device testing.
+selected-mode treatment. The complete shared-face retry `80664ed` is now
+installed and reloaded with all 617 hashes verified. The user confirms matching
+selected mode faces; both visual fixes have device acceptance.
 
 Candidate PNG files shrink from **20,544,872 to 1,685,683 bytes**. Unique decoded
 RGBA pixels shrink from **52,678,084 to 5,228,392 bytes**. These are 12.2× and 10.08×

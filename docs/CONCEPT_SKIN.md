@@ -285,8 +285,10 @@ checks, nine real-Chrome checks and 245 unchanged cached frames across Pitch,
 Formant, Drive and both meters. Existing button bindings and audio sources are
 unchanged. The `0f407d8` UI is installed with all 617 package hashes verified,
 and the MPC app reloaded successfully. The user accepted Mix alignment but
-rejected the first selected-mode treatment. The complete-face retry awaits
-installation/reload and user confirmation.
+rejected the first selected-mode treatment. The complete-face retry `80664ed`
+is installed and reloaded, again with all 617 hashes verified. The user confirms
+the selected Quantize/Robot faces now match Transpose; both visual fixes have
+physical-device acceptance.
 
 ## Meter artwork correction
 
