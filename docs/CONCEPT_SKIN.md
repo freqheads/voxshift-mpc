@@ -44,9 +44,10 @@ The same assets are packaged for standalone MPC hardware. Native overlays use
 the MPC's standard editing UI, since the concept does not depict those overlays.
 The installed `6c73689` skin exposed a firmware compatibility failure: the user
 could change knob values, but the rings did not follow, and preset-arrow presses
-did not change the preset name. The candidate contracts below address those
-reported symptoms. Physical-device acceptance is pending reinstallation and
-testing; successful browser or desktop rendering does not establish that result.
+did not change the preset name. Subsequent device trials fixed the rings,
+preset arrows and mode selection. Mode illumination and binary controls still
+need the corrections described below; successful browser or desktop rendering
+does not establish device acceptance.
 
 ## Build and preview
 
@@ -161,12 +162,20 @@ the knob rings follow the controls. Buttons still did not respond. That result
 accepts the ring correction only; image coverage and local control tests did
 not establish that firmware button presses reached the intended parameters.
 
-The next button compatibility candidate uses absolute `Parameter N` handles
+The button compatibility candidate uses absolute `Parameter N` handles
 inside each native Button's own data, without an entry-local `Data` alias.
 Link, Mode, Bypass and Preset target parameters 3, 4, 7 and 10 respectively.
 This trial was installed as `59e817c`: all 617 package file hashes matched, and
-the MPC app reloaded successfully. Button interaction confirmation is pending;
-the firmware failure's cause remains unconfirmed.
+the MPC app reloaded successfully. The user confirmed preset arrows and mode
+selection, but mode lamps did not respond and Link appeared unresponsive. Bypass changes
+the sound, but its lamp also did not update.
+
+The next trial uses `IndexedEnabling` for all five discrete button lamps,
+matching their replacement-string choices. Link and Bypass each use two
+mutually exclusive, state-gated fixed-choice targets. A press in state 0 sets
+state 1; a press in state 1 sets state 0. This uses the same native selection
+path as the working preset arrows, avoiding the single-button toggle path.
+Both changes require device confirmation; the firmware cause remains unconfirmed.
 
 The compatibility candidate retains these local factory-schema contracts:
 
@@ -176,7 +185,7 @@ The compatibility candidate retains these local factory-schema contracts:
   they used `Hide`, a policy the preview exempted for plain images.
 - Arc gates name their complete `Parameter N` handle. Preset-arrow gates name
   `Parameter 10` directly. They no longer depend on the preview's automatic
-  rewriting of a trailing `/Data` through a parent alias. All 719 generated
+  rewriting of a trailing `/Data` through a parent alias. All 723 generated
   conditional handles avoid that unresolved suffix.
 - Interactive button targets use native-coverage RGBA images with alpha `3`
   instead of the fully transparent 1 × 1 image. There are five unique bitmaps:
@@ -185,7 +194,7 @@ The compatibility candidate retains these local factory-schema contracts:
   by their existing bounds. On/off states reuse the same touch bitmap; visible
   button faces and illumination remain separate.
 
-The 19 final button entries cover Link, Bypass, three modes and the 14
+The 21 final button entries cover four Link/Bypass state targets, three modes and the 14
 preset-state arrow targets; their gates select the pair for the current preset.
 Every final entry has full-target alpha-3 image coverage.
 
@@ -197,7 +206,7 @@ control routes, source artwork, ring/tick materials, DSP, parameters and saved
 state remain. No PNG compression setting changes. The added touch bitmaps are
 included in the cache totals above and both 10× limits still pass.
 
-Button acceptance still requires actual MPC presses. The
+Acceptance of the remaining button corrections requires actual MPC presses. The
 [compatibility record](../evidence/mpc-skin-compatibility.json)
 tracks local checks and physical acceptance status separately. Historical
 browser, artwork and plugin records retain their acquisition-time results.
@@ -337,9 +346,10 @@ its signal evidence is described in [PARAMETER100_RESULTS.md](PARAMETER100_RESUL
 The compatibility candidate runs 31 local skin tests: 30 pass and one
 historical-binary comparison skips. This includes 17 artifact checks and 13
 passing actual-native concept checks. The raw TUI checks cover all 643 regular
-images, 719 conditional handles and 19 final native-coverage button entries.
+images, 723 conditional handles and 21 final native-coverage button entries.
 These verify local contracts. The user accepted the ring correction on the
-MPC; physical button acceptance remains **pending** after the failed first trial.
+MPC, followed by preset arrows and mode selection in the next trial. Lamp and
+binary-button acceptance remains **pending**.
 The UI-only package reuses the verified ARM binaries without a C++ rebuild.
 
 The preceding knob-ring/tick cohort ran 30 local skin tests: 29 passed and one

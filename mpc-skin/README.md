@@ -87,7 +87,7 @@ did not follow, and preset-arrow presses did not change the preset name. The
 candidate uses `showWhenDataModelInvalid: "Show"` for all 643 `Regular` image
 layers, whose separate invalidating handles still gate their state. Arc gates
 use full `Parameter N` handles and preset gates use `Parameter 10`; they avoid
-preview-specific `/Data` suffix rewriting across all 719 conditional handles.
+preview-specific `/Data` suffix rewriting across all 723 conditional handles.
 
 Five native-coverage touch bitmaps use RGBA `(0, 0, 0, 3)`: Link 74 × 96,
 Bypass 170 × 55, shared Mode 256 × 75, Previous 48 × 55 and Next 52 × 55.
@@ -96,14 +96,18 @@ on/off states reuse the same touch image. `touch_images` in the layout records
 the names. Fully transparent `hit.png` is retained for noninteractive backgrounds
 and legacy underlays beneath the final targets. Art/layout, DSP, parameter and
 state contracts remain unchanged; the added images still fit both 10× budgets.
-All 19 final button entries have full-target alpha-3 coverage: Link, Bypass,
+All 21 final button entries have full-target alpha-3 coverage: four Link/Bypass states,
 three modes and 14 preset-state arrow targets, of which one pair is visible.
 
 After installation and reload of `f78751b`, the user confirmed that the rings
 work on the MPC XL, but buttons still do not respond. The next candidate gives
 every native Button an absolute `Parameter N` handle in its own data, instead
 of an entry-local `Data` remap: Link 3, Mode 4, Bypass 7 and Preset 10. This is a
-binding compatibility trial; actual button presses must still confirm it.
+binding compatibility trial. On `59e817c`, the user confirmed preset arrows and
+mode selection, while mode lamps did not respond and Link appeared unresponsive. Bypass changes
+the sound, but its lamp also did not update.
+The next trial uses indexed gates for the five discrete lamps and opposite-state
+fixed-choice targets for Link and Bypass, matching the working preset input path.
 
 The candidate runs 31 local skin tests: 30 pass and one historical-binary check
 skips. Its 17 artifact checks and 13 actual-native concept checks pass. The
@@ -112,9 +116,9 @@ UI-only package reuses the verified ARM binaries without a C++ rebuild.
 The browser has its own controls, and the Pillow renderer has its own data and
 visibility rules. Native plugin tests that apply a target value directly also
 do not exercise firmware hit-testing. The candidate follows local factory-schema
-contracts. Rings have user confirmation on the device; button acceptance remains
-**pending** user testing. The `59e817c` button trial is installed and reloaded;
-all 617 package file hashes matched before reload.
+contracts. Rings, preset arrows and mode selection have user confirmation on
+the device. Lamp and binary-button acceptance remains **pending** testing of
+the next trial.
 
 `python BUILD_VOXSHIFT.py --native` compiles and runs audio checks without
 installation. SDK build, validation and packaging commands live in the root

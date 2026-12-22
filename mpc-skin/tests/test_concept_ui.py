@@ -74,22 +74,32 @@ def restore(dispatch,data):
 @unittest.skipUnless(CANDIDATE.exists(),'Build the native plugin first')
 class ConceptPluginTests(unittest.TestCase):
     @unittest.skipUnless((ROOT/'plugins/VoxShift/skins/TUI.json').exists(),'Generate the skin first')
-    def test_declared_button_values_apply_to_native_modes_and_presets(self):
+    def test_declared_button_values_apply_to_native_modes_presets_and_toggles(self):
         # Apply the serialized target values through the native plugin API.
         # This does not simulate firmware touch dispatch or hit-testing.
         page=json.loads((ROOT/'plugins/VoxShift/skins/TUI.json').read_text())['pageData']
         definitions={d['key']:d['value'] for d in page['componentDefinitions']['localComponentDefinitions']}
         targets=[entry for entry in definitions['Concept surface']['componentsData']
-                 if ' hit ' in entry['componentData']['name']]
-        self.assertEqual(len(targets),17)
+                 if ' hit ' in entry['componentData']['name'] or
+                 entry['componentData']['name'].startswith(('link from ','bypass from '))]
+        self.assertEqual(len(targets),21)
         with loaded() as (effect,dispatch,events,cache):
             for entry in targets:
                 name=entry['componentData']['name'];data=entry['componentData']['data']
                 self.assertEqual(entry['handle remapping']['map'],[])
-                self.assertEqual(data['handleName'],'Parameter 10' if ' preset hit ' in name else 'Parameter 4')
+                expected_parameter=(3 if name.startswith('link from ') else
+                                    7 if name.startswith('bypass from ') else
+                                    10 if ' preset hit ' in name else 4)
+                self.assertEqual(data['handleName'],f'Parameter {expected_parameter}')
                 parameter=int(data['handleName'].split()[-1])
                 if parameter==10:
                     selected=int(name.split()[-1]);effect.contents.setParameter(effect,10,selected/6)
+                elif parameter in (3,7):
+                    selected=int(name.split()[-1])
+                    self.assertEqual((data['buttonId'],data['numButtonsInGroup']),(1-selected,2))
+                    self.assertEqual(entry['bounds']['additionalInvalidatingHandles'],
+                                     [f'IndexedEnabling/{selected}/2/Parameter {parameter}'])
+                    effect.contents.setParameter(effect,parameter,selected)
                 value=data['buttonId']/(data['numButtonsInGroup']-1)
                 effect.contents.setParameter(effect,parameter,value)
                 with self.subTest(target=name):
@@ -257,37 +267,40 @@ class ConceptPluginTests(unittest.TestCase):
 
 @unittest.skipUnless((ROOT/'plugins/VoxShift/skins/concept-layout.json').exists(),'Generate the skin first')
 class SkinAssetsTests(unittest.TestCase):
-    def test_mode_and_preset_press_targets_cover_faces_and_captions(self):
+    def test_button_targets_cover_faces_and_captions(self):
         root=ROOT/'plugins/VoxShift/skins'
         page=json.loads((root/'TUI.json').read_text())['pageData']
         definitions={d['key']:d['value'] for d in page['componentDefinitions']['localComponentDefinitions']}
         entries=definitions['Concept surface']['componentsData']
         layout=json.loads((root/'concept-layout.json').read_text())
 
-        def target_at(x,y,selected=0):
+        def target_at(x,y,gate=None):
             # Inspect declared stacking/coverage only; this is not a substitute
             # for verifying the firmware's actual input dispatch on hardware.
             for entry in reversed(entries):
                 handles=entry['bounds'].get('additionalInvalidatingHandles',[])
-                if handles and handles!=[f'IndexedEnabling/{selected}/7/Parameter 10']:continue
+                if handles and handles!=[gate]:continue
                 left,top,width,height=map(int,entry['bounds']['bounds'].split())
                 if left<=x<left+width and top<=y<top+height:return entry
             self.fail('No touch target')
 
-        for name,parameter,choices in [('transpose',4,3),('quantize',4,3),('robot',4,3),('previous',10,7),('next',10,7)]:
+        for name,parameter,choices in [('link',3,2),('bypass',7,2),('transpose',4,3),('quantize',4,3),('robot',4,3),('previous',10,7),('next',10,7)]:
             left,top,width,height=layout['buttons'][name]
             points=[(left+1,top+1),(left+width-1,top+height-1),(left+width/2,top+height/2)]
-            for selected in range(7) if parameter==10 else [0]:
+            for selected in range(choices) if parameter in (3,7,10) else [0]:
+                gate=f'IndexedEnabling/{selected}/{choices}/Parameter {parameter}' if parameter in (3,7,10) else None
                 for point in points:
                     with self.subTest(name=name,selected=selected,point=point):
-                        entry=target_at(*point,selected)
+                        entry=target_at(*point,gate)
                         data=entry['componentData']['data']
-                        target=(selected+(-1 if name=='previous' else 1))%7 if parameter==10 else ['transpose','quantize','robot'].index(name)
+                        target=((selected+(-1 if name=='previous' else 1))%7 if parameter==10 else
+                                1-selected if parameter in (3,7) else ['transpose','quantize','robot'].index(name))
                         self.assertEqual(entry['componentData']['type'],'Button')
                         self.assertEqual(entry['bounds']['acceptsHWFocus'],'No')
                         self.assertEqual(entry['handle remapping']['map'],[])
                         self.assertEqual(data['handleName'],f'Parameter {parameter}')
                         self.assertEqual((data['buttonId'],data['numButtonsInGroup']),(target,choices))
+                        self.assertEqual(entry['bounds'].get('additionalInvalidatingHandles',[]),[gate] if gate else [])
                         image=layout['touch_images'][name]
                         self.assertEqual((data['onImage'],data['offImage']),(image,image))
                         with Image.open(root/image) as coverage:
@@ -333,7 +346,7 @@ class SkinAssetsTests(unittest.TestCase):
         data=json.loads((root/'TUI.json').read_text())['pageData']
         definitions={d['key']:d['value'] for d in data['componentDefinitions']['localComponentDefinitions']}
         entries=definitions['Concept surface']['componentsData']
-        arrows=[e for e in entries if ' from ' in e['componentData']['name']]
+        arrows=[e for e in entries if e['componentData']['name'].startswith(('previous from ','next from '))]
         self.assertEqual(len(arrows),14)
         for entry in arrows:
             name=entry['componentData']['name'];direction,_,selected=name.split()

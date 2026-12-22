@@ -1,18 +1,20 @@
 {
   "schema": "voxshift-mpc-skin-compatibility-v1",
   "base_commit": "6c73689e16013dfa44b9ec0ebcf59100ccda9186",
-  "status": "rings_user_confirmed_absolute_button_binding_trial_pending_device_acceptance",
+  "status": "rings_presets_mode_and_bypass_action_user_confirmed_lamp_and_link_trial_pending",
   "hardware_report": {
     "model": "MPC XL",
     "software": "3.11.0.12",
     "observed": "Knob values/pointers respond, arc rings do not; preset arrows do not change the preset name.",
-    "scope": "User observed original failures in base revision 6c73689; after f78751b installation and reload, rings work but buttons still do not respond."
+    "scope": "Original 6c73689 failures; f78751b fixed rings. Installed/reloaded 59e817c fixed preset arrows and mode selection; user confirms Bypass changes sound but its light and mode feedback do not update. Link reported unresponsive."
   },
   "corrections": {
     "regular_images": "Parameterless Regular Image layers use Show for invalid own data, matching stock/SDK conditional-image shapes. Additional invalidating handles select the appropriate range.",
     "handles": "All conditional arc and preset gates use absolute Parameter N references instead of relying on recursive /Data suffix remapping in the preview.",
-    "button_targets": "19 active surfaces use five near-invisible alpha3 native-coverage textures. Three modes share their maximum-size texture; Link, Bypass and the two arrows use native bounds. Transparent1x1hit remains only for non-touch backgrounds/legacyunderlays.",
-    "button_binding": "Every native Button data.handleName is an absolute Parameter N with empty entry remapping: Link 3, Mode 4, Bypass 7, Preset 10. This compatibility trial removes Data alias scope ambiguity; its firmware root cause is unconfirmed."
+    "button_targets": "21 final surfaces use five near-invisible alpha3 native-coverage textures. Four Link/Bypass state targets, three modes and 14 preset-state arrows retain their existing bounds and textures.",
+    "button_binding": "Every native Button data.handleName is an absolute Parameter N with empty entry remapping: Link 3, Mode 4, Bypass 7, Preset 10. This compatibility trial removes Data alias scope ambiguity; its firmware root cause is unconfirmed.",
+    "discrete_lamps": "Link/Bypass/Mode lights now use IndexedEnabling with 2/2/3 replacement-string states. Fixed-choice state gates avoid treating discrete lamp selection as continuous frame ranges; hardware lamp acceptance remains pending.",
+    "binary_targets": "Link and Bypass use mutually exclusive state-gated two-choice Button targets, with buttonId opposite the current state. This reuses the user-confirmed preset selection path. It is a compatibility trial, not proof that the firmware single-toggle implementation is faulty."
   },
   "touch_images": {
     "link": "touch-link.png",
@@ -34,28 +36,21 @@
     "native_parameter_state_clip_tests_passed": 13,
     "raw_tui": {
       "parameterless_regular_images_show": 643,
-      "conditional_handles": 719,
+      "conditional_handles": 723,
       "conditional_Data_suffixes": 0,
-      "active_native_coverage_buttons": 19,
+      "active_native_coverage_buttons": 21,
       "distinct_touch_textures": 5,
-      "buttons_with_absolute_data_handles": 36,
-      "button_entry_remappings": 0
+      "buttons_with_absolute_data_handles": 38,
+      "button_entry_remappings": 0,
+      "indexed_lamps": 5,
+      "binary_state_targets": 4
     },
     "unchanged_audio_sources": {
       "plugins/VoxShift/src/VoxShift.cpp": "127c4d0e171cb926e00d775ea5357ca6de724ae4647b5e9b851f92a61d7ae8e4",
       "plugins/VoxShift/src/VoiceEngine.h": "a0b4346ac51a76ed2d178a62a43380c0cbc58b129b72927d785e5a90eac04029"
     },
     "previous_pixel_tick_meter_checks": "All original art,84tickgroups\u00d765states,Drivegeometry,meterzero/clip/hold,exactfactoringandcachebudgetsremainpassing.",
-    "firmware_acceptance": "Rings accepted by user after f78751b reload; buttons still failed. Absolute-Button-handle trial 59e817c passes local tests, is installed with 617 remote hashes verified, and app reloaded. Actual MPC button confirmation remains pending.",
-    "candidate_hardware_install": {
-      "ui_commit": "59e817c81cc8a349c36c29e5b92722baf156579c",
-      "verified_files": 617,
-      "all_remote_file_hashes_match": true,
-      "prior_package_backup_verified": true,
-      "app_reloaded": true,
-      "app_status": "active/running",
-      "physical_button_acceptance": "Pending user confirmation"
-    }
+    "firmware_acceptance": "Rings accepted after f78751b; preset arrows, mode selection and Bypass audio accepted after 59e817c. Mode/Bypass lamp feedback and Link remain unresolved. New indexed-lamp/opposite-state-binary-target trial passes local tests and needs install/reload plus actual MPC confirmation."
   },
   "cache": {
     "images": 609,
@@ -67,9 +62,9 @@
   },
   "source_records": {
     "mpc-skin/scripts/concept_art.py": "1da95a8f54be2657fdcea8b9649695c1b31d7d0e72669aafffcbd6ffe6aa4cb5",
-    "mpc-skin/scripts/generate_skin.py": "935405616c497cf1aa1e28b17b3c34035b19111ae0ea0e023a63f0ae1e49a8d6",
-    "mpc-skin/tests/test_image_cache.py": "873fddaa054aa7aac39df5e47e01cecea03bcfbaa31aa55568d2122e8667e65a",
-    "mpc-skin/tests/test_concept_ui.py": "656c3a0873c0c67099501d43587ebe450220822a2e5b9ad9d799a05053f728fb"
+    "mpc-skin/scripts/generate_skin.py": "7f2de2fdbf4e086ca2dd0b2acec034a6e80b682ab29a2dcbf54ba899c795a4ef",
+    "mpc-skin/tests/test_image_cache.py": "b9eaead93d741a07ae07b7bf8cd3302415ca6baea411dfb4b6e4cea56a671db1",
+    "mpc-skin/tests/test_concept_ui.py": "cac3971c0536f3203774a9acbb5229fdf350f8f5df879a9a72451d24a299bfc7"
   },
   "scope": "MPC-specific skin/input compatibility only; original concept materials, audio controls,11parameterABI, saved-state layout and DSP remain unchanged. Historical validation records remain acquisition-time evidence.",
   "hardware_trials": [
@@ -79,6 +74,23 @@
       "rings": "User confirms knob rings work",
       "buttons": "User reports buttons still do not work",
       "scope": "No inference of button success from local API or preview checks."
+    },
+    {
+      "ui_commit": "59e817c81cc8a349c36c29e5b92722baf156579c",
+      "source": "User interaction report after installed package reload on MPC XL 3.11.0.12",
+      "presets": "User confirms preset arrows work",
+      "modes": "User confirms behavior changes but no visual feedback",
+      "bypass": "User confirms sound changes; only its light is wrong",
+      "link": "User reports Link does not work at all",
+      "installation": {
+        "ui_commit": "59e817c81cc8a349c36c29e5b92722baf156579c",
+        "verified_files": 617,
+        "all_remote_file_hashes_match": true,
+        "prior_package_backup_verified": true,
+        "app_reloaded": true,
+        "app_status": "active/running",
+        "physical_button_acceptance": "Pending user confirmation"
+      }
     }
   ]
 }

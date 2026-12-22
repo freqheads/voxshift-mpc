@@ -110,13 +110,18 @@ def main():
         box = layout['buttons'][name]
         light = layout['button_lights'][name]
         children.append(image_part(name+' light', light['image'], light['bounds'],
-            handle=f'Parameter {parameter}', first=1, last=1, frames=2))
+            extra_gates=[f'IndexedEnabling/1/2/Parameter {parameter}']))
         touch = layout['touch_images'][name]
-        children.append(button(name, touch, touch, 1, 1, box, parameter, focus='No'))
+        # Reuse the fixed-choice input path used by the preset arrows. Only
+        # the target opposite the current binary state receives a press.
+        for selected in range(2):
+            children.append(button(f'{name} from {selected}', touch, touch, 1-selected, 2,
+                                   box, parameter, focus='No',
+                                   invalidating=[f'IndexedEnabling/{selected}/2/Parameter {parameter}']))
     for step, name in enumerate(('transpose', 'quantize', 'robot')):
         light = layout['button_lights'][name]
         children.append(image_part(name+' light', light['image'], light['bounds'],
-            handle='Parameter 4', first=step, last=step, frames=3))
+            extra_gates=[f'IndexedEnabling/{step}/3/Parameter 4']))
         children.append(button(name, 'hit.png', 'hit.png', step, 3, layout['buttons'][name], 4))
         # Keep the whole artwork clickable, including its painted caption.
         # Touch targets do not consume a first press just to take HW focus.

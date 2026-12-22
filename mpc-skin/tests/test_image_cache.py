@@ -317,6 +317,8 @@ class ImageCacheTests(unittest.TestCase):
 
         native_entries = list(entries(self.page))
         regular_images = 0
+        buttons = 0
+        conditional_handles = 0
         for entry in native_entries:
             component = entry['componentData']
             data = component['data']
@@ -324,24 +326,29 @@ class ImageCacheTests(unittest.TestCase):
                 regular_images += 1
                 self.assertEqual(entry['bounds']['showWhenDataModelInvalid'], 'Show', component['name'])
             if component['type'] == 'Button':
+                buttons += 1
                 # Audit each built-in widget's serialized binding directly;
                 # native_scene's alias resolver must not conceal a Data alias.
                 name = component['name']
-                parameter = (3 if name == 'link' else 7 if name == 'bypass' else
+                parameter = (3 if name.startswith('link from ') else 7 if name.startswith('bypass from ') else
                              4 if name.split()[0] in ('transpose','quantize','robot') else
                              10 if name.split()[0] in ('previous','next') else None)
                 self.assertIsNotNone(parameter, 'Unrecognized button route: '+name)
                 self.assertEqual(data['handleName'], f'Parameter {parameter}', name)
                 self.assertEqual(entry['handle remapping']['map'], [], name)
             for handle in entry['bounds'].get('additionalInvalidatingHandles', []):
+                conditional_handles += 1
                 if handle.startswith(('RangedEnabling/', 'IndexedEnabling/')):
                     self.assertNotIn('/Data', handle, 'Wrapped Data depends on unverified firmware remapping')
 
         self.assertGreater(regular_images, 0)
+        self.assertEqual(buttons, 38)
+        self.assertEqual(conditional_handles, 723)
         self.assertEqual(set(self.layout['touch_images']),
                          {'link','bypass','transpose','quantize','robot','previous','next'})
         self.assertEqual(len({self.layout['touch_images'][name]
                               for name in ('transpose','quantize','robot')}), 1)
+        final_targets = 0
         for name, filename in self.layout['touch_images'].items():
             with self.subTest(touch_image=name):
                 image = self.images[filename]
@@ -360,14 +367,25 @@ class ImageCacheTests(unittest.TestCase):
                 self.assertTrue(np.all(pixels[:,:,3] == 3))
                 self.assertTrue(np.all(pixels[:,:,:3] == 0))
                 active = [entry for entry in native_entries
-                          if entry['componentData']['name'] == name and name in ('link','bypass') or
+                          if (name in ('link','bypass') and entry['componentData']['name'].startswith(name+' from ')) or
                           entry['componentData']['name'] == name+' hit target' or
                           entry['componentData']['name'].startswith(name+' preset hit ')]
-                self.assertEqual(len(active), 7 if name in ('previous','next') else 1)
+                self.assertEqual(len(active), 7 if name in ('previous','next') else 2 if name in ('link','bypass') else 1)
+                final_targets += len(active)
+                if name in ('link','bypass'):
+                    self.assertEqual({entry['componentData']['name'] for entry in active},
+                                     {name+' from 0',name+' from 1'})
                 for entry in active:
                     self.assertEqual(entry['componentData']['type'], 'Button')
                     data = entry['componentData']['data']
                     self.assertEqual((data['onImage'],data['offImage']), (filename,filename))
+                    if name in ('link','bypass'):
+                        selected = int(entry['componentData']['name'].split()[-1])
+                        parameter = 3 if name == 'link' else 7
+                        self.assertEqual((data['buttonId'],data['numButtonsInGroup']), (1-selected,2))
+                        self.assertEqual(entry['bounds']['additionalInvalidatingHandles'],
+                                         [f'IndexedEnabling/{selected}/2/Parameter {parameter}'])
+        self.assertEqual(final_targets, 21)
 
     def test_all_arc_and_meter_states_reconstruct_exact_visible_pixels(self):
         for name, layer in self.layout['layers'].items():
@@ -871,7 +889,7 @@ class ImageCacheTests(unittest.TestCase):
                 count = 2 if parameter != 4 else 3
                 index = 1 if parameter != 4 else ('transpose', 'quantize', 'robot').index(name)
                 self.assertEqual(controls[0]['gates'],
-                                 (f'RangedEnabling/{index}/{index}/{count}/Parameter {parameter}',))
+                                 (f'IndexedEnabling/{index}/{count}/Parameter {parameter}',))
                 self.assertTransparentPixelsAreEmpty(image, name + ' light')
                 actual.alpha_composite(image, (patch['bounds'][0]-bounds[0], patch['bounds'][1]-bounds[1]))
                 self.assertPixelsEqual(actual, on, name + ' on')
@@ -939,24 +957,27 @@ class ImageCacheTests(unittest.TestCase):
             self.assertEqual(observed_rows[11:13], [12, 12])
             self.assertEqual(len(set(tuple(position['bounds']) for position in hold['positions'])), 21)
 
-    def test_mode_and_preset_press_targets_keep_their_original_routes(self):
+    def test_button_targets_keep_their_declared_routes(self):
         definitions = {item['key']: item['value']
                        for item in self.page['componentDefinitions']['localComponentDefinitions']}
         entries = definitions['Concept surface']['componentsData']
-        targets = [entry for entry in entries if ' hit ' in entry['componentData']['name']]
-        self.assertEqual(len(targets), 17)
-        for name, parameter, count in (('transpose', 4, 3), ('quantize', 4, 3), ('robot', 4, 3),
+        targets = [entry for entry in entries if ' hit ' in entry['componentData']['name'] or
+                   entry['componentData']['name'].startswith(('link from ','bypass from '))]
+        self.assertEqual(len(targets), 21)
+        for name, parameter, count in (('link', 3, 2), ('bypass', 7, 2),
+                                       ('transpose', 4, 3), ('quantize', 4, 3), ('robot', 4, 3),
                                        ('previous', 10, 7), ('next', 10, 7)):
             bounds = self.layout['buttons'][name]
-            selected_states = range(7) if parameter == 10 else [0]
+            selected_states = range(count) if parameter in (3,7,10) else [0]
             for selected in selected_states:
+                gate = f'IndexedEnabling/{selected}/{count}/Parameter {parameter}' if parameter in (3,7,10) else None
                 for x, y in ((bounds[0]+1, bounds[1]+1),
                              (bounds[0]+bounds[2]-1, bounds[1]+bounds[3]-1),
                              (bounds[0]+bounds[2]/2, bounds[1]+bounds[3]/2)):
                     topmost = None
                     for entry in reversed(entries):
                         gates = entry['bounds'].get('additionalInvalidatingHandles', [])
-                        if gates and gates != [f'IndexedEnabling/{selected}/7/Parameter 10']:
+                        if gates and gates != [gate]:
                             continue
                         left, top, width, height = map(float, entry['bounds']['bounds'].split())
                         if left <= x < left+width and top <= y < top+height:
@@ -971,8 +992,9 @@ class ImageCacheTests(unittest.TestCase):
                         data = topmost['componentData']['data']
                         self.assertEqual(data['handleName'], f'Parameter {parameter}')
                         expected = ((selected + (-1 if name == 'previous' else 1)) % 7 if parameter == 10
-                                    else ('transpose', 'quantize', 'robot').index(name))
+                                    else 1-selected if parameter in (3,7) else ('transpose', 'quantize', 'robot').index(name))
                         self.assertEqual((data['buttonId'], data['numButtonsInGroup']), (expected, count))
+                        self.assertEqual(topmost['bounds'].get('additionalInvalidatingHandles',[]), [gate] if gate else [])
                         filename = self.layout['touch_images'][name]
                         self.assertEqual((data['onImage'],data['offImage']), (filename,filename))
                         self.assertTrue(np.all(np.asarray(self.images[filename])[:,:,3] == 3))

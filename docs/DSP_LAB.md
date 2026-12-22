@@ -118,7 +118,7 @@ rings did not follow and preset arrows did not change the displayed name.
 The compatibility candidate uses `Show` for the 643 model-free `Regular` image
 layers and keeps conditional visibility in `additionalInvalidatingHandles`.
 Arc and preset gates contain complete `Parameter N` handles instead of relying
-on the preview's trailing-`/Data` alias rewriting; all 719 conditional handles
+on the preview's trailing-`/Data` alias rewriting; all 723 conditional handles
 avoid that suffix. Five nearly transparent
 native-coverage button images (alpha `3`) supply Link, Bypass, shared Mode and
 both arrow targets; the alpha-zero `hit.png` remains a noninteractive background
@@ -132,7 +132,7 @@ Tests that write values through the native plugin API do not exercise the
 MPC's UI event path. Current local compatibility checks and physical acceptance
 are separated in [mpc-skin-compatibility.json](../evidence/mpc-skin-compatibility.json).
 The candidate's 31 local skin tests have 30 passes and one historical-binary
-skip: 17 artifact checks and 13 passing actual-native concept checks. All 19
+skip: 17 artifact checks and 13 passing actual-native concept checks. All 21
 final button entries have full-target alpha-3 image coverage. The UI-only
 package reuses verified ARM binaries; C++ DSP, clip and state code are unchanged.
 After installing and reloading `f78751b`, the user confirmed that knob rings
@@ -140,8 +140,13 @@ work on the MPC XL; buttons still did not respond. The next candidate uses an
 absolute `Parameter N` handle in every Button's data with no entry-local `Data`
 remap (Link 3, Mode 4, Bypass 7, Preset 10). This is a binding compatibility
 trial, not a confirmed firmware diagnosis. Ring behavior has user confirmation;
-the `59e817c` button trial is installed and reloaded with all 617 file hashes
-verified. Button interaction acceptance remains **pending**.
+the `59e817c` button trial was installed and reloaded with all 617 file hashes
+verified. The user confirmed preset arrows and mode selection, but mode lamps
+did not respond and Link appeared unresponsive. Bypass changes the sound,
+but its lamp did not update. The next trial uses indexed
+choice gates for all five lamps and two opposite-state fixed-choice targets
+for each Link/Bypass control. These firmware-specific policies stay in VoxShift;
+their device acceptance remains **pending**.
 
 The meter's original top horizontal tick is labeled `0` and its bars `dBFS`.
 Normal levels use 21 whole cells below native panel row 237; the two cells above
