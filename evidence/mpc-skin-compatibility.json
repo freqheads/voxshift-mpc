@@ -1,19 +1,19 @@
 {
   "schema": "voxshift-mpc-skin-compatibility-v1",
   "base_commit": "6c73689e16013dfa44b9ec0ebcf59100ccda9186",
-  "status": "rings_presets_mode_and_bypass_action_user_confirmed_lamp_and_link_trial_pending",
+  "status": "user_confirmed_all_lights_and_buttons_work_on_installed_candidate",
   "hardware_report": {
     "model": "MPC XL",
     "software": "3.11.0.12",
     "observed": "Knob values/pointers respond, arc rings do not; preset arrows do not change the preset name.",
-    "scope": "Original 6c73689 failures; f78751b fixed rings. Installed/reloaded 59e817c fixed preset arrows and mode selection; user confirms Bypass changes sound but its light and mode feedback do not update. Link reported unresponsive."
+    "scope": "Original 6c73689 failures were narrowed through f78751b and 59e817c trials. After caa119b installation/reload, user confirms all lights and buttons work on MPC XL 3.11.0.12."
   },
   "corrections": {
     "regular_images": "Parameterless Regular Image layers use Show for invalid own data, matching stock/SDK conditional-image shapes. Additional invalidating handles select the appropriate range.",
     "handles": "All conditional arc and preset gates use absolute Parameter N references instead of relying on recursive /Data suffix remapping in the preview.",
     "button_targets": "21 final surfaces use five near-invisible alpha3 native-coverage textures. Four Link/Bypass state targets, three modes and 14 preset-state arrows retain their existing bounds and textures.",
     "button_binding": "Every native Button data.handleName is an absolute Parameter N with empty entry remapping: Link 3, Mode 4, Bypass 7, Preset 10. This compatibility trial removes Data alias scope ambiguity; its firmware root cause is unconfirmed.",
-    "discrete_lamps": "Link/Bypass/Mode lights now use IndexedEnabling with 2/2/3 replacement-string states. Fixed-choice state gates avoid treating discrete lamp selection as continuous frame ranges; hardware lamp acceptance remains pending.",
+    "discrete_lamps": "Link/Bypass/Mode lights use IndexedEnabling with 2/2/3 replacement-string states. User confirms lights work on installed caa119b UI.",
     "binary_targets": "Link and Bypass use mutually exclusive state-gated two-choice Button targets, with buttonId opposite the current state. This reuses the user-confirmed preset selection path. It is a compatibility trial, not proof that the firmware single-toggle implementation is faulty."
   },
   "touch_images": {
@@ -50,7 +50,16 @@
       "plugins/VoxShift/src/VoiceEngine.h": "a0b4346ac51a76ed2d178a62a43380c0cbc58b129b72927d785e5a90eac04029"
     },
     "previous_pixel_tick_meter_checks": "All original art,84tickgroups\u00d765states,Drivegeometry,meterzero/clip/hold,exactfactoringandcachebudgetsremainpassing.",
-    "firmware_acceptance": "Rings accepted after f78751b; preset arrows, mode selection and Bypass audio accepted after 59e817c. Mode/Bypass lamp feedback and Link remain unresolved. New indexed-lamp/opposite-state-binary-target trial passes local tests and needs install/reload plus actual MPC confirmation."
+    "firmware_acceptance": "User confirms all lights and buttons work after caa119b installation/reload, including mode feedback and Link/Bypass toggles. Earlier trials separately confirmed rings, preset actions, mode behavior and Bypass audio. Acceptance covers this device UI interaction; it does not claim broader DSP or hardware qualification.",
+    "candidate_hardware_install": {
+      "ui_commit": "caa119b7f0612d7a2f3708d4635ad9362ce79269",
+      "verified_files": 617,
+      "all_remote_file_hashes_match": true,
+      "prior_package_backup_verified": true,
+      "app_reloaded": true,
+      "app_status": "active/running",
+      "physical_lamp_and_link_acceptance": "User confirms all lights and buttons work after reload."
+    }
   },
   "cache": {
     "images": 609,
@@ -89,8 +98,14 @@
         "prior_package_backup_verified": true,
         "app_reloaded": true,
         "app_status": "active/running",
-        "physical_button_acceptance": "Pending user confirmation"
+        "physical_button_acceptance": "At acquisition: pending. Subsequent user report in this trial confirms presets, mode selection and Bypass audio; lamps/Link remained unresolved."
       }
+    },
+    {
+      "ui_commit": "caa119b7f0612d7a2f3708d4635ad9362ce79269",
+      "source": "User interaction confirmation after verified package installation and app reload on MPC XL 3.11.0.12",
+      "report": "All lights and buttons work",
+      "scope": "Includes requested mode lights and successive Link/Bypass presses. Ring/preset/control-action acceptance recorded in previous trials."
     }
   ]
 }

@@ -45,9 +45,9 @@ the MPC's standard editing UI, since the concept does not depict those overlays.
 The installed `6c73689` skin exposed a firmware compatibility failure: the user
 could change knob values, but the rings did not follow, and preset-arrow presses
 did not change the preset name. Subsequent device trials fixed the rings,
-preset arrows and mode selection. Mode illumination and binary controls still
-need the corrections described below; successful browser or desktop rendering
-does not establish device acceptance.
+preset arrows, mode selection, illumination and binary controls. The user
+confirmed all lights and buttons work on the MPC after the final trial;
+successful browser or desktop rendering alone does not establish that result.
 
 ## Build and preview
 
@@ -167,15 +167,18 @@ inside each native Button's own data, without an entry-local `Data` alias.
 Link, Mode, Bypass and Preset target parameters 3, 4, 7 and 10 respectively.
 This trial was installed as `59e817c`: all 617 package file hashes matched, and
 the MPC app reloaded successfully. The user confirmed preset arrows and mode
-selection, but mode lamps did not respond and Link appeared unresponsive. Bypass changes
-the sound, but its lamp also did not update.
+selection, but mode lamps did not respond and Link appeared unresponsive.
+Bypass changes the sound, but its lamp also did not update.
 
-The next trial uses `IndexedEnabling` for all five discrete button lamps,
+The current trial uses `IndexedEnabling` for all five discrete button lamps,
 matching their replacement-string choices. Link and Bypass each use two
 mutually exclusive, state-gated fixed-choice targets. A press in state 0 sets
 state 1; a press in state 1 sets state 0. This uses the same native selection
 path as the working preset arrows, avoiding the single-button toggle path.
-Both changes require device confirmation; the firmware cause remains unconfirmed.
+The `caa119b` UI is installed with all 617 file hashes verified, and the app
+reloaded successfully. The user then confirmed that all lights and buttons
+work. This is physical-device UI acceptance for the installed candidate;
+the firmware's internal cause remains unconfirmed.
 
 The compatibility candidate retains these local factory-schema contracts:
 
@@ -194,8 +197,9 @@ The compatibility candidate retains these local factory-schema contracts:
   by their existing bounds. On/off states reuse the same touch bitmap; visible
   button faces and illumination remain separate.
 
-The 21 final button entries cover four Link/Bypass state targets, three modes and the 14
-preset-state arrow targets; their gates select the pair for the current preset.
+The 21 final button entries cover four Link/Bypass state targets, three modes
+and the 14 preset-state arrow targets. Gates select one target per binary
+control and the arrow pair for the current preset.
 Every final entry has full-target alpha-3 image coverage.
 
 `concept-layout.json` records the target-image names in `touch_images`.
@@ -206,7 +210,7 @@ control routes, source artwork, ring/tick materials, DSP, parameters and saved
 state remain. No PNG compression setting changes. The added touch bitmaps are
 included in the cache totals above and both 10× limits still pass.
 
-Acceptance of the remaining button corrections requires actual MPC presses. The
+The final candidate has user confirmation from actual MPC presses. The
 [compatibility record](../evidence/mpc-skin-compatibility.json)
 tracks local checks and physical acceptance status separately. Historical
 browser, artwork and plugin records retain their acquisition-time results.
@@ -348,8 +352,8 @@ historical-binary comparison skips. This includes 17 artifact checks and 13
 passing actual-native concept checks. The raw TUI checks cover all 643 regular
 images, 723 conditional handles and 21 final native-coverage button entries.
 These verify local contracts. The user accepted the ring correction on the
-MPC, followed by preset arrows and mode selection in the next trial. Lamp and
-binary-button acceptance remains **pending**.
+MPC, followed by preset arrows and mode selection in the next trial. After the
+final `caa119b` UI reload, the user confirmed all lights and buttons work.
 The UI-only package reuses the verified ARM binaries without a C++ rebuild.
 
 The preceding knob-ring/tick cohort ran 30 local skin tests: 29 passed and one
@@ -375,8 +379,8 @@ publication and reset behavior, post-output gain/bypass, the independent native
 overlay gate and unchanged audio. The
 [compatibility record](../evidence/mpc-skin-compatibility.json) covers the current
 image visibility, explicit handles, native-coverage button targets, cache totals
-and local checks. Button acceptance remains pending; the MPC-reported failure
-supersedes any inference of firmware compatibility from the earlier previews.
+and local checks. User interaction confirms the final candidate's lights and
+buttons on this MPC; earlier preview passes alone did not cover that behavior.
 The preceding [knob-ring/tick record](../evidence/knob-ring-ticks.json) covers the
 Drive repair, protected tick pixels, reference scope, cache totals and visual
 checks. The preceding

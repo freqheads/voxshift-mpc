@@ -96,17 +96,17 @@ on/off states reuse the same touch image. `touch_images` in the layout records
 the names. Fully transparent `hit.png` is retained for noninteractive backgrounds
 and legacy underlays beneath the final targets. Art/layout, DSP, parameter and
 state contracts remain unchanged; the added images still fit both 10× budgets.
-All 21 final button entries have full-target alpha-3 coverage: four Link/Bypass states,
-three modes and 14 preset-state arrow targets, of which one pair is visible.
+All 21 final button entries have full-target alpha-3 coverage: four Link/Bypass
+states, three modes and 14 preset-state arrow targets, of which one pair is visible.
 
 After installation and reload of `f78751b`, the user confirmed that the rings
 work on the MPC XL, but buttons still do not respond. The next candidate gives
 every native Button an absolute `Parameter N` handle in its own data, instead
 of an entry-local `Data` remap: Link 3, Mode 4, Bypass 7 and Preset 10. This is a
 binding compatibility trial. On `59e817c`, the user confirmed preset arrows and
-mode selection, while mode lamps did not respond and Link appeared unresponsive. Bypass changes
-the sound, but its lamp also did not update.
-The next trial uses indexed gates for the five discrete lamps and opposite-state
+mode selection, while mode lamps did not respond and Link appeared unresponsive.
+Bypass changes the sound, but its lamp also did not update.
+The current trial uses indexed gates for the five discrete lamps and opposite-state
 fixed-choice targets for Link and Bypass, matching the working preset input path.
 
 The candidate runs 31 local skin tests: 30 pass and one historical-binary check
@@ -117,8 +117,9 @@ The browser has its own controls, and the Pillow renderer has its own data and
 visibility rules. Native plugin tests that apply a target value directly also
 do not exercise firmware hit-testing. The candidate follows local factory-schema
 contracts. Rings, preset arrows and mode selection have user confirmation on
-the device. Lamp and binary-button acceptance remains **pending** testing of
-the next trial.
+the device. The `caa119b` UI is installed and reloaded with all 617 package file
+hashes verified. The user confirmed that all lights and buttons work after
+this reload, including the mode feedback and Link/Bypass toggles.
 
 `python BUILD_VOXSHIFT.py --native` compiles and runs audio checks without
 installation. SDK build, validation and packaging commands live in the root

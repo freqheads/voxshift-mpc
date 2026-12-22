@@ -143,10 +143,12 @@ trial, not a confirmed firmware diagnosis. Ring behavior has user confirmation;
 the `59e817c` button trial was installed and reloaded with all 617 file hashes
 verified. The user confirmed preset arrows and mode selection, but mode lamps
 did not respond and Link appeared unresponsive. Bypass changes the sound,
-but its lamp did not update. The next trial uses indexed
+but its lamp did not update. The current trial uses indexed
 choice gates for all five lamps and two opposite-state fixed-choice targets
 for each Link/Bypass control. These firmware-specific policies stay in VoxShift;
-their device acceptance remains **pending**.
+the `caa119b` UI is installed and reloaded with all 617 file hashes verified.
+After this reload, the user confirmed all lights and buttons work on the MPC.
+This is device UI acceptance; the local tests remain separate evidence.
 
 The meter's original top horizontal tick is labeled `0` and its bars `dBFS`.
 Normal levels use 21 whole cells below native panel row 237; the two cells above
