@@ -19,12 +19,14 @@ they do not reproduce the static illustration's inconsistent pointer/value poses
   bitmap per knob, rotated continuously by the native `RotatingImage` widget.
   Exact shared patches preserve all 65 violet/cyan arc states. Pitch/Formant
   arcs grow from their zero centre. All four knobs retain their original white
-  scale ticks at every value; Drive uses its corrected source centre and radius.
+  scale ticks at every value; Drive and Mix use their measured source centres
+  and radii, including Mix's full-scale ring alignment.
 - Numeric displays: draggable live values with units; double-tap opens the MPC
   edit overlay. The factory presets and original eight audio controls keep
   their existing indices, IDs, ranges and defaults.
 - Link and Bypass: source button faces, with on/off illumination.
-- Transpose, Quantize and Robot: mutually exclusive buttons with active glow.
+- Transpose, Quantize and Robot: mutually exclusive buttons with the same filled
+  purple selection treatment, recovered from the original Transpose artwork.
   Each complete button face and caption has a final, nearly transparent touch target
   that sets Mode directly, without taking hardware focus on the first press.
 - Output: one original chrome cap moved continuously by the native
@@ -112,10 +114,11 @@ into the package. No image service or downloaded assets are needed to rebuild.
 | Export | PNG file bytes | Decoded RGBA pixel bytes |
 | --- | ---: | ---: |
 | Previous filmstrip export | 20,544,872 | 52,678,084 |
-| Current compatibility candidate | 1,670,599 | 5,252,996 |
+| Accepted button-compatibility export | 1,670,599 | 5,252,996 |
+| Current Mix/mode artwork correction | 1,685,683 | 5,228,392 |
 
-The candidate uses about 1.67 MB of PNG files and 5.01 MiB of RGBA pixels:
-12.3× less file data and 10.03× less decoded pixel storage. The decoded figure
+The current export uses about 1.69 MB of PNG files and 4.99 MiB of RGBA pixels:
+12.2× less file data and 10.08× less decoded pixel storage. The decoded figure
 is the sum of `width × height × 4` for each unique PNG, rather than a measurement
 of total MPC process RAM. Image objects, renderer/GPU copies and other runtime
 allocations are outside that calculation. `skins/image-cache.json` records
@@ -223,8 +226,18 @@ irregular violet shape in the unlit track. Its source geometry is now centre
 includes the right scale strokes. Drive's continuous neutral track is recovered
 from its own unpainted right sector, with smooth boundaries outside the colored
 core. The inner face/chrome within source radius 84 is outside that track
-repair. Pitch, Formant and Mix retain their existing ring extraction and
-geometry.
+repair. Pitch and Formant retain their existing ring extraction and geometry.
+
+Mix's previous centre `(1329, 423)` and radius `96` displaced and enlarged its
+full-scale ring. The original chrome ridge fits a circle centred near
+`(1319.10, 422.87)`. Mix now uses centre `(1319, 423)`, radius `88` and crop
+`(1181, 279, 1458, 530)`, retaining the complete ring and left scale strokes.
+Its own unpainted right sector supplies the neutral track. The old painted
+endpoint is cleared through source angles 283–298°, with outer guard 126–140
+source pixels. Neutral stroke restoration excludes the old violet bloom beside
+the ticks. The original pointer is de-rotated 10° before fitting; its native
+pivot is `(952, 300)`. Independent tests cover all 65 states, including 100%,
+unbroken arcs, clear borders, a neutral zero and pointer direction within 1°.
 
 All four knobs now restore their original white scale ticks after native-size
 fitting. `KNOB_TICK_REGIONS` identifies 21 authored source strokes per knob;
@@ -244,12 +257,38 @@ The animated patches cannot erase them. Source artwork, resolution, frame
 bindings, color depth and PNG encoding settings remain unchanged.
 
 Reference preservation has an explicit scope: all 49 fader frames remain exact;
-the 195 Pitch/Formant/Mix reference frames remain exact outside their protected
-tick masks. Drive's 65 reference frames are intentionally corrected. The older
+the 130 Pitch/Formant reference frames remain exact outside their protected
+tick masks. Drive's and Mix's 65 reference frames are intentionally corrected. The older
 claim that all 309 knob/fader frames matched the frozen rasters describes the
 earlier export. Its acquisition records remain unchanged.
 The [Drive before/after crop](../mpc-skin/previews/drive-ring-correction.png)
 shows the ring repair and restored scale ticks.
+
+## Consistent mode selection artwork
+
+Transpose's selected face already contains the concept's filled purple material.
+The first retry matched interior saturation but retained different bevels; the
+user rejected that trial. Quantize and Robot now copy the complete native
+252 × 75 Transpose face, bevel and glow without scaling. Wider existing touch
+bounds receive edge padding. `_selected_mode_image` removes the template
+caption using clean horizontal material rows, then overlays the destination's
+original fitted caption foreground and shadow. It returns an owned native RGBA
+image, which the caller closes and must not fit again. All inactive faces,
+selected Transpose and destination caption cores retain original pixels. Five
+focused checks cover exact whole-face matching outside captions, preservation,
+caption ghosts and repair seams.
+The [mode-state render](../mpc-skin/previews/mode-selection-materials.png) shows
+each selected face. The [full-scale Mix render](../mpc-skin/previews/voxshift-mix-full-mpc.png)
+uses the actual generated TUI with Mix at 100% and Quantize selected. Current
+[artwork evidence](../evidence/mix-mode-artwork.json) records 37 passing local
+checks, nine real-Chrome checks and 245 unchanged cached frames across Pitch,
+Formant, Drive and both meters. Existing button bindings and audio sources are
+unchanged. The `0f407d8` UI is installed with all 617 package hashes verified,
+and the MPC app reloaded successfully. The user accepted Mix alignment but
+rejected the first selected-mode treatment. The complete-face retry `80664ed`
+is installed and reloaded, again with all 617 hashes verified. The user confirms
+the selected Quantize/Robot faces now match Transpose; both visual fixes have
+physical-device acceptance.
 
 ## Meter artwork correction
 
@@ -347,7 +386,7 @@ its signal evidence is described in [PARAMETER100_RESULTS.md](PARAMETER100_RESUL
 
 ## Verification and historical evidence
 
-The compatibility candidate runs 31 local skin tests: 30 pass and one
+The preceding button-compatibility trial ran 31 local skin tests: 30 passed and one
 historical-binary comparison skips. This includes 17 artifact checks and 13
 passing actual-native concept checks. The raw TUI checks cover all 643 regular
 images, 723 conditional handles and 21 final native-coverage button entries.

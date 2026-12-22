@@ -39,13 +39,27 @@ native fitting, preventing animated arcs from erasing them.
 globally fitted source crop; callers close both. `knob_parts` and `knob_frames`
 apply those pixels before shared factoring, so the ticks live once in the
 panel with no new bitmap. The 49 fader reference frames remain exact; 195
-Pitch/Formant/Mix reference frames remain exact outside tick masks; all 65 Drive
-reference frames intentionally incorporate the correction. Older frozen-frame
+Pitch/Formant reference frames remain exact outside tick masks; all 65 Drive
+and Mix reference frames intentionally incorporate their corrections. Older frozen-frame
 evidence retains its original scope and hashes.
 The [Drive before/after crop](previews/drive-ring-correction.png) shows the repair.
 
-Candidate PNG files shrink from **20,544,872 to 1,670,599 bytes**. Unique decoded
-RGBA pixels shrink from **52,678,084 to 5,252,996 bytes**. These are 12.3× and 10.03×
+Mix uses measured source centre `(1319, 423)`, radius `88` and crop
+`(1181, 279, 1458, 530)`, with the native pointer pivot at `(952, 300)`.
+Its 100% arc follows the recovered track, and all 65 states retain the ticks.
+Quantize and Robot now use Transpose's filled purple selection material while
+preserving their own captions. The [current render](previews/voxshift-mix-full-mpc.png)
+shows both corrections; [mode-state renders](previews/mode-selection-materials.png)
+show all three selections. The current [artwork record](../evidence/mix-mode-artwork.json)
+contains 37 passing local checks, nine real-Chrome passes and 245 exact unaffected
+cached frames. The `0f407d8` UI is installed and reloaded with all 617 package
+hashes verified. The user accepted Mix alignment but rejected the first
+selected-mode treatment. The complete shared-face retry `80664ed` is now
+installed and reloaded with all 617 hashes verified. The user confirms matching
+selected mode faces; both visual fixes have device acceptance.
+
+Candidate PNG files shrink from **20,544,872 to 1,685,683 bytes**. Unique decoded
+RGBA pixels shrink from **52,678,084 to 5,228,392 bytes**. These are 12.2× and 10.08×
 reductions from image reuse, with the PNG encoding policy unchanged. The decoded
 sum counts `width × height × 4` once per PNG and does not measure total MPC RAM.
 Generated `plugins/VoxShift/skins/image-cache.json` inventories every bitmap,
@@ -109,7 +123,7 @@ Bypass changes the sound, but its lamp also did not update.
 The current trial uses indexed gates for the five discrete lamps and opposite-state
 fixed-choice targets for Link and Bypass, matching the working preset input path.
 
-The candidate runs 31 local skin tests: 30 pass and one historical-binary check
+The preceding button-compatibility trial ran 31 local skin tests: 30 passed and one historical-binary check
 skips. Its 17 artifact checks and 13 actual-native concept checks pass. The
 UI-only package reuses the verified ARM binaries without a C++ rebuild.
 

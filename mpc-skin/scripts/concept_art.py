@@ -24,7 +24,7 @@ KNOBS = {
     'pitch': ((78, 259, 416, 540), (247, 423), 111),
     'formant': ((503, 259, 847, 540), (674, 423), 111),
     'drive': ((885, 279, 1160, 530), (1024, 424), 88),
-    'mix': ((1206, 279, 1455, 530), (1329, 423), 96),
+    'mix': ((1181, 279, 1458, 530), (1319, 423), 88),
 }
 # Authored source-art stroke regions, with exclusive right/bottom coordinates.
 # Each list contains the 21 actual scale strokes. Bright neutral arc glints
@@ -132,21 +132,30 @@ def knob_tick_materials(source, box):
     x, y, width, height = bounds(box)
     native_box = (x, y, x+width, y+height)
     pixels = np.asarray(fitted_guard.crop(native_box))
-    mask = Image.fromarray(np.uint8((pixels>16)*255))
     reference = fitted_source.crop(native_box)
+    restore = pixels > 16
+    if name == 'mix':
+        # Its painted arc blooms behind the scale. Restore the authored white
+        # strokes and neutral antialiasing, not violet halo pixels beside them.
+        rgb = np.asarray(reference)[:, :, :3].astype('int16')
+        restore &= np.minimum(rgb[:, :, 0]-rgb[:, :, 1], rgb[:, :, 2]-rgb[:, :, 1]) <= 12
+    mask = Image.fromarray(np.uint8(restore*255))
     for image in (guard, fitted_guard, fitted_source):
         image.close()
     return mask, reference
 
 
-def _drive_unlit_track(full, raw, clean, rr, theta, center):
-    """Recover Drive's continuous track from its own unpainted right sector.
+def _small_knob_unlit_track(full, raw, clean, rr, theta, center,
+                           painted_end=(255, 270), outer_guard=(120, 132),
+                           protect_source_ticks=True):
+    """Recover a small knob's track from its own unpainted right sector.
 
-    Its measured painted ring differs from the larger Pitch knob. Fill the
-    complete old painted sector, with smooth boundaries outside the colored
-    core, instead of cutting a jagged shape from a binary chroma threshold.
-    Neutral outer scale strokes retain their source material and antialiasing.
-    The face and chrome inside source radius84 are outside this repair.
+    Drive and Mix have the same measured body size but different painted arc
+    endpoints. Their own radial materials retain the chrome-to-track spacing;
+    the larger Pitch track cannot supply their unlit body geometry. Fill the
+    old painted sector with smooth guards and preserve neutral scale strokes.
+    The face/chrome inside source radius84 are outside this repair. The default
+    endpoint retains the established Drive extraction byte for byte.
     """
     radial = np.arange(180)
     profiles = []
@@ -160,17 +169,18 @@ def _drive_unlit_track(full, raw, clean, rr, theta, center):
         t = np.clip((values-low)/(high-low), 0, 1)
         return t*t*(3-2*t)
 
-    mask = smooth(84,88,rr)*(1-smooth(120,132,rr))
-    mask *= smooth(120,135,theta)*(1-smooth(255,270,theta))
+    mask = smooth(84,88,rr)*(1-smooth(*outer_guard,rr))
+    mask *= smooth(120,135,theta)*(1-smooth(*painted_end,theta))
     rgb = raw[:, :, :3].astype('int16')
     purple = np.minimum(rgb[:, :, 0]-rgb[:, :, 1], rgb[:, :, 2]-rgb[:, :, 1])
     ticks = (rr>117) & (rgb.min(2)>70) & (purple<8)
-    protection = Image.fromarray(np.uint8(ticks*255)).filter(ImageFilter.MaxFilter(5))
-    protection = protection.filter(ImageFilter.GaussianBlur(.7))
-    mask *= 1-np.maximum(np.asarray(protection).astype(float)/255, ticks)
+    if protect_source_ticks:
+        protection = Image.fromarray(np.uint8(ticks*255)).filter(ImageFilter.MaxFilter(5))
+        protection = protection.filter(ImageFilter.GaussianBlur(.7))
+        mask *= 1-np.maximum(np.asarray(protection).astype(float)/255, ticks)
+        protection.close()
     material = profile[np.clip(np.rint(rr).astype(int), 0, len(profile)-1)]
     clean[:, :, :3] = clean[:, :, :3]*(1-mask[:, :, None])+material*mask[:, :, None]
-    protection.close()
     return clean
 
 
@@ -204,12 +214,24 @@ def _knob_source_parts(source, box, center, radius):
     alpha = np.clip((saturation-12)/65, 0, 1)*mask
     pointer = raw.copy(); pointer[:, :, 3] = np.rint(alpha*255).astype('uint8')
     pointer = Image.fromarray(pointer)
+    if box == KNOBS['mix'][0]:
+        # The concept poses Mix at 55%, with its marker about 10 degrees
+        # clockwise of vertical. Canonical native rotation must start upright
+        # around the measured face centre, not around that tilted marker.
+        upright = pointer.rotate(10, center=(cx, cy), resample=Image.Resampling.BICUBIC)
+        pointer.close()
+        pointer = upright
     # Remove only the painted glow outside the body; tick marks and chrome stay.
     chroma = raw[:, :, :3].max(2).astype(int)-raw[:, :, :3].min(2)
     full = np.asarray(source.convert('RGBA'))
     if box == KNOBS['drive'][0]:
         theta = np.degrees(np.arctan2(yy-cy, xx-cx))%360
-        clean = _drive_unlit_track(full, raw, clean, rr, theta, center)
+        clean = _small_knob_unlit_track(full, raw, clean, rr, theta, center)
+    elif box == KNOBS['mix'][0]:
+        theta = np.degrees(np.arctan2(yy-cy, xx-cx))%360
+        clean = _small_knob_unlit_track(full, raw, clean, rr, theta, center,
+                                       painted_end=(283, 298), outer_guard=(126, 140),
+                                       protect_source_ticks=False)
     else:
         radial = np.arange(200)
         profiles = []
@@ -335,19 +357,76 @@ def clean_readout(source, box):
     source.paste(Image.fromarray(image), (x0, y0))
 
 
+def _selected_mode_image(source, name, original):
+    """Return a native RGBA mode face using the complete Transpose ON body.
+
+    The fitted 252-pixel face, bevel and glow are shared verbatim. Only its
+    caption is removed; the destination's fitted caption foreground/shadow
+    is composited over that common material. Wider existing touch rectangles
+    receive one or two edge pixels of padding, without scaling the face or
+    caption. Caption cores retain their original fitted source RGB values.
+    The returned image is already native-sized and must not be fitted again.
+    The caller owns and closes it. OFF images and Transpose ON stay original.
+    """
+    with source.crop(BUTTONS['transpose']).convert('RGBA') as crop:
+        with fit(crop, BUTTONS['transpose']) as template:
+            master = np.array(template)
+    # Measured native caption footprint, including a safe margin around the
+    # original TRANSPOSE shadow. Clean side samples continue each original
+    # horizontal material row, preserving the face's vertical illumination.
+    left, top, right, bottom = 44, 22, 211, 54
+    yy, xx = np.mgrid[top:bottom, left:right]
+    amount = np.clip((xx-36)/183, 0, 1)
+    material_left = np.median(master[top:bottom,30:43,:3], axis=1)
+    material_right = np.median(master[top:bottom,212:226,:3], axis=1)
+    fill = (material_left[:,None,:]*(1-amount[:,:,None])+
+            material_right[:,None,:]*amount[:,:,None])
+
+    def ramp(values):
+        t = np.clip(values, 0, 1)
+        return t*t*(3-2*t)
+
+    feather = (ramp((xx-left)/3)*ramp((right-1-xx)/3)*
+               ramp((yy-top)/3)*ramp((bottom-1-yy)/3))
+    master[top:bottom,left:right,:3] = np.rint(
+        master[top:bottom,left:right,:3]*(1-feather[:,:,None])+
+        fill*feather[:,:,None]).astype('uint8')
+
+    with fit(original, BUTTONS[name]) as caption:
+        raw = np.array(caption)
+    padding = raw.shape[1]-master.shape[1]
+    pixels = np.pad(master, ((0,0),(padding//2,padding-padding//2),(0,0)), mode='edge')
+    rgb = raw[:, :, :3].astype('float64')
+    luma = rgb.mean(2)
+    neutral = (rgb.min(2)>85)&(rgb.max(2)-rgb.min(2)<40)
+    area = np.zeros(neutral.shape, dtype=bool)
+    area[24:53,45:raw.shape[1]-40] = True
+    with Image.fromarray(np.uint8((neutral&area)*255)) as glyphs:
+        with glyphs.filter(ImageFilter.MaxFilter(5)) as expanded:
+            support = np.asarray(expanded).astype('float64')/255
+    # Separate the original white lettering and dark shadow from its old
+    # neutral face, so that face's chrome/background cannot leak into ON.
+    rows = np.clip((np.arange(raw.shape[0])-22)/32, 0, 1)[:, None]
+    background = luma[22][None,:]*(1-rows)+luma[54][None,:]*rows
+    shadow = np.clip((background-luma)/np.maximum(background,1), 0, 1)*support
+    foreground = np.clip((luma-background)/np.maximum(115-background,1), 0, 1)*support
+    painted = pixels[:, :, :3].astype('float64')*(1-shadow[:,:,None])
+    painted = painted*(1-foreground[:,:,None])+rgb*foreground[:,:,None]
+    pixels[:, :, :3] = np.rint(np.clip(painted, 0, 255)).astype('uint8')
+    return Image.fromarray(pixels)
+
+
 def button_images(source, name, box):
     original = source.crop(box).convert('RGBA')
     off = desaturate_glow(original) if name in ('transpose', 'link') else original.copy()
     if name in ('transpose', 'link'):
         on = original
+    elif name in ('quantize', 'robot'):
+        return fit(off, box), _selected_mode_image(source, name, original)
     else:
         light = Image.new('RGBA', original.size)
         d = ImageDraw.Draw(light)
-        if name == 'bypass':
-            d.ellipse((33, 25, 67, 59), fill=(181, 63, 255, 255))
-        else:
-            d.rounded_rectangle((10, 14, original.width-10, original.height-16), radius=18,
-                                outline=(194, 72, 255, 255), width=3)
+        d.ellipse((33, 25, 67, 59), fill=(181, 63, 255, 255))
         on = Image.alpha_composite(original, light.filter(ImageFilter.GaussianBlur(7)))
         on = Image.alpha_composite(on, light)
     return fit(off, box), fit(on, box)

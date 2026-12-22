@@ -86,8 +86,8 @@ types, errors, ownership and reconstruction examples.
 VoxShift supplies concept extraction, occlusion policy, image naming/cross-control
 aliases, native component bindings and acceptance limits. Its static panel,
 native continuous pointers/fader, 65-state arcs and 25-state meters reduce PNG
-data from 20,544,872 to 1,670,599 bytes, and unique decoded RGBA pixels from
-52,678,084 to 5,252,996 bytes. Both retain more than a 10× reduction. The latter
+data from 20,544,872 to 1,685,683 bytes, and unique decoded RGBA pixels from
+52,678,084 to 5,228,392 bytes. Both retain more than a 10× reduction. The latter
 is a computed bitmap sum, not a total MPC RAM measurement. Wider live meter
 footprints replace fixed yellow/red/cyan halos, including bevel corners, with
 an OFF shell recovered from original neutral gray material. Original lit bevels
@@ -103,8 +103,8 @@ knobs protect 21 authored white scale strokes after fitting.
 crop of the globally fitted source. Restoring those pixels into every fitted
 body/arc/reference frame before factoring leaves ticks in the static panel,
 without another bitmap or PNG setting change. The 49 fader reference frames
-remain exact; 195 Pitch/Formant/Mix reference frames remain exact outside tick
-masks; Drive's 65 frames are intentionally corrected. These source-art policies
+remain exact; 130 Pitch/Formant reference frames remain exact outside tick
+masks; Drive's and Mix's 65 frames are intentionally corrected. These source-art policies
 do not alter the shared factoring API or archived experiment records.
 The [Drive crop comparison](../mpc-skin/previews/drive-ring-correction.png) shows
 the correction. All 84 authored tick groups are verified across the 65 actual
@@ -112,6 +112,18 @@ cached states, for 5,460 comparisons. That preceding source cohort had 29 passes
 and one historical-binary skip across 30 skin tests, including 16 passing
 artifact checks, plus nine real-Chrome passes. Those local checks did not prove
 firmware visibility or physical touch behavior.
+
+Mix's corrected source centre/radius are `(1319, 423)` and `88`, with crop
+`(1181, 279, 1458, 530)` and a native pointer pivot at `(952, 300)`. Its own
+unpainted sector supplies the neutral track; source-pointer de-rotation restores
+alignment at 100%. Quantize and Robot reuse the complete native Transpose ON face, bevel and glow
+while retaining their own fitted caption pixels. Matching illumination alone
+left different bevels and did not pass the first device trial.
+These source-art policies stay in VoxShift; DSP Lab's exact frame factorer and
+immutable dependency pin are unchanged. Current material checks pass 37 local
+tests and nine real-Chrome checks, including all 84 ticks across 65 states and
+245 byte-identical unaffected cached frames. See
+[the artwork record](../evidence/mix-mode-artwork.json) for scope and provenance.
 
 An actual MPC installation of `6c73689` let the user change knob values, but
 rings did not follow and preset arrows did not change the displayed name.
