@@ -190,3 +190,10 @@ Final package, immutable installation and test counts are recorded in
 same-version development pins, force reinstall the selected package and verify
 `dsp_lab.provenance.toolchain()["source_commit"]`; ordinary pip installation may
 retain an older development build. Fresh environments avoid that ambiguity.
+
+The experimental minimum-phase profile also retains its complete original
+frame method on non-Clang compilers after Linux GCC detected a preservation
+difference. The default production profile stays optimized. All Clang frame
+bodies and production native/ARM64 binaries remain byte-identical across this
+guard, preserving the measured result. No floating-point flag or exactness
+threshold changes. Hosted consumer parity checks qualify the GCC path.

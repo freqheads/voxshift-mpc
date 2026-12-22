@@ -12,7 +12,6 @@
   "final_measured_arm64_binaries_identical": true,
   "arm64_sha256": "08504070eff22a278532d0dd09f5202401114a202b9dd38df9ec4dad192b7f31",
   "arm32_sha256": "7d13cd020d82d13ddc9902383c53e6a060d5e46d2f6e1a602df7f6e9ab1b7047",
-  "candidate_engine_sha256": "970350b9919952aef4e575451849c3d7e96db1e9f8397f7fb6754264383f5a2c",
   "final_fft_sha256": "d5057c6d565673268d227895c7befe7b6dc361fcc87cab156c0ba432b86e81b3",
   "benchmark_header_sha256": "9f558d88c2a3e1f22c59384fc3153ebf6aa7445162032bb25e2660f574441a4b",
   "zip_sha256": "14e479c1287cfc605e33d359dc7670774a96e38e9ce7fbd6048aa49702756980",
@@ -56,8 +55,21 @@
       "head": "182cac4bebd4c2fe28714a711bcf00e8f22f0a88",
       "linux_python39": "passed",
       "linux_python313": "passed",
-      "macos": "queued_at_publication"
+      "macos": "passed (one duplicate invocation queued)"
+    },
+    "non_clang_experimental_profile1": "Original complete frame method retained verbatim after hosted GCC exactness regression; no FP flag or quality threshold change",
+    "fallback_local_source_oracle": {
+      "comparisons": 12,
+      "result": "exact",
+      "platform": "macOS Clang all3profiles default/off FFT+audio"
+    },
+    "fallback_binary_identity": {
+      "native": true,
+      "arm64": true,
+      "scope": "Production0 same-path before/after compiled libraries; inactive compiler branch does not alter measured Clang code"
     }
   },
-  "scope": "No live plugin installation, MPC app restart, firmware/governor change or natural-audio transfer. Actual MPC claims concern callback batches and declared source/library cohorts. GCC keeps its original FFT loop; Clang ARM64 measured library is byte-identical after final compiler guard. ARM32 compile/ABI only, no execution or speed claim."
+  "scope": "No live plugin installation, MPC app restart, firmware/governor change or natural-audio transfer. Actual MPC claims concern callback batches and declared source/library cohorts. GCC keeps its original FFT loop; Clang ARM64 measured library is byte-identical after final compiler guard. ARM32 compile/ABI only, no execution or speed claim.",
+  "measured_engine_sha256": "970350b9919952aef4e575451849c3d7e96db1e9f8397f7fb6754264383f5a2c",
+  "integration_engine_sha256": "fc2cbda6f517125079dc9a9490b13e9fc47dc072088f23519801cf391b4cb7d4"
 }

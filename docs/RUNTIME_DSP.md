@@ -104,3 +104,7 @@ All profiles, control/state contracts and 2048-sample latency are preserved.
 See the scalar [quality record](../evidence/cpu20/quality.json) and balanced
 [MPC timing record](../evidence/cpu20/timing.json). CMSIS and shared-plan
 experiments are deferred; the existing fixed-plan FFT remains selected.
+
+The optional minimum-phase profile keeps its original complete frame method
+on non-Clang compilers to preserve GCC numerical context. This compiler guard
+does not change the measured Clang production binary or processing policy.
