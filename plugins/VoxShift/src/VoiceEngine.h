@@ -228,6 +228,9 @@ class Engine {
         float sum=0;for(int k=0;k<B;++k){sum+=in[k];prefix[k]=sum;}
         for(int k=0;k<B;++k){int a=std::max(0,k-r),b=std::min(B-1,k+r);out[k]=(prefix[b]-(a?prefix[a-1]:0))/(b-a+1);}
     }
+    // GCC's minimum-phase profile depends on the original complete frame body
+    // for exact contraction behavior. Keep that numerical context intact.
+#if VOXSHIFT_EXPERIMENTAL_FORMANT == 1 && !defined(__clang__)
     void frame(const Controls& c){
         pitch_=dsp_lab::runtime::smooth(pitch_,float(c.pitch),frameCoef_);
         formant_=dsp_lab::runtime::smooth(formant_,float((c.formant+(c.link?pitch_:0))),frameCoef_);
@@ -287,6 +290,79 @@ class Engine {
         }
         first_=false;
     }
+#else
+    void frame(const Controls& c){
+        pitch_=dsp_lab::runtime::smooth(pitch_,float(c.pitch),frameCoef_);
+        formant_=dsp_lab::runtime::smooth(formant_,float((c.formant+(c.link?pitch_:0))),frameCoef_);
+        float shift=pitch_;
+        // Robot holds MIDI 60 (middle C), then applies the Pitch offset.
+        if(tracker_.voiced&&c.mode){float note=69+12*std::log2(tracker_.hz/440);shift+=(c.mode==1?std::round(note):60)-note;}
+        float ratio=std::pow(2.f,bound(shift,-36,36)/12),fr=std::pow(2.f,bound(formant_,-24,24)/12);
+        int radius=std::max(4,std::min(60,int((tracker_.voiced?tracker_.hz:180)*N/sr_*0.7f)));
+        const bool identity=std::fabs(shift)<1.e-5f&&std::fabs(formant_)<1.e-5f;
+        for(auto& s:ch_){
+            for(int j=0;j<N;++j)s.spectrum[j]={s.input[(pos_+j)%N]*win_[j],0};
+            fft_.run(s.spectrum);
+            for(int k=0;k<B;++k){
+                if(!identity)s.mag[k]=std::abs(s.spectrum[k]);
+                s.angle[k]=std::arg(s.spectrum[k]);
+                float expected=2*pi*k*H/N;s.freq[k]=(expected+wrap(s.angle[k]-s.last[k]-expected))/H;s.last[k]=s.angle[k];
+            }
+            // These arrays are per-frame scratch; the next non-neutral frame
+            // overwrites them before reading them. Phase/last remain live below.
+            if(!identity){
+                blur(s.mag,s.tmp,s.prefix,radius);blur(s.tmp,s.env,s.prefix,radius);
+                int last=0;
+                for(int k=0;k<B;++k){if(k>0&&k<B-1&&s.mag[k]>s.mag[k-1]&&s.mag[k]>=s.mag[k+1])last=k;s.peak[k]=last;}
+            }
+            int next=B-1;
+            for(int k=B-1;k>=0;--k){
+                if(!identity){
+                    if(k>0&&k<B-1&&s.mag[k]>s.mag[k-1]&&s.mag[k]>=s.mag[k+1])next=k;
+                    if(next-k<k-s.peak[k])s.peak[k]=next;
+                }
+                s.phase[k]=first_?s.angle[k]:wrap(s.phase[k]+s.freq[k]*ratio*H);
+            }
+            // Neutral synthesis would be overwritten by the original spectrum.
+            // Analysis and phase history above still run for later automation.
+            if(identity)s.synth=s.spectrum;
+            else{
+                s.synth.fill({0,0});
+                for(int k=1;k<B-1;++k){
+                    float dest=k*ratio;if(dest>=B-1)break;
+                    float correction=bound(sample(s.env,dest/fr)/std::max(1.e-5f,s.env[k]),0.05f,20);
+                    float amplitude=s.mag[k]*correction;int peak=s.peak[k];float phase=s.phase[peak]+s.angle[k]-s.angle[peak];
+                    std::complex<float> z(amplitude*std::cos(phase),amplitude*std::sin(phase));int j=int(dest);float f=dest-j;
+                    s.synth[j]+=z*(1-f);s.synth[j+1]+=z*f;
+                }
+                s.synth[0]={s.synth[0].real(),0};s.synth[N/2]={s.synth[N/2].real(),0};for(int k=1;k<N/2;++k)s.synth[N-k]=std::conj(s.synth[k]);
+            }
+#if VOXSHIFT_EXPERIMENTAL_FORMANT == 1
+            // Complex envelope candidate: preserve the measured magnitude ratio
+            // and derive its minimum-phase response by causal cepstral liftering.
+            // Research only: measured regressions prevent default activation.
+            if(c.mode==0 && std::fabs(shift)<1.e-5f && std::fabs(formant_)>=1.e-5f){
+                for(int k=0;k<B;++k){
+                    const float correction=bound(sample(s.env,k/fr)/std::max(1.e-5f,s.env[k]),0.05f,20);
+                    s.synth[k]={std::log(correction),0};
+                }
+                for(int k=1;k<N/2;++k)s.synth[N-k]=s.synth[k];
+                fft_.run(s.synth,true);
+                for(int q=1;q<N/2;++q)s.synth[q]*=2;
+                for(int q=N/2+1;q<N;++q)s.synth[q]={0,0};
+                fft_.run(s.synth);
+                for(int k=0;k<N;++k){
+                    const auto response=s.synth[k];
+                    s.synth[k]=s.spectrum[k]*std::polar(std::exp(bound(response.real(),-3.f,3.f)),response.imag());
+                }
+            }
+#endif
+            fft_.run(s.synth,true);
+            for(int j=0;j<N;++j)s.ola[(outPos_+j)%(N*2)]+=s.synth[j].real()*win_[j]/3;
+        }
+        first_=false;
+    }
+#endif
     static float saturate(float x,float amount){
         return dsp_lab::runtime::rationalDrive(x,amount,0.12f,24.f,2.f);
     }
