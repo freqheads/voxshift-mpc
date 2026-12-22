@@ -3,7 +3,7 @@
 #include "mpc_plugin.h"
 #include "VoiceEngine.h"
 class VoxShift:public mpc::Plugin {
-    enum{Output,Pitch,Formant,Link,Mode,Drive,Mix,Bypass,MeterL,MeterR,Preset};vox::Engine engine_;
+    enum{Output,Pitch,Formant,Link,Mode,Drive,Mix,Bypass,MeterL,MeterR,Preset,ClipL,ClipR};vox::Engine engine_;
     std::atomic<bool> syncingPreset_{false};
     // Serialized control writers may enter from the host or UI. These atomics
     // keep control updates separate from the audio-owned Engine history.
@@ -75,8 +75,13 @@ class VoxShift:public mpc::Plugin {
         // even when log conversion rounds a just-below-unity peak upward.
         auto level=[](float x){return x<=.001f?0.f:vox::bound((20*std::log10(x)+60)/60,0,.999f);};
         set(MeterL,meterClipL_?1.f:level(meterL_));set(MeterR,meterClipR_?1.f:level(meterR_));
+        // Dedicated boolean telemetry lets native MPC sliders reveal the clip
+        // artwork without depending on derived visibility-model updates.
+        // Publish the same per-window events before clearing their latches.
+        set(ClipL,meterClipL_?1.f:0.f);set(ClipR,meterClipR_?1.f:0.f);
         meterClipL_=meterClipR_=false;
         notifyHostParameterChanged(MeterL);notifyHostParameterChanged(MeterR);
+        notifyHostParameterChanged(ClipL);notifyHostParameterChanged(ClipR);
     }
     vox::Controls controls()const{
         const auto linked=linkedImage();
@@ -108,6 +113,11 @@ public:
         auto right=left;right.id="meter_right";right.name="Output Meter R";addParam(right);
         auto preset=mpc::choiceParam("preset","Preset",{"Neutral","Deep House","High Double","Dark Formant","Hard Tune","Robot C5","Linked Tape"});
         preset.automatable=false;addParam(preset);
+        // Append telemetry so all eleven released native parameter indices
+        // and stable IDs keep their meanings in existing MPC projects.
+        auto clipLeft=mpc::boolParam("clip_left","Output Clip L",false);
+        clipLeft.automatable=false;addParam(clipLeft);
+        auto clipRight=clipLeft;clipRight.id="clip_right";clipRight.name="Output Clip R";addParam(clipRight);
         addProgram("Neutral",{0,0,0,0,0,0,100,0});
         addProgram("Deep House",{-3,-12,-3,0,0,15,55,0});
         addProgram("High Double",{-3,12,2,0,0,5,35,0});

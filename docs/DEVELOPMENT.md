@@ -64,8 +64,10 @@ structure can still affect floating-point optimization. See
 
 ## Keep hosts and state compatible
 
-Preserve the native `FzhR` identity, all 11 MPC parameter IDs/order, seven factory
-programs and accepted state envelopes. VST3 has its own format identity and
+Preserve the native `FzhR` identity, all 13 MPC parameter IDs/order, seven factory
+programs and accepted state envelopes. Indices 0–10 retain their released IDs;
+`clip_left` and `clip_right` are appended telemetry at 11/12. Adding those fields
+does not change the SDK envelope or extra-state versions. VST3 has its own format identity and
 state container, with the same eight sonic control IDs and host programs.
 Do not repurpose an existing ID to mean a different control. Link snaps Formant
 to Pitch on enable and mirrors either changed gesture into the exact same
@@ -106,6 +108,21 @@ Preserve control IDs, touch targets, Q-Link direction, selected-mode feedback,
 knob ticks and meter zero/clip geometry. UI previews are useful checks; actual
 MPC touch/display behavior still requires device verification. The VST3 editor
 has its own host presentation and does not change the MPC artwork contract.
+
+The MPC meters use native image-reveal Sliders for normal levels 8/9 and
+independent boolean clip outputs 11/12. Each clip flag reveals the existing
+normal material over the native peak cap, then the red clip material ending at
+the measured 0 dBFS boundary. A final transparent, actionless component consumes
+meter touches. Preserve this order and the separate channel bindings; focus
+settings alone do not prevent Slider editing.
+
+Normal fill and peak position are continuous firmware transforms, while the
+25 whole-cell raster states remain reference functions for material checks.
+Do not report their exact reference pixels as proof of production animation or
+touch handling. The cache contains 527 PNGs, 1,653,150 encoded bytes and
+5,178,472 unique decoded RGBA bytes, with unchanged encoding policy. See the
+[skin guide](../mpc-skin/README.md) for generation and artwork APIs, and
+[platform status](VALIDATION.md) for current hardware acceptance.
 
 ## Validate the changed layer
 

@@ -79,6 +79,7 @@ METER_NORMAL_CELLS = len(METER_CELL_EDGES)-1-METER_CLIP_CELLS
 # source y335 (local36), immediately below the two upper painted cell faces.
 METER_ZERO_SOURCE_Y = 36
 METER_ZERO_Y = 237
+METER_HOLD_RGBA = (220, 255, 250, 230)
 METER_SCALE_LABELS = ({'text': '0', 'bounds': [1119, 231, 10, 12]},
                       {'text': '0', 'bounds': [1196, 231, 10, 12]},
                       {'text': 'dBFS', 'bounds': [1077, 195, 41, 12]},
@@ -519,6 +520,32 @@ def meter_frames(source, box):
         on.close()
 
 
+def meter_reveal_image(source, name):
+    """Return an owned normal-ON crop and its absolute native pixel bounds.
+
+    The opaque RGBA crop is taken from reference state 24, starting at the
+    measured 0 dBFS boundary. Native slider reveal can therefore animate the
+    original cell material without touching the two clip-only cells. Reveal
+    is continuous and can expose a partial boundary cell; ``meter_frames``
+    retains the 25 whole-cell reference states. The caller closes the image.
+    """
+    if name not in METERS:
+        raise ValueError('Unknown concept meter: '+str(name))
+    footprint = bounds(METER_FOOTPRINTS[name])
+    off, on = meter_materials(source, METERS[name])
+    normal = None
+    try:
+        normal = _meter_frame(off, on, name, 24)
+        top = METER_ZERO_Y-footprint[1]
+        image = normal.crop((0, top, footprint[2], footprint[3]))
+        return image, [footprint[0], METER_ZERO_Y, footprint[2], footprint[3]-top]
+    finally:
+        off.close()
+        on.close()
+        if normal is not None:
+            normal.close()
+
+
 def meter_clip_image(source, name):
     """Return a red two-cell clip difference and footprint-local bounds.
 
@@ -574,6 +601,17 @@ def meter_hold_geometry(name):
     return width, positions
 
 
+def meter_hold_image(name):
+    """Return the owned original RGBA marker raster for reference checks.
+
+    Production draws this material as a native Meter cap; no separate marker
+    PNG is exported. Width follows the concept's fitted cell face; height is
+    three native pixels. The caller closes the returned image.
+    """
+    width, _ = meter_hold_geometry(name)
+    return Image.new('RGBA', (width, 3), METER_HOLD_RGBA)
+
+
 def _fader_source_parts(source):
     original = source.crop(FADER).convert('RGBA')
     # The cap covers a regular dark rail and ticks. Recover that local rail from
@@ -608,10 +646,11 @@ def fader_parts(source):
 def build():
     """Export the concept as shared bitmaps and native moving components.
 
-    DSP Lab factors exact opaque frame pixels into temporal interval patches.
-    This adapter owns the concept's layout, image names, native pointer/fader
-    decomposition and cache budgets. It changes no frame count, resolution,
-    color depth or PNG encoding policy to meet the budgets.
+    DSP Lab factors exact opaque knob frames into temporal interval patches.
+    Meters reuse one full-ON normal crop with native continuous reveal. This
+    adapter owns the concept's layout, image names, native decomposition and
+    cache budgets; resolution, color depth and PNG encoding are unchanged.
+    Whole-cell meter reference frames remain available through meter_frames.
     """
     from dsp_lab.images import factor_opaque_frames
 
@@ -629,6 +668,7 @@ def build():
     layout = {'size': SIZE, 'frames': FRAMES, 'fader_frames': FADER_FRAMES, 'knobs': {}, 'readouts': {}, 'buttons': {}, 'meters': {},
               'fader': bounds(FADER), 'source_sha256': hashlib.sha256(SOURCE.read_bytes()).hexdigest(),
               'layers': {}, 'pointers': {}, 'button_lights': {}, 'holds': {}, 'meter_footprints': {}, 'clips': {},
+              'meter_reveals': {},
               'touch_images': {},
               'meter_scale': {'zero_y': METER_ZERO_Y, 'clip_cells': METER_CLIP_CELLS,
                               'normal_cells': METER_NORMAL_CELLS, 'labels': list(METER_SCALE_LABELS)}}
@@ -733,15 +773,31 @@ def build():
         layout['meters'][name] = rect
         footprint = bounds(METER_FOOTPRINTS[name])
         layout['meter_footprints'][name] = footprint
-        factor(name, list(meter_frames(source, box)), 0, footprint, 50_000)
+        # Keep the exact neutral OFF panel once. The native slider reveals one
+        # opaque full-normal crop instead of relying on visibility updates for
+        # temporal meter patches; no meter animation atlas is exported.
+        off, on = meter_materials(source, box)
+        base = None
+        try:
+            base = _meter_frame(off, on, name, 0)
+            background.paste(base, footprint[:2])
+        finally:
+            off.close()
+            on.close()
+            if base is not None:
+                base.close()
+        reveal, reveal_box = meter_reveal_image(source, name)
+        layout['meter_reveals'][name] = {'image': save_bitmap(reveal, name+'-normal-on.png'),
+                                        'bounds': reveal_box}
+        reveal.close()
         clip, clip_box = meter_clip_image(source, name)
         layout['clips'][name] = {'image': save_bitmap(clip),
             'bounds': [footprint[0]+clip_box[0], footprint[1]+clip_box[1], clip_box[2], clip_box[3]]}
         clip.close()
         width, positions = meter_hold_geometry(name)
-        marker = Image.new('RGBA', (width, 3), (220, 255, 250, 230))
-        layout['holds'][name] = {'image': save_bitmap(marker), 'positions': positions}
-        marker.close()
+        red, green, blue, alpha = METER_HOLD_RGBA
+        layout['holds'][name] = {'size': [width, 3],
+            'colour': '%02x%02x%02x%02x' % (alpha, red, green, blue), 'positions': positions}
     font = ImageFont.truetype(str(ROOT/'mpc-skin/fonts/Roboto.ttf'), 10)
     draw = ImageDraw.Draw(background)
     for label in METER_SCALE_LABELS:
@@ -786,7 +842,8 @@ def build():
     inventory = {'schema': 'voxshift-ui-image-cache-v1', 'source_sha256': layout['source_sha256'],
         'generator_sha256': hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
         'settings': {'panel_size': list(SIZE), 'pixel_format': 'RGBA8', 'arc_frames': FRAMES,
-                     'meter_frames': 25, 'pointer': 'native continuous rotation of original pointer',
+                     'meter_reference_frames': 25, 'meter': 'native continuous reveal of normal ON artwork',
+                     'pointer': 'native continuous rotation of original pointer',
                      'fader': 'native track and original cap', 'png': 'Pillow defaults',
                      'pillow_version': PILLOW_VERSION, 'numpy_version': np.__version__,
                      'factoring': 'dsp_lab.images.factor_opaque_frames'},

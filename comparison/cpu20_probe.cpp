@@ -44,7 +44,10 @@ int main(int argc,char** argv) {
         Plug plugin;plugin.path=argv[1];
         g.sampleRate=rate;g.blockSize=block;g.playing=true;
         if(!mpcLoad(plugin,report,rate,block))return 2;
-        if(plugin.e->numParams!=11||plugin.e->numInputs!=2||plugin.e->numOutputs!=2||
+        // The released baseline has eleven parameters; current builds append
+        // two read-only clip monitors. The timed eight-control workload stays
+        // identical, and frozen historical measurement records are unchanged.
+        if((plugin.e->numParams!=11&&plugin.e->numParams!=13)||plugin.e->numInputs!=2||plugin.e->numOutputs!=2||
            plugin.e->uniqueID!=0x467a6852)throw std::runtime_error("Unexpected VoxShift ABI");
         disp(plugin.e,effSetProgram,0,0);
         constexpr float low[]={-24,-12,-12,0,0,0,0,0};

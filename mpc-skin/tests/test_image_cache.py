@@ -1,8 +1,9 @@
-"""Check the generated native image cache against the original artwork.
+"""Check source materials, cache budgets and actual native declarations.
 
-These checks do not build a plugin or regenerate assets. Native pointer
-rotation and thumb movement deliberately have no raster-equality claim: the
-MPC performs those transforms. The discrete arc/meter pixels remain exact.
+These checks do not build a plugin, regenerate assets or emulate firmware
+painting. Knob arc rasters remain exact. Native pointer rotation and meter
+reveal/peak placement are firmware transforms. The old 25 whole-cell meter
+rasters are reference fixtures, distinct from continuous production reveal.
 """
 import hashlib
 import json
@@ -146,6 +147,8 @@ class ImageCacheTests(unittest.TestCase):
         cls.panel = read_image(SKINS / 'concept-panel.png')
         cls.images = {path.relative_to(SKINS).as_posix(): read_image(path)
                       for path in SKINS.rglob('*.png')}
+        cls.meter_references = {name: list(art.meter_frames(cls.source, box))
+                                for name, box in art.METERS.items()}
 
     @classmethod
     def tearDownClass(cls):
@@ -153,6 +156,9 @@ class ImageCacheTests(unittest.TestCase):
         cls.panel.close()
         for image in cls.images.values():
             image.close()
+        for frames in cls.meter_references.values():
+            for image in frames:
+                image.close()
 
     def assertPixelsEqual(self, actual, expected, message=''):
         self.assertEqual(actual.size, expected.size, message)
@@ -167,12 +173,36 @@ class ImageCacheTests(unittest.TestCase):
                 else self.layout['meter_footprints'][name])
 
     def reconstruct(self, name, index):
+        if name in art.METERS:
+            return self.meter_reveal_crop(name, index / 24)
         box = self.layer_bounds(name)
         canvas = self.panel.crop(image_rect(box))
         for patch in self.layout['layers'][name]['patches']:
             if patch['first'] <= index <= patch['last']:
                 x, y, _, _ = patch['bounds']
                 canvas.alpha_composite(self.images[patch['image']], (x - box[0], y - box[1]))
+        return canvas
+
+    def meter_reference(self, name, index):
+        """Return an owned historical whole-cell reference, not production UI."""
+        return self.meter_references[name][index].copy()
+
+    def meter_reveal_crop(self, name, level):
+        """Project the declared reveal image into its footprint for crop tests.
+
+        This tests image coverage/placement. Integer rounding, cadence, native
+        peak placement and touch handling still require MPC observations.
+        """
+        box = self.layout['meter_footprints'][name]
+        canvas = self.panel.crop(image_rect(box))
+        control = next(entry for entry in self.scene if entry['name'] == name+' level')
+        material = self.images[control['data']['revealedImage']]
+        x, y, width, height = map(int, control['bounds'])
+        fill = int(height * max(0, min(1, level)))
+        if fill:
+            crop = material.crop((0, height-fill, width, height))
+            canvas.alpha_composite(crop, (x-box[0], y-box[1]+height-fill))
+            crop.close()
         return canvas
 
     def meter_face_samples(self, name, image):
@@ -236,6 +266,7 @@ class ImageCacheTests(unittest.TestCase):
                          {'images': len(self.images), 'rgba_bytes': total_rgba, 'file_bytes': total_file})
         self.assertLessEqual(total_file, ORIGINAL_PNG_BYTES // 10)
         self.assertLessEqual(total_rgba, ORIGINAL_RGBA_BYTES // 10)
+        self.assertLessEqual(total_rgba, 5_228_392, 'Native meter redraw must retain the smaller cache budget')
         self.assertTrue(self.inventory['budgets_met'])
         self.assertEqual(set(texture_names(self.page)), set(self.images), 'Unused or missing native texture')
         for name in ('pitch', 'formant', 'drive', 'mix', 'output-fader', 'meter-left', 'meter-right',
@@ -265,7 +296,7 @@ class ImageCacheTests(unittest.TestCase):
                 self.assertEqual(drag[0]['data']['knobType'], 'ValueSlider')
                 self.assertEqual(int(drag[0]['data']['textStyle']['colour'], 16) >> 24, 0)
                 self.assertGreater(self.scene.index(drag[0]), self.scene.index(control))
-        thumbs = [entry for entry in self.scene if 'thumbImage' in entry['data']]
+        thumbs = [entry for entry in self.scene if entry['name'] == 'Output fader']
         self.assertEqual(len(thumbs), 1)
         self.assertEqual(thumbs[0]['type'], 'Slider')
         self.assertEqual(thumbs[0]['data']['sliderType'], 'TrackAndThumb')
@@ -277,12 +308,143 @@ class ImageCacheTests(unittest.TestCase):
         self.assertFalse(any(entry['data'].get('knobType') == 'FilmStrip' or
                              entry['data'].get('imageType') == 'FilmStrip' for entry in self.scene))
 
+    def test_native_meter_reveals_use_direct_levels_clip_flags_and_final_touch_shields(self):
+        # Inspect the actual firmware declarations. A label or a desktop
+        # visibility resolver cannot establish native graphical refresh.
+        definitions = {item['key']: item['value']
+                       for item in self.page['componentDefinitions']['localComponentDefinitions']}
+        self.assertFalse(any(name.startswith('meter-material-') for name in definitions))
+        self.assertNotIn('diagnostic-card', definitions)
+        roots = self.page['tabs'][0]['componentDefinition']['componentsData']
+        self.assertEqual([entry['componentData']['name'] for entry in roots],
+                         ['Concept surface', 'meter-left track', 'meter-right track'])
+        shield_definition = definitions['meter touch shield']
+        self.assertFalse(shield_definition['ignoreMousePresses'])
+        self.assertEqual(shield_definition['actions'], [])
+        self.assertEqual(shield_definition['componentsData'], [])
+        for state in ('focussed', 'unfocussed'):
+            self.assertEqual(shield_definition['backgroundData'][state],
+                             {'version': 1, 'colour': '00000000', 'image': ''})
+        for name, parameter, clip_parameter in (('meter-left', 8, 11), ('meter-right', 9, 12)):
+            track = next(entry for entry in roots if entry['componentData']['name'] == name+' track')
+            self.assertEqual(track['componentData']['data']['handleName'], f'Parameter {parameter}')
+            self.assertEqual(track['handle remapping']['map'], [])
+            self.assertEqual(track['bounds']['acceptsHWFocus'], 'No')
+            self.assertEqual(track['bounds'].get('additionalInvalidatingHandles', []), [])
+            box = list(map(int, track['bounds']['bounds'].split()))
+            self.assertEqual(box, self.layout['meter_footprints'][name])
+            definition = definitions[track['componentData']['type']]
+            self.assertTrue(definition['ignoreMousePresses'])
+            self.assertEqual(definition['actions'], [])
+            children = definition['componentsData']
+            self.assertEqual([child['componentData']['name'] for child in children],
+                             [name+' level', name+' peak hold', name+' clip peak cover',
+                              name+' clip', name+' touch shield'])
+            for child in children:
+                self.assertEqual(child['bounds']['acceptsHWFocus'], 'No')
+                self.assertEqual(child['bounds'].get('additionalInvalidatingHandles', []), [])
+                self.assertEqual(child['handle remapping']['map'], [])
+                self.assertNotIn(child['componentData']['type'], ('Button', 'Indicator', 'Label'))
+                x, y, width, height = map(int, child['bounds']['bounds'].split())
+                self.assertTrue(0 <= x and 0 <= y and x+width <= box[2] and y+height <= box[3])
+            shield = children[-1]
+            self.assertEqual(shield['componentData']['type'], 'meter touch shield')
+            self.assertEqual(shield['bounds']['bounds'], f'0 0 {box[2]} {box[3]}')
+            for suffix, material, expected_parameter in (
+                ('level', self.layout['meter_reveals'][name], parameter),
+                ('clip peak cover', self.layout['meter_reveals'][name], clip_parameter),
+                ('clip', self.layout['clips'][name], clip_parameter)):
+                control = next(entry for entry in self.scene if entry['name'] == name+' '+suffix)
+                self.assertEqual(control['type'], 'Slider')
+                data = control['data']
+                self.assertEqual(data['version'], 4)
+                self.assertEqual(data['sliderType'], 'TrackAndThumb')
+                self.assertEqual(data['direction'], 'Vertical')
+                self.assertEqual(data['revealType'], 'Normal')
+                self.assertEqual(data['handleName'], f'Parameter {expected_parameter}')
+                self.assertEqual(data['revealedImage'], material['image'])
+                self.assertEqual(control['bounds'], material['bounds'])
+                self.assertFalse(data['thumbTrackVisible'])
+                self.assertEqual(data['thumbImage'], 'hit.png')
+                self.assertFalse(np.any(np.asarray(self.images[data['thumbImage']])[:, :, 3]))
+                self.assertEqual(control['gates'], ())
+            peak = children[1]['componentData']
+            self.assertEqual(peak['type'], 'Meter')
+            self.assertEqual(peak['data']['peakHoldHandle'], f'Hold/Parameter {parameter}')
+            self.assertEqual(peak['data']['peakHoldSize'], 3)
+            self.assertEqual(peak['data']['peakHoldColour'], 'e6dcfffa')
+            self.assertEqual(peak['data']['peakHandle'], 'Invalid')
+            self.assertEqual(peak['data']['rmsHandle'], 'Invalid')
+            for field in ('inactiveImage', 'peakImage', 'rmsImage'):
+                self.assertEqual(peak['data'][field], '')
+        qlinks = json.loads((SKINS/'Q-Links.json').read_text())
+        for mapping in [qlinks['Program Mode Q-Links'],
+                        *[entry['Q-Links'] for entry in qlinks['Screen Mode Q-Links']['map']]]:
+            self.assertTrue(set(mapping.values()).isdisjoint({8, 9, 11, 12}))
+
+    def test_native_meter_on_crops_and_off_panel_retain_original_source_material(self):
+        # Rebuild the full normal material from independently measured source
+        # bands. No production reveal helper or firmware-preview renderer is
+        # used as the expected image.
+        for name in art.METERS:
+            footprint = art.METER_FOOTPRINTS[name]
+            box = self.layout['meter_footprints'][name]
+            original = self.source.crop(footprint)
+            off = original.copy()
+            gray = original.crop((0, 20, original.width, 37))
+            for top, bottom in zip(METER_SOURCE_EDGES, METER_SOURCE_EDGES[1:]):
+                cell = gray.resize((original.width, bottom-top), Image.Resampling.LANCZOS)
+                off.paste(cell, (0, top));cell.close()
+            dark = np.asarray(off).copy()
+            for top, bottom in ((0, 4), (402, 406)):
+                luminance = np.rint(dark[top:bottom, :, :3] @ np.array((.2126, .7152, .0722)))
+                dark[top:bottom, :, :3] = luminance[:, :, None].astype('uint8')
+            lit = original.copy()
+            yellow = original.crop((0, 88, original.width, 106))
+            for top, bottom in ((4, 20), (20, 37), (37, 53), (53, 70)):
+                cell = yellow.resize((original.width, bottom-top), Image.Resampling.LANCZOS)
+                lit.paste(cell, (0, top));cell.close()
+            cyan = original.crop((0, 124, original.width, 142))
+            lit.paste(cyan, (0, 106))
+            source_normal = dark.copy()
+            source_normal[37:] = np.asarray(lit)[37:]
+            fitted_off = Image.fromarray(dark).resize(tuple(box[2:]), Image.Resampling.LANCZOS)
+            fitted_normal = Image.fromarray(source_normal).resize(tuple(box[2:]), Image.Resampling.LANCZOS)
+            native_zero = 237-box[1]
+            expected_crop = fitted_normal.crop((0, native_zero, box[2], box[3]))
+            material = self.layout['meter_reveals'][name]
+            actual_crop = self.images[material['image']]
+            try:
+                with self.subTest(meter=name):
+                    self.assertEqual(material['bounds'], [box[0], 237, box[2], box[1]+box[3]-237])
+                    self.assertEqual(material['bounds'][1]+material['bounds'][3], 499)
+                    self.assertEqual(actual_crop.getchannel('A').getextrema(), (255, 255))
+                    self.assertPixelsEqual(actual_crop, expected_crop)
+                    self.assertPixelsEqual(self.panel.crop(image_rect(box)), fitted_off)
+                    for value in (0, .01, .1, .5, .9, .999, 1):
+                        projected = self.meter_reveal_crop(name, value)
+                        try:
+                            np.testing.assert_array_equal(np.asarray(projected)[:native_zero],
+                                                          np.asarray(fitted_off)[:native_zero])
+                            samples, threshold, _ = self.meter_face_samples(name, projected)
+                            if value == 0:
+                                self.assertPixelsEqual(projected, fitted_off)
+                                self.assertTrue(all(rgb[1] <= threshold for rgb in samples))
+                            elif value == 1:
+                                self.assertTrue(all(rgb[1] > threshold for rgb in samples[2:]))
+                                self.assertTrue(all(rgb[1] <= threshold for rgb in samples[:2]))
+                        finally:
+                            projected.close()
+            finally:
+                for image in (original, off, gray, lit, yellow, cyan, fitted_off, fitted_normal, expected_crop):
+                    image.close()
+
     def test_native_patch_ranges_and_transparent_pixels_describe_every_state(self):
-        self.assertEqual(set(self.layout['layers']), set(PARAMETERS))
+        self.assertEqual(set(self.layout['layers']), set(art.KNOBS))
         for name, layer in self.layout['layers'].items():
-            count = 25 if name.startswith('meter-') else 65
+            count = 65
             self.assertEqual(layer['frames'], count)
-            prefix = name + (' segment ' if name.startswith('meter-') else ' arc ')
+            prefix = name + ' arc '
             entries = [entry for entry in self.scene if entry['name'].startswith(prefix)]
             self.assertEqual(len(entries), len(layer['patches']))
             for entry, patch in zip(entries, layer['patches']):
@@ -344,7 +506,7 @@ class ImageCacheTests(unittest.TestCase):
 
         self.assertGreater(regular_images, 0)
         self.assertEqual(buttons, 38)
-        self.assertEqual(conditional_handles, 717)
+        self.assertEqual(conditional_handles, 537)  # Knob arcs, modes and preset arrows only.
         self.assertEqual(set(self.layout['touch_images']),
                          {'link','bypass','transpose','quantize','robot','previous','next'})
         self.assertEqual(len({self.layout['touch_images'][name]
@@ -421,18 +583,14 @@ class ImageCacheTests(unittest.TestCase):
                 bounds = list(map(int, entry['bounds']['bounds'].split()))
                 self.assertIsNone(intersection(box, bounds), entry['componentData']['name'])
 
-    def test_all_arc_and_meter_states_reconstruct_exact_visible_pixels(self):
+    def test_all_arc_states_reconstruct_exact_visible_pixels(self):
         for name, layer in self.layout['layers'].items():
-            if name in art.KNOBS:
-                box, center, radius = art.KNOBS[name]
-                body, pointer, frames = art.knob_parts(self.source, box, center, radius,
-                                                      bipolar=name in ('pitch', 'formant'))
-                body.close()
-                pointer.close()
-                bounds = self.layout['knobs'][name]
-            else:
-                frames = list(art.meter_frames(self.source, art.METERS[name]))
-                bounds = self.layout['meter_footprints'][name]
+            box, center, radius = art.KNOBS[name]
+            body, pointer, frames = art.knob_parts(self.source, box, center, radius,
+                                                  bipolar=name in ('pitch', 'formant'))
+            body.close()
+            pointer.close()
+            bounds = self.layout['knobs'][name]
             visible = np.ones((bounds[3], bounds[2]), dtype=bool)
             expected_occlusions = [rect for button in art.BUTTONS.values()
                                    if (rect := intersection(bounds, list(art.bounds(button))))]
@@ -741,12 +899,13 @@ class ImageCacheTests(unittest.TestCase):
                     off.close()
                     on.close()
 
-    def test_all_normal_meter_states_light_whole_cells_below_the_zero_tick(self):
+    def test_all_25_reference_meter_states_light_whole_cells_below_the_zero_tick(self):
         # Expected physical counts at the 25 normalized positions. The three
-        # repeated counts retain 25 UI states across 21 normal painted cells.
+        # repeated counts retain 25 REFERENCE states across 21 painted cells.
+        # Production native reveal is continuous and may expose partial cells.
         for name in art.METERS:
             for state, count in enumerate(NORMAL_CELL_COUNTS):
-                actual = self.reconstruct(name, state)
+                actual = self.meter_reference(name, state)
                 try:
                     samples, green_threshold, contrast_threshold = self.meter_face_samples(name, actual)
                     illuminated = [row for row, rgb in enumerate(samples) if rgb[1] > green_threshold]
@@ -838,14 +997,27 @@ class ImageCacheTests(unittest.TestCase):
                 unlit_rows = bounds[3] if index == 0 else max(0, int(cutoff*bounds[3]/406)-3)
                 mask = np.zeros((bounds[3], bounds[2]), dtype=bool)
                 mask[:unlit_rows] = True
+                actual = self.meter_reference(name, index)
+                try:
+                    with self.subTest(meter=name, reference_level=index):
+                        assert_neutral(actual, mask, name + f' reference level {index}/24')
+                finally:
+                    actual.close()
+                # Continuous production reveal has a different fill boundary.
+                # Every pixel geometrically above that crop stays neutral.
+                reveal = self.layout['meter_reveals'][name]
+                fill = int(reveal['bounds'][3] * (index / 24))
+                unlit_rows = reveal['bounds'][1]-bounds[1]+reveal['bounds'][3]-fill
+                mask[:] = False
+                mask[:unlit_rows] = True
                 actual = self.reconstruct(name, index)
                 try:
-                    with self.subTest(meter=name, level=index):
-                        assert_neutral(actual, mask, name + f' level {index}/24')
+                    with self.subTest(meter=name, continuous_level=index):
+                        assert_neutral(actual, mask, name + f' continuous level {index}/24')
                 finally:
                     actual.close()
 
-    def test_clip_lights_fill_both_reserved_top_cells_with_channel_specific_native_gates(self):
+    def test_clip_lights_fill_both_reserved_top_cells_from_independent_native_clip_flags(self):
         self.assertEqual(set(self.layout['clips']), set(art.METERS))
         for name, clip in self.layout['clips'].items():
             with self.subTest(meter=name):
@@ -860,17 +1032,14 @@ class ImageCacheTests(unittest.TestCase):
                 controls = [entry for entry in self.scene if entry['name'] == name + ' clip']
                 self.assertEqual(len(controls), 1)
                 control = controls[0]
-                self.assertEqual(control['type'], 'Image')
-                self.assertEqual(control['data']['imageType'], 'Regular')
-                self.assertEqual(control['data']['image'], clip['image'])
+                self.assertEqual(control['type'], 'Slider')
+                clip_parameter = 11 if name == 'meter-left' else 12
+                self.assertEqual(control['handle'], f'Parameter {clip_parameter}')
+                self.assertNotEqual(control['handle'], f'Parameter {PARAMETERS[name]}')
+                self.assertEqual(control['data']['revealedImage'], clip['image'])
                 self.assertEqual(control['bounds'], clip['bounds'])
-                self.assertEqual(control['gates'],
-                                 (f'RangedEnabling/1000/1000/1001/Parameter {PARAMETERS[name]}',))
-                gate = control['gates'][0].split('/')
-                first, last, count = map(int, gate[1:4])
-                self.assertLess(round(.999 * (count-1)), first, 'Nonclipping maximum exposes red')
-                self.assertTrue(first <= round(1.0 * (count-1)) <= last)
-
+                self.assertEqual(control['gates'], ())
+                self.assertEqual(control['data']['revealType'], 'Normal')
                 full = self.reconstruct(name, 24)
                 clipped = full.copy()
                 try:
@@ -902,63 +1071,49 @@ class ImageCacheTests(unittest.TestCase):
                     full.close()
                     clipped.close()
 
-    def test_clip_and_peak_hold_final_composites_have_no_white_leakage(self):
+    def test_native_clip_cover_erases_every_possible_continuous_peak_position(self):
+        # Prove static material coverage for every native cap position. This
+        # does not guess firmware Hold decay, cap interpolation or scheduling.
         for name in art.METERS:
             bounds = self.layout['meter_footprints'][name]
             normal = self.reconstruct(name, 24)
             clip = self.layout['clips'][name]
+            clip_control = next(entry for entry in self.scene if entry['name'] == name+' clip')
+            cover = next(entry for entry in self.scene if entry['name'] == name+' clip peak cover')
+            peak = next(entry for entry in self.scene if entry['name'] == name+' peak hold')
+            self.assertEqual(cover['handle'], clip_control['handle'])
+            self.assertEqual(cover['data']['revealedImage'], self.layout['meter_reveals'][name]['image'])
+            self.assertLess(self.scene.index(peak), self.scene.index(cover))
+            self.assertLess(self.scene.index(cover), self.scene.index(clip_control))
+            cx, cy, cw, ch = map(int, cover['bounds'])
+            px, py, pw, ph = map(int, peak['bounds'])
+            self.assertEqual(intersection([cx, cy, cw, ch], [px, py, pw, ph]), [px, py, pw, ph])
+            marker = art.meter_hold_image(name)
             expected_clip = normal.copy()
             expected_clip.alpha_composite(self.images[clip['image']],
-                                           (clip['bounds'][0]-bounds[0], clip['bounds'][1]-bounds[1]))
-            overlays = [entry for entry in self.scene
-                        if entry['name'].startswith(name + ' peak hold ') or entry['name'] == name + ' clip']
+                (clip['bounds'][0]-bounds[0], clip['bounds'][1]-bounds[1]))
             try:
-                for held_index in (23, 24):
-                    for level in (.999, 1.0):
-                        actual = normal.copy()
-                        try:
-                            for entry in overlays:
-                                visible = True
-                                for gate in entry['gates']:
-                                    fields = gate.split('/')
-                                    self.assertEqual(fields[0], 'RangedEnabling')
-                                    first, last, count = map(int, fields[1:4])
-                                    handle = '/'.join(fields[4:])
-                                    if handle == f'Hold/Parameter {PARAMETERS[name]}':
-                                        value = held_index / 24
-                                    else:
-                                        self.assertEqual(handle, f'Parameter {PARAMETERS[name]}')
-                                        value = level
-                                    visible = visible and first <= round(value*(count-1)) <= last
-                                if visible:
-                                    rect = entry['bounds']
-                                    actual.alpha_composite(self.images[entry['data']['image']],
-                                                           (int(rect[0]-bounds[0]), int(rect[1]-bounds[1])))
-                            with self.subTest(meter=name, hold=held_index, level=level):
-                                if level == 1.0:
-                                    # Exact final pixels include the previously
-                                    # exposed white speckles at native y212/213
-                                    # and the corrected marker's current area.
-                                    self.assertPixelsEqual(actual, expected_clip,
-                                                           name + ' clip must fully suppress the white hold')
-                                else:
-                                    hold = self.layout['holds'][name]
-                                    position = next(item for item in hold['positions']
-                                                    if item['index'] == held_index)
-                                    expected_hold = normal.copy()
-                                    try:
-                                        expected_hold.alpha_composite(self.images[hold['image']],
-                                            (position['bounds'][0]-bounds[0], position['bounds'][1]-bounds[1]))
-                                        self.assertPixelsEqual(actual, expected_hold,
-                                                               name + ' nonclip peak hold must remain visible')
-                                        self.assertFalse(np.array_equal(np.asarray(actual), np.asarray(normal)))
-                                    finally:
-                                        expected_hold.close()
-                        finally:
-                            actual.close()
+                self.assertEqual(marker.size, (pw, peak['data']['peakHoldSize']))
+                for row in range(py, py+ph-marker.height+1):
+                    actual = normal.copy()
+                    try:
+                        actual.alpha_composite(marker, (px-bounds[0], row-bounds[1]))
+                        self.assertNotEqual(actual.tobytes(), normal.tobytes(),
+                                            'The nonclipping peak material disappeared')
+                        # Boolean true reveals the complete existing opaque
+                        # normal crop after the cap, then the red clip crop.
+                        actual.alpha_composite(self.images[cover['data']['revealedImage']],
+                                               (cx-bounds[0], cy-bounds[1]))
+                        actual.alpha_composite(self.images[clip_control['data']['revealedImage']],
+                            (clip['bounds'][0]-bounds[0], clip['bounds'][1]-bounds[1]))
+                        with self.subTest(meter=name, peak_row=row):
+                            self.assertPixelsEqual(actual, expected_clip,
+                                                   'Clipping must suppress every white cap pixel')
+                    finally:
+                        actual.close()
             finally:
-                normal.close()
-                expected_clip.close()
+                normal.close();marker.close();expected_clip.close()
+
 
     def test_pointer_fader_and_button_original_rgba_materials(self):
         for name, (box, center, radius) in art.KNOBS.items():
@@ -1037,29 +1192,30 @@ class ImageCacheTests(unittest.TestCase):
                 expected.close()
                 actual.close()
 
-    def test_hold_marker_is_one_reused_rgba_bitmap_for_all_24_positions(self):
+    def test_original_hold_reference_material_and_positions_remain_available(self):
         # Acquisition coordinates of the painted cell faces and gutter bands,
         # independent of the hold-placement helper used by the generator.
+        # These are reference-only whole-cell positions. Production uses a
+        # native continuous Meter cap and exports no separate marker bitmap.
         source_faces = METER_SOURCE_FACES
         cell_edges = METER_SOURCE_EDGES
         for name, hold in self.layout['holds'].items():
             self.assertEqual([position['index'] for position in hold['positions']], list(range(1, 25)))
-            entries = [entry for entry in self.scene if entry['name'].startswith(name + ' peak hold ')]
-            self.assertEqual(len(entries), 24)
-            self.assertEqual({entry['data']['image'] for entry in entries}, {hold['image']})
-            marker = self.images[hold['image']]
+            self.assertNotIn('image', hold)
+            entries = [entry for entry in self.scene if entry['name'] == name+' peak hold']
+            self.assertEqual(len(entries), 1)
+            self.assertEqual(entries[0]['type'], 'Meter')
+            self.assertEqual(entries[0]['data']['peakHoldColour'], hold['colour'])
+            self.assertEqual(entries[0]['data']['peakHoldSize'], hold['size'][1])
+            marker = art.meter_hold_image(name)
+            self.addCleanup(marker.close)
             face_left, face_right = source_faces[name]
             native_left = round(face_left * self.panel.width / self.source.width)
             native_right = round(face_right * self.panel.width / self.source.width)
             self.assertEqual(marker.size, (native_right-native_left, 3))
             self.assertTrue(np.all(np.asarray(marker) == [220, 255, 250, 230]))
             observed_rows = []
-            for entry, position in zip(entries, hold['positions']):
-                self.assertEqual(entry['bounds'], position['bounds'])
-                self.assertEqual(set(entry['gates']),
-                                 {f"RangedEnabling/{position['index']}/{position['index']}/25/Hold/Parameter {PARAMETERS[name]}",
-                                  f'RangedEnabling/0/999/1001/Parameter {PARAMETERS[name]}'})
-                self.assertEqual(len(entry['gates']), 2)
+            for position in hold['positions']:
                 x, y, width, height = position['bounds']
                 self.assertEqual((x, width, height), (native_left, native_right-native_left, 3))
                 containing = []
@@ -1075,7 +1231,7 @@ class ImageCacheTests(unittest.TestCase):
                 expected_y = round(center * self.panel.height / self.source.height - height/2)
                 self.assertEqual(y, expected_y, 'Peak marker is not centered in the original painted cell')
                 self.assertGreaterEqual(y, self.layout['meter_scale']['zero_y'])
-                level = self.reconstruct(name, position['index'])
+                level = self.meter_reference(name, position['index'])
                 try:
                     samples, threshold, _ = self.meter_face_samples(name, level)
                     illuminated = [index for index, rgb in enumerate(samples) if rgb[1] > threshold]

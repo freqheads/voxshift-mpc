@@ -137,9 +137,13 @@ class ConceptPluginTests(unittest.TestCase):
     def test_original_controls_and_preset_routes(self):
         with loaded() as (effect,d,events,cache):
             e=effect.contents
-            self.assertEqual(e.numParams,11)
+            self.assertEqual(e.numParams,13)
             for i in range(8): self.assertEqual(d(26,index=i),1)
-            for i in (8,9,10): self.assertEqual(d(26,index=i),0)
+            for i in (8,9,10,11,12): self.assertEqual(d(26,index=i),0)
+            for index,name in ((11,'Output Clip L'),(12,'Output Clip R')):
+                text=C.create_string_buffer(64);d(8,index=index,ptr=C.cast(text,C.c_void_p))
+                self.assertEqual(text.value.decode(),name)
+                self.assertEqual(e.getParameter(effect,index),0)
             for index,values in enumerate(PROGRAMS):
                 e.setParameter(effect,10,index/6)
                 self.assertEqual(d(3),index)
@@ -152,13 +156,26 @@ class ConceptPluginTests(unittest.TestCase):
         with loaded() as (effect,d,events,cache):
             e=effect.contents;e.setParameter(effect,10,1/6)
             e.setParameter(effect,1,.67231);e.setParameter(effect,0,.31234)
-            expected=[e.getParameter(effect,i) for i in range(11)]
+            expected=[e.getParameter(effect,i) for i in range(e.numParams)]
             before=chunk(d)
             e.setParameter(effect,10,5/6)
             restore(d,before)
             process(effect,np.zeros((256,2),dtype='float32'))
-            self.assertEqual([e.getParameter(effect,i) for i in range(11)],expected)
+            self.assertEqual([e.getParameter(effect,i) for i in range(e.numParams)],expected)
             self.assertEqual(d(3),1)
+            self.assertEqual(chunk(d),before)
+            # Recreate the released eleven-entry MPCP envelope while retaining
+            # its version3 extra state. Missing appended telemetry must not
+            # prevent old edited projects from restoring their exact controls.
+            self.assertEqual(int.from_bytes(before[8:12],'little'),13)
+            records=[];offset=12
+            for _ in range(13):
+                end=offset+1+before[offset]+8
+                records.append(before[offset:end]);offset=end
+            legacy=before[:8]+(11).to_bytes(4,'little')+b''.join(records[:11])+before[offset:]
+            e.setParameter(effect,11,1);e.setParameter(effect,12,1)
+            restore(d,legacy);process(effect,np.zeros((256,2),dtype='float32'))
+            self.assertEqual([e.getParameter(effect,i) for i in range(e.numParams)],expected)
             self.assertEqual(chunk(d),before)
 
     def test_programs_and_restored_controls_publish_without_page_rebuilds(self):
@@ -399,7 +416,8 @@ class ConceptPluginTests(unittest.TestCase):
                     self.assertGreater(cache[8]-cache[9],.15)
                     process(effect,np.zeros((3*rate,2),dtype='float32'),block)
                     self.assertEqual(cache[8],0);self.assertEqual(cache[9],0)
-                    self.assertEqual(set(i for i,v in events),{8,9})
+                    self.assertEqual(set(i for i,v in events),{8,9,11,12})
+                    self.assertTrue(all(value==0 for index,value in events if index in (11,12)))
                     self.assertTrue(100<=sum(i==8 for i,v in events)<=105)
 
     def test_meters_keep_publishing_through_long_silence_and_resumed_audio(self):
@@ -412,17 +430,20 @@ class ConceptPluginTests(unittest.TestCase):
                 events.clear()
                 process(effect,np.zeros((idle_seconds*rate,2),dtype='float32'),511)
                 self.assertEqual(cache[8],0);self.assertEqual(cache[9],0)
-                self.assertEqual({index for index,value in events},{8,9})
-                for index in (8,9):
+                self.assertEqual({index for index,value in events},{8,9,11,12})
+                self.assertEqual((cache[11],cache[12]),(0,0))
+                for index in (8,9,11,12):
                     self.assertEqual(sum(observed==index for observed,value in events),idle_seconds*30)
+                self.assertTrue(all(value==0 for index,value in events if index in (11,12)))
                 self.assertEqual(effect.contents.getParameter(effect,7),0,'Silence changed the internal Bypass state')
                 for seconds in (1,2):
                     events.clear()
                     process(effect,self.meter_audio(rate,seconds),511)
                     self.assertGreater(cache[8],.8);self.assertGreater(cache[9],.6)
                     self.assertGreater(cache[8]-cache[9],.15)
-                    for index in (8,9):
+                    for index in (8,9,11,12):
                         self.assertEqual(sum(observed==index for observed,value in events),seconds*30)
+                    self.assertTrue(all(value==0 for index,value in events if index in (11,12)))
                     self.assertEqual(effect.contents.getParameter(effect,7),0)
 
     def test_meters_resume_after_idle_lifecycle_program_and_state_changes(self):
@@ -442,9 +463,10 @@ class ConceptPluginTests(unittest.TestCase):
                         else:restore(d,saved)
                     process(effect,np.zeros((4800,2),dtype='float32'),511)
                     self.assertEqual(cache[8],0);self.assertEqual(cache[9],0)
+                    self.assertEqual((cache[11],cache[12]),(0,0))
                     events.clear();process(effect,self.meter_audio(48000,1),511)
                     self.assertGreater(cache[8],.8);self.assertGreater(cache[9],.6)
-                    for index in (8,9):
+                    for index in (8,9,11,12):
                         self.assertEqual(sum(observed==index for observed,value in events),30)
                     process(effect,np.zeros((3*48000,2),dtype='float32'),511)
             # Re-prepare the same instance with host rate/block notifications.
@@ -453,9 +475,10 @@ class ConceptPluginTests(unittest.TestCase):
                     d(12,value=0);d(10,opt=rate);d(11,value=block);d(12,value=1)
                     process(effect,np.zeros((round(rate*.1),2),dtype='float32'),block)
                     self.assertEqual(cache[8],0);self.assertEqual(cache[9],0)
+                    self.assertEqual((cache[11],cache[12]),(0,0))
                     events.clear();process(effect,self.meter_audio(rate,.4),block)
                     self.assertGreater(cache[8],.8);self.assertGreater(cache[9],.6)
-                    for index in (8,9):
+                    for index in (8,9,11,12):
                         self.assertEqual(sum(observed==index for observed,value in events),12)
 
     def test_internal_bypass_keeps_dry_meters_active_and_host_bypass_is_distinct(self):
@@ -473,7 +496,7 @@ class ConceptPluginTests(unittest.TestCase):
             # Preserve the established Float32 crossfade roundoff allowance.
             np.testing.assert_allclose(audio[2048:],source[:-2048],
                                        rtol=0,atol=np.finfo(np.float32).eps)
-            for index in (8,9):
+            for index in (8,9,11,12):
                 self.assertEqual(sum(observed==index for observed,value in events),30)
             e.setParameter(effect,7,0)
             capability=C.create_string_buffer(b'bypass')
@@ -483,9 +506,10 @@ class ConceptPluginTests(unittest.TestCase):
                              'Unsupported host bypass silently changed the plugin control')
             process(effect,np.zeros((3*rate,2),dtype='float32'),511)
             self.assertEqual(cache[8],0);self.assertEqual(cache[9],0)
+            self.assertEqual((cache[11],cache[12]),(0,0))
             events.clear();process(effect,source,511)
             self.assertGreater(cache[8],.8);self.assertGreater(cache[9],.6)
-            for index in (8,9):
+            for index in (8,9,11,12):
                 self.assertEqual(sum(observed==index for observed,value in events),30)
 
     def test_clip_requires_an_actual_unity_output_sample_and_keeps_audio_exact(self):
@@ -510,6 +534,8 @@ class ConceptPluginTests(unittest.TestCase):
                     np.testing.assert_array_equal(actual,expected)
                     left=[value for parameter,value in events if parameter==8]
                     right=[value for parameter,value in events if parameter==9]
+                    clip_left=[value for parameter,value in events if parameter==11]
+                    clip_right=[value for parameter,value in events if parameter==12]
                     clipped=bool(abs(amplitude)>=1)
                     self.assertEqual(any(value==1 for value in left),clipped)
                     self.assertFalse(any(value==1 for value in right))
@@ -520,7 +546,9 @@ class ConceptPluginTests(unittest.TestCase):
                     self.assertEqual(left[-1]==1,False)
                     if clipped:
                         self.assertEqual(sum(value==1 for value in left),1)
-                    self.assertEqual(set(parameter for parameter,value in events),{8,9})
+                    self.assertEqual(clip_left,[float(value==1) for value in left])
+                    self.assertEqual(clip_right,[0.]*len(right))
+                    self.assertEqual(set(parameter for parameter,value in events),{8,9,11,12})
 
     def test_clip_latches_are_independent_and_publish_at_the_existing_cadence(self):
         below=np.nextafter(np.float32(1),np.float32(0))
@@ -545,6 +573,10 @@ class ConceptPluginTests(unittest.TestCase):
                     self.assertFalse(any(value==1 for value in channels[1-clipped_channel]))
                     self.assertEqual(len(channels[0]),len(source)//interval)
                     self.assertEqual(len(channels[1]),len(source)//interval)
+                    clips=[[value for parameter,value in events if parameter==index] for index in (11,12)]
+                    for channel in (0,1):
+                        self.assertEqual(clips[channel],[float(value==1) for value in channels[channel]])
+                        self.assertEqual(len(clips[channel]),len(source)//interval)
 
     def test_clip_follows_actual_post_output_gain_and_bypass_samples(self):
         for gain,bypass in ((-6,0),(6,0),(6,1)):
@@ -562,6 +594,8 @@ class ConceptPluginTests(unittest.TestCase):
                     expected=bool(np.any(np.abs(actual[:,channel])>=1))
                     reported=any(value==1 for index,value in events if index==parameter)
                     self.assertEqual(reported,expected)
+                    clip_parameter=11+channel
+                    self.assertEqual(any(value==1 for index,value in events if index==clip_parameter),expected)
 
     def test_reset_discards_unpublished_clip_latches_on_both_channels(self):
         with loaded() as (effect,d,events,cache):
@@ -579,10 +613,10 @@ class ConceptPluginTests(unittest.TestCase):
             self.assertFalse(any(value==1 for parameter,value in events))
             d(12,value=0)
             d(12,value=1)
-            self.assertEqual((cache[8],cache[9]),(0,0))
+            self.assertEqual((cache[8],cache[9],cache[11],cache[12]),(0,0,0,0))
             events.clear()
             process(effect,np.zeros((1600,2),dtype='float32'))
-            self.assertEqual(events,[(8,0.),(9,0.)])
+            self.assertEqual(events,[(8,0.),(9,0.),(11,0.),(12,0.)])
 
     @unittest.skipUnless((ROOT/'.sdk-tools/voxshift-before-concept.dylib').exists(),'Previous Mac build not available')
     def test_audio_matches_previous_actual_plugin_exactly(self):
@@ -685,9 +719,16 @@ class SkinAssetsTests(unittest.TestCase):
             self.assertEqual(entry['componentData']['data']['handleName'],'Parameter 10')
             self.assertEqual(entry['handle remapping']['map'],[])
             self.assertEqual(entry['bounds']['additionalInvalidatingHandles'],[f'IndexedEnabling/{selected}/7/Parameter 10'])
-        for entry in entries:
+        root_entries=data['tabs'][0]['componentDefinition']['componentsData']
+        self.assertEqual([entry['componentData']['name'] for entry in root_entries],
+                         ['Concept surface','meter-left track','meter-right track'])
+        for entry in root_entries[1:]:
             if entry['componentData']['name'].startswith('meter-'):
-                self.assertEqual(entry['componentData']['type'],'Image')
+                self.assertTrue(entry['componentData']['name'].endswith(' track'))
+                self.assertIn(entry['componentData']['type'],definitions)
+                definition=definitions[entry['componentData']['type']]
+                self.assertTrue(definition['ignoreMousePresses'])
+                self.assertEqual(definition['actions'],[])
                 self.assertEqual(entry['bounds']['acceptsHWFocus'],'No')
 
 

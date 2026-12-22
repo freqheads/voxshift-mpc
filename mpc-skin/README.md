@@ -29,14 +29,15 @@ documents opaque RGBA inputs, pixel budgets, owned outputs and reconstruction.
 ## Reuse artwork without changing its encoding
 
 The current skin uses one static panel, four native rotating pointer images,
-one native fader cap, reused arc/meter patches and small illumination/hold images.
-All 65 states per arc and 25 meter states retain their resolution and color
-depth. Production output contains no whole animation atlases; complete rasters
-remain available as reference functions.
+one native fader cap, reused arc patches, two normal-meter crops and small
+button/clip illumination images. All 65 states per arc retain their resolution
+and color depth. Meter fill uses native continuous image reveal; the 25
+whole-cell meter rasters remain reference functions. Production output contains
+no whole animation atlases or separate peak-marker PNGs.
 
-PNG payload totals **1,685,683 bytes**, compared with **20,544,872 bytes** before
-reuse. Unique decoded RGBA totals **5,228,392 bytes**, compared with
-**52,678,084 bytes**: reductions of 12.2× and 10.08× respectively, with the PNG
+The **527 PNGs** total **1,653,150 bytes**, compared with **20,544,872 bytes** before
+reuse. Unique decoded RGBA totals **5,178,472 bytes**, compared with
+**52,678,084 bytes**: reductions of 12.43× and 10.17× respectively, with the PNG
 encoding policy unchanged. The decoded total counts `width × height × 4` once
 per PNG; it does not measure total MPC memory. Generated
 `plugins/VoxShift/skins/image-cache.json` inventories bitmaps, budgets, hashes
@@ -65,21 +66,61 @@ the [artwork record](../evidence/mix-mode-artwork.json) retains that study's sco
 
 ## Meters
 
-Normal levels fill 21 cells below the labelled 0 dBFS line, at native panel row
-237. The 25 bindings use `meter_lit_count(step) = (step * 21 + 12) // 24`.
-Peak markers stay inside the highest lit normal cell and yield to their
-channel's active red clip indicator. Neutral original material supplies the
-OFF bezel; colored bevels and halos appear only with lit cells.
+Normal levels reveal the original 21-cell material below the labelled 0 dBFS
+line at native panel row 237. Each channel reuses one opaque full-normal crop
+through a vertical `Slider / TrackAndThumb`, version 4. Left reveal bounds are
+`[1077,237,41,262]`; right bounds are `[1206,237,43,262]`. The neutral OFF panel
+and all non-meter PNGs remain unchanged. Native reveal is continuous and may
+show a partially lit cell at its boundary.
+
+A native `Meter`, version 3, draws each channel's held peak continuously inside
+the normal cell faces. Its original marker color is `e6dcfffa` (RGBA
+`220,255,250,230`), with a thickness of three native pixels. Peak timing and
+position follow the firmware's `Hold/Parameter 8` or `Hold/Parameter 9` model.
 
 The two upper cells turn red only for a per-channel post-output
-`abs(sample) >= 1` event since the preceding publication. Meter value `1` is
-reserved for clipping; other levels cap at `.999`. The red image uses native
-gate `1000..1000/1001`, ending at the zero tick. Publication runs near 30 Hz;
+`abs(sample) >= 1` event since the preceding publication. Appended boolean
+outputs `clip_left` (11) and `clip_right` (12) drive independent native image
+reveals. A true flag first reveals the normal crop over any white peak cap,
+then the channel's red clip crop, ending exactly at the zero tick. These reveals
+use no conditional-visibility handles. Existing meter values 8/9 retain `1`
+for clipping and `.999` as the nonclipping maximum. Publication runs near 30 Hz;
 reset clears pending events. The Output fader's 0 dB setting is unity gain,
 separate from the signal's 0 dBFS clip threshold. See the
 [parameter API](../docs/api/parameters.md) for telemetry semantics.
 
+### Artwork APIs
+
+These functions in `scripts/concept_art.py` use the original 1774×887 source
+image in memory. Meter names are `meter-left` and `meter-right`; native bounds
+are `[x,y,width,height]` in the 1280×628 panel. Callers close every returned image.
+
+| Function | Result |
+| --- | --- |
+| `meter_frames(source, box)` | Iterator of 25 owned RGBA whole-cell reference images for an original `METERS` box |
+| `meter_reveal_image(source, name)` | Owned opaque normal-ON RGBA crop and absolute native bounds, starting at row 237 |
+| `meter_hold_geometry(name)` | Marker width and 24 original whole-cell reference positions |
+| `meter_hold_image(name)` | Owned original marker RGBA raster for reference checks; production uses a native cap |
+
+These helpers perform no file I/O. `meter_reveal_image` rejects an unknown name
+with `ValueError`; the existing hold helpers use `KeyError`. `build()` owns file
+generation and removes obsolete generated assets before writing the new cache.
+Knob temporal patches live in `layout['layers']`; native meter crops live in
+`layout['meter_reveals']`. `layout['holds']` retains marker size, color and
+reference positions without an exported image. The reference cell count remains
+`meter_lit_count(step) = (step * 21 + 12) // 24`; production fill and peak position
+do not quantize to those 25 reference states.
+
 ## Native interaction
+
+The two meter tracks are the last entries at the tab root, after the control
+surface. Each track paints its level Slider, native peak cap, clip cover and red
+clip Slider in that order. Its last child is an empty transparent component
+with `ignoreMousePresses: false`, no actions and no hardware focus. This touch
+shield covers the complete meter footprint; focus settings alone do not stop
+native Slider editing. The level reveal path moved in an MPC hardware trial;
+final peak, clip and touch-shield qualification is tracked in
+[platform status](../docs/VALIDATION.md).
 
 Link and Bypass use native boolean Button indicators and permanent full-face
 boolean touch targets. Their parameters are absolute handles `Parameter 3` and

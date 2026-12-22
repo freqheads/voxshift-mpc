@@ -48,9 +48,10 @@ then deliver Link ON. Hosts can coalesce same-callback OFF/ON writes or reorder
 parameter queues. Prefer the guarded state/program API for whole-state recall.
 The native render adapter exposes its setter policy through `control_order`;
 see [validation APIs](validation.md). Test accepted controller and processor
-values rather than assuming a setter's request is the final value. Coupled
-notifications are published from the message loop, never through host calls in
-audio processing.
+values rather than assuming a setter's request is the final value. The VST3
+adapter publishes coupled notifications from its message loop. Native MPC
+setters notify the host synchronously on the calling thread; the host must
+serialize these calls according to its native parameter contract.
 
 The unchanged engine adds Pitch to a linked Formant offset. New interactive
 linked settings use offset zero so Pitch is applied once. Imported legacy
@@ -109,19 +110,38 @@ host/message thread.
 
 ## MPC-specific fields and identity
 
-The native MPC wrapper has 11 ordered parameters:
+The native MPC wrapper has 13 ordered parameters. The first 11 IDs and indices
+are unchanged; the two clip outputs are appended:
 
 | Index | ID | Purpose |
 | --- | --- | --- |
 | 8 | `meter_left` | Read-only left output telemetry, normalized 0…1 |
 | 9 | `meter_right` | Read-only right output telemetry, normalized 0…1 |
 | 10 | `preset` | Non-automatable program selector, 0…6 |
+| 11 | `clip_left` | Non-automatable left clipping telemetry, Off/On |
+| 12 | `clip_right` | Non-automatable right clipping telemetry, Off/On |
 
 Meter values below 1 represent the display's logarithmic output level. The
 value 1 is reserved for an actual per-channel post-output sample with
 `abs(sample) >= 1` since the previous publication. Values without a clip stop
-at 0.999. Publication runs at about 30 Hz with a 250 ms envelope release.
-Treat these fields as telemetry, not audio controls.
+at 0.999. The corresponding clip output is exactly `1` when that channel had
+such a sample during the publication window, otherwise `0`. Left and right
+events are independent. These outputs use the same events as the level value's
+reserved `1`; they add no audio processing or gain change.
+
+Publication runs at about 30 Hz with a 250 ms level-envelope release. Clip
+events clear after publication, so these are current-window flags rather than
+latched warnings. Reset clears the level envelopes and pending clip events.
+Treat level and clip outputs as plugin-owned telemetry, not editable controls.
+
+The MPC skin drives native vertical image-reveal Sliders from parameters 8/9.
+Each channel's clip flag drives a full normal-art cover and then its red clip
+image, suppressing a white peak marker during clipping. A native Meter draws
+the held peak; a final actionless touch shield covers the meter controls. Normal
+fill and peak position are continuous firmware transforms and may reveal a
+partial cell. They do not use the historical 25 whole-cell reference states.
+Native peak, clipping and touch behavior require hardware qualification; see
+[platform status](../VALIDATION.md).
 
 The MPC native identity is manufacturer `FreqHeads`, name `VoxShift`, UID
 `FzhR` (`0x467A6852`), two inputs and two outputs. Parameter order, IDs and
@@ -164,7 +184,11 @@ The bundled SDK saves an `MPCP` state envelope containing version, parameter
 count, each stable string ID with its physical and normalized float32 values,
 and plugin-specific extra bytes. Current saves use version 2; version 1 states
 remain accepted by the SDK. Readers match IDs rather than assuming an arbitrary
-foreign parameter layout.
+foreign parameter layout. Appending clip telemetry does not change the `MPCP`
+envelope version or VoxShift's extra-state version. Existing 11-parameter
+chunks remain readable by stable ID; newly saved chunks include the two
+additional telemetry entries. They are not new sound controls or VST3
+automation parameters.
 
 VoxShift's current extra-state version is `3`: a version byte, selected-program
 byte and a little-endian float32 legacy linked-engine offset, six bytes total.

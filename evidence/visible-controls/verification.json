@@ -1,14 +1,16 @@
 {
-  "schema": "voxshift-same-value-controls-verification-v1",
-  "source_context": "Final tested working-tree snapshots before commit; source hashes identify actual tested files, independently of the base Git commit recorded in the raw suite.",
+  "schema": "voxshift-native-meter-and-controls-verification-v2",
+  "source_context": "Frozen working-tree snapshots before commit. The raw suite records the base Git commit; file hashes identify the actual tested source and artifacts.",
   "source_sha256": {
-    "plugins/VoxShift/src/VoxShift.cpp": "bb043d21f70f272fcf158973c1602ed63270f533d92ba22f9c9a1a02cb2d69a3",
+    "plugins/VoxShift/src/VoxShift.cpp": "b8244777dfd5ffcd65662a20f0eefc57d0dcf66b3590e7c0d39ce631569959a3",
     "plugins/VoxShift/src/VoiceEngine.h": "fc2cbda6f517125079dc9a9490b13e9fc47dc072088f23519801cf391b4cb7d4",
     "framework/mpc_plugin.h": "5d23a58bcb2b3b0641747835a7081c7891f8d159b07e78cd6db259fc074933fe",
-    "mpc-skin/scripts/generate_skin.py": "b3676ce566c66b7255a730c71aa73308ba2c0ebbc17b625ea922612cbc7cfcdd",
-    "plugins/VoxShift/plugin.json": "c5f8c50c8c18801787d63675d505f3b9099b677c70e9de4143363d7c8476935c"
+    "mpc-skin/scripts/generate_skin.py": "efef5aa0538a57391a14df0de2d05af87c56d5dce6395554819babb8fb8b3d6b",
+    "mpc-skin/tests/test_concept_ui.py": "5431dd33005766a347e131559844a21157188e079463e5ec0de09660cb933450",
+    "mpc-skin/tests/test_image_cache.py": "2a62f22f7be3a011131141e8cb9d02e36c6eec6dbb5987676508c66f5a875290",
+    "mpc-skin/scripts/concept_art.py": "3b45def287f8ea373e02d834a27043ac076373278e75144b440ece14dbf7a02b"
   },
-  "native_binary_sha256": "c617862efd9eb410787122108e61af8d122bca1bae5ad58040b1247880a6c7a5",
+  "native_binary_sha256": "8fda3ac9fd585c773d93c638ee23a7f68044b173528007e676b132c0ec0ae220",
   "state_contract": {
     "native_extra_version": 3,
     "native_mpcp_envelope_version": 2,
@@ -16,68 +18,211 @@
     "link_enable": "Pitch unchanged; Formant snaps to the exact normalized Pitch Float",
     "changed_linked_gesture": "Either control sets both to the exact accepted normalized Float across full endpoints",
     "link_off": "Visible positions unchanged",
-    "legacy": "No-extra/v1/v2 static sound retains exact imported engine offset while both visible knobs show Pitch; first changed linked gesture or real Link-off clears compatibility offset; identical echoes preserve it"
+    "legacy": "No-extra/v1/v2 static sound retains exact imported engine offset while both visible knobs show Pitch; first changed linked gesture or real Link-off clears compatibility offset; identical echoes preserve it",
+    "native_parameter_count": 13,
+    "first_eleven_ids_and_indices_unchanged": true,
+    "appended_native_parameters": {
+      "11": "clip_left",
+      "12": "clip_right"
+    },
+    "vst3_audio_parameter_count": 8
   },
-  "package_sha256": "c4545f95181015b16a8ee95f04947025ff8d62142242901447560d0fe906442a",
-  "plugin_files": 617,
+  "package_sha256": "a5b6454a9d3dcd92780c756a39ddd7fc01c69e78b40ed1b6ec0e3b5a583af9df",
+  "package_entries": 537,
+  "plugin_files": 535,
   "arm_binary_sha256": {
-    "VST/voxshift-arm32.so": "01d067a36f69b77d30c1e6226a4cf60646028ecc78de34830f3c3ad57f66e1e8",
-    "VST/voxshift-arm64.so": "023e395faea384427cf257fbff7ae7effc8c65a2cf180bba5befed5f5266e513"
+    "VST/voxshift-arm32.so": "53dbacde069a813c442a263fe382015d3faa8d67fa3cfb00299f8939888b8b50",
+    "VST/voxshift-arm64.so": "fae91fd12537b02a7d49a80af8ec9921934bc7024ca08fa62edac0b7ce3b4634"
   },
-  "skin_tui_sha256": "a7ff001fc5904a6041ba6ed807fbf6e5bc12781bbbc3c30e8580dd089cff0881",
+  "skin_tui_sha256": "c82dfcbe4853ba06d5069567b7adcff6693aaa369eaba713b55d5d8e82d637d2",
   "image_cache": {
-    "png_bytes": 1685683,
-    "unique_decoded_rgba_bytes": 5228392,
-    "png_count": 609
+    "png_count": 527,
+    "png_bytes": 1653150,
+    "unique_decoded_rgba_bytes": 5178472,
+    "previous_decoded_rgba_bytes": 5228392,
+    "decoded_reduction_bytes": 49920,
+    "encoding_policy": "Unchanged Pillow PNG defaults; no resolution or color-depth reduction",
+    "scope": "Unique width*height*4 bitmap inventory; not total MPC process memory"
   },
   "native_and_skin_suite": {
-    "tests": 46,
-    "passed": 45,
+    "tests": 48,
+    "passed": 47,
     "skipped": 1,
     "failures": 0,
     "errors": 0,
-    "skip": "Existing unavailable historical native binary",
+    "skip": "Existing unavailable historical Mac binary; the separate baseline/current audio cohort below passed",
     "raw_report": "native-and-skin.json",
-    "raw_report_sha256": "41f44cf9a862f0642474f9be2e62b8db2cc112dc11b45d4dc1ecd936d34d59e3"
+    "raw_report_sha256": "803495bcdac60df95d9de0d1a7c036676d5c42308d40e278adadc21ec1e808d4",
+    "source_report": "measurements/link/native-reveal-final-frozen-skin-validation.json",
+    "source_report_copied_exactly": true
   },
-  "rapid_native_delivery": {
-    "serialized_setters": 1086,
-    "interleaved_audio_callbacks": 94,
+  "audio_preservation": {
+    "status": "passed",
+    "comparisons": 48,
+    "policy": "Raw output bytes identical; no gain/delay fitting, trimming or tolerances",
+    "baseline_sha256": "c617862efd9eb410787122108e61af8d122bca1bae5ad58040b1247880a6c7a5",
+    "current_sha256": "8fda3ac9fd585c773d93c638ee23a7f68044b173528007e676b132c0ec0ae220",
+    "controls": "neutral, dry mix, internal bypass, drive, pitch +/-12, formant +/-12",
+    "rates": [
+      44100,
+      48000,
+      96000
+    ],
     "blocks": [
-      1,
-      37,
       128,
       511
     ],
-    "acceptance": "Both controls equal the exact latest accepted Float after every completed setter; peer notifications carry actual accepted values",
-    "scope": "Uneven serialized host delivery, not arbitrary concurrent control-writer transactions"
+    "latency": "The existing 2,048-sample delay is unchanged; lower-latency research is separate.",
+    "source_report": "measurements/link/native-reveal-baseline-audio-preservation.json",
+    "source_report_sha256": "79cdbe50459831ee6b6845643954c18f165bc7f17afdf5636e81bb563a58048d",
+    "engine_source_unchanged": true,
+    "engine_sha256": "fc2cbda6f517125079dc9a9490b13e9fc47dc072088f23519801cf391b4cb7d4"
   },
-  "meter_lifecycle": {
-    "silence_rate_hz": 48000,
-    "virtual_silence_seconds": 60,
-    "notifications_per_channel": 1800,
-    "additional_cases": "Resumed asymmetric audio; mains stop/start; program/state recall;44.1/48/96k rates and1/37/128/511 blocks; internal bypass dry metering",
-    "scope": "Native producer/ABI; no inference about a live firmware subscription or routing"
-  },
-  "native_notification_regression": {
-    "old_native_sha256": "fbabe3de5d0f5b907fca37dcc4536f172aacec5f2e72a0313a41cebffb9dca12",
-    "old_rebuild_calls": 7,
-    "old_regression": "failed as expected",
-    "fixed_native_sha256": "c617862efd9eb410787122108e61af8d122bca1bae5ad58040b1247880a6c7a5",
-    "fixed_regression": "passed: zero page rebuilds and complete ordered final0..7+Preset10 control publications",
-    "interpretation": "Removes a definite audio/control-path UI rebuild risk; the native callback test does not prove the cause of the reported live MPC failure"
+  "meter_rendering": {
+    "normal_widget": "Native Slider v4 / TrackAndThumb / Normal reveal, direct Parameter 8 or 9",
+    "normal_bounds": {
+      "left": [
+        1077,
+        237,
+        41,
+        262
+      ],
+      "right": [
+        1206,
+        237,
+        43,
+        262
+      ]
+    },
+    "normal_material": "One opaque normal-ON crop per channel from the original reference state 24; exact neutral OFF panel and all 523 non-meter PNGs preserved",
+    "peak_widget": "Native Meter v3, Hold/Parameter 8 or 9, original e6dcfffa color and three-pixel cap",
+    "clip_telemetry": "Independent non-automatable boolean outputs 11/12; true only for that channel having an abs(post-output sample)>=1 event in the preceding publication window",
+    "clip_paint_order": "Level reveal, native peak cap, normal-art cover from the clip flag, then red clip reveal from the same flag",
+    "zero_tick_y": 237,
+    "meter_visibility_gates": 0,
+    "native_indicator_widgets": 0,
+    "touch_shield": "Last child covers the footprint; transparent custom component with ignoreMousePresses=false, no actions and no hardware focus",
+    "pixel_scope": "Exact original full-ON crops, neutral OFF panel, clipping material and cap-cover coverage. Continuous native fill/peak transforms are not claimed pixel-identical to the 25 whole-cell reference rasters.",
+    "reference_frames": 25,
+    "production_fill": "continuous; partial boundary cells are possible",
+    "hardware_peak_clip_touch_and_idle_acceptance": "pending"
   },
   "device": {
     "model": "MPC XL",
-    "current_update": "Built and tested; installation/restart awaiting saved-project confirmation",
-    "prior_installed_trial": "offset-following-trial.json",
-    "later_user_report": "Neither bypass active; same track has signal; preset name changes but no audible effect or meter motion; reopening page does not recover",
-    "isolated_installed_library": "Functional in a separate SDK host on the same MPC using generated synthetic input; not live MPC instance qualification",
-    "current_update_hardware_acceptance": "pending"
+    "address": "192.168.1.20",
+    "current_update": "Final package installed; all 535 plugin files verified; MPC application restarted and active",
+    "verified_files": 535,
+    "mismatches": [],
+    "extra_files": [],
+    "app_after_authorized_restart": "active",
+    "current_update_hardware_acceptance": "pending: both artwork meters, silence/resume, native peak, independent clipping and touch shield",
+    "previous_confirmed_trial": {
+      "skin_tui_sha256": "77ae50cb623dc3140bd6c758255f3d0ce1991496dce60af0b3ce659b756eb885",
+      "left": "Native green ColourBar at the left meter position",
+      "right": "Original-art native image reveal at the right meter position",
+      "user_report": "Both trial bars moved in their proper positions",
+      "scope": "Trial widgets only; not acceptance of the final two-artwork-meter package"
+    },
+    "failed_meter_trials": [
+      "Persistent native value-label anchors",
+      "Parameter-owned background-image pieces",
+      "Top-level track stacking",
+      "Native Indicator selection"
+    ],
+    "historical_isolated_arm_host": {
+      "record": "installed-arm-functional.json",
+      "record_sha256": "fce46c443912f77f4d5ba2e101dc7f3bbdc460beaa049639976698127466fb8b",
+      "installed_binary_sha256": "42492c72d8f8f748c8615159108a39a98c4067faf471b5c05867fe0e049d97ae",
+      "scope": "Historical separate SDK host test of the identified older library; does not qualify current ARM64 fae91fd12537b02a7d49a80af8ec9921934bc7024ca08fa62edac0b7ce3b4634 or the live MPC UI"
+    }
+  },
+  "vst3_validation": {
+    "vst3_executable_sha256": "08837308654d797d3527653eaca05dadd735656d2f33bc4a7d3cf1116f9d6e3a",
+    "cpp_test_executable_sha256": "bc592453f36ceb50c8ad2f17d933512f93808f5044e02d989ebaa0441666662d",
+    "codesign_strict_deep": "passed",
+    "cpp_ctest": {
+      "exit_code": 0,
+      "log": "measurements/link/native-reveal-desktop-ctest.log",
+      "exact_audio_cohorts": 200,
+      "uneven_linked_gestures": 8624,
+      "exact_uneven_audio_callbacks": 8192,
+      "immediate_editor_gestures": 4276,
+      "legacy_native_static_cases": 15,
+      "legacy_vst3_static_cases": 10
+    },
+    "actual_exported_host": {
+      "exit_code": 0,
+      "log": "measurements/link/native-reveal-vst3-host-gui.log",
+      "report": "measurements/vst3-host/20261222T230739.908844Z/summary.json",
+      "report_sha256": "31c27db9b574271b297ea8f2aa2756a98d7179b7ec7d5fa1e149262868d040d1",
+      "test_methods": [
+        {
+          "name": "test_01_static_actual_exported_vst3_matches_native",
+          "status": "passed"
+        },
+        {
+          "name": "test_02_actual_host_reports_and_preserves_latency",
+          "status": "passed"
+        },
+        {
+          "name": "test_04_actual_host_link_snap_static_states_and_zero_pitch",
+          "status": "passed"
+        },
+        {
+          "name": "test_05_actual_host_link_coordinates_and_edited_state_roundtrip",
+          "status": "passed"
+        },
+        {
+          "name": "test_06_actual_host_mono_negotiation_matches_duplicated_native_left",
+          "status": "passed"
+        }
+      ],
+      "check_records": 94,
+      "failures": [],
+      "scope": "Actual exported VST3 hosted on this computer, compared with actual native library; no device, GUI touch, deadline or other-platform claim",
+      "exact_native_stereo_comparisons": 88,
+      "exact_native_mono_comparisons": 1,
+      "exact_native_total": 89
+    },
+    "source_report": "measurements/link/native-reveal-desktop-validation.json",
+    "source_report_sha256": "24c845026247ab0baa1d6abf46ef6f4199f59eaf9deb9609b9138f6cc261b2b2",
+    "scope": "Fresh rebuilt macOS Apple Silicon VST3; no DAW install, device timing or other-platform claim",
+    "earlier_host_abort": {
+      "report": "measurements/vst3-host/20261222T230623.823995Z/summary.json",
+      "exit_code": 134,
+      "cause": "macOS HIServices/AppKit editor registration under sandbox; unchanged same suite passed with GUI-capable execution",
+      "crash_report": "measurements/link/native-reveal-host-crash-Python-2026-12-22-180631.ips",
+      "successful_checks_preserved": 90
+    }
+  },
+  "latency": {
+    "status": "unresolved for live playing; no lower-latency change installed",
+    "reported_samples": 2048,
+    "sample_rate_for_ms": 48000,
+    "measured_delay_ms": 42.666666666666664,
+    "measured_profiles": [
+      "neutral_wet",
+      "dry_mix",
+      "internal_bypass"
+    ],
+    "blocks": [
+      128,
+      511
+    ],
+    "measured_first_nonzero_onset_and_peak_delay_samples": 2048,
+    "host_latency_compensation": false,
+    "input": "DSP Lab synthetic impulse after 150ms silence; L -6dBFS, R inverted half amplitude",
+    "native_binary_sha256": "8fda3ac9fd585c773d93c638ee23a7f68044b173528007e676b132c0ec0ae220",
+    "source_report": "measurements/latency/meter-update-raw-timing/summary.json",
+    "source_report_sha256": "df6892b470a7fd4b083b0fd691001c25886a6ab67e23be96efc411b0be15373d",
+    "scope": "Uncompensated native impulse measurement on this Mac; not end-to-end MPC monitoring latency",
+    "lower_latency_prototypes": "Isolated research only; not installed or accepted"
   },
   "limitations": [
-    "Historical linked automation may need to be re-recorded for same-value gestures",
-    "This update does not requalify CPU timings or listening",
-    "Native/UI/binary tests and the live MPC app trial are distinct claims"
+    "Final MPC meter/peak/clip/touch/silence-resume acceptance pending",
+    "No new CPU performance or listening qualification",
+    "Native ABI, static artwork checks and live firmware behavior are separate claims",
+    "The 2048-sample audio delay remains; this meter change is not a latency fix",
+    "Historical linked automation may need re-recording for same-value gestures"
   ]
 }

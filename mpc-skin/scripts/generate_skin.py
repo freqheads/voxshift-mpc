@@ -66,7 +66,7 @@ def relative(box, parent):
 def main():
     layout = build()
     skin = project/'skins'
-    children, definitions, hit_targets = [], [], []
+    children, definitions, hit_targets, meter_tracks = [], [], [], []
     for name, parameter in [('pitch', 1), ('formant', 2), ('drive', 5), ('mix', 6)]:
         box = layout['knobs'][name]
         definition = 'concept-'+name
@@ -132,22 +132,66 @@ def main():
                           ('thumbImage', layout['fader_thumb']['image']), ('thumbTrackVisible', False),
                           ('revealedImage', 'hit.png'), ('revealType', 'Normal'), ('handleName', 'Data')),
                           layout['fader'], 0))
-    for name, parameter in [('meter-left', 8), ('meter-right', 9)]:
-        layer = layout['layers'][name]
-        for index, patch in enumerate(layer['patches']):
-            children.append(image_part(f'{name} segment {index}', patch['image'], patch['bounds'],
-                handle=f'Parameter {parameter}', first=patch['first'], last=patch['last'], frames=layer['frames']))
+    # An empty final child consumes meter touches without painting anything.
+    # Native sliders provide the firmware's working value-driven repaint
+    # path, but must not expose editing of their telemetry parameters.
+    definitions.append(ui.obj(('key', 'meter touch shield'), ('value',
+        ui.component_definition([], [], '00000000', ignore_mouse=False))))
+    for name, parameter, clip_parameter in [('meter-left', 8, 11), ('meter-right', 9, 12)]:
+        box = layout['meter_footprints'][name]
+        widgets = []
+        # Reveal the original full-level artwork directly from the native
+        # parameter value. Visibility gates and native Indicator selection
+        # stayed frozen on hardware despite changing numeric values. The
+        # native Slider reveal was confirmed moving in the proper location.
+        # This intentionally allows a partially lit cell at the fill boundary.
+        def reveal(part, material, source_parameter):
+            local = relative(material['bounds'], box)
+            if not (0 <= local[0] and 0 <= local[1] and
+                    local[0]+local[2] <= box[2] and local[1]+local[3] <= box[3]):
+                raise ValueError(name+' '+part+' lies outside its meter track')
+            data = ui.obj(('version', 4), ('sliderType', 'TrackAndThumb'),
+                ('direction', 'Vertical'), ('thumbImage', 'hit.png'), ('thumbTrackVisible', False),
+                ('revealedImage', material['image']), ('revealType', 'Normal'),
+                ('handleName', f'Parameter {source_parameter}'))
+            widgets.append(ui.entry(name+' '+part, 'Slider', data, rect(local), 'No', 'Show', 'Always'))
+
+        reveal('level', layout['meter_reveals'][name], parameter)
+        # Native Meter places the held peak continuously inside the original
+        # normal-cell faces. Its cadence and interpolation follow the firmware,
+        # replacing the previous whole-cell marker positions.
         hold = layout['holds'][name]
-        for position in hold['positions']:
-            children.append(image_part(name+' peak hold '+str(position['index']), hold['image'], position['bounds'],
-                handle=f'Hold/Parameter {parameter}', first=position['index'], last=position['index'], frames=25,
-                extra_gates=[f'RangedEnabling/0/999/1001/Parameter {parameter}']))
-        # The plugin reserves 1.0 for an actual clipped output sample and caps
-        # all other readouts at .999. The fine gate keeps this independent of
-        # the 25 normal meter states, whose top bin starts below 0 dBFS.
-        clip = layout['clips'][name]
-        children.append(image_part(name+' clip', clip['image'], clip['bounds'],
-            handle=f'Parameter {parameter}', first=1000, last=1000, frames=1001))
+        positions = hold['positions']
+        first = positions[0]['bounds']
+        top = min(position['bounds'][1] for position in positions)
+        bottom = max(position['bounds'][1]+position['bounds'][3] for position in positions)
+        peak_bounds = [first[0], top, first[2], bottom-top]
+        peak = ui.obj(('version', 3), ('direction', 'Up'), ('invert', False),
+            ('inactiveImage', ''), ('peakImage', ''), ('rmsImage', ''),
+            ('peakHandle', 'Invalid'), ('rmsHandle', 'Invalid'),
+            ('peakHoldHandle', f'Hold/Parameter {parameter}'),
+            ('peakHoldSize', hold['size'][1]), ('peakHoldColour', hold['colour']))
+        widgets.append(ui.entry(name+' peak hold', 'Meter', peak, rect(relative(peak_bounds, box)),
+                                'No', 'Show', 'Always'))
+        # The native peak marker is independent of the clip flag. Reuse the
+        # existing normal image to cover it while clipping, without adding a
+        # mask texture or a conditional visibility gate.
+        reveal('clip peak cover', layout['meter_reveals'][name], clip_parameter)
+        reveal('clip', layout['clips'][name], clip_parameter)
+        # Separate boolean telemetry makes the whole red clip crop visible
+        # only after an actual clipped output sample. Its lower boundary is
+        # the original 0 dBFS tick, independent of the normal fill position.
+        widgets.append(ui.entry(name+' touch shield', 'meter touch shield',
+            ui.obj(('version', 1), ('handleName', f'Parameter {parameter}')),
+            f'0 0 {box[2]} {box[3]}', 'No', 'Show', 'Always'))
+        kind = 'concept-'+name
+        definitions.append(ui.obj(('key', kind), ('value',
+            ui.component_definition([], widgets, '00000000', ignore_mouse=True))))
+        # Absolute handles avoid inherited Output-model aliases. The track
+        # remains present at silence, with the normal and clip reveals empty.
+        meter_tracks.append(ui.entry(name+' track', kind,
+            ui.obj(('version', 1), ('handleName', f'Parameter {parameter}')),
+            rect(box), 'No', 'Show', 'Always'))
 
     # A radio button's target is the preceding/following choice; only the pair
     # for the current preset is visible. No unimplemented firmware command is used.
@@ -174,7 +218,9 @@ def main():
     surface = ui.entry('Concept surface', 'Concept surface', ui.obj(('version', 1), ('handleName', 'Data')),
                        '0 0 1280 628', 'Children', 'Show', 'Always', remap=[('Data', 'Parameter 0')])
     tab = ui.obj(('version', 1), ('tabName', 'VOICE'), ('fnKeyIndex', 0), ('fnKeySubIndex', 0),
-        ('componentDefinition', ui.component_definition([], [surface], 'ff15151b', bg_image='concept-panel.png')),
+        # Keep the two native meter tracks outside the full-panel surface and
+        # after it in paint order. Their absolute bounds and art stay intact.
+        ('componentDefinition', ui.component_definition([], [surface, *meter_tracks], 'ff15151b', bg_image='concept-panel.png')),
         ('qlinkBoundsData', ['2 2 1276 624']*4))
     tui = ui.obj(('pageData', ui.obj(('version', 1),
         ('componentDefinitions', ui.obj(('version', 2), ('importFiles', []), ('localComponentDefinitions', definitions))),
