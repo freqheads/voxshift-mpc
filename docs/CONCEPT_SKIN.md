@@ -25,7 +25,7 @@ they do not reproduce the static illustration's inconsistent pointer/value poses
   their existing indices, IDs, ranges and defaults.
 - Link and Bypass: source button faces, with on/off illumination.
 - Transpose, Quantize and Robot: mutually exclusive buttons with active glow.
-  Each complete button face and caption has a final, transparent touch target
+  Each complete button face and caption has a final, nearly transparent touch target
   that sets Mode directly, without taking hardware focus on the first press.
 - Output: one original chrome cap moved continuously by the native
   `TrackAndThumb` widget over a static recovered rail, plus the live gain readout
@@ -40,10 +40,14 @@ they do not reproduce the static illustration's inconsistent pointer/value poses
   programs, and a menu on a single press of the name. The arrows have full-face
   touch targets. Preset edits survive project save/reload.
 
-The same assets are used on standalone MPC hardware. Native overlays use the
-MPC's standard editing UI, since the concept does not depict those overlays.
-Hardware appearance, font rendering, texture handling and touch interaction
-still need verification on an actual MPC.
+The same assets are packaged for standalone MPC hardware. Native overlays use
+the MPC's standard editing UI, since the concept does not depict those overlays.
+The installed `6c73689` skin exposed a firmware compatibility failure: the user
+could change knob values, but the rings did not follow, and preset-arrow presses
+did not change the preset name. Subsequent device trials fixed the rings,
+preset arrows, mode selection, illumination and binary controls. The user
+confirmed all lights and buttons work on the MPC after the final trial;
+successful browser or desktop rendering alone does not establish that result.
 
 ## Build and preview
 
@@ -108,10 +112,10 @@ into the package. No image service or downloaded assets are needed to rebuild.
 | Export | PNG file bytes | Decoded RGBA pixel bytes |
 | --- | ---: | ---: |
 | Previous filmstrip export | 20,544,872 | 52,678,084 |
-| Current reuse export | 1,669,437 | 5,088,380 |
+| Current compatibility candidate | 1,670,599 | 5,252,996 |
 
-The current export uses about 1.67 MB of PNG files and 4.85 MiB of RGBA pixels:
-12.3× less file data and 10.4× less decoded pixel storage. The decoded figure
+The candidate uses about 1.67 MB of PNG files and 5.01 MiB of RGBA pixels:
+12.3× less file data and 10.03× less decoded pixel storage. The decoded figure
 is the sum of `width × height × 4` for each unique PNG, rather than a measurement
 of total MPC process RAM. Image objects, renderer/GPU copies and other runtime
 allocations are outside that calculation. `skins/image-cache.json` records
@@ -143,6 +147,73 @@ factoring, reconstruction, pixel-budget checks and returned-image ownership.
 VoxShift owns concept materials, layout, native widget semantics and selectors.
 The reference `knob_frames`, `meter_frames` and `fader_frames` functions remain
 available for validation; the production exporter creates no complete atlases.
+
+## MPC firmware compatibility
+
+The browser preview implements its own DOM controls and state changes. The
+Pillow skin renderer also implements data resolution and visibility itself;
+it is not the MPC firmware renderer. Native plugin tests can apply a button's
+declared value directly through the plugin API, but that does not exercise a
+physical MPC touch or the firmware's image hit-testing. Their earlier passes
+did not cover the reported device failure.
+
+After installing and reloading `f78751b` on the MPC XL, the user confirmed that
+the knob rings follow the controls. Buttons still did not respond. That result
+accepts the ring correction only; image coverage and local control tests did
+not establish that firmware button presses reached the intended parameters.
+
+The button compatibility candidate uses absolute `Parameter N` handles
+inside each native Button's own data, without an entry-local `Data` alias.
+Link, Mode, Bypass and Preset target parameters 3, 4, 7 and 10 respectively.
+This trial was installed as `59e817c`: all 617 package file hashes matched, and
+the MPC app reloaded successfully. The user confirmed preset arrows and mode
+selection, but mode lamps did not respond and Link appeared unresponsive.
+Bypass changes the sound, but its lamp also did not update.
+
+The current trial uses `IndexedEnabling` for all five discrete button lamps,
+matching their replacement-string choices. Link and Bypass each use two
+mutually exclusive, state-gated fixed-choice targets. A press in state 0 sets
+state 1; a press in state 1 sets state 0. This uses the same native selection
+path as the working preset arrows, avoiding the single-button toggle path.
+The `caa119b` UI is installed with all 617 file hashes verified, and the app
+reloaded successfully. The user then confirmed that all lights and buttons
+work. This is physical-device UI acceptance for the installed candidate;
+the firmware's internal cause remains unconfirmed.
+
+The compatibility candidate retains these local factory-schema contracts:
+
+- All 643 `Regular` image layers use `showWhenDataModelInvalid: "Show"`.
+  These model-free images have no own data handle; their
+  `additionalInvalidatingHandles` still select the active states. Previously
+  they used `Hide`, a policy the preview exempted for plain images.
+- Arc gates name their complete `Parameter N` handle. Preset-arrow gates name
+  `Parameter 10` directly. They no longer depend on the preview's automatic
+  rewriting of a trailing `/Data` through a parent alias. All 723 generated
+  conditional handles avoid that unresolved suffix.
+- Interactive button targets use native-coverage RGBA images with alpha `3`
+  instead of the fully transparent 1 × 1 image. There are five unique bitmaps:
+  Link 74 × 96, Bypass 170 × 55, shared Mode 256 × 75, Previous 48 × 55 and
+  Next 52 × 55. The three modes reuse the maximum-width/height image, clipped
+  by their existing bounds. On/off states reuse the same touch bitmap; visible
+  button faces and illumination remain separate.
+
+The 21 final button entries cover four Link/Bypass state targets, three modes
+and the 14 preset-state arrow targets. Gates select one target per binary
+control and the arrow pair for the current preset.
+Every final entry has full-target alpha-3 image coverage.
+
+`concept-layout.json` records the target-image names in `touch_images`.
+Their pixels are `(0, 0, 0, 3)`, providing nearly transparent image coverage
+across each target. The alpha-zero `hit.png` remains only for noninteractive
+backgrounds and legacy underlays beneath the final targets. Existing layout,
+control routes, source artwork, ring/tick materials, DSP, parameters and saved
+state remain. No PNG compression setting changes. The added touch bitmaps are
+included in the cache totals above and both 10× limits still pass.
+
+The final candidate has user confirmation from actual MPC presses. The
+[compatibility record](../evidence/mpc-skin-compatibility.json)
+tracks local checks and physical acceptance status separately. Historical
+browser, artwork and plugin records retain their acquisition-time results.
 
 ## Knob ring and tick correction
 
@@ -276,14 +347,23 @@ its signal evidence is described in [PARAMETER100_RESULTS.md](PARAMETER100_RESUL
 
 ## Verification and historical evidence
 
-The current local skin suite runs 30 tests: 29 pass and one historical-binary
-check skips. All 16 artifact checks within that suite pass. Nine real-Chrome
-checks pass, including the rendered red overlay's lower edge matching
+The compatibility candidate runs 31 local skin tests: 30 pass and one
+historical-binary comparison skips. This includes 17 artifact checks and 13
+passing actual-native concept checks. The raw TUI checks cover all 643 regular
+images, 723 conditional handles and 21 final native-coverage button entries.
+These verify local contracts. The user accepted the ring correction on the
+MPC, followed by preset arrows and mode selection in the next trial. After the
+final `caa119b` UI reload, the user confirmed all lights and buttons work.
+The UI-only package reuses the verified ARM binaries without a C++ rebuild.
+
+The preceding knob-ring/tick cohort ran 30 local skin tests: 29 passed and one
+historical-binary check skipped. All 16 artifact checks within that suite passed.
+Nine real-Chrome checks passed, including the rendered red overlay's lower edge matching
 `meter_scale.zero_y` within 0.25 pixels and independent per-channel clip/hold
 visibility. A native both-clipping context has actual post-output peaks of
 about 1.25 and 1.10, with both meter parameters reporting `1`.
 
-These artwork corrections keep the C++ wrapper and compiled binary unchanged.
+The compatibility candidate keeps the C++ wrapper and compiled binary unchanged.
 The preceding plugin cohort passed 164 of 169 main-suite tests, with five
 optional research-model skips, plus 20 native host checks and 25 functional
 audio checks. Those results retain their original source/runtime records.
@@ -297,7 +377,11 @@ distinct states, a connected growing arc and clear crop borders. Clip checks
 cover per-channel threshold events,
 publication and reset behavior, post-output gain/bypass, the independent native
 overlay gate and unchanged audio. The
-[knob-ring/tick record](../evidence/knob-ring-ticks.json) covers the current
+[compatibility record](../evidence/mpc-skin-compatibility.json) covers the current
+image visibility, explicit handles, native-coverage button targets, cache totals
+and local checks. User interaction confirms the final candidate's lights and
+buttons on this MPC; earlier preview passes alone did not cover that behavior.
+The preceding [knob-ring/tick record](../evidence/knob-ring-ticks.json) covers the
 Drive repair, protected tick pixels, reference scope, cache totals and visual
 checks. The preceding
 [zero-alignment record](../evidence/meter-zero-alignment.json) retains the
@@ -319,7 +403,7 @@ comparisons with the earlier binary were byte-identical in that cohort. These
 are historical measurements, rather than results from rebuilding the current
 image representation.
 
-The P100 button update adds full-face mode and preset-arrow touch targets and
+The P100 button update added full-face mode and preset-arrow touch targets and
 the single-press preset menu described above. Its retained
 [button verification](../evidence/parameter-100/ui-button-verification.json)
 records eight real-Chrome checks and nine passing native/asset checks; the

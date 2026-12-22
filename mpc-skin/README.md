@@ -44,8 +44,8 @@ reference frames intentionally incorporate the correction. Older frozen-frame
 evidence retains its original scope and hashes.
 The [Drive before/after crop](previews/drive-ring-correction.png) shows the repair.
 
-PNG files shrink from **20,544,872 to 1,669,437 bytes**. Unique decoded RGBA
-pixels shrink from **52,678,084 to 5,088,380 bytes**. These are 12.3× and 10.4×
+Candidate PNG files shrink from **20,544,872 to 1,670,599 bytes**. Unique decoded
+RGBA pixels shrink from **52,678,084 to 5,252,996 bytes**. These are 12.3× and 10.03×
 reductions from image reuse, with the PNG encoding policy unchanged. The decoded
 sum counts `width × height × 4` once per PNG and does not measure total MPC RAM.
 Generated `plugins/VoxShift/skins/image-cache.json` inventories every bitmap,
@@ -71,14 +71,55 @@ without a new event; reset clears pending events. The central output fader's
 Zero alignment changes no C++ threshold or telemetry. Release, hold behavior,
 all 11 parameters, saved state and audio remain unchanged.
 Current checks are recorded in
-[knob-ring-ticks.json](../evidence/knob-ring-ticks.json); preceding
+[mpc-skin-compatibility.json](../evidence/mpc-skin-compatibility.json); preceding
+[knob ring/tick](../evidence/knob-ring-ticks.json),
 [meter zero-alignment](../evidence/meter-zero-alignment.json), meter and
 image-cache records keep their original exports and hashes.
-The skin suite passes 29 of 30 tests, with one unavailable historical-binary
-check skipped; all 16 artifact checks and nine real-Chrome checks pass. All 84
-authored tick groups are checked across 65 cached states (5,460 comparisons).
-Browser checks include the red region's bottom meeting the zero line within
-0.25 pixels.
+The preceding knob-ring/tick cohort passed 29 of 30 skin tests, with one
+unavailable historical-binary check skipped; its 16 artifact checks and nine
+real-Chrome checks passed. All 84 authored tick groups were checked across
+65 cached states (5,460 comparisons). Browser checks included the red region's
+bottom meeting the zero line within 0.25 pixels. These were local checks, not
+physical MPC acceptance.
+
+On the actual MPC, the `6c73689` skin allowed knob values to change while rings
+did not follow, and preset-arrow presses did not change the preset name. The
+candidate uses `showWhenDataModelInvalid: "Show"` for all 643 `Regular` image
+layers, whose separate invalidating handles still gate their state. Arc gates
+use full `Parameter N` handles and preset gates use `Parameter 10`; they avoid
+preview-specific `/Data` suffix rewriting across all 723 conditional handles.
+
+Five native-coverage touch bitmaps use RGBA `(0, 0, 0, 3)`: Link 74 × 96,
+Bypass 170 × 55, shared Mode 256 × 75, Previous 48 × 55 and Next 52 × 55.
+All three modes reuse the largest mode target, clipped by existing bounds;
+on/off states reuse the same touch image. `touch_images` in the layout records
+the names. Fully transparent `hit.png` is retained for noninteractive backgrounds
+and legacy underlays beneath the final targets. Art/layout, DSP, parameter and
+state contracts remain unchanged; the added images still fit both 10× budgets.
+All 21 final button entries have full-target alpha-3 coverage: four Link/Bypass
+states, three modes and 14 preset-state arrow targets, of which one pair is visible.
+
+After installation and reload of `f78751b`, the user confirmed that the rings
+work on the MPC XL, but buttons still do not respond. The next candidate gives
+every native Button an absolute `Parameter N` handle in its own data, instead
+of an entry-local `Data` remap: Link 3, Mode 4, Bypass 7 and Preset 10. This is a
+binding compatibility trial. On `59e817c`, the user confirmed preset arrows and
+mode selection, while mode lamps did not respond and Link appeared unresponsive.
+Bypass changes the sound, but its lamp also did not update.
+The current trial uses indexed gates for the five discrete lamps and opposite-state
+fixed-choice targets for Link and Bypass, matching the working preset input path.
+
+The candidate runs 31 local skin tests: 30 pass and one historical-binary check
+skips. Its 17 artifact checks and 13 actual-native concept checks pass. The
+UI-only package reuses the verified ARM binaries without a C++ rebuild.
+
+The browser has its own controls, and the Pillow renderer has its own data and
+visibility rules. Native plugin tests that apply a target value directly also
+do not exercise firmware hit-testing. The candidate follows local factory-schema
+contracts. Rings, preset arrows and mode selection have user confirmation on
+the device. The `caa119b` UI is installed and reloaded with all 617 package file
+hashes verified. The user confirmed that all lights and buttons work after
+this reload, including the mode feedback and Link/Bypass toggles.
 
 `python BUILD_VOXSHIFT.py --native` compiles and runs audio checks without
 installation. SDK build, validation and packaging commands live in the root

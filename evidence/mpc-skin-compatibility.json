@@ -1,0 +1,111 @@
+{
+  "schema": "voxshift-mpc-skin-compatibility-v1",
+  "base_commit": "6c73689e16013dfa44b9ec0ebcf59100ccda9186",
+  "status": "user_confirmed_all_lights_and_buttons_work_on_installed_candidate",
+  "hardware_report": {
+    "model": "MPC XL",
+    "software": "3.11.0.12",
+    "observed": "Knob values/pointers respond, arc rings do not; preset arrows do not change the preset name.",
+    "scope": "Original 6c73689 failures were narrowed through f78751b and 59e817c trials. After caa119b installation/reload, user confirms all lights and buttons work on MPC XL 3.11.0.12."
+  },
+  "corrections": {
+    "regular_images": "Parameterless Regular Image layers use Show for invalid own data, matching stock/SDK conditional-image shapes. Additional invalidating handles select the appropriate range.",
+    "handles": "All conditional arc and preset gates use absolute Parameter N references instead of relying on recursive /Data suffix remapping in the preview.",
+    "button_targets": "21 final surfaces use five near-invisible alpha3 native-coverage textures. Four Link/Bypass state targets, three modes and 14 preset-state arrows retain their existing bounds and textures.",
+    "button_binding": "Every native Button data.handleName is an absolute Parameter N with empty entry remapping: Link 3, Mode 4, Bypass 7, Preset 10. This compatibility trial removes Data alias scope ambiguity; its firmware root cause is unconfirmed.",
+    "discrete_lamps": "Link/Bypass/Mode lights use IndexedEnabling with 2/2/3 replacement-string states. User confirms lights work on installed caa119b UI.",
+    "binary_targets": "Link and Bypass use mutually exclusive state-gated two-choice Button targets, with buttonId opposite the current state. This reuses the user-confirmed preset selection path. It is a compatibility trial, not proof that the firmware single-toggle implementation is faulty."
+  },
+  "touch_images": {
+    "link": "touch-link.png",
+    "bypass": "touch-bypass.png",
+    "transpose": "touch-mode.png",
+    "quantize": "touch-mode.png",
+    "robot": "touch-mode.png",
+    "previous": "touch-previous.png",
+    "next": "touch-next.png"
+  },
+  "verification": {
+    "skin_suite": {
+      "run": 31,
+      "passed": 30,
+      "skipped": 1,
+      "skip_reason": "Historical pre-concept native binary unavailable"
+    },
+    "artifact_contract_tests": 17,
+    "native_parameter_state_clip_tests_passed": 13,
+    "raw_tui": {
+      "parameterless_regular_images_show": 643,
+      "conditional_handles": 723,
+      "conditional_Data_suffixes": 0,
+      "active_native_coverage_buttons": 21,
+      "distinct_touch_textures": 5,
+      "buttons_with_absolute_data_handles": 38,
+      "button_entry_remappings": 0,
+      "indexed_lamps": 5,
+      "binary_state_targets": 4
+    },
+    "unchanged_audio_sources": {
+      "plugins/VoxShift/src/VoxShift.cpp": "127c4d0e171cb926e00d775ea5357ca6de724ae4647b5e9b851f92a61d7ae8e4",
+      "plugins/VoxShift/src/VoiceEngine.h": "a0b4346ac51a76ed2d178a62a43380c0cbc58b129b72927d785e5a90eac04029"
+    },
+    "previous_pixel_tick_meter_checks": "All original art,84tickgroups\u00d765states,Drivegeometry,meterzero/clip/hold,exactfactoringandcachebudgetsremainpassing.",
+    "firmware_acceptance": "User confirms all lights and buttons work after caa119b installation/reload, including mode feedback and Link/Bypass toggles. Earlier trials separately confirmed rings, preset actions, mode behavior and Bypass audio. Acceptance covers this device UI interaction; it does not claim broader DSP or hardware qualification.",
+    "candidate_hardware_install": {
+      "ui_commit": "caa119b7f0612d7a2f3708d4635ad9362ce79269",
+      "verified_files": 617,
+      "all_remote_file_hashes_match": true,
+      "prior_package_backup_verified": true,
+      "app_reloaded": true,
+      "app_status": "active/running",
+      "physical_lamp_and_link_acceptance": "User confirms all lights and buttons work after reload."
+    }
+  },
+  "cache": {
+    "images": 609,
+    "rgba_bytes": 5252996,
+    "file_bytes": 1670599,
+    "budgets_met": true,
+    "baseline_png_bytes": 20544872,
+    "baseline_rgba_bytes": 52678084
+  },
+  "source_records": {
+    "mpc-skin/scripts/concept_art.py": "1da95a8f54be2657fdcea8b9649695c1b31d7d0e72669aafffcbd6ffe6aa4cb5",
+    "mpc-skin/scripts/generate_skin.py": "7f2de2fdbf4e086ca2dd0b2acec034a6e80b682ab29a2dcbf54ba899c795a4ef",
+    "mpc-skin/tests/test_image_cache.py": "b9eaead93d741a07ae07b7bf8cd3302415ca6baea411dfb4b6e4cea56a671db1",
+    "mpc-skin/tests/test_concept_ui.py": "cac3971c0536f3203774a9acbb5229fdf350f8f5df879a9a72451d24a299bfc7"
+  },
+  "scope": "MPC-specific skin/input compatibility only; original concept materials, audio controls,11parameterABI, saved-state layout and DSP remain unchanged. Historical validation records remain acquisition-time evidence.",
+  "hardware_trials": [
+    {
+      "ui_commit": "f78751b44613d2acad1b8d23577cee52904fae85",
+      "source": "User report after installed package reload on MPC XL 3.11.0.12",
+      "rings": "User confirms knob rings work",
+      "buttons": "User reports buttons still do not work",
+      "scope": "No inference of button success from local API or preview checks."
+    },
+    {
+      "ui_commit": "59e817c81cc8a349c36c29e5b92722baf156579c",
+      "source": "User interaction report after installed package reload on MPC XL 3.11.0.12",
+      "presets": "User confirms preset arrows work",
+      "modes": "User confirms behavior changes but no visual feedback",
+      "bypass": "User confirms sound changes; only its light is wrong",
+      "link": "User reports Link does not work at all",
+      "installation": {
+        "ui_commit": "59e817c81cc8a349c36c29e5b92722baf156579c",
+        "verified_files": 617,
+        "all_remote_file_hashes_match": true,
+        "prior_package_backup_verified": true,
+        "app_reloaded": true,
+        "app_status": "active/running",
+        "physical_button_acceptance": "At acquisition: pending. Subsequent user report in this trial confirms presets, mode selection and Bypass audio; lamps/Link remained unresolved."
+      }
+    },
+    {
+      "ui_commit": "caa119b7f0612d7a2f3708d4635ad9362ce79269",
+      "source": "User interaction confirmation after verified package installation and app reload on MPC XL 3.11.0.12",
+      "report": "All lights and buttons work",
+      "scope": "Includes requested mode lights and successive Link/Bypass presses. Ring/preset/control-action acceptance recorded in previous trials."
+    }
+  ]
+}

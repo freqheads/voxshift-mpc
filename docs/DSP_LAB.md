@@ -86,8 +86,8 @@ types, errors, ownership and reconstruction examples.
 VoxShift supplies concept extraction, occlusion policy, image naming/cross-control
 aliases, native component bindings and acceptance limits. Its static panel,
 native continuous pointers/fader, 65-state arcs and 25-state meters reduce PNG
-data from 20,544,872 to 1,669,437 bytes, and unique decoded RGBA pixels from
-52,678,084 to 5,088,380 bytes. Both retain more than a 10× reduction. The latter
+data from 20,544,872 to 1,670,599 bytes, and unique decoded RGBA pixels from
+52,678,084 to 5,252,996 bytes. Both retain more than a 10× reduction. The latter
 is a computed bitmap sum, not a total MPC RAM measurement. Wider live meter
 footprints replace fixed yellow/red/cyan halos, including bevel corners, with
 an OFF shell recovered from original neutral gray material. Original lit bevels
@@ -108,9 +108,47 @@ masks; Drive's 65 frames are intentionally corrected. These source-art policies
 do not alter the shared factoring API or archived experiment records.
 The [Drive crop comparison](../mpc-skin/previews/drive-ring-correction.png) shows
 the correction. All 84 authored tick groups are verified across the 65 actual
-cached states, for 5,460 comparisons. The current skin suite has 29 passes and
-one historical-binary skip across 30 tests, including 16 passing artifact
-checks; all nine real-Chrome checks pass.
+cached states, for 5,460 comparisons. That preceding source cohort had 29 passes
+and one historical-binary skip across 30 skin tests, including 16 passing
+artifact checks, plus nine real-Chrome passes. Those local checks did not prove
+firmware visibility or physical touch behavior.
+
+An actual MPC installation of `6c73689` let the user change knob values, but
+rings did not follow and preset arrows did not change the displayed name.
+The compatibility candidate uses `Show` for the 643 model-free `Regular` image
+layers and keeps conditional visibility in `additionalInvalidatingHandles`.
+Arc and preset gates contain complete `Parameter N` handles instead of relying
+on the preview's trailing-`/Data` alias rewriting; all 723 conditional handles
+avoid that suffix. Five nearly transparent
+native-coverage button images (alpha `3`) supply Link, Bypass, shared Mode and
+both arrow targets; the alpha-zero `hit.png` remains a noninteractive background
+or legacy underlay. `touch_images` records those local target names. Art/layout,
+DSP, all 11 parameters and saved state remain, with no PNG compression change.
+These firmware-schema and hit-area choices belong to VoxShift, not DSP Lab's
+exact frame factorer.
+
+Browser/Pillow previews implement their own state, rendering and hit-testing.
+Tests that write values through the native plugin API do not exercise the
+MPC's UI event path. Current local compatibility checks and physical acceptance
+are separated in [mpc-skin-compatibility.json](../evidence/mpc-skin-compatibility.json).
+The candidate's 31 local skin tests have 30 passes and one historical-binary
+skip: 17 artifact checks and 13 passing actual-native concept checks. All 21
+final button entries have full-target alpha-3 image coverage. The UI-only
+package reuses verified ARM binaries; C++ DSP, clip and state code are unchanged.
+After installing and reloading `f78751b`, the user confirmed that knob rings
+work on the MPC XL; buttons still did not respond. The next candidate uses an
+absolute `Parameter N` handle in every Button's data with no entry-local `Data`
+remap (Link 3, Mode 4, Bypass 7, Preset 10). This is a binding compatibility
+trial, not a confirmed firmware diagnosis. Ring behavior has user confirmation;
+the `59e817c` button trial was installed and reloaded with all 617 file hashes
+verified. The user confirmed preset arrows and mode selection, but mode lamps
+did not respond and Link appeared unresponsive. Bypass changes the sound,
+but its lamp did not update. The current trial uses indexed
+choice gates for all five lamps and two opposite-state fixed-choice targets
+for each Link/Bypass control. These firmware-specific policies stay in VoxShift;
+the `caa119b` UI is installed and reloaded with all 617 file hashes verified.
+After this reload, the user confirmed all lights and buttons work on the MPC.
+This is device UI acceptance; the local tests remain separate evidence.
 
 The meter's original top horizontal tick is labeled `0` and its bars `dBFS`.
 Normal levels use 21 whole cells below native panel row 237; the two cells above
@@ -129,8 +167,9 @@ publication clears red without a new event, and reset clears pending events.
 The 25 level states, release and hold remain, with no new parameter, saved-state
 field or audio change. Details and current validation are in
 [CONCEPT_SKIN.md](CONCEPT_SKIN.md) and
-[the knob ring/tick record](../evidence/knob-ring-ticks.json).
+[the MPC compatibility record](../evidence/mpc-skin-compatibility.json).
 Zero alignment changes no C++ threshold, telemetry mapping or timing. The
+[knob ring/tick record](../evidence/knob-ring-ticks.json),
 [meter zero-alignment record](../evidence/meter-zero-alignment.json),
 [meter bevel and clip record](../evidence/meter-bevel-clip.json) and earlier
 [image-cache record](../evidence/ui-image-cache.json) retain their historical
