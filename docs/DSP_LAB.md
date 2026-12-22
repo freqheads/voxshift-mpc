@@ -140,7 +140,8 @@ work on the MPC XL; buttons still did not respond. The next candidate uses an
 absolute `Parameter N` handle in every Button's data with no entry-local `Data`
 remap (Link 3, Mode 4, Bypass 7, Preset 10). This is a binding compatibility
 trial, not a confirmed firmware diagnosis. Ring behavior has user confirmation;
-button acceptance remains **pending** installation and device interaction.
+the `59e817c` button trial is installed and reloaded with all 617 file hashes
+verified. Button interaction acceptance remains **pending**.
 
 The meter's original top horizontal tick is labeled `0` and its bars `dBFS`.
 Normal levels use 21 whole cells below native panel row 237; the two cells above

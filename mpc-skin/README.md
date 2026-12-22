@@ -113,7 +113,8 @@ The browser has its own controls, and the Pillow renderer has its own data and
 visibility rules. Native plugin tests that apply a target value directly also
 do not exercise firmware hit-testing. The candidate follows local factory-schema
 contracts. Rings have user confirmation on the device; button acceptance remains
-**pending** installation and testing of the next candidate.
+**pending** user testing. The `59e817c` button trial is installed and reloaded;
+all 617 package file hashes matched before reload.
 
 `python BUILD_VOXSHIFT.py --native` compiles and runs audio checks without
 installation. SDK build, validation and packaging commands live in the root

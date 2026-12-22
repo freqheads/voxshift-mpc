@@ -164,8 +164,9 @@ not establish that firmware button presses reached the intended parameters.
 The next button compatibility candidate uses absolute `Parameter N` handles
 inside each native Button's own data, without an entry-local `Data` alias.
 Link, Mode, Bypass and Preset target parameters 3, 4, 7 and 10 respectively.
-This removes a binding ambiguity for the next device check; it is not a
-confirmed diagnosis of the firmware failure.
+This trial was installed as `59e817c`: all 617 package file hashes matched, and
+the MPC app reloaded successfully. Button interaction confirmation is pending;
+the firmware failure's cause remains unconfirmed.
 
 The compatibility candidate retains these local factory-schema contracts:
 
