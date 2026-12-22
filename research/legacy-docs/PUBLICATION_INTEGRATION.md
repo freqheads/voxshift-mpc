@@ -31,7 +31,7 @@ fresh dependency installation is a separate environment, not a replacement for
 the captured V3 environment.
 
 Verification results, source identities and the noneditable Git-install origin
-are recorded in the [publication verification record](../evidence/integration/publication.json).
+are recorded in the [publication verification record](../../evidence/integration/publication.json).
 Run new experiments with newly declared output paths and provenance. Historical
 seals bind their original absolute artifact paths and exact runtime; a new
 dependency pin does not make a new environment interchangeable with them.

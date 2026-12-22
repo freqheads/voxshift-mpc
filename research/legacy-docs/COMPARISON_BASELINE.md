@@ -61,7 +61,7 @@ audio stay local under `measurements/vocal-inputs/`. No sample-pack audio or
 commercial-plugin binary is included in the repository.
 
 Scalar metrics, hashes, physical-control/readback records, calibration and repeat
-checks are in [the evidence JSON](../evidence/little-alterboy-baseline.json).
+checks are in [the evidence JSON](../../evidence/little-alterboy-baseline.json).
 The installer hash and size are recorded there too. Original complete captures
 and listening pages are local:
 

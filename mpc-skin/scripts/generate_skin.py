@@ -106,18 +106,16 @@ def main():
         definitions.append(component(definition, [widget], actions))
         children.append(bound(name+' readout', definition, ui.obj(('version', 1), ('handleName', 'Data')), box, parameter))
 
+    # Boolean controls let native Button state paint their existing ON crops
+    # directly. Final full-face targets remain present in both states and use
+    # the SDK's one-button toggle mode, without indexed visibility gates.
     for name, parameter in [('link', 3), ('bypass', 7)]:
-        box = layout['buttons'][name]
         light = layout['button_lights'][name]
-        children.append(image_part(name+' light', light['image'], light['bounds'],
-            extra_gates=[f'IndexedEnabling/1/2/Parameter {parameter}']))
+        children.append(button(name+' indicator', light['image'], 'hit.png', 1, 1,
+                               light['bounds'], parameter, focus='No'))
         touch = layout['touch_images'][name]
-        # Reuse the fixed-choice input path used by the preset arrows. Only
-        # the target opposite the current binary state receives a press.
-        for selected in range(2):
-            children.append(button(f'{name} from {selected}', touch, touch, 1-selected, 2,
-                                   box, parameter, focus='No',
-                                   invalidating=[f'IndexedEnabling/{selected}/2/Parameter {parameter}']))
+        hit_targets.append(button(name+' hit target', touch, touch, 1, 1,
+                                  layout['buttons'][name], parameter, focus='No'))
     for step, name in enumerate(('transpose', 'quantize', 'robot')):
         light = layout['button_lights'][name]
         children.append(image_part(name+' light', light['image'], light['bounds'],

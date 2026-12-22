@@ -12,7 +12,7 @@ snapshot remains independent of Pitch. Quantize, Robot and Link-on retain the
 previous STFT path. Unvoiced/acquisition fallback and the inherited zero-extension
 blend remain explicit research limitations.
 
-The approved [declaration](../evidence/formant-500/agent002-proposal.md) records
+The approved [declaration](../../evidence/formant-500/agent002-proposal.md) records
 all equations, observer confidence, phase history, seed/reset policy, causal
 bounds and 80 exact configurations. It was hashed before generation. The two
 waveform observers are fractional maximum intervals and full-rate local
@@ -68,7 +68,7 @@ The first native audio preflight passed 82 SDK builds, 400 basic cases and 144
 two-control matrix cases. All 240 neutral/dry/bypass comparisons preserve S003
 bytes. The maximum measured matrix pitch error was 0.000293 cent, and all 288
 predeclared formant-envelope peak checks passed their one-harmonic-spacing plus
-5% bound. See [retained scalar evidence](../evidence/formant-500/agent002-native-audio-preflight.json).
+5% bound. See [retained scalar evidence](../../evidence/formant-500/agent002-native-audio-preflight.json).
 These are own-input functional checks; they do not establish reference fidelity,
 perceptual equivalence, unsupported modes, invalid-control safety or hardware
 qualification. Agent085's separate compiled audit passes 110 checks covering

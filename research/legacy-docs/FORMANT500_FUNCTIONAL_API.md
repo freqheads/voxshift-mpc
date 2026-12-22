@@ -215,7 +215,7 @@ and ten input WAVs; levels retains 300 output and ten input raw F32 files.
 Neutral, ABI, reset and rates retain configs, hashes and scalar/equality
 observations only: zero raw audio. Their frozen runners cannot supply later
 independent waveform remeasurement. See the
-[retention deviation](../evidence/formant-500/agent093-retention-deviation.json).
+[retention deviation](../../evidence/formant-500/agent093-retention-deviation.json).
 Missing old neutral waveforms make three unequal-hash bounds unavailable;
 unequal hashes do not imply a waveform error magnitude. The old original reset
 baseline remains 2/32 complete even though each new finalist's 32 cases pass.
@@ -284,7 +284,7 @@ octave alternatives, all history/phase properties, full source-read safety,
 reference fidelity, listening, resource budgets or hardware qualification.
 The API deliberately keeps `all_requested_functional_properties_pass=false`.
 
-The [terminal native report](../evidence/formant-500/agent093-native-functional-results.json)
+The [terminal native report](../../evidence/formant-500/agent093-native-functional-results.json)
 records all 366 observational captures complete, all 225 static outputs
 byte-exact, and per model 75 scoped counter rows and 72 actual nonneutral grain
 contributions passing. Dirty reset and eight non-128 block comparisons are

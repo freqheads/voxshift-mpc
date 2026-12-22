@@ -69,12 +69,12 @@ pairs. Neutral medians range 21.93–23.62%; explicit pitch/formant shifts range
 3.50–4.07%. Quantize/Robot savings depend on voicing: an unvoiced input can
 select the neutral synthesis path. These are batch callback process-CPU
 reductions, not readings of the MPC app's overall CPU meter or worst-case
-callback deadlines. The [timing record](../evidence/cpu20/timing.json) retains
+callback deadlines. The [timing record](../../evidence/cpu20/timing.json) retains
 every pair, wall times, min/median/max/MAD, workload, hashes and declared scope.
 No isolated gains were added to predict a combined gain.
 
 All 20 specialists completed their assignments; the
-[ledger](../evidence/cpu20/agents.json) records each outcome. Ring spans,
+[ledger](../../evidence/cpu20/agents.json) records each outcome. Ring spans,
 partial synthesis clearing, gain caching, phase tables, paired trigonometry and
 shared-plan memory variants remain prototypes after limited or negligible
 benefit in their screens. Several tracker rewrites failed exactness. The real
@@ -84,7 +84,7 @@ accepted quality threshold or the default algorithm.
 
 ## Preservation and build evidence
 
-The [quality record](../evidence/cpu20/quality.json) contains 255 exact checks:
+The [quality record](../../evidence/cpu20/quality.json) contains 255 exact checks:
 180 actual-native static rate/block/settings comparisons; 18 source FFT,
 full-engine and neutral/active-transition comparisons across three profiles
 and two contraction policies; six actual-native wrapper streams covering
@@ -186,7 +186,7 @@ new gain. Measured and integration shared revisions are recorded separately
 in the evidence; the Clang processing instructions are unchanged.
 
 Final package, immutable installation and test counts are recorded in
-[verification.json](../evidence/cpu20/verification.json). When upgrading between
+[verification.json](../../evidence/cpu20/verification.json). When upgrading between
 same-version development pins, force reinstall the selected package and verify
 `dsp_lab.provenance.toolchain()["source_commit"]`; ordinary pip installation may
 retain an older development build. Fresh environments avoid that ambiguity.

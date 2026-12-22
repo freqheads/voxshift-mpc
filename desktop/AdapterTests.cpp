@@ -1,0 +1,348 @@
+// SPDX-License-Identifier: MIT
+// Functional adapter tests; no commercial plugin, audio fixture or timing fit.
+#include <juce_audio_utils/juce_audio_utils.h>
+#include "mpc_plugin.h"
+#include <array>
+#include <cmath>
+#include <cstring>
+#include <iostream>
+#include <limits>
+#include <memory>
+#include <stdexcept>
+#if JUCE_MAC
+#include <CoreFoundation/CoreFoundation.h>
+#endif
+#undef MPC_PLUGIN_ENTRY
+#define MPC_PLUGIN_ENTRY(PluginClass)
+#include "../plugins/VoxShift/src/VoxShift.cpp"
+
+juce::AudioProcessor* JUCE_CALLTYPE createPluginFilter();
+static void require(bool condition, const char* message) { if (!condition) throw std::runtime_error(message); }
+
+static std::vector<uint8_t> legacyChunk(const VoxShift& schema,float pitch,float formant,bool withPreset){
+    std::vector<uint8_t> chunk{'M','P','C','P'};
+    auto u32=[&](uint32_t value){for(int i=0;i<4;++i)chunk.push_back(uint8_t(value>>(8*i)));};
+    auto f32=[&](float value){uint32_t bits;std::memcpy(&bits,&value,4);u32(bits);};
+    const std::array<float,11> values{0,pitch,formant,1,0,0,100,0,0,0,6};
+    u32(2);u32(withPreset?11:8);
+    for(int i=0;i<(withPreset?11:8);++i){
+        const auto& parameter=schema.param(i);
+        const float normalized=parameter.toNormalised(values[static_cast<size_t>(i)]);
+        chunk.push_back(uint8_t(parameter.id.size()));chunk.insert(chunk.end(),parameter.id.begin(),parameter.id.end());
+        f32(parameter.toPlain(normalized));f32(normalized);
+    }
+    u32(withPreset?2:0);if(withPreset){chunk.push_back(1);chunk.push_back(6);}
+    return chunk;
+}
+static void checkLegacyState(){
+    for(bool withPreset:{false,true})for(const auto pair:std::array<std::array<float,2>,5>{{{{-5,0}},{{6,3}},{{12,12}},{{-12,-12}},{{12,-12}}}}){
+        VoxShift loaded;loaded.setProgram(3);
+        const auto chunk=legacyChunk(loaded,pair[0],pair[1],withPreset);
+        require(loaded.internalLoadState(chunk.data(),chunk.size()),"Legacy MPC state rejected");
+        const float pitch=loaded.param(1).toPlain(loaded.param(1).toNormalised(pair[0]));
+        const float oldFormant=loaded.param(2).toPlain(loaded.param(2).toNormalised(pair[1]));
+        const float expectedVisible=loaded.param(2).toNormalised(vox::bound(pitch+oldFormant,-12,12));
+        require(loaded.getNormalised(2)==expectedVisible,"Legacy visible Formant migration differs");
+        require(loaded.linkedEngineOffset()==oldFormant,"Legacy exact engine offset lost");
+        require(loaded.currentProgram()==(withPreset?6:3),"Legacy preset metadata changed");
+        loaded.setNormalised(3,1);
+        require(loaded.linkedEngineOffset()==oldFormant,"Repeated Link-on delivery discarded legacy overflow");
+        const std::vector<uint8_t> saved=loaded.internalSaveState();
+        VoxShift restored;require(restored.internalLoadState(saved.data(),saved.size()),"Current MPC state rejected");
+        require(restored.getNormalised(1)==loaded.getNormalised(1)&&restored.getNormalised(2)==loaded.getNormalised(2)
+            &&restored.linkedEngineOffset()==oldFormant,"Current native state lost migrated target");
+        std::vector<uint8_t> extra;restored.saveExtraState(extra);
+        require(extra.size()==6&&extra[0]==2,"Native extra-state schema version wrong");
+        vox::Controls expected;
+        expected.pitch=pitch;expected.formant=oldFormant;expected.link=true;
+        expected.gain=std::pow(10.f,loaded.get(0)/20);
+        vox::Engine original;original.prepare(48000);original.reset(expected);
+        loaded.prepare(48000,128);
+        for(int cursor=0;cursor<8192;cursor+=128){
+            std::array<float,128> left{},right{},sourceLeft{},sourceRight{};
+            for(int i=0;i<128;++i){sourceLeft[size_t(i)]=left[size_t(i)]=float(.17*std::sin((cursor+i)*.071));sourceRight[size_t(i)]=right[size_t(i)]=float(.11*std::cos((cursor+i)*.133));}
+            const float* input[]{left.data(),right.data()};float* output[]{left.data(),right.data()};
+            mpc::ProcessContext context;context.inputs=input;context.outputs=output;context.numInputs=2;context.numOutputs=2;context.numFrames=128;context.sampleRate=48000;
+            mpc::ScopedDenormalsOff noDenormals;loaded.process(context);
+            for(int i=0;i<128;++i){float l,r;original.tick(sourceLeft[size_t(i)],sourceRight[size_t(i)],l,r,expected);
+                require(std::memcmp(&l,&left[size_t(i)],4)==0&&std::memcmp(&r,&right[size_t(i)],4)==0,"Legacy migrated audio differs from original additive-engine controls");}
+        }
+        if(pair[0]==12&&pair[1]==12){
+            restored.setNormalised(1,.875f);
+            require(restored.getNormalised(2)==.875f&&restored.linkedEngineOffset()==12
+                &&restored.linkedFormantTarget()==21,"Legacy overflow jumped during linked gesture");
+            restored.setNormalised(3,0);
+            require(restored.linkedEngineOffset()==0&&restored.get(2)==9,"Explicit unlink did not leave visible Formant independent");
+        }
+    }
+}
+
+int main(int argc, char** argv) {
+    juce::ScopedJuceInitialiser_GUI juce;
+    try {
+        auto processor = std::unique_ptr<juce::AudioProcessor>(createPluginFilter());
+        require(processor->getName() == "VoxShift", "Wrong product name");
+        require(processor->getNumPrograms() == 7, "Seven factory programs required");
+        require(processor->getParameters().size() == 8, "Eight stable audio controls required");
+        VoxShift native;
+        for (int i = 0; i < 8; ++i) {
+            auto* parameter = dynamic_cast<juce::AudioProcessorParameterWithID*>(processor->getParameters()[i]);
+            require(parameter != nullptr && parameter->paramID == juce::String(native.param(i).id), "Native/VST3 parameter IDs differ");
+        }
+        for (int program = 0; program < 7; ++program) {
+            native.setProgram(program); processor->setCurrentProgram(program);
+            require(processor->getProgramName(program) == native.programName(program), "Factory program name differs");
+            for (int i = 0; i < 8; ++i)
+                require(processor->getParameters()[i]->getValue() == native.getNormalised(i), "Factory values differ");
+        }
+        checkLegacyState();
+        std::cout << "PASS legacy 8-control/no-extra and v1/v2 native states, overflow targets and exact legacy audio\n";
+        processor->setCurrentProgram(4);
+        processor->getParameters()[0]->setValueNotifyingHost(.2712345f);
+        processor->getParameters()[2]->setValueNotifyingHost(.713579f);
+        processor->getParameters()[6]->setValueNotifyingHost(.424242f);
+        std::array<float, 8> saved{};
+        for (size_t i = 0; i < saved.size(); ++i) saved[i] = processor->getParameters()[static_cast<int>(i)]->getValue();
+        juce::MemoryBlock state;
+        processor->getStateInformation(state);
+        processor->setCurrentProgram(0);
+        processor->setStateInformation(state.getData(), static_cast<int>(state.getSize()));
+        require(processor->getCurrentProgram() == 4, "State lost selected program");
+        for (size_t i = 0; i < saved.size(); ++i)
+            require(processor->getParameters()[static_cast<int>(i)]->getValue() == saved[i], "State lost an edited Float control");
+        const char invalid[] = "invalid state";
+        processor->setStateInformation(invalid, sizeof invalid);
+        for (size_t i = 0; i < saved.size(); ++i)
+            require(processor->getParameters()[static_cast<int>(i)]->getValue() == saved[i], "Invalid state partially changed controls");
+        processor->setStateInformation(nullptr, 100);
+        for (const auto* parameter : processor->getParameters())
+            require(parameter->getText(parameter->getValue(), 0).isNotEmpty(), "Unlimited parameter text is blank");
+        for (const char* malformed : {"", "not-a-number", "nan", "inf", "1.01", "-0.01", "0.2junk", "1e-9999"}) {
+            auto invalidXml = juce::AudioProcessor::getXmlFromBinary(state.getData(), static_cast<int>(state.getSize()));
+            invalidXml->setAttribute("mix", malformed);
+            juce::MemoryBlock invalidState;
+            juce::AudioProcessor::copyXmlToBinary(*invalidXml, invalidState);
+            processor->setStateInformation(invalidState.getData(), static_cast<int>(invalidState.getSize()));
+            for (size_t i = 0; i < saved.size(); ++i)
+                require(processor->getParameters()[static_cast<int>(i)]->getValue() == saved[i],
+                        "Malformed normalized state partially changed controls");
+        }
+        std::cout << "PASS IDs, all factory programs, edited-state roundtrip and invalid-state rejection\n";
+
+        int comparisons = 0;
+        for (int channels : {1, 2}) for (int rate : {8000, 44100, 48000, 96000, 192000}) for (int block : {1, 37, 128, 511}) {
+            auto layout = processor->getBusesLayout();
+            layout.inputBuses.set(0, juce::AudioChannelSet::canonicalChannelSet(channels));
+            layout.outputBuses.set(0, juce::AudioChannelSet::canonicalChannelSet(channels));
+            require(processor->setBusesLayout(layout), "Mono/stereo bus rejected");
+            for (int program : {0, 1, 4, 5, 6}) {
+                processor->setCurrentProgram(program); native.setProgram(program);
+                processor->setRateAndBufferSizeDetails(rate, block); processor->prepareToPlay(rate, block);
+                native.prepare(rate, block);
+                require(processor->getLatencySamples() == 2048, "Changed declared latency");
+                juce::AudioBuffer<float> audio(channels, block);
+                std::array<std::vector<float>, 2> expected;
+                for (auto& channel : expected) channel.resize(static_cast<size_t>(block));
+                juce::MidiBuffer midi;
+                for (int cursor = 0; cursor < 12288; cursor += block) {
+                    const int frames = juce::jmin(block, 12288-cursor);
+                    audio.setSize(channels, frames, false, false, true);
+                    for (int channel = 0; channel < channels; ++channel)
+                        for (int frame = 0; frame < frames; ++frame) {
+                            const float value = cursor > 8192 ? 0.0f : static_cast<float>(.17*std::sin((cursor+frame)*.071*(channel+1))+.05*std::cos((cursor+frame)*.133));
+                            audio.setSample(channel, frame, value); expected[static_cast<size_t>(channel)][static_cast<size_t>(frame)] = value;
+                        }
+                    if (cursor == 0) {
+                        audio.setSample(0, 0, std::numeric_limits<float>::quiet_NaN());
+                        expected[0][0] = std::numeric_limits<float>::quiet_NaN();
+                    }
+                    std::array<const float*, 2> input{expected[0].data(), channels == 2 ? expected[1].data() : nullptr};
+                    std::array<float*, 2> output{expected[0].data(), channels == 2 ? expected[1].data() : nullptr};
+                    mpc::ProcessContext context; context.inputs=input.data(); context.outputs=output.data();
+                    context.numInputs=channels; context.numOutputs=channels; context.numFrames=frames; context.sampleRate=rate;
+                    { mpc::ScopedDenormalsOff noDenormals; native.process(context); }
+                    processor->processBlock(audio, midi);
+                    for (int channel = 0; channel < channels; ++channel)
+                        for (int frame = 0; frame < frames; ++frame) {
+                            require(std::isfinite(audio.getSample(channel, frame)), "Nonfinite output");
+                            if (std::memcmp(audio.getReadPointer(channel)+frame, expected[static_cast<size_t>(channel)].data()+frame, sizeof(float)) != 0)
+                                throw std::runtime_error("Audio differs from canonical MPC processor: rate="+std::to_string(rate)+" block="+std::to_string(block)+" program="+std::to_string(program));
+                        }
+                }
+                ++comparisons;
+            }
+            processor->releaseResources();
+        }
+        std::cout << "PASS " << comparisons << " exact canonical/VST3-adapter audio cohorts, including latency, silence tails, nonfinite input and mono/stereo\n";
+        auto normalized = [&](int index) { return processor->getParameters()[index]->getValue(); };
+        auto set = [&](int index, float value) { processor->getParameters()[index]->setValueNotifyingHost(value); };
+        auto pair = [&](float pitch,float formant) {
+            require(normalized(1)==pitch && normalized(2)==formant,"Linked visible pair/readback differs");
+        };
+        processor->setCurrentProgram(0);set(3,1);pair(.5f,.5f);
+        set(1,.75f);pair(.75f,.75f);
+        set(2,.625f);pair(.625f,.625f);
+        set(3,0);set(1,.75f);set(2,.875f);set(3,1);pair(.75f,.875f);
+        set(1,1);pair(.875f,1);
+        set(2,0);pair(0,.125f);
+        set(3,0);set(1,.5f);pair(.5f,.125f);
+        set(2,.375f);pair(.5f,.375f);
+        std::cout << "PASS visible bidirectional Link, unchanged enable/disable and joint bounds\n";
+
+        auto linkedAudio = [&](bool linked,bool dark=false) {
+            processor->setCurrentProgram(0);
+            if(linked)set(3,1);
+            set(1,.75f); // +6 st; linked gesture must also move Formant.
+            if(!linked)set(2,dark?.5f:.75f);
+            processor->setRateAndBufferSizeDetails(48000,128);processor->prepareToPlay(48000,128);
+            juce::AudioBuffer<float> audio(2,128);juce::MidiBuffer midi;
+            std::vector<float> result;result.reserve(32768);
+            for(int cursor=0;cursor<32768;cursor+=128){
+                for(int frame=0;frame<128;++frame){
+                    const double t=double(cursor+frame)/48000;
+                    const float value=float(.15*std::sin(2*3.141592653589793*220*t)
+                        +.1*std::sin(2*3.141592653589793*660*t)+.06*std::sin(2*3.141592653589793*1320*t));
+                    audio.setSample(0,frame,value);audio.setSample(1,frame,value);
+                }
+                processor->processBlock(audio,midi);
+                result.insert(result.end(),audio.getReadPointer(0),audio.getReadPointer(0)+128);
+            }
+            return result;
+        };
+        const auto linked=linkedAudio(true), visible=linkedAudio(false), independent=linkedAudio(false,true);
+        require(linked==visible,"Linked visible Formant was counted twice or drifted");
+        require(linked!=independent,"Linked Formant movement did not affect audio");
+        std::cout << "PASS linked visible pair audio equals independent same pair without double formant addition\n";
+
+        processor->setCurrentProgram(1);set(7,0);
+        processor->setRateAndBufferSizeDetails(48000,128);processor->prepareToPlay(48000,128);
+        juce::AudioBuffer<float> bypassAudio(2,128);juce::MidiBuffer bypassMidi;
+        bypassAudio.clear();processor->processBlockBypassed(bypassAudio,bypassMidi);
+        require(normalized(7)==0,"Temporary host bypass changed saved Bypass control");
+        processor->processBlock(bypassAudio,bypassMidi);
+        require(normalized(7)==0,"Temporary host bypass latched on after normal processing");
+        set(7,1);processor->processBlockBypassed(bypassAudio,bypassMidi);processor->processBlock(bypassAudio,bypassMidi);
+        require(normalized(7)==1,"Temporary host bypass lost configured user Bypass");
+        set(7,0);
+        auto uninterrupted=std::unique_ptr<juce::AudioProcessor>(createPluginFilter());
+        uninterrupted->setCurrentProgram(1);uninterrupted->setRateAndBufferSizeDetails(48000,128);uninterrupted->prepareToPlay(48000,128);
+        processor->setCurrentProgram(1);processor->setRateAndBufferSizeDetails(48000,128);processor->prepareToPlay(48000,128);
+        juce::AudioBuffer<float> referenceAudio(2,128);
+        for(int cursor=0;cursor<32768;cursor+=128){
+            for(int channel=0;channel<2;++channel)for(int sample=0;sample<128;++sample){
+                const float value=float(.17*std::sin((cursor+sample)*.071*(channel+1)));
+                referenceAudio.setSample(channel,sample,value);bypassAudio.setSample(channel,sample,value);
+            }
+            uninterrupted->processBlock(referenceAudio,bypassMidi);
+            if(cursor>=4096&&cursor<8192)processor->processBlockBypassed(bypassAudio,bypassMidi);
+            else processor->processBlock(bypassAudio,bypassMidi);
+            require(normalized(7)==0,"Host bypass audio pass changed persistent Bypass");
+            if(cursor>=28672)for(int channel=0;channel<2;++channel)
+                require(std::memcmp(referenceAudio.getReadPointer(channel),bypassAudio.getReadPointer(channel),128*sizeof(float))==0,
+                        "Wet audio did not resume exactly after temporary host bypass settled");
+        }
+        uninterrupted.reset();
+        std::cout << "PASS host temporary bypass preserves Bypass and wet audio resumes exactly\n";
+
+        for(const auto legacyPair:std::array<std::array<float,2>,3>{{{{-5,0}},{{12,12}},{{-12,-12}}}}){
+            processor->setCurrentProgram(0);
+            juce::MemoryBlock oldState;processor->getStateInformation(oldState);
+            auto oldXml=juce::AudioProcessor::getXmlFromBinary(oldState.getData(),int(oldState.getSize()));
+            oldXml->setAttribute("version",1);oldXml->removeAttribute("linkedOffset");
+            oldXml->setAttribute("pitch",double(native.param(1).toNormalised(legacyPair[0])));
+            oldXml->setAttribute("formant",double(native.param(2).toNormalised(legacyPair[1])));
+            oldXml->setAttribute("link",1.0);
+            juce::AudioProcessor::copyXmlToBinary(*oldXml,oldState);
+            processor->setStateInformation(oldState.getData(),int(oldState.getSize()));
+            const float pitch=native.param(1).toPlain(native.param(1).toNormalised(legacyPair[0]));
+            const float offset=native.param(2).toPlain(native.param(2).toNormalised(legacyPair[1]));
+            require(normalized(2)==native.param(2).toNormalised(vox::bound(pitch+offset,-12,12)),"Legacy VST3 visible Formant migration failed");
+            juce::MemoryBlock currentState;processor->getStateInformation(currentState);
+            auto currentXml=juce::AudioProcessor::getXmlFromBinary(currentState.getData(),int(currentState.getSize()));
+            require(currentXml->getIntAttribute("version")==2&&float(currentXml->getDoubleAttribute("linkedOffset"))==offset,"Legacy VST3 linked offset not saved in schema2");
+            const std::array<float,2> before{normalized(1),normalized(2)};
+            processor->setCurrentProgram(2);processor->setStateInformation(currentState.getData(),int(currentState.getSize()));
+            pair(before[0],before[1]);set(3,1);
+            juce::MemoryBlock repeated;processor->getStateInformation(repeated);
+            require(currentState==repeated,"Legacy VST3 recall/repeatedLink changed exact state");
+        }
+        std::cout << "PASS VST3 version1 migration and version2 exact recall including overflow\n";
+#if JUCE_MAC
+        processor->setCurrentProgram(0);
+        auto editor = std::unique_ptr<juce::AudioProcessorEditor>(processor->createEditor());
+        require(editor != nullptr, "Desktop editor missing");
+        for (int child = 0; child < editor->getNumChildComponents(); ++child)
+            if (auto* slider = dynamic_cast<juce::Slider*>(editor->getChildComponent(child)))
+                require(slider->getTextFromValue(slider->getValue()).isNotEmpty(), "Editor numeric value is blank");
+        auto button = [&](const juce::String& label) -> juce::TextButton& {
+            for (int i = 0; i < editor->getNumChildComponents(); ++i)
+                if (auto* candidate = dynamic_cast<juce::TextButton*>(editor->getChildComponent(i)))
+                    if (candidate->getButtonText() == label) return *candidate;
+            throw std::runtime_error("Missing editor button: " + label.toStdString());
+        };
+        // Actual JUCE button actions post to the message queue. A bounded native
+        // run-loop pump is only used in this Mac GUI test, never in audio code.
+        auto pump = [] { for (int pass = 0; pass < 3; ++pass)
+            CFRunLoopRunInMode(kCFRunLoopDefaultMode, .02, false); };
+        button("LINK").triggerClick(); pump();
+        require(button("LINK").getToggleState() && processor->getParameters()[3]->getValue() == 1.0f,
+                "Link click did not set both the light and native control");
+        std::vector<juce::Slider*> visibleSliders;
+        for(int child=0;child<editor->getNumChildComponents();++child)
+            if(auto* slider=dynamic_cast<juce::Slider*>(editor->getChildComponent(child)))visibleSliders.push_back(slider);
+        require(visibleSliders.size()==5,"Expected five desktop sliders");
+        visibleSliders[0]->setValue(6,juce::sendNotificationSync);pump();
+        pair(.75f,.75f);
+        require(visibleSliders[0]->getValue()==6&&visibleSliders[1]->getValue()==6,"Pitch gesture did not move both visible knobs");
+        visibleSliders[1]->setValue(3,juce::sendNotificationSync);pump();
+        pair(.625f,.625f);
+        require(visibleSliders[0]->getValue()==3&&visibleSliders[1]->getValue()==3,"Formant gesture did not move both visible knobs");
+        button("LINK").triggerClick(); pump();
+        require(!button("LINK").getToggleState() && processor->getParameters()[3]->getValue() == 0.0f,
+                "Second Link click did not clear the light and native control");
+        button("BYPASS").triggerClick(); pump();
+        require(button("BYPASS").getToggleState() && processor->getParameters()[7]->getValue() == 1.0f,
+                "Bypass editor binding failed");
+        button("BYPASS").triggerClick(); pump();
+        require(!button("BYPASS").getToggleState() && processor->getParameters()[7]->getValue() == 0.0f,
+                "Bypass second editor binding failed");
+        const std::array<const char*, 3> modes{"TRANSPOSE", "QUANTIZE", "ROBOT"};
+        for (int mode = 0; mode < 3; ++mode) {
+            button(modes[static_cast<size_t>(mode)]).triggerClick(); pump();
+            require(processor->getParameters()[4]->getValue() == mode * .5f, "Mode click did not reach audio control");
+            for (int face = 0; face < 3; ++face)
+                require(button(modes[static_cast<size_t>(face)]).getToggleState() == (face == mode),
+                        "Mode faces do not follow selected mode");
+        }
+        const int program = processor->getCurrentProgram();
+        button(">").triggerClick(); pump();
+        require(processor->getCurrentProgram() == (program + 1) % 7, "Next preset arrow failed");
+        button("<").triggerClick(); pump();
+        require(processor->getCurrentProgram() == program, "Previous preset arrow failed");
+        processor->setCurrentProgram(6); pump();
+        require(button("LINK").getToggleState(), "Factory Link value did not update button face");
+        if (argc > 1) {
+            for (int child = 0; child < editor->getNumChildComponents(); ++child)
+                if (auto* slider = dynamic_cast<juce::Slider*>(editor->getChildComponent(child)))
+                    for (int nested = 0; nested < slider->getNumChildComponents(); ++nested)
+                        if (auto* label = dynamic_cast<juce::Label*>(slider->getChildComponent(nested)))
+                            require(label->getText().isNotEmpty(), "Actual editor numeric Label is blank");
+            const auto path = juce::File::getCurrentWorkingDirectory().getChildFile(argv[1]);
+            require(path.getParentDirectory().createDirectory().wasOk(), "Cannot create snapshot folder");
+            juce::FileOutputStream stream(path);
+            require(stream.openedOk(), "Cannot create snapshot output");
+            require(stream.setPosition(0) && stream.truncate().wasOk(), "Cannot replace snapshot output");
+            const auto image = editor->createComponentSnapshot(editor->getLocalBounds());
+            require(juce::PNGImageFormat().writeImageToStream(image, stream), "Editor PNG write failed");
+        }
+        editor.reset();
+        std::cout << "PASS actual JUCE editor Link/Bypass toggles, selected mode faces and preset arrows\n";
+#else
+        juce::ignoreUnused(argc, argv);
+        std::cout << "SKIP Mac editor interaction/snapshot check on this platform\n";
+#endif
+        return 0;
+    } catch (const std::exception& error) {
+        std::cerr << "FAIL " << error.what() << '\n'; return 1;
+    }
+}

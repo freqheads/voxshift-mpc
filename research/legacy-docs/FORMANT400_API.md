@@ -8,7 +8,7 @@ The production plugin source and installed MPC processor remain unchanged.
 
 The target is isolated formant reference fidelity at 48 kHz/block 128, with Pitch 0,
 Drive 0, Mix 100%, Link off, Transpose, Output 0 dB and bypass off. See
-[`PROTOCOL.md`](../evidence/formant-400/PROTOCOL.md). Metrics are measurements;
+[`PROTOCOL.md`](../../evidence/formant-400/PROTOCOL.md). Metrics are measurements;
 there is no sonic-identity, listening or hardware verdict implied by a score.
 
 ## CLI
@@ -159,8 +159,8 @@ that independently frozen evaluation or a listening/hardware acceptance test.
 
 After all 80 R models and their worker reviews completed, two predeclared
 amendments added a bounded activation/read-advance family and six initial-phase
-controls. See [AMENDMENT_ACTIVATION.md](../evidence/formant-400/AMENDMENT_ACTIVATION.md)
-and [AMENDMENT_INITIAL_PHASE.md](../evidence/formant-400/AMENDMENT_INITIAL_PHASE.md).
+controls. See [AMENDMENT_ACTIVATION.md](../../evidence/formant-400/AMENDMENT_ACTIVATION.md)
+and [AMENDMENT_INITIAL_PHASE.md](../../evidence/formant-400/AMENDMENT_INITIAL_PHASE.md).
 The original R generator and all R recordings remain unchanged; the original
 development driver is preserved as `formant400-development-v1.py` in evidence.
 

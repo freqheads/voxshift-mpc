@@ -1,0 +1,35 @@
+# VoxShift documentation
+
+Choose the guide for what you want to do. VoxShift is a vocal pitch and formant
+effect for MPC standalone and VST3, with an optional MPC desktop build.
+
+## Use VoxShift
+
+| Goal | Guide |
+| --- | --- |
+| Understand the controls and find a starting sound | [User guide](USER_GUIDE.md) |
+| Install, update or remove a plugin | [Installation](INSTALL.md) |
+| Check format support, latency and tested platforms | [Validation](VALIDATION.md) |
+
+## Build and contribute
+
+| Goal | Guide |
+| --- | --- |
+| Build MPC, native test or VST3 binaries | [Build from source](BUILD.md) |
+| Understand the code, state and threading | [Development](DEVELOPMENT.md) |
+| Submit a fix or improvement | [Contributor guide](../CONTRIBUTING.md) |
+| Integrate the engine or use the adapters | [API index](API.md) |
+| Set up shared developer tools | [DSP Lab](DSP_LAB.md) |
+| Understand the shared processing blocks | [Runtime DSP](RUNTIME_DSP.md) |
+| Change the MPC artwork and bindings | [Skin development](../mpc-skin/README.md) |
+
+## SDK reference and research
+
+The bundled SDK references cover the [host contract](host-contract.md),
+[real-time DSP rules](dsp-cookbook.md), [UI design](ui-design.md),
+[UI generator](ui-guide.md) and [Sample Knob FX](knob-fx.md).
+The [research archive](../research/README.md) holds historical studies,
+source-specific results and earlier engineering notes. Use the guides above
+for current behavior and setup.
+
+Return to the [project overview](../README.md).

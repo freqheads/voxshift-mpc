@@ -15,12 +15,12 @@ Thirty declared reference/candidate diagnostic pairs, including four exact
 repeat controls, show that Little AlterBoy retains harmonic phase history after
 125/500 Hz conditioning and 20–160 ms silent gaps even when the later 250 Hz
 input samples are identical. B088 largely converges instead. The independent
-[mechanism audit](../evidence/formant-400/agent086-report.md) checked 2,832
+[mechanism audit](../../evidence/formant-400/agent086-report.md) checked 2,832
 properties and reproduced the harmonic projections.
 
 This supports investigating a persistent frequency-conditioned clock. It does
 not identify the vendor equations, the initial phase, or a unique algorithm.
-The [metadata review](../evidence/formant-400/agent085-report.md) verified all
+The [metadata review](../../evidence/formant-400/agent085-report.md) verified all
 105 installed bundle files unchanged. Only readable metadata and normal licensed
 audio I/O were used; no protected implementation was inspected or modified.
 
@@ -47,7 +47,7 @@ retries. Sixty-six configurations satisfy the development mixed-mean rule;
 12 S configurations improve both B088 component means. Neither condition is
 fresh qualification.
 
-The [combined independent audit](../evidence/formant-400/agent088-combined-audit.md)
+The [combined independent audit](../../evidence/formant-400/agent088-combined-audit.md)
 reconciles every scalar export, source/native freeze and reused-control link.
 Its corrected reader explicitly verifies all 616 retained control-case paths;
 an initial reader treated their additional metadata field as a discrepancy.
@@ -119,9 +119,9 @@ positive and its original-comparator case bounds fail. R067 also fails case
 bounds. No average improvement, diagnostic phase score or listening preparation
 overrides these failures. There is no post-validation replacement or promotion.
 
-The [fresh scalar evidence](../evidence/formant-400/fresh-validation.json) retains
+The [fresh scalar evidence](../../evidence/formant-400/fresh-validation.json) retains
 every raw/fixed absolute component and comparator delta. The
-[independent validation report](../evidence/formant-400/agent096-report.md)
+[independent validation report](../../evidence/formant-400/agent096-report.md)
 records complete calibration, readback and identity verification. Private
 source paths, individual reserved input identities, execution metadata and audio
 remain local. The historical `f300_source_attestation` report key comes from
@@ -174,7 +174,7 @@ retained. These are distinct from the successful one-attempt R/S, phase, fresh
 capture and finalist-validation audio campaigns. The 092 checkpoint's reported
 2048 claim was a prose error: all 32 B088 preflight records actually say 2417.
 
-The [blind preparation report](../evidence/formant-400/agent097-report.md) provides
+The [blind preparation report](../../evidence/formant-400/agent097-report.md) provides
 five local opaque sessions: all three finalists and two labelled calibration
 baselines. Each has the same eight predeclared natural ±3 cases and 32 balanced
 trials. All 480 WAV copies preserve capture bytes; keys, identity maps and seeds
@@ -182,7 +182,7 @@ are private outside the sessions and Git. Startup, delay, level and tail cues
 remain audible. There are zero listener responses and no listening verdict.
 
 Exact plugin-specific acquisition/audit programs are retained as
-[code snapshots](../evidence/formant-400/reproduction/README.md); DSP Lab still
+[code snapshots](../../evidence/formant-400/reproduction/README.md); DSP Lab still
 owns their shared transport, signals, metrics and ABX preparation.
 
 
@@ -198,11 +198,11 @@ copy reproduces the original failure and passes all six guard tests after the
 fixture-only fix; both cross-artifact binding mutations and the named missing-source
 guard remain exercised. All 62 local tests pass again. No captured DSP, comparison
 code, protocol, threshold, reference or measurement changed. See the
-[portability evidence](../evidence/formant-400/ci-portability.json) and
-[independent review](../evidence/formant-400/agent100-ci-portability.md).
+[portability evidence](../../evidence/formant-400/ci-portability.json) and
+[independent review](../../evidence/formant-400/agent100-ci-portability.md).
 
 All 100 requested agent identities are recorded in the
-[registry](../evidence/formant-400/agents.json), with concurrency bounded to the
+[registry](../../evidence/formant-400/agents.json), with concurrency bounded to the
 coordinator plus three workers. Resuming an agent does not add another agent.
 Actual spawn history is coordinator-attested; the independent review verifies
 100 unique registry identities and 80 linked candidate-worker report hashes.
@@ -218,7 +218,7 @@ validator. All reusable build/host/transport/metric/archive/listening mechanisms
 remain in the SDK and DSP Lab; VoxShift owns DSP, controls and experiment policy.
 
 The exact selected source projects are retained under
-[`evidence/formant-400/sources`](../evidence/formant-400/sources). For example,
+[`evidence/formant-400/sources`](../../evidence/formant-400/sources). For example,
 from a configured repository checkout, build S003 without an installer:
 
 ```sh
@@ -235,8 +235,8 @@ audio, private source manifests and blind keys local. Full reproduction of the
 archived experiment requires its exact retained local inputs and installed
 normally licensed reference, rather than substituting a different recording.
 
-Primary scalar records are [R results](../evidence/formant-400/development-results.json),
-[S results](../evidence/formant-400/adaptive-results.json),
-[selection](../evidence/formant-400/agent087-selection.json),
-[complete freeze](../evidence/formant-400/finalists-frozen.json), and the
-[unchanged qualification protocol](../evidence/formant-400/validation-protocol.md).
+Primary scalar records are [R results](../../evidence/formant-400/development-results.json),
+[S results](../../evidence/formant-400/adaptive-results.json),
+[selection](../../evidence/formant-400/agent087-selection.json),
+[complete freeze](../../evidence/formant-400/finalists-frozen.json), and the
+[unchanged qualification protocol](../../evidence/formant-400/validation-protocol.md).

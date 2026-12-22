@@ -1,0 +1,225 @@
+# Validation and rendering tools
+
+These are developer interfaces for checking the actual plugin and its source.
+They do not alter an installed plugin. Set up the pinned environment with the
+[build guide](../BUILD.md) and [DSP Lab guide](../DSP_LAB.md).
+
+## Native plugin rendering
+
+[`comparison/candidate_host.py`](../../comparison/candidate_host.py) owns the
+VoxShift native ABI and physical control mapping. Its `render` function loads
+the native MPC-format library, follows the SDK lifecycle and returns float32
+audio plus a manifest:
+
+```python
+import sys
+from pathlib import Path
+import numpy as np
+
+sys.path.insert(0, str(Path("comparison").resolve()))
+from candidate_host import DEFAULTS, render
+
+# macOS path; use voxshift.so on Linux or voxshift.dll on Windows.
+plugin = Path("plugins/VoxShift/build/native/voxshift.dylib")
+source = np.zeros((48000, 2), dtype=np.float32)
+source[0] = (0.25, -0.25)
+output, manifest = render(
+    plugin, source, 48000, 128,
+    {**DEFAULTS, "Pitch": 7, "Formant": -3},
+)
+assert output.shape == source.shape
+assert np.isfinite(output).all()
+assert manifest["reported_latency_samples"] == 2048
+```
+
+Signature:
+
+```python
+render(plugin, source, rate, block, controls, *, program=0,
+       telemetry=False, control_order=None, observation_callback=None)
+```
+
+`source` must be nonempty finite stereo audio shaped `(frames, 2)`; it is
+converted to float32 without normalization or resampling. `rate` and `block`
+must be positive. Supply all eight controls using the display names from
+`DEFAULTS` and their [physical units](parameters.md). `program` selects a factory
+program before explicit controls are applied. Return audio retains the input
+length; append your intended preroll/tail to the input explicitly. The adapter
+does not align output, fit gain, trim reported latency or infer a silent tail.
+
+The manifest identifies actual settings/readbacks, reported latency and
+provenance. `telemetry=True` records meter publications. Optional
+`control_order` declares the static setter sequence, ending in `read_all`;
+`control_actions` validates it before loading the plugin. For a bulk linked
+snapshot, use `Link=0` first, set Output/Pitch/Formant/Mode/Drive/Mix/Bypass,
+then `Link=requested` and `read_all`. Interactive Pitch/Formant setters can
+legitimately move both linked coordinates, so their order matters. Coupled settings that
+cannot be represented raise `ControlStateUnavailable`, whose `manifest` retains
+the requested/observed state. Invalid input, controls or ABI raise an exception.
+`observation_callback`, when provided, is called at the adapter's suspended
+observation boundary; it is not a real-time audio callback.
+
+The ABI adapter is a low-level in-process interface. For a test that needs crash
+isolation, invoke it through the existing shared process/float32 transport in
+DSP Lab rather than building another plugin-host framework. Validate the actual
+VST3 through DSP Lab's loader or the desktop host checks; do not relabel a native
+render as a VST3 result.
+
+## Exported VST3 host checks
+
+Build the native library and the VST3 bundle, then run:
+
+```sh
+python -m unittest discover -s tests -p test_vst3_host.py -v
+```
+
+This uses `dsp_lab.hosts.load_plugin` to load the exported bundle through the
+actual host backend, and compares it with `candidate_host.render` using the
+actual native library. It covers nine settings across 44.1/48/96 kHz and blocks
+37/128/511, asymmetric synthetic input and chronological silence/tails. Further
+cases verify mono host negotiation against duplicated-input native left output,
+reported/impulse-peak delay, an independent exact fully bypassed
+2,048-frame delay, normalized control readbacks, edited raw-state recall in a
+new host instance, invalid-state handling and Link behavior. Link checks cover
+both directions, a nonzero relative offset, joint upper/lower limits and
+independent editing after unlinking. Enabling Link preserves visible positions;
+the sound changes when a linked gesture moves the controls.
+
+VST3/native output equality is complete float32 byte equality, with no fitted
+gain, delay or polarity. The VST3 parameter bridge retains normalized Float
+values; tests use `plugin.parameters[key].raw_value` to avoid display-text
+quantization. In this host, the audio keys are `output_db`, `pitch_st`,
+`formant_st`, `link`, `mode`, `drive`, `mix` and `bypass`; a separate `program`
+field selects host programs before the eight explicit audio setters. Bulk
+setup on a fresh instance unlinks first, sets both visible Pitch/Formant
+coordinates, then applies the requested Link state last. During processing,
+the interactive test delivers Link OFF through a real processing callback and
+feedback barrier, delivers independent coordinates while OFF, then delivers
+Link ON through a separate barrier. Same-callback OFF/ON values can coalesce;
+use guarded state/program recall rather than assuming an ordered bulk setter
+transaction. Interactive moves set only the primary control and observe its
+coupled counterpart; they do not write that counterpart to manufacture a pass. The stable
+plugin IDs remain those in the [parameter contract](parameters.md).
+
+The edited-state scenario models an active session: it delivers the selected
+factory program through an actual `reset=False` fixture callback and waits for
+exact factory controller feedback before editing. A separate instance restores
+the factory component state to verify those values independently. It then
+delivers all edited controls through another callback before saving, including
+an override from Quantize back to Transpose. Controller display alone is not
+proof that a pending audio-parameter queue has reached the component. Both
+saved-state replay renders use the same public `reset=True` initialization and
+must match across the complete returned float32 arrays, with unchanged controls
+and saved bytes before/after. This is a same-host saved-state replay check,
+separate from the native/export `reset=False` preservation cohort; no gain,
+delay or polarity fitting is applied to either objective.
+
+Every run uses a new ignored `measurements/vst3-host/` report directory with
+source/bundle/native hashes, delivered normalized values and complete output
+hashes. Successful transient audio is removed through DSP Lab's workspace;
+failed output and postcondition diagnostics remain local. One bounded test
+combines edited-state and Link exercises, and opens and automatically closes
+the real editor through Pedalboard's public
+`show_editor(close_event)` lifecycle, with one serialized external writer while
+the main thread services GUI/controller feedback. This qualifies that host
+interaction, not arbitrary concurrent writers or an automatically serviced
+headless controller. A functioning GUI session is required for that case.
+Neither the test
+nor the host compensates latency, normalizes source audio or transfers inputs
+to a device. A missing artifact/dependency produces an explicit skip, not a
+successful host qualification. Passing this host does not establish arbitrary
+DAW, GUI-touch, operating-system or hardware behavior.
+
+## Frozen source preservation
+
+The existing source oracle uses DSP Lab's immutable Git-source comparison API:
+
+```sh
+python tests/runtime_reuse.py --component fft --output build/runtime-fft.json
+python tests/runtime_reuse.py --output build/runtime-audio.json
+python tests/runtime_reuse.py --fp-contract off --output build/runtime-audio-off.json
+```
+
+The default frozen source is `ba4fdae87889c9c8f4021a6e4669252de7ecfc8c`.
+Fetch that commit first in a shallow clone. Options include `--reference`,
+`--compiler`, `--fp-contract {off,on,compiler-default}` and
+`--component {audio,fft}`. A mismatch produces a nonzero exit status. Outputs
+remain unfitted and are compared byte for byte under the same compiler recipe;
+no test audio is retained by this command. Reports include all three production/
+research compile profiles. Do not replace their source or thresholds to repair
+a new result.
+
+This source oracle exercises procedural rates, automation/reset and tails.
+It complements actual-format tests; it does not validate a host's UI event path,
+state notifications, device scheduling or listening acceptance.
+
+## SDK host and functional checks
+
+`BUILD_VOXSHIFT.py` runs the SDK's native host and
+[`verify_audio.py`](../../plugins/VoxShift/scripts/verify_audio.py), which checks
+neutral delay, pitch shifts, formant direction, modes, dry/bypass alignment,
+stereo independence, block-size behavior and finite output. It writes reports
+under `plugins/VoxShift/build/verification/`.
+
+Use `.sdk-tools/host_sim --help` for the built host's native test/render commands.
+The library is `.dylib` on macOS, `.so` on Linux and `.dll` on Windows. State,
+preset and automation behavior should be tested through each actual adapter,
+not inferred from a bare-engine waveform. The [desktop guide](../../desktop/README.md)
+lists VST3-specific build and host checks.
+
+## CPU comparison adapter
+
+[`comparison/cpu20.py`](../../comparison/cpu20.py) composes the SDK Builder/host
+with DSP Lab's raw timers, paired statistics, hashes and report writers:
+
+| Command | Role |
+| --- | --- |
+| `build --name NAME` | Build an immutable baseline source snapshot, with explicit optional engine/wrapper/header overrides |
+| `runner` | Compile the SDK-host-based measurement/export probe |
+| `quality` | Compare complete native raw output and terminal readback across the declared static matrix |
+| `measure` | Run serial local native A/B pairs with explicit workload dimensions |
+
+Use each command's `--help` for required paths and options. A build's name and
+output folders must be fresh; verification rehashes binaries before using them.
+The adapter's baseline is fixed at `a91ca84f73a22747ee849946343e2537c8bb863f`.
+It still uses the selected shared headers, so reproducing an older full runtime
+also requires that runtime's explicit include directory. A current engine
+candidate uses `--engine plugins/VoxShift/src/VoiceEngine.h`.
+
+`quality` fails on unequal complete raw output/state, a failed child or malformed
+output, and preserves partial reports, diagnostics and available failure audio.
+`measure` retains raw balanced pair records without fitting or filtering. Keep
+warmup and timed durations large enough to pass the 2,048-sample latency and
+exercise representative steady-state work. Output export is a separate untimed
+run, not I/O inside a measured callback.
+
+[`comparison/cpu20_mpc.py`](../../comparison/cpu20_mpc.py) is the explicit
+MPC-device adapter. It uses the SDK Remote transport, temporary libraries,
+transferred-binary hashes, exact raw-output smoke checks and serial paired
+measurements. It does not install or restart the MPC app. Choose the device,
+core/rate/block, inputs and run duration deliberately. Its default one-core
+affinity applies to the temporary probe; future multicore tests need an
+appropriate allowed core set.
+
+The current probe repeats two seconds rounded down to whole callbacks. It does
+not create a chronological silent tail. Batch average wall/process-CPU cost,
+worst-case callback deadlines, multi-instance scheduling and whole-app CPU are
+separate quantities. Shared units/order/statistics are documented in the
+[DSP Lab benchmark API](https://github.com/freqheads/dsp-lab/blob/182cac4bebd4c2fe28714a711bcf00e8f22f0a88/docs/api/benchmark.md).
+Historical campaign measurements belong to their own archived source versions.
+
+## UI checks
+
+Generate a concept preview and use DSP Lab's browser checker as described in
+[DSP Lab setup](../DSP_LAB.md#preview-the-mpc-interface). VoxShift supplies its
+local selector/assertion file. For source-asset checks:
+
+```sh
+python -m unittest discover -s mpc-skin/tests -v
+```
+
+A preview confirms its own renderer, geometry and simulated interactions. Check
+actual device controls and actual VST3 editor behavior separately. State what
+was tested, including remaining platform/device limits.
+
+Return to [API guide](../API.md).

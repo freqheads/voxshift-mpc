@@ -1,155 +1,69 @@
-# FreqHeads VoxShift
+# VoxShift
 
-An experimental monophonic vocal transformer for MPC standalone: independent
-pitch/formant shifts, linked shifts, Transpose/Quantize/Robot modes, drive,
-dry/wet blend, output trim and bypass. Seven built-in programs include Deep House.
+**VoxShift by FreqHeads is a vocal transformer for MPC standalone and VST3.**
+Change a vocal's pitch and character independently, build octave doubles, snap a
+line to chromatic notes, or turn a melody into a fixed robotic voice.
 
-## Current MPC skin
+VoxShift brings these tools into one hands-on effect so you can shape a vocal
+while making a track, without leaving your MPC or assembling a chain of effects.
+Pitch, Formant, Drive and Mix stay in reach, with presets for quick starting points.
 
-![VoxShift MPC skin with corrected full-scale Mix ring and selected Quantize face](mpc-skin/previews/voxshift-mix-full-mpc.png)
+![VoxShift MPC interface](mpc-skin/previews/voxshift-mix-full-mpc.png)
 
-This SDK render uses the current skin with Mix at 100% and Quantize selected,
-showing the corrected ring alignment and filled purple mode face. It is not
-a screenshot captured inside MPC. Knob positions and meters follow parameter
-values; the original illustration's pointer poses are decorative.
+*Current MPC interface preview, rendered from the plugin's artwork and bindings.
+The VST3 provides a desktop editor with the same sound controls.*
 
-Version 0.2.0 builds the live MPC skin from this artwork: chrome knobs, moving
-violet/cyan arcs, numeric displays, Link/Bypass lamps, mode buttons, output fader,
-stereo meters with peak hold and working preset arrows. The panel preserves the
-concept's original materials and FreqHeads branding. See the
-[skin implementation and previews](docs/CONCEPT_SKIN.md).
+![VoxShift VST3 desktop editor](docs/images/voxshift-vst3.png)
 
-<details>
-<summary>Original concept artwork</summary>
+*VST3 editor with Linked Tape selected, captured from the actual desktop editor.*
 
-![VoxShift original skin concept with FreqHeads logo](mpc-skin/artwork-input/concept.png)
+## Shape your voice
 
-</details>
+- **Pitch:** transpose up or down an octave.
+- **Formant:** make the voice darker or brighter independently of its melody.
+- **Transpose, Quantize and Robot:** follow the performance, snap to chromatic
+  notes, or hold a fixed target pitch.
+- **Link:** move Pitch and Formant together while retaining their relative offset.
+- **Drive, Mix and Output:** add saturation, blend a double and set the final level.
+- **Seven factory presets:** start clean, go deep, add a high double, or try a
+  tighter or more robotic treatment.
 
-## Signal chain
+Start with a clean, single vocal. The [user guide](docs/USER_GUIDE.md) explains
+what each control does, how Link works, and some useful starting settings.
 
-```mermaid
-flowchart LR
-    I[Stereo input] --> P[Pitch and formant processing]
-    P --> D[Drive and DC reduction]
-    D --> M[Dry/wet Mix]
-    I --> A[Latency-aligned dry signal]
-    A --> M
-    M --> G[Output gain]
-    G --> B[Bypass crossfade]
-    A --> B
-    B --> O[Stereo output and meters]
-```
+## Choose your format
 
-The processor uses an STFT pitch/formant engine. Transpose, Quantize and Robot
-select the pitch behavior; Link makes pitch changes also offset the formant
-control. Dry mixing and bypass use the aligned dry signal, matching the engine's
-reported 2,048-frame latency.
+| Format | Use it in | Get started |
+| --- | --- | --- |
+| MPC standalone | Compatible MPC hardware with External Plugin Support; ARM32 and ARM64 builds | [Install on MPC](docs/INSTALL.md#mpc-standalone) |
+| VST3 | A VST3-compatible desktop DAW; initial builds target macOS | [Install VST3](docs/INSTALL.md#vst3) |
+| MPC desktop | MPC software with External Plugin Support | [MPC desktop setup](docs/INSTALL.md#mpc-desktop) |
 
-The [installed-plugin signal measurements](docs/SIGNAL_BEHAVIOR.md) show actual
-Pitch and Formant behavior, raw spectra, estimator limits and output-level findings
-without requiring a reference-plugin match.
+VoxShift is currently available as a source build. Follow the [build guide](docs/BUILD.md)
+to create the MPC package or VST3 bundle. The two formats share the processing
+engine; the MPC touchscreen skin and desktop editor are format-specific.
 
-The [all-control P100 work](docs/PARAMETER100_RESULTS.md) fixes mode/preset press
-targets, corrects Robot to middle C plus Pitch, and repairs the tracker's 65 Hz
-search boundary. Both the production fixes and a new TD-PSOLA candidate complete
-the full 178-output native development matrix. TD-PSOLA improves several measured
-families but remains experimental; this work has not changed the installed MPC
-plugin. See the [measurement API](docs/PARAMETER100_API.md) for reproduction.
+## Quick start
 
-The [20-agent CPU campaign](docs/CPU_EFFICIENCY20.md) reduces measured MPC
-callback CPU by about 22% for neutral processing and about 4% for shifting in
-the primary 48 kHz/128-frame synthetic workload, with exact output in the
-declared native and ARM checks. Savings vary with input and mode.
+1. Add VoxShift as an insert on a dry vocal track, before reverb or delay.
+2. Choose **Neutral**, leave Output at **0 dB**, and start playback.
+3. Try Pitch at **−12 st** for a low double, or move Formant for a different
+   character without changing the requested pitch.
+4. Lower Mix to blend with the original, then adjust Output to leave headroom.
 
-## Build
+All modes report **2,048 samples of latency**, about **42.7 ms at 48 kHz**.
+This can be noticeable when monitoring a live microphone. Quantize is chromatic;
+there is no key/scale selector or MIDI melody input.
 
-```sh
-python3 -m pip install -r requirements-build.txt
-python3 BUILD_VOXSHIFT.py
-```
+## Guides
 
-This builds ARM32/ARM64 and native targets, validates, runs audio checks, and
-packages a standalone installer. A working Zig download or installed toolchain
-is required. For native host checks only with GCC/Clang:
+- [All documentation](docs/README.md)
+- [User guide: controls, presets and examples](docs/USER_GUIDE.md)
+- [Install, update and troubleshoot](docs/INSTALL.md)
+- [Build from source](docs/BUILD.md)
+- [Develop VoxShift](docs/DEVELOPMENT.md)
+- [Contribute](CONTRIBUTING.md)
+- [API guides](docs/API.md)
+- [Validation and platform status](docs/VALIDATION.md)
 
-```sh
-python3 BUILD_VOXSHIFT.py --native
-```
-
-See [the user guide](plugins/VoxShift/README.md) for controls, latency, CPU limits,
-installation instructions, and reference comparisons. The full build workflow
-is in `.github/workflows/voxshift.yml`.
-
-To build and install into MPC desktop on this computer:
-
-```sh
-.venv/bin/python BUILD_VOXSHIFT.py --desktop
-.venv/bin/python scripts/mpc_local.py install plugins/VoxShift
-```
-
-This installs the local desktop bundle and the same concept-art skin into
-`~/Documents/MPC 3/VST2 Plugins/FreqHeads - VST - VoxShift`.
-MPC desktop **3.10.2 or later** is required for external plugins. Restart MPC
-or choose Tools → Rescan 'External' Plugins after installation. The standalone
-installer ZIP remains separate; locally signed desktop builds are installed
-directly from the build folder.
-
-## Status
-
-The [isolated formant research](docs/FORMANT_STUDY.md) contains the 20-agent
-investigation, optional native prototypes and scalar comparison evidence.
-Neither prototype matches LittleAlterBoy, so the default DSP and the working
-MPC installation retain the released algorithm. Reusable capture validation
-and blind listening preparation live in DSP Lab.
-
-The standalone installer now builds with ARM32 and ARM64 binaries:
-`plugins/VoxShift/dist/voxshift-0.2.0-mpc.zip`. Extract it and follow `INSTALL.txt`.
-The native build passes 20 host checks, 25 audio checks and 16 integration tests.
-MPC hardware performance and compatibility remain untested.
-
-The [DSP Lab harness](docs/DSP_LAB.md) captures the installed Little AlterBoy and
-the actual VoxShift library with identical inputs, checked controls, binary/input
-hashes and explicit timing. Captures show substantial sound differences; VoxShift
-has not been tuned to match Little AlterBoy. MPC insert effects do not receive MIDI.
-The [110-pair baseline](docs/COMPARISON_BASELINE.md) includes two real vocal
-excerpts, multiple sample rates/block sizes and byte-identical repeat checks.
-
-VoxShift source is MIT. Included SDK code is MIT with its attribution preserved;
-preview fonts are SIL OFL. See root `LICENSE`, `SDK_REVISION.txt`, and the plugin's
-`LICENSE`. FreqHeads branding and concept artwork are project assets, not part
-of the SDK; see `BRANDING.md`.
-
-Source recovery and current verification are documented in
-[the recovery record](docs/RECOVERY.md).
-
-
-The isolated-formant research continues in the
-[100-agent study](docs/FORMANT100_RESULTS.md), with
-[experiment API documentation](docs/FORMANT100_API.md). Experimental models are
-opt-in native builds; the released DSP and installed MPC plugin remain unchanged.
-
-The [second 100-agent formant round](docs/FORMANT200_RESULTS.md) evaluates a new
-phase/window/gain grid, with [reproduction and API docs](docs/FORMANT200_API.md).
-The experimental models remain opt-in; the installed plugin is unchanged.
-
-The [third 100-agent round](docs/FORMANT300_RESULTS.md) includes fresh validation,
-[API docs](docs/FORMANT300_API.md), and [Little AlterBoy documentation/binary clues](docs/LITTLE_ALTERBOY_REFERENCES.md).
-Neither finalist passes the case-regression guard; the production DSP and MPC
-installation remain unchanged.
-
-The [fourth 100-agent round](docs/FORMANT400_RESULTS.md) investigates retained
-phase history, tracker behavior and guarded grain activation. Its
-[development API](docs/FORMANT400_API.md) and
-[sealed capture API](docs/FORMANT400_CAPTURE_API.md) document the shared DSP Lab
-workflow and exact native research builds.
-
-The [fifth 100-agent round](docs/FORMANT500_RESULTS.md) tests an actual native
-TD-PSOLA engine with separate analysis/synthesis clocks and source-time progression.
-No finalist passes fresh qualification; strict functional failures and retention
-limits remain explicit. See the [functional and build guide](docs/FORMANT500_FUNCTIONAL_API.md).
-That round's research did not replace the released engine. P100 production
-corrections and its separate native candidates are described above; their source
-and validation status are recorded independently of the historical F500 results.
-
-Developer reference: [shared runtime DSP integration](docs/RUNTIME_DSP.md).
+[Source license](LICENSE) · [Artwork and branding](BRANDING.md)

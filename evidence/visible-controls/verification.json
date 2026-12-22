@@ -1,0 +1,57 @@
+{
+  "schema": "voxshift-visible-controls-verification-v1",
+  "baseline_commit": "8d2e049d7e837487df7c296bf98caa51dd351aa6",
+  "scope": "Visible linked Pitch/Formant controls and native boolean MPC Link/Bypass indicators/touch targets; unchanged production Engine",
+  "source_sha256": {
+    "plugins/VoxShift/src/VoxShift.cpp": "51f939d49be1da88cd4ab1b14636faed3b6f00a8055c761ad8bbf383c0511e2a",
+    "plugins/VoxShift/src/VoiceEngine.h": "fc2cbda6f517125079dc9a9490b13e9fc47dc072088f23519801cf391b4cb7d4",
+    "framework/mpc_plugin.h": "5d23a58bcb2b3b0641747835a7081c7891f8d159b07e78cd6db259fc074933fe",
+    "mpc-skin/scripts/generate_skin.py": "b3676ce566c66b7255a730c71aa73308ba2c0ebbc17b625ea922612cbc7cfcdd"
+  },
+  "package_sha256": "b74ae7e11d8ec201b4f57ea652df09d68d13af9e2efecf47580763af66fa080b",
+  "arm_binary_sha256": {
+    "VST/voxshift-arm32.so": "4ae9124cd2a0fba837cd7d7ed87c6484e60422dfcf56c70ac13379292be5a7a4",
+    "VST/voxshift-arm64.so": "42492c72d8f8f748c8615159108a39a98c4067faf471b5c05867fe0e049d97ae"
+  },
+  "skin_tui_sha256": "a7ff001fc5904a6041ba6ed807fbf6e5bc12781bbbc3c30e8580dd089cff0881",
+  "native_and_skin_suite": {
+    "tests": 41,
+    "passed": 40,
+    "skipped": 1,
+    "skip": "Unavailable historical native binary; existing explicit skip",
+    "checks": [
+      "Bidirectional linked movement",
+      "Joint upper/lower bounds, repeated overshoot and reversal",
+      "Link toggle retains visible positions",
+      "Paired native host notifications",
+      "Edited-state recall and legacy linked-state migration",
+      "Bypass off/on/off exact original-output return and normalized state recall",
+      "Factory programs and native UI mappings",
+      "Unchanged 609 PNG hashes and exact image reuse budgets"
+    ],
+    "bypass_dry_acceptance": "Existing qualified baseline output bytes unchanged; newly added synthetic dry check allows one float32 epsilon absolute for existing crossfade rounding, no relative tolerance; no existing gate changed"
+  },
+  "image_cache": {
+    "png_bytes": 1685683,
+    "unique_decoded_rgba_bytes": 5228392,
+    "png_count": 609
+  },
+  "build": {
+    "native_sdk_checks_passed": 20,
+    "arm32_and_arm64": "built and packaged",
+    "native_signal_checks": "passed at 44.1/48/96 kHz plus mode, formant, stereo, drive, block-size, bypass and silence checks"
+  },
+  "device": {
+    "model": "MPC XL",
+    "verified_files": 617,
+    "mismatches": [],
+    "extra_files": [],
+    "app_after_authorized_restart": "active",
+    "touch_and_visible_coupling_acceptance": "pending user trial; file verification and native tests do not establish physical touch behavior"
+  },
+  "limitations": [
+    "Current historical linked automation gesture semantics changed; saved static settings migrate to preserve sound",
+    "Device CPU and listening are not requalified by this control update",
+    "All controls assume one serialized external writer; no arbitrary concurrent-writer transaction guarantee"
+  ]
+}

@@ -36,7 +36,7 @@ near-optimal range is 1.14 semitones wide. Its estimate and raw spectrum remain
 visible. The original envelope gate does not estimate the 500 Hz input rows;
 their wider harmonic spacing limits envelope resolution.
 
-![Actual installed and experimental VoxShift output spectra with Formant -12/0/+12 and Pitch0](../evidence/signal-behavior/signal-spectra.png)
+![Actual installed and experimental VoxShift output spectra with Formant -12/0/+12 and Pitch0](../../evidence/signal-behavior/signal-spectra.png)
 
 The upper panels show installed output; the lower panels show the previously
 selected experimental T045. At Formant -12 the main envelope features move
@@ -46,8 +46,8 @@ amplitudes projected onto a declared
 125 Hz harmonic grid, not independently detected fundamentals. Dashed lines
 mark expected feature frequencies, not measured peak locations. The figure
 illustrates envelope movement; separate pitch/periodicity analysis supplies
-the frequency evidence. [Full scalar data](../evidence/signal-behavior/spectrum-data.json)
-and [SVG](../evidence/signal-behavior/signal-spectra.svg) accompany it.
+the frequency evidence. [Full scalar data](../../evidence/signal-behavior/spectrum-data.json)
+and [SVG](../../evidence/signal-behavior/signal-spectra.svg) accompany it.
 
 ## Pitch movement with Formant held constant
 
@@ -77,14 +77,14 @@ periodicity confidence 0.999784. Selecting a different harmonic does not by
 itself establish a physical pitch error; the complete spectral/periodicity
 evidence and all alternatives must be considered.
 
-The independent [six-case spectral supplement](../evidence/signal-behavior/agent093-installed-signal-content-supplement.json)
+The independent [six-case spectral supplement](../../evidence/signal-behavior/agent093-installed-signal-content-supplement.json)
 finds the strongest actual partial at 1500 Hz (-28.75 dBFS) in that row, with a
 measurable 500 Hz partial (-42.31 dBFS). Autocorrelation is 0.999784 at the
 96-sample/500 Hz period and 0.855731 at the 32-sample/1500 Hz period. These
 observations support a 500 Hz harmonic family with a dominant third harmonic;
 the first selected estimate alone does not establish a 1502 Hz fundamental.
 They do not supply a perceived-pitch verdict or change the recorded 74/75 flag.
-The [installed interpretation](../evidence/signal-behavior/agent093-installed-signal-interpretation.json)
+The [installed interpretation](../../evidence/signal-behavior/agent093-installed-signal-interpretation.json)
 also preserves the primary envelope estimate as inconclusive: its first
 1501.95 Hz candidate supplied only five harmonics to that descriptor.
 
@@ -93,7 +93,7 @@ confidence/displacement flag passes 19/50. Two confidence-passing combined
 cases also differ from the requested shift by more than one semitone:
 input 250 Hz/Pitch+12 gives -4.97 st at Formant-6 and +7.59 st at Formant+6,
 errors of +1.03/+1.59 st. Every other failed or ambiguous row remains in the
-[installed scalar report](../evidence/signal-behavior/installed-summary.json).
+[installed scalar report](../../evidence/signal-behavior/installed-summary.json).
 These observations limit a claim of complete control independence.
 
 The descriptor itself needs calibration. Feeding its unchanged function exact
@@ -104,7 +104,7 @@ Their near-optimal ranges are too wide under the original fixed criterion.
 Ten additional 500 Hz rows fail its minimum harmonic count. The amplitude floor
 is inactive in every ideal case.
 
-This [pure scalar calibration](../evidence/signal-behavior/DESCRIPTOR_CALIBRATION.md)
+This [pure scalar calibration](../../evidence/signal-behavior/DESCRIPTOR_CALIBRATION.md)
 demonstrates that failed confidence can mean insufficient discrimination by
 the descriptor. It does not turn an observed native flag into a pass or explain
 every native discrepancy. A strongest spectral partial, the underlying
@@ -115,7 +115,7 @@ outcomes remain unchanged.
 
 ## Separate observations of the experimental engines
 
-The [analysis of 225 retained research outputs](../evidence/signal-behavior/agent093-signal-behavior-interpretation.md)
+The [analysis of 225 retained research outputs](../../evidence/signal-behavior/agent093-signal-behavior-interpretation.md)
 finds requested Pitch-only frequency ratios across all 45 such rows, with a
 maximum selected-estimate error of about 0.369 cents. Formant-only cases retain
 their excitation frequency while the densely sampled envelope moves near the
@@ -142,7 +142,7 @@ are 2048 samples. Full-record maximum absolute DC is about 2.18e-6. Equal buffer
 length alone does not establish the duration of its contents or internal
 source-time progression.
 
-A separate [activity measurement](../evidence/signal-behavior/active-spans.json)
+A separate [activity measurement](../../evidence/signal-behavior/active-spans.json)
 checks actual burst duration. Across all 75 installed rows, the three-second
 source produces active spans of 3.01–3.04 seconds at 10 ms resolution, with no
 inactive internal windows. The channelwise RMS threshold is the greater of
@@ -159,7 +159,7 @@ own `ReferenceWet::startup()` adds an input-independent sum of decaying states
 and a bias after frame33, downstream of wet processing. This generated startup
 signal can mask the source onset in a whole-record activity detector. It is a
 research-path artifact, separate from the installed artifact's measured burst
-timing. The [predeclared timing method](../evidence/signal-behavior/timing-plan.md)
+timing. The [predeclared timing method](../../evidence/signal-behavior/timing-plan.md)
 preserves the full observations without a tempo-error conclusion.
 
 Output level can rise: the maximum raw peak is 1.579824, with 4472 samples at or
@@ -177,9 +177,9 @@ normalization, trimming, fitted gain/delay/polarity or discarded warmup was
 used. Measurements used the unchanged V3 runtime; the figure was rendered from
 scalar data in a separate plotting environment.
 
-The [capture summary and adapter API](../evidence/signal-behavior/installed-summary.md)
+The [capture summary and adapter API](../../evidence/signal-behavior/installed-summary.md)
 describe reproducible new-output commands, failure retention and all 75 rows.
-The [design](../evidence/signal-behavior/DESIGN.md) separates the expected
+The [design](../../evidence/signal-behavior/DESIGN.md) separates the expected
 frequency/envelope laws from measurement resolution and processor identity.
 The earlier [F500 record](FORMANT500_RESULTS.md) addresses its own reference
 fidelity and native gates. This new assessment establishes specific stationary

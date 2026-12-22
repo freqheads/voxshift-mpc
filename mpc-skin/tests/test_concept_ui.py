@@ -16,7 +16,7 @@ from candidate_host import Dispatch, EP, DEFAULTS, render
 from run import CANDIDATE
 
 PROGRAMS = [[0,0,0,0,0,0,100,0], [-3,-12,-3,0,0,15,55,0], [-3,12,2,0,0,5,35,0],
-            [0,0,-3,0,0,10,100,0], [-3,0,0,0,1,35,100,0], [-3,0,0,0,2,25,100,0], [-3,-5,0,1,0,10,100,0]]
+            [0,0,-3,0,0,10,100,0], [-3,0,0,0,1,35,100,0], [-3,0,0,0,2,25,100,0], [-3,-5,-5,1,0,10,100,0]]
 RANGES = [(-24,12),(-12,12),(-12,12),(0,1),(0,2),(0,100),(0,100),(0,1)]
 
 
@@ -82,28 +82,33 @@ class ConceptPluginTests(unittest.TestCase):
         targets=[entry for entry in definitions['Concept surface']['componentsData']
                  if ' hit ' in entry['componentData']['name'] or
                  entry['componentData']['name'].startswith(('link from ','bypass from '))]
-        self.assertEqual(len(targets),21)
+        self.assertEqual(len(targets),19)
         with loaded() as (effect,dispatch,events,cache):
             for entry in targets:
                 name=entry['componentData']['name'];data=entry['componentData']['data']
                 self.assertEqual(entry['handle remapping']['map'],[])
-                expected_parameter=(3 if name.startswith('link from ') else
-                                    7 if name.startswith('bypass from ') else
+                expected_parameter=(3 if name=='link hit target' else
+                                    7 if name=='bypass hit target' else
                                     10 if ' preset hit ' in name else 4)
                 self.assertEqual(data['handleName'],f'Parameter {expected_parameter}')
                 parameter=int(data['handleName'].split()[-1])
                 if parameter==10:
                     selected=int(name.split()[-1]);effect.contents.setParameter(effect,10,selected/6)
                 elif parameter in (3,7):
-                    selected=int(name.split()[-1])
-                    self.assertEqual((data['buttonId'],data['numButtonsInGroup']),(1-selected,2))
-                    self.assertEqual(entry['bounds']['additionalInvalidatingHandles'],
-                                     [f'IndexedEnabling/{selected}/2/Parameter {parameter}'])
-                    effect.contents.setParameter(effect,parameter,selected)
-                value=data['buttonId']/(data['numButtonsInGroup']-1)
+                    self.assertEqual((data['buttonId'],data['numButtonsInGroup']),(1,1))
+                    self.assertEqual(entry['bounds'].get('additionalInvalidatingHandles',[]),[])
+                    effect.contents.setParameter(effect,parameter,0)
+                # Native group-size1 is a boolean toggle, not a radio choice.
+                # This applies its first press through the plugin API only;
+                # actual firmware touch dispatch still requires a device.
+                value=1 if parameter in (3,7) else data['buttonId']/(data['numButtonsInGroup']-1)
                 effect.contents.setParameter(effect,parameter,value)
                 with self.subTest(target=name):
                     self.assertAlmostEqual(effect.contents.getParameter(effect,parameter),value,places=6)
+                    if parameter in (3,7):
+                        for state in (0,1,0):
+                            effect.contents.setParameter(effect,parameter,state)
+                            self.assertEqual(effect.contents.getParameter(effect,parameter),state)
                     if parameter==10:
                         self.assertEqual(dispatch(3),data['buttonId'])
                         for index,(physical,(low,high)) in enumerate(zip(PROGRAMS[data['buttonId']],RANGES)):
@@ -142,6 +147,104 @@ class ConceptPluginTests(unittest.TestCase):
             restore(d,base64.b64decode(fixture['chunk_base64']))
             process(effect,np.zeros((256,2),dtype='float32'))
             np.testing.assert_array_equal([effect.contents.getParameter(effect,i) for i in range(8)],fixture['normalized'])
+
+    def test_link_moves_both_visible_controls_and_notifies_the_host(self):
+        # Exercise the real VST2 entry points. Atomic parameter writes alone do
+        # not prove that the MPC receives the sibling knob's new ring value.
+        with loaded() as (effect,d,events,cache):
+            e=effect.contents
+            def write(index,semitones):
+                e.setParameter(effect,index,(semitones+12)/24)
+            def pair():
+                return tuple(e.getParameter(effect,index) for index in (1,2))
+            def expect(pitch,formant):
+                for actual,wanted in zip(pair(),(pitch,formant)):
+                    self.assertAlmostEqual(-12+24*actual,wanted,places=5)
+            def expect_notifications():
+                self.assertEqual([index for index,value in events],[1,2])
+                for index,value in events:
+                    self.assertEqual(value,e.getParameter(effect,index))
+                    self.assertEqual(cache[index],value)
+
+            write(1,4);write(2,-2)
+            before=pair();e.setParameter(effect,3,1)
+            self.assertEqual(pair(),before,'Enabling Link moved the visible controls')
+            events.clear();write(1,7)
+            expect(7,1);expect_notifications()
+            events.clear();write(2,-3)
+            expect(3,-3);expect_notifications()
+
+            # Recall is a bulk operation, not two new linked gestures.
+            saved_pair=pair();saved=chunk(d)
+            write(1,8);expect(8,2)
+            restore(d,saved)
+            process(effect,np.zeros((256,2),dtype='float32'))
+            self.assertEqual(pair(),saved_pair)
+            self.assertEqual(chunk(d),saved)
+
+            before=pair();e.setParameter(effect,3,0)
+            self.assertEqual(pair(),before,'Disabling Link moved the visible controls')
+            formant=pair()[1];write(1,-6)
+            self.assertEqual(pair()[1],formant,'Unlinked Pitch moved Formant')
+            expect(-6,-3)
+
+    def test_link_joint_stops_do_not_creep_and_reverse_from_the_committed_pair(self):
+        with loaded() as (effect,d,events,cache):
+            e=effect.contents
+            def write(index,semitones):
+                e.setParameter(effect,index,(semitones+12)/24)
+            def pair():
+                return tuple(e.getParameter(effect,index) for index in (1,2))
+            def expect(pitch,formant):
+                for actual,wanted in zip(pair(),(pitch,formant)):
+                    self.assertAlmostEqual(-12+24*actual,wanted,places=5)
+            def start(pitch,formant):
+                e.setParameter(effect,3,0);write(1,pitch);write(2,formant)
+                before=pair();e.setParameter(effect,3,1)
+                self.assertEqual(pair(),before)
+
+            start(8,10);write(1,12);expect(10,12)
+            stopped=pair()
+            for _ in range(3):
+                write(1,12)
+                self.assertEqual(pair(),stopped,'Repeated overshoot crept beyond the joint stop')
+            write(1,9);expect(9,11)
+            start(-10,-8);write(2,-12);expect(-12,-10)
+            stopped=pair()
+            for _ in range(3):
+                write(2,-12)
+                self.assertEqual(pair(),stopped,'Repeated negative overshoot changed the pair')
+            write(2,-9);expect(-11,-9)
+
+    def test_bypass_off_on_off_audio_readback_and_saved_state(self):
+        rate=48000;t=np.arange(8192)/rate
+        source=np.column_stack([.2*np.sin(2*np.pi*220*t),.13*np.sin(2*np.pi*330*t)]).astype('float32')
+        controls={**DEFAULTS,'Pitch':12,'Formant':3,'Drive':75,'Output':-6}
+        off,_=render(CANDIDATE,source,rate,128,{**controls,'Bypass':0})
+        on,manifest=render(CANDIDATE,source,rate,128,{**controls,'Bypass':1})
+        off_again,_=render(CANDIDATE,source,rate,128,{**controls,'Bypass':0})
+        np.testing.assert_array_equal(off,off_again)
+        self.assertFalse(np.array_equal(off,on),'Bypass did not change the rendered signal')
+        latency=manifest['reported_latency_samples']
+        self.assertEqual(latency,2048)
+        np.testing.assert_array_equal(on[:latency],0)
+        # The established Float32 crossfade is effect+(dry-effect)*bypass;
+        # even at 1 it can round by an ulp. Check the declared dry alignment
+        # within one Float32 epsilon at unity, without gain/delay fitting.
+        np.testing.assert_allclose(on[latency:],source[:-latency],
+                                   rtol=0,atol=np.finfo(np.float32).eps)
+        with loaded() as (effect,d,events,cache):
+            e=effect.contents
+            for state in (0,1,0):
+                e.setParameter(effect,7,state)
+                self.assertEqual(e.getParameter(effect,7),state)
+                text=C.create_string_buffer(64);d(7,index=7,ptr=C.cast(text,C.c_void_p))
+                self.assertEqual(text.value.decode(),'On' if state else 'Off')
+            e.setParameter(effect,7,1);saved=chunk(d)
+            e.setParameter(effect,7,0);e.setParameter(effect,1,.75)
+            restore(d,saved);process(effect,np.zeros((256,2),dtype='float32'))
+            self.assertEqual(e.getParameter(effect,7),1)
+            self.assertEqual(chunk(d),saved)
 
     def test_stereo_meters_notify_and_decay_without_control_automation(self):
         for rate in (44100,48000,96000):
@@ -288,18 +391,18 @@ class SkinAssetsTests(unittest.TestCase):
             left,top,width,height=layout['buttons'][name]
             points=[(left+1,top+1),(left+width-1,top+height-1),(left+width/2,top+height/2)]
             for selected in range(choices) if parameter in (3,7,10) else [0]:
-                gate=f'IndexedEnabling/{selected}/{choices}/Parameter {parameter}' if parameter in (3,7,10) else None
+                gate=f'IndexedEnabling/{selected}/{choices}/Parameter {parameter}' if parameter==10 else None
                 for point in points:
                     with self.subTest(name=name,selected=selected,point=point):
                         entry=target_at(*point,gate)
                         data=entry['componentData']['data']
                         target=((selected+(-1 if name=='previous' else 1))%7 if parameter==10 else
-                                1-selected if parameter in (3,7) else ['transpose','quantize','robot'].index(name))
+                                1 if parameter in (3,7) else ['transpose','quantize','robot'].index(name))
                         self.assertEqual(entry['componentData']['type'],'Button')
                         self.assertEqual(entry['bounds']['acceptsHWFocus'],'No')
                         self.assertEqual(entry['handle remapping']['map'],[])
                         self.assertEqual(data['handleName'],f'Parameter {parameter}')
-                        self.assertEqual((data['buttonId'],data['numButtonsInGroup']),(target,choices))
+                        self.assertEqual((data['buttonId'],data['numButtonsInGroup']),(target,1 if parameter in (3,7) else choices))
                         self.assertEqual(entry['bounds'].get('additionalInvalidatingHandles',[]),[gate] if gate else [])
                         image=layout['touch_images'][name]
                         self.assertEqual((data['onImage'],data['offImage']),(image,image))

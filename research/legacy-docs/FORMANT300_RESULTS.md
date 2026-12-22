@@ -8,7 +8,7 @@ was not changed. Sonic identity with Little AlterBoy has not been established.
 
 The round used 100 distinct agents, scheduled within four available concurrent
 slots including the coordinator. Resuming an existing agent did not add to the
-count. The [registry](../evidence/formant-300/agents.json) records their roles.
+count. The [registry](../../evidence/formant-300/agents.json) records their roles.
 
 ## Public documentation and binary clues
 
@@ -27,8 +27,8 @@ identify equations, active paths, or exact use of PSOLA/DART. Protected vendor
 implementation was not inspected, decrypted, unpacked or modified.
 
 See [verified references and limitations](LITTLE_ALTERBOY_REFERENCES.md),
-[metadata evidence](../evidence/formant-300/agent086-report.md), and the
-[normal-I/O mechanism study](../evidence/formant-300/agent001-report.md).
+[metadata evidence](../../evidence/formant-300/agent086-report.md), and the
+[normal-I/O mechanism study](../../evidence/formant-300/agent001-report.md).
 The measured fixed-sample phase advance is a descriptive hypothesis confounded
 with phase/group delay, not a discovered vendor read pointer.
 
@@ -66,9 +66,9 @@ failure evidence and three evaluator snapshots remain. It was not rerendered
 or silently omitted. Model construction also fixed unsupported-grain blending
 found in synthetic acquisition tests before the declared D grid was frozen.
 
-[Development summary](../evidence/formant-300/development-results.json),
-[all scalar case deltas](../evidence/formant-300/development-row-deltas.csv), and
-[independent selection audit](../evidence/formant-300/agent088-selection-audit.json)
+[Development summary](../../evidence/formant-300/development-results.json),
+[all scalar case deltas](../../evidence/formant-300/development-row-deltas.csv), and
+[independent selection audit](../../evidence/formant-300/agent088-selection-audit.json)
 contain the full search, including regressions.
 
 ## Fresh validation
@@ -107,7 +107,7 @@ natural shifted cases improve residual error and 23 improve spectral error.
 The average gain does not offset its failing case guard. Original-comparator
 spectral case guards also fail. Full absolute metrics, raw/fixed views,
 direction/input groups, medians, counts and failures are in
-[fresh-validation.json](../evidence/formant-300/fresh-validation.json).
+[fresh-validation.json](../../evidence/formant-300/fresh-validation.json).
 
 ## Functional and listening evidence
 
@@ -129,7 +129,7 @@ selected before finalist access. DSP Lab prepared unchanged full-capture audio;
 all576 opaque copies verified, with private keys outside public sessions.
 No listener responses or listening verdict exist. Audio, private keys, vendor
 binaries and source recordings remain local; only scalar provenance is checked
-in. The [listening report](../evidence/formant-300/agent097-report.json) records
+in. The [listening report](../../evidence/formant-300/agent097-report.json) records
 local page paths. No MPC/hardware acceptance test or installation occurred.
 
 ## Reproduction and checks
@@ -145,7 +145,7 @@ vocal audio. Frozen finalist source snapshots are included under
 All 42 plugin tests passed, including actual native transport/research-model
 checks and 12 F300 tests. Skin tests: 4 passed, 4 skipped (generated assets and
 previous Mac-build fixture unavailable). No skin change was made. See the
-[verification record](../evidence/formant-300/verification.json) and functional
+[verification record](../../evidence/formant-300/verification.json) and functional
 reports 089–094. The next investigation should target acquisition/history and
 case-specific regressions using development data, with new reserved material
 required for any subsequently tuned model.
