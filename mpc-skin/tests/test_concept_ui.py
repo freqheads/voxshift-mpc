@@ -74,7 +74,9 @@ def restore(dispatch,data):
 @unittest.skipUnless(CANDIDATE.exists(),'Build the native plugin first')
 class ConceptPluginTests(unittest.TestCase):
     @unittest.skipUnless((ROOT/'plugins/VoxShift/skins/TUI.json').exists(),'Generate the skin first')
-    def test_skin_press_targets_write_native_modes_and_presets(self):
+    def test_declared_button_values_apply_to_native_modes_and_presets(self):
+        # Apply the serialized target values through the native plugin API.
+        # This does not simulate firmware touch dispatch or hit-testing.
         page=json.loads((ROOT/'plugins/VoxShift/skins/TUI.json').read_text())['pageData']
         definitions={d['key']:d['value'] for d in page['componentDefinitions']['localComponentDefinitions']}
         targets=[entry for entry in definitions['Concept surface']['componentsData']
@@ -83,7 +85,9 @@ class ConceptPluginTests(unittest.TestCase):
         with loaded() as (effect,dispatch,events,cache):
             for entry in targets:
                 name=entry['componentData']['name'];data=entry['componentData']['data']
-                parameter=int(entry['handle remapping']['map'][0]['value'].split()[-1])
+                self.assertEqual(entry['handle remapping']['map'],[])
+                self.assertEqual(data['handleName'],'Parameter 10' if ' preset hit ' in name else 'Parameter 4')
+                parameter=int(data['handleName'].split()[-1])
                 if parameter==10:
                     selected=int(name.split()[-1]);effect.contents.setParameter(effect,10,selected/6)
                 value=data['buttonId']/(data['numButtonsInGroup']-1)
@@ -281,7 +285,8 @@ class SkinAssetsTests(unittest.TestCase):
                         target=(selected+(-1 if name=='previous' else 1))%7 if parameter==10 else ['transpose','quantize','robot'].index(name)
                         self.assertEqual(entry['componentData']['type'],'Button')
                         self.assertEqual(entry['bounds']['acceptsHWFocus'],'No')
-                        self.assertEqual(entry['handle remapping']['map'],[{'key':'Data','value':f'Parameter {parameter}'}])
+                        self.assertEqual(entry['handle remapping']['map'],[])
+                        self.assertEqual(data['handleName'],f'Parameter {parameter}')
                         self.assertEqual((data['buttonId'],data['numButtonsInGroup']),(target,choices))
                         image=layout['touch_images'][name]
                         self.assertEqual((data['onImage'],data['offImage']),(image,image))
@@ -334,6 +339,8 @@ class SkinAssetsTests(unittest.TestCase):
             name=entry['componentData']['name'];direction,_,selected=name.split()
             target=(int(selected)+(-1 if direction=='previous' else 1))%7
             self.assertEqual(entry['componentData']['data']['buttonId'],target)
+            self.assertEqual(entry['componentData']['data']['handleName'],'Parameter 10')
+            self.assertEqual(entry['handle remapping']['map'],[])
             self.assertEqual(entry['bounds']['additionalInvalidatingHandles'],[f'IndexedEnabling/{selected}/7/Parameter 10'])
         for entry in entries:
             if entry['componentData']['name'].startswith('meter-'):

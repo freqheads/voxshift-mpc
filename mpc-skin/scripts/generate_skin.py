@@ -21,6 +21,20 @@ def bound(name, kind, data, box, parameter, focus='Yes', invalidating=None):
                     remap=[('Data', f'Parameter {parameter}')], invalidating=invalidating)
 
 
+def button(name, on_image, off_image, button_id, group_size, box, parameter,
+           focus='Yes', invalidating=None):
+    """Resolve a built-in button directly to its absolute native parameter.
+
+    The empty entry remap avoids relying on inherited Data scope for button
+    input. This compatibility trial does not establish the firmware failure's
+    cause; bounds, gestures, images and conditional visibility stay unchanged.
+    """
+    data = ui.Obj((key, f'Parameter {parameter}' if key == 'handleName' else value)
+                  for key, value in ui.button_data(on_image, off_image, button_id, group_size))
+    return ui.entry(name, 'Button', data, rect(box), focus, 'Hide', 'Always',
+                    invalidating=invalidating)
+
+
 def component(name, children, actions=()):
     return ui.obj(('key', name), ('value', ui.component_definition(list(actions), children, '0')))
 
@@ -98,18 +112,17 @@ def main():
         children.append(image_part(name+' light', light['image'], light['bounds'],
             handle=f'Parameter {parameter}', first=1, last=1, frames=2))
         touch = layout['touch_images'][name]
-        children.append(bound(name, 'Button', ui.button_data(touch, touch, 1, 1), box, parameter, focus='No'))
+        children.append(button(name, touch, touch, 1, 1, box, parameter, focus='No'))
     for step, name in enumerate(('transpose', 'quantize', 'robot')):
         light = layout['button_lights'][name]
         children.append(image_part(name+' light', light['image'], light['bounds'],
             handle='Parameter 4', first=step, last=step, frames=3))
-        children.append(bound(name, 'Button', ui.button_data('hit.png', 'hit.png', step, 3),
-                              layout['buttons'][name], 4))
+        children.append(button(name, 'hit.png', 'hit.png', step, 3, layout['buttons'][name], 4))
         # Keep the whole artwork clickable, including its painted caption.
         # Touch targets do not consume a first press just to take HW focus.
         touch = layout['touch_images'][name]
-        hit_targets.append(bound(name+' hit target', 'Button', ui.button_data(touch, touch, step, 3),
-                                 layout['buttons'][name], 4, focus='No'))
+        hit_targets.append(button(name+' hit target', touch, touch, step, 3,
+                                  layout['buttons'][name], 4, focus='No'))
 
     children.append(bound('Output fader', 'Slider', ui.obj(('version', 4),
                           ('sliderType', 'TrackAndThumb'), ('direction', 'Vertical'),
@@ -137,14 +150,13 @@ def main():
     # for the current preset is visible. No unimplemented firmware command is used.
     for selected in range(7):
         for name, delta in [('previous', -1), ('next', 1)]:
-            data = ui.button_data('hit.png', 'hit.png', (selected+delta)%7, 7)
-            children.append(bound(f'{name} from {selected}', 'Button', data, layout['buttons'][name], 10,
-                                  invalidating=[f'IndexedEnabling/{selected}/7/Parameter 10']))
+            children.append(button(f'{name} from {selected}', 'hit.png', 'hit.png',
+                                   (selected+delta)%7, 7, layout['buttons'][name], 10,
+                                   invalidating=[f'IndexedEnabling/{selected}/7/Parameter 10']))
             touch = layout['touch_images'][name]
-            hit_targets.append(bound(f'{name} preset hit {selected}', 'Button',
-                                     ui.button_data(touch, touch, (selected+delta)%7, 7),
-                                     layout['buttons'][name], 10, focus='No',
-                                     invalidating=[f'IndexedEnabling/{selected}/7/Parameter 10']))
+            hit_targets.append(button(f'{name} preset hit {selected}', touch, touch,
+                                      (selected+delta)%7, 7, layout['buttons'][name], 10, focus='No',
+                                      invalidating=[f'IndexedEnabling/{selected}/7/Parameter 10']))
 
     # Later components receive presses first in the MPC skin renderer.
     children.extend(hit_targets)

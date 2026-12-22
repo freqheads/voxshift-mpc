@@ -156,7 +156,18 @@ declared value directly through the plugin API, but that does not exercise a
 physical MPC touch or the firmware's image hit-testing. Their earlier passes
 did not cover the reported device failure.
 
-The compatibility candidate follows these local factory-schema contracts:
+After installing and reloading `f78751b` on the MPC XL, the user confirmed that
+the knob rings follow the controls. Buttons still did not respond. That result
+accepts the ring correction only; image coverage and local control tests did
+not establish that firmware button presses reached the intended parameters.
+
+The next button compatibility candidate uses absolute `Parameter N` handles
+inside each native Button's own data, without an entry-local `Data` alias.
+Link, Mode, Bypass and Preset target parameters 3, 4, 7 and 10 respectively.
+This removes a binding ambiguity for the next device check; it is not a
+confirmed diagnosis of the firmware failure.
+
+The compatibility candidate retains these local factory-schema contracts:
 
 - All 643 `Regular` image layers use `showWhenDataModelInvalid: "Show"`.
   These model-free images have no own data handle; their
@@ -185,8 +196,8 @@ control routes, source artwork, ring/tick materials, DSP, parameters and saved
 state remain. No PNG compression setting changes. The added touch bitmaps are
 included in the cache totals above and both 10× limits still pass.
 
-These are candidate compatibility rules, not a claim that the actual device
-has accepted the fix. The [compatibility record](../evidence/mpc-skin-compatibility.json)
+Button acceptance still requires actual MPC presses. The
+[compatibility record](../evidence/mpc-skin-compatibility.json)
 tracks local checks and physical acceptance status separately. Historical
 browser, artwork and plugin records retain their acquisition-time results.
 
@@ -326,7 +337,8 @@ The compatibility candidate runs 31 local skin tests: 30 pass and one
 historical-binary comparison skips. This includes 17 artifact checks and 13
 passing actual-native concept checks. The raw TUI checks cover all 643 regular
 images, 719 conditional handles and 19 final native-coverage button entries.
-These verify local contracts; physical MPC acceptance remains **pending**.
+These verify local contracts. The user accepted the ring correction on the
+MPC; physical button acceptance remains **pending** after the failed first trial.
 The UI-only package reuses the verified ARM binaries without a C++ rebuild.
 
 The preceding knob-ring/tick cohort ran 30 local skin tests: 29 passed and one
@@ -352,7 +364,7 @@ publication and reset behavior, post-output gain/bypass, the independent native
 overlay gate and unchanged audio. The
 [compatibility record](../evidence/mpc-skin-compatibility.json) covers the current
 image visibility, explicit handles, native-coverage button targets, cache totals
-and local checks. Physical acceptance remains pending; the MPC-reported failure
+and local checks. Button acceptance remains pending; the MPC-reported failure
 supersedes any inference of firmware compatibility from the earlier previews.
 The preceding [knob-ring/tick record](../evidence/knob-ring-ticks.json) covers the
 Drive repair, protected tick pixels, reference scope, cache totals and visual

@@ -323,6 +323,16 @@ class ImageCacheTests(unittest.TestCase):
             if component['type'] == 'Image' and data.get('imageType') == 'Regular' and 'handleName' not in data:
                 regular_images += 1
                 self.assertEqual(entry['bounds']['showWhenDataModelInvalid'], 'Show', component['name'])
+            if component['type'] == 'Button':
+                # Audit each built-in widget's serialized binding directly;
+                # native_scene's alias resolver must not conceal a Data alias.
+                name = component['name']
+                parameter = (3 if name == 'link' else 7 if name == 'bypass' else
+                             4 if name.split()[0] in ('transpose','quantize','robot') else
+                             10 if name.split()[0] in ('previous','next') else None)
+                self.assertIsNotNone(parameter, 'Unrecognized button route: '+name)
+                self.assertEqual(data['handleName'], f'Parameter {parameter}', name)
+                self.assertEqual(entry['handle remapping']['map'], [], name)
             for handle in entry['bounds'].get('additionalInvalidatingHandles', []):
                 if handle.startswith(('RangedEnabling/', 'IndexedEnabling/')):
                     self.assertNotIn('/Data', handle, 'Wrapped Data depends on unverified firmware remapping')
@@ -957,9 +967,9 @@ class ImageCacheTests(unittest.TestCase):
                         self.assertIn(topmost, targets)
                         self.assertEqual(topmost['componentData']['type'], 'Button')
                         self.assertEqual(topmost['bounds']['acceptsHWFocus'], 'No')
-                        self.assertEqual(topmost['handle remapping']['map'],
-                                         [{'key': 'Data', 'value': f'Parameter {parameter}'}])
+                        self.assertEqual(topmost['handle remapping']['map'], [])
                         data = topmost['componentData']['data']
+                        self.assertEqual(data['handleName'], f'Parameter {parameter}')
                         expected = ((selected + (-1 if name == 'previous' else 1)) % 7 if parameter == 10
                                     else ('transpose', 'quantize', 'robot').index(name))
                         self.assertEqual((data['buttonId'], data['numButtonsInGroup']), (expected, count))

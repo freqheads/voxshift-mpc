@@ -99,6 +99,12 @@ state contracts remain unchanged; the added images still fit both 10× budgets.
 All 19 final button entries have full-target alpha-3 coverage: Link, Bypass,
 three modes and 14 preset-state arrow targets, of which one pair is visible.
 
+After installation and reload of `f78751b`, the user confirmed that the rings
+work on the MPC XL, but buttons still do not respond. The next candidate gives
+every native Button an absolute `Parameter N` handle in its own data, instead
+of an entry-local `Data` remap: Link 3, Mode 4, Bypass 7 and Preset 10. This is a
+binding compatibility trial; actual button presses must still confirm it.
+
 The candidate runs 31 local skin tests: 30 pass and one historical-binary check
 skips. Its 17 artifact checks and 13 actual-native concept checks pass. The
 UI-only package reuses the verified ARM binaries without a C++ rebuild.
@@ -106,8 +112,8 @@ UI-only package reuses the verified ARM binaries without a C++ rebuild.
 The browser has its own controls, and the Pillow renderer has its own data and
 visibility rules. Native plugin tests that apply a target value directly also
 do not exercise firmware hit-testing. The candidate follows local factory-schema
-contracts, but physical-device acceptance remains **pending** reinstallation and
-testing.
+contracts. Rings have user confirmation on the device; button acceptance remains
+**pending** installation and testing of the next candidate.
 
 `python BUILD_VOXSHIFT.py --native` compiles and runs audio checks without
 installation. SDK build, validation and packaging commands live in the root

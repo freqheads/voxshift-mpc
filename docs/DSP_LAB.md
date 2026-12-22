@@ -135,7 +135,12 @@ The candidate's 31 local skin tests have 30 passes and one historical-binary
 skip: 17 artifact checks and 13 passing actual-native concept checks. All 19
 final button entries have full-target alpha-3 image coverage. The UI-only
 package reuses verified ARM binaries; C++ DSP, clip and state code are unchanged.
-Physical acceptance remains **pending** reinstallation and testing.
+After installing and reloading `f78751b`, the user confirmed that knob rings
+work on the MPC XL; buttons still did not respond. The next candidate uses an
+absolute `Parameter N` handle in every Button's data with no entry-local `Data`
+remap (Link 3, Mode 4, Bypass 7, Preset 10). This is a binding compatibility
+trial, not a confirmed firmware diagnosis. Ring behavior has user confirmation;
+button acceptance remains **pending** installation and device interaction.
 
 The meter's original top horizontal tick is labeled `0` and its bars `dBFS`.
 Normal levels use 21 whole cells below native panel row 237; the two cells above
