@@ -1562,7 +1562,9 @@ static int runTest(const std::string& path, const TestOptions& opt)
 
             setPhase("effSetChunk");
             VstIntPtr ok = disp(e, effSetChunk, 0, n, saved.data());
-            r.run("render (after effSetChunk)", 2.0 * opt.block / opt.sr, opt.block, none, !instrument, false, false, nullptr);
+            // SDK state loading publishes parameter values synchronously.
+            // Check that boundary before processing applies deferred resets
+            // or replaces transient telemetry with newly measured values.
             int bad = 0, quant = 0;
             for (int i = 0; i < numParams; ++i)
             {
@@ -1586,6 +1588,10 @@ static int runTest(const std::string& path, const TestOptions& opt)
                 rep.pass("state round-trip: re-saved chunk is byte-identical");
             else
                 rep.warn("state round-trip: re-saved chunk differs from the original (%ld vs %ld bytes) - fine if your state has non-parameter content", (long)n2, (long)n);
+
+            // Still exercise the first processing callbacks after restore,
+            // once both synchronous serialization checks have completed.
+            r.run("render (after effSetChunk)", 2.0 * opt.block / opt.sr, opt.block, none, !instrument, false, false, nullptr);
 
             // Robustness: garbage must not crash or corrupt.
             uint8_t junk[64];
