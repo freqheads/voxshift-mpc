@@ -49,8 +49,8 @@ can need a trusted signature and notarization; use the appropriate release
 package rather than disabling security checks. Building alone does not copy
 anything into your plugin folders.
 
-The VST3 editor has the same sound controls and factory programs as MPC, with
-a desktop layout. Host automation and project state belong to that format;
+The VST3 has the same sound controls and factory programs as MPC.
+Host automation and project state belong to that format;
 MPC project chunks and VST3 saved states are not interchangeable.
 
 ## MPC desktop
@@ -82,10 +82,11 @@ Keep the plugin's original folder and bundle names. Source updates preserve
 native parameter identities, but saved-state interchange between MPC and VST3
 is not supported.
 
-This update makes Link move both visible knobs together. Saved static settings
-migrate to preserve their sound. Older recorded automation made with Link on
-used a different Formant gesture meaning and may need to be re-recorded. Keep
-the previous build available when checking an automated project.
+This update makes Link snap Formant to Pitch and keep both at the same value.
+Older saved linked settings retain their sound until the first changed linked
+knob movement or an explicit Link toggle. Older linked automation used different
+gesture meanings and may need to be re-recorded. Keep the previous build
+available when checking an automated project.
 
 ## Remove
 
@@ -101,7 +102,7 @@ folder. Rescan or restart the host. This does not remove your audio or projects.
 | VST3 does not appear | Confirm a VST3-compatible host, the correct binary architecture, the whole bundle and a host rescan. |
 | A source ZIP will not load | Build the source first; it is not an MPC installer or VST3 bundle. |
 | Knobs work but artwork or buttons look stale | Check that the matching binary and complete `Plugin Skins` folder were updated together, then reload after saving your project. |
-| Link has no audible effect | Enable Link, then move either Pitch or Formant. Both knobs should move by the same amount; switching Link on alone leaves their positions unchanged. At a joint range limit, reverse direction or disable Link to reposition the knobs independently. |
+| Link does not match the knobs | Enabling Link keeps Pitch in place and snaps Formant to it. Moving either knob then sets both to the same value. Disable Link to adjust them independently. Check that the current binary and skin were installed together and reloaded. |
 | Quantize or Robot follows poorly | Use a clean monophonic vocal and put reverb/delay after VoxShift. |
 | Live monitoring feels late | The fixed 2,048-sample latency is part of the processing; see the [user guide](USER_GUIDE.md#latency-and-input-limits). |
 | Output clips | Lower Output, Drive or the input level; VoxShift has no output limiter. |

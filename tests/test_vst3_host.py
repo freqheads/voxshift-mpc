@@ -81,6 +81,14 @@ def normalized_controls(physical):
             for key, (name, lower, upper) in zip(HOST_KEYS, PARAMETERS)}
 
 
+def linked_snapshot(normalized):
+    """Canonical bulk coordinates; enabling Link adopts Pitch for both knobs."""
+    accepted = dict(normalized)
+    if accepted['link'] >= .5:
+        accepted['formant_st'] = accepted['pitch_st']
+    return accepted
+
+
 def native_controls(normalized):
     # The requested normalized Float is exactly representable in a Python
     # double. Decode it without display-text quantization; native render's
@@ -111,6 +119,7 @@ class VST3Host(unittest.TestCase):
             'source_sha256': {name: sha256(ROOT / name) for name in files},
             'acceptance': 'Native/export reset=False cohorts require exact complete interleaved little-endian float32 output bytes without gain/delay/polarity fitting or compensation, finite samples, exact normalized Float readbacks and declared 2048-sample latency. Saved-state replay separately requires exact complete output after the same public reset=True initialization; its actual callback delivery and reset policy are recorded in the state check.',
             'input_policy': 'Locally generated synthetic asymmetric harmonic vocal-like stereo,4096 leading zero frames, half-second body,8192 chronological zero tail; no recordings/resampling/normalization',
+            'link_policy': 'Link ON snaps visible Formant to exact normalized Pitch; a changed linked gesture makes both coordinates equal the primary control through full endpoints; Link OFF retains both positions. Bulk native/export cases use the explicitly recorded accepted equal-coordinate snapshot.',
             'scope': 'Actual exported VST3 hosted on this computer, compared with actual native library; no device, GUI touch, deadline or other-platform claim',
             'checks': [], 'failures': [], 'test_methods': [],
         }
@@ -155,6 +164,7 @@ class VST3Host(unittest.TestCase):
         self.save()
 
     def load(self, normalized, program=0):
+        accepted = linked_snapshot(normalized)
         plugin = load_plugin(BUNDLE)
         self.assertEqual(plugin.name, 'VoxShift')
         parameters = plugin.parameters
@@ -163,16 +173,16 @@ class VST3Host(unittest.TestCase):
         # audio controls and can overwrite them; select it before all setters.
         parameters['program'].raw_value = program / (len(PROGRAMS) - 1)
         self.assertEqual(parameters['program'].string_value, PROGRAMS[program])
-        # Bulk snapshots set independent visible coordinates before enabling
-        # interactive coupling. Otherwise a setter can legitimately move the
-        # counterpart and invalidate an earlier requested coordinate.
+        # Whole snapshots use equal linked coordinates before enabling Link.
+        # The interactive case separately verifies the actual ON snap from an
+        # unequal unlinked pair; bulk setup does not imitate that gesture.
         parameters['link'].raw_value = 0.0
         for key in HOST_KEYS:
             if key != 'link':
-                parameters[key].raw_value = normalized[key]
-        parameters['link'].raw_value = normalized['link']
+                parameters[key].raw_value = accepted[key]
+        parameters['link'].raw_value = accepted['link']
         delivered = {key: float(parameters[key].raw_value) for key in HOST_KEYS}
-        self.assertEqual(delivered, normalized, 'Actual VST3 normalized delivery changed a requested Float')
+        self.assertEqual(delivered, accepted, 'Actual VST3 normalized delivery differs from the exact accepted linked snapshot')
         return plugin, delivered
 
     def host_audio(self, plugin, source, rate, block, *, reset=False):
@@ -184,14 +194,15 @@ class VST3Host(unittest.TestCase):
         return output
 
     def compare_case(self, name, source, rate, block, normalized, program=0):
+        accepted = linked_snapshot(normalized)
         row = {'case': name, 'sample_rate': rate, 'block_size': block,
                'frames': len(source), 'program': program, 'input_sha256': audio_hash(source),
-               'requested_normalized': normalized}
+               'requested_normalized': normalized, 'accepted_normalized': accepted}
         with audio_workspace() as temporary:
             try:
                 plugin, delivered = self.load(normalized, program)
                 actual = self.host_audio(plugin, source, rate, block)
-                expected, native = render_native(NATIVE, source, rate, block, native_controls(normalized),
+                expected, native = render_native(NATIVE, source, rate, block, native_controls(accepted),
                                                  program=program, control_order=CONTROL_ORDER)
                 native_delivered = {key: native['readback'][parameter[0]]['normalized']
                                     for key, parameter in zip(HOST_KEYS, PARAMETERS)}
@@ -364,39 +375,33 @@ class VST3Host(unittest.TestCase):
             self.retain_postcondition_failure('state', error, captured)
             raise
 
-    def test_04_actual_host_link_toggle_and_zero_pitch(self):
+    def test_04_actual_host_link_snap_static_states_and_zero_pitch(self):
         captured = {}
         try:
             source = fixture(48000)
             base = {**DEFAULTS, 'Pitch': 6}
             off = normalized_controls(base)
             on = normalized_controls({**base, 'Link': 1})
-            plugin, delivered = self.load(off)
-            parameters = plugin.parameters
-            parameters['link'].raw_value = 1.0
-            self.assertEqual(float(parameters['link'].raw_value), 1.0)
-            parameters['link'].raw_value = 0.0
-            self.assertEqual({key: float(parameters[key].raw_value) for key in HOST_KEYS}, delivered)
-            toggled = self.host_audio(plugin, source, 48000, 128)
-            captured['toggled'] = toggled
-            first_off = self.compare_case('link-off', source, 48000, 128, off)
+            snapped_off = normalized_controls({**base, 'Formant': 6})
+            first_off = self.compare_case('link-off-before-snap', source, 48000, 128, off)
             captured['first_off'] = first_off
-            link_on = self.compare_case('link-on', source, 48000, 128, on)
+            link_on = self.compare_case('link-on-snapped', source, 48000, 128, on)
             captured['link_on'] = link_on
-            last_off = self.compare_case('link-off-repeat', source, 48000, 128, off)
-            captured['last_off'] = last_off
-            self.assertEqual(raw_bytes(toggled), raw_bytes(first_off), 'Actual Link off/on/off setters did not restore rendering')
-            self.assertEqual(raw_bytes(first_off), raw_bytes(last_off))
-            self.assertEqual(raw_bytes(first_off), raw_bytes(link_on),
-                             'Enabling Link moved otherwise unchanged visible coordinates')
+            after_snap = self.compare_case('link-off-after-snap', source, 48000, 128, snapped_off)
+            captured['after_snap'] = after_snap
+            self.assertEqual(raw_bytes(link_on), raw_bytes(after_snap),
+                             'Equal visible coordinates differ between ordinary linked and unlinked static rendering')
+            self.assertNotEqual(raw_bytes(first_off), raw_bytes(link_on),
+                                'Snapping Formant from 0 to +6 did not change this wet diagnostic output')
             zero_off = self.compare_case('link-zero-pitch-off', source, 48000, 128, normalized_controls(DEFAULTS))
             captured['zero_off'] = zero_off
             zero_on = self.compare_case('link-zero-pitch-on', source, 48000, 128, normalized_controls({**DEFAULTS, 'Link': 1}))
             captured['zero_on'] = zero_on
             self.assertEqual(raw_bytes(zero_off), raw_bytes(zero_on), 'Link changed sound with zero Pitch and Formant')
-            self.report['checks'].append({'case': 'actual-host-link-toggle', 'exact': True,
-                                          'off_on_off_setters_restore_readback_and_output': True,
-                                          'enabling_link_preserves_coordinates_and_fresh_output': True,
+            self.report['checks'].append({'case': 'actual-host-link-static-snap', 'exact': True,
+                                          'linked_snapshot_formant_equals_pitch': True,
+                                          'equal_linked_and_unlinked_coordinates_have_equal_output': True,
+                                          'original_unequal_coordinates_have_different_output': True,
                                           'zero_pitch_link_outputs_equal': True})
             self.save()
         except BaseException as error:
@@ -453,20 +458,34 @@ class VST3Host(unittest.TestCase):
             # of setters is not an ordered multi-parameter transaction.
             parameters['link'].raw_value = 0.0
             expected['link'] = 0.0
-            settle('unlink_before_offset_setup')
+            settle('unlink_keeps_equal_positions')
             parameters['pitch_st'].raw_value = .75
             parameters['formant_st'].raw_value = .875
             expected.update(pitch_st=.75, formant_st=.875)
-            settle('independent_offset_coordinates_delivered')
+            settle('independent_unequal_coordinates_delivered')
             parameters['link'].raw_value = 1.0
-            expected['link'] = 1.0
-            settle('capture_nonzero_offset')
+            expected.update(link=1.0, formant_st=.75)
+            settle('enable_snaps_formant_to_unchanged_pitch')
             parameters['pitch_st'].raw_value = 1.0
-            expected.update(pitch_st=.875, formant_st=1.0)
-            settle('joint_upper_bound')
+            expected.update(pitch_st=1.0, formant_st=1.0)
+            settle('pitch_reaches_full_upper_endpoint')
             parameters['formant_st'].raw_value = 0.0
-            expected.update(pitch_st=0.0, formant_st=.125)
-            settle('joint_lower_bound')
+            expected.update(pitch_st=0.0, formant_st=0.0)
+            settle('formant_reaches_full_lower_endpoint')
+            parameters['formant_st'].raw_value = 1.0
+            expected.update(pitch_st=1.0, formant_st=1.0)
+            settle('formant_reaches_full_upper_endpoint')
+            parameters['pitch_st'].raw_value = 0.0
+            expected.update(pitch_st=0.0, formant_st=0.0)
+            settle('pitch_reaches_full_lower_endpoint')
+            pitch_float = float(np.float32(.713579))
+            parameters['pitch_st'].raw_value = pitch_float
+            expected.update(pitch_st=pitch_float, formant_st=pitch_float)
+            settle('pitch_preserves_exact_non_grid_float_in_both_controls')
+            formant_float = float(np.float32(.2712345))
+            parameters['formant_st'].raw_value = formant_float
+            expected.update(pitch_st=formant_float, formant_st=formant_float)
+            settle('formant_preserves_exact_non_grid_float_in_both_controls')
             parameters['link'].raw_value = 0.0
             expected['link'] = 0.0
             settle('unlink_keeps_positions')
@@ -476,14 +495,107 @@ class VST3Host(unittest.TestCase):
             parameters['formant_st'].raw_value = .375
             expected['formant_st'] = .375
             settle('unlinked_formant_independent')
+            parameters['link'].raw_value = 1.0
+            expected.update(link=1.0, formant_st=.5)
+            settle('relink_snaps_to_current_pitch')
+            parameters['link'].raw_value = 0.0
+            expected['link'] = 0.0
+            settle('final_unlink_keeps_both_positions')
         except BaseException as error:
             self.report['failures'].append({'case': 'visible-link-gestures', 'steps': steps})
             self.retain_postcondition_failure('visible-link-gestures', error, captured)
             raise
         self.report['checks'].append({'case': 'visible-link-gestures', 'exact': True,
                                       'steps': steps,
-                                      'setter_policy': 'One external writer; actual callback and feedback barriers between Link-off, independent pair setup and Link-on. Interactive moves set only the primary control, never its counterpart.'})
+                                      'setter_policy': 'One external writer; actual callback and feedback barriers between Link-off, independent unequal pair setup and Link-on. Enabling Link must leave Pitch unchanged and snap Formant exactly to Pitch. Interactive moves set only the primary control and expect both controls to equal its exact normalized Float through both full endpoints; disabling preserves positions.'})
         self.save()
+
+    def exercise_uneven_link_burst(self, plugin, component_probe):
+        """Serialized primary gestures; inspect accepted component state per callback."""
+        parameters = plugin.parameters
+        source = fixture(48000)
+        block = 128
+        expected = normalized_controls({**DEFAULTS, 'Link': 1})
+        steps, outputs = [], []
+        cursor = 0
+
+        def controller():
+            return {key: float(parameters[key].raw_value) for key in HOST_KEYS}
+
+        def accepted_component():
+            # Public component-state recall into the already-created second
+            # real instance observes accepted state independently of the live
+            # controller cache. No custom state decoder or peer write is used.
+            state = bytes(plugin.raw_state)
+            component_probe.raw_state = state
+            actual = {key: float(component_probe.parameters[key].raw_value) for key in HOST_KEYS}
+            return actual, hashlib.sha256(state).hexdigest()
+
+        try:
+            parameters['link'].raw_value = 1.0
+            outputs.append(self.host_audio(plugin, source[:block], 48000, block))
+            cursor += block
+            baseline, baseline_state_hash = accepted_component()
+            self.assertEqual(baseline, expected, 'Uneven Link burst baseline component state is incorrect')
+            for index in range(96):
+                primary = 'formant_st' if index % 17 == 8 else 'pitch_st'
+                value = float(np.float32(((index * 37 + 11) % 101) / 100))
+                if index == 0:
+                    value = 0.0
+                elif index == 1:
+                    value = 1.0
+                elif index == 95:
+                    value = float(np.float32(.7312345))
+                parameters[primary].raw_value = value
+                immediate = controller()
+                output = self.host_audio(plugin, source[cursor:cursor + block], 48000, block)
+                outputs.append(output)
+                after_callback = controller()
+                expected.update(pitch_st=value, formant_st=value)
+                component, state_hash = accepted_component()
+                row = {'index': index, 'primary': primary, 'requested_normalized': value,
+                       'input_frame_start': cursor, 'frames': block,
+                       'expected_normalized': dict(expected),
+                       'immediate_controller': immediate,
+                       'after_callback_controller': after_callback,
+                       'accepted_component_normalized_via_state_restore': component,
+                       'state_sha256': state_hash, 'output_sha256': audio_hash(output),
+                       'exact_component': component == expected}
+                steps.append(row)
+                self.assertEqual(component, expected,
+                                 'Accepted linked component coordinates diverged during uneven serialized burst: ' + str(index))
+                cursor += block
+            # Drain the same chronological fixture, including its zero tail,
+            # without another gesture or an intermediate feedback wait.
+            outputs.append(self.host_audio(plugin, source[cursor:], 48000, block))
+            started = time.monotonic()
+            actual = controller()
+            while actual != expected and time.monotonic() - started < 1.0:
+                time.sleep(.01)
+                actual = controller()
+            final_component, final_state_hash = accepted_component()
+            self.assertEqual(final_component, expected, 'Linked component state drifted after the burst tail')
+            self.assertEqual(actual, expected, 'Final host controller feedback did not reach the exact burst endpoint')
+            complete_output = np.concatenate(outputs)
+            self.assertEqual(complete_output.shape, source.shape)
+            self.report['checks'].append({'case': 'visible-link-uneven-burst', 'exact': True,
+                'sample_rate': 48000, 'block_size': block, 'frames': len(source),
+                'input_sha256': audio_hash(source), 'output_sha256': audio_hash(complete_output),
+                'baseline_component_normalized': baseline, 'baseline_state_sha256': baseline_state_hash,
+                'primary_writes': {'pitch_st': 90, 'formant_st': 6}, 'steps': steps,
+                'final_controller_normalized': actual, 'final_component_normalized': final_component,
+                'final_state_sha256': final_state_hash,
+                'final_feedback_budget_seconds': 1.0,
+                'final_feedback_elapsed_seconds': time.monotonic() - started,
+                'delivery_policy': 'One serialized external writer, one primary write before each 128-frame callback; no counterpart setter and no intermediate controller-feedback wait. Accepted component state is inspected after every callback through public state restore into the existing second real instance. Only final controller feedback is awaited.',
+                'audio_scope': 'Finite chronological actual-host continuation after the preceding Link gestures, with the complete declared fixture and tail. Output hashes are provenance; this control-delivery stress is separate from native/export static waveform equality and does not claim arbitrary concurrent-writer safety.'})
+            self.save()
+        except BaseException as error:
+            self.report['failures'].append({'case': 'visible-link-uneven-burst', 'steps': steps,
+                                            'error': repr(error)})
+            self.retain_postcondition_failure('visible-link-uneven-burst', error,
+                {'output': np.concatenate(outputs)} if outputs else {})
+            raise
 
     def test_05_actual_host_link_coordinates_and_edited_state_roundtrip(self):
         if current_thread() is not main_thread():
@@ -502,6 +614,7 @@ class VST3Host(unittest.TestCase):
             try:
                 self.exercise_edited_state_roundtrip(plugin, restored)
                 self.exercise_link_gestures(plugin)
+                self.exercise_uneven_link_burst(plugin, restored)
             except BaseException as error:
                 errors.append(error)
             finally:
@@ -566,7 +679,7 @@ class VST3Host(unittest.TestCase):
             self.save()
             raise errors[0]
         for row in self.report['checks']:
-            if row['case'] in ('visible-link-gestures', 'actual-host-state'):
+            if row['case'] in ('visible-link-gestures', 'actual-host-state', 'visible-link-uneven-burst'):
                 row.update(
                     event_loop='Pedalboard show_editor(close_event) public native editor lifecycle',
                     writer_policy='One serialized external parameter/audio writer while the main thread services the GUI; no arbitrary concurrent-writer guarantee')

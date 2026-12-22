@@ -40,23 +40,29 @@ class VoxShift:public mpc::Plugin {
         ~BulkControls(){flag.store(previous,std::memory_order_release);}
     };
     void refreshLinkedControls(){
-        commitLinkedControls(getBool(Link)?get(Formant)-get(Pitch):0);
+        BulkControls scope(bulkControls_);
+        if(getBool(Link))setNormalised(Formant,getNormalised(Pitch));
+        commitLinkedControls(0);
+    }
+    void publishCurrentControls(){
+        // The SDK's display-update callback rebuilds the MPC page. Names,
+        // ranges and choice captions are static here: publish changed values
+        // without requesting a page rebuild from control/audio callbacks.
+        for(int index=Output;index<=Bypass;++index)notifyHostParameterChanged(index);
+        notifyHostParameterChanged(Preset);
     }
     void coupleGesture(int index){
         // Nested native setters below must not interpret their own mirror as
         // another gesture. There is no wait, lock, allocation or retry loop.
         bool expected=false;
         if(!couplingUpdate_.compare_exchange_strong(expected,true,std::memory_order_acquire))return;
-        const float pitch=acceptedPitch_.load(std::memory_order_relaxed);
-        const float formant=acceptedFormant_.load(std::memory_order_relaxed);
         const float requested=getNormalised(index);
-        const float change=requested-(index==Pitch?pitch:formant);
-        const float delta=vox::bound(change,std::max(-pitch,-formant),std::min(1-pitch,1-formant));
-        float nextPitch=pitch+delta,nextFormant=formant+delta;
-        // Preserve the requested normalized Float when no joint stop is hit.
-        if(delta==change){if(index==Pitch)nextPitch=requested;else nextFormant=requested;}
-        setNormalised(Pitch,nextPitch);setNormalised(Formant,nextFormant);
-        commitLinkedControls(linkedOffset_.load(std::memory_order_relaxed));
+        const float previous=index==Pitch?acceptedPitch_.load(std::memory_order_relaxed):acceptedFormant_.load(std::memory_order_relaxed);
+        // Same-value host echoes are not new gestures and must not discard a
+        // static legacy sound. An actual linked move adopts same-value Link.
+        if(requested==previous){couplingUpdate_.store(false,std::memory_order_release);return;}
+        setNormalised(Pitch,requested);setNormalised(Formant,requested);
+        commitLinkedControls(0);
         couplingUpdate_.store(false,std::memory_order_release);
         notifyHostParameterChanged(Pitch);notifyHostParameterChanged(Formant);
     }
@@ -77,8 +83,9 @@ class VoxShift:public mpc::Plugin {
         vox::Controls c;c.gain=std::pow(10.f,get(Output)/20);
         c.pitch=param(Pitch).toPlain(linked.pitch);c.formant=param(Formant).toPlain(linked.formant);
         c.link=linked.linked;
-        // The visible linked Formant already follows Pitch. Pass its fixed
-        // relative offset to the unchanged engine to avoid adding Pitch twice.
+        // Normal Link has equal visible semitone values and zero offset. A
+        // migrated snapshot can retain its legacy offset in semitones until a
+        // linked move or real toggle, preserving its static sound exactly.
         if(c.link)c.formant=linked.offset;
         c.mode=getInt(Mode);c.drive=get(Drive)*0.01f;c.mix=get(Mix)*0.01f;c.bypass=getBool(Bypass);return c;
     }
@@ -121,62 +128,64 @@ public:
             if(getBool(Link))coupleGesture(index);
             else refreshLinkedControls();
         }else if(index==Link){
-            // Enabling or disabling Link leaves the visible positions alone.
-            // Repeated host delivery of the same Link value must not discard
-            // a migrated legacy offset. Only a real toggle starts a new link.
-            if(getBool(Link)!=acceptedLink_.load(std::memory_order_relaxed))refreshLinkedControls();
+            // Enable snaps Formant to Pitch; disable leaves positions intact.
+            // Same-value host echoes preserve a migrated static legacy offset.
+            if(getBool(Link)!=acceptedLink_.load(std::memory_order_relaxed)){
+                refreshLinkedControls();notifyHostParameterChanged(Formant);
+            }
         }
         if(index==Preset&&!syncingPreset_.load(std::memory_order_relaxed)&&!isRestoringState()){
             setProgram(int(std::lround(value)));
-            for(int i=0;i<8;++i)notifyHostParameterChanged(i);
-            requestDisplayUpdate();
         }
     }
     void programChanged(int index)override{
-        if(!bulkControls_.load(std::memory_order_acquire))refreshLinkedControls();
+        const bool bulk=bulkControls_.load(std::memory_order_acquire);
+        if(!bulk)refreshLinkedControls();
         syncingPreset_.store(true,std::memory_order_relaxed);
         set(Preset,float(index));
         syncingPreset_.store(false,std::memory_order_relaxed);
-        notifyHostParameterChanged(Preset);requestDisplayUpdate();
+        // A state restore will publish its edited controls after the bulk load,
+        // rather than briefly exposing this program's factory defaults.
+        if(!bulk)publishCurrentControls();
     }
-    // Bulk adapters must provide visible normalized controls together; they
-    // are not eight independent linked knob gestures. Engine offset is stored
-    // separately so legacy projects outside the visible range retain their sound.
+    // Bulk adapters restore controls together, not as interactive gestures.
+    // All linked snapshots display equal normalized Pitch/Formant. A separate
+    // legacy offset in semitones preserves old static sound until a new move.
     void setVisibleControlState(const std::array<float,8>& values,float engineOffset){
         BulkControls scope(bulkControls_);
         for(int i=0;i<8;++i)setNormalised(i,values[size_t(i)]);
+        if(getBool(Link))setNormalised(Formant,getNormalised(Pitch));
         commitLinkedControls(getBool(Link)?vox::bound(engineOffset,-24,24):0);
     }
     float linkedEngineOffset()const{return getBool(Link)?linkedOffset_.load(std::memory_order_relaxed):0;}
     float linkedFormantTarget()const{return getBool(Link)?get(Pitch)+linkedEngineOffset():get(Formant);}
     void saveExtraState(std::vector<uint8_t>& out)override{
-        out.push_back(2);out.push_back(uint8_t(getInt(Preset)));
+        out.push_back(3);out.push_back(uint8_t(getInt(Preset)));
         const float offset=linkedEngineOffset();uint32_t bits;std::memcpy(&bits,&offset,4);
         for(int i=0;i<4;++i)out.push_back(uint8_t(bits>>(8*i)));
     }
     void loadExtraState(const uint8_t* data,size_t size)override{
         const bool legacyEmpty=size==0;
         const bool legacyV1=size==2&&data&&data[0]==1&&data[1]<7;
-        const bool current=size==6&&data&&data[0]==2&&data[1]<7;
-        if(!legacyEmpty&&!legacyV1&&!current){refreshLinkedControls();return;}
+        const bool withOffset=size==6&&data&&(data[0]==2||data[0]==3)&&data[1]<7;
+        if(!legacyEmpty&&!legacyV1&&!withOffset){refreshLinkedControls();return;}
         std::array<float,8> edited{};for(int i=0;i<8;++i)edited[size_t(i)]=getNormalised(i);
-        const float pitch=get(Pitch),oldFormant=get(Formant);
+        const float oldFormant=get(Formant);
         float offset=0;
-        if(current){
+        if(withOffset){
             uint32_t bits=0;for(int i=0;i<4;++i)bits|=uint32_t(data[2+i])<<(8*i);
             std::memcpy(&offset,&bits,4);
             if(!std::isfinite(offset)||offset< -24||offset>24){refreshLinkedControls();return;}
         }else if(getBool(Link)){
             // Old linked Formant stored an additional offset. Keep that exact
-            // Float for engine behavior, including targets beyond +/-12, while
-            // displaying the nearest supported visible knob position.
+            // Float for engine behavior, including targets beyond +/-12.
+            // The guarded bulk setter makes the visible linked knobs equal.
             offset=oldFormant;
-            edited[Formant]=param(Formant).toNormalised(vox::bound(pitch+oldFormant,-12,12));
         }
         BulkControls scope(bulkControls_);
-        setProgram(current||legacyV1?data[1]:getInt(Preset));
+        setProgram(withOffset||legacyV1?data[1]:getInt(Preset));
         setVisibleControlState(edited,offset);
-        requestDisplayUpdate();
+        publishCurrentControls();
     }
     bool formatValue(int index,float value,std::string& out)override{
         char text[64];

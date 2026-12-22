@@ -15,8 +15,8 @@
 namespace {
 constexpr int audioParameterCount = 8;
 
-// Native control state is authoritative, including coupled sibling movement
-// and accepted joint-stop values. No per-block write-back may overwrite it.
+// Native control state is authoritative, including same-value linked movement.
+// No per-block write-back may overwrite it.
 // Retaining normalized Float transport avoids another plain-value roundtrip.
 class VoxParameter final : public juce::RangedAudioParameter {
 public:
@@ -38,7 +38,7 @@ public:
         if (isDiscrete()) normalized = spec.toNormalised(spec.toPlain(normalized));
         if (normalized == native.getNormalised(nativeIndex)) return;
         native.setNormalised(nativeIndex, normalized);
-        // Coupled siblings and joint-stop corrections are published from the
+        // Coupled siblings and the enable-time Formant snap publish from the
         // message-thread timer. Audio/control delivery performs no host calls.
         notificationsPending.store(true, std::memory_order_release);
     }
@@ -124,7 +124,7 @@ public:
     }
     void getStateInformation(juce::MemoryBlock& destination) override {
         juce::XmlElement state("VOXSHIFT_VST3");
-        state.setAttribute("version", 2);
+        state.setAttribute("version", 3);
         state.setAttribute("program", getCurrentProgram());
         state.setAttribute("linkedOffset", static_cast<double>(dsp.linkedEngineOffset()));
         for (const auto* parameter : parameters)
@@ -136,7 +136,7 @@ public:
         const auto state = getXmlFromBinary(data, size);
         if (state == nullptr || !state->hasTagName("VOXSHIFT_VST3")) return;
         const auto version = state->getStringAttribute("version");
-        if (version != "1" && version != "2") return;
+        if (version != "1" && version != "2" && version != "3") return;
         const int program = state->getIntAttribute("program", -1);
         if (program < 0 || program >= getNumPrograms() || state->getStringAttribute("program") != juce::String(program)) return;
         std::array<float, audioParameterCount> values{};
@@ -151,7 +151,7 @@ public:
             values[i] = static_cast<float>(value);
         }
         float linkedOffset = 0;
-        if (version == "2") {
+        if (version != "1") {
             if (!state->hasAttribute("linkedOffset")) return;
             const auto encoded = state->getStringAttribute("linkedOffset").trim().toStdString();
             char* end = nullptr; errno = 0;
@@ -160,12 +160,11 @@ public:
                 || !std::isfinite(offset) || offset < -24 || offset > 24) return;
             linkedOffset = static_cast<float>(offset);
         } else if (values[3] >= .5f) {
-            // Version 1 saved Formant as an additive engine offset. Preserve
-            // that exact Float while migrating the visible knob position.
-            const float pitch = parameters[1]->spec.toPlain(values[1]);
+            // Version 1 stored an additive engine offset in semitones. Preserve
+            // its exact Float for static sound; bulk restore equalises the knobs.
             linkedOffset = parameters[2]->spec.toPlain(values[2]);
-            values[2] = parameters[2]->spec.toNormalised(juce::jlimit(-12.0f,12.0f,pitch+linkedOffset));
         }
+        if (version == "3" && values[3] >= .5f && values[1] != values[2]) return;
         // Validate the entire schema before touching any control. Engine history
         // is reset on the next audio callback, never from the host/UI writer.
         dsp.setProgram(program);
@@ -180,13 +179,14 @@ public:
     VoxParameter& parameter(size_t index) const { return *parameters[index]; }
     float meter(int channel) const { return dsp.get(8 + channel); }
     float linkedFormantTarget() const { return dsp.linkedFormantTarget(); }
+    float linkedEngineOffset() const { return dsp.linkedEngineOffset(); }
 private:
     void timerCallback() override {
         const bool controlsChanged = notificationsPending.exchange(false, std::memory_order_acq_rel);
         const bool programChanged = programNotificationPending.exchange(false, std::memory_order_acq_rel);
         if (!controlsChanged && !programChanged) return;
-        // Publish every actual value: a rejected gesture at a joint stop may
-        // leave audio unchanged while the host briefly displayed its request.
+        // Publish actual values, including the other knob after a linked move
+        // or enable-time snap, so every host/editor displays the accepted pair.
         if (controlsChanged)
             for (const auto* parameter : parameters)
                 const_cast<VoxParameter*>(parameter)->sendValueChangedMessageToListeners(parameter->getValue());
@@ -270,6 +270,11 @@ public:
             addAndMakeVisible(knobs[i]);
             attachments[i] = std::make_unique<juce::SliderParameterAttachment>(processor.parameter(rotaryParameters[i]), knobs[i], nullptr);
         }
+        // JUCE invokes onValueChange after its parameter-attachment listeners.
+        // Refresh the accepted pair within this gesture, before the UI returns
+        // to its event loop; peer display must not wait for the host timer.
+        knobs[0].onValueChange = [this] { refreshLinkedKnobs(); };
+        knobs[1].onValueChange = [this] { refreshLinkedKnobs(); };
         output.setSliderStyle(juce::Slider::LinearVertical);
         output.setTextBoxStyle(juce::Slider::TextBoxBelow, false, 80, 26);
         addAndMakeVisible(output);
@@ -279,6 +284,7 @@ public:
         addAndMakeVisible(link); addAndMakeVisible(bypass);
         linkAttachment = std::make_unique<juce::ButtonParameterAttachment>(processor.parameter(3), link, nullptr);
         bypassAttachment = std::make_unique<juce::ButtonParameterAttachment>(processor.parameter(7), bypass, nullptr);
+        link.onClick = [this] { refreshLinkedKnobs(); };
         const std::array<const char*, 3> modeNames{"TRANSPOSE", "QUANTIZE", "ROBOT"};
         for (size_t i = 0; i < modes.size(); ++i) {
             modes[i].setButtonText(modeNames[i]); addAndMakeVisible(modes[i]);
@@ -318,7 +324,8 @@ public:
         if (processor.parameter(3).getValue() >= .5f) {
             const float target = processor.linkedFormantTarget();
             g.setColour(juce::Colour(0xffc4f7ff));
-            g.drawText("LINKED FORMANT TARGET  " + juce::String(target, 2) + " st",
+            const juce::String label=processor.linkedEngineOffset()!=0 ? "LEGACY FORMANT TARGET  " : "LINKED FORMANT TARGET  ";
+            g.drawText(label + juce::String(target, 2) + " st",
                        535, 463, 410, 22, juce::Justification::centredRight);
         }
         for (int channel = 0; channel < 2; ++channel) {
@@ -341,6 +348,14 @@ public:
         previous.setBounds(bounds(535, 65, 38, 34)); presets.setBounds(bounds(580, 65, 285, 34)); next.setBounds(bounds(872, 65, 38, 34));
     }
 private:
+    void refreshLinkedKnobs() {
+        if (refreshingLinkedKnobs || processor.parameter(3).getValue() < .5f) return;
+        const juce::ScopedValueSetter<bool> guard(refreshingLinkedKnobs, true);
+        for (size_t i = 0; i < 2; ++i) {
+            const auto& parameter = processor.parameter(i + 1);
+            knobs[i].setValue(parameter.convertFrom0to1(parameter.getValue()), juce::dontSendNotification);
+        }
+    }
     void selectProgram(int direction) { processor.setCurrentProgram((processor.getCurrentProgram() + direction + processor.getNumPrograms()) % processor.getNumPrograms()); updateChoices(); }
     void updateChoices() {
         const int mode = static_cast<int>(processor.parameter(4).spec.toPlain(processor.parameter(4).getValue()));
@@ -349,6 +364,7 @@ private:
     }
     void timerCallback() override { updateChoices(); repaint(); }
     VoxShiftProcessor& processor;
+    bool refreshingLinkedKnobs = false;
     VoxLookAndFeel look;
     std::array<juce::Slider, 4> knobs;
     juce::Slider output;

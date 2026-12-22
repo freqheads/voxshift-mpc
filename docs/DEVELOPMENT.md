@@ -67,10 +67,11 @@ structure can still affect floating-point optimization. See
 Preserve the native `FzhR` identity, all 11 MPC parameter IDs/order, seven factory
 programs and accepted state envelopes. VST3 has its own format identity and
 state container, with the same eight sonic control IDs and host programs.
-Do not repurpose an existing ID to mean a different control. Link couples
-visible Pitch/Formant gestures in both directions with a joint range limit;
-the canonical adapter retains the engine offset and migrates legacy linked
-states. Keep program/state bulk restore separate from interactive setters. See
+Do not repurpose an existing ID to mean a different control. Link snaps Formant
+to Pitch on enable and mirrors either changed gesture into the exact same
+normalized value on both controls, including both range endpoints. The canonical
+adapter preserves legacy static-state sound separately until a changed linked
+gesture or actual Link-off transition. Keep program/state bulk restore separate from interactive setters. See
 [parameters and state](api/parameters.md).
 
 State recall restores controls and initializes DSP history; it does not resume

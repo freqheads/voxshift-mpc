@@ -28,13 +28,13 @@ Pitch. Robot targets MIDI note 60 plus Pitch. The low-level `Controls::link`
 field adds Pitch to the supplied Formant offset; it does not add the automatic
 pitch correction produced by a mode.
 
-The interactive plugin Link control additionally couples the two visible knobs.
-The canonical adapter resolves those visible coordinates to the engine's stored
-Formant offset before constructing `Controls`. Visible Pitch/Formant controls
-span −12…+12; their difference can therefore span −24…+24. Legacy state
-migration can retain an offset whose effective linked shift exceeds the visible
-Formant range. Do not pass the visible linked
-Formant coordinate as that offset and add Pitch a second time. See
+The interactive plugin Link control snaps Formant to Pitch and keeps both
+visible values equal. The canonical adapter normally supplies zero Formant
+offset while linked, so the unchanged engine applies Pitch once. Imported
+legacy states can retain an offset for static sound, including targets outside
+the visible range, until the first changed linked gesture or real Link-off
+transition. Do not pass the visible linked Formant coordinate as the engine
+offset and add Pitch a second time. See
 [linked parameter semantics](parameters.md#linked-pitch-and-formant).
 
 ## Lifecycle

@@ -53,7 +53,9 @@ provenance. `telemetry=True` records meter publications. Optional
 `control_actions` validates it before loading the plugin. For a bulk linked
 snapshot, use `Link=0` first, set Output/Pitch/Formant/Mode/Drive/Mix/Bypass,
 then `Link=requested` and `read_all`. Interactive Pitch/Formant setters can
-legitimately move both linked coordinates, so their order matters. Coupled settings that
+legitimately move both linked coordinates, so their order matters. Request equal
+Pitch/Formant values for a linked snapshot: enabling Link snaps Formant to Pitch,
+and the strict native adapter rejects a requested/observed mismatch. Settings that
 cannot be represented raise `ControlStateUnavailable`, whose `manifest` retains
 the requested/observed state. Invalid input, controls or ABI raise an exception.
 `observation_callback`, when provided, is called at the adapter's suspended
@@ -81,9 +83,18 @@ cases verify mono host negotiation against duplicated-input native left output,
 reported/impulse-peak delay, an independent exact fully bypassed
 2,048-frame delay, normalized control readbacks, edited raw-state recall in a
 new host instance, invalid-state handling and Link behavior. Link checks cover
-both directions, a nonzero relative offset, joint upper/lower limits and
-independent editing after unlinking. Enabling Link preserves visible positions;
-the sound changes when a linked gesture moves the controls.
+the enable-time snap from an unequal pair, exact matching values in both
+directions, both full-range endpoints, non-grid normalized Floats and independent
+editing after unlinking. Link keeps Pitch unchanged when enabled and sets
+Formant to Pitch.
+
+The uneven-rate interaction case sends many Pitch gestures interspersed with
+slower Formant gestures, without waiting for intermediate controller feedback.
+Each real callback's component state must contain the exact latest accepted
+value in both coordinates. Immediate controller caches are recorded separately;
+only the final controller feedback is allowed to settle. Compiled editor checks
+additionally verify that both local sliders update within the same gesture,
+before the next timer refresh.
 
 VST3/native output equality is complete float32 byte equality, with no fitted
 gain, delay or polarity. The VST3 parameter bridge retains normalized Float
@@ -92,7 +103,9 @@ quantization. In this host, the audio keys are `output_db`, `pitch_st`,
 `formant_st`, `link`, `mode`, `drive`, `mix` and `bypass`; a separate `program`
 field selects host programs before the eight explicit audio setters. Bulk
 setup on a fresh instance unlinks first, sets both visible Pitch/Formant
-coordinates, then applies the requested Link state last. During processing,
+coordinates, then applies the requested Link state last. Linked requests are
+recorded separately from their accepted snapshot, where Formant equals Pitch.
+The native comparison uses that same accepted state. During processing,
 the interactive test delivers Link OFF through a real processing callback and
 feedback barrier, delivers independent coordinates while OFF, then delivers
 Link ON through a separate barrier. Same-callback OFF/ON values can coalesce;

@@ -21,7 +21,7 @@ output level when comparing a processed sound with Bypass.
 | --- | --- | --- |
 | Pitch | −12 to +12 semitones | Moves the requested pitch down or up. In Quantize and Robot, it offsets that mode's target. |
 | Formant | −12 to +12 semitones | Moves the vocal's spectral character independently of Pitch. Negative is darker; positive is brighter. Its ratio is 0.5× at −12, 1× at 0 and 2× at +12. |
-| Link | Off / On | Moves Pitch and Formant together by the same semitone change, preserving their relative offset. |
+| Link | Off / On | Snaps Formant to Pitch, then keeps both at the same value when either knob moves. |
 | Mode | Transpose / Quantize / Robot | Chooses how the target pitch follows the performance. |
 | Drive | 0–100% | Adds asymmetric saturation and harmonic edge. |
 | Mix | 0–100% | Blends the processed voice with an internally aligned dry signal. |
@@ -47,23 +47,24 @@ follows the MIDI note number above regardless of a DAW's octave labels.
 
 ### Link
 
-Turn Link on to couple the two visible knobs. Switching Link on leaves their
-current positions unchanged. Moving either Pitch or Formant then moves the other
-by the same number of semitones, keeping the difference between them.
+Turn Link on to match Formant to Pitch. Pitch stays in place; Formant snaps to
+the same value. Moving either knob then sets both to that value across the full
+−12 to +12 semitone range. Turning Link off leaves both positions in place and
+lets you edit them independently.
 
-For example, start at Pitch −5 st and Formant +2 st, then enable Link. Moving
-Pitch to −7 st moves Formant to 0 st. Moving Formant to +4 st then moves Pitch
-to −3 st. The pair stops together when either control reaches −12 or +12;
-disable Link to reposition the knobs independently.
+For example, start at Pitch −5 st and Formant +2 st, then enable Link. Both now
+read −5 st. Move Formant to +4 st and Pitch also becomes +4 st. Move Pitch to
+−12 st and Formant follows to −12 st.
 
 Linked movement changes the formant target once. It does not apply an extra
 copy of the Pitch shift, and automatic Quantize/Robot correction does not move
 the manual controls. Preset and project recall restore the saved pair rather
 than treating each restored value as a new knob gesture.
 
-When updating an older project, saved static linked settings retain their sound.
-Previously recorded automation with Link on may need to be re-recorded for the
-new linked movement. See [update and rollback](INSTALL.md#update-or-roll-back).
+Older linked project settings retain their saved sound when loaded, with both
+knobs showing Pitch. The first changed linked knob movement, or turning Link
+off and on, starts the new matching-value behavior. Previously recorded linked
+automation may need to be re-recorded. See [update and rollback](INSTALL.md#update-or-roll-back).
 
 ## Presets
 

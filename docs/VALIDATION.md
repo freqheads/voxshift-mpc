@@ -60,18 +60,24 @@ build and ABI checks; those checks alone establish no ARM32 CPU measurement.
 
 ## Platform and format scope
 
-MPC device feedback covers the skin's knob rings, presets and mode selection
-on MPC XL. A recent hardware trial confirmed that the native boolean Link lamp
-toggles. The combined visible Pitch/Formant coupling and native boolean Bypass
-update passes 40 native/skin tests with one existing historical-binary skip.
-The package is installed with all 617 files verified and the app reloaded.
-The user confirmed that the combined Link/Bypass update works on MPC XL after
-being asked to check Bypass toggling and linked movement in both directions.
-This feedback is separate from the automated native checks. Native
-host tests additionally exercise parameters, programs, saved-state round trips,
-in-place processing, block-size changes and finite output. A preview image or
-a successful native render does not verify firmware touch behavior on every
-MPC model.
+Hardware qualification currently covers MPC XL. Earlier trials confirmed the
+buttons and bidirectional linked movement, then prompted the current change to
+snap Formant to Pitch and keep both values equal. The same-value update is
+tested separately from that earlier hardware acceptance.
+
+A later live MPC trial reported frozen meters and no audible processing after
+idle. The exact installed ARM64 library responds correctly in a separate SDK
+host on the same MPC: presets change the signal, octave controls move a 220 Hz
+tone to 110/440 Hz, Bypass restores dry output, and meters rise and decay. That
+isolated test does not establish recovery of the affected live MPC instance.
+The current native adapter removes redundant UI page rebuild requests from
+program/state handling and publishes completed control values directly. A
+fresh hardware idle/resume trial of this update is pending.
+
+Native checks additionally exercise rapid uneven control delivery, programs,
+legacy/current state recall, in-place processing, silence/resume, block/rate
+changes and finite output. A preview or successful offline render does not
+verify firmware touch, routing or liveness on every MPC model.
 
 The macOS Apple Silicon VST3 builds and passes 200 exact adapter/native audio
 cohorts over five sample rates, four block sizes and mono/stereo buses. These
@@ -98,6 +104,8 @@ establish compatibility with every VST3 host or operating system.
 ## Evidence for contributors
 
 - [Visible controls and MPC installation verification](../evidence/visible-controls/verification.json)
+- [Native control, state and skin test results](../evidence/visible-controls/native-and-skin.json)
+- [Isolated installed ARM functional check](../evidence/visible-controls/installed-arm-functional.json)
 - [VST3 host, adapter and regression verification](../evidence/vst3/verification.json)
 - [Actual exported VST3 scalar results](../evidence/vst3/actual-host.json)
 - [Current CPU integration record](../evidence/cpu20/verification.json)

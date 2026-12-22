@@ -40,40 +40,42 @@ static void dispatchTimers() {
     juce::Timer::callPendingTimersSynchronously();
 }
 
-static std::vector<uint8_t> legacyChunk(const VoxShift& schema,float pitch,float formant,bool withPreset){
+static std::vector<uint8_t> legacyChunk(const VoxShift& schema,float pitch,float formant,int extraVersion,float offset=0){
     std::vector<uint8_t> chunk{'M','P','C','P'};
     auto u32=[&](uint32_t value){for(int i=0;i<4;++i)chunk.push_back(uint8_t(value>>(8*i)));};
     auto f32=[&](float value){uint32_t bits;std::memcpy(&bits,&value,4);u32(bits);};
     const std::array<float,11> values{0,pitch,formant,1,0,0,100,0,0,0,6};
-    u32(2);u32(withPreset?11:8);
-    for(int i=0;i<(withPreset?11:8);++i){
+    u32(2);u32(extraVersion?11:8);
+    for(int i=0;i<(extraVersion?11:8);++i){
         const auto& parameter=schema.param(i);
         const float normalized=parameter.toNormalised(values[static_cast<size_t>(i)]);
         chunk.push_back(uint8_t(parameter.id.size()));chunk.insert(chunk.end(),parameter.id.begin(),parameter.id.end());
         f32(parameter.toPlain(normalized));f32(normalized);
     }
-    u32(withPreset?2:0);if(withPreset){chunk.push_back(1);chunk.push_back(6);}
+    u32(extraVersion>=2?6:extraVersion?2:0);
+    if(extraVersion){chunk.push_back(uint8_t(extraVersion));chunk.push_back(6);if(extraVersion>=2)f32(offset);}
     return chunk;
 }
 static void checkLegacyState(){
-    for(bool withPreset:{false,true})for(const auto pair:std::array<std::array<float,2>,5>{{{{-5,0}},{{6,3}},{{12,12}},{{-12,-12}},{{12,-12}}}}){
+    for(int extraVersion:{0,1,2})for(const auto pair:std::array<std::array<float,2>,5>{{{{-5,0}},{{6,3}},{{12,12}},{{-12,-12}},{{12,-12}}}}){
         VoxShift loaded;loaded.setProgram(3);
-        const auto chunk=legacyChunk(loaded,pair[0],pair[1],withPreset);
-        require(loaded.internalLoadState(chunk.data(),chunk.size()),"Legacy MPC state rejected");
         const float pitch=loaded.param(1).toPlain(loaded.param(1).toNormalised(pair[0]));
         const float oldFormant=loaded.param(2).toPlain(loaded.param(2).toNormalised(pair[1]));
-        const float expectedVisible=loaded.param(2).toNormalised(vox::bound(pitch+oldFormant,-12,12));
-        require(loaded.getNormalised(2)==expectedVisible,"Legacy visible Formant migration differs");
+        const float oldVisible=extraVersion==2?vox::bound(pitch+oldFormant,-12,12):oldFormant;
+        const auto chunk=legacyChunk(loaded,pitch,oldVisible,extraVersion,oldFormant);
+        require(loaded.internalLoadState(chunk.data(),chunk.size()),"Legacy MPC state rejected");
+        require(loaded.getNormalised(2)==loaded.getNormalised(1),"Legacy linked knobs are not equal");
         require(loaded.linkedEngineOffset()==oldFormant,"Legacy exact engine offset lost");
-        require(loaded.currentProgram()==(withPreset?6:3),"Legacy preset metadata changed");
+        require(loaded.currentProgram()==(extraVersion?6:3),"Legacy preset metadata changed");
         loaded.setNormalised(3,1);
+        loaded.setNormalised(1,loaded.getNormalised(1));loaded.setNormalised(2,loaded.getNormalised(2));
         require(loaded.linkedEngineOffset()==oldFormant,"Repeated Link-on delivery discarded legacy overflow");
         const std::vector<uint8_t> saved=loaded.internalSaveState();
         VoxShift restored;require(restored.internalLoadState(saved.data(),saved.size()),"Current MPC state rejected");
         require(restored.getNormalised(1)==loaded.getNormalised(1)&&restored.getNormalised(2)==loaded.getNormalised(2)
             &&restored.linkedEngineOffset()==oldFormant,"Current native state lost migrated target");
         std::vector<uint8_t> extra;restored.saveExtraState(extra);
-        require(extra.size()==6&&extra[0]==2,"Native extra-state schema version wrong");
+        require(extra.size()==6&&extra[0]==3,"Native extra-state schema version wrong");
         vox::Controls expected;
         expected.pitch=pitch;expected.formant=oldFormant;expected.link=true;
         expected.gain=std::pow(10.f,loaded.get(0)/20);
@@ -88,13 +90,20 @@ static void checkLegacyState(){
             for(int i=0;i<128;++i){float l,r;original.tick(sourceLeft[size_t(i)],sourceRight[size_t(i)],l,r,expected);
                 require(std::memcmp(&l,&left[size_t(i)],4)==0&&std::memcmp(&r,&right[size_t(i)],4)==0,"Legacy migrated audio differs from original additive-engine controls");}
         }
-        if(pair[0]==12&&pair[1]==12){
-            restored.setNormalised(1,.875f);
-            require(restored.getNormalised(2)==.875f&&restored.linkedEngineOffset()==12
-                &&restored.linkedFormantTarget()==21,"Legacy overflow jumped during linked gesture");
-            restored.setNormalised(3,0);
-            require(restored.linkedEngineOffset()==0&&restored.get(2)==9,"Explicit unlink did not leave visible Formant independent");
-        }
+        restored.setNormalised(1,.875f);
+        require(restored.getNormalised(1)==.875f&&restored.getNormalised(2)==.875f
+            &&restored.linkedEngineOffset()==0&&restored.linkedFormantTarget()==9,
+            "First linked Pitch move did not adopt equal-value Link and clear legacy offset");
+        restored.setNormalised(2,.125f);
+        require(restored.getNormalised(1)==.125f&&restored.getNormalised(2)==.125f,
+                "Linked Formant move did not adopt equal-value Link");
+        VoxShift toggled;require(toggled.internalLoadState(saved.data(),saved.size()),"Saved legacy state rejected");
+        const float before=toggled.getNormalised(1);toggled.setNormalised(3,0);
+        require(toggled.linkedEngineOffset()==0&&toggled.getNormalised(1)==before&&toggled.getNormalised(2)==before,
+                "Explicit unlink changed positions or retained legacy offset");
+        toggled.setNormalised(2,.312345f);toggled.setNormalised(3,1);
+        require(toggled.getNormalised(1)==before&&toggled.getNormalised(2)==before&&toggled.linkedEngineOffset()==0,
+                "Relink did not snap Formant to Pitch");
     }
 }
 
@@ -117,7 +126,7 @@ int main(int argc, char** argv) {
                 require(processor->getParameters()[i]->getValue() == native.getNormalised(i), "Factory values differ");
         }
         checkLegacyState();
-        std::cout << "PASS legacy 8-control/no-extra and v1/v2 native states, overflow targets and exact legacy audio\n";
+        std::cout << "PASS 15 legacy no-extra/v1/v2 native states: equal visible knobs, exact static sound, v3 recall and first-move adoption\n";
         processor->setCurrentProgram(4);
         processor->getParameters()[0]->setValueNotifyingHost(.2712345f);
         processor->getParameters()[2]->setValueNotifyingHost(.713579f);
@@ -230,12 +239,63 @@ int main(int argc, char** argv) {
         processor->setCurrentProgram(0);set(3,1);pair(.5f,.5f);
         set(1,.75f);pair(.75f,.75f);
         set(2,.625f);pair(.625f,.625f);
-        set(3,0);set(1,.75f);set(2,.875f);set(3,1);pair(.75f,.875f);
-        set(1,1);pair(.875f,1);
-        set(2,0);pair(0,.125f);
-        set(3,0);set(1,.5f);pair(.5f,.125f);
+        set(3,0);set(1,.75f);set(2,.875f);set(3,1);pair(.75f,.75f);
+        set(1,1);pair(1,1);
+        set(2,0);pair(0,0);
+        set(1,.2712345f);pair(.2712345f,.2712345f);
+        set(2,.713579f);pair(.713579f,.713579f);
+        set(3,0);pair(.713579f,.713579f);set(1,.5f);pair(.5f,.713579f);
         set(2,.375f);pair(.5f,.375f);
-        std::cout << "PASS visible bidirectional Link, unchanged enable/disable and joint bounds\n";
+        std::cout << "PASS Link enable snap, exact bidirectional equality, full bounds and unchanged disable\n";
+
+        {
+            VoxShift rapidNative;
+            rapidNative.setProgram(0);rapidNative.setNormalised(3,1);
+            processor->setCurrentProgram(0);set(3,1);
+            rapidNative.prepare(48000,511);
+            processor->setRateAndBufferSizeDetails(48000,511);processor->prepareToPlay(48000,511);
+            juce::AudioBuffer<float> audio(2,511);juce::MidiBuffer midi;
+            std::array<std::array<float,511>,2> reference{};
+            uint32_t sequence=0x2ac39d71u;
+            auto nextValue=[&] {
+                sequence^=sequence<<13;sequence^=sequence>>17;sequence^=sequence<<5;
+                return float(sequence&0x00ffffffu)/16777215.0f;
+            };
+            int gestures=0,callbacks=0,cursor=0;
+            auto gesture=[&](int primary,float requested) {
+                rapidNative.setNormalised(primary,requested);set(primary,requested);
+                require(rapidNative.getNormalised(1)==requested&&rapidNative.getNormalised(2)==requested,
+                        "Rapid native Link gesture drifted from its absolute request");
+                pair(requested,requested);
+                require(rapidNative.linkedEngineOffset()==0,"Rapid linked gesture retained an engine offset");
+                ++gestures;
+            };
+            // Both controls take a turn producing fast events, interleaved with
+            // a slower opposing control. No timer is dispatched between them.
+            for(int fast:{1,2})for(int event=0;event<4096;++event){
+                gesture(fast,event%257==0?0.f:event%263==0?1.f:nextValue());
+                if(event%19==0)gesture(3-fast,event%38==0?1.f:nextValue());
+                const int frames=std::array<int,4>{1,37,128,511}[size_t(callbacks++%4)];
+                audio.setSize(2,frames,false,false,true);
+                for(int channel=0;channel<2;++channel)for(int sample=0;sample<frames;++sample){
+                    const float value=float(.13*std::sin((cursor+sample)*.071*(channel+1)));
+                    reference[size_t(channel)][size_t(sample)]=value;audio.setSample(channel,sample,value);
+                }
+                const float* input[]{reference[0].data(),reference[1].data()};
+                float* output[]{reference[0].data(),reference[1].data()};
+                mpc::ProcessContext context;context.inputs=input;context.outputs=output;
+                context.numInputs=2;context.numOutputs=2;context.numFrames=frames;context.sampleRate=48000;
+                {mpc::ScopedDenormalsOff noDenormals;rapidNative.process(context);}
+                processor->processBlock(audio,midi);
+                for(int channel=0;channel<2;++channel)
+                    require(std::memcmp(audio.getReadPointer(channel),reference[size_t(channel)].data(),size_t(frames)*sizeof(float))==0,
+                            "Rapid linked automation audio differs from canonical native processing");
+                pair(rapidNative.getNormalised(1),rapidNative.getNormalised(1));
+                cursor+=frames;
+            }
+            std::cout << "PASS " << gestures << " uneven-rate linked gestures with exact pair/readback and " << callbacks
+                      << " exact audio callbacks at 1/37/128/511 frames, without timer dispatch\n";
+        }
 
         auto linkedAudio = [&](bool linked,bool dark=false) {
             processor->setCurrentProgram(0);
@@ -292,29 +352,62 @@ int main(int argc, char** argv) {
         uninterrupted.reset();
         std::cout << "PASS host temporary bypass preserves Bypass and wet audio resumes exactly\n";
 
-        for(const auto legacyPair:std::array<std::array<float,2>,3>{{{{-5,0}},{{12,12}},{{-12,-12}}}}){
+        for(int oldVersion:{1,2})for(const auto legacyPair:std::array<std::array<float,2>,5>{{{{-5,0}},{{6,3}},{{12,12}},{{-12,-12}},{{12,-12}}}}){
             processor->setCurrentProgram(0);
             juce::MemoryBlock oldState;processor->getStateInformation(oldState);
             auto oldXml=juce::AudioProcessor::getXmlFromBinary(oldState.getData(),int(oldState.getSize()));
-            oldXml->setAttribute("version",1);oldXml->removeAttribute("linkedOffset");
+            oldXml->setAttribute("version",oldVersion);
+            const float pitch=native.param(1).toPlain(native.param(1).toNormalised(legacyPair[0]));
+            const float offset=native.param(2).toPlain(native.param(2).toNormalised(legacyPair[1]));
+            if(oldVersion==1)oldXml->removeAttribute("linkedOffset");
+            else oldXml->setAttribute("linkedOffset",double(offset));
             oldXml->setAttribute("pitch",double(native.param(1).toNormalised(legacyPair[0])));
-            oldXml->setAttribute("formant",double(native.param(2).toNormalised(legacyPair[1])));
+            const float oldVisible=oldVersion==1?offset:vox::bound(pitch+offset,-12,12);
+            oldXml->setAttribute("formant",double(native.param(2).toNormalised(oldVisible)));
             oldXml->setAttribute("link",1.0);
             juce::AudioProcessor::copyXmlToBinary(*oldXml,oldState);
             processor->setStateInformation(oldState.getData(),int(oldState.getSize()));
-            const float pitch=native.param(1).toPlain(native.param(1).toNormalised(legacyPair[0]));
-            const float offset=native.param(2).toPlain(native.param(2).toNormalised(legacyPair[1]));
-            require(normalized(2)==native.param(2).toNormalised(vox::bound(pitch+offset,-12,12)),"Legacy VST3 visible Formant migration failed");
+            pair(native.param(1).toNormalised(legacyPair[0]),native.param(1).toNormalised(legacyPair[0]));
+            vox::Controls expected;expected.pitch=pitch;expected.formant=offset;expected.link=true;
+            expected.gain=std::pow(10.f,native.param(0).toPlain(normalized(0))/20);
+            vox::Engine original;original.prepare(48000);original.reset(expected);
+            processor->setRateAndBufferSizeDetails(48000,128);processor->prepareToPlay(48000,128);
+            juce::AudioBuffer<float> audio(2,128);juce::MidiBuffer midi;
+            for(int cursor=0;cursor<8192;cursor+=128){
+                std::array<float,128> left{},right{};
+                for(int sample=0;sample<128;++sample){
+                    left[size_t(sample)]=float(.17*std::sin((cursor+sample)*.071));
+                    right[size_t(sample)]=float(.11*std::cos((cursor+sample)*.133));
+                    audio.setSample(0,sample,left[size_t(sample)]);audio.setSample(1,sample,right[size_t(sample)]);
+                }
+                mpc::ScopedDenormalsOff noDenormals;processor->processBlock(audio,midi);
+                for(int sample=0;sample<128;++sample){float l,r;original.tick(left[size_t(sample)],right[size_t(sample)],l,r,expected);
+                    require(std::memcmp(&l,audio.getReadPointer(0)+sample,4)==0&&std::memcmp(&r,audio.getReadPointer(1)+sample,4)==0,
+                            "Legacy VST3 static audio differs from original additive-engine controls");}
+            }
             juce::MemoryBlock currentState;processor->getStateInformation(currentState);
             auto currentXml=juce::AudioProcessor::getXmlFromBinary(currentState.getData(),int(currentState.getSize()));
-            require(currentXml->getIntAttribute("version")==2&&float(currentXml->getDoubleAttribute("linkedOffset"))==offset,"Legacy VST3 linked offset not saved in schema2");
+            require(currentXml->getIntAttribute("version")==3&&float(currentXml->getDoubleAttribute("linkedOffset"))==offset,"Legacy VST3 linked offset not saved in schema3");
             const std::array<float,2> before{normalized(1),normalized(2)};
             processor->setCurrentProgram(2);processor->setStateInformation(currentState.getData(),int(currentState.getSize()));
-            pair(before[0],before[1]);set(3,1);
+            pair(before[0],before[1]);set(3,1);set(1,before[0]);set(2,before[1]);
             juce::MemoryBlock repeated;processor->getStateInformation(repeated);
-            require(currentState==repeated,"Legacy VST3 recall/repeatedLink changed exact state");
+            require(currentState==repeated,"Legacy VST3 recall or same-value host echoes changed exact state");
+            set(1,.875f);pair(.875f,.875f);processor->getStateInformation(repeated);
+            auto adopted=juce::AudioProcessor::getXmlFromBinary(repeated.getData(),int(repeated.getSize()));
+            require(adopted->getDoubleAttribute("linkedOffset")==0,"Linked Pitch gesture retained legacy VST3 offset");
+            processor->setStateInformation(currentState.getData(),int(currentState.getSize()));
+            set(2,.125f);pair(.125f,.125f);processor->getStateInformation(repeated);
+            adopted=juce::AudioProcessor::getXmlFromBinary(repeated.getData(),int(repeated.getSize()));
+            require(adopted->getDoubleAttribute("linkedOffset")==0,"Linked Formant gesture retained legacy VST3 offset");
+            auto unequal=juce::AudioProcessor::getXmlFromBinary(repeated.getData(),int(repeated.getSize()));
+            unequal->setAttribute("formant",.75);juce::MemoryBlock invalidLinked;
+            juce::AudioProcessor::copyXmlToBinary(*unequal,invalidLinked);
+            processor->setStateInformation(invalidLinked.getData(),int(invalidLinked.getSize()));
+            juce::MemoryBlock afterInvalid;processor->getStateInformation(afterInvalid);
+            require(afterInvalid==repeated,"Unequal linked schema3 state was partially accepted");
         }
-        std::cout << "PASS VST3 version1 migration and version2 exact recall including overflow\n";
+        std::cout << "PASS 10 legacy VST3 v1/v2 static audio cohorts, equal knobs, v3 recall, first-move adoption and unequal-v3 rejection\n";
 #if JUCE_MAC
         processor->setCurrentProgram(0);
         auto editor = std::unique_ptr<juce::AudioProcessorEditor>(processor->createEditor());
@@ -334,19 +427,43 @@ int main(int argc, char** argv) {
             for (int pass = 0; pass < 3; ++pass) CFRunLoopRunInMode(kCFRunLoopDefaultMode, .02, false);
             juce::Timer::callPendingTimersSynchronously();
         };
-        button("LINK").triggerClick(); pump();
+        processor->getParameters()[1]->setValueNotifyingHost(.75f);
+        processor->getParameters()[2]->setValueNotifyingHost(.375f);pump();
+        button("LINK").setToggleState(true,juce::sendNotificationSync);
         require(button("LINK").getToggleState() && processor->getParameters()[3]->getValue() == 1.0f,
                 "Link click did not set both the light and native control");
+        pair(.75f,.75f);
         std::vector<juce::Slider*> visibleSliders;
         for(int child=0;child<editor->getNumChildComponents();++child)
             if(auto* slider=dynamic_cast<juce::Slider*>(editor->getChildComponent(child)))visibleSliders.push_back(slider);
         require(visibleSliders.size()==5,"Expected five desktop sliders");
-        visibleSliders[0]->setValue(6,juce::sendNotificationSync);pump();
-        pair(.75f,.75f);
-        require(visibleSliders[0]->getValue()==6&&visibleSliders[1]->getValue()==6,"Pitch gesture did not move both visible knobs");
-        visibleSliders[1]->setValue(3,juce::sendNotificationSync);pump();
+        require(visibleSliders[0]->getValue()==6&&visibleSliders[1]->getValue()==6,"Link enable did not visibly snap Formant to Pitch");
+        visibleSliders[0]->setValue(12,juce::sendNotificationSync);
+        pair(1,1);
+        require(visibleSliders[0]->getValue()==12&&visibleSliders[1]->getValue()==12,"Pitch gesture did not move both visible knobs to maximum");
+        visibleSliders[1]->setValue(3,juce::sendNotificationSync);
         pair(.625f,.625f);
         require(visibleSliders[0]->getValue()==3&&visibleSliders[1]->getValue()==3,"Formant gesture did not move both visible knobs");
+        {
+            int gestures=0;
+            auto move=[&](int primary,double requested) {
+                visibleSliders[size_t(primary)]->setValue(requested,juce::sendNotificationSync);
+                require(normalized(1)==normalized(2),"Rapid editor gesture left unequal canonical controls");
+                auto* parameter=dynamic_cast<juce::RangedAudioParameter*>(processor->getParameters()[1]);
+                require(parameter!=nullptr,"Missing ranged Pitch parameter");
+                const double accepted=parameter->convertFrom0to1(normalized(1));
+                require(visibleSliders[0]->getValue()==accepted&&visibleSliders[1]->getValue()==accepted,
+                        "Linked editor peer lagged until a timer/event-loop refresh");
+                ++gestures;
+            };
+            // These are real component/attachment callbacks. Assert immediately
+            // after every event, without pumping timers or the native run loop.
+            for(int fast:{0,1})for(int event=0;event<2048;++event){
+                move(fast,event%127==0?-12:event%131==0?12:-11.912345+std::fmod(event*7.7312345,23.82469));
+                if(event%23==0)move(1-fast,11.712345-std::fmod(event*3.7197531,23.42469));
+            }
+            std::cout << "PASS " << gestures << " rapid uneven editor slider gestures refresh both peers before timer dispatch\n";
+        }
         button("LINK").triggerClick(); pump();
         require(!button("LINK").getToggleState() && processor->getParameters()[3]->getValue() == 0.0f,
                 "Second Link click did not clear the light and native control");

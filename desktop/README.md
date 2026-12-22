@@ -1,28 +1,26 @@
 # VoxShift VST3
 
-The desktop VST3 provides the same pitch, formant, Link, mode, Drive, Mix, Output
-and Bypass behavior as the MPC plugin, with seven factory programs, a resizable
-desktop editor and stereo output meters. Insert it on a mono or stereo vocal
-track in a VST3 host. Mono input uses the same shared stereo engine and returns
-the left output. MIDI control is not supported.
+Use VoxShift in a VST3 host for low vocal doubles, bright octave layers,
+chromatic hard-tune effects and robotic hooks. Shift Pitch and Formant
+independently, add saturation with Drive, and blend the result with the original.
+The VST3 uses the same processing and seven factory programs as MPC. It supports
+mono or stereo vocal tracks; MIDI control is not supported.
 
 The eight automation IDs are `output`, `pitch`, `formant`, `link`, `mode`,
-`drive`, `mix` and `bypass`. The editor offers Transpose, Quantize and Robot,
-Link and Bypass buttons, preset navigation and a linked-formant target readout.
-Enabling Link leaves both knob positions unchanged. With Link on, moving either
-Pitch or Formant moves the other by the same semitone amount, preserving their
-relative offset. They stop together when either reaches its limit. Disabling
-Link leaves both positions unchanged and restores independent movement.
+`drive`, `mix` and `bypass`. Enabling Link keeps Pitch in place and snaps Formant
+to it. Moving either linked knob sets both to the same value across −12…+12
+semitones. Turning Link off leaves both positions unchanged.
 
 Latency is 2,048 samples in every mode, including dry Mix and Bypass. Hosts can
-compensate this when playing existing tracks; it can be noticeable during live
-monitoring. Save edited controls in the DAW project or a host preset. Desktop
-state and MPC project chunks are separate formats. New desktop state uses
-version 2. Earlier desktop and MPC saved settings are migrated so their linked
-sound is retained, including legacy targets outside the visible knob range.
-Those legacy offsets persist through linked movements and clear when you
-explicitly turn Link off. Historical linked automation curves can require
-re-recording because the visible control interaction has changed.
+compensate this during playback; it can be noticeable during live monitoring.
+Save edited controls in the DAW project or a host preset. Desktop state and MPC
+project chunks are separate formats. Current desktop state is version 3.
+
+Older linked states retain their saved static sound, with both knobs displaying
+Pitch. The first changed linked knob gesture or real Link-off transition clears
+the compatibility offset. Identical host echoes preserve it. A nonzero imported
+offset is identified by the **Legacy Formant Target** readout. Historical linked
+automation can require re-recording because the control interaction has changed.
 
 ## Build
 
@@ -81,7 +79,7 @@ The adapter test checks all factory programs and IDs, edited-state recall,
 malformed-state rejection, exact audio against the canonical wrapper over five
 rates, four block sizes and mono/stereo buses, nonfinite-input handling,
 silence tails and latency. It also checks bidirectional visible Link movement,
-joint limits, legacy state migration/overflow, absence of double formant shifting,
+equal endpoint values, legacy state migration/overflow, absence of double formant shifting,
 actual desktop button actions and temporary host bypass without a latched control. It exercises the compiled
 adapter directly. Loading the actual VST3 bundle in a host is a separate format
 check; see [validation](../docs/VALIDATION.md).

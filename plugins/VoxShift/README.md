@@ -1,10 +1,10 @@
 # VoxShift by FreqHeads
 
-VoxShift is a vocal transformer: transpose a line, change its formant character,
-create octave doubles, snap to chromatic notes, or make a fixed robotic voice.
-Pitch and Formant work independently; Link couples their effective shifts.
-Drive adds saturation, Mix blends with the aligned original and Output sets the
-final level. Seven presets provide starting points.
+VoxShift turns a single vocal into low doubles, bright octave layers, hard-tuned
+phrases and robotic hooks. Shift Pitch and Formant independently to change the
+melody or the voice's character, or link them for matching shifts. Drive adds
+warmth and grit; Mix blends the transformed voice with the original for doubles
+and harmonies. Seven presets provide starting points.
 
 ## Install this MPC package
 
@@ -24,10 +24,9 @@ Use a clean single vocal before reverb/delay. Start with Pitch and Formant at
 0 st, Mix at 100% and Output at 0 dB. Move Formant for a different character, or
 choose Deep House for a low double. Reduce Mix to blend the processed voice.
 
-With Link enabled, moving Pitch or Formant moves both knobs by the same
-semitone change. Their relative offset stays the same, and the pair stops when
-either reaches its range limit. Switching Link on leaves their positions
-unchanged. Disable Link to move either control independently. Quantize is
+Enabling Link keeps Pitch in place and snaps Formant to the same value. Moving
+either knob then sets both to that value, from −12 to +12 semitones. Disable
+Link to move either control independently. Quantize is
 chromatic. Robot targets MIDI note 60 plus Pitch. There is no key selector or
 MIDI melody input.
 

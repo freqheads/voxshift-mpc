@@ -31,35 +31,33 @@ when the displayed values appear unchanged.
 
 ## Linked Pitch and Formant
 
-Link couples the visible Pitch and Formant controls in both directions. Enabling
-it leaves their positions unchanged and captures their relative offset. Moving
-either knob moves both by the same semitone delta. The accepted delta is jointly
-limited so neither visible control exceeds −12…+12 semitones; the relationship
-is preserved at the boundary. Disabling Link leaves both positions in place and
-returns them to independent editing.
+Enabling Link keeps Pitch unchanged and snaps Formant to the exact same
+normalized Float. A changed Pitch or Formant gesture then writes the same
+accepted value to both controls across the full −12…+12 semitone range. Turning
+Link off leaves both positions in place and restores independent editing.
 
-For example, starting at Pitch 0/Formant 0 with Link enabled, setting Pitch to
-+6 moves Formant to +6. Setting Formant back to +3 then also moves Pitch to +3.
-An enabled lamp indicates the coupling state; it does not mean a program recall
-or arbitrary ordered series of setters should be interpreted as one gesture.
+For example, enable Link at Pitch −5/Formant +2: both become −5. Move Formant
+to +4 and Pitch also becomes +4. Each linked gesture sets one shared value;
+there is no retained visible offset or reduced joint range.
 
-For immediate native setters or an inactive fresh instance, a bulk caller can
-unlink first, set both coordinates and other controls, then apply the requested
-Link state last. During VST3 processing, those stages need actual delivery
-boundaries: deliver and verify Link OFF, deliver the independent pair while OFF,
-then deliver Link ON. A host may coalesce same-callback OFF/ON writes to the final
-ON value or reorder parameter queues, so a rapid series of setters is not an
-ordered bulk transaction. Prefer the guarded program/state API for whole-state
-recall. The immediate native render adapter exposes its setter policy through
-`control_order`; see [validation APIs](validation.md). Test host-observed counterpart readbacks after
-real automation delivery as well as direct processor getters. VST3 controller
-caches can lag canonical values: counterpart/clamp notifications are published
-from the message loop, rather than making host calls in audio processing.
+For immediate native setters, a bulk caller can unlink first, set the controls,
+then apply Link last. If Link is enabled, the accepted Formant becomes Pitch,
+even when the requested snapshot supplied a different Formant. During VST3
+processing, use actual delivery boundaries: deliver Link OFF, edit while OFF,
+then deliver Link ON. Hosts can coalesce same-callback OFF/ON writes or reorder
+parameter queues. Prefer the guarded state/program API for whole-state recall.
+The native render adapter exposes its setter policy through `control_order`;
+see [validation APIs](validation.md). Test accepted controller and processor
+values rather than assuming a setter's request is the final value. Coupled
+notifications are published from the message loop, never through host calls in
+audio processing.
 
-The canonical wrapper retains an internal engine offset separate from the
-visible Formant coordinate. This avoids applying Pitch twice when both knobs
-move and preserves older linked-session sound. Automatic Quantize/Robot pitch
-correction is not an additional visible knob gesture.
+The unchanged engine adds Pitch to a linked Formant offset. New interactive
+linked settings use offset zero so Pitch is applied once. Imported legacy
+states can retain an exact hidden offset to preserve their saved static sound,
+while both visible knobs show Pitch. The first changed linked knob gesture or
+actual Link-off transition clears that offset; identical host echoes do not.
+Automatic Quantize/Robot correction never moves the manual controls.
 
 ## Canonical wrapper methods
 
@@ -77,9 +75,10 @@ void processWithBypass(mpc::ProcessContext& context, bool forceBypass);
 table's order without interpreting them as successive linked gestures. Callers
 must validate all values as finite and within `0…1`, use the accepted discrete
 positions for switches/Mode, and provide a finite `engineOffset` within
-`−24…+24` semitones. With Link enabled, that offset is retained independently
-of the visible Formant position; with Link disabled, the retained offset becomes
-zero. The method defensively bounds the offset but is not a state-schema
+`−24…+24` semitones. With Link enabled, visible Formant is normalized to exact
+Pitch; a nonzero offset is for legacy static-state compatibility only. With Link
+disabled, the retained offset becomes zero. The method defensively bounds the
+offset but is not a state-schema
 validator. It does not reset engine history, select a program or send host
 notifications. The format adapter owns those actions and their delivery order.
 
@@ -154,6 +153,10 @@ Its meters are editor telemetry rather than VST3 automation parameters.
 Program selections and valid state restores publish the accepted controls and
 a host Program-change notification on the message thread. Notification does
 not recall the factory program again or discard edits made after selection.
+The native MPC adapter publishes all eight completed sound controls and Preset
+in that order. It does not request a page rebuild for value-only changes: names,
+ranges and choice captions are static. A chunk restore publishes the final
+edited state, without an intermediate factory-state publication.
 
 ## Native MPC state
 
@@ -163,17 +166,20 @@ and plugin-specific extra bytes. Current saves use version 2; version 1 states
 remain accepted by the SDK. Readers match IDs rather than assuming an arbitrary
 foreign parameter layout.
 
-VoxShift's current extra-state version is `2`: a version byte, selected-program
-byte and a little-endian float32 linked-engine offset: six extra-state bytes
-in total. The offset must be finite and within −24…+24 semitones. The visible
-controls remain in the
-ordinary parameter entries. Version `1` extra state is migrated from the old
-linked Formant-offset representation: the visible Formant becomes the bounded
-sum of Pitch and the old offset, while the original engine offset is retained.
-This preserves legacy linked sound even when its effective shift exceeded the
-visible control range. Legacy chunks without extra state use the same migration. Re-sending the
-existing Link value does not discard a retained legacy offset; explicitly
-unlinking returns to the visible Formant coordinate.
+VoxShift's current extra-state version is `3`: a version byte, selected-program
+byte and a little-endian float32 legacy linked-engine offset, six bytes total.
+The offset must be finite and within −24…+24 semitones. Visible controls stay
+in the ordinary parameter entries; linked Formant is restored to exact Pitch.
+New interactive linked states have offset zero.
+
+Version `1` extra state and legacy chunks without extra data stored Formant as
+an additional linked offset. Version `2` stored that offset explicitly alongside
+the then-independent visible coordinates. Both migrate to equal visible knobs
+while retaining the exact engine offset for static sound, including old targets
+outside the visible range. Version `3` can resave this compatibility offset
+without changing sound. It clears on the first changed linked Pitch/Formant
+gesture or a real Link-off transition. Repeated identical host delivery retains
+it. Imported linked automation may need to be re-recorded for the new gestures.
 
 Restore retains edited controls rather than replacing them with all values from
 the selected factory program. DSP history resets at the next serialized audio
@@ -189,11 +195,13 @@ as required rather than assuming rollback for arbitrary malformed bytes.
 ## VST3 state
 
 The JUCE adapter saves a JUCE binary-XML container with root `VOXSHIFT_VST3`,
-attribute `version=2`, program index `0`…`6`, plain-semitone attribute
+attribute `version=3`, program index `0`…`6`, plain-semitone attribute
 `linkedOffset` (finite, −24…+24), and one
-normalized attribute for each of the eight stable audio control IDs. Version `1`
-states are migrated from the earlier linked-offset coordinates. Restore requires
-finite in-range controls, a valid program index and the accepted offset schema.
+normalized attribute for each of the eight stable audio control IDs. Versions
+`1` and `2` migrate linked Formant to exact Pitch and preserve the legacy static
+offset described above. Version `3` rejects unequal linked Pitch/Formant values.
+Restore requires finite in-range controls, a valid program index and the
+accepted offset schema; versions `2` and `3` require `linkedOffset`.
 The full state is validated before applying controls; invalid state is ignored.
 The selected program label and edited controls are restored together, then
 processing history resets on the next audio callback.

@@ -1,21 +1,20 @@
 # VoxShift
 
-**VoxShift by FreqHeads is a vocal transformer for MPC standalone and VST3.**
-Change a vocal's pitch and character independently, build octave doubles, snap a
-line to chromatic notes, or turn a melody into a fixed robotic voice.
+**VoxShift by FreqHeads is a vocal pitch and formant effect for MPC standalone and VST3.**
 
-VoxShift brings these tools into one hands-on effect so you can shape a vocal
-while making a track, without leaving your MPC or assembling a chain of effects.
-Pitch, Formant, Drive and Mix stay in reach, with presets for quick starting points.
+Make a vocal deeper, brighter, tighter or stranger. Build a low double, lift a
+phrase into a high octave, or reshape a voice's character while keeping its
+melody. Switch to Quantize for chromatic hard-tune effects or Robot for a fixed
+electronic tone. Add warmth and grit with Drive, then blend the transformed voice
+with the original for doubles and harmonies.
 
-![VoxShift MPC interface](mpc-skin/previews/voxshift-mix-full-mpc.png)
+VoxShift makes vocal transformation part of writing a track, on your MPC or in
+your DAW. Shape Pitch and Formant independently, or link them for matching shifts;
+move from a subtle supporting layer to a vocal that defines the hook.
 
-*Current MPC interface preview, rendered from the plugin's artwork and bindings.
-The VST3 provides a desktop editor with the same sound controls.*
+![VoxShift MPC preview](mpc-skin/previews/voxshift-mix-full-mpc.png)
 
-![VoxShift VST3 desktop editor](docs/images/voxshift-vst3.png)
-
-*VST3 editor with Linked Tape selected, captured from the actual desktop editor.*
+![VoxShift VST3](docs/images/voxshift-vst3.png)
 
 ## Shape your voice
 
@@ -23,7 +22,7 @@ The VST3 provides a desktop editor with the same sound controls.*
 - **Formant:** make the voice darker or brighter independently of its melody.
 - **Transpose, Quantize and Robot:** follow the performance, snap to chromatic
   notes, or hold a fixed target pitch.
-- **Link:** move Pitch and Formant together while retaining their relative offset.
+- **Link:** snap Formant to Pitch, then move both at the same value.
 - **Drive, Mix and Output:** add saturation, blend a double and set the final level.
 - **Seven factory presets:** start clean, go deep, add a high double, or try a
   tighter or more robotic treatment.
@@ -40,8 +39,7 @@ what each control does, how Link works, and some useful starting settings.
 | MPC desktop | MPC software with External Plugin Support | [MPC desktop setup](docs/INSTALL.md#mpc-desktop) |
 
 VoxShift is currently available as a source build. Follow the [build guide](docs/BUILD.md)
-to create the MPC package or VST3 bundle. The two formats share the processing
-engine; the MPC touchscreen skin and desktop editor are format-specific.
+to create the MPC package or VST3 bundle.
 
 ## Quick start
 
