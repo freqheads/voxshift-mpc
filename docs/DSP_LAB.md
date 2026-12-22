@@ -86,8 +86,8 @@ types, errors, ownership and reconstruction examples.
 VoxShift supplies concept extraction, occlusion policy, image naming/cross-control
 aliases, native component bindings and acceptance limits. Its static panel,
 native continuous pointers/fader, 65-state arcs and 25-state meters reduce PNG
-data from 20,544,872 to 1,692,278 bytes, and unique decoded RGBA pixels from
-52,678,084 to 5,225,092 bytes. Both retain more than a 10× reduction. The latter
+data from 20,544,872 to 1,685,683 bytes, and unique decoded RGBA pixels from
+52,678,084 to 5,228,392 bytes. Both retain more than a 10× reduction. The latter
 is a computed bitmap sum, not a total MPC RAM measurement. Wider live meter
 footprints replace fixed yellow/red/cyan halos, including bevel corners, with
 an OFF shell recovered from original neutral gray material. Original lit bevels
@@ -116,10 +116,11 @@ firmware visibility or physical touch behavior.
 Mix's corrected source centre/radius are `(1319, 423)` and `88`, with crop
 `(1181, 279, 1458, 530)` and a native pointer pivot at `(952, 300)`. Its own
 unpainted sector supplies the neutral track; source-pointer de-rotation restores
-alignment at 100%. Quantize and Robot reuse the original Transpose illumination
-field for filled purple selected faces while retaining their own caption pixels.
+alignment at 100%. Quantize and Robot reuse the complete native Transpose ON face, bevel and glow
+while retaining their own fitted caption pixels. Matching illumination alone
+left different bevels and did not pass the first device trial.
 These source-art policies stay in VoxShift; DSP Lab's exact frame factorer and
-immutable dependency pin are unchanged. Current material checks pass 36 local
+immutable dependency pin are unchanged. Current material checks pass 37 local
 tests and nine real-Chrome checks, including all 84 ticks across 65 states and
 245 byte-identical unaffected cached frames. See
 [the artwork record](../evidence/mix-mode-artwork.json) for scope and provenance.

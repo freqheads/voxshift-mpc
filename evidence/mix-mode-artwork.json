@@ -1,7 +1,7 @@
 {
   "schema": "voxshift-mix-mode-artwork-v1",
   "base_commit": "03094eed0f4f9c98965aa96651001cd37b0ceec0",
-  "status": "installed_reloaded_local_checks_passed_device_visual_acceptance_pending",
+  "status": "mix_user_accepted_whole_selected_face_revision_checks_passed_device_retry_pending",
   "source_sha256": "49d0458f735b0e8967858d4782c7eabb8adac9e02a8ca37d1fdfa420e4a8a1ab",
   "mix": {
     "previous_geometry": {
@@ -61,13 +61,15 @@
     }
   },
   "modes": {
-    "selected_material": "Original Transpose source-art illumination mapped to Quantize and Robot, with source caption removed from the illumination field.",
+    "selected_material": "Complete native252x75 Transpose ON face/bevel/glow copied without scaling to each mode, with original fitted destination captions overlaid. Wider hit bounds receive edge padding only.",
     "preserved": "Every inactive face, original selected Transpose, and each destination caption core remain unchanged.",
-    "focused_material_tests_passed": 4
+    "focused_material_tests_passed": 5,
+    "whole_body_pixel_equality": true,
+    "caption_repair_seam_check": true
   },
   "verification": {
-    "skin_tests_run": 36,
-    "skin_tests_passed": 36,
+    "skin_tests_run": 37,
+    "skin_tests_passed": 37,
     "skin_tests_skipped": 0,
     "browser_checks_passed": 9,
     "browser_report_status": "passed",
@@ -105,32 +107,46 @@
     "fader_reference_frames_exact": 49,
     "bindings_generator_unchanged": true,
     "audio_source_files_unchanged": true,
-    "device_visual_acceptance": "Updated skin installed with all617 files and backup verified; app reloaded. Awaiting user confirmation of Mix100% ring and matching selected-mode faces.",
-    "device_install": {
-      "ui_commit": "0f407d8fcd23bda1ce9bc72376a2a67d98988378",
-      "verified_files": 617,
-      "all_remote_file_hashes_match": true,
-      "prior_backup_verified": true,
-      "app_reloaded": true,
-      "app_status": "active/running"
+    "device_visual_acceptance": "Mix100% alignment accepted by user on firsttrial. First selected-mode illumination trial rejected; new complete shared-face revision awaits installation/reload and user confirmation.",
+    "mode_revision_preserves_accepted_mix": {
+      "frames": 65,
+      "exact": true,
+      "sequence_rgba_sha256": "5cbba2de72f5f576535e70a06db52ae5bf26b3a52374fd1fb5a6703e1c9306ba"
     }
   },
   "cache": {
     "images": 609,
-    "rgba_bytes": 5225092,
-    "file_bytes": 1692278,
+    "rgba_bytes": 5228392,
+    "file_bytes": 1685683,
     "budgets_met": true,
     "png_limit_bytes": 2054487,
     "rgba_limit_bytes": 5267808
   },
   "source_records": {
-    "mpc-skin/scripts/concept_art.py": "b41696fee82b6b93b922ba4117fe329e6d7147a1de68edb1ae6f46b65e45ac72",
+    "mpc-skin/scripts/concept_art.py": "e31caa01fa817bddc46baf213de9e6934321d52aa5b88a141bd96757e38dbeef",
     "mpc-skin/tests/test_image_cache.py": "87dc071738d6724c2fef473291d8f38514a0601677ffa1d2bb34a611ef994bb6",
-    "mpc-skin/tests/test_mode_materials.py": "313ec6d9f80c3744c91e8f23302ed126431cb68c35108db2930855dd94f66b66"
+    "mpc-skin/tests/test_mode_materials.py": "659d8def6fa86f5ad2bc8b2328c0fd2b010800e0a2dceede0228b7eeb270cab5"
   },
   "previews": {
     "mix_full_scale": "mpc-skin/previews/voxshift-mix-full-mpc.png",
     "selected_modes": "mpc-skin/previews/mode-selection-materials.png"
   },
-  "scope": "Source-art geometry/material correction only. Existing parameter IDs, native button routes, audio DSP, state layout and cache encoding policy are unchanged. Browser/Pillow checks do not establish MPC firmware acceptance."
+  "scope": "Source-art geometry/material correction only. Existing parameter IDs, native button routes, audio DSP, state layout and cache encoding policy are unchanged. Browser/Pillow checks do not establish MPC firmware acceptance.",
+  "hardware_trials": [
+    {
+      "ui_commit": "0f407d8fcd23bda1ce9bc72376a2a67d98988378",
+      "source": "User report after verified installation and reload",
+      "selected_modes": "Quantize and Robot still look different when selected",
+      "mix_full_scale": "User separately confirms Mix is aligned at100%",
+      "finding": "Matched interior saturation did not establish matching whole button faces and bevels.",
+      "installation": {
+        "ui_commit": "0f407d8fcd23bda1ce9bc72376a2a67d98988378",
+        "verified_files": 617,
+        "all_remote_file_hashes_match": true,
+        "prior_backup_verified": true,
+        "app_reloaded": true,
+        "app_status": "active/running"
+      }
+    }
+  ]
 }

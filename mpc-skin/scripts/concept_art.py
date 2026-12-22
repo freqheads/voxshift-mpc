@@ -358,66 +358,61 @@ def clean_readout(source, box):
 
 
 def _selected_mode_image(source, name, original):
-    """Apply the concept's filled Transpose illumination to another mode.
+    """Return a native RGBA mode face using the complete Transpose ON body.
 
-    The selected source supplies the purple face, rim and halo as a smooth
-    illumination field. Its caption is excluded before mapping the measured
-    rim to each destination. Destination caption cores retain source pixels;
-    a softened mask protects the surrounding shadows. No synthetic type or
-    outline replaces the concept art.
-    Returns an owned source-resolution RGBA image; the caller closes it.
+    The fitted 252-pixel face, bevel and glow are shared verbatim. Only its
+    caption is removed; the destination's fitted caption foreground/shadow
+    is composited over that common material. Wider existing touch rectangles
+    receive one or two edge pixels of padding, without scaling the face or
+    caption. Caption cores retain their original fitted source RGB values.
+    The returned image is already native-sized and must not be fitted again.
+    The caller owns and closes it. OFF images and Transpose ON stay original.
     """
-    with source.crop(BUTTONS['transpose']).convert('RGBA') as template:
-        rgb = np.asarray(template)[:, :, :3].astype('float64')
-    yy, xx = np.mgrid[:rgb.shape[0], :rgb.shape[1]]
+    with source.crop(BUTTONS['transpose']).convert('RGBA') as crop:
+        with fit(crop, BUTTONS['transpose']) as template:
+            master = np.array(template)
+    # Measured native caption footprint, including a safe margin around the
+    # original TRANSPOSE shadow. Clean side samples continue each original
+    # horizontal material row, preserving the face's vertical illumination.
+    left, top, right, bottom = 44, 22, 211, 54
+    yy, xx = np.mgrid[top:bottom, left:right]
+    amount = np.clip((xx-36)/183, 0, 1)
+    material_left = np.median(master[top:bottom,30:43,:3], axis=1)
+    material_right = np.median(master[top:bottom,212:226,:3], axis=1)
+    fill = (material_left[:,None,:]*(1-amount[:,:,None])+
+            material_right[:,None,:]*amount[:,:,None])
 
-    def smooth(low, high, values):
-        t = np.clip((values-low)/(high-low), 0, 1)
+    def ramp(values):
+        t = np.clip(values, 0, 1)
         return t*t*(3-2*t)
 
-    # Continuous saturation avoids the sharp chroma cutoff used to recover
-    # the original OFF face. Copying that cutoff would paint halo silhouettes.
-    purple = np.minimum(rgb[:, :, 0]-rgb[:, :, 1], rgb[:, :, 2]-rgb[:, :, 1])
-    field = (rgb-rgb.mean(2)[:, :, None]*.6)*smooth(3, 16, purple)[:, :, None]
-    left = np.median(field[:, 30:42], axis=1)
-    right = np.median(field[:, 313:325], axis=1)
-    material = left[:, None, :]+(right-left)[:, None, :]*np.clip((xx-36)/283, 0, 1)[:, :, None]
-    # These source-art margins surround TRANSPOSE's complete painted caption,
-    # including its shadow. Clean side samples continue the face beneath it.
-    caption = (smooth(28,43,xx)*(1-smooth(312,329,xx))*
-               smooth(25,34,yy)*(1-smooth(77,86,yy)))
-    field = field*(1-caption[:, :, None])+material*caption[:, :, None]
-    edge = (smooth(0,16,xx)*(1-smooth(334,349,xx))*
-            smooth(0,14,yy)*(1-smooth(90,104,yy)))
-    field *= edge[:, :, None]
+    feather = (ramp((xx-left)/3)*ramp((right-1-xx)/3)*
+               ramp((yy-top)/3)*ramp((bottom-1-yy)/3))
+    master[top:bottom,left:right,:3] = np.rint(
+        master[top:bottom,left:right,:3]*(1-feather[:,:,None])+
+        fill*feather[:,:,None]).astype('uint8')
 
-    # Mid-side and top/bottom rim coordinates in the three original crops.
-    # The inactive faces keep their own geometry; only the light is mapped.
-    left, right, top, bottom = {'quantize': (22,340,18,84),
-                               'robot': (22,334,18,84)}[name]
-    sx, sy = 321/(right-left), 68/(bottom-top)
-    field = np.pad(field, ((20,20),(20,20),(0,0)), mode='edge')
-    channels = []
-    for channel in range(3):
-        with Image.fromarray(field[:, :, channel].astype('float32')) as plane:
-            with plane.transform(original.size, Image.Transform.AFFINE,
-                    (sx,0,15-left*sx+20,0,sy,16-top*sy+20),
-                    Image.Resampling.BICUBIC) as mapped:
-                channels.append(np.array(mapped))
-    illumination = np.stack(channels, axis=2)
-
-    pixels = np.asarray(original).copy()
-    rgb = pixels[:, :, :3].astype('float64')
-    neutral = (rgb.min(2)>85)&(rgb.max(2)-rgb.min(2)<35)
-    caption = np.zeros(neutral.shape, dtype=bool)
-    caption[34:79, 43:original.width-35] = True
-    letters = neutral&caption
-    with Image.fromarray(np.uint8(letters*255)) as mask:
-        with mask.filter(ImageFilter.MaxFilter(3)) as expanded:
-            with expanded.filter(ImageFilter.GaussianBlur(.45)) as softened:
-                protected = np.asarray(softened)[:, :, None]/255
-    pixels[:, :, :3] = np.rint(np.clip(rgb+illumination*(1-protected), 0, 255)).astype('uint8')
-    pixels[:, :, :3][letters] = rgb[letters].astype('uint8')
+    with fit(original, BUTTONS[name]) as caption:
+        raw = np.array(caption)
+    padding = raw.shape[1]-master.shape[1]
+    pixels = np.pad(master, ((0,0),(padding//2,padding-padding//2),(0,0)), mode='edge')
+    rgb = raw[:, :, :3].astype('float64')
+    luma = rgb.mean(2)
+    neutral = (rgb.min(2)>85)&(rgb.max(2)-rgb.min(2)<40)
+    area = np.zeros(neutral.shape, dtype=bool)
+    area[24:53,45:raw.shape[1]-40] = True
+    with Image.fromarray(np.uint8((neutral&area)*255)) as glyphs:
+        with glyphs.filter(ImageFilter.MaxFilter(5)) as expanded:
+            support = np.asarray(expanded).astype('float64')/255
+    # Separate the original white lettering and dark shadow from its old
+    # neutral face, so that face's chrome/background cannot leak into ON.
+    rows = np.clip((np.arange(raw.shape[0])-22)/32, 0, 1)[:, None]
+    background = luma[22][None,:]*(1-rows)+luma[54][None,:]*rows
+    shadow = np.clip((background-luma)/np.maximum(background,1), 0, 1)*support
+    foreground = np.clip((luma-background)/np.maximum(115-background,1), 0, 1)*support
+    painted = pixels[:, :, :3].astype('float64')*(1-shadow[:,:,None])
+    painted = painted*(1-foreground[:,:,None])+rgb*foreground[:,:,None]
+    pixels[:, :, :3] = np.rint(np.clip(painted, 0, 255)).astype('uint8')
     return Image.fromarray(pixels)
 
 
@@ -427,7 +422,7 @@ def button_images(source, name, box):
     if name in ('transpose', 'link'):
         on = original
     elif name in ('quantize', 'robot'):
-        on = _selected_mode_image(source, name, original)
+        return fit(off, box), _selected_mode_image(source, name, original)
     else:
         light = Image.new('RGBA', original.size)
         d = ImageDraw.Draw(light)

@@ -115,10 +115,10 @@ into the package. No image service or downloaded assets are needed to rebuild.
 | --- | ---: | ---: |
 | Previous filmstrip export | 20,544,872 | 52,678,084 |
 | Accepted button-compatibility export | 1,670,599 | 5,252,996 |
-| Current Mix/mode artwork correction | 1,692,278 | 5,225,092 |
+| Current Mix/mode artwork correction | 1,685,683 | 5,228,392 |
 
-The current export uses about 1.69 MB of PNG files and 4.98 MiB of RGBA pixels:
-12.1× less file data and 10.08× less decoded pixel storage. The decoded figure
+The current export uses about 1.69 MB of PNG files and 4.99 MiB of RGBA pixels:
+12.2× less file data and 10.08× less decoded pixel storage. The decoded figure
 is the sum of `width × height × 4` for each unique PNG, rather than a measurement
 of total MPC process RAM. Image objects, renderer/GPU copies and other runtime
 allocations are outside that calculation. `skins/image-cache.json` records
@@ -267,22 +267,26 @@ shows the ring repair and restored scale ticks.
 ## Consistent mode selection artwork
 
 Transpose's selected face already contains the concept's filled purple material.
-Quantize and Robot now reuse that source illumination instead of a synthetic
-outline. `_selected_mode_image` removes TRANSPOSE's caption from the light
-field, maps the measured rim to each destination face and protects its own
-caption and shadow. It returns an owned source-resolution RGBA image, which
-the caller closes. All inactive faces, selected Transpose and destination
-caption cores retain their original pixels. Four focused checks cover fill
-consistency, preservation and the absence of source-caption ghosts.
-
+The first retry matched interior saturation but retained different bevels; the
+user rejected that trial. Quantize and Robot now copy the complete native
+252 × 75 Transpose face, bevel and glow without scaling. Wider existing touch
+bounds receive edge padding. `_selected_mode_image` removes the template
+caption using clean horizontal material rows, then overlays the destination's
+original fitted caption foreground and shadow. It returns an owned native RGBA
+image, which the caller closes and must not fit again. All inactive faces,
+selected Transpose and destination caption cores retain original pixels. Five
+focused checks cover exact whole-face matching outside captions, preservation,
+caption ghosts and repair seams.
 The [mode-state render](../mpc-skin/previews/mode-selection-materials.png) shows
 each selected face. The [full-scale Mix render](../mpc-skin/previews/voxshift-mix-full-mpc.png)
 uses the actual generated TUI with Mix at 100% and Quantize selected. Current
-[artwork evidence](../evidence/mix-mode-artwork.json) records 36 passing local
+[artwork evidence](../evidence/mix-mode-artwork.json) records 37 passing local
 checks, nine real-Chrome checks and 245 unchanged cached frames across Pitch,
 Formant, Drive and both meters. Existing button bindings and audio sources are
 unchanged. The `0f407d8` UI is installed with all 617 package hashes verified,
-and the MPC app reloaded successfully. Updated device visuals await user confirmation.
+and the MPC app reloaded successfully. The user accepted Mix alignment but
+rejected the first selected-mode treatment. The complete-face retry awaits
+installation/reload and user confirmation.
 
 ## Meter artwork correction
 

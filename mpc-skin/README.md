@@ -51,12 +51,13 @@ Quantize and Robot now use Transpose's filled purple selection material while
 preserving their own captions. The [current render](previews/voxshift-mix-full-mpc.png)
 shows both corrections; [mode-state renders](previews/mode-selection-materials.png)
 show all three selections. The current [artwork record](../evidence/mix-mode-artwork.json)
-contains 36 passing local checks, nine real-Chrome passes and 245 exact unaffected
+contains 37 passing local checks, nine real-Chrome passes and 245 exact unaffected
 cached frames. The `0f407d8` UI is installed and reloaded with all 617 package
-hashes verified; updated device appearance awaits user confirmation.
+hashes verified. The user accepted Mix alignment but rejected the first
+selected-mode treatment. The complete shared-face retry awaits device testing.
 
-Candidate PNG files shrink from **20,544,872 to 1,692,278 bytes**. Unique decoded
-RGBA pixels shrink from **52,678,084 to 5,225,092 bytes**. These are 12.1× and 10.08×
+Candidate PNG files shrink from **20,544,872 to 1,685,683 bytes**. Unique decoded
+RGBA pixels shrink from **52,678,084 to 5,228,392 bytes**. These are 12.2× and 10.08×
 reductions from image reuse, with the PNG encoding policy unchanged. The decoded
 sum counts `width × height × 4` once per PNG and does not measure total MPC RAM.
 Generated `plugins/VoxShift/skins/image-cache.json` inventories every bitmap,
