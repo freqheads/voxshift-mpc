@@ -362,8 +362,9 @@ def _selected_mode_image(source, name, original):
 
     The selected source supplies the purple face, rim and halo as a smooth
     illumination field. Its caption is excluded before mapping the measured
-    rim to each destination. The destination's own caption and shadow remain
-    source pixels; no synthetic type or outline replaces the concept art.
+    rim to each destination. Destination caption cores retain source pixels;
+    a softened mask protects the surrounding shadows. No synthetic type or
+    outline replaces the concept art.
     Returns an owned source-resolution RGBA image; the caller closes it.
     """
     with source.crop(BUTTONS['transpose']).convert('RGBA') as template:
