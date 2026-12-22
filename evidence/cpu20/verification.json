@@ -1,0 +1,63 @@
+{
+  "schema": "voxshift-cpu20-integration-v1",
+  "shared_pin": "182cac4bebd4c2fe28714a711bcf00e8f22f0a88",
+  "installed_toolchain": {
+    "package": "freqheads-dsp-lab",
+    "version": "1.2.0.dev1",
+    "source_commit": "182cac4bebd4c2fe28714a711bcf00e8f22f0a88"
+  },
+  "fresh_isolated_environment": true,
+  "install_policy": "Exact full Git pin verified after force-reinstall; same-version dev revisions otherwise may be retained by pip.",
+  "measured_shared_pin": "4fb3225e099c71b10276129e8c07ce036176110c",
+  "final_measured_arm64_binaries_identical": true,
+  "arm64_sha256": "08504070eff22a278532d0dd09f5202401114a202b9dd38df9ec4dad192b7f31",
+  "arm32_sha256": "7d13cd020d82d13ddc9902383c53e6a060d5e46d2f6e1a602df7f6e9ab1b7047",
+  "candidate_engine_sha256": "970350b9919952aef4e575451849c3d7e96db1e9f8397f7fb6754264383f5a2c",
+  "final_fft_sha256": "d5057c6d565673268d227895c7befe7b6dc361fcc87cab156c0ba432b86e81b3",
+  "benchmark_header_sha256": "9f558d88c2a3e1f22c59384fc3153ebf6aa7445162032bb25e2660f574441a4b",
+  "zip_sha256": "14e479c1287cfc605e33d359dc7670774a96e38e9ce7fbd6048aa49702756980",
+  "checks": {
+    "native_arm32_arm64_build": "passed",
+    "sdk_host_and_signal_verification": "passed",
+    "consumer_unittest": {
+      "tests": 169,
+      "result": "passed"
+    },
+    "skin_unittest": {
+      "tests": 37,
+      "passed": 36,
+      "skipped": 1,
+      "skip_reason": "Previous Mac build not available for an existing archived UI audio check"
+    },
+    "published_pin_metadata_tests": {
+      "result": "passed",
+      "purpose": "Actual final installed source_commit and archived-capture lifecycle contracts"
+    },
+    "shared_unittest": {
+      "tests": 100,
+      "result": "passed"
+    },
+    "shared_wheel_sdist_api_content": "passed",
+    "unchanged_frozen_runtime_oracle": {
+      "comparisons": 9,
+      "result": "exact"
+    },
+    "public_quality": {
+      "comparisons": 255,
+      "result": "exact"
+    },
+    "public_timing": {
+      "cases": 21,
+      "pairs_per_case": 6,
+      "raw_samples": 252,
+      "filtering": "none"
+    },
+    "shared_hosted_ci": {
+      "head": "182cac4bebd4c2fe28714a711bcf00e8f22f0a88",
+      "linux_python39": "passed",
+      "linux_python313": "passed",
+      "macos": "queued_at_publication"
+    }
+  },
+  "scope": "No live plugin installation, MPC app restart, firmware/governor change or natural-audio transfer. Actual MPC claims concern callback batches and declared source/library cohorts. GCC keeps its original FFT loop; Clang ARM64 measured library is byte-identical after final compiler guard. ARM32 compile/ABI only, no execution or speed claim."
+}

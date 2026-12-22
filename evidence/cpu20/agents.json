@@ -1,0 +1,170 @@
+{
+  "schema": "voxshift-cpu20-agents-v1",
+  "reference_commit": "a91ca84f73a22747ee849946343e2537c8bb863f",
+  "concurrency": "Three workers plus coordinator; twenty distinct assignments in waves",
+  "agents": [
+    {
+      "number": 1,
+      "task": "benchmark_api",
+      "scope": "Shared CPU timing and paired statistics",
+      "status": "completed",
+      "artifact_directory": "measurements/cpu20-agent01",
+      "outcome": "Shared native batch clocks and paired statistics implemented/documented/tested."
+    },
+    {
+      "number": 2,
+      "task": "engine_hotspots",
+      "scope": "Discarded neutral synthesis and scratch work",
+      "status": "completed",
+      "artifact_directory": "measurements/cpu20-agent02",
+      "outcome": "Selected neutral-frame scratch/synthesis elimination; live phase and tracking retained."
+    },
+    {
+      "number": 3,
+      "task": "cmsis_neon",
+      "scope": "Optional CMSIS Neon FFT",
+      "status": "completed",
+      "artifact_directory": "measurements/cpu20-agent03",
+      "outcome": "Optional CMSIS prototype deferred; excluded from delivery."
+    },
+    {
+      "number": 4,
+      "task": "portable_fft",
+      "scope": "Portable FFT indexing and direction",
+      "status": "completed",
+      "artifact_directory": "measurements/cpu20-agent04",
+      "outcome": "Selected Clang fixed-plan stride indexing; other compilers retain their original loop."
+    },
+    {
+      "number": 5,
+      "task": "tracker",
+      "scope": "Exact tracker work reduction",
+      "status": "completed",
+      "artifact_directory": "measurements/cpu20-agent05",
+      "outcome": "Lag-cache retained as prototype; other tracker rewrites failed exactness."
+    },
+    {
+      "number": 6,
+      "task": "spectral_cache",
+      "scope": "Envelope and minimum-phase work",
+      "status": "completed",
+      "artifact_directory": "measurements/cpu20-agent06",
+      "outcome": "Envelope/minimum-phase and blur variants retained as prototypes."
+    },
+    {
+      "number": 7,
+      "task": "ring_memory",
+      "scope": "Ring gather and overlap-add loops",
+      "status": "completed",
+      "artifact_directory": "measurements/cpu20-agent07",
+      "outcome": "Ring spans screened; small measured gain did not justify inclusion."
+    },
+    {
+      "number": 8,
+      "task": "sample_hotloop",
+      "scope": "Per-sample drive and controls",
+      "status": "completed",
+      "artifact_directory": "measurements/cpu20-agent08",
+      "outcome": "Zero-drive fast path screened; no reliable general benefit."
+    },
+    {
+      "number": 9,
+      "task": "phase_math",
+      "scope": "Phase math and trigonometry",
+      "status": "completed",
+      "artifact_directory": "measurements/cpu20-agent09",
+      "outcome": "Tables and paired sincos screened; deferred for limited gain."
+    },
+    {
+      "number": 10,
+      "task": "wrapper_meter",
+      "scope": "Wrapper controls and metering",
+      "status": "completed",
+      "artifact_directory": "measurements/cpu20-agent10",
+      "outcome": "Output-gain cache screened; no measurable block128 benefit."
+    },
+    {
+      "number": 11,
+      "task": "realtime_audit",
+      "scope": "Realtime allocations and reset work",
+      "status": "completed",
+      "artifact_directory": "measurements/cpu20-agent11",
+      "outcome": "Reset scratch-clear candidate retained; no steady-state CPU claim."
+    },
+    {
+      "number": 12,
+      "task": "bin_mapping",
+      "scope": "Spectral bin mapping invariants",
+      "status": "completed",
+      "artifact_directory": "measurements/cpu20-agent12",
+      "outcome": "Bin-mapping candidates retained; memory/cache tradeoff deferred."
+    },
+    {
+      "number": 13,
+      "task": "synthesis_zeroing",
+      "scope": "Synthesis clearing and traversal",
+      "status": "completed",
+      "artifact_directory": "measurements/cpu20-agent13",
+      "outcome": "Partial synthesis clear screened in composition; negligible gain."
+    },
+    {
+      "number": 14,
+      "task": "automation_quality",
+      "scope": "Representative quality inputs and acceptance",
+      "status": "completed",
+      "artifact_directory": "measurements/cpu20-agent14",
+      "outcome": "Natural-vocal identities/matrix prepared;18 local exact checks passed."
+    },
+    {
+      "number": 15,
+      "task": "a55_codegen",
+      "scope": "Real Cortex-A55 CMSIS compilation",
+      "status": "completed",
+      "artifact_directory": "measurements/cpu20-agent15",
+      "outcome": "Real CMSIS kernels compiled/executed; predeclared numerical gate failed, not activated."
+    },
+    {
+      "number": 16,
+      "task": "arm32",
+      "scope": "ARM32 ABI and code generation",
+      "status": "completed",
+      "artifact_directory": "measurements/cpu20-agent16",
+      "outcome": "All12 Cortex-A17 builds passed, ABI preserved; no ARM32 execution/timing claim."
+    },
+    {
+      "number": 17,
+      "task": "memory_startup",
+      "scope": "Memory and startup efficiency",
+      "status": "completed",
+      "artifact_directory": "measurements/cpu20-agent17",
+      "outcome": "Shared-plan memory candidate measured; callback gain negligible/slightly negative, deferred."
+    },
+    {
+      "number": 18,
+      "task": "statistics_audit",
+      "scope": "Paired timing and validation audit",
+      "status": "completed",
+      "artifact_directory": "measurements/cpu20-agent18",
+      "outcome": "Independently recomputed29 screening cases; corrected tiny-block coverage and evidence retention."
+    },
+    {
+      "number": 19,
+      "task": "integration_docs",
+      "scope": "Shared API and integration review",
+      "status": "completed",
+      "artifact_directory": "measurements/cpu20-agent19",
+      "outcome": "Final shared100 tests, wheel/sdist/API/packaging checks passed."
+    },
+    {
+      "number": 20,
+      "task": "final_review",
+      "scope": "Independent combined quality acceptance",
+      "status": "completed",
+      "artifact_directory": "measurements/cpu20-agent20",
+      "outcome": "Combined native24 exact checks;24 A55 executables built and12 paired target source checks passed."
+    }
+  ],
+  "measurement_scope": "Only coordinator timings qualify CPU claims; worker proofs are functional unless explicitly stated otherwise.",
+  "shared_commit": "182cac4bebd4c2fe28714a711bcf00e8f22f0a88",
+  "measured_shared_commit": "4fb3225e099c71b10276129e8c07ce036176110c"
+}

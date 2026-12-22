@@ -26,7 +26,7 @@ profiles. Historical comparison evidence retains its original DSP Lab version.
 
 ## Agent skill and shared APIs
 
-Use the maintained [DSP Lab skill](https://github.com/freqheads/dsp-lab/blob/76919894d8615ff39c78748efa365c09ef1eb96e/SKILL.md)
+Use the maintained [DSP Lab skill](https://github.com/freqheads/dsp-lab/blob/182cac4bebd4c2fe28714a711bcf00e8f22f0a88/SKILL.md)
 for both experiments and infrastructure development. It requires every reusable
 infrastructure component to live in DSP Lab, with plugin-specific adapters,
 fixtures, selectors and comparison objectives here. Its linked guides cover
@@ -34,9 +34,9 @@ package builds, installation, API contracts and comparison policy. The local
 instruction snapshot is installed at `~/.codex/skills/dsp-lab`; invoke `$dsp-lab`.
 Installing that skill does not install the Python package.
 
-The [browser API reference](https://github.com/freqheads/dsp-lab/blob/76919894d8615ff39c78748efa365c09ef1eb96e/docs/api/browser.md)
+The [browser API reference](https://github.com/freqheads/dsp-lab/blob/182cac4bebd4c2fe28714a711bcf00e8f22f0a88/docs/api/browser.md)
 documents Python and JavaScript calls, errors, cleanup, provenance and examples.
-The current pin is published on [DSP Lab draft PR #4](https://github.com/freqheads/dsp-lab/pull/4).
+The current pin is published on [DSP Lab draft PR #11](https://github.com/freqheads/dsp-lab/pull/11).
 It is an immutable development commit rather than a tagged release. Older
 browser integrations retain their earlier acquisition pins and reports.
 
@@ -49,9 +49,9 @@ in [FORMANT_STUDY.md](FORMANT_STUDY.md). Reference archives retain their origina
 pin; validation does not rewrite them or imply sonic equivalence.
 
 The current development pin is published commit
-[`76919894d8615ff39c78748efa365c09ef1eb96e`](https://github.com/freqheads/dsp-lab/commit/76919894d8615ff39c78748efa365c09ef1eb96e).
+[`182cac4bebd4c2fe28714a711bcf00e8f22f0a88`](https://github.com/freqheads/dsp-lab/commit/182cac4bebd4c2fe28714a711bcf00e8f22f0a88).
 It includes the target-independent
-[`dsp_lab.pitch.yin_f0` API](https://github.com/freqheads/dsp-lab/blob/76919894d8615ff39c78748efa365c09ef1eb96e/docs/api/pitch.md),
+[`dsp_lab.pitch.yin_f0` API](https://github.com/freqheads/dsp-lab/blob/182cac4bebd4c2fe28714a711bcf00e8f22f0a88/docs/api/pitch.md),
 including all alternative periods and explicit octave-ambiguity limits.
 The [publication and integration record](PUBLICATION_INTEGRATION.md) explains
 the fresh-install verification and the distinction from the unchanged historical
@@ -68,7 +68,7 @@ runtime. Keep the frozen P100 environment separate; see
 ## Shared image-frame reuse
 
 Build-time image factoring comes from
-[`dsp_lab.images`](https://github.com/freqheads/dsp-lab/blob/76919894d8615ff39c78748efa365c09ef1eb96e/docs/api/images.md)
+[`dsp_lab.images`](https://github.com/freqheads/dsp-lab/blob/182cac4bebd4c2fe28714a711bcf00e8f22f0a88/docs/api/images.md)
 at the current immutable pin. `requirements-build.txt` installs its `images`
 extra; `requirements-dsp-lab.txt` includes `analysis,host,images` for development.
 Released MPC plugins require no DSP Lab or Python runtime installation.
@@ -335,3 +335,11 @@ Run the skin-specific Python checks with
 ## Reusable runtime DSP
 
 See [runtime integration](RUNTIME_DSP.md) for shared blocks, per-plugin settings, build dependencies and the exact-output regression command. Prefer parameterized shared mechanisms before adding local copies. Sound-specific design and acceptance remain in this plugin.
+
+## CPU efficiency measurements
+
+The [CPU campaign guide](CPU_EFFICIENCY20.md) documents the actual VST2 callback
+adapter, raw process-CPU/wall units, balanced AB/BA scheduling, source and binary
+identities, exact-output gates and target limits. Generic clocks/statistics and
+the fixed-plan FFT optimization live in DSP Lab at the current immutable pin;
+VoxShift owns its controls, fixtures and MPC affinity/workload policy.

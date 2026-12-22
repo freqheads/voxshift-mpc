@@ -236,32 +236,44 @@ class Engine {
         if(tracker_.voiced&&c.mode){float note=69+12*std::log2(tracker_.hz/440);shift+=(c.mode==1?std::round(note):60)-note;}
         float ratio=std::pow(2.f,bound(shift,-36,36)/12),fr=std::pow(2.f,bound(formant_,-24,24)/12);
         int radius=std::max(4,std::min(60,int((tracker_.voiced?tracker_.hz:180)*N/sr_*0.7f)));
+        const bool identity=std::fabs(shift)<1.e-5f&&std::fabs(formant_)<1.e-5f;
         for(auto& s:ch_){
             for(int j=0;j<N;++j)s.spectrum[j]={s.input[(pos_+j)%N]*win_[j],0};
             fft_.run(s.spectrum);
             for(int k=0;k<B;++k){
-                s.mag[k]=std::abs(s.spectrum[k]);s.angle[k]=std::arg(s.spectrum[k]);
+                if(!identity)s.mag[k]=std::abs(s.spectrum[k]);
+                s.angle[k]=std::arg(s.spectrum[k]);
                 float expected=2*pi*k*H/N;s.freq[k]=(expected+wrap(s.angle[k]-s.last[k]-expected))/H;s.last[k]=s.angle[k];
             }
-            blur(s.mag,s.tmp,s.prefix,radius);blur(s.tmp,s.env,s.prefix,radius);
-            int last=0;
-            for(int k=0;k<B;++k){if(k>0&&k<B-1&&s.mag[k]>s.mag[k-1]&&s.mag[k]>=s.mag[k+1])last=k;s.peak[k]=last;}
+            // These arrays are per-frame scratch; the next non-neutral frame
+            // overwrites them before reading them. Phase/last remain live below.
+            if(!identity){
+                blur(s.mag,s.tmp,s.prefix,radius);blur(s.tmp,s.env,s.prefix,radius);
+                int last=0;
+                for(int k=0;k<B;++k){if(k>0&&k<B-1&&s.mag[k]>s.mag[k-1]&&s.mag[k]>=s.mag[k+1])last=k;s.peak[k]=last;}
+            }
             int next=B-1;
             for(int k=B-1;k>=0;--k){
-                if(k>0&&k<B-1&&s.mag[k]>s.mag[k-1]&&s.mag[k]>=s.mag[k+1])next=k;
-                if(next-k<k-s.peak[k])s.peak[k]=next;
+                if(!identity){
+                    if(k>0&&k<B-1&&s.mag[k]>s.mag[k-1]&&s.mag[k]>=s.mag[k+1])next=k;
+                    if(next-k<k-s.peak[k])s.peak[k]=next;
+                }
                 s.phase[k]=first_?s.angle[k]:wrap(s.phase[k]+s.freq[k]*ratio*H);
             }
-            s.synth.fill({0,0});
-            for(int k=1;k<B-1;++k){
-                float dest=k*ratio;if(dest>=B-1)break;
-                float correction=bound(sample(s.env,dest/fr)/std::max(1.e-5f,s.env[k]),0.05f,20);
-                float amplitude=s.mag[k]*correction;int peak=s.peak[k];float phase=s.phase[peak]+s.angle[k]-s.angle[peak];
-                std::complex<float> z(amplitude*std::cos(phase),amplitude*std::sin(phase));int j=int(dest);float f=dest-j;
-                s.synth[j]+=z*(1-f);s.synth[j+1]+=z*f;
+            // Neutral synthesis would be overwritten by the original spectrum.
+            // Analysis and phase history above still run for later automation.
+            if(identity)s.synth=s.spectrum;
+            else{
+                s.synth.fill({0,0});
+                for(int k=1;k<B-1;++k){
+                    float dest=k*ratio;if(dest>=B-1)break;
+                    float correction=bound(sample(s.env,dest/fr)/std::max(1.e-5f,s.env[k]),0.05f,20);
+                    float amplitude=s.mag[k]*correction;int peak=s.peak[k];float phase=s.phase[peak]+s.angle[k]-s.angle[peak];
+                    std::complex<float> z(amplitude*std::cos(phase),amplitude*std::sin(phase));int j=int(dest);float f=dest-j;
+                    s.synth[j]+=z*(1-f);s.synth[j+1]+=z*f;
+                }
+                s.synth[0]={s.synth[0].real(),0};s.synth[N/2]={s.synth[N/2].real(),0};for(int k=1;k<N/2;++k)s.synth[N-k]=std::conj(s.synth[k]);
             }
-            if(std::fabs(shift)<1.e-5f&&std::fabs(formant_)<1.e-5f)s.synth=s.spectrum;
-            else{ s.synth[0]={s.synth[0].real(),0};s.synth[N/2]={s.synth[N/2].real(),0};for(int k=1;k<N/2;++k)s.synth[N-k]=std::conj(s.synth[k]);}
 #if VOXSHIFT_EXPERIMENTAL_FORMANT == 1
             // Complex envelope candidate: preserve the measured magnitude ratio
             // and derive its minimum-phase response by causal cepstral liftering.

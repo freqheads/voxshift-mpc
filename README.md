@@ -57,6 +57,11 @@ the full 178-output native development matrix. TD-PSOLA improves several measure
 families but remains experimental; this work has not changed the installed MPC
 plugin. See the [measurement API](docs/PARAMETER100_API.md) for reproduction.
 
+The [20-agent CPU campaign](docs/CPU_EFFICIENCY20.md) reduces measured MPC
+callback CPU by about 22% for neutral processing and about 4% for shifting in
+the primary 48 kHz/128-frame synthetic workload, with exact output in the
+declared native and ARM checks. Savings vary with input and mode.
+
 ## Build
 
 ```sh

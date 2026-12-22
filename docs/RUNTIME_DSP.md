@@ -1,6 +1,6 @@
 # VoxShift and shared runtime DSP
 
-VoxShift composes the header-only [DSP Lab runtime API](https://github.com/freqheads/dsp-lab/blob/76919894d8615ff39c78748efa365c09ef1eb96e/docs/RUNTIME_DSP.md).
+VoxShift composes the header-only [DSP Lab runtime API](https://github.com/freqheads/dsp-lab/blob/182cac4bebd4c2fe28714a711bcf00e8f22f0a88/docs/RUNTIME_DSP.md).
 This extraction shares processing mechanisms while retaining this plugin's sound-specific design, parameter/state contracts and signal-chain timing.
 
 | Usage | Shared configuration | Local behavior retained |
@@ -36,9 +36,11 @@ The initial runtime integration instead compared against pre-P100 commit
 `a6bdc5ffb18e923c7a9c212cb7f3092525f8e3b9`. Its retained
 [validation record](validation/runtime-reuse.json) describes that historical
 source cohort and remains unchanged. The current build/image dependency is
-DSP Lab `76919894d8615ff39c78748efa365c09ef1eb96e`; its runtime headers and
-native compiler helpers are byte-identical to the initial runtime pin
-`e7ed8b6bdfff04e5ea280a23a2f020f4bece1d47`. P100's separate archived capture
+DSP Lab `182cac4bebd4c2fe28714a711bcf00e8f22f0a88`. Qualified Clang builds hoist fixed-plan FFT half/stride
+index calculations once per stage; other compilers retain the original loop; twiddle selection, floating-point arithmetic
+and normalization remain exact in the declared native/ARM cohorts. The preceding
+`76919894d8615ff39c78748efa365c09ef1eb96e` pin retained the original runtime
+headers from `e7ed8b6bdfff04e5ea280a23a2f020f4bece1d47`. P100's separate archived capture
 runtime and source/measurement hashes also remain unchanged.
 
 ```sh
@@ -90,3 +92,15 @@ three formant profiles pass on Linux and macOS. This is a preservation fix,
 not a relaxed tolerance. The optional `tests/runtime_reuse_bisect.py` diagnostic
 restores one archived block at a time only in temporary test folders; no legacy
 DSP implementation is selected in the product.
+
+## CPU efficiency integration
+
+The [CPU campaign](CPU_EFFICIENCY20.md) combines the shared FFT stride change
+with local neutral-frame scratch elimination. Analysis FFTs, phase/frequency
+history, tracking, inverse FFTs and overlap/add remain live. Only magnitude/
+envelope/peak scratch and synthesis later overwritten by the original spectrum
+are skipped. The next active frame overwrites all skipped scratch before use.
+All profiles, control/state contracts and 2048-sample latency are preserved.
+See the scalar [quality record](../evidence/cpu20/quality.json) and balanced
+[MPC timing record](../evidence/cpu20/timing.json). CMSIS and shared-plan
+experiments are deferred; the existing fixed-plan FFT remains selected.
