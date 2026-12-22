@@ -550,6 +550,7 @@ def build():
     layout = {'size': SIZE, 'frames': FRAMES, 'fader_frames': FADER_FRAMES, 'knobs': {}, 'readouts': {}, 'buttons': {}, 'meters': {},
               'fader': bounds(FADER), 'source_sha256': hashlib.sha256(SOURCE.read_bytes()).hexdigest(),
               'layers': {}, 'pointers': {}, 'button_lights': {}, 'holds': {}, 'meter_footprints': {}, 'clips': {},
+              'touch_images': {},
               'meter_scale': {'zero_y': METER_ZERO_Y, 'clip_cells': METER_CLIP_CELLS,
                               'normal_cells': METER_NORMAL_CELLS, 'labels': list(METER_SCALE_LABELS)}}
     bitmaps, names = {}, {}
@@ -681,6 +682,18 @@ def build():
         background.paste(arrow, bounds(box)[:2])
         arrow.close()
         layout['buttons'][name] = bounds(box)
+    # Hardware button images use their native coverage. Fully transparent 1x1
+    # artwork is retained below for non-touch widgets; actual buttons receive
+    # full-target alpha3 images. The three adjacent modes share one image at
+    # their maximum dimensions, clipped by each existing button's bounds.
+    modes = ('transpose', 'quantize', 'robot')
+    mode_size = tuple(max(layout['buttons'][name][axis] for name in modes) for axis in (2, 3))
+    for name in ('link', 'bypass', *modes, 'previous', 'next'):
+        size = mode_size if name in modes else layout['buttons'][name][2:]
+        touch = Image.new('RGBA', size, (0, 0, 0, 3))
+        filename = 'touch-mode.png' if name in modes else 'touch-'+name+'.png'
+        layout['touch_images'][name] = save_bitmap(touch, filename)
+        touch.close()
     Image.new('RGBA', (1, 1)).save(target/'hit.png')
     background.save(target/'concept-panel.png')
     (target/'concept-layout.json').write_text(json.dumps(layout, indent=2)+'\n')

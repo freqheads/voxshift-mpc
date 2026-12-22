@@ -261,10 +261,11 @@ class SkinAssetsTests(unittest.TestCase):
         layout=json.loads((root/'concept-layout.json').read_text())
 
         def target_at(x,y,selected=0):
-            # Firmware dispatches a press to the last visible component at it.
+            # Inspect declared stacking/coverage only; this is not a substitute
+            # for verifying the firmware's actual input dispatch on hardware.
             for entry in reversed(entries):
                 handles=entry['bounds'].get('additionalInvalidatingHandles',[])
-                if handles and handles!=[f'IndexedEnabling/{selected}/7/Data']:continue
+                if handles and handles!=[f'IndexedEnabling/{selected}/7/Parameter 10']:continue
                 left,top,width,height=map(int,entry['bounds']['bounds'].split())
                 if left<=x<left+width and top<=y<top+height:return entry
             self.fail('No touch target')
@@ -282,7 +283,12 @@ class SkinAssetsTests(unittest.TestCase):
                         self.assertEqual(entry['bounds']['acceptsHWFocus'],'No')
                         self.assertEqual(entry['handle remapping']['map'],[{'key':'Data','value':f'Parameter {parameter}'}])
                         self.assertEqual((data['buttonId'],data['numButtonsInGroup']),(target,choices))
-                        self.assertEqual((data['onImage'],data['offImage']),('hit.png','hit.png'))
+                        image=layout['touch_images'][name]
+                        self.assertEqual((data['onImage'],data['offImage']),(image,image))
+                        with Image.open(root/image) as coverage:
+                            self.assertGreaterEqual(coverage.width,width)
+                            self.assertGreaterEqual(coverage.height,height)
+                            self.assertTrue(np.all(np.asarray(coverage)[:,:,3]==3))
         actions=definitions['readout-Preset']['actions']
         self.assertIn({'version':1,'onAction':'Mouse Down','handler':'Show Overlay','handleName':'Data','additionalData':'preset menu'},actions)
 
@@ -328,7 +334,7 @@ class SkinAssetsTests(unittest.TestCase):
             name=entry['componentData']['name'];direction,_,selected=name.split()
             target=(int(selected)+(-1 if direction=='previous' else 1))%7
             self.assertEqual(entry['componentData']['data']['buttonId'],target)
-            self.assertEqual(entry['bounds']['additionalInvalidatingHandles'],[f'IndexedEnabling/{selected}/7/Data'])
+            self.assertEqual(entry['bounds']['additionalInvalidatingHandles'],[f'IndexedEnabling/{selected}/7/Parameter 10'])
         for entry in entries:
             if entry['componentData']['name'].startswith('meter-'):
                 self.assertEqual(entry['componentData']['type'],'Image')

@@ -1,0 +1,63 @@
+{
+  "schema": "voxshift-mpc-skin-compatibility-v1",
+  "base_commit": "6c73689e16013dfa44b9ec0ebcf59100ccda9186",
+  "status": "local_contract_tests_passed_actual_device_acceptance_pending",
+  "hardware_report": {
+    "model": "MPC XL",
+    "software": "3.11.0.12",
+    "observed": "Knob values/pointers respond, arc rings do not; preset arrows do not change the preset name.",
+    "scope": "User report from installed base revision; corrected skin still requires actual MPC interaction confirmation."
+  },
+  "corrections": {
+    "regular_images": "Parameterless Regular Image layers use Show for invalid own data, matching stock/SDK conditional-image shapes. Additional invalidating handles select the appropriate range.",
+    "handles": "All conditional arc and preset gates use absolute Parameter N references instead of relying on recursive /Data suffix remapping in the preview.",
+    "button_targets": "19 active surfaces use five near-invisible alpha3 native-coverage textures. Three modes share their maximum-size texture; Link, Bypass and the two arrows use native bounds. Transparent1x1hit remains only for non-touch backgrounds/legacyunderlays."
+  },
+  "touch_images": {
+    "link": "touch-link.png",
+    "bypass": "touch-bypass.png",
+    "transpose": "touch-mode.png",
+    "quantize": "touch-mode.png",
+    "robot": "touch-mode.png",
+    "previous": "touch-previous.png",
+    "next": "touch-next.png"
+  },
+  "verification": {
+    "skin_suite": {
+      "run": 31,
+      "passed": 30,
+      "skipped": 1,
+      "skip_reason": "Historical pre-concept native binary unavailable"
+    },
+    "artifact_contract_tests": 17,
+    "native_parameter_state_clip_tests_passed": 13,
+    "raw_tui": {
+      "parameterless_regular_images_show": 643,
+      "conditional_handles": 719,
+      "conditional_Data_suffixes": 0,
+      "active_native_coverage_buttons": 19,
+      "distinct_touch_textures": 5
+    },
+    "unchanged_audio_sources": {
+      "plugins/VoxShift/src/VoxShift.cpp": "127c4d0e171cb926e00d775ea5357ca6de724ae4647b5e9b851f92a61d7ae8e4",
+      "plugins/VoxShift/src/VoiceEngine.h": "a0b4346ac51a76ed2d178a62a43380c0cbc58b129b72927d785e5a90eac04029"
+    },
+    "previous_pixel_tick_meter_checks": "All original art,84tickgroups\u00d765states,Drivegeometry,meterzero/clip/hold,exactfactoringandcachebudgetsremainpassing.",
+    "firmware_acceptance": "Pending corrected-package install/reload and user device test; no browser/native API check is firmware touch dispatch proof."
+  },
+  "cache": {
+    "images": 609,
+    "rgba_bytes": 5252996,
+    "file_bytes": 1670599,
+    "budgets_met": true,
+    "baseline_png_bytes": 20544872,
+    "baseline_rgba_bytes": 52678084
+  },
+  "source_records": {
+    "mpc-skin/scripts/concept_art.py": "1da95a8f54be2657fdcea8b9649695c1b31d7d0e72669aafffcbd6ffe6aa4cb5",
+    "mpc-skin/scripts/generate_skin.py": "67159b0b18598fdcb953a2cf32017e0eeea78736747b64297b7f7174d911cf31",
+    "mpc-skin/tests/test_image_cache.py": "ca6162f7d3e17f2115f191309987549a279a3d5347d714b7221f5e644490f8ba",
+    "mpc-skin/tests/test_concept_ui.py": "33c41808d6cec4b224863e76670fd0e91257d5ab28ad002a0340767f669939d0"
+  },
+  "scope": "MPC-specific skin/input compatibility only; original concept materials, audio controls,11parameterABI, saved-state layout and DSP remain unchanged. Historical validation records remain acquisition-time evidence."
+}

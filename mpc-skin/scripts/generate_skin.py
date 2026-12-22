@@ -32,12 +32,16 @@ def style(height, colour='ffbff3ff'):
 
 
 def image_part(name, image, box, *, handle='Data', first=None, last=None, frames=None, extra_gates=()):
-    """Place original artwork once; an inclusive native gate selects its state."""
+    """Place model-free artwork; explicit native gates select its state.
+
+    Regular images have no own data handle. Stock MPC skins use Show for
+    invalid own data and apply separate invalidating handles for conditions.
+    """
     invalidating = list(extra_gates)
     if first is not None:
         invalidating.insert(0, f'RangedEnabling/{first}/{last}/{frames}/{handle}')
     return ui.entry(name, 'Image', ui.obj(('version', 2), ('imageType', 'Regular'),
-        ('colour', '0'), ('image', image)), rect(box), 'No', 'Hide', 'Always',
+        ('colour', '0'), ('image', image)), rect(box), 'No', 'Show', 'Always',
         invalidating=invalidating or None)
 
 
@@ -56,7 +60,7 @@ def main():
         layer = layout['layers'][name]
         for index, patch in enumerate(layer['patches']):
             widgets.append(image_part(f'{name} arc {index}', patch['image'], relative(patch['bounds'], box),
-                first=patch['first'], last=patch['last'], frames=layer['frames']))
+                handle=f'Parameter {parameter}', first=patch['first'], last=patch['last'], frames=layer['frames']))
         pointer = layout['pointers'][name]
         widgets.append(ui.entry(name+' pointer', 'Knob', ui.obj(('version', 4),
             ('knobType', 'RotatingImage'), ('foregroundImage', pointer['image']),
@@ -93,7 +97,8 @@ def main():
         light = layout['button_lights'][name]
         children.append(image_part(name+' light', light['image'], light['bounds'],
             handle=f'Parameter {parameter}', first=1, last=1, frames=2))
-        children.append(bound(name, 'Button', ui.button_data('hit.png', 'hit.png', 1, 1), box, parameter, focus='No'))
+        touch = layout['touch_images'][name]
+        children.append(bound(name, 'Button', ui.button_data(touch, touch, 1, 1), box, parameter, focus='No'))
     for step, name in enumerate(('transpose', 'quantize', 'robot')):
         light = layout['button_lights'][name]
         children.append(image_part(name+' light', light['image'], light['bounds'],
@@ -102,7 +107,8 @@ def main():
                               layout['buttons'][name], 4))
         # Keep the whole artwork clickable, including its painted caption.
         # Touch targets do not consume a first press just to take HW focus.
-        hit_targets.append(bound(name+' hit target', 'Button', ui.button_data('hit.png', 'hit.png', step, 3),
+        touch = layout['touch_images'][name]
+        hit_targets.append(bound(name+' hit target', 'Button', ui.button_data(touch, touch, step, 3),
                                  layout['buttons'][name], 4, focus='No'))
 
     children.append(bound('Output fader', 'Slider', ui.obj(('version', 4),
@@ -133,11 +139,12 @@ def main():
         for name, delta in [('previous', -1), ('next', 1)]:
             data = ui.button_data('hit.png', 'hit.png', (selected+delta)%7, 7)
             children.append(bound(f'{name} from {selected}', 'Button', data, layout['buttons'][name], 10,
-                                  invalidating=[f'IndexedEnabling/{selected}/7/Data']))
+                                  invalidating=[f'IndexedEnabling/{selected}/7/Parameter 10']))
+            touch = layout['touch_images'][name]
             hit_targets.append(bound(f'{name} preset hit {selected}', 'Button',
-                                     ui.button_data('hit.png', 'hit.png', (selected+delta)%7, 7),
+                                     ui.button_data(touch, touch, (selected+delta)%7, 7),
                                      layout['buttons'][name], 10, focus='No',
-                                     invalidating=[f'IndexedEnabling/{selected}/7/Data']))
+                                     invalidating=[f'IndexedEnabling/{selected}/7/Parameter 10']))
 
     # Later components receive presses first in the MPC skin renderer.
     children.extend(hit_targets)

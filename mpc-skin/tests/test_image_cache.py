@@ -301,6 +301,64 @@ class ImageCacheTests(unittest.TestCase):
                     box = self.layer_bounds(name)
                     self.assertEqual(intersection(box, patch['bounds']), patch['bounds'])
 
+    def test_firmware_layers_have_explicit_visibility_and_full_button_touch_coverage(self):
+        # Inspect serialized firmware input directly. The desktop resolver's
+        # wrapped-Data substitution and rectangular hit model are not evidence
+        # of what the device accepts.
+        def entries(value):
+            if isinstance(value, dict):
+                if 'componentData' in value and 'bounds' in value:
+                    yield value
+                for child in value.values():
+                    yield from entries(child)
+            elif isinstance(value, list):
+                for child in value:
+                    yield from entries(child)
+
+        native_entries = list(entries(self.page))
+        regular_images = 0
+        for entry in native_entries:
+            component = entry['componentData']
+            data = component['data']
+            if component['type'] == 'Image' and data.get('imageType') == 'Regular' and 'handleName' not in data:
+                regular_images += 1
+                self.assertEqual(entry['bounds']['showWhenDataModelInvalid'], 'Show', component['name'])
+            for handle in entry['bounds'].get('additionalInvalidatingHandles', []):
+                if handle.startswith(('RangedEnabling/', 'IndexedEnabling/')):
+                    self.assertNotIn('/Data', handle, 'Wrapped Data depends on unverified firmware remapping')
+
+        self.assertGreater(regular_images, 0)
+        self.assertEqual(set(self.layout['touch_images']),
+                         {'link','bypass','transpose','quantize','robot','previous','next'})
+        self.assertEqual(len({self.layout['touch_images'][name]
+                              for name in ('transpose','quantize','robot')}), 1)
+        for name, filename in self.layout['touch_images'].items():
+            with self.subTest(touch_image=name):
+                image = self.images[filename]
+                width,height = self.layout['buttons'][name][2:]
+                self.assertGreaterEqual(image.width, width)
+                self.assertGreaterEqual(image.height, height)
+                if name not in ('transpose','quantize','robot'):
+                    self.assertEqual(image.size, (width,height))
+                # A centered native image covers every target pixel, including
+                # edges/captions. Nonzero alpha is intentional for device hit
+                # testing; the old transparent hit.png remains available only
+                # for passive uses and legacy underlays.
+                left,top = (image.width-width)//2,(image.height-height)//2
+                pixels = np.asarray(image)[top:top+height,left:left+width]
+                self.assertEqual(pixels.shape, (height,width,4))
+                self.assertTrue(np.all(pixels[:,:,3] == 3))
+                self.assertTrue(np.all(pixels[:,:,:3] == 0))
+                active = [entry for entry in native_entries
+                          if entry['componentData']['name'] == name and name in ('link','bypass') or
+                          entry['componentData']['name'] == name+' hit target' or
+                          entry['componentData']['name'].startswith(name+' preset hit ')]
+                self.assertEqual(len(active), 7 if name in ('previous','next') else 1)
+                for entry in active:
+                    self.assertEqual(entry['componentData']['type'], 'Button')
+                    data = entry['componentData']['data']
+                    self.assertEqual((data['onImage'],data['offImage']), (filename,filename))
+
     def test_all_arc_and_meter_states_reconstruct_exact_visible_pixels(self):
         for name, layer in self.layout['layers'].items():
             if name in art.KNOBS:
@@ -888,7 +946,7 @@ class ImageCacheTests(unittest.TestCase):
                     topmost = None
                     for entry in reversed(entries):
                         gates = entry['bounds'].get('additionalInvalidatingHandles', [])
-                        if gates and gates != [f'IndexedEnabling/{selected}/7/Data']:
+                        if gates and gates != [f'IndexedEnabling/{selected}/7/Parameter 10']:
                             continue
                         left, top, width, height = map(float, entry['bounds']['bounds'].split())
                         if left <= x < left+width and top <= y < top+height:
@@ -905,8 +963,9 @@ class ImageCacheTests(unittest.TestCase):
                         expected = ((selected + (-1 if name == 'previous' else 1)) % 7 if parameter == 10
                                     else ('transpose', 'quantize', 'robot').index(name))
                         self.assertEqual((data['buttonId'], data['numButtonsInGroup']), (expected, count))
-                        self.assertFalse(np.any(np.asarray(self.images[data['onImage']])[:, :, 3]))
-                        self.assertFalse(np.any(np.asarray(self.images[data['offImage']])[:, :, 3]))
+                        filename = self.layout['touch_images'][name]
+                        self.assertEqual((data['onImage'],data['offImage']), (filename,filename))
+                        self.assertTrue(np.all(np.asarray(self.images[filename])[:,:,3] == 3))
 
     @unittest.skipUnless((BASELINE / 'pitch.png').exists(), 'Original raster snapshot is unavailable')
     def test_unchanged_knob_and_fader_frames_match_the_frozen_original_assets(self):
