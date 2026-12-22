@@ -19,6 +19,27 @@
 juce::AudioProcessor* JUCE_CALLTYPE createPluginFilter();
 static void require(bool condition, const char* message) { if (!condition) throw std::runtime_error(message); }
 
+class ProgramChangeRecorder final : public juce::AudioProcessorListener {
+public:
+    explicit ProgramChangeRecorder(juce::AudioProcessor& source) : processor(source) { processor.addListener(this); }
+    ~ProgramChangeRecorder() override { processor.removeListener(this); }
+    void audioProcessorParameterChanged(juce::AudioProcessor*, int, float) override {}
+    void audioProcessorChanged(juce::AudioProcessor* source, const ChangeDetails& details) override {
+        if (!details.programChanged) return;
+        messageThreadOnly = messageThreadOnly && juce::MessageManager::getInstance()->isThisTheMessageThread();
+        programs.push_back(source->getCurrentProgram());
+    }
+    bool messageThreadOnly = true;
+    std::vector<int> programs;
+private:
+    juce::AudioProcessor& processor;
+};
+
+static void dispatchTimers() {
+    juce::Thread::sleep(40);
+    juce::Timer::callPendingTimersSynchronously();
+}
+
 static std::vector<uint8_t> legacyChunk(const VoxShift& schema,float pitch,float formant,bool withPreset){
     std::vector<uint8_t> chunk{'M','P','C','P'};
     auto u32=[&](uint32_t value){for(int i=0;i<4;++i)chunk.push_back(uint8_t(value>>(8*i)));};
@@ -128,6 +149,33 @@ int main(int argc, char** argv) {
                         "Malformed normalized state partially changed controls");
         }
         std::cout << "PASS IDs, all factory programs, edited-state roundtrip and invalid-state rejection\n";
+
+        dispatchTimers(); // Drain earlier changes before observing this transaction.
+        {
+            ProgramChangeRecorder changes(*processor);
+            processor->setCurrentProgram(2);
+            processor->getParameters()[6]->setValueNotifyingHost(.372819f);
+            juce::MemoryBlock edited;
+            processor->getStateInformation(edited);
+            require(changes.programs.empty(), "Program notification escaped the message-thread timer");
+            dispatchTimers();
+            require(changes.programs == std::vector<int>{2} && changes.messageThreadOnly,
+                    "Program selection did not notify the host on the message thread");
+            juce::MemoryBlock after;
+            processor->getStateInformation(after);
+            require(after == edited, "Program notification reloaded an edited preset");
+            processor->getParameters()[6]->setValueNotifyingHost(.424242f);
+            dispatchTimers();
+            require(changes.programs.size() == 1, "Scalar edit incorrectly notified a program change");
+            processor->setStateInformation(state.getData(), static_cast<int>(state.getSize()));
+            require(changes.programs.size() == 1, "State restore notified the host synchronously");
+            dispatchTimers();
+            require(changes.programs == std::vector<int>({2, 4}) && changes.messageThreadOnly,
+                    "State restore did not notify the selected program");
+            processor->getStateInformation(after);
+            require(after == state, "Program feedback changed an edited restored state");
+        }
+        std::cout << "PASS deferred message-thread program/state notifications preserve edited settings\n";
 
         int comparisons = 0;
         for (int channels : {1, 2}) for (int rate : {8000, 44100, 48000, 96000, 192000}) for (int block : {1, 37, 128, 511}) {
@@ -282,8 +330,10 @@ int main(int argc, char** argv) {
         };
         // Actual JUCE button actions post to the message queue. A bounded native
         // run-loop pump is only used in this Mac GUI test, never in audio code.
-        auto pump = [] { for (int pass = 0; pass < 3; ++pass)
-            CFRunLoopRunInMode(kCFRunLoopDefaultMode, .02, false); };
+        auto pump = [] {
+            for (int pass = 0; pass < 3; ++pass) CFRunLoopRunInMode(kCFRunLoopDefaultMode, .02, false);
+            juce::Timer::callPendingTimersSynchronously();
+        };
         button("LINK").triggerClick(); pump();
         require(button("LINK").getToggleState() && processor->getParameters()[3]->getValue() == 1.0f,
                 "Link click did not set both the light and native control");
@@ -314,11 +364,28 @@ int main(int argc, char** argv) {
                 require(button(modes[static_cast<size_t>(face)]).getToggleState() == (face == mode),
                         "Mode faces do not follow selected mode");
         }
+        pump();
+        ProgramChangeRecorder editorPrograms(*processor);
         const int program = processor->getCurrentProgram();
         button(">").triggerClick(); pump();
         require(processor->getCurrentProgram() == (program + 1) % 7, "Next preset arrow failed");
+        require(editorPrograms.programs == std::vector<int>{(program + 1) % 7}, "Next preset arrow did not notify host Program");
         button("<").triggerClick(); pump();
         require(processor->getCurrentProgram() == program, "Previous preset arrow failed");
+        require(editorPrograms.programs == std::vector<int>({(program + 1) % 7, program}), "Previous preset arrow did not notify host Program");
+        juce::ComboBox* menu = nullptr;
+        for (int child = 0; child < editor->getNumChildComponents(); ++child)
+            if (auto* choice = dynamic_cast<juce::ComboBox*>(editor->getChildComponent(child))) menu = choice;
+        require(menu != nullptr, "Missing preset menu");
+        menu->setSelectedId(5, juce::sendNotificationSync);
+        processor->getParameters()[6]->setValueNotifyingHost(.312345f);
+        juce::MemoryBlock editedPreset, notifiedPreset;
+        processor->getStateInformation(editedPreset);
+        pump();
+        require(editorPrograms.programs == std::vector<int>({(program + 1) % 7, program, 4}) && editorPrograms.messageThreadOnly,
+                "Preset menu did not notify host Program on the message thread");
+        processor->getStateInformation(notifiedPreset);
+        require(editedPreset == notifiedPreset, "Editor preset notification discarded an immediate edit");
         processor->setCurrentProgram(6); pump();
         require(button("LINK").getToggleState(), "Factory Link value did not update button face");
         if (argc > 1) {
@@ -336,7 +403,7 @@ int main(int argc, char** argv) {
             require(juce::PNGImageFormat().writeImageToStream(image, stream), "Editor PNG write failed");
         }
         editor.reset();
-        std::cout << "PASS actual JUCE editor Link/Bypass toggles, selected mode faces and preset arrows\n";
+        std::cout << "PASS actual JUCE editor Link/Bypass toggles, mode faces, preset arrows/menu and host program notifications\n";
 #else
         juce::ignoreUnused(argc, argv);
         std::cout << "SKIP Mac editor interaction/snapshot check on this platform\n";

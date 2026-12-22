@@ -88,7 +88,9 @@ check; see [validation](../docs/VALIDATION.md).
 
 The canonical DSP and presets remain in `plugins/VoxShift/src/`. The canonical wrapper owns controls and linked motion; desktop parameters read
 those accepted values directly. Coupled host/editor notifications are published
-on the message thread at 30 Hz. Ordinary control delivery assumes one serialized
+on the message thread at 30 Hz. Preset selection and valid state restore also
+notify the host's Program controller there, preserving any subsequent edits.
+Ordinary control delivery assumes one serialized
 external writer. The audio callback takes one bounded accepted Link snapshot
 and retains its previous coherent pair if a control commit overlaps acquisition;
 it never waits for the writer. Resets requested by state/program recall apply

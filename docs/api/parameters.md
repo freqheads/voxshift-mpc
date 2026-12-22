@@ -151,6 +151,9 @@ the previous program's sound.
 The MPC exposes `preset` as parameter 10. The VST3 adapter exposes programs
 through the host program API and editor menu, not an additional audio parameter.
 Its meters are editor telemetry rather than VST3 automation parameters.
+Program selections and valid state restores publish the accepted controls and
+a host Program-change notification on the message thread. Notification does
+not recall the factory program again or discard edits made after selection.
 
 ## Native MPC state
 

@@ -124,6 +124,10 @@ the real editor through Pedalboard's public
 the main thread services GUI/controller feedback. This qualifies that host
 interaction, not arbitrary concurrent writers or an automatically serviced
 headless controller. A functioning GUI session is required for that case.
+The first exact factory-feedback gate allows up to ten seconds for cold native
+editor startup and records initial/final values and elapsed time. Subsequent
+interactive Link feedback retains a one-second budget. The complete editor
+case has a twenty-second watchdog; any deadline failure remains a failed check.
 Neither the test
 nor the host compensates latency, normalizes source audio or transfers inputs
 to a device. A missing artifact/dependency produces an explicit skip, not a

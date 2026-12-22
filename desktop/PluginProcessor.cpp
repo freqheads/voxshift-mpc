@@ -118,6 +118,7 @@ public:
         if (index < 0 || index >= getNumPrograms()) return;
         dsp.setProgram(index); // Canonical guarded bulk preset load.
         currentProgram.store(index, std::memory_order_relaxed);
+        programNotificationPending.store(true, std::memory_order_release);
         notificationsPending.store(true, std::memory_order_release);
         resetPending.store(true, std::memory_order_release);
     }
@@ -170,6 +171,7 @@ public:
         dsp.setProgram(program);
         dsp.setVisibleControlState(values, linkedOffset);
         currentProgram.store(program, std::memory_order_relaxed);
+        programNotificationPending.store(true, std::memory_order_release);
         notificationsPending.store(true, std::memory_order_release);
         resetPending.store(true, std::memory_order_release);
     }
@@ -180,11 +182,18 @@ public:
     float linkedFormantTarget() const { return dsp.linkedFormantTarget(); }
 private:
     void timerCallback() override {
-        if (!notificationsPending.exchange(false, std::memory_order_acq_rel)) return;
+        const bool controlsChanged = notificationsPending.exchange(false, std::memory_order_acq_rel);
+        const bool programChanged = programNotificationPending.exchange(false, std::memory_order_acq_rel);
+        if (!controlsChanged && !programChanged) return;
         // Publish every actual value: a rejected gesture at a joint stop may
         // leave audio unchanged while the host briefly displayed its request.
-        for (const auto* parameter : parameters)
-            const_cast<VoxParameter*>(parameter)->sendValueChangedMessageToListeners(parameter->getValue());
+        if (controlsChanged)
+            for (const auto* parameter : parameters)
+                const_cast<VoxParameter*>(parameter)->sendValueChangedMessageToListeners(parameter->getValue());
+        // JUCE's VST3 wrapper owns a separate Program controller. Synchronise
+        // it on the message thread without replaying the factory preset.
+        if (programChanged)
+            updateHostDisplay(juce::AudioProcessorListener::ChangeDetails{}.withProgramChanged(true));
     }
     void process(juce::AudioBuffer<float>& audio, bool forceBypass) {
         mpc::ScopedDenormalsOff noDenormals;
@@ -201,6 +210,7 @@ private:
     }
     VoxShift dsp;
     std::atomic<bool> notificationsPending{false};
+    std::atomic<bool> programNotificationPending{false};
     std::array<VoxParameter*, audioParameterCount> parameters{};
     std::atomic<int> currentProgram{0};
     std::atomic<bool> resetPending{false};

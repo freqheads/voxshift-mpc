@@ -10,6 +10,7 @@ survive in a fresh ignored measurements/vst3-host run directory.
 """
 from datetime import datetime, timezone
 import hashlib
+import importlib.metadata
 import importlib.util
 from pathlib import Path
 import platform
@@ -104,6 +105,8 @@ class VST3Host(unittest.TestCase):
             'schema': 'voxshift-vst3-actual-host-v1', 'status': 'running',
             'host': 'DSP Lab load_plugin / Pedalboard', 'platform': platform.platform(),
             'machine': platform.machine(), 'toolchain': toolchain(),
+            'host_versions': {'python': platform.python_version(),
+                              'pedalboard': importlib.metadata.version('pedalboard')},
             'native_sha256': cls.native_identity, 'vst3_bundle_sha256': cls.bundle_identity,
             'source_sha256': {name: sha256(ROOT / name) for name in files},
             'acceptance': 'Native/export reset=False cohorts require exact complete interleaved little-endian float32 output bytes without gain/delay/polarity fitting or compensation, finite samples, exact normalized Float readbacks and declared 2048-sample latency. Saved-state replay separately requires exact complete output after the same public reset=True initialization; its actual callback delivery and reset policy are recorded in the state check.',
@@ -278,16 +281,29 @@ class VST3Host(unittest.TestCase):
             parameters['program'].raw_value = 4 / (len(PROGRAMS) - 1)
             captured['factory_delivery'] = self.host_audio(first, source, 48000, 128)
             factory_expected = normalized_controls({**DEFAULTS, 'Output': -3, 'Mode': 1, 'Drive': 35})
-            deadline = time.monotonic() + 1.0
+            # The worker starts before show_editor() enters its public native
+            # loop. Cold hosted AppKit startup can exceed the interactive
+            # feedback budget even after component delivery has succeeded.
+            # Exact factory feedback gates readiness; subsequent interactive
+            # Link moves retain their separate one-second deadline.
+            feedback_started = time.monotonic()
+            feedback_budget = 10.0
+            deadline = feedback_started + feedback_budget
             factory_actual = {key: float(parameters[key].raw_value) for key in HOST_KEYS}
+            factory_initial = dict(factory_actual)
             while factory_actual != factory_expected and time.monotonic() < deadline:
                 time.sleep(.01)
                 factory_actual = {key: float(parameters[key].raw_value) for key in HOST_KEYS}
+            feedback_elapsed = time.monotonic() - feedback_started
             factory_state = bytes(first.raw_state)
             restored.raw_state = factory_state
             factory_component = {key: float(restored.parameters[key].raw_value) for key in HOST_KEYS}
             row.update(factory_expected_normalized=factory_expected,
                        factory_delivered_normalized=factory_actual,
+                       factory_initial_controller_normalized=factory_initial,
+                       factory_startup_feedback_budget_seconds=feedback_budget,
+                       factory_startup_feedback_elapsed_seconds=feedback_elapsed,
+                       factory_startup_ready=factory_actual == factory_expected,
                        factory_component_normalized_via_state_restore=factory_component,
                        factory_delivery_output_sha256=audio_hash(captured['factory_delivery']),
                        factory_state_sha256=hashlib.sha256(factory_state).hexdigest(),
@@ -477,7 +493,10 @@ class VST3Host(unittest.TestCase):
         # this second fresh instance untouched until the state exercise.
         restored = load_plugin(BUNDLE)
         close = Event()
+        watchdog_fired = Event()
         errors = []
+        editor_started = time.monotonic()
+        editor_budget = 20.0
 
         def work():
             try:
@@ -492,7 +511,12 @@ class VST3Host(unittest.TestCase):
         # platform event-pump framework. One serialized external control writer
         # operates while the main thread services the actual native UI loop.
         worker = Thread(target=work, name='VoxShift-host-control-writer', daemon=True)
-        watchdog = Timer(8.0, close.set)
+
+        def stop_on_deadline():
+            watchdog_fired.set()
+            close.set()
+
+        watchdog = Timer(editor_budget, stop_on_deadline)
         watchdog.daemon = True
         worker.start()
         watchdog.start()
@@ -502,7 +526,16 @@ class VST3Host(unittest.TestCase):
             close.set()
             watchdog.cancel()
             worker.join(timeout=3.0)
+            self.report['editor_lifecycle'] = {
+                'budget_seconds': editor_budget,
+                'elapsed_seconds': time.monotonic() - editor_started,
+                'watchdog_fired': watchdog_fired.is_set(),
+                'worker_finished': not worker.is_alive(),
+                'startup_readiness': 'Exact factory controller feedback within its separate ten-second startup gate before edited setters; interactive Link feedback remains one second',
+            }
+            self.save()
         self.assertFalse(worker.is_alive(), 'Actual host/editor control writer did not finish within the bounded window')
+        self.assertFalse(watchdog_fired.is_set(), 'Actual host/editor lifecycle exceeded its bounded window')
         if errors:
             # Capture the component's own state on the main thread after the
             # host editor closes. Its canonical coordinates distinguish stale
