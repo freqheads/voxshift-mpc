@@ -28,6 +28,9 @@ playing. Lower-latency prototypes are isolated research and have not been
 installed or accepted. Host compensation and monitoring paths also affect the
 timing you hear in a session.
 
+The user also reports unacceptable pad delay with both Pitch and Formant at
+zero. The current meter update does not resolve that monitoring delay.
+
 ## Sound and level
 
 Drive adds harmonics without an oversampling setting. Strong saturation can
@@ -59,12 +62,11 @@ MPC XL is the hardware used for the current trials. Earlier trials confirmed
 buttons and linked movement; the same-value Link behavior has separate native
 and desktop checks.
 
-A hardware trial confirmed moving native meters in their proper positions,
-using a green left test bar and original artwork on the right. The final update
-uses the original artwork for both channels and has been installed with all
-535 plugin files verified and MPC restarted. Confirmation of both final bars,
-silence/resume, peak markers, independent clipping and touch protection is
-still pending. The temporary test panel is absent from this package.
+The user confirms that both original-art meter bars work on the final installed
+update and resume after about one minute of silence. All 535 plugin files were
+verified before MPC restarted. Separate manual observations of peak markers,
+independent clipping and touch protection remain unqualified. The temporary
+test panel is absent from this package.
 
 The current native/skin suite passes 47 checks with one historical-binary skip.
 It checks the original materials, cache budget, control delivery, state and

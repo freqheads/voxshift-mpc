@@ -105,7 +105,8 @@
     "pixel_scope": "Exact original full-ON crops, neutral OFF panel, clipping material and cap-cover coverage. Continuous native fill/peak transforms are not claimed pixel-identical to the 25 whole-cell reference rasters.",
     "reference_frames": 25,
     "production_fill": "continuous; partial boundary cells are possible",
-    "hardware_peak_clip_touch_and_idle_acceptance": "pending"
+    "hardware_level_and_idle_acceptance": "User confirms both original-art meter bars move and resume after about one minute of silence",
+    "hardware_peak_clip_touch_acceptance": "Separate manual observations not yet reported; unqualified"
   },
   "device": {
     "model": "MPC XL",
@@ -115,7 +116,7 @@
     "mismatches": [],
     "extra_files": [],
     "app_after_authorized_restart": "active",
-    "current_update_hardware_acceptance": "pending: both artwork meters, silence/resume, native peak, independent clipping and touch shield",
+    "current_update_hardware_acceptance": "Accepted for both original-art level bars and approximately one-minute silence/resume; separate peak, independent clip and touch-shield observations remain unqualified",
     "previous_confirmed_trial": {
       "skin_tui_sha256": "77ae50cb623dc3140bd6c758255f3d0ce1991496dce60af0b3ce659b756eb885",
       "left": "Native green ColourBar at the left meter position",
@@ -134,6 +135,14 @@
       "record_sha256": "fce46c443912f77f4d5ba2e101dc7f3bbdc460beaa049639976698127466fb8b",
       "installed_binary_sha256": "42492c72d8f8f748c8615159108a39a98c4067faf471b5c05867fe0e049d97ae",
       "scope": "Historical separate SDK host test of the identified older library; does not qualify current ARM64 fae91fd12537b02a7d49a80af8ec9921934bc7024ca08fa62edac0b7ce3b4634 or the live MPC UI"
+    },
+    "current_meter_user_acceptance": {
+      "result": "Both original-art meter bars work and resume after about one minute of silence",
+      "approximate_silence_seconds": 60,
+      "skin_tui_sha256": "c82dfcbe4853ba06d5069567b7adcff6693aaa369eaba713b55d5d8e82d637d2",
+      "arm64_sha256": "fae91fd12537b02a7d49a80af8ec9921934bc7024ca08fa62edac0b7ce3b4634",
+      "package_sha256": "a5b6454a9d3dcd92780c756a39ddd7fc01c69e78b40ed1b6ec0e3b5a583af9df",
+      "scope": "Level-bar motion and silence/resume only; no inferred peak, clip or touch-shield acceptance"
     }
   },
   "vst3_validation": {
@@ -216,10 +225,17 @@
     "source_report": "measurements/latency/meter-update-raw-timing/summary.json",
     "source_report_sha256": "df6892b470a7fd4b083b0fd691001c25886a6ab67e23be96efc411b0be15373d",
     "scope": "Uncompensated native impulse measurement on this Mac; not end-to-end MPC monitoring latency",
-    "lower_latency_prototypes": "Isolated research only; not installed or accepted"
+    "lower_latency_prototypes": "Isolated research only; not installed or accepted",
+    "user_observation": {
+      "source": "Live pad playing on MPC",
+      "pitch_semitones": 0,
+      "formant_semitones": 0,
+      "result": "Delay remains unacceptable",
+      "scope": "User observation; no new end-to-end delay measurement"
+    }
   },
   "limitations": [
-    "Final MPC meter/peak/clip/touch/silence-resume acceptance pending",
+    "Separate manual peak-marker, independent clipping and touch-shield observations remain unqualified; both level bars and one-minute silence/resume are accepted",
     "No new CPU performance or listening qualification",
     "Native ABI, static artwork checks and live firmware behavior are separate claims",
     "The 2048-sample audio delay remains; this meter change is not a latency fix",
