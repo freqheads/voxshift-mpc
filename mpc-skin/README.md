@@ -52,7 +52,8 @@ preserving their own captions. The [current render](previews/voxshift-mix-full-m
 shows both corrections; [mode-state renders](previews/mode-selection-materials.png)
 show all three selections. The current [artwork record](../evidence/mix-mode-artwork.json)
 contains 36 passing local checks, nine real-Chrome passes and 245 exact unaffected
-cached frames. Updated device appearance remains pending installation/reload.
+cached frames. The `0f407d8` UI is installed and reloaded with all 617 package
+hashes verified; updated device appearance awaits user confirmation.
 
 Candidate PNG files shrink from **20,544,872 to 1,692,278 bytes**. Unique decoded
 RGBA pixels shrink from **52,678,084 to 5,225,092 bytes**. These are 12.1× and 10.08×

@@ -281,7 +281,8 @@ uses the actual generated TUI with Mix at 100% and Quantize selected. Current
 [artwork evidence](../evidence/mix-mode-artwork.json) records 36 passing local
 checks, nine real-Chrome checks and 245 unchanged cached frames across Pitch,
 Formant, Drive and both meters. Existing button bindings and audio sources are
-unchanged. Updated device visuals still require confirmation after installation.
+unchanged. The `0f407d8` UI is installed with all 617 package hashes verified,
+and the MPC app reloaded successfully. Updated device visuals await user confirmation.
 
 ## Meter artwork correction
 
