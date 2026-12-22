@@ -1,0 +1,47 @@
+name: Build and validate VoxShift VST3
+on:
+  workflow_dispatch:
+  push:
+    paths: ['desktop/**', 'plugins/VoxShift/src/**', 'framework/**', 'tests/test_vst3_host.py', 'requirements-*.txt', '.github/workflows/vst3.yml']
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  macos-vst3:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/checkout@v4
+        with:
+          repository: juce-framework/JUCE
+          ref: 29396c22c93392d6738e021b83196283d6e4d850
+          path: .sdk-tools/JUCE
+      - name: Install pinned developer dependencies
+        run: python -m pip install -r requirements-build.txt -r requirements-dsp-lab.txt 'cmake>=3.22,<5' 'ninja>=1.11,<2'
+      - name: Build and verify the native MPC library
+        run: python BUILD_VOXSHIFT.py --native
+      - name: Configure VST3 and adapter checks
+        run: cmake -S desktop -B desktop/build -G Ninja -DJUCE_DIR="$PWD/.sdk-tools/JUCE" -DPython3_EXECUTABLE="$(command -v python)" -DCMAKE_BUILD_TYPE=Release
+      - name: Build VST3 and adapter checks
+        run: cmake --build desktop/build --config Release --target VoxShift_VST3 VoxShiftAdapterTests --parallel 3
+      - name: Check processor, state and editor contracts
+        run: ctest --test-dir desktop/build -C Release --output-on-failure
+      - name: Load the exported VST3 in an actual host
+        run: python -m unittest discover -s tests -p test_vst3_host.py -v
+      - name: Verify the final local signature
+        run: codesign --verify --deep --strict desktop/build/VoxShift_artefacts/Release/VST3/VoxShift.vst3
+      - name: Package development VST3
+        run: |
+          mkdir -p desktop/dist
+          ditto -c -k --sequesterRsrc --keepParent desktop/build/VoxShift_artefacts/Release/VST3/VoxShift.vst3 desktop/dist/voxshift-macos-vst3.zip
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: VoxShift-macOS-VST3
+          path: |
+            desktop/dist/*.zip
+            desktop/build/Testing/Temporary/LastTest.log
+            measurements/vst3-host/**/*.json

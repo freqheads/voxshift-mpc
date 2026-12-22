@@ -1,0 +1,83 @@
+{
+  "schema": "voxshift-same-value-controls-verification-v1",
+  "source_context": "Final tested working-tree snapshots before commit; source hashes identify actual tested files, independently of the base Git commit recorded in the raw suite.",
+  "source_sha256": {
+    "plugins/VoxShift/src/VoxShift.cpp": "bb043d21f70f272fcf158973c1602ed63270f533d92ba22f9c9a1a02cb2d69a3",
+    "plugins/VoxShift/src/VoiceEngine.h": "fc2cbda6f517125079dc9a9490b13e9fc47dc072088f23519801cf391b4cb7d4",
+    "framework/mpc_plugin.h": "5d23a58bcb2b3b0641747835a7081c7891f8d159b07e78cd6db259fc074933fe",
+    "mpc-skin/scripts/generate_skin.py": "b3676ce566c66b7255a730c71aa73308ba2c0ebbc17b625ea922612cbc7cfcdd",
+    "plugins/VoxShift/plugin.json": "c5f8c50c8c18801787d63675d505f3b9099b677c70e9de4143363d7c8476935c"
+  },
+  "native_binary_sha256": "c617862efd9eb410787122108e61af8d122bca1bae5ad58040b1247880a6c7a5",
+  "state_contract": {
+    "native_extra_version": 3,
+    "native_mpcp_envelope_version": 2,
+    "vst3_xml_version": 3,
+    "link_enable": "Pitch unchanged; Formant snaps to the exact normalized Pitch Float",
+    "changed_linked_gesture": "Either control sets both to the exact accepted normalized Float across full endpoints",
+    "link_off": "Visible positions unchanged",
+    "legacy": "No-extra/v1/v2 static sound retains exact imported engine offset while both visible knobs show Pitch; first changed linked gesture or real Link-off clears compatibility offset; identical echoes preserve it"
+  },
+  "package_sha256": "c4545f95181015b16a8ee95f04947025ff8d62142242901447560d0fe906442a",
+  "plugin_files": 617,
+  "arm_binary_sha256": {
+    "VST/voxshift-arm32.so": "01d067a36f69b77d30c1e6226a4cf60646028ecc78de34830f3c3ad57f66e1e8",
+    "VST/voxshift-arm64.so": "023e395faea384427cf257fbff7ae7effc8c65a2cf180bba5befed5f5266e513"
+  },
+  "skin_tui_sha256": "a7ff001fc5904a6041ba6ed807fbf6e5bc12781bbbc3c30e8580dd089cff0881",
+  "image_cache": {
+    "png_bytes": 1685683,
+    "unique_decoded_rgba_bytes": 5228392,
+    "png_count": 609
+  },
+  "native_and_skin_suite": {
+    "tests": 46,
+    "passed": 45,
+    "skipped": 1,
+    "failures": 0,
+    "errors": 0,
+    "skip": "Existing unavailable historical native binary",
+    "raw_report": "native-and-skin.json",
+    "raw_report_sha256": "41f44cf9a862f0642474f9be2e62b8db2cc112dc11b45d4dc1ecd936d34d59e3"
+  },
+  "rapid_native_delivery": {
+    "serialized_setters": 1086,
+    "interleaved_audio_callbacks": 94,
+    "blocks": [
+      1,
+      37,
+      128,
+      511
+    ],
+    "acceptance": "Both controls equal the exact latest accepted Float after every completed setter; peer notifications carry actual accepted values",
+    "scope": "Uneven serialized host delivery, not arbitrary concurrent control-writer transactions"
+  },
+  "meter_lifecycle": {
+    "silence_rate_hz": 48000,
+    "virtual_silence_seconds": 60,
+    "notifications_per_channel": 1800,
+    "additional_cases": "Resumed asymmetric audio; mains stop/start; program/state recall;44.1/48/96k rates and1/37/128/511 blocks; internal bypass dry metering",
+    "scope": "Native producer/ABI; no inference about a live firmware subscription or routing"
+  },
+  "native_notification_regression": {
+    "old_native_sha256": "fbabe3de5d0f5b907fca37dcc4536f172aacec5f2e72a0313a41cebffb9dca12",
+    "old_rebuild_calls": 7,
+    "old_regression": "failed as expected",
+    "fixed_native_sha256": "c617862efd9eb410787122108e61af8d122bca1bae5ad58040b1247880a6c7a5",
+    "fixed_regression": "passed: zero page rebuilds and complete ordered final0..7+Preset10 control publications",
+    "interpretation": "Removes a definite audio/control-path UI rebuild risk; the native callback test does not prove the cause of the reported live MPC failure"
+  },
+  "device": {
+    "model": "MPC XL",
+    "current_update": "Built and tested; installation/restart awaiting saved-project confirmation",
+    "prior_installed_trial": "offset-following-trial.json",
+    "later_user_report": "Neither bypass active; same track has signal; preset name changes but no audible effect or meter motion; reopening page does not recover",
+    "isolated_installed_library": "Functional in a separate SDK host on the same MPC using generated synthetic input; not live MPC instance qualification",
+    "current_update_hardware_acceptance": "pending"
+  },
+  "limitations": [
+    "Historical linked automation may need to be re-recorded for same-value gestures",
+    "This update does not requalify CPU timings or listening",
+    "Native/UI/binary tests and the live MPC app trial are distinct claims"
+  ]
+}

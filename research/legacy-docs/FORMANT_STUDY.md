@@ -105,7 +105,7 @@ split**, not never-seen statistical evidence. A final equivalence claim needs
 fresh material, a predeclared listening procedure and adequate power. No human
 listening verdict has been recorded.
 
-The [research evidence](../evidence/formant-research/) preserves scalar metrics,
+The [research evidence](../../evidence/formant-research) preserves scalar metrics,
 frozen source/build identities, rejected-variant results, rate/block repeats and
 source snapshots. Historical reports keep their original dependency and source
 identities. Local audio and vendor binaries are not checked in.

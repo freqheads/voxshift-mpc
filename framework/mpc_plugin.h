@@ -654,8 +654,9 @@ public:
         if (data == nullptr || size < 12 || std::memcmp(data, "MPCP", 4) != 0) return false;
         struct RestoreScope {
             std::atomic<bool>& flag;
-            explicit RestoreScope(std::atomic<bool>& f) : flag(f) { flag.store(true, std::memory_order_release); }
-            ~RestoreScope() { flag.store(false, std::memory_order_release); }
+            bool previous;
+            explicit RestoreScope(std::atomic<bool>& f) : flag(f), previous(flag.exchange(true, std::memory_order_acq_rel)) {}
+            ~RestoreScope() { flag.store(previous, std::memory_order_release); }
         } restoreScope(restoringState_);
         size_t pos = 4;
         auto getU32 = [&](uint32_t& v) { if (pos + 4 > size) return false; v = 0; for (int i = 0; i < 4; ++i) v |= (uint32_t)data[pos + (size_t)i] << (8 * i); pos += 4; return true; };
@@ -684,7 +685,9 @@ public:
             }
         }
         uint32_t extraLen = 0;
-        if (getU32(extraLen) && pos + extraLen <= size && extraLen > 0) loadExtraState(data + pos, extraLen);
+        // A valid empty extension is still a state-load event. Older plugins
+        // may need to migrate parameter meaning even before they had extra data.
+        if (getU32(extraLen) && pos + extraLen <= size) loadExtraState(data + pos, extraLen);
         stateLoadPending_.store(true, std::memory_order_release);
         return true;
     }
@@ -822,6 +825,14 @@ public:
     void setProgram(int i)
     {
         if (programs_.empty() || i < 0 || i >= (int)programs_.size()) return;
+        // Factory programs are a bulk control restore, not a sequence of
+        // interactive gestures. Preserve an outer chunk-restore scope.
+        struct ProgramRestoreScope {
+            std::atomic<bool>& flag;
+            bool previous;
+            explicit ProgramRestoreScope(std::atomic<bool>& f) : flag(f), previous(flag.exchange(true, std::memory_order_acq_rel)) {}
+            ~ProgramRestoreScope() { flag.store(previous, std::memory_order_release); }
+        } restoreScope(restoringState_);
         currentProgram_ = i;
         const Program& p = programs_[(size_t)i];
         const uint8_t locked = mpeLockedGroups();

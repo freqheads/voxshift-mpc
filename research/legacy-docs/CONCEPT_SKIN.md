@@ -68,7 +68,7 @@ no audio. A normal `BUILD_VOXSHIFT.py` run also compiles and executes audio chec
 
 Installer: `plugins/VoxShift/dist/voxshift-0.2.0-mpc.zip`.
 Interactive asset preview: `plugins/VoxShift/build/concept-preview/index.html`.
-The README's versioned [installed-skin preview](../mpc-skin/previews/voxshift-0.2.0-installed-mpc.png)
+The README's versioned [installed-skin preview](../../mpc-skin/previews/voxshift-0.2.0-installed-mpc.png)
 is rendered from `~/Documents/MPC 3/VST2 Plugins/FreqHeads - VST - VoxShift/Plugin Skins`
 with native Deep House readbacks. It is not an MPC application screenshot.
 Native-state PNGs: the `neutral`, `deep-house`, `robot` and `bypass` subfolders
@@ -76,9 +76,9 @@ there. These PNGs use values read from the compiled native plugin after audio
 processing, rendered through the generated TUI tree. The browser preview edits
 visual state and can replay captured meter motion; it does not run plugin DSP.
 
-[`concept_art.py`](../mpc-skin/scripts/concept_art.py) owns source slicing,
+[`concept_art.py`](../../mpc-skin/scripts/concept_art.py) owns source slicing,
 measured geometry, original-material extraction and native image placement;
-[`generate_skin.py`](../mpc-skin/scripts/generate_skin.py) owns the native
+[`generate_skin.py`](../../mpc-skin/scripts/generate_skin.py) owns the native
 bindings, frame-range gates, touch targets and Q-Link map.
 The browser preview also opens the preset menu with one click; every choice
 loads the complete factory control state. Its mode buttons expose their
@@ -214,7 +214,7 @@ state remain. No PNG compression setting changes. The added touch bitmaps are
 included in the cache totals above and both 10× limits still pass.
 
 The final candidate has user confirmation from actual MPC presses. The
-[compatibility record](../evidence/mpc-skin-compatibility.json)
+[compatibility record](../../evidence/mpc-skin-compatibility.json)
 tracks local checks and physical acceptance status separately. Historical
 browser, artwork and plugin records retain their acquisition-time results.
 
@@ -261,7 +261,7 @@ the 130 Pitch/Formant reference frames remain exact outside their protected
 tick masks. Drive's and Mix's 65 reference frames are intentionally corrected. The older
 claim that all 309 knob/fader frames matched the frozen rasters describes the
 earlier export. Its acquisition records remain unchanged.
-The [Drive before/after crop](../mpc-skin/previews/drive-ring-correction.png)
+The [Drive before/after crop](../../mpc-skin/previews/drive-ring-correction.png)
 shows the ring repair and restored scale ticks.
 
 ## Consistent mode selection artwork
@@ -277,10 +277,10 @@ image, which the caller closes and must not fit again. All inactive faces,
 selected Transpose and destination caption cores retain original pixels. Five
 focused checks cover exact whole-face matching outside captions, preservation,
 caption ghosts and repair seams.
-The [mode-state render](../mpc-skin/previews/mode-selection-materials.png) shows
-each selected face. The [full-scale Mix render](../mpc-skin/previews/voxshift-mix-full-mpc.png)
+The [mode-state render](../../mpc-skin/previews/mode-selection-materials.png) shows
+each selected face. The [full-scale Mix render](../../mpc-skin/previews/voxshift-mix-full-mpc.png)
 uses the actual generated TUI with Mix at 100% and Quantize selected. Current
-[artwork evidence](../evidence/mix-mode-artwork.json) records 37 passing local
+[artwork evidence](../../evidence/mix-mode-artwork.json) records 37 passing local
 checks, nine real-Chrome checks and 245 unchanged cached frames across Pitch,
 Formant, Drive and both meters. Existing button bindings and audio sources are
 unchanged. The `0f407d8` UI is installed with all 617 package hashes verified,
@@ -352,7 +352,7 @@ native rendering and the browser use the complementary `0..999` of `1001`
 gate for the peak marker. This prevents it showing through the red overlay's
 transparent difference pixels as isolated white speckles. The marker returns
 inside its held cell when the clip indication clears.
-The earlier [before/after crop](../mpc-skin/previews/meter-peak-correction.png)
+The earlier [before/after crop](../../mpc-skin/previews/meter-peak-correction.png)
 records the preceding peak-overlay correction. The subsequent zero alignment
 changes only artwork, frame/hold placement and scale labels. Its C++ clip
 threshold, telemetry mapping, release and publication timing are unchanged.
@@ -416,22 +416,22 @@ distinct states, a connected growing arc and clear crop borders. Clip checks
 cover per-channel threshold events,
 publication and reset behavior, post-output gain/bypass, the independent native
 overlay gate and unchanged audio. The
-[compatibility record](../evidence/mpc-skin-compatibility.json) covers the current
+[compatibility record](../../evidence/mpc-skin-compatibility.json) covers the current
 image visibility, explicit handles, native-coverage button targets, cache totals
 and local checks. User interaction confirms the final candidate's lights and
 buttons on this MPC; earlier preview passes alone did not cover that behavior.
-The preceding [knob-ring/tick record](../evidence/knob-ring-ticks.json) covers the
+The preceding [knob-ring/tick record](../../evidence/knob-ring-ticks.json) covers the
 Drive repair, protected tick pixels, reference scope, cache totals and visual
 checks. The preceding
-[zero-alignment record](../evidence/meter-zero-alignment.json) retains the
+[zero-alignment record](../../evidence/meter-zero-alignment.json) retains the
 whole-cell meter mapping, tick/clip boundary, hold placements, scale labels and
 its acquisition-time cache totals. The earlier
-[peak-overlay record](../evidence/meter-peak-overlay.json) retains its clipped
+[peak-overlay record](../../evidence/meter-peak-overlay.json) retains its clipped
 and near-clipped paint-order composites, marker geometry and browser behavior.
 The earlier
-[meter bevel and clip record](../evidence/meter-bevel-clip.json) retains its
+[meter bevel and clip record](../../evidence/meter-bevel-clip.json) retains its
 source/runtime cohort. The earlier
-[image-cache record](../evidence/ui-image-cache.json) remains evidence for its
+[image-cache record](../../evidence/ui-image-cache.json) remains evidence for its
 preceding export. These checks do not establish total MPC RAM usage, hardware
 appearance or touch behavior. Earlier verification hashes describe their older
 export.
@@ -444,13 +444,13 @@ image representation.
 
 The P100 button update added full-face mode and preset-arrow touch targets and
 the single-press preset menu described above. Its retained
-[button verification](../evidence/parameter-100/ui-button-verification.json)
+[button verification](../../evidence/parameter-100/ui-button-verification.json)
 records eight real-Chrome checks and nine passing native/asset checks; the
 previous-binary audio comparison was skipped because that older binary was not
 available in the isolated worktree. These checks cover exclusive mode selection,
 all seven preset choices and complete native program control state. They do not
 establish actual MPC touch behavior or sonic parity. The
-[independent source review](../evidence/parameter-100/agent081-ui-review.json)
+[independent source review](../../evidence/parameter-100/agent081-ui-review.json)
 binds that update's source, generated skin, native binary and browser preview
 to its acquisition-time hashes. The image-reuse export is a subsequent change.
 
@@ -461,7 +461,7 @@ dry and Robot with the frozen tone probe. These checks establish integration
 and preserved measurement behavior; hardware and listening acceptance remain
 unverified. Historical 0.1.0 evidence retains its original revision and hashes.
 
-[The 0.2.0 evidence record](../evidence/concept-skin-0.2.0.json) includes artifact
+[The 0.2.0 evidence record](../../evidence/concept-skin-0.2.0.json) includes artifact
 hashes and the historical validator advisories, including short secondary hit
 areas and two large filmstrips. The large-filmstrip advisories belong to that
 older representation. Current image sizes come from `image-cache.json`; actual

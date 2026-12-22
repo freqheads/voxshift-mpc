@@ -1,0 +1,73 @@
+cmake_minimum_required(VERSION 3.22)
+project(VoxShiftDesktop VERSION 0.2.0 LANGUAGES C CXX)
+
+set(JUCE_DIR "" CACHE PATH "JUCE 8.0.12 source checkout")
+if(NOT EXISTS "${JUCE_DIR}/CMakeLists.txt")
+    message(FATAL_ERROR "Set JUCE_DIR to a JUCE 8.0.12 source checkout")
+endif()
+find_package(DSPLab CONFIG QUIET)
+if(NOT DSPLab_FOUND)
+    find_package(Python3 COMPONENTS Interpreter REQUIRED)
+    execute_process(COMMAND "${Python3_EXECUTABLE}" -c
+        "from dsp_lab.cpp import cmake_dir; print(cmake_dir())"
+        OUTPUT_VARIABLE _dsp_lab_cmake OUTPUT_STRIP_TRAILING_WHITESPACE
+        RESULT_VARIABLE _dsp_lab_result)
+    if(NOT _dsp_lab_result EQUAL 0)
+        message(FATAL_ERROR "Install requirements-dsp-lab.txt in Python3_EXECUTABLE or set DSPLab_DIR")
+    endif()
+    find_package(DSPLab CONFIG REQUIRED PATHS "${_dsp_lab_cmake}" NO_DEFAULT_PATH)
+endif()
+
+add_subdirectory("${JUCE_DIR}" "${CMAKE_BINARY_DIR}/JUCE" EXCLUDE_FROM_ALL)
+juce_add_plugin(VoxShift
+    COMPANY_NAME "FreqHeads"
+    BUNDLE_ID "com.freqheads.voxshift"
+    PLUGIN_MANUFACTURER_CODE FqHd
+    PLUGIN_CODE FzhR
+    FORMATS VST3
+    PRODUCT_NAME "VoxShift"
+    IS_SYNTH FALSE
+    NEEDS_MIDI_INPUT FALSE
+    NEEDS_MIDI_OUTPUT FALSE
+    COPY_PLUGIN_AFTER_BUILD FALSE
+    VST3_CATEGORIES Fx Pitch\ Shift)
+target_sources(VoxShift PRIVATE PluginProcessor.cpp)
+set(_voxshift_notices "${CMAKE_CURRENT_BINARY_DIR}/Content")
+file(MAKE_DIRECTORY "${_voxshift_notices}")
+configure_file("${CMAKE_CURRENT_SOURCE_DIR}/../LICENSE" "${_voxshift_notices}/VoxShift-MPC-SDK-LICENSE.txt" COPYONLY)
+configure_file("${CMAKE_CURRENT_SOURCE_DIR}/licenses/DSP-Lab-LICENSE.txt" "${_voxshift_notices}/DSP-Lab-LICENSE.txt" COPYONLY)
+configure_file("${JUCE_DIR}/LICENSE.md" "${_voxshift_notices}/JUCE-LICENSE.md" COPYONLY)
+configure_file("${CMAKE_CURRENT_SOURCE_DIR}/THIRD_PARTY_NOTICES.md" "${_voxshift_notices}/THIRD_PARTY_NOTICES.md" COPYONLY)
+juce_add_bundle_resources_directory(VoxShift_VST3 "${_voxshift_notices}")
+target_include_directories(VoxShift PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/../framework")
+target_compile_features(VoxShift PRIVATE cxx_std_17)
+# Match the MPC's production arithmetic. In particular do not enable fast-math,
+# forced contraction changes, or LTO in this first desktop integration.
+if(CMAKE_CXX_COMPILER_ID MATCHES "Clang|GNU")
+    target_compile_options(VoxShift PRIVATE -O2 -fno-fast-math)
+endif()
+target_compile_definitions(VoxShift PUBLIC
+    JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0 JUCE_VST3_CAN_REPLACE_VST2=0)
+target_link_libraries(VoxShift PRIVATE DSPLab::runtime juce::juce_audio_utils
+    PUBLIC juce::juce_recommended_config_flags juce::juce_recommended_warning_flags)
+if(APPLE)
+    # JUCE emits final VST3 metadata after the initial link/sign step.
+    add_custom_command(TARGET VoxShift_VST3 POST_BUILD
+        COMMAND /usr/bin/codesign --force --sign - "$<TARGET_BUNDLE_DIR:VoxShift_VST3>"
+        VERBATIM)
+endif()
+
+include(CTest)
+if(BUILD_TESTING)
+    juce_add_console_app(VoxShiftAdapterTests PRODUCT_NAME "VoxShiftAdapterTests")
+    target_sources(VoxShiftAdapterTests PRIVATE AdapterTests.cpp)
+    target_include_directories(VoxShiftAdapterTests PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/../framework" "${JUCE_DIR}/modules")
+    target_compile_features(VoxShiftAdapterTests PRIVATE cxx_std_17)
+    if(CMAKE_CXX_COMPILER_ID MATCHES "Clang|GNU")
+        target_compile_options(VoxShiftAdapterTests PRIVATE -O2 -fno-fast-math)
+    endif()
+    target_compile_definitions(VoxShiftAdapterTests PRIVATE
+        JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0 JUCE_VST3_CAN_REPLACE_VST2=0 JUCE_GLOBAL_MODULE_SETTINGS_INCLUDED=1)
+    target_link_libraries(VoxShiftAdapterTests PRIVATE VoxShift DSPLab::runtime)
+    add_test(NAME VoxShiftAdapter COMMAND VoxShiftAdapterTests)
+endif()

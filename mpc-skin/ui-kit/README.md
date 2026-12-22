@@ -1,13 +1,11 @@
 # UI kit: film-strip knobs, faders and switches
 
 A themed set of control graphics for MPC plugin skins, drawn by `mpc-skin/scripts/make_ui_kit.py`
-(standard-library Python, no image libraries). The pre-rendered default theme is in
-`mpc-skin/ui-kit/mpc-red/`; every other theme is rendered on demand. The assets are MIT-licensed with
+(standard-library Python, no image libraries). Themes are rendered on demand;
+the regeneration command below also creates a local preview. The assets are MIT-licensed with
 the rest of the SDK and contain nothing from the MPC firmware.
 
-![preview](../../ui-kit/preview.png)
-
-Rows in the preview: unipolar knob, bipolar knob (each also at the small size), unipolar and
+Rows in a generated preview: unipolar knob, bipolar knob (each also at the small size), unipolar and
 bipolar horizontal faders, vertical faders, the toggle, the LED push button and the 2-, 3- and
 4-way segment buttons.
 

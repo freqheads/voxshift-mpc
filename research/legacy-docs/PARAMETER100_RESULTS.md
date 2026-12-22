@@ -6,13 +6,13 @@ fix the Robot target and the tracker's 65 Hz search boundary. The skin changes
 make Transpose, Quantize, Robot, both preset arrows and the preset menu respond
 to a press. New TD-PSOLA and Drive implementations remain research candidates.
 
-The adopted [protocol](../evidence/parameter-100/PROTOCOL.md) fixes controls,
+The adopted [protocol](../../evidence/parameter-100/PROTOCOL.md) fixes controls,
 signals, timing, metrics, screening budgets and retention before capture.
-[The registry](../evidence/parameter-100/agents.json) records actual agent
+[The registry](../../evidence/parameter-100/agents.json) records actual agent
 launches: all 100 unique agents completed. The final capture ledger contains
 1,255 physical outputs (1,012 native and 243 reference), including all 22
 original auxiliaries. Planned roles are not counted as completed work. The
-[selection review](../evidence/parameter-100/agent085-selection.md) records the
+[selection review](../../evidence/parameter-100/agent085-selection.md) records the
 decision before the two subsequent complete native matrices described below.
 
 ## Production changes and controls
@@ -38,7 +38,7 @@ additional offset. Mix retains its measured linear law, Output remains the
 post-mix dB gain, and Bypass selects latency-aligned dry audio while overriding Output.
 An overall neutral pad or reference-like startup noise was not added.
 
-The [skin verification](../evidence/parameter-100/agent081-ui-review.json)
+The [skin verification](../../evidence/parameter-100/agent081-ui-review.json)
 checks the complete button faces/captions, all seven preset choices, arrow wrap
 and a single-press menu. Eight actual Chrome checks and nine native/asset checks
 pass; the old pre-concept-binary comparison is unavailable in this worktree.
@@ -53,7 +53,7 @@ restores too. The original meter campaign preserves its initial snapshot-loss
 failure and the observed 158 notifications versus its declared 157-count screen;
 that screen was not changed to declare a pass. Valid preset/state restoration
 does not establish rejection of malformed state or seamless live switching.
-The source-only [state boundary review](../evidence/parameter-100/agent082-state-boundary-audit.md)
+The source-only [state boundary review](../../evidence/parameter-100/agent082-state-boundary-audit.md)
 also records preexisting framework limits: nonfinite native controls are not
 universally rejected, and a rejected truncated restore can partially change
 state. Python adapter validation is separate from native safety; no malformed
@@ -85,8 +85,8 @@ its features recomputed, and then disposed under the predeclared policy. Those
 matching digests attest acquisition-time file equality; the disposed candidate
 audio is not represented as a currently retained listening archive.
 
-[Production descriptors](../evidence/parameter-100/production-full-matrix-descriptors.json)
-and [grain descriptors](../evidence/parameter-100/grain-full-matrix-descriptors.json)
+[Production descriptors](../../evidence/parameter-100/production-full-matrix-descriptors.json)
+and [grain descriptors](../../evidence/parameter-100/grain-full-matrix-descriptors.json)
 retain every logical case, absolute levels, peaks, exceedances and changes.
 The following medians are descriptive aggregates over the declared windows and
 channels. They are not a whole-plugin score or a perceptual acceptance test.
@@ -132,7 +132,7 @@ universal overlap-energy normalization. The retained H250 neutral diagnostic
 remains close to its fixed-delay source without adding input-independent noise;
 that observation does not establish transparent neutral behavior on all inputs.
 
-The [retained static mode results](../evidence/parameter-100/agent061-report.md)
+The [retained static mode results](../../evidence/parameter-100/agent061-report.md)
 resolve 22 of 23 declared windows within the original 20-cent pitch budget;
 one linked +24 fallback fundamental stays unresolved. Quantize's maximum
 resolved target error is 0.410 cent, Robot's is 1.787 cents, and linked ±12
@@ -192,7 +192,7 @@ checks skip because their complete three-binary cohort is absent. The skin suite
 runs ten: nine pass and the unavailable pre-concept-binary comparison skips.
 Existing C011 verification adds 25 actual native audio checks; the eight Chrome
 checks retain their original provenance. The
-[test record](../evidence/parameter-100/final-test-verification.json) distinguishes
+[test record](../../evidence/parameter-100/final-test-verification.json) distinguishes
 newly executed suites, retained checks and each full-matrix binary.
 
 To regenerate an anonymous full-matrix descriptor report from the completed

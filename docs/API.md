@@ -1,0 +1,34 @@
+# VoxShift API guide
+
+VoxShift exposes a small C++ audio engine and two plugin adapters. Applications
+using an installed plugin should use the host's controls and automation; these
+guides are for integrations, tests and contributions.
+
+| Task | Guide |
+| --- | --- |
+| Process audio with the shared C++ engine | [DSP engine](api/engine.md) |
+| Map controls, presets and saved state | [Parameters and state](api/parameters.md) |
+| Render the actual native plugin or check a change | [Validation tools](api/validation.md) |
+| Build either plugin format | [Build guide](BUILD.md) |
+| Extend reusable test/runtime components | [DSP Lab integration](DSP_LAB.md) |
+
+The engine lives in [`VoiceEngine.h`](../plugins/VoxShift/src/VoiceEngine.h).
+The MPC adapter is [`VoxShift.cpp`](../plugins/VoxShift/src/VoxShift.cpp), using
+the bundled SDK. The VST3 adapter lives in [`desktop/`](../desktop/README.md)
+and uses JUCE around the canonical MPC processor. Both formats use the same
+production engine, normalized control conversion and programs, and report 2,048
+samples of latency.
+
+The core is a source-level C++17 API, not a stable shared-library ABI. Native
+parameter IDs, format identities and accepted saved-state formats are
+compatibility contracts. Preserve those contracts when changing an adapter.
+MPC and VST3 state containers are format-specific and are not interchangeable.
+
+Generic signals, hosting support, file I/O, metrics, browser transport, temporary
+storage, provenance and CPU statistics belong in the pinned DSP Lab package.
+The [shared API reference](https://github.com/freqheads/dsp-lab/blob/182cac4bebd4c2fe28714a711bcf00e8f22f0a88/docs/API.md)
+documents those mechanisms; VoxShift owns its control mappings, composition,
+fixtures and acceptance criteria.
+
+See [development](DEVELOPMENT.md) before changing DSP or adapter behavior.
+Return to [all documentation](README.md).

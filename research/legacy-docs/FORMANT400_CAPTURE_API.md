@@ -133,4 +133,4 @@ Keep audio, vendor binaries, private manifest/execution metadata and blind keys
 local. Only reviewed identity-safe scalar evidence, code and documentation may
 be committed. These measurements supply no listening, sonic-identity, MPC,
 deployment or release verdict. The predeclared qualification criteria remain in
-the [F400 validation protocol](../evidence/formant-400/validation-protocol.md).
+the [F400 validation protocol](../../evidence/formant-400/validation-protocol.md).
