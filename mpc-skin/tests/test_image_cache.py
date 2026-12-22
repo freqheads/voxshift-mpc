@@ -210,7 +210,8 @@ class ImageCacheTests(unittest.TestCase):
             for key in ('size', 'frames', 'fader_frames', 'knobs', 'readouts', 'buttons', 'meters', 'fader'):
                 expected = original[key]
                 if key == 'knobs':
-                    expected = {**expected, 'drive': list(art.bounds((885,279,1160,530)))}
+                    expected = {**expected, 'drive': list(art.bounds((885,279,1160,530))),
+                                'mix': [852,198,200,177]}
                 self.assertEqual(self.layout[key], expected, key)
 
         recorded = {entry['filename']: entry for entry in self.inventory['images']}
@@ -468,6 +469,91 @@ class ImageCacheTests(unittest.TestCase):
                 finally:
                     actual.close()
             self.assertEqual(len(signatures), 65, 'Drive lost distinct animation states')
+        finally:
+            zero.close()
+
+    def test_mix_ring_and_pointer_share_the_measured_center_through_the_complete_sweep(self):
+        # Independent source-art measurements locate the chrome face/ring at
+        # (1319,423). The old crop cut into the left
+        # track and rotated around the authored marker's tilted position.
+        source_box = (1181,279,1458,530)
+        self.assertEqual(art.KNOBS['mix'], (source_box, (1319,423), 88))
+        bounds = self.layout['knobs']['mix']
+        self.assertEqual(bounds, [852,198,200,177])
+        pointer = self.layout['pointers']['mix']
+        px,py,pw,ph = pointer['bounds']
+        self.assertEqual((px+pw/2,py+ph/2), (952,300))
+        self.assertEqual((pw,ph), (112,112))
+        marker = self.images[pointer['image']]
+        self.assertEqual(marker.size, (pw,ph))
+
+        def marker_angle(image):
+            # The bright authored marker core identifies direction without
+            # allowing its soft asymmetric bloom to move the angular oracle.
+            alpha = np.asarray(image)[:,:,3].astype(float)
+            my,mx = np.mgrid[:image.height,:image.width]
+            weights = np.where(alpha >= 160, alpha, 0)
+            self.assertGreater(float(weights.sum()), 0)
+            dx = np.average(mx+.5-image.width/2, weights=weights)
+            dy = np.average(my+.5-image.height/2, weights=weights)
+            return float(np.degrees(np.arctan2(dy,dx)) % 360)
+
+        upright_error = (marker_angle(marker)-270+180) % 360-180
+        self.assertLessEqual(abs(upright_error), 1, 'Mix canonical marker is not upright')
+        yy,xx = np.mgrid[:bounds[3],:bounds[2]]
+        source_x = source_box[0] + (xx+.5)*(source_box[2]-source_box[0])/bounds[2] - .5
+        source_y = source_box[1] + (yy+.5)*(source_box[3]-source_box[1])/bounds[3] - .5
+        radius = np.hypot(source_x-1319,source_y-423)
+        travel = (np.degrees(np.arctan2(source_y-423,source_x-1319))-135) % 360
+        annulus = (radius >= 90) & (radius <= 132)
+        core = (radius >= 94) & (radius <= 116)
+        outside_track = (radius < 86) | (radius > 135)
+        tick_band = radius >= 135
+        zero = self.reconstruct('mix',0)
+        signatures = set()
+        try:
+            base = np.asarray(zero).astype(int)
+            purple = np.minimum(base[:,:,0]-base[:,:,1],base[:,:,2]-base[:,:,1]) > 12
+            self.assertFalse(np.any(purple & annulus), 'Mix 0 retains a fixed purple ring')
+            for index in range(65):
+                actual = self.reconstruct('mix',index)
+                rotated = marker.rotate(135-270*index/64, resample=Image.Resampling.BICUBIC)
+                try:
+                    pixels = np.asarray(actual).astype(int)
+                    signatures.add(hashlib.sha256(actual.tobytes()).digest())
+                    delta = np.max(np.abs(pixels[:,:,:3]-base[:,:,:3]),axis=2)
+                    end = 270*index/64
+                    with self.subTest(frame=index):
+                        self.assertFalse(np.any(delta[0]) or np.any(delta[-1]) or
+                                         np.any(delta[:,0]) or np.any(delta[:,-1]),
+                                         'Mix arc is cropped at the artwork boundary')
+                        self.assertLessEqual(int(delta[outside_track].max()),20,
+                                             'Mix arc intrudes into the face or outside the measured track')
+                        expected_angle = (135+end) % 360
+                        endpoint_error = (marker_angle(rotated)-expected_angle+180) % 360-180
+                        self.assertLessEqual(abs(endpoint_error),1,
+                                             'Mix native pointer and ring endpoint have different directions')
+                        if index == 0:
+                            continue
+                        self.assertTrue(np.any(delta[core] > 20))
+                        for start in range(0,360,3):
+                            sector = core & (travel >= start) & (travel < start+3)
+                            if not np.any(sector):
+                                continue
+                            intensity = int(delta[sector].max())
+                            # Five degrees contain endpoint fitting only; all
+                            # interior sectors must form one uninterrupted arc.
+                            if start >= 5 and start+3 <= end-5:
+                                self.assertGreater(intensity,20,f'Gap in Mix arc near {start} degrees')
+                            elif start >= end+5 and start+3 <= 355:
+                                self.assertLessEqual(intensity,20,f'Extra Mix arc near {start} degrees')
+                        if index == 64:
+                            self.assertLessEqual(int(delta[tick_band].max()),20,
+                                                 'Full Mix arc spills into the outer tick band')
+                finally:
+                    actual.close()
+                    rotated.close()
+            self.assertEqual(len(signatures),65,'Mix lost distinct animation states')
         finally:
             zero.close()
 
@@ -1003,11 +1089,13 @@ class ImageCacheTests(unittest.TestCase):
     def test_unchanged_knob_and_fader_frames_match_the_frozen_original_assets(self):
         sequences = []
         for name, (box, center, radius) in art.KNOBS.items():
-            if name == 'drive':
-                continue  # Its 65 misregistered original frames are intentionally replaced.
+            if name in ('drive','mix'):
+                # Both frozen small-knob sequences contain the geometry defects
+                # covered by the independent 65-state regressions above.
+                continue
             sequences.append((name, 65, art.knob_frames(self.source, box, center, radius,
                                                        bipolar=name in ('pitch', 'formant'))))
-        # The 195 other knob frames remain exact outside independently bounded
+        # The 130 Pitch/Formant frames remain exact outside independently bounded
         # tick guards. All 49 original fader frames remain completely exact.
         sequences.append(('output-fader', 49, art.fader_frames(self.source)))
         for name, count, frames in sequences:

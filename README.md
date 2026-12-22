@@ -6,12 +6,12 @@ dry/wet blend, output trim and bypass. Seven built-in programs include Deep Hous
 
 ## Current MPC skin
 
-![VoxShift 0.2.0 rendered from the installed concept-art skin](mpc-skin/previews/voxshift-0.2.0-installed-mpc.png)
+![VoxShift MPC skin with corrected full-scale Mix ring and selected Quantize face](mpc-skin/previews/voxshift-mix-full-mpc.png)
 
-This preview is rendered from the skin files installed into MPC's desktop
-plugin folder, using the compiled plugin's Deep House control values. It is
-an SDK render, not a screenshot captured inside MPC. Knob positions and meters
-follow live values; the original illustration's pointer poses are decorative.
+This SDK render uses the current skin with Mix at 100% and Quantize selected,
+showing the corrected ring alignment and filled purple mode face. It is not
+a screenshot captured inside MPC. Knob positions and meters follow parameter
+values; the original illustration's pointer poses are decorative.
 
 Version 0.2.0 builds the live MPC skin from this artwork: chrome knobs, moving
 violet/cyan arcs, numeric displays, Link/Bypass lamps, mode buttons, output fader,
