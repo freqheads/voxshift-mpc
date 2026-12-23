@@ -1,5 +1,7 @@
 """Setup-profile boundaries; normal discovery does not build or render audio."""
 from pathlib import Path
+import ctypes as C
+import json
 import sys
 import tempfile
 from types import SimpleNamespace
@@ -30,6 +32,7 @@ ADAPTIVE = {
     'scaleSourcePhaseResiduals': True,
     'adaptivePitchAnalysis': True,
     'allowProvisionalPitch': True,
+    'preferStableYinOnCrossingConflict': False,
     'analysisReference': 'stableEnergyChannel',
     'cycleTransformMode': 'adaptiveSourceOversampled',
     'envelopeProfile': 'vocal180Hz2F0',
@@ -37,6 +40,106 @@ ADAPTIVE = {
 
 
 class NativeSetupProfiles(unittest.TestCase):
+    def test_natural_source_line_profile_is_explicit_and_read_back(self):
+        profile = {'envelopeProfile': 'sourceLineNaturalCubic'}
+        self.assertEqual(realtime_native.validate_settings(profile), profile)
+        self.assertIn('vox::CycleEnvelopeProfile::sourceLineNaturalCubic',
+                      realtime_native.prepare_sequence(profile))
+        self.assertIn('sourceLineNaturalCubic', realtime_native.observer_export_v2())
+        self.assertNotIn('sourceLineNaturalCubic', realtime_native.prepare_sequence(None))
+
+    def test_stable_yin_conflict_preference_is_explicit_and_read_back(self):
+        name = 'preferStableYinOnCrossingConflict'
+        for flag in (True, False):
+            self.assertEqual(realtime_native.validate_settings({name: flag}), {name: flag})
+            self.assertIn('realtimeSettings.' + name + '=' + str(flag).lower() + ';',
+                          realtime_native.prepare_sequence({name: flag}))
+        for value in (0, 1, 'true', None):
+            with self.assertRaises(ValueError):
+                realtime_native.validate_settings({name: value})
+        self.assertNotIn(name, realtime_native.prepare_sequence(None))
+        self.assertIn('settings.' + name, realtime_native.observer_export_v2())
+        self.assertIn('value.pitchConflictOverrides', realtime_native.observer_export_v2())
+        self.assertIn('value.pitchConfirmedDespiteCrossingConflict', realtime_native.observer_export_v2())
+
+    def test_observer_version_rejects_invalid_values_before_destination(self):
+        for version in (True, False, 0, 3, '2', 2., None, [], {}):
+            with self.subTest(version=version), tempfile.TemporaryDirectory() as temporary:
+                project = Path(temporary) / 'project'
+                with self.assertRaises(ValueError):
+                    realtime_native.generate(project, observer_version=version)
+                self.assertFalse(project.exists())
+                with self.assertRaises(ValueError):
+                    realtime_native.observe(object(), None, observer_version=version)
+
+    def test_v2_generation_preserves_v1_export_and_adds_only_explicit_abi(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            path = Path(temporary)
+            default = realtime_native.generate(path / 'default')
+            explicit = realtime_native.generate(path / 'v1', observer_version=1)
+            current = realtime_native.generate(path / 'v2', ADAPTIVE, observer_version=2)
+            text = (path / 'default/src/VoxShift.cpp').read_text()
+            self.assertEqual(text, (path / 'v1/src/VoxShift.cpp').read_text())
+            self.assertEqual(default, explicit)
+            self.assertNotIn('observer_version', default)
+            self.assertNotIn('voxshift_realtime_observer_v2', text)
+            self.assertNotIn('realtimeSettings()const', text)
+            newer = (path / 'v2/src/VoxShift.cpp').read_text()
+            self.assertIn(realtime_native.observer_export(), newer)
+            self.assertIn(realtime_native.observer_export_v2(), newer)
+            self.assertEqual(newer.count('auto realtimeSettings()const'), 1)
+            self.assertEqual(current['observer_version'], 2)
+            self.assertEqual(current['setup_settings'], ADAPTIVE)
+            self.assertIn('sourcePhaseFailures', newer)
+            self.assertIn('pitchEvidenceOldestAgeSamples', newer)
+            self.assertIn('analysisReferenceSwitches', newer)
+
+    def test_observe_v2_reads_detached_complete_payload_and_checks_boundary(self):
+        settings = {
+            **{name: ADAPTIVE[name] for name in realtime_native.NUMERIC_SETTINGS},
+            **{name: ADAPTIVE[name] for name in realtime_native.BOOLEAN_SETTINGS},
+            **{name: ADAPTIVE[name] for name in realtime_native.ENUM_SETTINGS},
+        }
+        payload = {'schema': 'voxshift-realtime-observer-v2', 'observation': {
+            'samples': 2**63+7, 'sourcePhaseFailures': 9, 'pitchProvisional': True},
+            'settings': settings, 'sourcePhaseC1': {'coefficient': [[0., 1.], [-1., 0.]],
+                                                   'peakMagnitude': [1., 1.]}}
+
+        class Query:
+            def __init__(self, encoded):
+                self.encoded = encoded
+                self.calls = 0
+
+            def __call__(self, effect, destination, count):
+                self.calls += 1
+                if destination is not None and count >= len(self.encoded):
+                    C.memmove(destination, self.encoded, len(self.encoded))
+                return len(self.encoded)
+
+        def library(value):
+            return SimpleNamespace(voxshift_realtime_observer_v2=Query(
+                json.dumps(value).encode() + b'\0'))
+
+        native = library(payload)
+        observed = realtime_native.observe(native, None, observer_version=2)
+        self.assertEqual(observed, payload)
+        self.assertEqual(native.voxshift_realtime_observer_v2.calls, 2)
+        self.assertIsNot(observed['settings'], settings)
+        for invalid in (
+                {**payload, 'schema': 'voxshift-realtime-observer-v1'},
+                {**payload, 'settings': {}},
+                {**payload, 'settings': {**settings, 'cycleTransformMode': 'INVALID'}},
+                {**payload, 'observation': {'samples': float('nan')}},
+                {**payload, 'observation': None}):
+            with self.subTest(payload=invalid), self.assertRaises(ValueError):
+                realtime_native.observe(library(invalid), None, observer_version=2)
+        short = SimpleNamespace(voxshift_realtime_observer_v2=Query(b'\0'))
+        with self.assertRaises(ValueError):
+            realtime_native.observe(short, None, observer_version=2)
+        oversized = SimpleNamespace(voxshift_realtime_observer_v2=Query(b'x'*16385))
+        with self.assertRaises(ValueError):
+            realtime_native.observe(oversized, None, observer_version=2)
+
     def test_accepts_partial_settings_and_copies_input(self):
         for settings in ({}, CUSTOM, ADAPTIVE, {'modelGainTimeSeconds': .00015},
                          {'maxCaptureIntervalMs': 0, 'minimumPitchWindowPeriods': 2,

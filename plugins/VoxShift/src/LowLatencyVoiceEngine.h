@@ -39,6 +39,7 @@ struct RealtimeSettings {
     bool invalidateModelOnUnvoiced=false;
     bool adaptivePitchAnalysis=false;
     bool allowProvisionalPitch=false; // Explicit permission; not octave certainty.
+    bool preferStableYinOnCrossingConflict=false; // Keep contrary evidence visible.
     VoiceAnalysisReferencePolicy analysisReference=VoiceAnalysisReferencePolicy::legacyMid;
 };
 struct RealtimeStems {
@@ -85,6 +86,8 @@ struct RealtimeObservation {
     double pitchYinConfidence=0,pitchCrossingConsistency=0,pitchWaveformAgreement=0;
     bool pitchProvisional=false,pitchIntegerMultipleAmbiguity=false,pitchLowerFundamentalUnexcluded=false;
     bool pitchProvisionalAvailable=false,pitchConfirmedAvailable=false,pitchCrossingYinConflict=false;
+    bool pitchConfirmedDespiteCrossingConflict=false;
+    std::uint64_t pitchConflictOverrides=0; // Selected evidence publications, not samples.
     VoiceAnalysisReferenceChannel analysisReferenceChannel=VoiceAnalysisReferenceChannel::none;
     std::uint64_t analysisReferenceSwitches=0,analysisReferenceInvalidFrames=0;
     bool pitchReady=false,voiced=false,modelValid=false,templateValid=false;
@@ -302,6 +305,8 @@ class RealtimeEngine {
                 const double magnitude=std::abs(model.spectrum[std::size_t(h)]);
                 if(settings_.envelopeProfile==CycleEnvelopeProfile::r4SignificantLines){
                     if(magnitude<model.magnitudeFloor||!(model.magnitudeFloor>0.))continue;
+                }else if(settings_.envelopeProfile==CycleEnvelopeProfile::sourceLineNaturalCubic){
+                    if(magnitude<model.magnitudeFloor||!(model.magnitudeFloor>0.))continue;
                 }else if(magnitude==0.)continue;
                 Complex value;
                 if(settings_.envelopeProfile==CycleEnvelopeProfile::r4SignificantLines){
@@ -462,7 +467,8 @@ class RealtimeEngine {
             ||!std::isfinite(settings.maximumFormantSemitones)||settings.maximumFormantSemitones<12.||settings.maximumFormantSemitones>24.
             ||(settings.envelopeProfile!=CycleEnvelopeProfile::r4SignificantLines
                 &&settings.envelopeProfile!=CycleEnvelopeProfile::vocal180Hz2F0
-                &&settings.envelopeProfile!=CycleEnvelopeProfile::vocal300Hz3F0)
+                &&settings.envelopeProfile!=CycleEnvelopeProfile::vocal300Hz3F0
+                &&settings.envelopeProfile!=CycleEnvelopeProfile::sourceLineNaturalCubic)
             ||(settings.cycleTransformMode!=CycleTransformMode::fixed2048
                 &&settings.cycleTransformMode!=CycleTransformMode::adaptiveSourceOversampled)
             ||(settings.analysisReference!=VoiceAnalysisReferencePolicy::legacyMid
@@ -493,6 +499,7 @@ class RealtimeEngine {
         if(settings_.adaptivePitchAnalysis){
             AdaptiveVoiceSettings adaptive;
             adaptive.sampleRate=rate_;
+            adaptive.preferStableYinOnCrossingConflict=settings_.preferStableYinOnCrossingConflict;
             // The adaptive path retains a complete 65..1000-Hz search and
             // the helper's one-low-note-period window floor. The legacy
             // minimumPitchWindowPeriods setting remains a legacy-only policy.
@@ -540,6 +547,8 @@ class RealtimeEngine {
     }
     RealtimeStems stems()const noexcept{return stems_;}
     RealtimeObservation observation()const noexcept{return observation_;}
+    // Detached setup-policy snapshot; query only at a suspended boundary.
+    RealtimeSettings settings()const noexcept{return settings_;}
     void tick(float left,float right,float& outLeft,float& outRight,const Controls& controls)noexcept{
         const double input[2]={std::isfinite(left)?std::clamp(double(left),-8.,8.):0.,
                                std::isfinite(right)?std::clamp(double(right),-8.,8.):0.};
@@ -575,6 +584,9 @@ class RealtimeEngine {
             observation_.pitchProvisionalAvailable=adaptive.provisional.available;
             observation_.pitchConfirmedAvailable=adaptive.confirmed.available;
             observation_.pitchCrossingYinConflict=adaptive.crossingYinConflict;
+            observation_.pitchConfirmedDespiteCrossingConflict=adaptive.confirmedDespiteCrossingConflict;
+            if(estimate.updated&&adaptive.confirmedDespiteCrossingConflict)
+                ++observation_.pitchConflictOverrides;
         }else{
             if(settings_.analysisReference==VoiceAnalysisReferencePolicy::legacyMid)
                 estimate=pitchTracker_.push(pitchLowpass_.tick(pitchHighpass_.tick(.5*(input[0]+input[1]))));

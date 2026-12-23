@@ -1,0 +1,4040 @@
+{
+  "schema": "voxshift-rolling100-feature-response051-v1",
+  "status": "complete-diagnostic-only-not-qualified",
+  "policy": {
+    "schema": "voxshift-rolling100-feature-response-policy-v1",
+    "objective": "Observe paired input-only tagged-harmonic response in actual final output, periodic and innovation stems. Calibrate target/source-band recognition before capture. No promotion.",
+    "sample_rate": 48000,
+    "frames": 48000,
+    "block": 128,
+    "in_place": false,
+    "cases": [
+      {
+        "source_hz": 110,
+        "tag_harmonic": 9,
+        "pitch_st": -12,
+        "formant_st": 0
+      },
+      {
+        "source_hz": 110,
+        "tag_harmonic": 9,
+        "pitch_st": 12,
+        "formant_st": 0
+      },
+      {
+        "source_hz": 220,
+        "tag_harmonic": 5,
+        "pitch_st": -12,
+        "formant_st": 0
+      },
+      {
+        "source_hz": 220,
+        "tag_harmonic": 5,
+        "pitch_st": 12,
+        "formant_st": 0
+      },
+      {
+        "source_hz": 800,
+        "tag_harmonic": 3,
+        "pitch_st": -12,
+        "formant_st": 0
+      },
+      {
+        "source_hz": 800,
+        "tag_harmonic": 3,
+        "pitch_st": 12,
+        "formant_st": 0
+      },
+      {
+        "source_hz": 110,
+        "tag_harmonic": 9,
+        "pitch_st": 12,
+        "formant_st": -12
+      },
+      {
+        "source_hz": 110,
+        "tag_harmonic": 9,
+        "pitch_st": 12,
+        "formant_st": 12
+      }
+    ],
+    "input_event": {
+      "seed": 51051,
+      "frame_draw": [
+        20000,
+        25000
+      ],
+      "tag_amplitude": 0.01,
+      "tag_duration_frames": 7200,
+      "recipe": "Existing harmonic(f0,frames48000) analytic-RMS source. Add .01*cos(2*pi*h*f0*t) only from frozen random event through event+7200; no event metadata reaches engine. Base and paired paths have exact identical prefixes. Both source paths zero from frame43200; no output normalization."
+    },
+    "observer": {
+      "api": "dsp_lab.metrics.harmonic_trajectory_projection",
+      "windows_frames": [
+        48,
+        96,
+        240,
+        480,
+        960
+      ],
+      "window": "rectangular",
+      "hop_frames": 12,
+      "last_endpoint_after_event_frames": 2880,
+      "projection_bands": "Original tag and intended P-scaled tag in one supplied common harmonic basis; supplied input truth is not passed to renderer or an independent output F0 selector.",
+      "maximum_basis_leakage": 0.25,
+      "maximum_condition_number": 10,
+      "minimum_target_amplitude": 0.001,
+      "minimum_target_to_source_amplitude_ratio": 2.0,
+      "sustained_frames": 96
+    },
+    "calibration": [
+      "Correct target-frequency tag at input event",
+      "Wrong unshifted tag at input event",
+      "All zero",
+      "Correct target-frequency tag delayed exactly480frames"
+    ],
+    "recognition": "Require full rank, Gram leakage<=.25, condition<=10, raw projected target amplitude>=.001 and at least2x source amplitude. Controls must detect intended tag, reject source/zero, and never recognize delayed tag before480frames. This is a prospective diagnostic recognizer, not a universal quality threshold.",
+    "latency": "First nonzero paired output and first>.001 difference are transport witnesses only. Report earliest target recognition endpoint, start of96frame sustained run, and later endpoint when that run is confirmed. Never backdate confirmation. Windows include actual pre-event zeros and declare their complete support.",
+    "limits": [
+      "Known high-harmonic tag response does not qualify fundamental pitch, complete spectral-envelope response, startup acquisition or arbitrary voice transitions.",
+      "Raw expected-band projection alone is not independent output pitch or proof that the entire difference is a correctly transformed tag. Candidate artifacts and other changed harmonics can enter those bands.",
+      "No gain/phase/delay/polarity fitting, output normalization, limiter or discarded failure. Formant-dependent tag amplitude has no qualified truth model; no amplitude-fidelity/settling claim.",
+      "No private recordings, native/VST3/MPC execution, CPU timing or listening. Zero queue is separate from analysis/model age and physical monitoring latency."
+    ]
+  },
+  "profile": {
+    "maxCaptureIntervalMs": 1,
+    "modelGainTimeSeconds": 0.00035,
+    "minimumPitchWindowPeriods": 1,
+    "maximumFormantSemitones": 24,
+    "initializePitchFromFirstEstimate": true,
+    "invalidateModelOnUnvoiced": true,
+    "adaptivePitchAnalysis": true,
+    "allowProvisionalPitch": true,
+    "analysisReference": "stableEnergyChannel",
+    "stabilizeTargetPhase": true,
+    "scaleSourcePhaseResiduals": true,
+    "envelopeProfile": "vocal180Hz2F0",
+    "cycleTransformMode": "adaptiveSourceOversampled"
+  },
+  "dsp_lab": {
+    "package": "freqheads-dsp-lab",
+    "version": "1.2.0.dev9",
+    "source_commit": "efad9cf9ab572b5a75f5a61f5e653a7e1c720c61"
+  },
+  "build": {
+    "argv": [
+      "c++",
+      "-std=c++17",
+      "-O2",
+      "-fvisibility=hidden",
+      "-fvisibility-inlines-hidden",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-isystem",
+      "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+      "-I/private/tmp/voxshift-rolling100-051/freeze001/source",
+      "-I/private/tmp/voxshift-rolling100-pin-env/lib/python3.13/site-packages/dsp_lab/include",
+      "/private/tmp/voxshift-rolling100-051/freeze001/rolling100_050_candidate_probe.cpp",
+      "-o",
+      "/private/tmp/voxshift-rolling100-051/run001/feature_probe"
+    ],
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "binary_sha256": "a398503ef82877d3aba8f5eff6b1bffc5ef2422163d2d077f250ebd77a3b63b4"
+  },
+  "frozen_source_sha256": {
+    "LowLatencyVoiceEngine.h": "1ef014b253a57a70aea909fbbb4cb44fb7e4b9c946358e100396bf61f7e7b269",
+    "CycleEnvelopePolicy.h": "4a2075675fab31f0c07c60dd75f97ac0312c58501f3f0e0ed202466ead8d0f6c",
+    "VoiceAnalysisReference.h": "d1b75a7060bb8aea00e400711b677968791e0133ed6bf6dca497135ab615eed4",
+    "PitchCorrectionGuard.h": "d5cf0c7c272bc4a8669cd634a5b02131d2daa555ad011c0126994732b667fcb1",
+    "VoiceEngine.h": "fb7d542cfa2fe3ea9c6cf437b2a0a2a2c02079d84c32db24006c5d0aa6c1b788",
+    "InnovationFormantPolicy.h": "7a70d9e547e1591ae7ddc49b33cc4c6e55e0f610fe5537d1ed10c24235a8fc94",
+    "CyclePhasePolicy.h": "5cfc1ec51d326f80acb1513ee095e704572b121ac467e24fb2a63569f35cd639",
+    "VoxShift.cpp": "7222ff903a1333705e1768b510ccaa81c4fb032136b2ad279b282d20c1d09d05",
+    "CycleTransformPolicy.h": "7a638f757639281cc87f5ff95af4bac7a416e74cc054987b6ad6d8195ae30a53",
+    "CycleResidualPhasePolicy.h": "824c85b1e440c78fb11121e10917734e864d3e6c1c7f6c42e45be9ab4bc29f77",
+    "AdaptiveVoiceTracker.h": "f7e7eae62ddf38a7ea0553a8e72aeef0ed97d9bb957ed9bae28cac1a81c40456"
+  },
+  "freeze_sha256": "a997cc0855bd02f0ea7bfc1f8449f69b6deaa43fd30190b6996afa5f5b01b1bd",
+  "full_report": {
+    "path": "/private/tmp/voxshift-rolling100-051/run001/summary.json",
+    "sha256": "5492275161586769e524d741d8426fa22a458c441898977aa3cd8b8986781c3f"
+  },
+  "verification": {
+    "path": "/private/tmp/voxshift-rolling100-051/verification.json",
+    "sha256": "7551152f58a25af37959790b615b4131429f4e0fe2381f50c78bfd9db9c1c041",
+    "checks": {
+      "frozen_header_matches": true,
+      "frozen_source_hashes_unchanged": true,
+      "adapter_unchanged": true,
+      "probe_unchanged": true,
+      "eight_case_cohort_complete": true,
+      "all16_zero_queue": true,
+      "all16_ordinary_runtime_failures_zero": true,
+      "all8_prefix_outputs_exact": true,
+      "all8_firstdifference_zero": true,
+      "all40_source_zero_controls_rejected": true,
+      "all_delayed_recognition_not_before480": true,
+      "exactly38_of40_controls_conditionally_calibrated": true,
+      "no_under5ms_sustained_recognition_claim": true,
+      "not_production_qualified": true
+    }
+  },
+  "cases": [
+    {
+      "case": {
+        "source_hz": 110,
+        "tag_harmonic": 9,
+        "pitch_st": -12,
+        "formant_st": 0,
+        "event_frame": 21524,
+        "input_gain": 0.06726178747776447
+      },
+      "input": {
+        "source_hz": 110,
+        "tag_harmonic": 9,
+        "pitch_st": -12,
+        "formant_st": 0,
+        "event_frame": 21524,
+        "input_gain": 0.06726178747776447,
+        "base_sha256": "88276aff63501bebf8d8747a52c2d74acedab98fffc3bf4c352bb9314bc58404",
+        "pair_sha256": "34dab1ff9b26d8785bb8886dd3f315a27dfa3448476e6604d9809283bf864887"
+      },
+      "prefix_output_byteexact": true,
+      "first_nonzero_output_after_event_frames": 0,
+      "raw_difference": {
+        "event_frame": 21524,
+        "first_above_minus60dbfs_samples": 0,
+        "peak_samples": 89,
+        "peak_absolute": 2.4314478635787964,
+        "energy_centroid_samples": 10471.637967171535,
+        "energy_percentile_samples": {
+          "10": 1604,
+          "50": 10563,
+          "90": 19326
+        },
+        "rms_dbfs": -13.168236246394882,
+        "timing_is_raw_no_alignment_or_gain_fit": true
+      },
+      "output_peak": 1.9901846647262573,
+      "delta_f64_sha256": "d8dbae7edcb03ced9938818bced40691b6bd70bd7712e5aed7c8c611216bb6ea",
+      "runtime_counters_zero": true,
+      "captured_readback": {
+        "base": {
+          "pitch_st": -12,
+          "formant_st": 0,
+          "latency_samples": 0,
+          "accepted_linear_gain": 1,
+          "wet_reconstruction_max_absolute_error": 0,
+          "output_stem_max_absolute_error": 0,
+          "audio_sha256": "cb06cd6f8f793dbd5b04714d841a318d08ee9132eac09477f84788aa42803e69",
+          "stems_sha256": "d63c17a028d6270f1e0cc430a975afdd4c9acf0a84334bbbd3374da5096be44d",
+          "observations_sha256": "9fff6da683dd84207ce209f96f84843632e6f27d964d5be7afbb263b7222d389"
+        },
+        "pair": {
+          "pitch_st": -12,
+          "formant_st": 0,
+          "latency_samples": 0,
+          "accepted_linear_gain": 1,
+          "wet_reconstruction_max_absolute_error": 0,
+          "output_stem_max_absolute_error": 0,
+          "audio_sha256": "e880085b07abc86dd70310976bb8442822c9b992b3db2bc9654e50ccd7aea11a",
+          "stems_sha256": "34373aa44904e64c1e663b723338c05d6e3dec01bc7c67739f4cee4e19b2fc9e",
+          "observations_sha256": "b635dcdce72ae7c5057224ffd13ea64e1e5f26f8798d5edecc698c860fface1a"
+        }
+      },
+      "projections": {
+        "output": [
+          {
+            "window_frames": 48,
+            "first_recognized_after_event_frames": null,
+            "sustained": null,
+            "terminal_observation": {
+              "source_amplitude": 0.12631622172276874,
+              "target_amplitude": 0.07657638876915344,
+              "basis_rank": 5,
+              "max_basis_leakage": 0.6430834354237083,
+              "condition_number": 476.8198891464947,
+              "conditioned": false,
+              "recognized": false,
+              "support": [
+                24356,
+                24404
+              ],
+              "after_event_frames": 2880
+            },
+            "recognized_endpoint_count": 0,
+            "conditioned_endpoint_count": 0
+          },
+          {
+            "window_frames": 96,
+            "first_recognized_after_event_frames": 288,
+            "sustained": null,
+            "terminal_observation": {
+              "source_amplitude": 0.07794121720187064,
+              "target_amplitude": 0.02569167125707382,
+              "basis_rank": 5,
+              "max_basis_leakage": 0.010102699589341842,
+              "condition_number": 1.0526360948610374,
+              "conditioned": true,
+              "recognized": false,
+              "support": [
+                24308,
+                24404
+              ],
+              "after_event_frames": 2880
+            },
+            "recognized_endpoint_count": 16,
+            "conditioned_endpoint_count": 240
+          },
+          {
+            "window_frames": 240,
+            "first_recognized_after_event_frames": 324,
+            "sustained": null,
+            "terminal_observation": {
+              "source_amplitude": 0.18956419723212578,
+              "target_amplitude": 0.15069314635370448,
+              "basis_rank": 5,
+              "max_basis_leakage": 0.12823602492226732,
+              "condition_number": 1.4970915567254477,
+              "conditioned": true,
+              "recognized": false,
+              "support": [
+                24164,
+                24404
+              ],
+              "after_event_frames": 2880
+            },
+            "recognized_endpoint_count": 3,
+            "conditioned_endpoint_count": 240
+          },
+          {
+            "window_frames": 480,
+            "first_recognized_after_event_frames": 564,
+            "sustained": null,
+            "terminal_observation": {
+              "source_amplitude": 0.061392521151067435,
+              "target_amplitude": 0.08549126890039417,
+              "basis_rank": 5,
+              "max_basis_leakage": 0.010061282555137043,
+              "condition_number": 1.0517711432621693,
+              "conditioned": true,
+              "recognized": false,
+              "support": [
+                23924,
+                24404
+              ],
+              "after_event_frames": 2880
+            },
+            "recognized_endpoint_count": 2,
+            "conditioned_endpoint_count": 240
+          },
+          {
+            "window_frames": 960,
+            "first_recognized_after_event_frames": 1056,
+            "sustained": null,
+            "terminal_observation": {
+              "source_amplitude": 0.022027430727325645,
+              "target_amplitude": 0.035838928697590006,
+              "basis_rank": 5,
+              "max_basis_leakage": 0.00993741147114097,
+              "condition_number": 1.0492321920965348,
+              "conditioned": true,
+              "recognized": false,
+              "support": [
+                23444,
+                24404
+              ],
+              "after_event_frames": 2880
+            },
+            "recognized_endpoint_count": 4,
+            "conditioned_endpoint_count": 240
+          }
+        ],
+        "periodic": [
+          {
+            "window_frames": 48,
+            "first_recognized_after_event_frames": null,
+            "sustained": null,
+            "terminal_observation": {
+              "source_amplitude": 0.0053933302669927595,
+              "target_amplitude": 0.00967313220226265,
+              "basis_rank": 5,
+              "max_basis_leakage": 0.6430834354237083,
+              "condition_number": 476.8198891464947,
+              "conditioned": false,
+              "recognized": false,
+              "support": [
+                24356,
+                24404
+              ],
+              "after_event_frames": 2880
+            },
+            "recognized_endpoint_count": 0,
+            "conditioned_endpoint_count": 0
+          },
+          {
+            "window_frames": 96,
+            "first_recognized_after_event_frames": 288,
+            "sustained": null,
+            "terminal_observation": {
+              "source_amplitude": 0.02956746214916825,
+              "target_amplitude": 0.04169030529183175,
+              "basis_rank": 5,
+              "max_basis_leakage": 0.010102699589341842,
+              "condition_number": 1.0526360948610374,
+              "conditioned": true,
+              "recognized": false,
+              "support": [
+                24308,
+                24404
+              ],
+              "after_event_frames": 2880
+            },
+            "recognized_endpoint_count": 31,
+            "conditioned_endpoint_count": 240
+          },
+          {
+            "window_frames": 240,
+            "first_recognized_after_event_frames": 588,
+            "sustained": null,
+            "terminal_observation": {
+              "source_amplitude": 0.2060543194766281,
+              "target_amplitude": 0.1375208146235948,
+              "basis_rank": 5,
+              "max_basis_leakage": 0.12823602492226732,
+              "condition_number": 1.4970915567254477,
+              "conditioned": true,
+              "recognized": false,
+              "support": [
+                24164,
+                24404
+              ],
+              "after_event_frames": 2880
+            },
+            "recognized_endpoint_count": 18,
+            "conditioned_endpoint_count": 240
+          },
+          {
+            "window_frames": 480,
+            "first_recognized_after_event_frames": 876,
+            "sustained": {
+              "run_start_after_event_frames": 2424,
+              "confirmed_after_event_frames": 2520
+            },
+            "terminal_observation": {
+              "source_amplitude": 0.09834367013677872,
+              "target_amplitude": 0.06635915134440876,
+              "basis_rank": 5,
+              "max_basis_leakage": 0.010061282555137043,
+              "condition_number": 1.0517711432621693,
+              "conditioned": true,
+              "recognized": false,
+              "support": [
+                23924,
+                24404
+              ],
+              "after_event_frames": 2880
+            },
+            "recognized_endpoint_count": 19,
+            "conditioned_endpoint_count": 240
+          },
+          {
+            "window_frames": 960,
+            "first_recognized_after_event_frames": 1644,
+            "sustained": null,
+            "terminal_observation": {
+              "source_amplitude": 0.04869271137088659,
+              "target_amplitude": 0.0332620922532512,
+              "basis_rank": 5,
+              "max_basis_leakage": 0.00993741147114097,
+              "condition_number": 1.0492321920965348,
+              "conditioned": true,
+              "recognized": false,
+              "support": [
+                23444,
+                24404
+              ],
+              "after_event_frames": 2880
+            },
+            "recognized_endpoint_count": 8,
+            "conditioned_endpoint_count": 240
+          }
+        ],
+        "innovation": [
+          {
+            "window_frames": 48,
+            "first_recognized_after_event_frames": null,
+            "sustained": null,
+            "terminal_observation": {
+              "source_amplitude": 0.12642180552961976,
+              "target_amplitude": 0.07695580121515352,
+              "basis_rank": 5,
+              "max_basis_leakage": 0.6430834354237083,
+              "condition_number": 476.8198891464947,
+              "conditioned": false,
+              "recognized": false,
+              "support": [
+                24356,
+                24404
+              ],
+              "after_event_frames": 2880
+            },
+            "recognized_endpoint_count": 0,
+            "conditioned_endpoint_count": 0
+          },
+          {
+            "window_frames": 96,
+            "first_recognized_after_event_frames": 1080,
+            "sustained": null,
+            "terminal_observation": {
+              "source_amplitude": 0.0702184761456358,
+              "target_amplitude": 0.036621769916028245,
+              "basis_rank": 5,
+              "max_basis_leakage": 0.010102699589341842,
+              "condition_number": 1.0526360948610374,
+              "conditioned": true,
+              "recognized": false,
+              "support": [
+                24308,
+                24404
+              ],
+              "after_event_frames": 2880
+            },
+            "recognized_endpoint_count": 5,
+            "conditioned_endpoint_count": 240
+          },
+          {
+            "window_frames": 240,
+            "first_recognized_after_event_frames": 1596,
+            "sustained": null,
+            "terminal_observation": {
+              "source_amplitude": 0.027233924505067425,
+              "target_amplitude": 0.01442239095141464,
+              "basis_rank": 5,
+              "max_basis_leakage": 0.12823602492226732,
+              "condition_number": 1.4970915567254477,
+              "conditioned": true,
+              "recognized": false,
+              "support": [
+                24164,
+                24404
+              ],
+              "after_event_frames": 2880
+            },
+            "recognized_endpoint_count": 2,
+            "conditioned_endpoint_count": 240
+          },
+          {
+            "window_frames": 480,
+            "first_recognized_after_event_frames": null,
+            "sustained": null,
+            "terminal_observation": {
+              "source_amplitude": 0.041296122017580664,
+              "target_amplitude": 0.022759047450286347,
+              "basis_rank": 5,
+              "max_basis_leakage": 0.010061282555137043,
+              "condition_number": 1.0517711432621693,
+              "conditioned": true,
+              "recognized": false,
+              "support": [
+                23924,
+                24404
+              ],
+              "after_event_frames": 2880
+            },
+            "recognized_endpoint_count": 0,
+            "conditioned_endpoint_count": 240
+          },
+          {
+            "window_frames": 960,
+            "first_recognized_after_event_frames": null,
+            "sustained": null,
+            "terminal_observation": {
+              "source_amplitude": 0.043226909871744525,
+              "target_amplitude": 0.0025801397940017133,
+              "basis_rank": 5,
+              "max_basis_leakage": 0.00993741147114097,
+              "condition_number": 1.0492321920965348,
+              "conditioned": true,
+              "recognized": false,
+              "support": [
+                23444,
+                24404
+              ],
+              "after_event_frames": 2880
+            },
+            "recognized_endpoint_count": 0,
+            "conditioned_endpoint_count": 240
+          }
+        ]
+      },
+      "calibration": [
+        {
+          "window_frames": 48,
+          "passed": false,
+          "first_recognized_after_event_frames": {
+            "correct": null,
+            "source": null,
+            "zero": null,
+            "delayed480": null
+          }
+        },
+        {
+          "window_frames": 96,
+          "passed": true,
+          "first_recognized_after_event_frames": {
+            "correct": 48,
+            "source": null,
+            "zero": null,
+            "delayed480": 540
+          }
+        },
+        {
+          "window_frames": 240,
+          "passed": true,
+          "first_recognized_after_event_frames": {
+            "correct": 48,
+            "source": null,
+            "zero": null,
+            "delayed480": 540
+          }
+        },
+        {
+          "window_frames": 480,
+          "passed": true,
+          "first_recognized_after_event_frames": {
+            "correct": 48,
+            "source": null,
+            "zero": null,
+            "delayed480": 540
+          }
+        },
+        {
+          "window_frames": 960,
+          "passed": true,
+          "first_recognized_after_event_frames": {
+            "correct": 96,
+            "source": null,
+            "zero": null,
+            "delayed480": 576
+          }
+        }
+      ]
+    },
+    {
+      "case": {
+        "source_hz": 110,
+        "tag_harmonic": 9,
+        "pitch_st": 12,
+        "formant_st": 0,
+        "event_frame": 21524,
+        "input_gain": 0.06726178747776447
+      },
+      "input": {
+        "source_hz": 110,
+        "tag_harmonic": 9,
+        "pitch_st": 12,
+        "formant_st": 0,
+        "event_frame": 21524,
+        "input_gain": 0.06726178747776447,
+        "base_sha256": "88276aff63501bebf8d8747a52c2d74acedab98fffc3bf4c352bb9314bc58404",
+        "pair_sha256": "34dab1ff9b26d8785bb8886dd3f315a27dfa3448476e6604d9809283bf864887"
+      },
+      "prefix_output_byteexact": true,
+      "first_nonzero_output_after_event_frames": 0,
+      "raw_difference": {
+        "event_frame": 21524,
+        "first_above_minus60dbfs_samples": 0,
+        "peak_samples": 1167,
+        "peak_absolute": 0.9654245759593323,
+        "energy_centroid_samples": 10284.713096043572,
+        "energy_percentile_samples": {
+          "10": 2094,
+          "50": 9780,
+          "90": 19356
+        },
+        "rms_dbfs": -18.091708567302312,
+        "timing_is_raw_no_alignment_or_gain_fit": true
+      },
+      "output_peak": 0.9673381447792053,
+      "delta_f64_sha256": "6b52e776fd14e147ddc96344b4fa672a7d7222a6c0e9e6d73787f0604f491e04",
+      "runtime_counters_zero": true,
+      "captured_readback": {
+        "base": {
+          "pitch_st": 12,
+          "formant_st": 0,
+          "latency_samples": 0,
+          "accepted_linear_gain": 1,
+          "wet_reconstruction_max_absolute_error": 0,
+          "output_stem_max_absolute_error": 0,
+          "audio_sha256": "7968cf667940631b5437357d109f24b2ff2460a05be8dd42e593a569eaf2d5eb",
+          "stems_sha256": "8820327b84c43e202607a0610894a0c3469cfd20cf8168e9c1369d188f01cb0b",
+          "observations_sha256": "daea680e70828c01ce4f254251ab8890f7d9ec72e0c6a65cdd8cb0a85581bb8a"
+        },
+        "pair": {
+          "pitch_st": 12,
+          "formant_st": 0,
+          "latency_samples": 0,
+          "accepted_linear_gain": 1,
+          "wet_reconstruction_max_absolute_error": 0,
+          "output_stem_max_absolute_error": 0,
+          "audio_sha256": "6b6d00bbfc9f5a8dae52b4ca602e827a6a2042a4b0ff77241255f431bc921b4f",
+          "stems_sha256": "22e05226f0b010b063897c472510c889955123e6ae65f4cd0f85878b0803e3e8",
+          "observations_sha256": "c26000b9ecda725db9b41f419ff28c30f6145bd4698a8fa04bf06d9dc1ce5d7e"
+        }
+      },
+      "projections": {
+        "output": [
+          {
+            "window_frames": 48,
+            "first_recognized_after_event_frames": 384,
+            "sustained": null,
+            "terminal_observation": {
+              "source_amplitude": 0.09286759201773721,
+              "target_amplitude": 0.0344207456200076,
+              "basis_rank": 5,
+              "max_basis_leakage": 0.010188128367065301,
+              "condition_number": 1.0528641207366027,
+              "conditioned": true,
+              "recognized": false,
+              "support": [
+                24356,
+                24404
+              ],
+              "after_event_frames": 2880
+            },
+            "recognized_endpoint_count": 11,
+            "conditioned_endpoint_count": 240
+          },
+          {
+            "window_frames": 96,
+            "first_recognized_after_event_frames": 168,
+            "sustained": null,
+            "terminal_observation": {
+              "source_amplitude": 0.048484454500320344,
+              "target_amplitude": 0.07013431399591558,
+              "basis_rank": 5,
+              "max_basis_leakage": 0.010107791931815633,
+              "condition_number": 1.0526496885449554,
+              "conditioned": true,
+              "recognized": false,
+              "support": [
+                24308,
+                24404
+              ],
+              "after_event_frames": 2880
+            },
+            "recognized_endpoint_count": 7,
+            "conditioned_endpoint_count": 240
+          },
+          {
+            "window_frames": 240,
+            "first_recognized_after_event_frames": 168,
+            "sustained": null,
+            "terminal_observation": {
+              "source_amplitude": 0.06345819166251998,
+              "target_amplitude": 0.022105462748676544,
+              "basis_rank": 5,
+              "max_basis_leakage": 0.010066565073203873,
+              "condition_number": 1.051882915821746,
+              "conditioned": true,
+              "recognized": false,
+              "support": [
+                24164,
+                24404
+              ],
+              "after_event_frames": 2880
+            },
+            "recognized_endpoint_count": 1,
+            "conditioned_endpoint_count": 240
+          },
+          {
+            "window_frames": 480,
+            "first_recognized_after_event_frames": 168,
+            "sustained": null,
+            "terminal_observation": {
+              "source_amplitude": 0.05690929234684534,
+              "target_amplitude": 0.02585593826043262,
+              "basis_rank": 5,
+              "max_basis_leakage": 0.009942628952644592,
+              "condition_number": 1.0493294618663973,
+              "conditioned": true,
+              "recognized": false,
+              "support": [
+                23924,
+                24404
+              ],
+              "after_event_frames": 2880
+            },
+            "recognized_endpoint_count": 3,
+            "conditioned_endpoint_count": 240
+          },
+          {
+            "window_frames": 960,
+            "first_recognized_after_event_frames": 168,
+            "sustained": null,
+            "terminal_observation": {
+              "source_amplitude": 0.06667917440414149,
+              "target_amplitude": 0.03073270480514706,
+              "basis_rank": 5,
+              "max_basis_leakage": 0.009456002054518216,
+              "condition_number": 1.0411207814174173,
+              "conditioned": true,
+              "recognized": false,
+              "support": [
+                23444,
+                24404
+              ],
+              "after_event_frames": 2880
+            },
+            "recognized_endpoint_count": 1,
+            "conditioned_endpoint_count": 240
+          }
+        ],
+        "periodic": [
+          {
+            "window_frames": 48,
+            "first_recognized_after_event_frames": 48,
+            "sustained": null,
+            "terminal_observation": {
+              "source_amplitude": 0.05771499068917827,
+              "target_amplitude": 0.01753395846514843,
+              "basis_rank": 5,
+              "max_basis_leakage": 0.010188128367065301,
+              "condition_number": 1.0528641207366027,
+              "conditioned": true,
+              "recognized": false,
+              "support": [
+                24356,
+                24404
+              ],
+              "after_event_frames": 2880
+            },
+            "recognized_endpoint_count": 7,
+            "conditioned_endpoint_count": 240
+          },
+          {
+            "window_frames": 96,
+            "first_recognized_after_event_frames": 168,
+            "sustained": null,
+            "terminal_observation": {
+              "source_amplitude": 0.0849247411471482,
+              "target_amplitude": 0.054269672634688786,
+              "basis_rank": 5,
+              "max_basis_leakage": 0.010107791931815633,
+              "condition_number": 1.0526496885449554,
+              "conditioned": true,
+              "recognized": false,
+              "support": [
+                24308,
+                24404
+              ],
+              "after_event_frames": 2880
+            },
+            "recognized_endpoint_count": 7,
+            "conditioned_endpoint_count": 240
+          },
+          {
+            "window_frames": 240,
+            "first_recognized_after_event_frames": 168,
+            "sustained": null,
+            "terminal_observation": {
+              "source_amplitude": 0.0699849453974797,
+              "target_amplitude": 0.021899201987071355,
+              "basis_rank": 5,
+              "max_basis_leakage": 0.010066565073203873,
+              "condition_number": 1.051882915821746,
+              "conditioned": true,
+              "recognized": false,
+              "support": [
+                24164,
+                24404
+              ],
+              "after_event_frames": 2880
+            },
+            "recognized_endpoint_count": 8,
+            "conditioned_endpoint_count": 240
+          },
+          {
+            "window_frames": 480,
+            "first_recognized_after_event_frames": 168,
+            "sustained": {
+              "run_start_after_event_frames": 888,
+              "confirmed_after_event_frames": 984
+            },
+            "terminal_observation": {
+              "source_amplitude": 0.01682978934088971,
+              "target_amplitude": 0.012022944973750588,
+              "basis_rank": 5,
+              "max_basis_leakage": 0.009942628952644592,
+              "condition_number": 1.0493294618663973,
+              "conditioned": true,
+              "recognized": false,
+              "support": [
+                23924,
+                24404
+              ],
+              "after_event_frames": 2880
+            },
+            "recognized_endpoint_count": 41,
+            "conditioned_endpoint_count": 240
+          },
+          {
+            "window_frames": 960,
+            "first_recognized_after_event_frames": 168,
+            "sustained": {
+              "run_start_after_event_frames": 1272,
+              "confirmed_after_event_frames": 1368
+            },
+            "terminal_observation": {
+              "source_amplitude": 0.024435238329367025,
+              "target_amplitude": 0.018878260093202648,
+              "basis_rank": 5,
+              "max_basis_leakage": 0.009456002054518216,
+              "condition_number": 1.0411207814174173,
+              "conditioned": true,
+              "recognized": false,
+              "support": [
+                23444,
+                24404
+              ],
+              "after_event_frames": 2880
+            },
+            "recognized_endpoint_count": 15,
+            "conditioned_endpoint_count": 240
+          }
+        ],
+        "innovation": [
+          {
+            "window_frames": 48,
+            "first_recognized_after_event_frames": 1080,
+            "sustained": null,
+            "terminal_observation": {
+              "source_amplitude": 0.12642180552961976,
+              "target_amplitude": 0.03631546290519131,
+              "basis_rank": 5,
+              "max_basis_leakage": 0.010188128367065301,
+              "condition_number": 1.0528641207366027,
+              "conditioned": true,
+              "recognized": false,
+              "support": [
+                24356,
+                24404
+              ],
+              "after_event_frames": 2880
+            },
+            "recognized_endpoint_count": 4,
+            "conditioned_endpoint_count": 240
+          },
+          {
+            "window_frames": 96,
+            "first_recognized_after_event_frames": 1596,
+            "sustained": null,
+            "terminal_observation": {
+              "source_amplitude": 0.0702184761456358,
+              "target_amplitude": 0.018399470527712427,
+              "basis_rank": 5,
+              "max_basis_leakage": 0.010107791931815633,
+              "condition_number": 1.0526496885449554,
+              "conditioned": true,
+              "recognized": false,
+              "support": [
+                24308,
+                24404
+              ],
+              "after_event_frames": 2880
+            },
+            "recognized_endpoint_count": 2,
+            "conditioned_endpoint_count": 240
+          },
+          {
+            "window_frames": 240,
+            "first_recognized_after_event_frames": 1596,
+            "sustained": null,
+            "terminal_observation": {
+              "source_amplitude": 0.027233924505067425,
+              "target_amplitude": 0.006760022054163583,
+              "basis_rank": 5,
+              "max_basis_leakage": 0.010066565073203873,
+              "condition_number": 1.051882915821746,
+              "conditioned": true,
+              "recognized": false,
+              "support": [
+                24164,
+                24404
+              ],
+              "after_event_frames": 2880
+            },
+            "recognized_endpoint_count": 1,
+            "conditioned_endpoint_count": 240
+          },
+          {
+            "window_frames": 480,
+            "first_recognized_after_event_frames": null,
+            "sustained": null,
+            "terminal_observation": {
+              "source_amplitude": 0.041296122017580664,
+              "target_amplitude": 0.013841735982439379,
+              "basis_rank": 5,
+              "max_basis_leakage": 0.009942628952644592,
+              "condition_number": 1.0493294618663973,
+              "conditioned": true,
+              "recognized": false,
+              "support": [
+                23924,
+                24404
+              ],
+              "after_event_frames": 2880
+            },
+            "recognized_endpoint_count": 0,
+            "conditioned_endpoint_count": 240
+          },
+          {
+            "window_frames": 960,
+            "first_recognized_after_event_frames": null,
+            "sustained": null,
+            "terminal_observation": {
+              "source_amplitude": 0.043226909871744525,
+              "target_amplitude": 0.013568178307125839,
+              "basis_rank": 5,
+              "max_basis_leakage": 0.009456002054518216,
+              "condition_number": 1.0411207814174173,
+              "conditioned": true,
+              "recognized": false,
+              "support": [
+                23444,
+                24404
+              ],
+              "after_event_frames": 2880
+            },
+            "recognized_endpoint_count": 0,
+            "conditioned_endpoint_count": 240
+          }
+        ]
+      },
+      "calibration": [
+        {
+          "window_frames": 48,
+          "passed": true,
+          "first_recognized_after_event_frames": {
+            "correct": 36,
+            "source": null,
+            "zero": null,
+            "delayed480": 516
+          }
+        },
+        {
+          "window_frames": 96,
+          "passed": true,
+          "first_recognized_after_event_frames": {
+            "correct": 36,
+            "source": null,
+            "zero": null,
+            "delayed480": 516
+          }
+        },
+        {
+          "window_frames": 240,
+          "passed": true,
+          "first_recognized_after_event_frames": {
+            "correct": 36,
+            "source": null,
+            "zero": null,
+            "delayed480": 516
+          }
+        },
+        {
+          "window_frames": 480,
+          "passed": true,
+          "first_recognized_after_event_frames": {
+            "correct": 60,
+            "source": null,
+            "zero": null,
+            "delayed480": 540
+          }
+        },
+        {
+          "window_frames": 960,
+          "passed": true,
+          "first_recognized_after_event_frames": {
+            "correct": 108,
+            "source": null,
+            "zero": null,
+            "delayed480": 576
+          }
+        }
+      ]
+    },
+    {
+      "case": {
+        "source_hz": 220,
+        "tag_harmonic": 5,
+        "pitch_st": -12,
+        "formant_st": 0,
+        "event_frame": 23928,
+        "input_gain": 0.09516008023032625
+      },
+      "input": {
+        "source_hz": 220,
+        "tag_harmonic": 5,
+        "pitch_st": -12,
+        "formant_st": 0,
+        "event_frame": 23928,
+        "input_gain": 0.09516008023032625,
+        "base_sha256": "cfc3d5ded1a8256ce367de5d46d1266da8bdc06771cd82608d9a53ae9a10d777",
+        "pair_sha256": "d714de8f87e1b48a91b791cb3c5a3f1fa9e7258a4774fedcde6817f999217dc1"
+      },
+      "prefix_output_byteexact": true,
+      "first_nonzero_output_after_event_frames": 0,
+      "raw_difference": {
+        "event_frame": 23928,
+        "first_above_minus60dbfs_samples": 0,
+        "peak_samples": 73,
+        "peak_absolute": 1.2196154594421387,
+        "energy_centroid_samples": 628.5351969223195,
+        "energy_percentile_samples": {
+          "10": 64,
+          "50": 74,
+          "90": 134
+        },
+        "rms_dbfs": -32.31151757097271,
+        "timing_is_raw_no_alignment_or_gain_fit": true
+      },
+      "output_peak": 1.221665620803833,
+      "delta_f64_sha256": "2972a4f52a885ec6bd392c919ea472b7b3234f45dee3ed90ce860a14b54d5cea",
+      "runtime_counters_zero": true,
+      "captured_readback": {
+        "base": {
+          "pitch_st": -12,
+          "formant_st": 0,
+          "latency_samples": 0,
+          "accepted_linear_gain": 1,
+          "wet_reconstruction_max_absolute_error": 0,
+          "output_stem_max_absolute_error": 0,
+          "audio_sha256": "b778e9040a6341234d483d7653554d49576a918b0d68827c5a9677504a960d92",
+          "stems_sha256": "71849b1f1f78dfb376a4be3f11e3f79596e5357de2c0a78094cf283b77cf4479",
+          "observations_sha256": "b2001f2b8f3b16367adcea11bb9939e706f6d652b3f020873a2f4f294e3e9a13"
+        },
+        "pair": {
+          "pitch_st": -12,
+          "formant_st": 0,
+          "latency_samples": 0,
+          "accepted_linear_gain": 1,
+          "wet_reconstruction_max_absolute_error": 0,
+          "output_stem_max_absolute_error": 0,
+          "audio_sha256": "75ab7bd75acc34d3368ee023da2265094a665fac6e470d6b121ab194405676ee",
+          "stems_sha256": "b3663e1ec0eb3705de42114cd5a136981213082b02d3c26a5e14d3fc58cdc9ea",
+          "observations_sha256": "237cbc20676af2ff1ac7592d8ea52ceeadd3a94839af9f8f894d787eea641fb1"
+        }
+      },
+      "projections": {
+        "output": [
+          {
+            "window_frames": 48,
+            "first_recognized_after_event_frames": null,
+            "sustained": null,
+            "terminal_observation": {
+              "source_amplitude": 0.004290119906515779,
+              "target_amplitude": 0.006619704104399285,
+              "basis_rank": 5,
+              "max_basis_leakage": 0.5717434040822342,
+              "condition_number": 170.24260217463635,
+              "conditioned": false,
+              "recognized": false,
+              "support": [
+                26760,
+                26808
+              ],
+              "after_event_frames": 2880
+            },
+            "recognized_endpoint_count": 0,
+            "conditioned_endpoint_count": 0
+          },
+          {
+            "window_frames": 96,
+            "first_recognized_after_event_frames": 60,
+            "sustained": {
+              "run_start_after_event_frames": 336,
+              "confirmed_after_event_frames": 432
+            },
+            "terminal_observation": {
+              "source_amplitude": 0.0010615062406522469,
+              "target_amplitude": 0.006771315944633724,
+              "basis_rank": 5,
+              "max_basis_leakage": 0.08944037355788562,
+              "condition_number": 1.4692899883966262,
+              "conditioned": true,
+              "recognized": true,
+              "support": [
+                26712,
+                26808
+              ],
+              "after_event_frames": 2880
+            },
+            "recognized_endpoint_count": 99,
+            "conditioned_endpoint_count": 240
+          },
+          {
+            "window_frames": 240,
+            "first_recognized_after_event_frames": 60,
+            "sustained": {
+              "run_start_after_event_frames": 780,
+              "confirmed_after_event_frames": 876
+            },
+            "terminal_observation": {
+              "source_amplitude": 0.008938010924907355,
+              "target_amplitude": 0.0026104929584139305,
+              "basis_rank": 5,
+              "max_basis_leakage": 0.08186461690569662,
+              "condition_number": 1.4158177427169394,
+              "conditioned": true,
+              "recognized": false,
+              "support": [
+                26568,
+                26808
+              ],
+              "after_event_frames": 2880
+            },
+            "recognized_endpoint_count": 67,
+            "conditioned_endpoint_count": 240
+          },
+          {
+            "window_frames": 480,
+            "first_recognized_after_event_frames": 60,
+            "sustained": null,
+            "terminal_observation": {
+              "source_amplitude": 0.004369863144029246,
+              "target_amplitude": 0.003332837137568583,
+              "basis_rank": 5,
+              "max_basis_leakage": 0.057887025753257125,
+              "condition_number": 1.1989875015020892,
+              "conditioned": true,
+              "recognized": false,
+              "support": [
+                26328,
+                26808
+              ],
+              "after_event_frames": 2880
+            },
+            "recognized_endpoint_count": 1,
+            "conditioned_endpoint_count": 240
+          },
+          {
+            "window_frames": 960,
+            "first_recognized_after_event_frames": 1032,
+            "sustained": null,
+            "terminal_observation": {
+              "source_amplitude": 0.003875331830912363,
+              "target_amplitude": 0.00330982682473229,
+              "basis_rank": 5,
+              "max_basis_leakage": 4.162994652047109e-15,
+              "condition_number": 1.0000000000000036,
+              "conditioned": true,
+              "recognized": false,
+              "support": [
+                25848,
+                26808
+              ],
+              "after_event_frames": 2880
+            },
+            "recognized_endpoint_count": 1,
+            "conditioned_endpoint_count": 240
+          }
+        ],
+        "periodic": [
+          {
+            "window_frames": 48,
+            "first_recognized_after_event_frames": null,
+            "sustained": null,
+            "terminal_observation": {
+              "source_amplitude": 0.004290721758205238,
+              "target_amplitude": 0.006619388291481699,
+              "basis_rank": 5,
+              "max_basis_leakage": 0.5717434040822342,
+              "condition_number": 170.24260217463635,
+              "conditioned": false,
+              "recognized": false,
+              "support": [
+                26760,
+                26808
+              ],
+              "after_event_frames": 2880
+            },
+            "recognized_endpoint_count": 0,
+            "conditioned_endpoint_count": 0
+          },
+          {
+            "window_frames": 96,
+            "first_recognized_after_event_frames": 60,
+            "sustained": {
+              "run_start_after_event_frames": 336,
+              "confirmed_after_event_frames": 432
+            },
+            "terminal_observation": {
+              "source_amplitude": 0.0010584818519051536,
+              "target_amplitude": 0.006770148834380283,
+              "basis_rank": 5,
+              "max_basis_leakage": 0.08944037355788562,
+              "condition_number": 1.4692899883966262,
+              "conditioned": true,
+              "recognized": true,
+              "support": [
+                26712,
+                26808
+              ],
+              "after_event_frames": 2880
+            },
+            "recognized_endpoint_count": 99,
+            "conditioned_endpoint_count": 240
+          },
+          {
+            "window_frames": 240,
+            "first_recognized_after_event_frames": 60,
+            "sustained": {
+              "run_start_after_event_frames": 780,
+              "confirmed_after_event_frames": 876
+            },
+            "terminal_observation": {
+              "source_amplitude": 0.008935927212296899,
+              "target_amplitude": 0.002609907521956329,
+              "basis_rank": 5,
+              "max_basis_leakage": 0.08186461690569662,
+              "condition_number": 1.4158177427169394,
+              "conditioned": true,
+              "recognized": false,
+              "support": [
+                26568,
+                26808
+              ],
+              "after_event_frames": 2880
+            },
+            "recognized_endpoint_count": 65,
+            "conditioned_endpoint_count": 240
+          },
+          {
+            "window_frames": 480,
+            "first_recognized_after_event_frames": 60,
+            "sustained": null,
+            "terminal_observation": {
+              "source_amplitude": 0.004368393251647759,
+              "target_amplitude": 0.0033327706554271957,
+              "basis_rank": 5,
+              "max_basis_leakage": 0.057887025753257125,
+              "condition_number": 1.1989875015020892,
+              "conditioned": true,
+              "recognized": false,
+              "support": [
+                26328,
+                26808
+              ],
+              "after_event_frames": 2880
+            },
+            "recognized_endpoint_count": 1,
+            "conditioned_endpoint_count": 240
+          },
+          {
+            "window_frames": 960,
+            "first_recognized_after_event_frames": 60,
+            "sustained": null,
+            "terminal_observation": {
+              "source_amplitude": 0.0038737027758672287,
+              "target_amplitude": 0.003309770191023277,
+              "basis_rank": 5,
+              "max_basis_leakage": 4.162994652047109e-15,
+              "condition_number": 1.0000000000000036,
+              "conditioned": true,
+              "recognized": false,
+              "support": [
+                25848,
+                26808
+              ],
+              "after_event_frames": 2880
+            },
+            "recognized_endpoint_count": 1,
+            "conditioned_endpoint_count": 240
+          }
+        ],
+        "innovation": [
+          {
+            "window_frames": 48,
+            "first_recognized_after_event_frames": null,
+            "sustained": null,
+            "terminal_observation": {
+              "source_amplitude": 5.640245929044949e-06,
+              "target_amplitude": 2.277605467635757e-06,
+              "basis_rank": 5,
+              "max_basis_leakage": 0.5717434040822342,
+              "condition_number": 170.24260217463635,
+              "conditioned": false,
+              "recognized": false,
+              "support": [
+                26760,
+                26808
+              ],
+              "after_event_frames": 2880
+            },
+            "recognized_endpoint_count": 0,
+            "conditioned_endpoint_count": 0
+          },
+          {
+            "window_frames": 96,
+            "first_recognized_after_event_frames": null,
+            "sustained": null,
+            "terminal_observation": {
+              "source_amplitude": 6.0274762045611856e-06,
+              "target_amplitude": 1.2491186375332142e-06,
+              "basis_rank": 5,
+              "max_basis_leakage": 0.08944037355788562,
+              "condition_number": 1.4692899883966262,
+              "conditioned": true,
+              "recognized": false,
+              "support": [
+                26712,
+                26808
+              ],
+              "after_event_frames": 2880
+            },
+            "recognized_endpoint_count": 0,
+            "conditioned_endpoint_count": 240
+          },
+          {
+            "window_frames": 240,
+            "first_recognized_after_event_frames": null,
+            "sustained": null,
+            "terminal_observation": {
+              "source_amplitude": 5.527695870464097e-06,
+              "target_amplitude": 1.080184082955016e-06,
+              "basis_rank": 5,
+              "max_basis_leakage": 0.08186461690569662,
+              "condition_number": 1.4158177427169394,
+              "conditioned": true,
+              "recognized": false,
+              "support": [
+                26568,
+                26808
+              ],
+              "after_event_frames": 2880
+            },
+            "recognized_endpoint_count": 0,
+            "conditioned_endpoint_count": 240
+          },
+          {
+            "window_frames": 480,
+            "first_recognized_after_event_frames": null,
+            "sustained": null,
+            "terminal_observation": {
+              "source_amplitude": 5.214359009504888e-06,
+              "target_amplitude": 3.6485493075874965e-07,
+              "basis_rank": 5,
+              "max_basis_leakage": 0.057887025753257125,
+              "condition_number": 1.1989875015020892,
+              "conditioned": true,
+              "recognized": false,
+              "support": [
+                26328,
+                26808
+              ],
+              "after_event_frames": 2880
+            },
+            "recognized_endpoint_count": 0,
+            "conditioned_endpoint_count": 240
+          },
+          {
+            "window_frames": 960,
+            "first_recognized_after_event_frames": null,
+            "sustained": null,
+            "terminal_observation": {
+              "source_amplitude": 5.609000183530889e-06,
+              "target_amplitude": 1.1423793569660257e-07,
+              "basis_rank": 5,
+              "max_basis_leakage": 4.162994652047109e-15,
+              "condition_number": 1.0000000000000036,
+              "conditioned": true,
+              "recognized": false,
+              "support": [
+                25848,
+                26808
+              ],
+              "after_event_frames": 2880
+            },
+            "recognized_endpoint_count": 0,
+            "conditioned_endpoint_count": 240
+          }
+        ]
+      },
+      "calibration": [
+        {
+          "window_frames": 48,
+          "passed": false,
+          "first_recognized_after_event_frames": {
+            "correct": null,
+            "source": null,
+            "zero": null,
+            "delayed480": null
+          }
+        },
+        {
+          "window_frames": 96,
+          "passed": true,
+          "first_recognized_after_event_frames": {
+            "correct": 60,
+            "source": null,
+            "zero": null,
+            "delayed480": 540
+          }
+        },
+        {
+          "window_frames": 240,
+          "passed": true,
+          "first_recognized_after_event_frames": {
+            "correct": 60,
+            "source": null,
+            "zero": null,
+            "delayed480": 540
+          }
+        },
+        {
+          "window_frames": 480,
+          "passed": true,
+          "first_recognized_after_event_frames": {
+            "correct": 60,
+            "source": null,
+            "zero": null,
+            "delayed480": 540
+          }
+        },
+        {
+          "window_frames": 960,
+          "passed": true,
+          "first_recognized_after_event_frames": {
+            "correct": 96,
+            "source": null,
+            "zero": null,
+            "delayed480": 576
+          }
+        }
+      ]
+    },
+    {
+      "case": {
+        "source_hz": 220,
+        "tag_harmonic": 5,
+        "pitch_st": 12,
+        "formant_st": 0,
+        "event_frame": 23928,
+        "input_gain": 0.09516008023032625
+      },
+      "input": {
+        "source_hz": 220,
+        "tag_harmonic": 5,
+        "pitch_st": 12,
+        "formant_st": 0,
+        "event_frame": 23928,
+        "input_gain": 0.09516008023032625,
+        "base_sha256": "cfc3d5ded1a8256ce367de5d46d1266da8bdc06771cd82608d9a53ae9a10d777",
+        "pair_sha256": "d714de8f87e1b48a91b791cb3c5a3f1fa9e7258a4774fedcde6817f999217dc1"
+      },
+      "prefix_output_byteexact": true,
+      "first_nonzero_output_after_event_frames": 0,
+      "raw_difference": {
+        "event_frame": 23928,
+        "first_above_minus60dbfs_samples": 0,
+        "peak_samples": 7374,
+        "peak_absolute": 0.3127650711685419,
+        "energy_centroid_samples": 4644.063455189635,
+        "energy_percentile_samples": {
+          "10": 76,
+          "50": 7354,
+          "90": 7395
+        },
+        "rms_dbfs": -40.18841080059416,
+        "timing_is_raw_no_alignment_or_gain_fit": true
+      },
+      "output_peak": 0.6773223280906677,
+      "delta_f64_sha256": "c9cdc065caf8b10b25ea1db3a8138c92b4cf750bc1b2eabbc5f1a8c63f56f673",
+      "runtime_counters_zero": true,
+      "captured_readback": {
+        "base": {
+          "pitch_st": 12,
+          "formant_st": 0,
+          "latency_samples": 0,
+          "accepted_linear_gain": 1,
+          "wet_reconstruction_max_absolute_error": 0,
+          "output_stem_max_absolute_error": 0,
+          "audio_sha256": "8a6503f91416a4a8c760fc78e76005c42af4e13a360b393cdcc4499107698da9",
+          "stems_sha256": "54d4801f16a586196dd1b9d339356bb929ba005cf48f65c8220969419f820559",
+          "observations_sha256": "b089454e062712b10d8e619dab5f96b7c042149f9e23a02fe0fe8acb0ab4ccaf"
+        },
+        "pair": {
+          "pitch_st": 12,
+          "formant_st": 0,
+          "latency_samples": 0,
+          "accepted_linear_gain": 1,
+          "wet_reconstruction_max_absolute_error": 0,
+          "output_stem_max_absolute_error": 0,
+          "audio_sha256": "64aeac80ba8750acd321f64d4a8c6ea46e35e44131ed56764d91c0a38ebcea76",
+          "stems_sha256": "903c2489982eec2766cb561ee5a6b2b82c7da47b5ff5c598c367e3cfbc1b5f62",
+          "observations_sha256": "e7d804d1569c55fa26af160329e0b7cb716d9aed9613ca1fcb73202aab452bf5"
+        }
+      },
+      "projections": {
+        "output": [
+          {
+            "window_frames": 48,
+            "first_recognized_after_event_frames": 132,
+            "sustained": null,
+            "terminal_observation": {
+              "source_amplitude": 0.0014218619257848472,
+              "target_amplitude": 0.005530584861216272,
+              "basis_rank": 5,
+              "max_basis_leakage": 0.08949835390402779,
+              "condition_number": 1.4703822161194078,
+              "conditioned": true,
+              "recognized": true,
+              "support": [
+                26760,
+                26808
+              ],
+              "after_event_frames": 2880
+            },
+            "recognized_endpoint_count": 45,
+            "conditioned_endpoint_count": 240
+          },
+          {
+            "window_frames": 96,
+            "first_recognized_after_event_frames": 180,
+            "sustained": null,
+            "terminal_observation": {
+              "source_amplitude": 0.0028693634453201915,
+              "target_amplitude": 0.002036283315082118,
+              "basis_rank": 5,
+              "max_basis_leakage": 0.08511799267811289,
+              "condition_number": 1.3951280128661268,
+              "conditioned": true,
+              "recognized": false,
+              "support": [
+                26712,
+                26808
+              ],
+              "after_event_frames": 2880
+            },
+            "recognized_endpoint_count": 1,
+            "conditioned_endpoint_count": 240
+          },
+          {
+            "window_frames": 240,
+            "first_recognized_after_event_frames": 564,
+            "sustained": null,
+            "terminal_observation": {
+              "source_amplitude": 0.0005745997158041996,
+              "target_amplitude": 0.0013590851530007606,
+              "basis_rank": 5,
+              "max_basis_leakage": 0.05792455142156172,
+              "condition_number": 1.1990256680446554,
+              "conditioned": true,
+              "recognized": true,
+              "support": [
+                26568,
+                26808
+              ],
+              "after_event_frames": 2880
+            },
+            "recognized_endpoint_count": 66,
+            "conditioned_endpoint_count": 240
+          },
+          {
+            "window_frames": 480,
+            "first_recognized_after_event_frames": 780,
+            "sustained": null,
+            "terminal_observation": {
+              "source_amplitude": 0.0001424208450257078,
+              "target_amplitude": 0.0013765888051279873,
+              "basis_rank": 5,
+              "max_basis_leakage": 9.7542006470714e-15,
+              "condition_number": 1.0000000000000366,
+              "conditioned": true,
+              "recognized": true,
+              "support": [
+                26328,
+                26808
+              ],
+              "after_event_frames": 2880
+            },
+            "recognized_endpoint_count": 47,
+            "conditioned_endpoint_count": 240
+          },
+          {
+            "window_frames": 960,
+            "first_recognized_after_event_frames": 1260,
+            "sustained": null,
+            "terminal_observation": {
+              "source_amplitude": 0.0002805385344190245,
+              "target_amplitude": 0.0010671331827562113,
+              "basis_rank": 5,
+              "max_basis_leakage": 4.53046709438091e-15,
+              "condition_number": 1.0000000000000024,
+              "conditioned": true,
+              "recognized": true,
+              "support": [
+                25848,
+                26808
+              ],
+              "after_event_frames": 2880
+            },
+            "recognized_endpoint_count": 30,
+            "conditioned_endpoint_count": 240
+          }
+        ],
+        "periodic": [
+          {
+            "window_frames": 48,
+            "first_recognized_after_event_frames": 132,
+            "sustained": null,
+            "terminal_observation": {
+              "source_amplitude": 0.0014164232832778896,
+              "target_amplitude": 0.005532228675464158,
+              "basis_rank": 5,
+              "max_basis_leakage": 0.08949835390402779,
+              "condition_number": 1.4703822161194078,
+              "conditioned": true,
+              "recognized": true,
+              "support": [
+                26760,
+                26808
+              ],
+              "after_event_frames": 2880
+            },
+            "recognized_endpoint_count": 44,
+            "conditioned_endpoint_count": 240
+          },
+          {
+            "window_frames": 96,
+            "first_recognized_after_event_frames": 180,
+            "sustained": null,
+            "terminal_observation": {
+              "source_amplitude": 0.0028690873420672666,
+              "target_amplitude": 0.0020372202815168747,
+              "basis_rank": 5,
+              "max_basis_leakage": 0.08511799267811289,
+              "condition_number": 1.3951280128661268,
+              "conditioned": true,
+              "recognized": false,
+              "support": [
+                26712,
+                26808
+              ],
+              "after_event_frames": 2880
+            },
+            "recognized_endpoint_count": 5,
+            "conditioned_endpoint_count": 240
+          },
+          {
+            "window_frames": 240,
+            "first_recognized_after_event_frames": 564,
+            "sustained": null,
+            "terminal_observation": {
+              "source_amplitude": 0.0005749501792147223,
+              "target_amplitude": 0.0013598373609788903,
+              "basis_rank": 5,
+              "max_basis_leakage": 0.05792455142156172,
+              "condition_number": 1.1990256680446554,
+              "conditioned": true,
+              "recognized": true,
+              "support": [
+                26568,
+                26808
+              ],
+              "after_event_frames": 2880
+            },
+            "recognized_endpoint_count": 66,
+            "conditioned_endpoint_count": 240
+          },
+          {
+            "window_frames": 480,
+            "first_recognized_after_event_frames": 780,
+            "sustained": null,
+            "terminal_observation": {
+              "source_amplitude": 0.00013727705619385035,
+              "target_amplitude": 0.0013772885705958774,
+              "basis_rank": 5,
+              "max_basis_leakage": 9.7542006470714e-15,
+              "condition_number": 1.0000000000000366,
+              "conditioned": true,
+              "recognized": true,
+              "support": [
+                26328,
+                26808
+              ],
+              "after_event_frames": 2880
+            },
+            "recognized_endpoint_count": 47,
+            "conditioned_endpoint_count": 240
+          },
+          {
+            "window_frames": 960,
+            "first_recognized_after_event_frames": 1260,
+            "sustained": null,
+            "terminal_observation": {
+              "source_amplitude": 0.00028187746285356855,
+              "target_amplitude": 0.0010678412402143685,
+              "basis_rank": 5,
+              "max_basis_leakage": 4.53046709438091e-15,
+              "condition_number": 1.0000000000000024,
+              "conditioned": true,
+              "recognized": true,
+              "support": [
+                25848,
+                26808
+              ],
+              "after_event_frames": 2880
+            },
+            "recognized_endpoint_count": 32,
+            "conditioned_endpoint_count": 240
+          }
+        ],
+        "innovation": [
+          {
+            "window_frames": 48,
+            "first_recognized_after_event_frames": null,
+            "sustained": null,
+            "terminal_observation": {
+              "source_amplitude": 5.640245929044949e-06,
+              "target_amplitude": 1.711435750406866e-06,
+              "basis_rank": 5,
+              "max_basis_leakage": 0.08949835390402779,
+              "condition_number": 1.4703822161194078,
+              "conditioned": true,
+              "recognized": false,
+              "support": [
+                26760,
+                26808
+              ],
+              "after_event_frames": 2880
+            },
+            "recognized_endpoint_count": 0,
+            "conditioned_endpoint_count": 240
+          },
+          {
+            "window_frames": 96,
+            "first_recognized_after_event_frames": null,
+            "sustained": null,
+            "terminal_observation": {
+              "source_amplitude": 6.0274762045611856e-06,
+              "target_amplitude": 1.0117449543685576e-06,
+              "basis_rank": 5,
+              "max_basis_leakage": 0.08511799267811289,
+              "condition_number": 1.3951280128661268,
+              "conditioned": true,
+              "recognized": false,
+              "support": [
+                26712,
+                26808
+              ],
+              "after_event_frames": 2880
+            },
+            "recognized_endpoint_count": 0,
+            "conditioned_endpoint_count": 240
+          },
+          {
+            "window_frames": 240,
+            "first_recognized_after_event_frames": null,
+            "sustained": null,
+            "terminal_observation": {
+              "source_amplitude": 5.527695870464097e-06,
+              "target_amplitude": 1.0745469469116204e-06,
+              "basis_rank": 5,
+              "max_basis_leakage": 0.05792455142156172,
+              "condition_number": 1.1990256680446554,
+              "conditioned": true,
+              "recognized": false,
+              "support": [
+                26568,
+                26808
+              ],
+              "after_event_frames": 2880
+            },
+            "recognized_endpoint_count": 0,
+            "conditioned_endpoint_count": 240
+          },
+          {
+            "window_frames": 480,
+            "first_recognized_after_event_frames": null,
+            "sustained": null,
+            "terminal_observation": {
+              "source_amplitude": 5.214359009504888e-06,
+              "target_amplitude": 8.325707343741896e-07,
+              "basis_rank": 5,
+              "max_basis_leakage": 9.7542006470714e-15,
+              "condition_number": 1.0000000000000366,
+              "conditioned": true,
+              "recognized": false,
+              "support": [
+                26328,
+                26808
+              ],
+              "after_event_frames": 2880
+            },
+            "recognized_endpoint_count": 0,
+            "conditioned_endpoint_count": 240
+          },
+          {
+            "window_frames": 960,
+            "first_recognized_after_event_frames": null,
+            "sustained": null,
+            "terminal_observation": {
+              "source_amplitude": 5.609000183530889e-06,
+              "target_amplitude": 8.182875813705065e-07,
+              "basis_rank": 5,
+              "max_basis_leakage": 4.53046709438091e-15,
+              "condition_number": 1.0000000000000024,
+              "conditioned": true,
+              "recognized": false,
+              "support": [
+                25848,
+                26808
+              ],
+              "after_event_frames": 2880
+            },
+            "recognized_endpoint_count": 0,
+            "conditioned_endpoint_count": 240
+          }
+        ]
+      },
+      "calibration": [
+        {
+          "window_frames": 48,
+          "passed": true,
+          "first_recognized_after_event_frames": {
+            "correct": 24,
+            "source": null,
+            "zero": null,
+            "delayed480": 504
+          }
+        },
+        {
+          "window_frames": 96,
+          "passed": true,
+          "first_recognized_after_event_frames": {
+            "correct": 24,
+            "source": null,
+            "zero": null,
+            "delayed480": 504
+          }
+        },
+        {
+          "window_frames": 240,
+          "passed": true,
+          "first_recognized_after_event_frames": {
+            "correct": 24,
+            "source": null,
+            "zero": null,
+            "delayed480": 504
+          }
+        },
+        {
+          "window_frames": 480,
+          "passed": true,
+          "first_recognized_after_event_frames": {
+            "correct": 48,
+            "source": null,
+            "zero": null,
+            "delayed480": 528
+          }
+        },
+        {
+          "window_frames": 960,
+          "passed": true,
+          "first_recognized_after_event_frames": {
+            "correct": 108,
+            "source": null,
+            "zero": null,
+            "delayed480": 588
+          }
+        }
+      ]
+    },
+    {
+      "case": {
+        "source_hz": 800,
+        "tag_harmonic": 3,
+        "pitch_st": -12,
+        "formant_st": 0,
+        "event_frame": 21139,
+        "input_gain": 0.13023445091304778
+      },
+      "input": {
+        "source_hz": 800,
+        "tag_harmonic": 3,
+        "pitch_st": -12,
+        "formant_st": 0,
+        "event_frame": 21139,
+        "input_gain": 0.13023445091304778,
+        "base_sha256": "26313c3d12bf980c4b0f0b15b20d2ffbcce3cc664e84bc0f9bbfd495f89e9e89",
+        "pair_sha256": "d342bad25e5ecf13e577e1ea2bd387a224b26838bd42e5ead2b57d146568a034"
+      },
+      "prefix_output_byteexact": true,
+      "first_nonzero_output_after_event_frames": 0,
+      "raw_difference": {
+        "event_frame": 21139,
+        "first_above_minus60dbfs_samples": 0,
+        "peak_samples": 847,
+        "peak_absolute": 0.05652739107608795,
+        "energy_centroid_samples": 3685.1720055891783,
+        "energy_percentile_samples": {
+          "10": 816,
+          "50": 3693,
+          "90": 6572
+        },
+        "rms_dbfs": -36.383145780854335,
+        "timing_is_raw_no_alignment_or_gain_fit": true
+      },
+      "output_peak": 0.6986892819404602,
+      "delta_f64_sha256": "34dfd2f69b0ab243d4cfbcead102b4f74594e2d2678294505cf5c41afb3897e1",
+      "runtime_counters_zero": true,
+      "captured_readback": {
+        "base": {
+          "pitch_st": -12,
+          "formant_st": 0,
+          "latency_samples": 0,
+          "accepted_linear_gain": 1,
+          "wet_reconstruction_max_absolute_error": 0,
+          "output_stem_max_absolute_error": 0,
+          "audio_sha256": "42aa0fee4952e10c3190a9914b02ce50f882972a271d9097124c807415889542",
+          "stems_sha256": "44b1b4480499c177d96be03776c8f3f6666128b9ae28804c0299547b8b8054e0",
+          "observations_sha256": "6cc79a985710c4635e7fef251449ce4375aea588416ea58918fdbd349239dfb4"
+        },
+        "pair": {
+          "pitch_st": -12,
+          "formant_st": 0,
+          "latency_samples": 0,
+          "accepted_linear_gain": 1,
+          "wet_reconstruction_max_absolute_error": 0,
+          "output_stem_max_absolute_error": 0,
+          "audio_sha256": "281ec531b8dd48e07141117b84031b7b4ed7fdea49c9c5fd451882f09042d966",
+          "stems_sha256": "a9043634135d95513ae4c4e03223af577a063cd2c24213bbaea51d21678338a7",
+          "observations_sha256": "50e47486823a5b7f74750effc7a9bc02f690c7f779c159a2d45c74c2ee6e3eff"
+        }
+      },
+      "projections": {
+        "output": [
+          {
+            "window_frames": 48,
+            "first_recognized_after_event_frames": 96,
+            "sustained": null,
+            "terminal_observation": {
+              "source_amplitude": 0.016304751454207882,
+              "target_amplitude": 0.028659828961700884,
+              "basis_rank": 5,
+              "max_basis_leakage": 0.15607528962484746,
+              "condition_number": 1.7905797785665445,
+              "conditioned": true,
+              "recognized": false,
+              "support": [
+                23971,
+                24019
+              ],
+              "after_event_frames": 2880
+            },
+            "recognized_endpoint_count": 92,
+            "conditioned_endpoint_count": 240
+          },
+          {
+            "window_frames": 96,
+            "first_recognized_after_event_frames": 132,
+            "sustained": null,
+            "terminal_observation": {
+              "source_amplitude": 0.016168563548087593,
+              "target_amplitude": 0.0077599414876401585,
+              "basis_rank": 5,
+              "max_basis_leakage": 0.12626756170848966,
+              "condition_number": 1.4930895511028865,
+              "conditioned": true,
+              "recognized": false,
+              "support": [
+                23923,
+                24019
+              ],
+              "after_event_frames": 2880
+            },
+            "recognized_endpoint_count": 92,
+            "conditioned_endpoint_count": 240
+          },
+          {
+            "window_frames": 240,
+            "first_recognized_after_event_frames": 132,
+            "sustained": null,
+            "terminal_observation": {
+              "source_amplitude": 0.009152351875556892,
+              "target_amplitude": 0.016589790385097218,
+              "basis_rank": 5,
+              "max_basis_leakage": 1.267096165290364e-14,
+              "condition_number": 1.0000000000000153,
+              "conditioned": true,
+              "recognized": false,
+              "support": [
+                23779,
+                24019
+              ],
+              "after_event_frames": 2880
+            },
+            "recognized_endpoint_count": 8,
+            "conditioned_endpoint_count": 240
+          },
+          {
+            "window_frames": 480,
+            "first_recognized_after_event_frames": 132,
+            "sustained": null,
+            "terminal_observation": {
+              "source_amplitude": 0.009157586922864183,
+              "target_amplitude": 0.016589945766176784,
+              "basis_rank": 5,
+              "max_basis_leakage": 7.354466874050514e-15,
+              "condition_number": 1.0000000000000113,
+              "conditioned": true,
+              "recognized": false,
+              "support": [
+                23539,
+                24019
+              ],
+              "after_event_frames": 2880
+            },
+            "recognized_endpoint_count": 12,
+            "conditioned_endpoint_count": 240
+          },
+          {
+            "window_frames": 960,
+            "first_recognized_after_event_frames": 132,
+            "sustained": null,
+            "terminal_observation": {
+              "source_amplitude": 0.00916030971065733,
+              "target_amplitude": 0.0165903161311268,
+              "basis_rank": 5,
+              "max_basis_leakage": 4.966909373282323e-15,
+              "condition_number": 1.0000000000000069,
+              "conditioned": true,
+              "recognized": false,
+              "support": [
+                23059,
+                24019
+              ],
+              "after_event_frames": 2880
+            },
+            "recognized_endpoint_count": 15,
+            "conditioned_endpoint_count": 240
+          }
+        ],
+        "periodic": [
+          {
+            "window_frames": 48,
+            "first_recognized_after_event_frames": 36,
+            "sustained": null,
+            "terminal_observation": {
+              "source_amplitude": 0.016269947973272986,
+              "target_amplitude": 0.02864114363366246,
+              "basis_rank": 5,
+              "max_basis_leakage": 0.15607528962484746,
+              "condition_number": 1.7905797785665445,
+              "conditioned": true,
+              "recognized": false,
+              "support": [
+                23971,
+                24019
+              ],
+              "after_event_frames": 2880
+            },
+            "recognized_endpoint_count": 95,
+            "conditioned_endpoint_count": 240
+          },
+          {
+            "window_frames": 96,
+            "first_recognized_after_event_frames": 36,
+            "sustained": null,
+            "terminal_observation": {
+              "source_amplitude": 0.016135823513922475,
+              "target_amplitude": 0.0077570126163031125,
+              "basis_rank": 5,
+              "max_basis_leakage": 0.12626756170848966,
+              "condition_number": 1.4930895511028865,
+              "conditioned": true,
+              "recognized": false,
+              "support": [
+                23923,
+                24019
+              ],
+              "after_event_frames": 2880
+            },
+            "recognized_endpoint_count": 93,
+            "conditioned_endpoint_count": 240
+          },
+          {
+            "window_frames": 240,
+            "first_recognized_after_event_frames": 144,
+            "sustained": null,
+            "terminal_observation": {
+              "source_amplitude": 0.00911929987928968,
+              "target_amplitude": 0.016591720373663323,
+              "basis_rank": 5,
+              "max_basis_leakage": 1.267096165290364e-14,
+              "condition_number": 1.0000000000000153,
+              "conditioned": true,
+              "recognized": false,
+              "support": [
+                23779,
+                24019
+              ],
+              "after_event_frames": 2880
+            },
+            "recognized_endpoint_count": 1,
+            "conditioned_endpoint_count": 240
+          },
+          {
+            "window_frames": 480,
+            "first_recognized_after_event_frames": 144,
+            "sustained": null,
+            "terminal_observation": {
+              "source_amplitude": 0.009125416465179231,
+              "target_amplitude": 0.01659190085253964,
+              "basis_rank": 5,
+              "max_basis_leakage": 7.354466874050514e-15,
+              "condition_number": 1.0000000000000113,
+              "conditioned": true,
+              "recognized": false,
+              "support": [
+                23539,
+                24019
+              ],
+              "after_event_frames": 2880
+            },
+            "recognized_endpoint_count": 1,
+            "conditioned_endpoint_count": 240
+          },
+          {
+            "window_frames": 960,
+            "first_recognized_after_event_frames": 144,
+            "sustained": null,
+            "terminal_observation": {
+              "source_amplitude": 0.009128117648486077,
+              "target_amplitude": 0.016592399586487405,
+              "basis_rank": 5,
+              "max_basis_leakage": 4.966909373282323e-15,
+              "condition_number": 1.0000000000000069,
+              "conditioned": true,
+              "recognized": false,
+              "support": [
+                23059,
+                24019
+              ],
+              "after_event_frames": 2880
+            },
+            "recognized_endpoint_count": 1,
+            "conditioned_endpoint_count": 240
+          }
+        ],
+        "innovation": [
+          {
+            "window_frames": 48,
+            "first_recognized_after_event_frames": null,
+            "sustained": null,
+            "terminal_observation": {
+              "source_amplitude": 3.70454222391677e-05,
+              "target_amplitude": 1.8686581981228502e-05,
+              "basis_rank": 5,
+              "max_basis_leakage": 0.15607528962484746,
+              "condition_number": 1.7905797785665445,
+              "conditioned": true,
+              "recognized": false,
+              "support": [
+                23971,
+                24019
+              ],
+              "after_event_frames": 2880
+            },
+            "recognized_endpoint_count": 0,
+            "conditioned_endpoint_count": 240
+          },
+          {
+            "window_frames": 96,
+            "first_recognized_after_event_frames": null,
+            "sustained": null,
+            "terminal_observation": {
+              "source_amplitude": 3.8340386201532474e-05,
+              "target_amplitude": 6.668314451242487e-06,
+              "basis_rank": 5,
+              "max_basis_leakage": 0.12626756170848966,
+              "condition_number": 1.4930895511028865,
+              "conditioned": true,
+              "recognized": false,
+              "support": [
+                23923,
+                24019
+              ],
+              "after_event_frames": 2880
+            },
+            "recognized_endpoint_count": 0,
+            "conditioned_endpoint_count": 240
+          },
+          {
+            "window_frames": 240,
+            "first_recognized_after_event_frames": null,
+            "sustained": null,
+            "terminal_observation": {
+              "source_amplitude": 3.6845847788038804e-05,
+              "target_amplitude": 2.967852099173236e-06,
+              "basis_rank": 5,
+              "max_basis_leakage": 1.267096165290364e-14,
+              "condition_number": 1.0000000000000153,
+              "conditioned": true,
+              "recognized": false,
+              "support": [
+                23779,
+                24019
+              ],
+              "after_event_frames": 2880
+            },
+            "recognized_endpoint_count": 0,
+            "conditioned_endpoint_count": 240
+          },
+          {
+            "window_frames": 480,
+            "first_recognized_after_event_frames": null,
+            "sustained": null,
+            "terminal_observation": {
+              "source_amplitude": 3.570195677382059e-05,
+              "target_amplitude": 2.802332230927284e-06,
+              "basis_rank": 5,
+              "max_basis_leakage": 7.354466874050514e-15,
+              "condition_number": 1.0000000000000113,
+              "conditioned": true,
+              "recognized": false,
+              "support": [
+                23539,
+                24019
+              ],
+              "after_event_frames": 2880
+            },
+            "recognized_endpoint_count": 0,
+            "conditioned_endpoint_count": 240
+          },
+          {
+            "window_frames": 960,
+            "first_recognized_after_event_frames": null,
+            "sustained": null,
+            "terminal_observation": {
+              "source_amplitude": 3.567217429991427e-05,
+              "target_amplitude": 2.8192722934016296e-06,
+              "basis_rank": 5,
+              "max_basis_leakage": 4.966909373282323e-15,
+              "condition_number": 1.0000000000000069,
+              "conditioned": true,
+              "recognized": false,
+              "support": [
+                23059,
+                24019
+              ],
+              "after_event_frames": 2880
+            },
+            "recognized_endpoint_count": 0,
+            "conditioned_endpoint_count": 240
+          }
+        ]
+      },
+      "calibration": [
+        {
+          "window_frames": 48,
+          "passed": true,
+          "first_recognized_after_event_frames": {
+            "correct": 24,
+            "source": null,
+            "zero": null,
+            "delayed480": 504
+          }
+        },
+        {
+          "window_frames": 96,
+          "passed": true,
+          "first_recognized_after_event_frames": {
+            "correct": 24,
+            "source": null,
+            "zero": null,
+            "delayed480": 504
+          }
+        },
+        {
+          "window_frames": 240,
+          "passed": true,
+          "first_recognized_after_event_frames": {
+            "correct": 36,
+            "source": null,
+            "zero": null,
+            "delayed480": 516
+          }
+        },
+        {
+          "window_frames": 480,
+          "passed": true,
+          "first_recognized_after_event_frames": {
+            "correct": 60,
+            "source": null,
+            "zero": null,
+            "delayed480": 540
+          }
+        },
+        {
+          "window_frames": 960,
+          "passed": true,
+          "first_recognized_after_event_frames": {
+            "correct": 96,
+            "source": null,
+            "zero": null,
+            "delayed480": 576
+          }
+        }
+      ]
+    },
+    {
+      "case": {
+        "source_hz": 800,
+        "tag_harmonic": 3,
+        "pitch_st": 12,
+        "formant_st": 0,
+        "event_frame": 21139,
+        "input_gain": 0.13023445091304778
+      },
+      "input": {
+        "source_hz": 800,
+        "tag_harmonic": 3,
+        "pitch_st": 12,
+        "formant_st": 0,
+        "event_frame": 21139,
+        "input_gain": 0.13023445091304778,
+        "base_sha256": "26313c3d12bf980c4b0f0b15b20d2ffbcce3cc664e84bc0f9bbfd495f89e9e89",
+        "pair_sha256": "d342bad25e5ecf13e577e1ea2bd387a224b26838bd42e5ead2b57d146568a034"
+      },
+      "prefix_output_byteexact": true,
+      "first_nonzero_output_after_event_frames": 0,
+      "raw_difference": {
+        "event_frame": 21139,
+        "first_above_minus60dbfs_samples": 0,
+        "peak_samples": 7230,
+        "peak_absolute": 0.02564336359500885,
+        "energy_centroid_samples": 3680.4712625086813,
+        "energy_percentile_samples": {
+          "10": 776,
+          "50": 3682,
+          "90": 6585
+        },
+        "rms_dbfs": -46.162885295495286,
+        "timing_is_raw_no_alignment_or_gain_fit": true
+      },
+      "output_peak": 0.3364761471748352,
+      "delta_f64_sha256": "c263a9c4c1c0a7733732b943ba7695dd10dbe10db346b368fa335d3c34dc5a14",
+      "runtime_counters_zero": true,
+      "captured_readback": {
+        "base": {
+          "pitch_st": 12,
+          "formant_st": 0,
+          "latency_samples": 0,
+          "accepted_linear_gain": 1,
+          "wet_reconstruction_max_absolute_error": 0,
+          "output_stem_max_absolute_error": 0,
+          "audio_sha256": "bb7f4984f351b486609656f1eaf0c6c880921f6acd5be581950522398a369fab",
+          "stems_sha256": "eb407096115cb83a71226c7dd1adb041713b5c59e1f777d5358c42ad219c4ca0",
+          "observations_sha256": "95c60da1136614f103c26620f6787b8aa921277920d573cb2b87fc6bda7c8c66"
+        },
+        "pair": {
+          "pitch_st": 12,
+          "formant_st": 0,
+          "latency_samples": 0,
+          "accepted_linear_gain": 1,
+          "wet_reconstruction_max_absolute_error": 0,
+          "output_stem_max_absolute_error": 0,
+          "audio_sha256": "3ee1db0066cf5be54349af969441ddc4e93332b584456b679dd32dd2526fb885",
+          "stems_sha256": "bef40b2fdbd672bdbe71d1403db3f1b904baa09348941e31216df60f7d2a2a28",
+          "observations_sha256": "9e752befb49e6c0e258b3fc5a23445826d38739d63b7881e65e8d86a2ff7339f"
+        }
+      },
+      "projections": {
+        "output": [
+          {
+            "window_frames": 48,
+            "first_recognized_after_event_frames": 108,
+            "sustained": null,
+            "terminal_observation": {
+              "source_amplitude": 0.0030456479855498052,
+              "target_amplitude": 0.001936384142721912,
+              "basis_rank": 5,
+              "max_basis_leakage": 0.1266580060712422,
+              "condition_number": 1.4938682655762998,
+              "conditioned": true,
+              "recognized": false,
+              "support": [
+                23971,
+                24019
+              ],
+              "after_event_frames": 2880
+            },
+            "recognized_endpoint_count": 1,
+            "conditioned_endpoint_count": 240
+          },
+          {
+            "window_frames": 96,
+            "first_recognized_after_event_frames": null,
+            "sustained": null,
+            "terminal_observation": {
+              "source_amplitude": 0.002485453635821741,
+              "target_amplitude": 0.001148463657912073,
+              "basis_rank": 5,
+              "max_basis_leakage": 0.03913947634965546,
+              "condition_number": 1.1895591251310067,
+              "conditioned": true,
+              "recognized": false,
+              "support": [
+                23923,
+                24019
+              ],
+              "after_event_frames": 2880
+            },
+            "recognized_endpoint_count": 0,
+            "conditioned_endpoint_count": 240
+          },
+          {
+            "window_frames": 240,
+            "first_recognized_after_event_frames": null,
+            "sustained": null,
+            "terminal_observation": {
+              "source_amplitude": 3.588213437122436e-05,
+              "target_amplitude": 0.0004749969219015448,
+              "basis_rank": 5,
+              "max_basis_leakage": 2.502915197951505e-13,
+              "condition_number": 1.0000000000005054,
+              "conditioned": true,
+              "recognized": false,
+              "support": [
+                23779,
+                24019
+              ],
+              "after_event_frames": 2880
+            },
+            "recognized_endpoint_count": 0,
+            "conditioned_endpoint_count": 240
+          },
+          {
+            "window_frames": 480,
+            "first_recognized_after_event_frames": null,
+            "sustained": null,
+            "terminal_observation": {
+              "source_amplitude": 3.442666153117629e-05,
+              "target_amplitude": 0.00047470793708664184,
+              "basis_rank": 5,
+              "max_basis_leakage": 2.5787034426843776e-13,
+              "condition_number": 1.0000000000005167,
+              "conditioned": true,
+              "recognized": false,
+              "support": [
+                23539,
+                24019
+              ],
+              "after_event_frames": 2880
+            },
+            "recognized_endpoint_count": 0,
+            "conditioned_endpoint_count": 240
+          },
+          {
+            "window_frames": 960,
+            "first_recognized_after_event_frames": null,
+            "sustained": null,
+            "terminal_observation": {
+              "source_amplitude": 3.4231196694913115e-05,
+              "target_amplitude": 0.0004746641459364637,
+              "basis_rank": 5,
+              "max_basis_leakage": 2.4350928259748527e-13,
+              "condition_number": 1.000000000000487,
+              "conditioned": true,
+              "recognized": false,
+              "support": [
+                23059,
+                24019
+              ],
+              "after_event_frames": 2880
+            },
+            "recognized_endpoint_count": 0,
+            "conditioned_endpoint_count": 240
+          }
+        ],
+        "periodic": [
+          {
+            "window_frames": 48,
+            "first_recognized_after_event_frames": null,
+            "sustained": null,
+            "terminal_observation": {
+              "source_amplitude": 0.003045672370395434,
+              "target_amplitude": 0.001936159865436617,
+              "basis_rank": 5,
+              "max_basis_leakage": 0.1266580060712422,
+              "condition_number": 1.4938682655762998,
+              "conditioned": true,
+              "recognized": false,
+              "support": [
+                23971,
+                24019
+              ],
+              "after_event_frames": 2880
+            },
+            "recognized_endpoint_count": 0,
+            "conditioned_endpoint_count": 240
+          },
+          {
+            "window_frames": 96,
+            "first_recognized_after_event_frames": null,
+            "sustained": null,
+            "terminal_observation": {
+              "source_amplitude": 0.0025077761883458578,
+              "target_amplitude": 0.0011474496548230012,
+              "basis_rank": 5,
+              "max_basis_leakage": 0.03913947634965546,
+              "condition_number": 1.1895591251310067,
+              "conditioned": true,
+              "recognized": false,
+              "support": [
+                23923,
+                24019
+              ],
+              "after_event_frames": 2880
+            },
+            "recognized_endpoint_count": 0,
+            "conditioned_endpoint_count": 240
+          },
+          {
+            "window_frames": 240,
+            "first_recognized_after_event_frames": null,
+            "sustained": null,
+            "terminal_observation": {
+              "source_amplitude": 2.207495610793423e-06,
+              "target_amplitude": 0.0004717986395834949,
+              "basis_rank": 5,
+              "max_basis_leakage": 2.502915197951505e-13,
+              "condition_number": 1.0000000000005054,
+              "conditioned": true,
+              "recognized": false,
+              "support": [
+                23779,
+                24019
+              ],
+              "after_event_frames": 2880
+            },
+            "recognized_endpoint_count": 0,
+            "conditioned_endpoint_count": 240
+          },
+          {
+            "window_frames": 480,
+            "first_recognized_after_event_frames": null,
+            "sustained": null,
+            "terminal_observation": {
+              "source_amplitude": 2.0680732400158663e-06,
+              "target_amplitude": 0.00047167942163124123,
+              "basis_rank": 5,
+              "max_basis_leakage": 2.5787034426843776e-13,
+              "condition_number": 1.0000000000005167,
+              "conditioned": true,
+              "recognized": false,
+              "support": [
+                23539,
+                24019
+              ],
+              "after_event_frames": 2880
+            },
+            "recognized_endpoint_count": 0,
+            "conditioned_endpoint_count": 240
+          },
+          {
+            "window_frames": 960,
+            "first_recognized_after_event_frames": null,
+            "sustained": null,
+            "terminal_observation": {
+              "source_amplitude": 2.0870628775562938e-06,
+              "target_amplitude": 0.0004716812059624591,
+              "basis_rank": 5,
+              "max_basis_leakage": 2.4350928259748527e-13,
+              "condition_number": 1.000000000000487,
+              "conditioned": true,
+              "recognized": false,
+              "support": [
+                23059,
+                24019
+              ],
+              "after_event_frames": 2880
+            },
+            "recognized_endpoint_count": 0,
+            "conditioned_endpoint_count": 240
+          }
+        ],
+        "innovation": [
+          {
+            "window_frames": 48,
+            "first_recognized_after_event_frames": null,
+            "sustained": null,
+            "terminal_observation": {
+              "source_amplitude": 3.70454222391677e-05,
+              "target_amplitude": 1.0179876623407074e-05,
+              "basis_rank": 5,
+              "max_basis_leakage": 0.1266580060712422,
+              "condition_number": 1.4938682655762998,
+              "conditioned": true,
+              "recognized": false,
+              "support": [
+                23971,
+                24019
+              ],
+              "after_event_frames": 2880
+            },
+            "recognized_endpoint_count": 0,
+            "conditioned_endpoint_count": 240
+          },
+          {
+            "window_frames": 96,
+            "first_recognized_after_event_frames": null,
+            "sustained": null,
+            "terminal_observation": {
+              "source_amplitude": 3.8340386201532474e-05,
+              "target_amplitude": 8.388466155868524e-06,
+              "basis_rank": 5,
+              "max_basis_leakage": 0.03913947634965546,
+              "condition_number": 1.1895591251310067,
+              "conditioned": true,
+              "recognized": false,
+              "support": [
+                23923,
+                24019
+              ],
+              "after_event_frames": 2880
+            },
+            "recognized_endpoint_count": 0,
+            "conditioned_endpoint_count": 240
+          },
+          {
+            "window_frames": 240,
+            "first_recognized_after_event_frames": null,
+            "sustained": null,
+            "terminal_observation": {
+              "source_amplitude": 3.6845847788038804e-05,
+              "target_amplitude": 6.506804290513302e-06,
+              "basis_rank": 5,
+              "max_basis_leakage": 2.502915197951505e-13,
+              "condition_number": 1.0000000000005054,
+              "conditioned": true,
+              "recognized": false,
+              "support": [
+                23779,
+                24019
+              ],
+              "after_event_frames": 2880
+            },
+            "recognized_endpoint_count": 0,
+            "conditioned_endpoint_count": 240
+          },
+          {
+            "window_frames": 480,
+            "first_recognized_after_event_frames": null,
+            "sustained": null,
+            "terminal_observation": {
+              "source_amplitude": 3.570195677382059e-05,
+              "target_amplitude": 6.255142114758922e-06,
+              "basis_rank": 5,
+              "max_basis_leakage": 2.5787034426843776e-13,
+              "condition_number": 1.0000000000005167,
+              "conditioned": true,
+              "recognized": false,
+              "support": [
+                23539,
+                24019
+              ],
+              "after_event_frames": 2880
+            },
+            "recognized_endpoint_count": 0,
+            "conditioned_endpoint_count": 240
+          },
+          {
+            "window_frames": 960,
+            "first_recognized_after_event_frames": null,
+            "sustained": null,
+            "terminal_observation": {
+              "source_amplitude": 3.567217429991427e-05,
+              "target_amplitude": 6.22151959718979e-06,
+              "basis_rank": 5,
+              "max_basis_leakage": 2.4350928259748527e-13,
+              "condition_number": 1.000000000000487,
+              "conditioned": true,
+              "recognized": false,
+              "support": [
+                23059,
+                24019
+              ],
+              "after_event_frames": 2880
+            },
+            "recognized_endpoint_count": 0,
+            "conditioned_endpoint_count": 240
+          }
+        ]
+      },
+      "calibration": [
+        {
+          "window_frames": 48,
+          "passed": true,
+          "first_recognized_after_event_frames": {
+            "correct": 24,
+            "source": null,
+            "zero": null,
+            "delayed480": 504
+          }
+        },
+        {
+          "window_frames": 96,
+          "passed": true,
+          "first_recognized_after_event_frames": {
+            "correct": 24,
+            "source": null,
+            "zero": null,
+            "delayed480": 504
+          }
+        },
+        {
+          "window_frames": 240,
+          "passed": true,
+          "first_recognized_after_event_frames": {
+            "correct": 36,
+            "source": null,
+            "zero": null,
+            "delayed480": 516
+          }
+        },
+        {
+          "window_frames": 480,
+          "passed": true,
+          "first_recognized_after_event_frames": {
+            "correct": 60,
+            "source": null,
+            "zero": null,
+            "delayed480": 540
+          }
+        },
+        {
+          "window_frames": 960,
+          "passed": true,
+          "first_recognized_after_event_frames": {
+            "correct": 108,
+            "source": null,
+            "zero": null,
+            "delayed480": 588
+          }
+        }
+      ]
+    },
+    {
+      "case": {
+        "source_hz": 110,
+        "tag_harmonic": 9,
+        "pitch_st": 12,
+        "formant_st": -12,
+        "event_frame": 21524,
+        "input_gain": 0.06726178747776447
+      },
+      "input": {
+        "source_hz": 110,
+        "tag_harmonic": 9,
+        "pitch_st": 12,
+        "formant_st": -12,
+        "event_frame": 21524,
+        "input_gain": 0.06726178747776447,
+        "base_sha256": "88276aff63501bebf8d8747a52c2d74acedab98fffc3bf4c352bb9314bc58404",
+        "pair_sha256": "34dab1ff9b26d8785bb8886dd3f315a27dfa3448476e6604d9809283bf864887"
+      },
+      "prefix_output_byteexact": true,
+      "first_nonzero_output_after_event_frames": 0,
+      "raw_difference": {
+        "event_frame": 21524,
+        "first_above_minus60dbfs_samples": 0,
+        "peak_samples": 5967,
+        "peak_absolute": 0.9247583821415901,
+        "energy_centroid_samples": 9116.177483178997,
+        "energy_percentile_samples": {
+          "10": 2004,
+          "50": 7275,
+          "90": 18732
+        },
+        "rms_dbfs": -20.37980204866985,
+        "timing_is_raw_no_alignment_or_gain_fit": true
+      },
+      "output_peak": 0.9673381447792053,
+      "delta_f64_sha256": "b977f388d77d8c56f401dd0c3e1df78aeb2154483c0a42f90e7da89f05751b03",
+      "runtime_counters_zero": true,
+      "captured_readback": {
+        "base": {
+          "pitch_st": 12,
+          "formant_st": -12,
+          "latency_samples": 0,
+          "accepted_linear_gain": 1,
+          "wet_reconstruction_max_absolute_error": 0,
+          "output_stem_max_absolute_error": 0,
+          "audio_sha256": "6f795f190f9e879a3ad21104f13eeff00a6e84ccee272b44f20abba62f700c56",
+          "stems_sha256": "962c271dc005772841d1927a8877d0df2e5b0f900413ad58a9271554c0f9ec64",
+          "observations_sha256": "8522c708a6e0171c88933cc63508941fa7187b22983e1cf9cce8f4c5b2e2d5fd"
+        },
+        "pair": {
+          "pitch_st": 12,
+          "formant_st": -12,
+          "latency_samples": 0,
+          "accepted_linear_gain": 1,
+          "wet_reconstruction_max_absolute_error": 0,
+          "output_stem_max_absolute_error": 0,
+          "audio_sha256": "810e03dacc9b7c14c50d3d1fa889bc456c2e90b560e4fe13ee1ebfa7c9f45f27",
+          "stems_sha256": "28275c646a205d6078ed2936c313cb10e6e8ac3bd28d156616dffa1d0e66f046",
+          "observations_sha256": "b698ff647eeca317b8f602bd17cd2b5eb55bafff7046b498aa8b99dbecb5c561"
+        }
+      },
+      "projections": {
+        "output": [
+          {
+            "window_frames": 48,
+            "first_recognized_after_event_frames": 396,
+            "sustained": null,
+            "terminal_observation": {
+              "source_amplitude": 0.11486890322989932,
+              "target_amplitude": 0.020481340344817432,
+              "basis_rank": 5,
+              "max_basis_leakage": 0.010188128367065301,
+              "condition_number": 1.0528641207366027,
+              "conditioned": true,
+              "recognized": false,
+              "support": [
+                24356,
+                24404
+              ],
+              "after_event_frames": 2880
+            },
+            "recognized_endpoint_count": 9,
+            "conditioned_endpoint_count": 240
+          },
+          {
+            "window_frames": 96,
+            "first_recognized_after_event_frames": 144,
+            "sustained": null,
+            "terminal_observation": {
+              "source_amplitude": 0.037227055764645946,
+              "target_amplitude": 0.03746178882860066,
+              "basis_rank": 5,
+              "max_basis_leakage": 0.010107791931815633,
+              "condition_number": 1.0526496885449554,
+              "conditioned": true,
+              "recognized": false,
+              "support": [
+                24308,
+                24404
+              ],
+              "after_event_frames": 2880
+            },
+            "recognized_endpoint_count": 11,
+            "conditioned_endpoint_count": 240
+          },
+          {
+            "window_frames": 240,
+            "first_recognized_after_event_frames": 144,
+            "sustained": null,
+            "terminal_observation": {
+              "source_amplitude": 0.04973645062037015,
+              "target_amplitude": 0.01256643027098302,
+              "basis_rank": 5,
+              "max_basis_leakage": 0.010066565073203873,
+              "condition_number": 1.051882915821746,
+              "conditioned": true,
+              "recognized": false,
+              "support": [
+                24164,
+                24404
+              ],
+              "after_event_frames": 2880
+            },
+            "recognized_endpoint_count": 5,
+            "conditioned_endpoint_count": 240
+          },
+          {
+            "window_frames": 480,
+            "first_recognized_after_event_frames": 144,
+            "sustained": null,
+            "terminal_observation": {
+              "source_amplitude": 0.056218168683157974,
+              "target_amplitude": 0.01920830618811725,
+              "basis_rank": 5,
+              "max_basis_leakage": 0.009942628952644592,
+              "condition_number": 1.0493294618663973,
+              "conditioned": true,
+              "recognized": false,
+              "support": [
+                23924,
+                24404
+              ],
+              "after_event_frames": 2880
+            },
+            "recognized_endpoint_count": 1,
+            "conditioned_endpoint_count": 240
+          },
+          {
+            "window_frames": 960,
+            "first_recognized_after_event_frames": 144,
+            "sustained": null,
+            "terminal_observation": {
+              "source_amplitude": 0.057771334521994976,
+              "target_amplitude": 0.02210853285905313,
+              "basis_rank": 5,
+              "max_basis_leakage": 0.009456002054518216,
+              "condition_number": 1.0411207814174173,
+              "conditioned": true,
+              "recognized": false,
+              "support": [
+                23444,
+                24404
+              ],
+              "after_event_frames": 2880
+            },
+            "recognized_endpoint_count": 1,
+            "conditioned_endpoint_count": 240
+          }
+        ],
+        "periodic": [
+          {
+            "window_frames": 48,
+            "first_recognized_after_event_frames": 456,
+            "sustained": null,
+            "terminal_observation": {
+              "source_amplitude": 0.03496025737452796,
+              "target_amplitude": 0.02398440447345669,
+              "basis_rank": 5,
+              "max_basis_leakage": 0.010188128367065301,
+              "condition_number": 1.0528641207366027,
+              "conditioned": true,
+              "recognized": false,
+              "support": [
+                24356,
+                24404
+              ],
+              "after_event_frames": 2880
+            },
+            "recognized_endpoint_count": 6,
+            "conditioned_endpoint_count": 240
+          },
+          {
+            "window_frames": 96,
+            "first_recognized_after_event_frames": 144,
+            "sustained": null,
+            "terminal_observation": {
+              "source_amplitude": 0.0547699838227749,
+              "target_amplitude": 0.0213969852425362,
+              "basis_rank": 5,
+              "max_basis_leakage": 0.010107791931815633,
+              "condition_number": 1.0526496885449554,
+              "conditioned": true,
+              "recognized": false,
+              "support": [
+                24308,
+                24404
+              ],
+              "after_event_frames": 2880
+            },
+            "recognized_endpoint_count": 7,
+            "conditioned_endpoint_count": 240
+          },
+          {
+            "window_frames": 240,
+            "first_recognized_after_event_frames": 144,
+            "sustained": null,
+            "terminal_observation": {
+              "source_amplitude": 0.04402767789589222,
+              "target_amplitude": 0.013469740702764963,
+              "basis_rank": 5,
+              "max_basis_leakage": 0.010066565073203873,
+              "condition_number": 1.051882915821746,
+              "conditioned": true,
+              "recognized": false,
+              "support": [
+                24164,
+                24404
+              ],
+              "after_event_frames": 2880
+            },
+            "recognized_endpoint_count": 2,
+            "conditioned_endpoint_count": 240
+          },
+          {
+            "window_frames": 480,
+            "first_recognized_after_event_frames": 144,
+            "sustained": null,
+            "terminal_observation": {
+              "source_amplitude": 0.016170007049603814,
+              "target_amplitude": 0.005840605887738679,
+              "basis_rank": 5,
+              "max_basis_leakage": 0.009942628952644592,
+              "condition_number": 1.0493294618663973,
+              "conditioned": true,
+              "recognized": false,
+              "support": [
+                23924,
+                24404
+              ],
+              "after_event_frames": 2880
+            },
+            "recognized_endpoint_count": 14,
+            "conditioned_endpoint_count": 240
+          },
+          {
+            "window_frames": 960,
+            "first_recognized_after_event_frames": 144,
+            "sustained": null,
+            "terminal_observation": {
+              "source_amplitude": 0.015759782314982058,
+              "target_amplitude": 0.008877153208335457,
+              "basis_rank": 5,
+              "max_basis_leakage": 0.009456002054518216,
+              "condition_number": 1.0411207814174173,
+              "conditioned": true,
+              "recognized": false,
+              "support": [
+                23444,
+                24404
+              ],
+              "after_event_frames": 2880
+            },
+            "recognized_endpoint_count": 19,
+            "conditioned_endpoint_count": 240
+          }
+        ],
+        "innovation": [
+          {
+            "window_frames": 48,
+            "first_recognized_after_event_frames": 1080,
+            "sustained": null,
+            "terminal_observation": {
+              "source_amplitude": 0.12642180552961976,
+              "target_amplitude": 0.03631546290519131,
+              "basis_rank": 5,
+              "max_basis_leakage": 0.010188128367065301,
+              "condition_number": 1.0528641207366027,
+              "conditioned": true,
+              "recognized": false,
+              "support": [
+                24356,
+                24404
+              ],
+              "after_event_frames": 2880
+            },
+            "recognized_endpoint_count": 4,
+            "conditioned_endpoint_count": 240
+          },
+          {
+            "window_frames": 96,
+            "first_recognized_after_event_frames": 1596,
+            "sustained": null,
+            "terminal_observation": {
+              "source_amplitude": 0.0702184761456358,
+              "target_amplitude": 0.018399470527712427,
+              "basis_rank": 5,
+              "max_basis_leakage": 0.010107791931815633,
+              "condition_number": 1.0526496885449554,
+              "conditioned": true,
+              "recognized": false,
+              "support": [
+                24308,
+                24404
+              ],
+              "after_event_frames": 2880
+            },
+            "recognized_endpoint_count": 2,
+            "conditioned_endpoint_count": 240
+          },
+          {
+            "window_frames": 240,
+            "first_recognized_after_event_frames": 1596,
+            "sustained": null,
+            "terminal_observation": {
+              "source_amplitude": 0.027233924505067425,
+              "target_amplitude": 0.006760022054163583,
+              "basis_rank": 5,
+              "max_basis_leakage": 0.010066565073203873,
+              "condition_number": 1.051882915821746,
+              "conditioned": true,
+              "recognized": false,
+              "support": [
+                24164,
+                24404
+              ],
+              "after_event_frames": 2880
+            },
+            "recognized_endpoint_count": 1,
+            "conditioned_endpoint_count": 240
+          },
+          {
+            "window_frames": 480,
+            "first_recognized_after_event_frames": null,
+            "sustained": null,
+            "terminal_observation": {
+              "source_amplitude": 0.041296122017580664,
+              "target_amplitude": 0.013841735982439379,
+              "basis_rank": 5,
+              "max_basis_leakage": 0.009942628952644592,
+              "condition_number": 1.0493294618663973,
+              "conditioned": true,
+              "recognized": false,
+              "support": [
+                23924,
+                24404
+              ],
+              "after_event_frames": 2880
+            },
+            "recognized_endpoint_count": 0,
+            "conditioned_endpoint_count": 240
+          },
+          {
+            "window_frames": 960,
+            "first_recognized_after_event_frames": null,
+            "sustained": null,
+            "terminal_observation": {
+              "source_amplitude": 0.043226909871744525,
+              "target_amplitude": 0.013568178307125839,
+              "basis_rank": 5,
+              "max_basis_leakage": 0.009456002054518216,
+              "condition_number": 1.0411207814174173,
+              "conditioned": true,
+              "recognized": false,
+              "support": [
+                23444,
+                24404
+              ],
+              "after_event_frames": 2880
+            },
+            "recognized_endpoint_count": 0,
+            "conditioned_endpoint_count": 240
+          }
+        ]
+      },
+      "calibration": [
+        {
+          "window_frames": 48,
+          "passed": true,
+          "first_recognized_after_event_frames": {
+            "correct": 36,
+            "source": null,
+            "zero": null,
+            "delayed480": 516
+          }
+        },
+        {
+          "window_frames": 96,
+          "passed": true,
+          "first_recognized_after_event_frames": {
+            "correct": 36,
+            "source": null,
+            "zero": null,
+            "delayed480": 516
+          }
+        },
+        {
+          "window_frames": 240,
+          "passed": true,
+          "first_recognized_after_event_frames": {
+            "correct": 36,
+            "source": null,
+            "zero": null,
+            "delayed480": 516
+          }
+        },
+        {
+          "window_frames": 480,
+          "passed": true,
+          "first_recognized_after_event_frames": {
+            "correct": 60,
+            "source": null,
+            "zero": null,
+            "delayed480": 540
+          }
+        },
+        {
+          "window_frames": 960,
+          "passed": true,
+          "first_recognized_after_event_frames": {
+            "correct": 108,
+            "source": null,
+            "zero": null,
+            "delayed480": 576
+          }
+        }
+      ]
+    },
+    {
+      "case": {
+        "source_hz": 110,
+        "tag_harmonic": 9,
+        "pitch_st": 12,
+        "formant_st": 12,
+        "event_frame": 21524,
+        "input_gain": 0.06726178747776447
+      },
+      "input": {
+        "source_hz": 110,
+        "tag_harmonic": 9,
+        "pitch_st": 12,
+        "formant_st": 12,
+        "event_frame": 21524,
+        "input_gain": 0.06726178747776447,
+        "base_sha256": "88276aff63501bebf8d8747a52c2d74acedab98fffc3bf4c352bb9314bc58404",
+        "pair_sha256": "34dab1ff9b26d8785bb8886dd3f315a27dfa3448476e6604d9809283bf864887"
+      },
+      "prefix_output_byteexact": true,
+      "first_nonzero_output_after_event_frames": 0,
+      "raw_difference": {
+        "event_frame": 21524,
+        "first_above_minus60dbfs_samples": 0,
+        "peak_samples": 2579,
+        "peak_absolute": 1.0310741737484932,
+        "energy_centroid_samples": 10863.230255174634,
+        "energy_percentile_samples": {
+          "10": 2474,
+          "50": 10753,
+          "90": 19491
+        },
+        "rms_dbfs": -15.82508971326029,
+        "timing_is_raw_no_alignment_or_gain_fit": true
+      },
+      "output_peak": 0.9673381447792053,
+      "delta_f64_sha256": "1a65e43a89199f17ff713cbbe548158a2d5b502cea969258244577dec7399afc",
+      "runtime_counters_zero": true,
+      "captured_readback": {
+        "base": {
+          "pitch_st": 12,
+          "formant_st": 12,
+          "latency_samples": 0,
+          "accepted_linear_gain": 1,
+          "wet_reconstruction_max_absolute_error": 0,
+          "output_stem_max_absolute_error": 0,
+          "audio_sha256": "2f6e87de692c5638af3ac6478c32fef2f152cd2f3f8d37f2e102f1859f2cec61",
+          "stems_sha256": "de3d73ae9fba753ba332bf7b02625afa3ca77dc99c0c518b9362b4d8f64c7e2e",
+          "observations_sha256": "9d7f6cf69bd8018bcb9cde35c56a2f4e97dca2461c0b47e6de487b853bd2fe22"
+        },
+        "pair": {
+          "pitch_st": 12,
+          "formant_st": 12,
+          "latency_samples": 0,
+          "accepted_linear_gain": 1,
+          "wet_reconstruction_max_absolute_error": 0,
+          "output_stem_max_absolute_error": 0,
+          "audio_sha256": "b074e77dd3ff98b3f6875b1c47b72c2f43be4f4cd7dc7498ca9c3202901d3279",
+          "stems_sha256": "064e2070f3701a80996b4c0b9c6459dee628acd171b29d02a10cd72834000dc1",
+          "observations_sha256": "e2d70c174c269931b4206cd5e18891a484d0653faf489d76c62565c5a1aea59f"
+        }
+      },
+      "projections": {
+        "output": [
+          {
+            "window_frames": 48,
+            "first_recognized_after_event_frames": 300,
+            "sustained": null,
+            "terminal_observation": {
+              "source_amplitude": 0.1277370004080907,
+              "target_amplitude": 0.030405765919863895,
+              "basis_rank": 5,
+              "max_basis_leakage": 0.010188128367065301,
+              "condition_number": 1.0528641207366027,
+              "conditioned": true,
+              "recognized": false,
+              "support": [
+                24356,
+                24404
+              ],
+              "after_event_frames": 2880
+            },
+            "recognized_endpoint_count": 50,
+            "conditioned_endpoint_count": 240
+          },
+          {
+            "window_frames": 96,
+            "first_recognized_after_event_frames": 384,
+            "sustained": null,
+            "terminal_observation": {
+              "source_amplitude": 0.06339986203999212,
+              "target_amplitude": 0.12889112487205454,
+              "basis_rank": 5,
+              "max_basis_leakage": 0.010107791931815633,
+              "condition_number": 1.0526496885449554,
+              "conditioned": true,
+              "recognized": true,
+              "support": [
+                24308,
+                24404
+              ],
+              "after_event_frames": 2880
+            },
+            "recognized_endpoint_count": 72,
+            "conditioned_endpoint_count": 240
+          },
+          {
+            "window_frames": 240,
+            "first_recognized_after_event_frames": 408,
+            "sustained": {
+              "run_start_after_event_frames": 408,
+              "confirmed_after_event_frames": 504
+            },
+            "terminal_observation": {
+              "source_amplitude": 0.02053616537282434,
+              "target_amplitude": 0.03342567764026681,
+              "basis_rank": 5,
+              "max_basis_leakage": 0.010066565073203873,
+              "condition_number": 1.051882915821746,
+              "conditioned": true,
+              "recognized": false,
+              "support": [
+                24164,
+                24404
+              ],
+              "after_event_frames": 2880
+            },
+            "recognized_endpoint_count": 61,
+            "conditioned_endpoint_count": 240
+          },
+          {
+            "window_frames": 480,
+            "first_recognized_after_event_frames": 408,
+            "sustained": {
+              "run_start_after_event_frames": 456,
+              "confirmed_after_event_frames": 552
+            },
+            "terminal_observation": {
+              "source_amplitude": 0.040820055216211584,
+              "target_amplitude": 0.03536656038626687,
+              "basis_rank": 5,
+              "max_basis_leakage": 0.009942628952644592,
+              "condition_number": 1.0493294618663973,
+              "conditioned": true,
+              "recognized": false,
+              "support": [
+                23924,
+                24404
+              ],
+              "after_event_frames": 2880
+            },
+            "recognized_endpoint_count": 22,
+            "conditioned_endpoint_count": 240
+          },
+          {
+            "window_frames": 960,
+            "first_recognized_after_event_frames": 408,
+            "sustained": {
+              "run_start_after_event_frames": 456,
+              "confirmed_after_event_frames": 552
+            },
+            "terminal_observation": {
+              "source_amplitude": 0.05400487750122975,
+              "target_amplitude": 0.052146266618978414,
+              "basis_rank": 5,
+              "max_basis_leakage": 0.009456002054518216,
+              "condition_number": 1.0411207814174173,
+              "conditioned": true,
+              "recognized": false,
+              "support": [
+                23444,
+                24404
+              ],
+              "after_event_frames": 2880
+            },
+            "recognized_endpoint_count": 22,
+            "conditioned_endpoint_count": 240
+          }
+        ],
+        "periodic": [
+          {
+            "window_frames": 48,
+            "first_recognized_after_event_frames": 264,
+            "sustained": {
+              "run_start_after_event_frames": 264,
+              "confirmed_after_event_frames": 360
+            },
+            "terminal_observation": {
+              "source_amplitude": 0.011150611917047982,
+              "target_amplitude": 0.010590305993514595,
+              "basis_rank": 5,
+              "max_basis_leakage": 0.010188128367065301,
+              "condition_number": 1.0528641207366027,
+              "conditioned": true,
+              "recognized": false,
+              "support": [
+                24356,
+                24404
+              ],
+              "after_event_frames": 2880
+            },
+            "recognized_endpoint_count": 61,
+            "conditioned_endpoint_count": 240
+          },
+          {
+            "window_frames": 96,
+            "first_recognized_after_event_frames": 312,
+            "sustained": null,
+            "terminal_observation": {
+              "source_amplitude": 0.047648603558438966,
+              "target_amplitude": 0.11213738260087755,
+              "basis_rank": 5,
+              "max_basis_leakage": 0.010107791931815633,
+              "condition_number": 1.0526496885449554,
+              "conditioned": true,
+              "recognized": true,
+              "support": [
+                24308,
+                24404
+              ],
+              "after_event_frames": 2880
+            },
+            "recognized_endpoint_count": 83,
+            "conditioned_endpoint_count": 240
+          },
+          {
+            "window_frames": 240,
+            "first_recognized_after_event_frames": 408,
+            "sustained": {
+              "run_start_after_event_frames": 408,
+              "confirmed_after_event_frames": 504
+            },
+            "terminal_observation": {
+              "source_amplitude": 0.01817203811670912,
+              "target_amplitude": 0.02942357788250869,
+              "basis_rank": 5,
+              "max_basis_leakage": 0.010066565073203873,
+              "condition_number": 1.051882915821746,
+              "conditioned": true,
+              "recognized": false,
+              "support": [
+                24164,
+                24404
+              ],
+              "after_event_frames": 2880
+            },
+            "recognized_endpoint_count": 134,
+            "conditioned_endpoint_count": 240
+          },
+          {
+            "window_frames": 480,
+            "first_recognized_after_event_frames": 396,
+            "sustained": {
+              "run_start_after_event_frames": 444,
+              "confirmed_after_event_frames": 540
+            },
+            "terminal_observation": {
+              "source_amplitude": 0.00275617766387498,
+              "target_amplitude": 0.026216628080200078,
+              "basis_rank": 5,
+              "max_basis_leakage": 0.009942628952644592,
+              "condition_number": 1.0493294618663973,
+              "conditioned": true,
+              "recognized": true,
+              "support": [
+                23924,
+                24404
+              ],
+              "after_event_frames": 2880
+            },
+            "recognized_endpoint_count": 202,
+            "conditioned_endpoint_count": 240
+          },
+          {
+            "window_frames": 960,
+            "first_recognized_after_event_frames": 396,
+            "sustained": {
+              "run_start_after_event_frames": 444,
+              "confirmed_after_event_frames": 540
+            },
+            "terminal_observation": {
+              "source_amplitude": 0.010858969865766508,
+              "target_amplitude": 0.043194042193148305,
+              "basis_rank": 5,
+              "max_basis_leakage": 0.009456002054518216,
+              "condition_number": 1.0411207814174173,
+              "conditioned": true,
+              "recognized": true,
+              "support": [
+                23444,
+                24404
+              ],
+              "after_event_frames": 2880
+            },
+            "recognized_endpoint_count": 204,
+            "conditioned_endpoint_count": 240
+          }
+        ],
+        "innovation": [
+          {
+            "window_frames": 48,
+            "first_recognized_after_event_frames": 1080,
+            "sustained": null,
+            "terminal_observation": {
+              "source_amplitude": 0.12642180552961976,
+              "target_amplitude": 0.03631546290519131,
+              "basis_rank": 5,
+              "max_basis_leakage": 0.010188128367065301,
+              "condition_number": 1.0528641207366027,
+              "conditioned": true,
+              "recognized": false,
+              "support": [
+                24356,
+                24404
+              ],
+              "after_event_frames": 2880
+            },
+            "recognized_endpoint_count": 4,
+            "conditioned_endpoint_count": 240
+          },
+          {
+            "window_frames": 96,
+            "first_recognized_after_event_frames": 1596,
+            "sustained": null,
+            "terminal_observation": {
+              "source_amplitude": 0.0702184761456358,
+              "target_amplitude": 0.018399470527712427,
+              "basis_rank": 5,
+              "max_basis_leakage": 0.010107791931815633,
+              "condition_number": 1.0526496885449554,
+              "conditioned": true,
+              "recognized": false,
+              "support": [
+                24308,
+                24404
+              ],
+              "after_event_frames": 2880
+            },
+            "recognized_endpoint_count": 2,
+            "conditioned_endpoint_count": 240
+          },
+          {
+            "window_frames": 240,
+            "first_recognized_after_event_frames": 1596,
+            "sustained": null,
+            "terminal_observation": {
+              "source_amplitude": 0.027233924505067425,
+              "target_amplitude": 0.006760022054163583,
+              "basis_rank": 5,
+              "max_basis_leakage": 0.010066565073203873,
+              "condition_number": 1.051882915821746,
+              "conditioned": true,
+              "recognized": false,
+              "support": [
+                24164,
+                24404
+              ],
+              "after_event_frames": 2880
+            },
+            "recognized_endpoint_count": 1,
+            "conditioned_endpoint_count": 240
+          },
+          {
+            "window_frames": 480,
+            "first_recognized_after_event_frames": null,
+            "sustained": null,
+            "terminal_observation": {
+              "source_amplitude": 0.041296122017580664,
+              "target_amplitude": 0.013841735982439379,
+              "basis_rank": 5,
+              "max_basis_leakage": 0.009942628952644592,
+              "condition_number": 1.0493294618663973,
+              "conditioned": true,
+              "recognized": false,
+              "support": [
+                23924,
+                24404
+              ],
+              "after_event_frames": 2880
+            },
+            "recognized_endpoint_count": 0,
+            "conditioned_endpoint_count": 240
+          },
+          {
+            "window_frames": 960,
+            "first_recognized_after_event_frames": null,
+            "sustained": null,
+            "terminal_observation": {
+              "source_amplitude": 0.043226909871744525,
+              "target_amplitude": 0.013568178307125839,
+              "basis_rank": 5,
+              "max_basis_leakage": 0.009456002054518216,
+              "condition_number": 1.0411207814174173,
+              "conditioned": true,
+              "recognized": false,
+              "support": [
+                23444,
+                24404
+              ],
+              "after_event_frames": 2880
+            },
+            "recognized_endpoint_count": 0,
+            "conditioned_endpoint_count": 240
+          }
+        ]
+      },
+      "calibration": [
+        {
+          "window_frames": 48,
+          "passed": true,
+          "first_recognized_after_event_frames": {
+            "correct": 36,
+            "source": null,
+            "zero": null,
+            "delayed480": 516
+          }
+        },
+        {
+          "window_frames": 96,
+          "passed": true,
+          "first_recognized_after_event_frames": {
+            "correct": 36,
+            "source": null,
+            "zero": null,
+            "delayed480": 516
+          }
+        },
+        {
+          "window_frames": 240,
+          "passed": true,
+          "first_recognized_after_event_frames": {
+            "correct": 36,
+            "source": null,
+            "zero": null,
+            "delayed480": 516
+          }
+        },
+        {
+          "window_frames": 480,
+          "passed": true,
+          "first_recognized_after_event_frames": {
+            "correct": 60,
+            "source": null,
+            "zero": null,
+            "delayed480": 540
+          }
+        },
+        {
+          "window_frames": 960,
+          "passed": true,
+          "first_recognized_after_event_frames": {
+            "correct": 108,
+            "source": null,
+            "zero": null,
+            "delayed480": 576
+          }
+        }
+      ]
+    }
+  ],
+  "pretag_context": [
+    {
+      "case": {
+        "source_hz": 110,
+        "tag_harmonic": 9,
+        "pitch_st": -12,
+        "formant_st": 0,
+        "event_frame": 21524,
+        "input_gain": 0.06726178747776447
+      },
+      "rows": [
+        {
+          "path": "base",
+          "observation_sha256": "9fff6da683dd84207ce209f96f84843632e6f27d964d5be7afbb263b7222d389",
+          "values": {
+            "frame": 21523.0,
+            "sourceHz": 110.00064197856827,
+            "confidence": 0.9957324894192665,
+            "voiced": 1.0,
+            "modelValid": 1.0,
+            "modelGainL": 1.000078857068964,
+            "templateAgeSamples": 470.3610896866594
+          }
+        },
+        {
+          "path": "pair",
+          "observation_sha256": "b635dcdce72ae7c5057224ffd13ea64e1e5f26f8798d5edecc698c860fface1a",
+          "values": {
+            "frame": 21523.0,
+            "sourceHz": 110.00064197856827,
+            "confidence": 0.9957324894192665,
+            "voiced": 1.0,
+            "modelValid": 1.0,
+            "modelGainL": 1.000078857068964,
+            "templateAgeSamples": 470.3610896866594
+          }
+        }
+      ]
+    },
+    {
+      "case": {
+        "source_hz": 110,
+        "tag_harmonic": 9,
+        "pitch_st": 12,
+        "formant_st": 0,
+        "event_frame": 21524,
+        "input_gain": 0.06726178747776447
+      },
+      "rows": [
+        {
+          "path": "base",
+          "observation_sha256": "daea680e70828c01ce4f254251ab8890f7d9ec72e0c6a65cdd8cb0a85581bb8a",
+          "values": {
+            "frame": 21523.0,
+            "sourceHz": 110.00064197856827,
+            "confidence": 0.9957324894192665,
+            "voiced": 1.0,
+            "modelValid": 1.0,
+            "modelGainL": 1.000078857068964,
+            "templateAgeSamples": 470.3610896866594
+          }
+        },
+        {
+          "path": "pair",
+          "observation_sha256": "c26000b9ecda725db9b41f419ff28c30f6145bd4698a8fa04bf06d9dc1ce5d7e",
+          "values": {
+            "frame": 21523.0,
+            "sourceHz": 110.00064197856827,
+            "confidence": 0.9957324894192665,
+            "voiced": 1.0,
+            "modelValid": 1.0,
+            "modelGainL": 1.000078857068964,
+            "templateAgeSamples": 470.3610896866594
+          }
+        }
+      ]
+    },
+    {
+      "case": {
+        "source_hz": 220,
+        "tag_harmonic": 5,
+        "pitch_st": -12,
+        "formant_st": 0,
+        "event_frame": 23928,
+        "input_gain": 0.09516008023032625
+      },
+      "rows": [
+        {
+          "path": "base",
+          "observation_sha256": "b2001f2b8f3b16367adcea11bb9939e706f6d652b3f020873a2f4f294e3e9a13",
+          "values": {
+            "frame": 23925.0,
+            "sourceHz": 220.00396619281935,
+            "confidence": 0.9990551899581873,
+            "voiced": 1.0,
+            "modelValid": 1.0,
+            "modelGainL": 1.0000687924824507,
+            "templateAgeSamples": 252.17788483836193
+          }
+        },
+        {
+          "path": "pair",
+          "observation_sha256": "237cbc20676af2ff1ac7592d8ea52ceeadd3a94839af9f8f894d787eea641fb1",
+          "values": {
+            "frame": 23925.0,
+            "sourceHz": 220.00396619281935,
+            "confidence": 0.9990551899581873,
+            "voiced": 1.0,
+            "modelValid": 1.0,
+            "modelGainL": 1.0000687924824507,
+            "templateAgeSamples": 252.17788483836193
+          }
+        }
+      ]
+    },
+    {
+      "case": {
+        "source_hz": 220,
+        "tag_harmonic": 5,
+        "pitch_st": 12,
+        "formant_st": 0,
+        "event_frame": 23928,
+        "input_gain": 0.09516008023032625
+      },
+      "rows": [
+        {
+          "path": "base",
+          "observation_sha256": "b089454e062712b10d8e619dab5f96b7c042149f9e23a02fe0fe8acb0ab4ccaf",
+          "values": {
+            "frame": 23925.0,
+            "sourceHz": 220.00396619281935,
+            "confidence": 0.9990551899581873,
+            "voiced": 1.0,
+            "modelValid": 1.0,
+            "modelGainL": 1.0000687924824507,
+            "templateAgeSamples": 252.17788483836193
+          }
+        },
+        {
+          "path": "pair",
+          "observation_sha256": "e7d804d1569c55fa26af160329e0b7cb716d9aed9613ca1fcb73202aab452bf5",
+          "values": {
+            "frame": 23925.0,
+            "sourceHz": 220.00396619281935,
+            "confidence": 0.9990551899581873,
+            "voiced": 1.0,
+            "modelValid": 1.0,
+            "modelGainL": 1.0000687924824507,
+            "templateAgeSamples": 252.17788483836193
+          }
+        }
+      ]
+    },
+    {
+      "case": {
+        "source_hz": 800,
+        "tag_harmonic": 3,
+        "pitch_st": -12,
+        "formant_st": 0,
+        "event_frame": 21139,
+        "input_gain": 0.13023445091304778
+      },
+      "rows": [
+        {
+          "path": "base",
+          "observation_sha256": "6cc79a985710c4635e7fef251449ce4375aea588416ea58918fdbd349239dfb4",
+          "values": {
+            "frame": 21122.0,
+            "sourceHz": 800.1061343417405,
+            "confidence": 1.0,
+            "voiced": 1.0,
+            "modelValid": 1.0,
+            "modelGainL": 0.9997946904666732,
+            "templateAgeSamples": 123.99174967668296
+          }
+        },
+        {
+          "path": "pair",
+          "observation_sha256": "50e47486823a5b7f74750effc7a9bc02f690c7f779c159a2d45c74c2ee6e3eff",
+          "values": {
+            "frame": 21122.0,
+            "sourceHz": 800.1061343417405,
+            "confidence": 1.0,
+            "voiced": 1.0,
+            "modelValid": 1.0,
+            "modelGainL": 0.9997946904666732,
+            "templateAgeSamples": 123.99174967668296
+          }
+        }
+      ]
+    },
+    {
+      "case": {
+        "source_hz": 800,
+        "tag_harmonic": 3,
+        "pitch_st": 12,
+        "formant_st": 0,
+        "event_frame": 21139,
+        "input_gain": 0.13023445091304778
+      },
+      "rows": [
+        {
+          "path": "base",
+          "observation_sha256": "95c60da1136614f103c26620f6787b8aa921277920d573cb2b87fc6bda7c8c66",
+          "values": {
+            "frame": 21122.0,
+            "sourceHz": 800.1061343417405,
+            "confidence": 1.0,
+            "voiced": 1.0,
+            "modelValid": 1.0,
+            "modelGainL": 0.9997946904666732,
+            "templateAgeSamples": 123.99174967668296
+          }
+        },
+        {
+          "path": "pair",
+          "observation_sha256": "9e752befb49e6c0e258b3fc5a23445826d38739d63b7881e65e8d86a2ff7339f",
+          "values": {
+            "frame": 21122.0,
+            "sourceHz": 800.1061343417405,
+            "confidence": 1.0,
+            "voiced": 1.0,
+            "modelValid": 1.0,
+            "modelGainL": 0.9997946904666732,
+            "templateAgeSamples": 123.99174967668296
+          }
+        }
+      ]
+    },
+    {
+      "case": {
+        "source_hz": 110,
+        "tag_harmonic": 9,
+        "pitch_st": 12,
+        "formant_st": -12,
+        "event_frame": 21524,
+        "input_gain": 0.06726178747776447
+      },
+      "rows": [
+        {
+          "path": "base",
+          "observation_sha256": "8522c708a6e0171c88933cc63508941fa7187b22983e1cf9cce8f4c5b2e2d5fd",
+          "values": {
+            "frame": 21523.0,
+            "sourceHz": 110.00064197856827,
+            "confidence": 0.9957324894192665,
+            "voiced": 1.0,
+            "modelValid": 1.0,
+            "modelGainL": 1.000078857068964,
+            "templateAgeSamples": 470.3610896866594
+          }
+        },
+        {
+          "path": "pair",
+          "observation_sha256": "b698ff647eeca317b8f602bd17cd2b5eb55bafff7046b498aa8b99dbecb5c561",
+          "values": {
+            "frame": 21523.0,
+            "sourceHz": 110.00064197856827,
+            "confidence": 0.9957324894192665,
+            "voiced": 1.0,
+            "modelValid": 1.0,
+            "modelGainL": 1.000078857068964,
+            "templateAgeSamples": 470.3610896866594
+          }
+        }
+      ]
+    },
+    {
+      "case": {
+        "source_hz": 110,
+        "tag_harmonic": 9,
+        "pitch_st": 12,
+        "formant_st": 12,
+        "event_frame": 21524,
+        "input_gain": 0.06726178747776447
+      },
+      "rows": [
+        {
+          "path": "base",
+          "observation_sha256": "9d7f6cf69bd8018bcb9cde35c56a2f4e97dca2461c0b47e6de487b853bd2fe22",
+          "values": {
+            "frame": 21523.0,
+            "sourceHz": 110.00064197856827,
+            "confidence": 0.9957324894192665,
+            "voiced": 1.0,
+            "modelValid": 1.0,
+            "modelGainL": 1.000078857068964,
+            "templateAgeSamples": 470.3610896866594
+          }
+        },
+        {
+          "path": "pair",
+          "observation_sha256": "e2d70c174c269931b4206cd5e18891a484d0653faf489d76c62565c5a1aea59f",
+          "values": {
+            "frame": 21523.0,
+            "sourceHz": 110.00064197856827,
+            "confidence": 0.9957324894192665,
+            "voiced": 1.0,
+            "modelValid": 1.0,
+            "modelGainL": 1.000078857068964,
+            "templateAgeSamples": 470.3610896866594
+          }
+        }
+      ]
+    }
+  ],
+  "interpretation": "Immediate difference is full-band innovation/transport, not successful transformation. Earliest recognized target bands vary by window; sporadic recognition is not settling.38/40 controls calibrate; two1ms downshift windows inconclusive. No case has96-frame sustained recognized target-band evidence confirmed under5ms. Failed recognition may reflect amplitude policy/mixture/observer limitations and does not prove exact audible latency or independent output pitch. No production acceptance."
+}

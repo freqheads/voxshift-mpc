@@ -1,0 +1,152 @@
+{
+  "schema": "voxshift-realtime-natural-policy-v3",
+  "status": "prospective_before_first_063_native_development_vocal_render",
+  "objective": "Measure actual native streaming-renderer signal safety and host behavior on every canonical local vocal. This is not reference fidelity, ground-truth F0, listening acceptance, hardware qualification or proof of transformed-feature latency.",
+  "cohort": "Validate every canonical acquisition-manifest record before selecting this exact named partition in original acquisition order. Development is splice-01 through splice-06 and existing-vocal-0/1; reserved is splice-07/08; all10 is the complete original cohort.",
+  "input_policy": "Verify each complete local original hash before decoding. Read-only Mac-local recordings. Preserve complete decoded stereo, native 44100/48000 Hz, full original level and length; no new crop, resampling, channel mixing or normalization. The two existing four-second preparations retain their previously documented provenance.",
+  "pitch_formant_grid_st": [
+    [
+      -12,
+      -12
+    ],
+    [
+      -12,
+      0
+    ],
+    [
+      -12,
+      12
+    ],
+    [
+      0,
+      -12
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      12
+    ],
+    [
+      12,
+      -12
+    ],
+    [
+      12,
+      0
+    ],
+    [
+      12,
+      12
+    ]
+  ],
+  "common_controls": {
+    "Output": 0,
+    "Pitch": 0,
+    "Formant": 0,
+    "Link": 0,
+    "Mode": 0,
+    "Drive": 0,
+    "Mix": 100,
+    "Bypass": 0
+  },
+  "host": {
+    "format": "Actual compiled MPC-format stereo native library via existing candidate_host worker",
+    "fresh_process_per_case": true,
+    "block_frames": 128,
+    "program": 0,
+    "all_eight_controls_explicit": true,
+    "final_readback_normalized_atol": 1e-06,
+    "latency_policy": "native",
+    "host_compensation": false,
+    "preroll_ms": 100,
+    "zero_tail_ms": 1000,
+    "serial_only": true
+  },
+  "latency": "Require zero output-queue samples, native reported latency and detached engine latency readback. Use only the declared zero offset for unfitted signal witnesses. Queue length is separate from transformed-feature response, model age and cold acquisition.",
+  "metrics": {
+    "finite_and_length": "All complete output frames/channels finite; exact input transport length.",
+    "dropout_flag": "Preserve every active 10ms input window at RMS >= -50dBFS whose declared-aligned output RMS is below 0.001 times input RMS. No flags discarded or retried.",
+    "tail_last20ms_peak_max_after_1s_zero": 1e-06,
+    "transient_witness": "Retain adjacent-sample changes over 0.5FS and maximum change. These are witnesses, not calibrated audible-click classifications.",
+    "meters": "Record actual left/right native output-meter event counts, ranges, nonzero events and final UI readback. Require finite in-range events on both channels; distinguish meter evidence from audio and hardware UI acceptance.",
+    "diagnostics": "Retain detached end-of-render native counters and source/table/support ages. Frequency/confidence are self-observations, never F0 truth. V3 retains complete observer2 payload, copied prepared settings, benign crossing-conflict/override/ambiguity counts and all declared new failure counters; diagnostics do not establish ground-truth F0."
+  },
+  "failure_policy": "Preserve every attempted case and its error or safety flags, without rerendering. Collect actual signal flags across the fixed cohort. Fail immediately on invalid worker configuration, process/host/build/readback validation or changed immutable build, adapter, policy, manifest or original input identity. A rejected pre-host protocol attempt is retained separately and must never be counted as processed plugin audio.",
+  "privacy": "No transfer to MPC or network. Dense audio and meter manifests remain in ignored private local output. Default disposable audio uses DSP Lab audio_workspace; retain audio only with explicit local --retain-audio. Only scalar reports and provenance may enter Git.",
+  "execution_gate": "Preparation reads manifest metadata only and checks immutable actual-native build binary/hash/metadata. Capture requires a later coordinator ready:true flag bound to engine_source_sha256, freeze_sha256, partition and cohort_ids. Preparing a freeze does not authorize decoding or capture. No concurrent CPU benchmark. V3 additionally binds native_observer_version=2 and canonical profile_sha256; only the coordinator writes ready:true.",
+  "acceptance_scope": "A completed or safety-passing natural cohort cannot qualify the whole renderer. Voiced feature latency, unvoiced Formant, pitch accuracy/glides, automation, listening, complete-consumer preservation and CPU/deadline evidence remain separate. No promotion or installation is performed by this adapter.",
+  "partition": "development",
+  "cohort_ids": [
+    "splice-01",
+    "splice-02",
+    "splice-03",
+    "splice-04",
+    "splice-05",
+    "splice-06",
+    "existing-vocal-0",
+    "existing-vocal-1"
+  ],
+  "input_contract": {
+    "full_clip": true,
+    "native_sample_rate": true,
+    "channels": 2,
+    "preserve_levels": true,
+    "resample": false,
+    "crop": false,
+    "mix_channels": false,
+    "normalize": false
+  },
+  "fitting": {
+    "delay": false,
+    "gain": false,
+    "polarity": false
+  },
+  "expected_output_queue_samples": 0,
+  "prior_baseline_exposure_ids": [
+    "splice-01",
+    "splice-02",
+    "splice-03",
+    "splice-04",
+    "splice-05",
+    "splice-06",
+    "splice-07",
+    "splice-08",
+    "existing-vocal-0",
+    "existing-vocal-1"
+  ],
+  "prior_exposure": "All ten clips were exposed by the old R4 baseline. splice-07/08 are reserved only prospectively for NEW candidate tuning and validation; this is not an unseen corpus.",
+  "reservation_scope": "prospective_new_candidate_tuning_only",
+  "native_observer_version": 2,
+  "setup_settings": {
+    "maxCaptureIntervalMs": 1,
+    "modelGainTimeSeconds": 0.00035,
+    "minimumPitchWindowPeriods": 1,
+    "maximumFormantSemitones": 24,
+    "initializePitchFromFirstEstimate": true,
+    "invalidateModelOnUnvoiced": true,
+    "adaptivePitchAnalysis": true,
+    "allowProvisionalPitch": true,
+    "analysisReference": "stableEnergyChannel",
+    "stabilizeTargetPhase": false,
+    "scaleSourcePhaseResiduals": false,
+    "envelopeProfile": "sourceLineNaturalCubic",
+    "cycleTransformMode": "adaptiveSourceOversampled",
+    "preferStableYinOnCrossingConflict": true
+  },
+  "additional_failure_counters_zero": [
+    "analysisReferenceInvalidFrames",
+    "targetPhaseUnqualified",
+    "sourcePhaseFailures",
+    "sourcePhaseFallbacks",
+    "sourcePhaseTargetFailures",
+    "sourcePhaseGapFailures",
+    "sourcePhaseIncrementFailures",
+    "sourcePhaseClockFailures",
+    "sourcePhaseMissingFundamental",
+    "sourcePhaseIncoherent",
+    "sourcePhaseCappedSamples"
+  ]
+}

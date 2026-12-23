@@ -24,6 +24,10 @@ struct AdaptiveVoiceSettings {
     double stableCents = 35.;
     std::size_t stableYinEstimates = 2;
     VoiceYinSelection yinSelection = VoiceYinSelection::earliestNearGlobalMinimum;
+    // Opt-in precedence policy. Crossing disagreement remains diagnostic but
+    // does not veto an already stable, high-confidence full-range estimate.
+    // Neither branch proves octave certainty or a missing lower fundamental.
+    bool preferStableYinOnCrossingConflict = false;
     double yinGlobalMinimumAbsoluteGap = .01; // Absolute CMNDF units, explicit voice policy.
     double yinWindowSeconds = 512. / 48000.;
     // W shorter than a low-note period produces known phase-dependent false
@@ -68,6 +72,7 @@ struct AdaptiveVoiceResult {
     std::size_t fullRangeRequiredHistorySamples = 0, fullRangeWindowSamples = 0;
     std::size_t stableYinEstimates = 0, strongCrossingCandidates = 0;
     bool crossingYinConflict = false;
+    bool confirmedDespiteCrossingConflict = false;
 };
 
 // Analysis only: feed chronological, caller-owned 80-Hz high-pass / 10-kHz
@@ -192,8 +197,10 @@ public:
         p.integerMultipleAmbiguity = result_.strongCrossingCandidates > 1;
         result_.crossingYinConflict = y.voiced && p.available && agrees == 0;
         result_.confirmed = {};
+        result_.confirmedDespiteCrossingConflict = false;
         if (y.voiced && y.confidence >= settings_.minimumYinConfidence &&
-            stable_ >= settings_.stableYinEstimates && !result_.crossingYinConflict) {
+            stable_ >= settings_.stableYinEstimates &&
+            (!result_.crossingYinConflict || settings_.preferStableYinOnCrossingConflict)) {
             auto& f = result_.confirmed;
             f.available = true; f.source = VoicePitchSource::fullRangeYin;
             f.frequencyHz = y.frequencyHz; f.periodSamples = y.periodSamples;
@@ -206,8 +213,10 @@ public:
             // This confirms the chosen estimator's policy, not universal octave
             // certainty. Preserve the competing crossing alternatives verbatim.
             f.agreeingCandidates = agrees;
-            f.integerMultipleAmbiguity = result_.strongCrossingCandidates > 1 || result_.yinNearMinimumTroughs > 1;
+            f.integerMultipleAmbiguity = result_.strongCrossingCandidates > 1 ||
+                result_.yinNearMinimumTroughs > 1 || result_.crossingYinConflict;
             f.lowerFundamentalUnexcluded = true;
+            result_.confirmedDespiteCrossingConflict = result_.crossingYinConflict;
         }
         result_.selected = result_.confirmed.available ? result_.confirmed : result_.provisional;
         result_.updated = result_.updated || previousSelected.available != result_.selected.available ||

@@ -12,14 +12,27 @@
 static vox::InnovationFormantSettings studySettings(const char* name){
     vox::InnovationFormantSettings s;
 #if VOXSHIFT_INNOVATION_BURG_ANALYSIS
+    std::size_t candidateOrder=24;
 #if VOXSHIFT_INNOVATION_RAW_ACTIVITY_GATE
-    if(std::strcmp(name,"u5-burg-raw-activity")!=0)
-        throw std::invalid_argument("Raw-activity build accepts only frozen U5");
+#if VOXSHIFT_INNOVATION_BANDWIDTH_CONDITIONING
+    if(std::strcmp(name,"u6-burg-bw0")==0)s.addedBandwidthHz=0.;
+    else if(std::strcmp(name,"u6-burg-bw50")==0)s.addedBandwidthHz=50.;
+    else if(std::strcmp(name,"u6-burg-bw100")==0)s.addedBandwidthHz=100.;
+    else if(std::strcmp(name,"u6-burg-bw200")==0)s.addedBandwidthHz=200.;
+    else throw std::invalid_argument("Conditioning build accepts only frozen U6 profiles");
+#else
+    if(std::strcmp(name,"u5-burg-raw-activity")==0){}
+    else if(std::strcmp(name,"u7-burg-order6")==0)candidateOrder=6;
+    else if(std::strcmp(name,"u7-burg-order8")==0)candidateOrder=8;
+    else if(std::strcmp(name,"u7-burg-order10")==0)candidateOrder=10;
+    else if(std::strcmp(name,"u7-burg-order12")==0)candidateOrder=12;
+    else throw std::invalid_argument("Raw-activity build accepts only frozen U5/U7 profiles");
+#endif
 #else
     if(std::strcmp(name,"u4-burg-w512-d0-r9995")!=0)
         throw std::invalid_argument("Burg build accepts only the frozen U4 profile");
 #endif
-    s.windowSamples=512;s.order=24;s.hopSamples=64;
+    s.windowSamples=512;s.order=candidateOrder;s.hopSamples=64;
     s.replaySamples=1024;s.crossfadeSamples=64;
     s.relativeDiagonalLoad=0.;s.reflectionLimit=.9995;return s;
 #else
@@ -50,6 +63,16 @@ void operator delete[](void* p,std::size_t,std::align_val_t)noexcept{::operator 
 
 namespace vox {
 struct InnovationFormantTestAccess {
+    static void models(FILE* f,const InnovationFormantPolicy& e){
+        std::fprintf(f,"{\"current\":%d,\"previous\":%d,\"blend_position\":%zu,\"blending\":%s,\"banks\":[",e.current_,e.previous_,e.blendPosition_,e.blending_?"true":"false");
+        for(std::size_t n=0;n<2;++n){
+            const auto& b=e.banks_[n];
+            std::fprintf(f,"%s{\"valid\":%s,\"capture_sample\":%llu,\"generation\":%llu,\"lambda\":%.17g,\"order\":%zu,\"a\":[",n?",":"",b.valid?"true":"false",(unsigned long long)b.captureSample,(unsigned long long)b.generation,b.lambda,b.model.order);
+            for(std::size_t k=0;k<=b.model.order;++k)std::fprintf(f,"%s%.17g",k?",":"",b.model.a[k]);
+            std::fputs("]}",f);
+        }
+        std::fputs("]}",f);
+    }
     // Force synthesis rejection AFTER a successful inverse operation.
     static void corrupt(InnovationFormantPolicy& e){e.banks_[std::size_t(e.current_)].lambda=1.;}
     static void held(InnovationFormantPolicy& e,const dsp_lab::runtime::LpcModel& m,double ratio){
@@ -78,6 +101,9 @@ static void stats(FILE* f,const vox::InnovationFormantObservation& o){
 #if VOXSHIFT_INNOVATION_RAW_ACTIVITY_GATE
     std::fprintf(f,",\"raw_window_energy\":%.17g,\"raw_quiet_models\":%llu",o.rawWindowEnergy,(unsigned long long)o.rawQuietModels);
 #endif
+#if VOXSHIFT_INNOVATION_BANDWIDTH_CONDITIONING
+    std::fprintf(f,",\"conditioning\":{\"models\":%llu,\"failures\":%llu,\"added_bandwidth_hz\":%.17g,\"pole_radius_scale\":%.17g}",(unsigned long long)o.conditionedModels,(unsigned long long)o.conditioningFailures,o.addedBandwidthHz,o.bandwidthPoleRadiusScale);
+#endif
     std::fputc('}',f);
 }
 static int lifecycle(const vox::InnovationFormantSettings& settings){
@@ -88,7 +114,7 @@ static int lifecycle(const vox::InnovationFormantSettings& settings){
     bool setup=true;int rejected=0;
     for(double rate:{0.,7999.,192001.,std::numeric_limits<double>::quiet_NaN()})try{a.prepare(rate);setup=false;}catch(const std::invalid_argument&){++rejected;}
     for(int i=0;i<9;++i){auto s=settings;
-        if(i==0)s.order=0;if(i==1)s.order=25;if(i==2)s.windowSamples=16;if(i==3)s.windowSamples=513;
+        if(i==0)s.order=0;if(i==1)s.order=25;if(i==2)s.windowSamples=settings.order;if(i==3)s.windowSamples=513;
         if(i==4)s.replaySamples=2049;if(i==5)s.crossfadeSamples=s.hopSamples+1;if(i==6)s.relativeDiagonalLoad=-1;
         if(i==7)s.reflectionLimit=1;if(i==8)s.minimumAnalysisEnergy=0;
         try{a.prepare(44100,s);setup=false;}catch(const std::invalid_argument&){++rejected;}
@@ -181,6 +207,15 @@ int main(int argc,char** argv){
     if(std::strcmp(argv[1],"eligibility")==0){
         std::printf("{\"VOXSHIFT_INNOVATION_RAW_ACTIVITY_GATE\":%d,\"minimum_raw_window_energy\":%.17g}\n",VOXSHIFT_INNOVATION_RAW_ACTIVITY_GATE,settings.minimumAnalysisEnergy);return 0;
     }
+    if(std::strcmp(argv[1],"conditioning")==0){
+#if VOXSHIFT_INNOVATION_BANDWIDTH_CONDITIONING
+        const double gamma=std::exp(-3.1415926535897932384626433832795*settings.addedBandwidthHz/48000.);
+        std::printf("{\"VOXSHIFT_INNOVATION_BANDWIDTH_CONDITIONING\":1,\"added_bandwidth_hz\":%.17g,\"pole_radius_scale\":%.17g}\n",settings.addedBandwidthHz,gamma);
+#else
+        std::puts("{\"VOXSHIFT_INNOVATION_BANDWIDTH_CONDITIONING\":0}");
+#endif
+        return 0;
+    }
     if(std::strcmp(argv[1],"lifecycle")==0)return lifecycle(settings);
     if(std::strcmp(argv[1],"safety")==0)return safety(settings);
     if(argc<4)return 2;
@@ -194,7 +229,18 @@ int main(int argc,char** argv){
         std::fclose(f);vox::InnovationFormantTestAccess::held(left,m,ratio);vox::InnovationFormantTestAccess::held(right,m,ratio);
     }
     std::array<float,2> in{},out{};
-    while(std::fread(in.data(),sizeof(float),2,stdin)==2){out[0]=left.tick(in[0],ratio);out[1]=right.tick(in[1],ratio);if(std::fwrite(out.data(),sizeof(float),2,stdout)!=2)return 3;}
+    FILE* models=nullptr;std::uint64_t frame=0;
+    if(std::strcmp(argv[1],"models")==0){if(argc!=6)return 2;models=std::fopen(argv[5],"w");if(!models)return 4;std::fputc('[',models);}
+    bool comma=false;
+    while(std::fread(in.data(),sizeof(float),2,stdin)==2){
+        out[0]=left.tick(in[0],ratio);out[1]=right.tick(in[1],ratio);if(std::fwrite(out.data(),sizeof(float),2,stdout)!=2)return 3;
+        ++frame;
+        if(models&&(frame==95936||frame==96000||frame==96004||frame==96005||frame==96010)){
+            std::fprintf(models,"%s{\"frame_one_based\":%llu,\"left\":",comma?",":"",(unsigned long long)frame);comma=true;
+            vox::InnovationFormantTestAccess::models(models,left);std::fputs(",\"right\":",models);vox::InnovationFormantTestAccess::models(models,right);std::fputc('}',models);
+        }
+    }
+    if(models){std::fputs("]\n",models);std::fclose(models);}
     const int statsArgument=std::strcmp(argv[1],"fixed")==0?5:4;
     FILE* diagnostic=argc>statsArgument?std::fopen(argv[statsArgument],"w"):stderr;
     if(!diagnostic)return 4;

@@ -1,18 +1,20 @@
 // VoxShift cycle-envelope research policy. SPDX-License-Identifier: MIT
 #pragma once
 #include <dsp_lab/runtime_smoothing.hpp>
+#include <dsp_lab/runtime_spline.hpp>
 #include <algorithm>
 #include <array>
 #include <cmath>
 #include <complex>
 #include <cstddef>
+#include <limits>
 
 namespace vox {
 
 // This policy is deliberately detached from RealtimeEngine. R4 remains the
 // default selection. The two vocal widths are prospective design profiles,
 // not measured vocal-quality presets or a replacement for engine acceptance.
-enum class CycleEnvelopeProfile { r4SignificantLines, vocal180Hz2F0, vocal300Hz3F0 };
+enum class CycleEnvelopeProfile { r4SignificantLines, vocal180Hz2F0, vocal300Hz3F0, sourceLineNaturalCubic };
 
 template<int Capacity>
 class BasicCycleEnvelopePolicy {
@@ -31,7 +33,8 @@ public:
     bool prepare(CycleEnvelopeProfile profile = CycleEnvelopeProfile::r4SignificantLines) noexcept {
         if (profile != CycleEnvelopeProfile::r4SignificantLines &&
             profile != CycleEnvelopeProfile::vocal180Hz2F0 &&
-            profile != CycleEnvelopeProfile::vocal300Hz3F0) return false;
+            profile != CycleEnvelopeProfile::vocal300Hz3F0 &&
+            profile != CycleEnvelopeProfile::sourceLineNaturalCubic) return false;
         profile_ = profile;
         reset();
         return true;
@@ -41,6 +44,7 @@ public:
         count_ = maximum_ = 0;
         sourceHz_ = radiusHz_ = floor_ = logFloor_ = 0.;
         valid_ = false;
+        spline_.reset();
     }
 
     // Source bins are an unnormalized complex cycle FFT (any common finite
@@ -62,7 +66,8 @@ public:
             peak = std::max(peak, magnitude);
         }
         if (!(peak > 1.e-12)) { reset(); return true; }
-        const bool r4 = profile_ == CycleEnvelopeProfile::r4SignificantLines;
+        const bool natural = profile_ == CycleEnvelopeProfile::sourceLineNaturalCubic;
+        const bool r4 = profile_ == CycleEnvelopeProfile::r4SignificantLines || natural;
         const double floor = peak * (r4 ? r4FloorRatio : vocalFloorRatio);
         const double logFloor = std::log(floor);
         // Bound the experimental width in physical Hz AND source harmonics.
@@ -82,6 +87,31 @@ public:
             for (int h = 1; h <= maximum; ++h) if (std::abs(spectrum[std::size_t(h)]) >= floor) {
                 logMagnitude_[std::size_t(h)] = scratchLog_[std::size_t(h)];
                 significant_[std::size_t(count_++)] = h;
+            }
+            if (natural) {
+                spline_.reset();
+                // Keep every significant source knot exactly. Missing lines
+                // become uniform knots using R4's existing log-linear bridge;
+                // no below-floor measurement is fitted as a new resonance.
+                // The shared fitter invalidates itself on every attempt: this
+                // policy must be prepared in an unpublished generation.
+                const int first = significant_[0], last = significant_[std::size_t(count_ - 1)];
+                int segment = 0;
+                for (int h = first; h <= last; ++h) {
+                    while (segment + 1 < count_ && significant_[std::size_t(segment + 1)] <= h) ++segment;
+                    const int a = significant_[std::size_t(segment)];
+                    double value = logMagnitude_[std::size_t(a)];
+                    if (h != a) {
+                        const int b = significant_[std::size_t(segment + 1)];
+                        const double fraction = (h - a) / double(b - a);
+                        value += fraction * (logMagnitude_[std::size_t(b)] - value);
+                    }
+                    scratchLog_[std::size_t(h - first)] = value;
+                }
+                if (last > first && !spline_.prepare(scratchLog_.data(), std::size_t(last - first + 1), double(first), 1.)) {
+                    valid_ = false;
+                    return false;
+                }
             }
         } else {
             const double radius = radiusHz / sourceHz;
@@ -114,6 +144,13 @@ public:
     double logEnvelope(double harmonic) const noexcept {
         if (!valid_) return 0.;
         if (!std::isfinite(harmonic)) return logFloor_;
+        if (profile_ == CycleEnvelopeProfile::sourceLineNaturalCubic) {
+            const int first = significant_[0], last = significant_[std::size_t(count_ - 1)];
+            if (harmonic <= first) return logMagnitude_[std::size_t(first)];
+            if (harmonic >= last) return logMagnitude_[std::size_t(last)];
+            double value = 0.;
+            return spline_.evaluate(harmonic, value) ? value : std::numeric_limits<double>::quiet_NaN();
+        }
         if (profile_ == CycleEnvelopeProfile::r4SignificantLines) {
             const int first = significant_[0], last = significant_[std::size_t(count_ - 1)];
             if (harmonic <= first) return logMagnitude_[std::size_t(first)];
@@ -157,7 +194,8 @@ public:
             h < 1 || h > maximumHarmonics || (valid_ && h > maximum_)) return false;
         Complex value{};
         if (valid_) {
-            const bool r4 = profile_ == CycleEnvelopeProfile::r4SignificantLines;
+            const bool r4 = profile_ == CycleEnvelopeProfile::r4SignificantLines ||
+                profile_ == CycleEnvelopeProfile::sourceLineNaturalCubic;
             const double magnitude = std::abs(source);
             if (!std::isfinite(magnitude)) return false;
             if (r4 && magnitude >= floor_) {
@@ -184,6 +222,7 @@ public:
 private:
     std::array<double, maximumHarmonics + 1> logMagnitude_{}, scratchLog_{};
     std::array<int, maximumHarmonics + 1> significant_{};
+    dsp_lab::runtime::UniformNaturalCubicSpline<(Capacity > 1 ? Capacity : 2), double> spline_;
     CycleEnvelopeProfile profile_ = CycleEnvelopeProfile::r4SignificantLines;
     int maximum_ = 0, count_ = 0;
     double sourceHz_ = 0., radiusHz_ = 0., floor_ = 0., logFloor_ = 0.;

@@ -13,6 +13,7 @@ import json
 import os
 from pathlib import Path
 import platform
+import shutil
 import subprocess
 
 import numpy as np
@@ -35,6 +36,13 @@ U4_ID = 'u4-burg-w512-d0-r9995'
 U4_POLICY = ROOT / 'tests/fixtures/innovation-u4-policy.json'
 U5_ID = 'u5-burg-raw-activity'
 U5_POLICY = ROOT / 'tests/fixtures/innovation-u5-policy.json'
+U6_POLICY = ROOT / 'tests/fixtures/innovation-u6-policy.json'
+U6_IDS = ['u6-burg-bw0', 'u6-burg-bw50', 'u6-burg-bw100', 'u6-burg-bw200']
+U7_POLICY = ROOT / 'tests/fixtures/innovation-u7-policy.json'
+U7_IDS = ['u7-burg-order6', 'u7-burg-order8', 'u7-burg-order10', 'u7-burg-order12']
+U6_REFERENCE = ROOT / 'evidence/rolling100/innovation-u6.json'
+U5_REFERENCE = ROOT / 'evidence/rolling100/innovation-u5.json'
+CONDITIONING_PIN = 'd533560456ee45ed2e0fec42f0d69d6f63b47753'
 U4_REFERENCE = ROOT / 'evidence/rolling100/innovation-u4.json'
 U3_REFERENCE = ROOT / 'evidence/rolling100/innovation-u3.json'
 BURG_PIN = '08e6f0a53e0aeff956e5cfc98a2dee27fa943d75'
@@ -98,15 +106,68 @@ def sources(policy_path=POLICY):
     paths = [HEADER, PROBE, Path(__file__), policy_path, U1_POLICY, U1_REFERENCE]
     if policy_path != POLICY:
         paths.extend([POLICY, U2_REFERENCE])
-    if policy_path in [U4_POLICY, U5_POLICY]:
+    if policy_path in [U4_POLICY, U5_POLICY, U6_POLICY, U7_POLICY]:
         paths.extend([U3_POLICY, U3_REFERENCE])
-    if policy_path == U5_POLICY:
+    if policy_path in [U5_POLICY, U6_POLICY, U7_POLICY]:
         paths.extend([U4_POLICY, U4_REFERENCE])
+    if policy_path in [U6_POLICY, U7_POLICY]:
+        paths.extend([U5_POLICY, U5_REFERENCE])
+    if policy_path == U7_POLICY:
+        paths.extend([U6_POLICY, U6_REFERENCE])
     return {str(p.relative_to(ROOT)): sha256(p) for p in paths}
 
 
 def validate_policy(policy):
     """Permit historical studies or each single prospectively declared design."""
+    if policy['schema'] == 'voxshift-innovation-u7-policy-v1':
+        previous = json.loads(U6_POLICY.read_text())
+        validate_policy(previous)
+        unchanged = set(previous) - {'schema', 'status', 'profiles', 'historical', 'promotion'}
+        if any(policy.get(key) != previous[key] for key in unchanged):
+            raise ValueError('U7 preserves all U6 common fixtures, runtime and acceptance policies')
+        u5 = json.loads(U5_POLICY.read_text())['profiles'][-1]
+        profiles = [{**u5, 'id': name, 'order': order,
+                     'role': 'prospectively declared U7 lower-order candidate'}
+                    for name, order in zip(U7_IDS, [6, 8, 10, 12])]
+        if policy['profiles'] != [*previous['profiles'], *profiles]:
+            raise ValueError('Only fixed U7 order6/8/10/12 changes from U5 are permitted')
+        if policy['historical'] != {**previous['historical'],
+                                    'u6_reference': str(U6_REFERENCE.relative_to(ROOT)),
+                                    'u6_reference_sha256': sha256(U6_REFERENCE)}:
+            raise ValueError('Historical U6 identity changed')
+        design = policy['order_experiment']
+        if (design['orders'] != [6, 8, 10, 12]
+                or design['reference_order'] != 24
+                or design['reference_profile'] != U5_ID
+                or design['candidate_bandwidth_conditioning_macro'] != 0
+                or design['added_bandwidth_hz'] != 0):
+            raise ValueError('U7 order-only declaration changed')
+        return U7_IDS
+    if policy['schema'] == 'voxshift-innovation-u6-policy-v1':
+        previous = json.loads(U5_POLICY.read_text())
+        validate_policy(previous)
+        unchanged = set(previous) - {'schema', 'status', 'pin', 'profiles', 'historical', 'promotion'}
+        if any(policy.get(key) != previous[key] for key in unchanged):
+            raise ValueError('U6 must preserve all U5 common, fixture and acceptance policies')
+        profiles = [{**previous['profiles'][-1], 'id': name,
+                     'role': 'explicit zero-bandwidth U6 identity control' if hz == 0
+                             else 'prospectively declared U6 bandwidth candidate',
+                     'added_bandwidth_hz': hz}
+                    for name, hz in zip(U6_IDS, [0, 50, 100, 200])]
+        if policy['profiles'] != [*previous['profiles'], *profiles] or policy['pin'] != CONDITIONING_PIN:
+            raise ValueError('Only the fixed0/50/100/200 Hz U6 profiles are permitted')
+        if policy['historical'] != {**previous['historical'],
+                                    'u5_reference': str(U5_REFERENCE.relative_to(ROOT)),
+                                    'u5_reference_sha256': sha256(U5_REFERENCE)}:
+            raise ValueError('Historical U5 identity changed')
+        design = policy['bandwidth_conditioning']
+        if (design['macro'] != 'VOXSHIFT_INNOVATION_BANDWIDTH_CONDITIONING'
+                or design['default_macro'] != 0 or design['candidate_macro'] != 1
+                or design['runtime_pin'] != CONDITIONING_PIN
+                or design['identity_control_hz'] != 0
+                or design['added_bandwidth_candidates_hz'] != [50, 100, 200]):
+            raise ValueError('U6 bandwidth conditioning declaration changed')
+        return U6_IDS[1:]
     if policy['schema'] == 'voxshift-innovation-u5-policy-v1':
         previous = json.loads(U4_POLICY.read_text())
         validate_policy(previous)
@@ -210,19 +271,31 @@ def prepare(output, policy_path=POLICY):
     output.mkdir(parents=True, exist_ok=False)
     a, source, data = fixture()
     historical = json.loads(U1_REFERENCE.read_text())
-    if policy_path not in [U4_POLICY, U5_POLICY]:
+    if policy_path not in [U4_POLICY, U5_POLICY, U6_POLICY, U7_POLICY]:
         assert sha256(HEADER) == policy['historical']['header_sha256']
     assert data['source_sha256'] == historical['fixture']['source_sha256']
     assert data['raw_peak'] == historical['fixture']['raw_peak']
     assert data['source_measured_peaks'] == historical['fixture']['source_measured_peaks']
-    write_json(output / 'freeze.json', {
+    frozen = {
         'schema': policy['schema'].replace('-policy-', '-freeze-'), 'policy': policy,
         'policy_path': str(policy_path.relative_to(ROOT)),
         'u1_policy': json.loads(U1_POLICY.read_text()), 'sources': sources(policy_path),
         'fixture': data, 'source_matches_original_u1': True,
         'candidate_ids': candidates,
         'cpu_timing_requested': False, 'candidate_outputs_exist_at_declaration': False,
-    })
+    }
+    if policy_path in [U6_POLICY, U7_POLICY]:
+        package = toolchain()
+        if package.get('source_commit') != CONDITIONING_PIN or package.get('editable_install'):
+            raise ValueError('U6 declaration requires its immutable installed runtime')
+        frozen['dsp_lab'] = package
+        frozen['shared_headers'] = {str(p.relative_to(get_include())): sha256(p)
+                                    for p in sorted(get_include().rglob('*.hpp'))}
+        for relative in frozen['sources']:
+            destination = output / 'sources' / relative
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(ROOT / relative, destination)
+    write_json(output / 'freeze.json', frozen)
     return output / 'freeze.json'
 
 
@@ -246,6 +319,38 @@ def original_row_preserved(current, original):
                for channel, old in zip(current['channels'], original['channels']))
 
 
+
+def transfer_gains(snapshots):
+    """Descriptive dense complex transfer of actual pre-cutoff active models.
+
+    No continuous-frequency maximum or numerical/stability proof is claimed.
+    This measures the component's declared A(q)/A(D) transfer, not a fitted gain.
+    """
+    f = np.linspace(0., RATE / 2, 131073)
+    q = np.exp(-2j * np.pi * f / RATE)
+    result = []
+    event = next(row for row in snapshots if row['frame_one_based'] == 96004)
+    for label in ['left', 'right']:
+        state = event[label]
+        for index in [state['previous'], state['current']]:
+            bank = state['banks'][index]
+            if not bank['valid']:
+                continue
+            coefficients = bank['a']
+            lam = bank['lambda']
+            d = (q - lam) / (1 - lam * q)
+            h = np.polynomial.polynomial.polyval(q, coefficients) / np.polynomial.polynomial.polyval(d, coefficients)
+            k = int(np.argmax(np.abs(h)))
+            result.append({'channel': label, 'bank_index': index,
+                'capture_sample_one_based': bank['capture_sample'],
+                'peak_gain_dense_double': float(abs(h[k])),
+                'peak_gain_db_dense_double': float(20 * np.log10(abs(h[k]))),
+                'peak_hz_dense_double': float(f[k]), 'dc_gain': float(abs(h[0])),
+                'nyquist_gain': float(abs(h[-1])),
+                'limit': 'Dense double actual-polynomial evaluation; susceptible to cancellation, no continuous maximum or high-precision/stability qualification'})
+    return result
+
+
 def run(freeze_path, output):
     freeze = json.loads(freeze_path.read_text())
     policy_path = ROOT / freeze.get('policy_path', str(POLICY.relative_to(ROOT)))
@@ -257,11 +362,11 @@ def run(freeze_path, output):
     if freeze['candidate_ids'] != validate_policy(policy):
         raise ValueError('The frozen candidate list changed')
     tools = toolchain()
-    required_pin = BURG_PIN if policy_path in [U4_POLICY, U5_POLICY] else PIN
+    required_pin = CONDITIONING_PIN if policy_path in [U6_POLICY, U7_POLICY] else (BURG_PIN if policy_path in [U4_POLICY, U5_POLICY] else PIN)
     if tools.get('source_commit') != required_pin or tools.get('editable_install'):
         raise ValueError('Requires the immutable non-editable DSP Lab pin')
     legacy_headers = None
-    if policy_path in [U4_POLICY, U5_POLICY]:
+    if policy_path in [U4_POLICY, U5_POLICY, U6_POLICY, U7_POLICY]:
         include = Path(get_include()) / 'dsp_lab'
         legacy_headers = {name: sha256(include / name) for name in
                           policy['analyzer_runtime']['legacy_header_sha256']}
@@ -301,10 +406,13 @@ def run(freeze_path, output):
                 for ratio in [.5, 1., 2.]}
     for arithmetic, extra in [('production-default', []), ('contract-off', ['-ffp-contract=off'])]:
         binaries = {}
-        strategies = ['legacy', 'burg', 'burg-raw'] if policy_path == U5_POLICY else (['legacy', 'burg'] if policy_path == U4_POLICY else ['legacy'])
+        strategies = (['legacy', 'burg', 'burg-raw', 'burg-raw-conditioned'] if policy_path in [U6_POLICY, U7_POLICY]
+                      else (['legacy', 'burg', 'burg-raw'] if policy_path == U5_POLICY
+                            else (['legacy', 'burg'] if policy_path == U4_POLICY else ['legacy'])))
         for strategy in strategies:
             burg = strategy != 'legacy'
-            raw_gate = strategy == 'burg-raw'
+            raw_gate = strategy.startswith('burg-raw')
+            conditioned = strategy == 'burg-raw-conditioned'
             binary = output / ('innovation-' + arithmetic + (('-' + strategy) if burg else ''))
             flags = ['-std=c++17', '-O2', '-fvisibility=hidden', '-fvisibility-inlines-hidden',
                      '-ffunction-sections', '-fdata-sections', '-Wall', '-Wextra', '-Werror', *extra]
@@ -312,6 +420,8 @@ def run(freeze_path, output):
                 flags += ['-DVOXSHIFT_INNOVATION_BURG_ANALYSIS=1']
             if raw_gate:
                 flags += ['-DVOXSHIFT_INNOVATION_RAW_ACTIVITY_GATE=1']
+            if conditioned:
+                flags += ['-DVOXSHIFT_INNOVATION_BANDWIDTH_CONDITIONING=1']
             if platform.system() == 'Darwin':
                 sdk = subprocess.check_output(['xcrun', '--show-sdk-path'], text=True).strip()
                 flags += ['-isystem', sdk + '/usr/include/c++/v1']
@@ -321,7 +431,9 @@ def run(freeze_path, output):
             report['builds'].append({
                 'arithmetic': arithmetic, 'command': command, 'returncode': built.returncode,
                 'compiler_defines': {'VOXSHIFT_INNOVATION_BURG_ANALYSIS': int(burg),
-                                     'VOXSHIFT_INNOVATION_RAW_ACTIVITY_GATE': int(raw_gate)},
+                                     'VOXSHIFT_INNOVATION_RAW_ACTIVITY_GATE': int(raw_gate),
+                                     **({'VOXSHIFT_INNOVATION_BANDWIDTH_CONDITIONING': int(conditioned)}
+                                        if policy_path in [U6_POLICY, U7_POLICY] else {})},
                 'model_strategy': 'burg' if burg else 'autocorrelation-yule-walker',
                 'stdout': built.stdout, 'stderr': built.stderr,
                 'binary_sha256': sha256(binary) if binary.exists() else None})
@@ -330,7 +442,8 @@ def run(freeze_path, output):
             binaries[strategy] = binary
         for profile in policy['profiles']:
             name = profile['id']
-            binary = binaries['burg-raw' if name == U5_ID else ('burg' if name == U4_ID else 'legacy')]
+            binary = binaries['burg-raw-conditioned' if name in U6_IDS else
+                              ('burg-raw' if name in [U5_ID, *U7_IDS] else ('burg' if name == U4_ID else 'legacy'))]
             actual_settings = json.loads(subprocess.check_output([str(binary), 'settings', name], text=True))
             expected_settings = {key: profile[key] for key in actual_settings}
             if actual_settings != expected_settings:
@@ -344,18 +457,30 @@ def run(freeze_path, output):
                 if actual_model != {key: declared[key] for key in actual_model}:
                     raise ValueError('Compiled model design differs from the declaration')
                 report['settings_readback'][-1]['model_design'] = actual_model
-            if policy_path in [U4_POLICY, U5_POLICY]:
+            if policy_path in [U4_POLICY, U5_POLICY, U6_POLICY, U7_POLICY]:
                 analyzer = json.loads(subprocess.check_output([str(binary), 'analyzer', name], text=True))
-                if analyzer['VOXSHIFT_INNOVATION_BURG_ANALYSIS'] != int(name in [U4_ID, U5_ID]):
+                if analyzer['VOXSHIFT_INNOVATION_BURG_ANALYSIS'] != int(name in [U4_ID, U5_ID, *U6_IDS, *U7_IDS]):
                     raise ValueError('Compiled analyzer differs from frozen profile')
                 report['settings_readback'][-1]['analyzer'] = analyzer
-            if policy_path == U5_POLICY:
+            if policy_path in [U5_POLICY, U6_POLICY, U7_POLICY]:
                 eligibility = json.loads(subprocess.check_output(
                     [str(binary), 'eligibility', name], text=True))
-                if eligibility != {'VOXSHIFT_INNOVATION_RAW_ACTIVITY_GATE': int(name == U5_ID),
+                if eligibility != {'VOXSHIFT_INNOVATION_RAW_ACTIVITY_GATE': int(name in [U5_ID, *U6_IDS, *U7_IDS]),
                                    'minimum_raw_window_energy': policy['common_model']['minimum_windowed_energy']}:
                     raise ValueError('Compiled eligibility gate differs from frozen profile')
                 report['settings_readback'][-1]['eligibility'] = eligibility
+            if policy_path in [U6_POLICY, U7_POLICY]:
+                conditioning = json.loads(subprocess.check_output(
+                    [str(binary), 'conditioning', name], text=True))
+                expected_conditioning = {'VOXSHIFT_INNOVATION_BANDWIDTH_CONDITIONING': 0}
+                if name in U6_IDS:
+                    hz = profile['added_bandwidth_hz']
+                    expected_conditioning = {'VOXSHIFT_INNOVATION_BANDWIDTH_CONDITIONING': 1,
+                        'added_bandwidth_hz': hz,
+                        'pole_radius_scale': float(np.exp(-np.pi * hz / RATE))}
+                if conditioning != expected_conditioning:
+                    raise ValueError('Compiled conditioning differs from frozen profile')
+                report['settings_readback'][-1]['conditioning'] = conditioning
             for mode, key in [('lifecycle', 'lifecycle'), ('safety', 'sample_adapter_safety')]:
                 checked = subprocess.run([str(binary), mode, name], capture_output=True,
                                          text=True, timeout=120)
@@ -387,6 +512,37 @@ def run(freeze_path, output):
                     if ratio == 1 else None,
                     'stats': json.loads(stats.read_text()), 'channels': [],
                 }
+                if policy_path in [U6_POLICY, U7_POLICY]:
+                    row['cutoff_metrics'] = []
+                    for channel in range(2):
+                        tail = rendered[96000:, channel]
+                        row['cutoff_metrics'].append({
+                            'channel': channel, 'whole_output_peak_frame_one_based':
+                                int(np.argmax(np.abs(rendered[:, channel]))) + 1,
+                            'zero_tail_peak': float(np.max(np.abs(tail))),
+                            'zero_tail_peak_frame_one_based': int(np.argmax(np.abs(tail))) + 96001,
+                            'first128_zero_tail_peak': float(np.max(np.abs(tail[:128]))),
+                            'first_above_unity_frame_one_based':
+                                int(np.flatnonzero(np.abs(rendered[:, channel]) > 1)[0]) + 1
+                                if np.any(np.abs(rendered[:, channel]) > 1) else None,
+                        })
+                    if ratio == 2 and name in [U5_ID, *U6_IDS, *U7_IDS]:
+                        models_path = output / f'models-{arithmetic}-{name}.json'
+                        traced_stats = output / f'models-stats-{arithmetic}-{name}.json'
+                        traced = render_float32([binary, 'models', name, str(ratio),
+                                                 traced_stats, models_path], source)
+                        if not np.array_equal(traced.view('u4'), rendered.view('u4')):
+                            raise ValueError('Model tracing changed actual output')
+                        if json.loads(traced_stats.read_text()) != row['stats']:
+                            raise ValueError('Model tracing changed actual terminal counters')
+                        snapshots = json.loads(models_path.read_text())
+                        row['actual_model_trace'] = {
+                            'output_and_counters_exact': True,
+                            'models_sha256': sha256(models_path),
+                            'models_file': str(models_path),
+                            'actual_f2_models': snapshots,
+                            'dense_gain_diagnostics': transfer_gains(snapshots),
+                        }
                 for ch, label in enumerate(['noise', 'voice110Hz']):
                     literal = [ratio * x for x in source_centers]
                     warped = [RATE / np.pi * np.arctan(ratio * np.tan(np.pi * x / RATE))
@@ -420,21 +576,43 @@ def run(freeze_path, output):
         controls = [row for row in report['spectral'] if row['profile'] in ['u1', 'u2-w512']]
         report['u2_preserved'] = len(controls) == len(u2['spectral']) and all(
             original_row_preserved(row, old) for row, old in zip(controls, u2['spectral']))
-    if policy_path in [U4_POLICY, U5_POLICY]:
+    if policy_path in [U4_POLICY, U5_POLICY, U6_POLICY, U7_POLICY]:
         u3 = json.loads(U3_REFERENCE.read_text())
-        controls = [row for row in report['spectral'] if row['profile'] not in [U4_ID, U5_ID]]
+        controls = [row for row in report['spectral'] if row['profile'] not in [U4_ID, U5_ID, *U6_IDS, *U7_IDS]]
         old_rows = u3['spectral'] if 'spectral' in u3 else u3['u3_rows']
         # Compact maintained U3 evidence contains its six candidate rows only.
         if len(old_rows) == 6:
             controls = [row for row in controls if row['profile'] == U3_ID]
         report['u3_preserved'] = len(controls) == len(old_rows) and all(
             original_row_preserved(row, old) for row, old in zip(controls, old_rows))
-    if policy_path == U5_POLICY:
+    if policy_path in [U5_POLICY, U6_POLICY, U7_POLICY]:
         u4 = json.loads(U4_REFERENCE.read_text())
         controls = [row for row in report['spectral'] if row['profile'] == U4_ID]
         old_rows = u4.get('spectral', u4.get('u4_rows'))
         report['u4_preserved'] = len(controls) == len(old_rows) and all(
             original_row_preserved(row, old) for row, old in zip(controls, old_rows))
+    if policy_path in [U6_POLICY, U7_POLICY]:
+        u5 = json.loads(U5_REFERENCE.read_text())
+        controls = [row for row in report['spectral'] if row['profile'] == U5_ID]
+        old_rows = u5['spectral']
+        report['u5_preserved'] = len(controls) == len(old_rows) and all(
+            original_row_preserved(row, old) for row, old in zip(controls, old_rows))
+        identity = [row for row in report['spectral'] if row['profile'] == U6_IDS[0]]
+        report['u6_zero_bandwidth_identity'] = len(identity) == len(controls) and all(
+            row['output_sha256'] == old['output_sha256']
+            and {key: {k: v for k, v in channel.items() if k != 'conditioning'}
+                 for key, channel in row['stats'].items()} == old['stats']
+            for row, old in zip(identity, controls))
+    if policy_path == U7_POLICY:
+        u6 = json.loads(U6_REFERENCE.read_text())
+        controls = [row for row in report['spectral'] if row['profile'] in U6_IDS]
+        old_rows = u6['spectral']
+        report['u6_preserved'] = len(controls) == len(old_rows) and all(
+            original_row_preserved(row, old) and row['cutoff_metrics'] == old['cutoff_metrics']
+            and (row['ratio'] != 2 or all(
+                row['actual_model_trace'][key] == old['actual_model_trace'][key]
+                for key in ['models_sha256', 'actual_f2_models', 'dense_gain_diagnostics']))
+            for row, old in zip(controls, old_rows))
     report['analytic_map_audit'] = historical['analytic_map_audit']
     report['functional_passed'] = (
         all(row['returncode'] == 0 and row['result']['passed'] for key in
@@ -445,7 +623,7 @@ def run(freeze_path, output):
                 for row in report['spectral'] for channel in row['stats'].values())
         and report['sources_unchanged'] and report['u1_preserved']
         and report.get('u2_preserved', True) and report.get('u3_preserved', True)
-        and report.get('u4_preserved', True))
+        and report.get('u4_preserved', True) and report.get('u5_preserved', True))
     report['profile_quality'] = []
     for profile in policy['profiles']:
         rows = [row for row in report['spectral'] if row['profile'] == profile['id']]
@@ -471,7 +649,7 @@ def run(freeze_path, output):
                     for row in selected for ch in row['stats'].values())
             and report['sources_unchanged'] and report['u1_preserved']
             and report['u2_preserved'] and report['u3_preserved']
-            and report.get('u4_preserved', True))
+            and report.get('u4_preserved', True) and report.get('u5_preserved', True))
         quality = next(row for row in report['profile_quality'] if row['profile'] == candidate)
         report['candidate_qualification'] = {
             'profile': candidate, 'runtime_functional_passed': runtime_passed,
@@ -482,6 +660,49 @@ def run(freeze_path, output):
             'voiced_transform_qualification': quality['voiced_transform_qualification'],
             'aggregate_functional_meaning': 'unchanged; all profiles including failed historical controls',
         }
+    if policy_path in [U6_POLICY, U7_POLICY]:
+        report['u6_candidate_qualifications'] = []
+        for name in U6_IDS:
+            selected = [row for row in report['spectral'] if row['profile'] == name]
+            quality = next(row for row in report['profile_quality'] if row['profile'] == name)
+            runtime = (all(row['returncode'] == 0 and row['result']['passed']
+                           for key in ['lifecycle', 'sample_adapter_safety']
+                           for row in report[key] if row['profile'] == name)
+                       and all(row['passed'] for row in report['held_oracle'] if row['profile'] == name)
+                       and all(row['neutral_float_exact'] for row in selected if row['ratio'] == 1)
+                       and all(ch['audio_failures'] == ch['replay_failures'] == 0
+                               and ch['conditioning']['failures'] == 0
+                               for row in selected for ch in row['stats'].values())
+                       and all(report.get(key, False) for key in ['u1_preserved', 'u2_preserved',
+                           'u3_preserved', 'u4_preserved', 'u5_preserved', 'sources_unchanged',
+                           'u6_zero_bandwidth_identity']))
+            report['u6_candidate_qualifications'].append({**quality,
+                'runtime_functional_passed': runtime,
+                'qualified_noise_passed': runtime and quality['qualified_noise_literal_gate_passed']
+                                         and quality['qualified_noise_warp_gate_passed'],
+                'level_or_transient_acceptance': 'descriptive only; no new threshold or production claim',
+                'held_oracle_scope': 'original generating polynomial held unchanged; tests shared filters, not the fitter-conditioning update'})
+    if policy_path == U7_POLICY:
+        report['u7_candidate_qualifications'] = []
+        for name in U7_IDS:
+            selected = [row for row in report['spectral'] if row['profile'] == name]
+            quality = next(row for row in report['profile_quality'] if row['profile'] == name)
+            runtime = (all(row['returncode'] == 0 and row['result']['passed']
+                           for key in ['lifecycle', 'sample_adapter_safety']
+                           for row in report[key] if row['profile'] == name)
+                       and all(row['passed'] for row in report['held_oracle'] if row['profile'] == name)
+                       and all(row['neutral_float_exact'] for row in selected if row['ratio'] == 1)
+                       and all(ch['audio_failures'] == ch['replay_failures'] == 0
+                               for row in selected for ch in row['stats'].values())
+                       and all(report.get(key, False) for key in ['u1_preserved', 'u2_preserved',
+                           'u3_preserved', 'u4_preserved', 'u5_preserved', 'u6_preserved',
+                           'sources_unchanged', 'u6_zero_bandwidth_identity']))
+            report['u7_candidate_qualifications'].append({**quality,
+                'runtime_functional_passed': runtime,
+                'qualified_noise_passed': runtime and quality['qualified_noise_literal_gate_passed']
+                                         and quality['qualified_noise_warp_gate_passed'],
+                'level_or_transient_acceptance': 'descriptive only; no new threshold or production claim',
+                'held_oracle_scope': 'original generating polynomial held unchanged; shared-filter oracle does not qualify lower-order identification'})
     report['promotion'] = policy['promotion']
     report['status'] = 'complete'
     save()

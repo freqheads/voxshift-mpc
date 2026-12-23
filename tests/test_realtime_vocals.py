@@ -17,8 +17,10 @@ from realtime_vocals import (CLIP_IDS, DEFAULTS, PARAMETERS, clip_records, host_
                              load_policy, meter_summary, POLICY, require_ready,
                              worker_configuration, CONTROL_ORDER, GRID, PARTITIONS,
                              ROLLING100_POLICY, capture, policy_cohort, prepare,
-                             validate_frozen)
-from candidate_host import control_actions
+                             validate_frozen, ROLLING100_V3_POLICY, ADDITIONAL_FAILURE_COUNTERS,
+                             complete_settings, profile_hash)
+from candidate_host import control_actions, observer_from_configuration
+from realtime_native import observe
 
 
 class NaturalSignalBoundaries(unittest.TestCase):
@@ -142,14 +144,18 @@ class VocalPartitionReadiness(unittest.TestCase):
                  'source_sha256': {'LowLatencyVoiceEngine.h': 'b'*64}}
         build_path = scratch / 'build.json'
         write_json(build_path, build)
-        policy = load_policy(ROLLING100_POLICY if version == 2 else POLICY)
-        if version == 2:
+        policy = load_policy(ROLLING100_V3_POLICY if version == 3 else
+                             ROLLING100_POLICY if version == 2 else POLICY)
+        if version >= 2:
             policy.update(partition=partition, cohort_ids=PARTITIONS[partition])
+        if version == 3:
+            build['renderer'].update(observer_version=2, setup_settings=policy['setup_settings'])
+            write_json(build_path, build)
         policy_path = scratch / 'policy.json'
         write_json(policy_path, policy)
         args = SimpleNamespace(manifest=manifest_path, build=build_path, policy=policy_path,
                                latency_samples=0, output=scratch / 'freeze',
-                               partition=partition if version == 2 else None)
+                               partition=partition if version >= 2 else None)
         with patch('realtime_vocals.identity', return_value=runtime), \
                 patch('realtime_vocals.read_stereo') as decoder, \
                 patch('realtime_vocals.render_float32') as renderer:
@@ -324,6 +330,160 @@ class VocalPartitionReadiness(unittest.TestCase):
             self.assertEqual(report['prior_baseline_exposure_ids'], CLIP_IDS)
             self.assertEqual({case['clip_id'] for case in report['cases']}, set(PARTITIONS['development']))
             self.assertEqual(report['status'], 'complete_signal_checks_pass')
+
+
+class VocalObserverV3(unittest.TestCase):
+    """Additive observer/schema boundaries on synthetic metadata, never vocals."""
+
+    records = staticmethod(VocalPartitionReadiness.records)
+    prepare_fixture = VocalPartitionReadiness.prepare_fixture
+
+    def test_observer_selection_keeps_legacy_callback_and_rejects_invalid_versions(self):
+        self.assertIsNone(observer_from_configuration({}))
+        self.assertIs(observer_from_configuration({'realtime_observation': True}), observe)
+        self.assertIs(observer_from_configuration({'realtime_observation': True,
+                                                   'realtime_observer_version': 1}), observe)
+        selected = observer_from_configuration({'realtime_observation': True,
+                                                'realtime_observer_version': 2})
+        self.assertIs(selected.func, observe)
+        self.assertEqual(selected.keywords, {'observer_version': 2})
+        for value in (True, False, 0, 3, 2., '2', None):
+            with self.subTest(version=value), self.assertRaises(ValueError):
+                observer_from_configuration({'realtime_observation': True,
+                                             'realtime_observer_version': value})
+            with self.subTest(worker=value), self.assertRaises(ValueError):
+                worker_configuration('/unused', 48000, DEFAULTS, value)
+        with self.assertRaises(ValueError):
+            observer_from_configuration({'realtime_observer_version': 2})
+        for invalid in (None, [], 'config'):
+            with self.subTest(config=invalid), self.assertRaises(ValueError):
+                observer_from_configuration(invalid)
+        config = worker_configuration('/unused', 48000, DEFAULTS)
+        self.assertNotIn('realtime_observer_version', config)
+        self.assertEqual(worker_configuration('/unused', 48000, DEFAULTS, 2),
+                         {**config, 'realtime_observer_version': 2})
+
+    def test_v3_policy_rejects_missing_invalid_or_partial_setup_and_counter_coverage(self):
+        policy = load_policy(ROLLING100_V3_POLICY, 'development')
+        self.assertEqual(complete_settings(policy['setup_settings']), policy['setup_settings'])
+        self.assertEqual(policy['cohort_ids'], PARTITIONS['development'])
+        self.assertEqual(policy['native_observer_version'], 2)
+        with audio_workspace() as scratch:
+            for change in ({'native_observer_version': True}, {'native_observer_version': 1},
+                           {'setup_settings': {}}, {'setup_settings': {**policy['setup_settings'],
+                            'envelopeProfile': 'nonexistent'}}, {'additional_failure_counters_zero': []}):
+                write_json(scratch/'bad.json', {**policy, **change})
+                with self.subTest(change=change), self.assertRaises(ValueError):
+                    load_policy(scratch/'bad.json')
+
+    def test_v3_prepare_requires_real_observer_build_setup_before_audio_and_ready_profile_binding(self):
+        with audio_workspace() as scratch:
+            runtime, path, freeze = self.prepare_fixture(scratch, version=3)
+            self.assertEqual(freeze['schema'], 'voxshift-realtime-natural-freeze-v3')
+            self.assertEqual(freeze['profile_sha256'], profile_hash(freeze['setup_settings']))
+            self.assertEqual((freeze['expected_clips'], freeze['expected_cases']), (8, 72))
+            with patch('realtime_vocals.identity', return_value=runtime):
+                validate_frozen(freeze)
+                for key, value in (('native_observer_version', 1), ('profile_sha256', 'e'*64),
+                                   ('setup_settings', {})):
+                    with self.subTest(key=key), self.assertRaises(ValueError):
+                        validate_frozen({**freeze, key: value})
+            ready = {'ready': True, 'engine_source_sha256': freeze['engine_source_sha256'],
+                     'freeze_sha256': sha256(path), 'partition': 'development',
+                     'cohort_ids': PARTITIONS['development'], 'native_observer_version': 2,
+                     'profile_sha256': freeze['profile_sha256']}
+            ready_path = scratch/'ready.json';write_json(ready_path, ready)
+            self.assertEqual(require_ready(ready_path, freeze, sha256(path)), ready)
+            for change in ({'native_observer_version': True}, {'native_observer_version': 1},
+                           {'profile_sha256': 'a'*64}, {'partition': 'reserved'}):
+                write_json(ready_path, {**ready, **change})
+                with self.subTest(change=change), self.assertRaises(ValueError):
+                    require_ready(ready_path, freeze, sha256(path))
+
+    def test_v3_host_checks_nested_payload_copied_settings_and_nonfailure_conflicts(self):
+        settings = load_policy(ROLLING100_V3_POLICY)['setup_settings']
+        scalar = {'latencySamples': 0, 'samples': 1000, 'modelFailures': 0,
+                  'filterFailures': 0, 'futureReadAttempts': 0, 'staleReadAttempts': 0,
+                  'sourcePhaseEnabled': False, 'pitchConflictOverrides': 7,
+                  'pitchCrossingYinConflict': True,
+                  **dict.fromkeys(ADDITIONAL_FAILURE_COUNTERS, 0)}
+        observed = {'readback': {name: {'normalized': (DEFAULTS[name]-lo)/(hi-lo)}
+                                for name, lo, hi in PARAMETERS},
+                    'sample_rate': 48000, 'block_size': 128, 'frames': 1000,
+                    'reported_latency_samples': 0, 'host_latency_compensation': False,
+                    'normalization': 'none', 'native_observation': {
+                        'schema': 'voxshift-realtime-observer-v2', 'observation': scalar,
+                        'settings': settings, 'sourcePhaseC1': {}}}
+        meters = {side: {'finite_in_unit_range': True, 'nonzero_events': 1} for side in ('left', 'right')}
+        self.assertTrue(all(host_checks(observed, DEFAULTS, 48000, 1000, 0, meters, 2, settings).values()))
+        altered = deepcopy(observed)
+        altered['native_observation']['settings']['preferStableYinOnCrossingConflict'] = False
+        self.assertFalse(host_checks(altered, DEFAULTS, 48000, 1000, 0, meters, 2, settings)['runtime_setup_readback'])
+        for invalid in (1, False, None):
+            altered = deepcopy(observed)
+            altered['native_observation']['observation']['analysisReferenceInvalidFrames'] = invalid
+            self.assertFalse(host_checks(altered, DEFAULTS, 48000, 1000, 0, meters, 2, settings)['new_native_failure_counters_zero'])
+
+    def test_v3_prepare_rejects_wrong_observer_or_build_setup_before_creating_destination(self):
+        with audio_workspace() as scratch:
+            runtime, _, freeze = self.prepare_fixture(scratch, version=3)
+            for i, change in enumerate(({'observer_version': 1}, {'setup_settings': {}},
+                    {'setup_settings': {**freeze['setup_settings'], 'preferStableYinOnCrossingConflict': False}})):
+                build = deepcopy(freeze['build']);build['renderer'].update(change)
+                write_json(freeze['build_path'], build)
+                destination = scratch/('bad-freeze-' + str(i))
+                with patch('realtime_vocals.identity', return_value=runtime), \
+                        patch('realtime_vocals.read_stereo') as decoder, \
+                        patch('realtime_vocals.render_float32') as renderer:
+                    with self.assertRaises(ValueError):
+                        prepare(SimpleNamespace(manifest=Path(freeze['manifest_path']),
+                            build=Path(freeze['build_path']), policy=Path(freeze['policy_path']),
+                            partition='development', latency_samples=0, output=destination))
+                    decoder.assert_not_called();renderer.assert_not_called()
+                self.assertFalse(destination.exists())
+
+    def test_v3_capture_double_keeps_complete_payload_and_excludes_reserved(self):
+        with audio_workspace() as scratch:
+            runtime, path, freeze = self.prepare_fixture(scratch, version=3)
+            ready_path = scratch/'ready.json'
+            write_json(ready_path, {'ready': True, 'engine_source_sha256': freeze['engine_source_sha256'],
+                'freeze_sha256': sha256(path), 'partition': freeze['partition'],
+                'cohort_ids': freeze['cohort_ids'], 'native_observer_version': 2,
+                'profile_sha256': freeze['profile_sha256']})
+            decoded = []
+            def decode(source, sample_rate):
+                decoded.append(Path(source).stem)
+                self.assertNotIn(Path(source).stem, PARTITIONS['reserved'])
+                return np.zeros((2, 2), np.float32)
+            def render_case(command, audio):
+                config = json.loads(Path(command[2]).read_text())
+                self.assertEqual(config['realtime_observer_version'], 2)
+                controls = config['controls']
+                write_json(Path(command[3]), {'readback': {name: {'normalized': (controls[name]-lo)/(hi-lo)}
+                    for name, lo, hi in PARAMETERS}, 'sample_rate': config['rate'], 'block_size': 128,
+                    'frames': len(audio), 'reported_latency_samples': 0, 'host_latency_compensation': False,
+                    'normalization': 'none', 'plugin_sha256': freeze['build']['library_sha256'],
+                    'meter_trace': [{'frame': 0, 'parameter': i, 'value': .5} for i in (8, 9)],
+                    'native_observation': {'schema': 'voxshift-realtime-observer-v2',
+                        'settings': freeze['setup_settings'], 'sourcePhaseC1': {},
+                        'observation': {'latencySamples': 0, 'samples': len(audio), 'modelFailures': 0,
+                            'filterFailures': 0, 'futureReadAttempts': 0, 'staleReadAttempts': 0,
+                            'sourcePhaseEnabled': False, 'pitchConflictOverrides': 3,
+                            **dict.fromkeys(ADDITIONAL_FAILURE_COUNTERS, 0)}}})
+                return audio.copy()
+            with patch('realtime_vocals.identity', return_value=runtime), \
+                    patch('realtime_vocals.read_stereo', side_effect=decode), \
+                    patch('realtime_vocals.render_float32', side_effect=render_case), \
+                    patch('builtins.print'):
+                capture(SimpleNamespace(freeze=path, ready_flag=ready_path,
+                                        output=scratch/'run', retain_audio=False))
+            report = json.loads((scratch/'run/summary.json').read_text())
+            self.assertEqual(decoded, PARTITIONS['development'])
+            self.assertEqual(report['completed_cases'], 72)
+            self.assertEqual(report['status'], 'complete_signal_checks_pass')
+            self.assertEqual(report['schema'], 'voxshift-realtime-natural-report-v3')
+            self.assertEqual(report['cases'][0]['native_observation']['observation']['pitchConflictOverrides'], 3)
+            self.assertEqual(report['cases'][0]['native_observation']['settings'], freeze['setup_settings'])
 
 
 if __name__ == '__main__':

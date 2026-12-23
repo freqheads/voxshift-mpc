@@ -9,6 +9,12 @@
 #ifndef VOXSHIFT_INNOVATION_RAW_ACTIVITY_GATE
 #define VOXSHIFT_INNOVATION_RAW_ACTIVITY_GATE 0
 #endif
+#ifndef VOXSHIFT_INNOVATION_BANDWIDTH_CONDITIONING
+#define VOXSHIFT_INNOVATION_BANDWIDTH_CONDITIONING 0
+#endif
+#if VOXSHIFT_INNOVATION_BANDWIDTH_CONDITIONING
+#include <dsp_lab/runtime_lpc_conditioning.hpp>
+#endif
 #if VOXSHIFT_INNOVATION_BURG_ANALYSIS
 #include <dsp_lab/runtime_burg_lpc.hpp>
 #endif
@@ -30,6 +36,11 @@ struct InnovationFormantSettings {
     std::size_t replaySamples=512,crossfadeSamples=32;
     double relativeDiagonalLoad=1.e-3,reflectionLimit=.98;
     double minimumAnalysisEnergy=1.e-12,maximumFilterMagnitude=64.;
+#if VOXSHIFT_INNOVATION_BANDWIDTH_CONDITIONING
+    // U6: explicit extra pole bandwidth. Zero retains the fitted polynomial.
+    // This changes the transfer; it is neither gain normalization nor a bound.
+    double addedBandwidthHz=0.;
+#endif
 };
 
 // Detached scalar snapshot. Failure/raw-fallback counters are outcomes, never
@@ -52,6 +63,10 @@ struct InnovationFormantObservation {
     // Eligibility only: never gates audible audio or resets a held model.
     double rawWindowEnergy=0;
     std::uint64_t rawQuietModels=0;
+#endif
+#if VOXSHIFT_INNOVATION_BANDWIDTH_CONDITIONING
+    std::uint64_t conditionedModels=0,conditioningFailures=0;
+    double addedBandwidthHz=0.,bandwidthPoleRadiusScale=1.;
 #endif
 #if VOXSHIFT_INNOVATION_BURG_ANALYSIS
     // Fitting diagnostics, including models later rejected during replay.
@@ -104,6 +119,9 @@ class InnovationFormantPolicy {
     int current_=0,previous_=1;
     double rate_=48000,lastRatio_=1;
     bool prepared_=false,blending_=false;
+#if VOXSHIFT_INNOVATION_BANDWIDTH_CONDITIONING
+    double bandwidthPoleRadiusScale_=1.;
+#endif
 
     static Section section(double rate,double hz,bool highpass)noexcept {
         // VoxShift's analysis-only 80 Hz/10 kHz Butterworth policy. Kernel is
@@ -199,6 +217,17 @@ class InnovationFormantPolicy {
             ++observation_.rejectedModels;return;
         }
 #endif
+#if VOXSHIFT_INNOVATION_BANDWIDTH_CONDITIONING
+        // The original Burg/fit diagnostics above deliberately describe the
+        // UNCONDITIONED fit. predictionError also retains that original fit
+        // diagnostic; observedResidualMse measures the actual altered model.
+        if(settings_.addedBandwidthHz>0.){
+            if(!dsp_lab::runtime::expandLpcBandwidth(trial.model,bandwidthPoleRadiusScale_,trial.model)){
+                ++observation_.conditioningFailures;++observation_.rejectedModels;return;
+            }
+            ++observation_.conditionedModels;
+        }
+#endif
         trial.ratio=ratio;trial.lambda=(1.-ratio)/(1.+ratio);
         // Current sample is already in raw_. It is NOT replayed: both banks
         // will process it once below. Replay uses only actual retained PAST.
@@ -246,6 +275,13 @@ class InnovationFormantPolicy {
             ||!std::isfinite(settings.minimumAnalysisEnergy)||settings.minimumAnalysisEnergy<=0.
             ||!std::isfinite(settings.maximumFilterMagnitude)||settings.maximumFilterMagnitude<=0.)
             throw std::invalid_argument("Invalid innovation Formant setup policy");
+#if VOXSHIFT_INNOVATION_BANDWIDTH_CONDITIONING
+        constexpr double BandwidthPi=3.1415926535897932384626433832795;
+        if(!std::isfinite(settings.addedBandwidthHz)||settings.addedBandwidthHz<0.
+            ||!(std::exp(-BandwidthPi*settings.addedBandwidthHz/sampleRate)>0.))
+            throw std::invalid_argument("Invalid innovation Formant extra bandwidth");
+        const double radiusScale=std::exp(-BandwidthPi*settings.addedBandwidthHz/sampleRate);
+#endif
         dsp_lab::runtime::DelayLine<double> raw(0.),analysis(0.);
         raw.prepare(std::max(settings.windowSamples,settings.replaySamples)+3);
         analysis.prepare(settings.windowSamples+3);
@@ -254,6 +290,9 @@ class InnovationFormantPolicy {
         constexpr double Pi=3.1415926535897932384626433832795;
         for(std::size_t i=0;i<settings_.windowSamples;++i)
             window_[i]=.5-.5*std::cos(2.*Pi*double(i)/double(settings_.windowSamples-1));
+#if VOXSHIFT_INNOVATION_BANDWIDTH_CONDITIONING
+        bandwidthPoleRadiusScale_=radiusScale;
+#endif
         prepared_=true;reset();
     }
     void reset()noexcept {
@@ -264,6 +303,10 @@ class InnovationFormantPolicy {
         observation_.crossfadeSamples=settings_.crossfadeSamples;
         observation_.analysisLowHz=prepared_?80.:0.;
         observation_.analysisHighHz=prepared_?std::min(10000.,rate_*.475):0.;
+#if VOXSHIFT_INNOVATION_BANDWIDTH_CONDITIONING
+        observation_.addedBandwidthHz=settings_.addedBandwidthHz;
+        observation_.bandwidthPoleRadiusScale=bandwidthPoleRadiusScale_;
+#endif
     }
     int latencySamples()const noexcept {return 0;}
     InnovationFormantSettings settings()const noexcept {return settings_;}

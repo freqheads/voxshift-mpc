@@ -22,7 +22,7 @@ from parameter100_native import replace_once
 from pitch_guard_vocals import build
 
 ROOT = Path(__file__).resolve().parents[1]
-CURRENT_RUNTIME_PIN = 'efad9cf9ab572b5a75f5a61f5e653a7e1c720c61'
+CURRENT_RUNTIME_PIN = 'c9708385e89e8054c9dfe0c6010d3214826f5036'
 # This adapter owns the plugin's setup policy. No user-supplied C++ identifiers
 # or expressions enter generated source. Bounds mirror RealtimeSettings::prepare.
 NUMERIC_SETTINGS = {
@@ -33,8 +33,9 @@ NUMERIC_SETTINGS = {
 }
 BOOLEAN_SETTINGS = ('initializePitchFromFirstEstimate', 'invalidateModelOnUnvoiced',
                     'stabilizeTargetPhase', 'scaleSourcePhaseResiduals',
-                    'adaptivePitchAnalysis', 'allowProvisionalPitch')
-ENVELOPE_PROFILES = ('r4SignificantLines', 'vocal180Hz2F0', 'vocal300Hz3F0')
+                    'adaptivePitchAnalysis', 'allowProvisionalPitch',
+                    'preferStableYinOnCrossingConflict')
+ENVELOPE_PROFILES = ('r4SignificantLines', 'vocal180Hz2F0', 'vocal300Hz3F0', 'sourceLineNaturalCubic')
 ANALYSIS_REFERENCES = ('legacyMid', 'stableEnergyChannel')
 CYCLE_TRANSFORM_MODES = ('fixed2048', 'adaptiveSourceOversampled')
 # JSON accepts values only; namespaces and field names stay under source control.
@@ -156,30 +157,139 @@ voxshift_realtime_observer(AEffect* effect,char* destination,std::size_t bytes){
 '''
 
 
-def observe(library, effect):
+def validate_observer_version(observer_version):
+    """Accept only the integer research ABI versions 1 and 2, not booleans."""
+    if type(observer_version) is not int or observer_version not in (1, 2):
+        raise ValueError('Realtime observer version must be integer 1 or 2')
+    return observer_version
+
+
+def observer_export_v2():
+    """Export complete current diagnostics/settings only at suspended boundaries.
+
+    The separate v2 symbol leaves the historical v1 format unchanged. The
+    observation is a detached engine snapshot; its counters describe mechanism
+    outcomes and do not certify pitch, phase certainty, audibility or latency.
+    """
+    counts = ('samples modelUpdates modelFailures pitchUpdates voicedSamples '
+              'unmodelledSamples templateUpdates futureReadAttempts staleReadAttempts '
+              'filterFailures tableGeneration targetTableUpdates targetPhaseAlignments '
+              'targetPhaseUnqualified sourcePhaseSeeds sourcePhaseAdvances sourcePhaseReseeds '
+              'sourcePhaseFailures sourcePhaseFallbacks sourcePhaseTargetFailures '
+              'sourcePhaseGapFailures sourcePhaseIncrementFailures sourcePhaseClockFailures '
+              'sourcePhaseMissingFundamental sourcePhaseIncoherent sourcePhaseUnvoicedBreaks '
+              'sourcePhaseCappedSamples sourcePhaseCaptureSample sourcePhaseIntervalSamples '
+              'pitchEvidenceAgeSamples analysisReferenceSwitches analysisReferenceInvalidFrames '
+              'pitchConflictOverrides').split()
+    values = ('sourceHz confidence pitchRatio formantRatio warp analysisAlpha '
+              'templateAgeSamples maximumTemplateAgeSamples coefficientAgeSamples '
+              'analysisWindowEvidenceAgeSamples periodicExcitationL periodicExcitationR '
+              'innovationExcitationL innovationExcitationR analysisModelErrorL analysisModelErrorR '
+              'modelGainL modelGainR sourcePhaseOffset sourcePhaseTargetOffset '
+              'sourcePhaseLogicalKappaCycles sourcePhaseDeltaBetaCycles sourcePhaseIntervalMeanScale '
+              'sourcePhaseCoherence sourceTableAgeSamples targetTableAgeSamples controlTableAgeSamples '
+              'sourceSupportOldestAgeSamples sourceSupportNewestAgeSamples tableBlendWeight '
+              'pitchEvidenceOldestAgeSamples pitchEvidenceNewestAgeSamples pitchYinConfidence '
+              'pitchCrossingConsistency pitchWaveformAgreement').split()
+    flags = ('sourcePhaseEnabled sourcePhaseQualified sourcePhaseRecoveryRequired '
+             'sourcePhaseTargetQualified sourcePhaseClockUncapped pitchProvisional '
+             'pitchIntegerMultipleAmbiguity pitchLowerFundamentalUnexcluded '
+             'pitchProvisionalAvailable pitchConfirmedAvailable pitchCrossingYinConflict '
+             'pitchReady voiced modelValid templateValid '
+             'pitchConfirmedDespiteCrossingConflict').split()
+    integers = ('sourcePhaseContributingChannels latencySamples modelOrder modelWindow '
+                'pitchWindow phaseTableSize sourcePhaseStatus pitchSource analysisReferenceChannel').split()
+    fragments, arguments = [], []
+    for name in counts:
+        fragments.append('"' + name + '":%llu')
+        arguments.append('static_cast<unsigned long long>(value.' + name + ')')
+    for name in values:
+        fragments.append('"' + name + '":%.17g')
+        arguments.append('double(value.' + name + ')')
+    for name in flags:
+        fragments.append('"' + name + '":%s')
+        arguments.append('(value.' + name + '?"true":"false")')
+    for name in integers:
+        fragments.append('"' + name + '":%d')
+        arguments.append('int(value.' + name + ')')
+    observation = '{' + ','.join(fragments) + '}'
+    fragments = []
+    for name in NUMERIC_SETTINGS:
+        fragments.append('"' + name + '":%.17g')
+        arguments.append('double(settings.' + name + ')')
+    for name in BOOLEAN_SETTINGS:
+        fragments.append('"' + name + '":%s')
+        arguments.append('(settings.' + name + '?"true":"false")')
+    for name, (namespace, spellings) in ENUM_SETTINGS.items():
+        fragments.append('"' + name + '":"%s"')
+        # Unknown values are explicit failures of readback, never silently
+        # described as a valid enum. prepare() rejects invalid setup values.
+        expression = '"INVALID"'
+        for spelling in reversed(spellings):
+            expression = ('(settings.' + name + '==vox::' + namespace + '::' + spelling +
+                          '?"' + spelling + '":' + expression + ')')
+        arguments.append(expression)
+    settings_json = '{' + ','.join(fragments) + '}'
+    c1 = '{"coefficient":[[%.17g,%.17g],[%.17g,%.17g]],"peakMagnitude":[%.17g,%.17g]}'
+    for channel in (0, 1):
+        for component in ('real', 'imag'):
+            arguments.append('value.sourcePhaseC1.coefficient[' + str(channel) + '].' + component + '()')
+    for channel in (0, 1):
+        arguments.append('value.sourcePhaseC1.peakMagnitude[' + str(channel) + ']')
+    literal = json.dumps('{"schema":"voxshift-realtime-observer-v2","observation":' +
+                         observation + ',"settings":' + settings_json + ',"sourcePhaseC1":' + c1 + '}')
+    return '''
+// Explicit v2 research query. Call only while the actual instance is suspended.
+// No formatting, allocation, locking or query code enters the audio callback.
+extern "C" __attribute__((visibility("default"))) std::size_t
+voxshift_realtime_observer_v2(AEffect* effect,char* destination,std::size_t bytes){
+    if(!effect||!effect->object)return 0;
+    const auto* processor=static_cast<VoxShift*>(mpc::detail::self(effect));
+    const auto value=processor->realtimeObservation();
+    const auto settings=processor->realtimeSettings();
+    char json[16384];
+    const int length=std::snprintf(json,sizeof(json),''' + literal + ',' + ','.join(arguments) + ''');
+    if(length<0||std::size_t(length)>=sizeof(json))return 0;
+    const auto required=std::size_t(length)+1;
+    if(destination&&bytes>=required)std::memcpy(destination,json,required);
+    return required;
+}
+'''
+
+
+def observe(library, effect, observer_version=1):
     """Copy detached finite diagnostics at candidate_host's suspended boundary.
 
-    This private v1 observer is available only in generated research libraries.
+    These private observers are available only in generated research libraries.
     It does not query a running engine concurrently or expose C++ object layout.
     """
-    query = library.voxshift_realtime_observer
+    observer_version = validate_observer_version(observer_version)
+    query = getattr(library, 'voxshift_realtime_observer' +
+                    ('_v2' if observer_version == 2 else ''))
     query.argtypes = [C.c_void_p, C.c_void_p, C.c_size_t]
     query.restype = C.c_size_t
     needed = int(query(C.cast(effect, C.c_void_p), None, 0))
-    if not 2 <= needed <= 4096:
+    if not 2 <= needed <= (16384 if observer_version == 2 else 4096):
         raise ValueError('Invalid realtime observer response size')
     buffer = C.create_string_buffer(needed)
     if int(query(C.cast(effect, C.c_void_p), buffer, needed)) != needed:
         raise ValueError('Realtime observer changed while suspended')
     value = json.loads(buffer.value)
-    if value.get('schema') != 'voxshift-realtime-observer-v1':
+    if value.get('schema') != 'voxshift-realtime-observer-v' + str(observer_version):
         raise ValueError('Unknown realtime observer schema')
     json.dumps(value, allow_nan=False)
+    if observer_version == 2:
+        settings = validate_settings(value.get('settings'))
+        if (set(settings) != set(NUMERIC_SETTINGS) | set(BOOLEAN_SETTINGS) | set(ENUM_SETTINGS)
+                or not isinstance(value.get('observation'), dict)
+                or not isinstance(value.get('sourcePhaseC1'), dict)):
+            raise ValueError('Incomplete realtime v2 snapshot')
     return value
 
 
-def generate(destination, settings=None):
+def generate(destination, settings=None, observer_version=1):
     """Freeze a fresh SDK project from local source; fail on changed anchors."""
+    observer_version = validate_observer_version(observer_version)
     settings = None if settings is None else validate_settings(settings)
     setup = prepare_sequence(settings)
     source = ROOT / 'plugins/VoxShift'
@@ -194,6 +304,10 @@ def generate(destination, settings=None):
     text = text.replace('vox::Engine', 'vox::RealtimeEngine')
     text = replace_once(text, 'public:\n    enum class LatencyPolicy',
                         'public:\n    auto realtimeObservation()const noexcept{return engine_.observation();}\n    enum class LatencyPolicy')
+    if observer_version == 2:
+        text = replace_once(text, '    auto realtimeObservation()const noexcept{return engine_.observation();}',
+                            '    auto realtimeObservation()const noexcept{return engine_.observation();}\n'
+                            '    auto realtimeSettings()const noexcept{return engine_.settings();}')
     text = replace_once(text, 'i.latencySamples=vox::N;i.tailSamples=vox::N;',
                         'i.latencySamples=0;i.tailSamples=0;')
     text = replace_once(text, 'engine_.prepare(float(sr));',
@@ -203,7 +317,8 @@ def generate(destination, settings=None):
     text = replace_once(text,
                         'if(opcode==effVendorSpecific&&index==latencyPolicyMagic){',
                         'if(false&&opcode==effVendorSpecific&&index==latencyPolicyMagic){')
-    wrapper.write_text(text + observer_export())
+    wrapper.write_text(text + observer_export() +
+                       (observer_export_v2() if observer_version == 2 else ''))
     record = {
         'schema': 'voxshift-realtime-native-project-v1',
         'purpose': 'Experimental actual audio-latency and sound validation; no installed-plugin change.',
@@ -220,6 +335,10 @@ def generate(destination, settings=None):
         'no_audio_fallback_in_adapter': True,
         'observer': 'Suspended-only voxshift_realtime_observer JSON v1; no processing callback instrumentation.',
     }
+    if observer_version == 2:
+        record['observer_version'] = 2
+        record['observer'] = ('Suspended-only voxshift_realtime_observer JSON v1 and '
+                              'voxshift_realtime_observer_v2 JSON v2; no processing callback instrumentation.')
     write_json(destination / 'renderer-provenance.json', record)
     return record
 
@@ -229,6 +348,8 @@ def main():
     parser.add_argument('--output', type=Path, required=True, help='Fresh research output directory')
     parser.add_argument('--settings', type=Path,
                         help='Optional setup-only RealtimeSettings JSON object; omitted fields keep engine defaults')
+    parser.add_argument('--observer-version', type=int, choices=(1, 2), default=1,
+                        help='Suspended research observer ABI; v2 adds full diagnostics and copied setup readback')
     parser.add_argument('--development-runtime', action='store_true',
                         help='Explicitly allow the editable shared prototype; never a final qualification')
     args = parser.parse_args()
@@ -236,7 +357,7 @@ def main():
     folder = args.output.resolve()
     folder.mkdir(parents=True, exist_ok=False)
     project = folder / 'project'
-    generated = generate(project, settings)
+    generated = generate(project, settings, observer_version=args.observer_version)
     if args.settings is not None:
         generated['settings_file'] = str(args.settings.resolve(strict=True))
         generated['settings_file_sha256'] = sha256(args.settings)

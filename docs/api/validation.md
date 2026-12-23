@@ -313,7 +313,7 @@ The current probe repeats two seconds rounded down to whole callbacks. It does
 not create a chronological silent tail. Batch average wall/process-CPU cost,
 worst-case callback deadlines, multi-instance scheduling and whole-app CPU are
 separate quantities. Shared units/order/statistics are documented in the
-[DSP Lab benchmark API](https://github.com/freqheads/dsp-lab/blob/efad9cf9ab572b5a75f5a61f5e653a7e1c720c61/docs/api/benchmark.md).
+[DSP Lab benchmark API](https://github.com/freqheads/dsp-lab/blob/c9708385e89e8054c9dfe0c6010d3214826f5036/docs/api/benchmark.md).
 Historical campaign measurements belong to their own archived source versions.
 
 ## UI checks
