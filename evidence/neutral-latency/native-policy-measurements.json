@@ -1,0 +1,3947 @@
+{
+  "status": "passed",
+  "objective": "Actual raw native timing, direct-path fidelity and unchanged fixed processing",
+  "plugin_sha256": "3c04a5d1acf221299c057a9ba1515eec1c49e8585d15f8923aac8e47513ce828",
+  "baseline_sha256": "c617862efd9eb410787122108e61af8d122bca1bae5ad58040b1247880a6c7a5",
+  "dsp_lab": {
+    "package": "freqheads-dsp-lab",
+    "version": "1.2.0.dev1",
+    "source_commit": "182cac4bebd4c2fe28714a711bcf00e8f22f0a88"
+  },
+  "host_latency_compensation": false,
+  "gain_or_delay_fitting": false,
+  "fixed_byte_preservation_cases": 72,
+  "direct_timing_cases": 36,
+  "cases": [
+    {
+      "profile": "neutral",
+      "rate": 44100,
+      "block": 128,
+      "controls": {
+        "Output": 0,
+        "Pitch": 0,
+        "Formant": 0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "expected_applied_latency_samples": 0,
+      "reported_latency_samples": 0,
+      "applied_latency_samples": 0,
+      "first_nonzero_delay_samples": 0,
+      "peak_delay_samples": 0,
+      "peak_delay_ms": 0.0,
+      "input_sha256": "5dd734b0a067864262e6427ecfb0b54a8c15ee786c6dbc052cf75da2e0fde1a6",
+      "native_output_sha256": "5395d3d9e0aaee244ea1ecad62813c8cd5b3f781b561d77e596ed1ec8a8ce49c",
+      "fixed_output_sha256": "b9c25a44a822cffe2507abc0bf137a64684a17dcbe9b5eff59945cce29f5f41a",
+      "policy_provenance": {
+        "requested": "native",
+        "api_version": 1,
+        "adaptive_capable": true,
+        "selection": "observed_default",
+        "effective": "adaptive",
+        "applied_latency_samples_at_selection": 0,
+        "applied_latency_samples_after_render": 0
+      },
+      "fixed_baseline_output_sha256": "dd790f412058ffe19309f240ea0ffc90a3d9415664a0ff977556cb6d78745df6",
+      "fixed_current_output_sha256": "dd790f412058ffe19309f240ea0ffc90a3d9415664a0ff977556cb6d78745df6",
+      "fixed_bytes_equal_baseline": true,
+      "native_finite": true,
+      "direct_vs_fixed": {
+        "original_frames": 15435,
+        "compared_frames": 13387,
+        "candidate_offset_frames": 2048,
+        "sample_rate": 44100,
+        "reference": {
+          "rms_dbfs": -20.08624116986542,
+          "peak_dbfs": -6.473496825676479,
+          "dc_per_channel": [
+            0.00023573590442538261,
+            -0.00011786795221269131
+          ],
+          "clipped_samples": 0,
+          "silent": false
+        },
+        "candidate": {
+          "rms_dbfs": -20.086241823472125,
+          "peak_dbfs": -6.473496825676479,
+          "dc_per_channel": [
+            0.00023573637008666992,
+            -0.00011786818504333496
+          ],
+          "clipped_samples": 0,
+          "silent": false
+        },
+        "residual_rms_dbfs": -158.31824535344407,
+        "snr_db": 138.23200418357862,
+        "correlation": 1.000000058134105,
+        "level_delta_db": -6.536067047591132e-07,
+        "envelope_rmse": 8.260293782313965e-09,
+        "spectral_magnitude_rmse_db": 5.109404069273066e-07,
+        "normalization": "none",
+        "status": "measurement_only_not_a_compatibility_verdict"
+      }
+    },
+    {
+      "profile": "dry",
+      "rate": 44100,
+      "block": 128,
+      "controls": {
+        "Output": 0,
+        "Pitch": 0,
+        "Formant": 0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 0,
+        "Bypass": 0
+      },
+      "expected_applied_latency_samples": 0,
+      "reported_latency_samples": 0,
+      "applied_latency_samples": 0,
+      "first_nonzero_delay_samples": 0,
+      "peak_delay_samples": 0,
+      "peak_delay_ms": 0.0,
+      "input_sha256": "5dd734b0a067864262e6427ecfb0b54a8c15ee786c6dbc052cf75da2e0fde1a6",
+      "native_output_sha256": "5395d3d9e0aaee244ea1ecad62813c8cd5b3f781b561d77e596ed1ec8a8ce49c",
+      "fixed_output_sha256": "d2cbddb109f7c5e09c8b79c81cd74c87fb9b0e1f94378fbc5499f6d90d348cff",
+      "policy_provenance": {
+        "requested": "native",
+        "api_version": 1,
+        "adaptive_capable": true,
+        "selection": "observed_default",
+        "effective": "adaptive",
+        "applied_latency_samples_at_selection": 0,
+        "applied_latency_samples_after_render": 0
+      },
+      "fixed_baseline_output_sha256": "1001d56fc26e80077258ce942d3b27b31d41a9c1f9ed75f5a18c6a5ab46ba33d",
+      "fixed_current_output_sha256": "1001d56fc26e80077258ce942d3b27b31d41a9c1f9ed75f5a18c6a5ab46ba33d",
+      "fixed_bytes_equal_baseline": true,
+      "native_finite": true,
+      "direct_vs_fixed": {
+        "original_frames": 15435,
+        "compared_frames": 13387,
+        "candidate_offset_frames": 2048,
+        "sample_rate": 44100,
+        "reference": {
+          "rms_dbfs": -20.08624116986542,
+          "peak_dbfs": -6.473496825676479,
+          "dc_per_channel": [
+            0.00023573590442538261,
+            -0.00011786795221269131
+          ],
+          "clipped_samples": 0,
+          "silent": false
+        },
+        "candidate": {
+          "rms_dbfs": -20.08624116986542,
+          "peak_dbfs": -6.473496825676479,
+          "dc_per_channel": [
+            0.00023573590442538261,
+            -0.00011786795221269131
+          ],
+          "clipped_samples": 0,
+          "silent": false
+        },
+        "residual_rms_dbfs": -240.0,
+        "snr_db": 219.91375883013458,
+        "correlation": 1.0,
+        "level_delta_db": 0.0,
+        "envelope_rmse": 0.0,
+        "spectral_magnitude_rmse_db": 0.0,
+        "normalization": "none",
+        "status": "measurement_only_not_a_compatibility_verdict"
+      }
+    },
+    {
+      "profile": "bypass",
+      "rate": 44100,
+      "block": 128,
+      "controls": {
+        "Output": 0,
+        "Pitch": 0,
+        "Formant": 0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 1
+      },
+      "expected_applied_latency_samples": 0,
+      "reported_latency_samples": 0,
+      "applied_latency_samples": 0,
+      "first_nonzero_delay_samples": 0,
+      "peak_delay_samples": 0,
+      "peak_delay_ms": 0.0,
+      "input_sha256": "5dd734b0a067864262e6427ecfb0b54a8c15ee786c6dbc052cf75da2e0fde1a6",
+      "native_output_sha256": "6d8a34cc3b0ec8700f3e7833fd09ec1776d226a5fc483826c2d7a7a5e8dabe55",
+      "fixed_output_sha256": "39f73d5a6deed99f0099cb951a4ca9e3e7916a0e0c43c1041b893361594b261e",
+      "policy_provenance": {
+        "requested": "native",
+        "api_version": 1,
+        "adaptive_capable": true,
+        "selection": "observed_default",
+        "effective": "adaptive",
+        "applied_latency_samples_at_selection": 0,
+        "applied_latency_samples_after_render": 0
+      },
+      "fixed_baseline_output_sha256": "480de68c343b2833cce7349e6596b0e0c6c2050367a03d4bb0982eb3fb94e8a5",
+      "fixed_current_output_sha256": "480de68c343b2833cce7349e6596b0e0c6c2050367a03d4bb0982eb3fb94e8a5",
+      "fixed_bytes_equal_baseline": true,
+      "native_finite": true,
+      "direct_vs_fixed": {
+        "original_frames": 15435,
+        "compared_frames": 13387,
+        "candidate_offset_frames": 2048,
+        "sample_rate": 44100,
+        "reference": {
+          "rms_dbfs": -20.086242477078883,
+          "peak_dbfs": -6.473497916537139,
+          "dc_per_channel": [
+            0.00023573561338707805,
+            -0.00011786780669353902
+          ],
+          "clipped_samples": 0,
+          "silent": false
+        },
+        "candidate": {
+          "rms_dbfs": -20.086242477078883,
+          "peak_dbfs": -6.473497916537139,
+          "dc_per_channel": [
+            0.00023573561338707805,
+            -0.00011786780669353902
+          ],
+          "clipped_samples": 0,
+          "silent": false
+        },
+        "residual_rms_dbfs": -240.0,
+        "snr_db": 219.91375752292112,
+        "correlation": 1.0,
+        "level_delta_db": 0.0,
+        "envelope_rmse": 0.0,
+        "spectral_magnitude_rmse_db": 0.0,
+        "normalization": "none",
+        "status": "measurement_only_not_a_compatibility_verdict"
+      }
+    },
+    {
+      "profile": "drive",
+      "rate": 44100,
+      "block": 128,
+      "controls": {
+        "Output": 0,
+        "Pitch": 0,
+        "Formant": 0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 50,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "expected_applied_latency_samples": 0,
+      "reported_latency_samples": 0,
+      "applied_latency_samples": 0,
+      "first_nonzero_delay_samples": 0,
+      "peak_delay_samples": 0,
+      "peak_delay_ms": 0.0,
+      "input_sha256": "5dd734b0a067864262e6427ecfb0b54a8c15ee786c6dbc052cf75da2e0fde1a6",
+      "native_output_sha256": "91b507b5d6349dc6b9885cfc162e8709c2297273234447da715b71de668a4e3d",
+      "fixed_output_sha256": "5bcab17be253d3b978ce6027646f1b9ab7131ba1f3980c174839f9bd7489dba1",
+      "policy_provenance": {
+        "requested": "native",
+        "api_version": 1,
+        "adaptive_capable": true,
+        "selection": "observed_default",
+        "effective": "adaptive",
+        "applied_latency_samples_at_selection": 0,
+        "applied_latency_samples_after_render": 0
+      },
+      "fixed_baseline_output_sha256": "2d8a13175665e72f812d5e73b0697667c389f753b0e5f6e9f17b5cfc8c506e2e",
+      "fixed_current_output_sha256": "2d8a13175665e72f812d5e73b0697667c389f753b0e5f6e9f17b5cfc8c506e2e",
+      "fixed_bytes_equal_baseline": true,
+      "native_finite": true,
+      "direct_vs_fixed": {
+        "original_frames": 15435,
+        "compared_frames": 13387,
+        "candidate_offset_frames": 2048,
+        "sample_rate": 44100,
+        "reference": {
+          "rms_dbfs": -17.701988812597563,
+          "peak_dbfs": -6.638135373597579,
+          "dc_per_channel": [
+            8.090395567705855e-05,
+            -0.00039571194793097675
+          ],
+          "clipped_samples": 0,
+          "silent": false
+        },
+        "candidate": {
+          "rms_dbfs": -17.701988812597563,
+          "peak_dbfs": -6.63813704119986,
+          "dc_per_channel": [
+            8.091698691714555e-05,
+            -0.0003956942236982286
+          ],
+          "clipped_samples": 0,
+          "silent": false
+        },
+        "residual_rms_dbfs": -142.0055664989963,
+        "snr_db": 124.30357768639874,
+        "correlation": 1.0000000335742032,
+        "level_delta_db": 0.0,
+        "envelope_rmse": 1.1461954052549572e-08,
+        "spectral_magnitude_rmse_db": 2.7729308314672953e-06,
+        "normalization": "none",
+        "status": "measurement_only_not_a_compatibility_verdict"
+      }
+    },
+    {
+      "profile": "gain_mix_drive",
+      "rate": 44100,
+      "block": 128,
+      "controls": {
+        "Output": -6,
+        "Pitch": 0,
+        "Formant": 0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 25,
+        "Mix": 60,
+        "Bypass": 0
+      },
+      "expected_applied_latency_samples": 0,
+      "reported_latency_samples": 0,
+      "applied_latency_samples": 0,
+      "first_nonzero_delay_samples": 0,
+      "peak_delay_samples": 0,
+      "peak_delay_ms": 0.0,
+      "input_sha256": "5dd734b0a067864262e6427ecfb0b54a8c15ee786c6dbc052cf75da2e0fde1a6",
+      "native_output_sha256": "05161cbf9747458214b4f85878fe0c807336d5758bbd9de1c26618492960bf93",
+      "fixed_output_sha256": "f35a6de950923b0d1a33900151fcc204cedf3110a989deb0233265752c3a8856",
+      "policy_provenance": {
+        "requested": "native",
+        "api_version": 1,
+        "adaptive_capable": true,
+        "selection": "observed_default",
+        "effective": "adaptive",
+        "applied_latency_samples_at_selection": 0,
+        "applied_latency_samples_after_render": 0
+      },
+      "fixed_baseline_output_sha256": "76baffe7a76c43c3fc535486cdcd2fb60220f0aa28ef72adef7c52e37a2de301",
+      "fixed_current_output_sha256": "76baffe7a76c43c3fc535486cdcd2fb60220f0aa28ef72adef7c52e37a2de301",
+      "fixed_bytes_equal_baseline": true,
+      "native_finite": true,
+      "direct_vs_fixed": {
+        "original_frames": 15435,
+        "compared_frames": 13387,
+        "candidate_offset_frames": 2048,
+        "sample_rate": 44100,
+        "reference": {
+          "rms_dbfs": -25.69305260069774,
+          "peak_dbfs": -12.441846540856412,
+          "dc_per_channel": [
+            0.00011956274829572067,
+            -7.463555812137201e-05
+          ],
+          "clipped_samples": 0,
+          "silent": false
+        },
+        "candidate": {
+          "rms_dbfs": -25.69305260069774,
+          "peak_dbfs": -12.441845998697334,
+          "dc_per_channel": [
+            0.0001195625081891194,
+            -7.464215741492808e-05
+          ],
+          "clipped_samples": 0,
+          "silent": false
+        },
+        "residual_rms_dbfs": -157.74473123913225,
+        "snr_db": 132.0516786384345,
+        "correlation": 0.9999999471491386,
+        "level_delta_db": 0.0,
+        "envelope_rmse": 4.220169103064109e-09,
+        "spectral_magnitude_rmse_db": 8.045210872853397e-07,
+        "normalization": "none",
+        "status": "measurement_only_not_a_compatibility_verdict"
+      }
+    },
+    {
+      "profile": "linked_zero",
+      "rate": 44100,
+      "block": 128,
+      "controls": {
+        "Output": 0,
+        "Pitch": 0,
+        "Formant": 0,
+        "Link": 1,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "expected_applied_latency_samples": 0,
+      "reported_latency_samples": 0,
+      "applied_latency_samples": 0,
+      "first_nonzero_delay_samples": 0,
+      "peak_delay_samples": 0,
+      "peak_delay_ms": 0.0,
+      "input_sha256": "5dd734b0a067864262e6427ecfb0b54a8c15ee786c6dbc052cf75da2e0fde1a6",
+      "native_output_sha256": "5395d3d9e0aaee244ea1ecad62813c8cd5b3f781b561d77e596ed1ec8a8ce49c",
+      "fixed_output_sha256": "b9c25a44a822cffe2507abc0bf137a64684a17dcbe9b5eff59945cce29f5f41a",
+      "policy_provenance": {
+        "requested": "native",
+        "api_version": 1,
+        "adaptive_capable": true,
+        "selection": "observed_default",
+        "effective": "adaptive",
+        "applied_latency_samples_at_selection": 0,
+        "applied_latency_samples_after_render": 0
+      },
+      "fixed_baseline_output_sha256": "dd790f412058ffe19309f240ea0ffc90a3d9415664a0ff977556cb6d78745df6",
+      "fixed_current_output_sha256": "dd790f412058ffe19309f240ea0ffc90a3d9415664a0ff977556cb6d78745df6",
+      "fixed_bytes_equal_baseline": true,
+      "native_finite": true,
+      "direct_vs_fixed": {
+        "original_frames": 15435,
+        "compared_frames": 13387,
+        "candidate_offset_frames": 2048,
+        "sample_rate": 44100,
+        "reference": {
+          "rms_dbfs": -20.08624116986542,
+          "peak_dbfs": -6.473496825676479,
+          "dc_per_channel": [
+            0.00023573590442538261,
+            -0.00011786795221269131
+          ],
+          "clipped_samples": 0,
+          "silent": false
+        },
+        "candidate": {
+          "rms_dbfs": -20.086241823472125,
+          "peak_dbfs": -6.473496825676479,
+          "dc_per_channel": [
+            0.00023573637008666992,
+            -0.00011786818504333496
+          ],
+          "clipped_samples": 0,
+          "silent": false
+        },
+        "residual_rms_dbfs": -158.31824535344407,
+        "snr_db": 138.23200418357862,
+        "correlation": 1.000000058134105,
+        "level_delta_db": -6.536067047591132e-07,
+        "envelope_rmse": 8.260293782313965e-09,
+        "spectral_magnitude_rmse_db": 5.109404069273066e-07,
+        "normalization": "none",
+        "status": "measurement_only_not_a_compatibility_verdict"
+      }
+    },
+    {
+      "profile": "pitch_up",
+      "rate": 44100,
+      "block": 128,
+      "controls": {
+        "Output": 0,
+        "Pitch": 12,
+        "Formant": 0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "expected_applied_latency_samples": 2048,
+      "reported_latency_samples": 2048,
+      "applied_latency_samples": 2048,
+      "first_nonzero_delay_samples": 158,
+      "peak_delay_samples": 1407,
+      "peak_delay_ms": 31.904761904761905,
+      "input_sha256": "5dd734b0a067864262e6427ecfb0b54a8c15ee786c6dbc052cf75da2e0fde1a6",
+      "native_output_sha256": "2662d0cf6b36c4f7b69b94d383c31aec21beb30a8414d6778ab1a2180253e3a5",
+      "fixed_output_sha256": "2662d0cf6b36c4f7b69b94d383c31aec21beb30a8414d6778ab1a2180253e3a5",
+      "policy_provenance": {
+        "requested": "native",
+        "api_version": 1,
+        "adaptive_capable": true,
+        "selection": "observed_default",
+        "effective": "adaptive",
+        "applied_latency_samples_at_selection": 0,
+        "applied_latency_samples_after_render": 2048
+      },
+      "fixed_baseline_output_sha256": "3c4ef022aef9a81d7b5ec769adf6d9c4a127f59adb4052badc99bd6eed17188e",
+      "fixed_current_output_sha256": "3c4ef022aef9a81d7b5ec769adf6d9c4a127f59adb4052badc99bd6eed17188e",
+      "fixed_bytes_equal_baseline": true,
+      "native_finite": true,
+      "adaptive_studio_bytes_equal_fixed": true
+    },
+    {
+      "profile": "pitch_down",
+      "rate": 44100,
+      "block": 128,
+      "controls": {
+        "Output": 0,
+        "Pitch": -12,
+        "Formant": 0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "expected_applied_latency_samples": 2048,
+      "reported_latency_samples": 2048,
+      "applied_latency_samples": 2048,
+      "first_nonzero_delay_samples": 84,
+      "peak_delay_samples": 1833,
+      "peak_delay_ms": 41.564625850340136,
+      "input_sha256": "5dd734b0a067864262e6427ecfb0b54a8c15ee786c6dbc052cf75da2e0fde1a6",
+      "native_output_sha256": "7cd44fc40ae4944918727f57d774c51971be17b2a619fc55a724b48fdf88fb3a",
+      "fixed_output_sha256": "7cd44fc40ae4944918727f57d774c51971be17b2a619fc55a724b48fdf88fb3a",
+      "policy_provenance": {
+        "requested": "native",
+        "api_version": 1,
+        "adaptive_capable": true,
+        "selection": "observed_default",
+        "effective": "adaptive",
+        "applied_latency_samples_at_selection": 0,
+        "applied_latency_samples_after_render": 2048
+      },
+      "fixed_baseline_output_sha256": "dadb337bb05324f44a7bfa00e1383053f92c96d04444dcd8b13bdcdcd89d0121",
+      "fixed_current_output_sha256": "dadb337bb05324f44a7bfa00e1383053f92c96d04444dcd8b13bdcdcd89d0121",
+      "fixed_bytes_equal_baseline": true,
+      "native_finite": true,
+      "adaptive_studio_bytes_equal_fixed": true
+    },
+    {
+      "profile": "formant_up",
+      "rate": 44100,
+      "block": 128,
+      "controls": {
+        "Output": 0,
+        "Pitch": 0,
+        "Formant": 12,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "expected_applied_latency_samples": 2048,
+      "reported_latency_samples": 2048,
+      "applied_latency_samples": 2048,
+      "first_nonzero_delay_samples": 304,
+      "peak_delay_samples": 2048,
+      "peak_delay_ms": 46.439909297052154,
+      "input_sha256": "5dd734b0a067864262e6427ecfb0b54a8c15ee786c6dbc052cf75da2e0fde1a6",
+      "native_output_sha256": "79f9368cd84d896adaf0c6be665aab59450af1e1b50fea12fef170f6baeb9298",
+      "fixed_output_sha256": "79f9368cd84d896adaf0c6be665aab59450af1e1b50fea12fef170f6baeb9298",
+      "policy_provenance": {
+        "requested": "native",
+        "api_version": 1,
+        "adaptive_capable": true,
+        "selection": "observed_default",
+        "effective": "adaptive",
+        "applied_latency_samples_at_selection": 0,
+        "applied_latency_samples_after_render": 2048
+      },
+      "fixed_baseline_output_sha256": "85d283675b468fd8ac4d60d72cf9026dfc33b917803e9ec98f75389cea9afa74",
+      "fixed_current_output_sha256": "85d283675b468fd8ac4d60d72cf9026dfc33b917803e9ec98f75389cea9afa74",
+      "fixed_bytes_equal_baseline": true,
+      "native_finite": true,
+      "adaptive_studio_bytes_equal_fixed": true
+    },
+    {
+      "profile": "formant_down",
+      "rate": 44100,
+      "block": 128,
+      "controls": {
+        "Output": 0,
+        "Pitch": 0,
+        "Formant": -12,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "expected_applied_latency_samples": 2048,
+      "reported_latency_samples": 2048,
+      "applied_latency_samples": 2048,
+      "first_nonzero_delay_samples": 304,
+      "peak_delay_samples": 2048,
+      "peak_delay_ms": 46.439909297052154,
+      "input_sha256": "5dd734b0a067864262e6427ecfb0b54a8c15ee786c6dbc052cf75da2e0fde1a6",
+      "native_output_sha256": "d534e72ca2e6f058b72a92fc894a1d57e3f70f813e53c981cb7bd031af4c990f",
+      "fixed_output_sha256": "d534e72ca2e6f058b72a92fc894a1d57e3f70f813e53c981cb7bd031af4c990f",
+      "policy_provenance": {
+        "requested": "native",
+        "api_version": 1,
+        "adaptive_capable": true,
+        "selection": "observed_default",
+        "effective": "adaptive",
+        "applied_latency_samples_at_selection": 0,
+        "applied_latency_samples_after_render": 2048
+      },
+      "fixed_baseline_output_sha256": "46ca787c79ac19a6d3608054cab8574c63d730e70ac00879e0f68f2eed4d05a7",
+      "fixed_current_output_sha256": "46ca787c79ac19a6d3608054cab8574c63d730e70ac00879e0f68f2eed4d05a7",
+      "fixed_bytes_equal_baseline": true,
+      "native_finite": true,
+      "adaptive_studio_bytes_equal_fixed": true
+    },
+    {
+      "profile": "quantize",
+      "rate": 44100,
+      "block": 128,
+      "controls": {
+        "Output": 0,
+        "Pitch": 0,
+        "Formant": 0,
+        "Link": 0,
+        "Mode": 1,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "expected_applied_latency_samples": 2048,
+      "reported_latency_samples": 2048,
+      "applied_latency_samples": 2048,
+      "first_nonzero_delay_samples": 2048,
+      "peak_delay_samples": 2048,
+      "peak_delay_ms": 46.439909297052154,
+      "input_sha256": "5dd734b0a067864262e6427ecfb0b54a8c15ee786c6dbc052cf75da2e0fde1a6",
+      "native_output_sha256": "b9c25a44a822cffe2507abc0bf137a64684a17dcbe9b5eff59945cce29f5f41a",
+      "fixed_output_sha256": "b9c25a44a822cffe2507abc0bf137a64684a17dcbe9b5eff59945cce29f5f41a",
+      "policy_provenance": {
+        "requested": "native",
+        "api_version": 1,
+        "adaptive_capable": true,
+        "selection": "observed_default",
+        "effective": "adaptive",
+        "applied_latency_samples_at_selection": 0,
+        "applied_latency_samples_after_render": 2048
+      },
+      "fixed_baseline_output_sha256": "dd790f412058ffe19309f240ea0ffc90a3d9415664a0ff977556cb6d78745df6",
+      "fixed_current_output_sha256": "dd790f412058ffe19309f240ea0ffc90a3d9415664a0ff977556cb6d78745df6",
+      "fixed_bytes_equal_baseline": true,
+      "native_finite": true,
+      "adaptive_studio_bytes_equal_fixed": true
+    },
+    {
+      "profile": "robot",
+      "rate": 44100,
+      "block": 128,
+      "controls": {
+        "Output": 0,
+        "Pitch": 0,
+        "Formant": 0,
+        "Link": 0,
+        "Mode": 2,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "expected_applied_latency_samples": 2048,
+      "reported_latency_samples": 2048,
+      "applied_latency_samples": 2048,
+      "first_nonzero_delay_samples": 2048,
+      "peak_delay_samples": 2048,
+      "peak_delay_ms": 46.439909297052154,
+      "input_sha256": "5dd734b0a067864262e6427ecfb0b54a8c15ee786c6dbc052cf75da2e0fde1a6",
+      "native_output_sha256": "b9c25a44a822cffe2507abc0bf137a64684a17dcbe9b5eff59945cce29f5f41a",
+      "fixed_output_sha256": "b9c25a44a822cffe2507abc0bf137a64684a17dcbe9b5eff59945cce29f5f41a",
+      "policy_provenance": {
+        "requested": "native",
+        "api_version": 1,
+        "adaptive_capable": true,
+        "selection": "observed_default",
+        "effective": "adaptive",
+        "applied_latency_samples_at_selection": 0,
+        "applied_latency_samples_after_render": 2048
+      },
+      "fixed_baseline_output_sha256": "dd790f412058ffe19309f240ea0ffc90a3d9415664a0ff977556cb6d78745df6",
+      "fixed_current_output_sha256": "dd790f412058ffe19309f240ea0ffc90a3d9415664a0ff977556cb6d78745df6",
+      "fixed_bytes_equal_baseline": true,
+      "native_finite": true,
+      "adaptive_studio_bytes_equal_fixed": true
+    },
+    {
+      "profile": "neutral",
+      "rate": 44100,
+      "block": 511,
+      "controls": {
+        "Output": 0,
+        "Pitch": 0,
+        "Formant": 0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "expected_applied_latency_samples": 0,
+      "reported_latency_samples": 0,
+      "applied_latency_samples": 0,
+      "first_nonzero_delay_samples": 0,
+      "peak_delay_samples": 0,
+      "peak_delay_ms": 0.0,
+      "input_sha256": "5dd734b0a067864262e6427ecfb0b54a8c15ee786c6dbc052cf75da2e0fde1a6",
+      "native_output_sha256": "5395d3d9e0aaee244ea1ecad62813c8cd5b3f781b561d77e596ed1ec8a8ce49c",
+      "fixed_output_sha256": "b9c25a44a822cffe2507abc0bf137a64684a17dcbe9b5eff59945cce29f5f41a",
+      "policy_provenance": {
+        "requested": "native",
+        "api_version": 1,
+        "adaptive_capable": true,
+        "selection": "observed_default",
+        "effective": "adaptive",
+        "applied_latency_samples_at_selection": 0,
+        "applied_latency_samples_after_render": 0
+      },
+      "fixed_baseline_output_sha256": "dd790f412058ffe19309f240ea0ffc90a3d9415664a0ff977556cb6d78745df6",
+      "fixed_current_output_sha256": "dd790f412058ffe19309f240ea0ffc90a3d9415664a0ff977556cb6d78745df6",
+      "fixed_bytes_equal_baseline": true,
+      "native_finite": true,
+      "direct_vs_fixed": {
+        "original_frames": 15435,
+        "compared_frames": 13387,
+        "candidate_offset_frames": 2048,
+        "sample_rate": 44100,
+        "reference": {
+          "rms_dbfs": -20.08624116986542,
+          "peak_dbfs": -6.473496825676479,
+          "dc_per_channel": [
+            0.00023573590442538261,
+            -0.00011786795221269131
+          ],
+          "clipped_samples": 0,
+          "silent": false
+        },
+        "candidate": {
+          "rms_dbfs": -20.086241823472125,
+          "peak_dbfs": -6.473496825676479,
+          "dc_per_channel": [
+            0.00023573637008666992,
+            -0.00011786818504333496
+          ],
+          "clipped_samples": 0,
+          "silent": false
+        },
+        "residual_rms_dbfs": -158.31824535344407,
+        "snr_db": 138.23200418357862,
+        "correlation": 1.000000058134105,
+        "level_delta_db": -6.536067047591132e-07,
+        "envelope_rmse": 8.260293782313965e-09,
+        "spectral_magnitude_rmse_db": 5.109404069273066e-07,
+        "normalization": "none",
+        "status": "measurement_only_not_a_compatibility_verdict"
+      }
+    },
+    {
+      "profile": "dry",
+      "rate": 44100,
+      "block": 511,
+      "controls": {
+        "Output": 0,
+        "Pitch": 0,
+        "Formant": 0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 0,
+        "Bypass": 0
+      },
+      "expected_applied_latency_samples": 0,
+      "reported_latency_samples": 0,
+      "applied_latency_samples": 0,
+      "first_nonzero_delay_samples": 0,
+      "peak_delay_samples": 0,
+      "peak_delay_ms": 0.0,
+      "input_sha256": "5dd734b0a067864262e6427ecfb0b54a8c15ee786c6dbc052cf75da2e0fde1a6",
+      "native_output_sha256": "5395d3d9e0aaee244ea1ecad62813c8cd5b3f781b561d77e596ed1ec8a8ce49c",
+      "fixed_output_sha256": "d2cbddb109f7c5e09c8b79c81cd74c87fb9b0e1f94378fbc5499f6d90d348cff",
+      "policy_provenance": {
+        "requested": "native",
+        "api_version": 1,
+        "adaptive_capable": true,
+        "selection": "observed_default",
+        "effective": "adaptive",
+        "applied_latency_samples_at_selection": 0,
+        "applied_latency_samples_after_render": 0
+      },
+      "fixed_baseline_output_sha256": "1001d56fc26e80077258ce942d3b27b31d41a9c1f9ed75f5a18c6a5ab46ba33d",
+      "fixed_current_output_sha256": "1001d56fc26e80077258ce942d3b27b31d41a9c1f9ed75f5a18c6a5ab46ba33d",
+      "fixed_bytes_equal_baseline": true,
+      "native_finite": true,
+      "direct_vs_fixed": {
+        "original_frames": 15435,
+        "compared_frames": 13387,
+        "candidate_offset_frames": 2048,
+        "sample_rate": 44100,
+        "reference": {
+          "rms_dbfs": -20.08624116986542,
+          "peak_dbfs": -6.473496825676479,
+          "dc_per_channel": [
+            0.00023573590442538261,
+            -0.00011786795221269131
+          ],
+          "clipped_samples": 0,
+          "silent": false
+        },
+        "candidate": {
+          "rms_dbfs": -20.08624116986542,
+          "peak_dbfs": -6.473496825676479,
+          "dc_per_channel": [
+            0.00023573590442538261,
+            -0.00011786795221269131
+          ],
+          "clipped_samples": 0,
+          "silent": false
+        },
+        "residual_rms_dbfs": -240.0,
+        "snr_db": 219.91375883013458,
+        "correlation": 1.0,
+        "level_delta_db": 0.0,
+        "envelope_rmse": 0.0,
+        "spectral_magnitude_rmse_db": 0.0,
+        "normalization": "none",
+        "status": "measurement_only_not_a_compatibility_verdict"
+      }
+    },
+    {
+      "profile": "bypass",
+      "rate": 44100,
+      "block": 511,
+      "controls": {
+        "Output": 0,
+        "Pitch": 0,
+        "Formant": 0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 1
+      },
+      "expected_applied_latency_samples": 0,
+      "reported_latency_samples": 0,
+      "applied_latency_samples": 0,
+      "first_nonzero_delay_samples": 0,
+      "peak_delay_samples": 0,
+      "peak_delay_ms": 0.0,
+      "input_sha256": "5dd734b0a067864262e6427ecfb0b54a8c15ee786c6dbc052cf75da2e0fde1a6",
+      "native_output_sha256": "6d8a34cc3b0ec8700f3e7833fd09ec1776d226a5fc483826c2d7a7a5e8dabe55",
+      "fixed_output_sha256": "39f73d5a6deed99f0099cb951a4ca9e3e7916a0e0c43c1041b893361594b261e",
+      "policy_provenance": {
+        "requested": "native",
+        "api_version": 1,
+        "adaptive_capable": true,
+        "selection": "observed_default",
+        "effective": "adaptive",
+        "applied_latency_samples_at_selection": 0,
+        "applied_latency_samples_after_render": 0
+      },
+      "fixed_baseline_output_sha256": "480de68c343b2833cce7349e6596b0e0c6c2050367a03d4bb0982eb3fb94e8a5",
+      "fixed_current_output_sha256": "480de68c343b2833cce7349e6596b0e0c6c2050367a03d4bb0982eb3fb94e8a5",
+      "fixed_bytes_equal_baseline": true,
+      "native_finite": true,
+      "direct_vs_fixed": {
+        "original_frames": 15435,
+        "compared_frames": 13387,
+        "candidate_offset_frames": 2048,
+        "sample_rate": 44100,
+        "reference": {
+          "rms_dbfs": -20.086242477078883,
+          "peak_dbfs": -6.473497916537139,
+          "dc_per_channel": [
+            0.00023573561338707805,
+            -0.00011786780669353902
+          ],
+          "clipped_samples": 0,
+          "silent": false
+        },
+        "candidate": {
+          "rms_dbfs": -20.086242477078883,
+          "peak_dbfs": -6.473497916537139,
+          "dc_per_channel": [
+            0.00023573561338707805,
+            -0.00011786780669353902
+          ],
+          "clipped_samples": 0,
+          "silent": false
+        },
+        "residual_rms_dbfs": -240.0,
+        "snr_db": 219.91375752292112,
+        "correlation": 1.0,
+        "level_delta_db": 0.0,
+        "envelope_rmse": 0.0,
+        "spectral_magnitude_rmse_db": 0.0,
+        "normalization": "none",
+        "status": "measurement_only_not_a_compatibility_verdict"
+      }
+    },
+    {
+      "profile": "drive",
+      "rate": 44100,
+      "block": 511,
+      "controls": {
+        "Output": 0,
+        "Pitch": 0,
+        "Formant": 0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 50,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "expected_applied_latency_samples": 0,
+      "reported_latency_samples": 0,
+      "applied_latency_samples": 0,
+      "first_nonzero_delay_samples": 0,
+      "peak_delay_samples": 0,
+      "peak_delay_ms": 0.0,
+      "input_sha256": "5dd734b0a067864262e6427ecfb0b54a8c15ee786c6dbc052cf75da2e0fde1a6",
+      "native_output_sha256": "91b507b5d6349dc6b9885cfc162e8709c2297273234447da715b71de668a4e3d",
+      "fixed_output_sha256": "5bcab17be253d3b978ce6027646f1b9ab7131ba1f3980c174839f9bd7489dba1",
+      "policy_provenance": {
+        "requested": "native",
+        "api_version": 1,
+        "adaptive_capable": true,
+        "selection": "observed_default",
+        "effective": "adaptive",
+        "applied_latency_samples_at_selection": 0,
+        "applied_latency_samples_after_render": 0
+      },
+      "fixed_baseline_output_sha256": "2d8a13175665e72f812d5e73b0697667c389f753b0e5f6e9f17b5cfc8c506e2e",
+      "fixed_current_output_sha256": "2d8a13175665e72f812d5e73b0697667c389f753b0e5f6e9f17b5cfc8c506e2e",
+      "fixed_bytes_equal_baseline": true,
+      "native_finite": true,
+      "direct_vs_fixed": {
+        "original_frames": 15435,
+        "compared_frames": 13387,
+        "candidate_offset_frames": 2048,
+        "sample_rate": 44100,
+        "reference": {
+          "rms_dbfs": -17.701988812597563,
+          "peak_dbfs": -6.638135373597579,
+          "dc_per_channel": [
+            8.090395567705855e-05,
+            -0.00039571194793097675
+          ],
+          "clipped_samples": 0,
+          "silent": false
+        },
+        "candidate": {
+          "rms_dbfs": -17.701988812597563,
+          "peak_dbfs": -6.63813704119986,
+          "dc_per_channel": [
+            8.091698691714555e-05,
+            -0.0003956942236982286
+          ],
+          "clipped_samples": 0,
+          "silent": false
+        },
+        "residual_rms_dbfs": -142.0055664989963,
+        "snr_db": 124.30357768639874,
+        "correlation": 1.0000000335742032,
+        "level_delta_db": 0.0,
+        "envelope_rmse": 1.1461954052549572e-08,
+        "spectral_magnitude_rmse_db": 2.7729308314672953e-06,
+        "normalization": "none",
+        "status": "measurement_only_not_a_compatibility_verdict"
+      }
+    },
+    {
+      "profile": "gain_mix_drive",
+      "rate": 44100,
+      "block": 511,
+      "controls": {
+        "Output": -6,
+        "Pitch": 0,
+        "Formant": 0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 25,
+        "Mix": 60,
+        "Bypass": 0
+      },
+      "expected_applied_latency_samples": 0,
+      "reported_latency_samples": 0,
+      "applied_latency_samples": 0,
+      "first_nonzero_delay_samples": 0,
+      "peak_delay_samples": 0,
+      "peak_delay_ms": 0.0,
+      "input_sha256": "5dd734b0a067864262e6427ecfb0b54a8c15ee786c6dbc052cf75da2e0fde1a6",
+      "native_output_sha256": "05161cbf9747458214b4f85878fe0c807336d5758bbd9de1c26618492960bf93",
+      "fixed_output_sha256": "f35a6de950923b0d1a33900151fcc204cedf3110a989deb0233265752c3a8856",
+      "policy_provenance": {
+        "requested": "native",
+        "api_version": 1,
+        "adaptive_capable": true,
+        "selection": "observed_default",
+        "effective": "adaptive",
+        "applied_latency_samples_at_selection": 0,
+        "applied_latency_samples_after_render": 0
+      },
+      "fixed_baseline_output_sha256": "76baffe7a76c43c3fc535486cdcd2fb60220f0aa28ef72adef7c52e37a2de301",
+      "fixed_current_output_sha256": "76baffe7a76c43c3fc535486cdcd2fb60220f0aa28ef72adef7c52e37a2de301",
+      "fixed_bytes_equal_baseline": true,
+      "native_finite": true,
+      "direct_vs_fixed": {
+        "original_frames": 15435,
+        "compared_frames": 13387,
+        "candidate_offset_frames": 2048,
+        "sample_rate": 44100,
+        "reference": {
+          "rms_dbfs": -25.69305260069774,
+          "peak_dbfs": -12.441846540856412,
+          "dc_per_channel": [
+            0.00011956274829572067,
+            -7.463555812137201e-05
+          ],
+          "clipped_samples": 0,
+          "silent": false
+        },
+        "candidate": {
+          "rms_dbfs": -25.69305260069774,
+          "peak_dbfs": -12.441845998697334,
+          "dc_per_channel": [
+            0.0001195625081891194,
+            -7.464215741492808e-05
+          ],
+          "clipped_samples": 0,
+          "silent": false
+        },
+        "residual_rms_dbfs": -157.74473123913225,
+        "snr_db": 132.0516786384345,
+        "correlation": 0.9999999471491386,
+        "level_delta_db": 0.0,
+        "envelope_rmse": 4.220169103064109e-09,
+        "spectral_magnitude_rmse_db": 8.045210872853397e-07,
+        "normalization": "none",
+        "status": "measurement_only_not_a_compatibility_verdict"
+      }
+    },
+    {
+      "profile": "linked_zero",
+      "rate": 44100,
+      "block": 511,
+      "controls": {
+        "Output": 0,
+        "Pitch": 0,
+        "Formant": 0,
+        "Link": 1,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "expected_applied_latency_samples": 0,
+      "reported_latency_samples": 0,
+      "applied_latency_samples": 0,
+      "first_nonzero_delay_samples": 0,
+      "peak_delay_samples": 0,
+      "peak_delay_ms": 0.0,
+      "input_sha256": "5dd734b0a067864262e6427ecfb0b54a8c15ee786c6dbc052cf75da2e0fde1a6",
+      "native_output_sha256": "5395d3d9e0aaee244ea1ecad62813c8cd5b3f781b561d77e596ed1ec8a8ce49c",
+      "fixed_output_sha256": "b9c25a44a822cffe2507abc0bf137a64684a17dcbe9b5eff59945cce29f5f41a",
+      "policy_provenance": {
+        "requested": "native",
+        "api_version": 1,
+        "adaptive_capable": true,
+        "selection": "observed_default",
+        "effective": "adaptive",
+        "applied_latency_samples_at_selection": 0,
+        "applied_latency_samples_after_render": 0
+      },
+      "fixed_baseline_output_sha256": "dd790f412058ffe19309f240ea0ffc90a3d9415664a0ff977556cb6d78745df6",
+      "fixed_current_output_sha256": "dd790f412058ffe19309f240ea0ffc90a3d9415664a0ff977556cb6d78745df6",
+      "fixed_bytes_equal_baseline": true,
+      "native_finite": true,
+      "direct_vs_fixed": {
+        "original_frames": 15435,
+        "compared_frames": 13387,
+        "candidate_offset_frames": 2048,
+        "sample_rate": 44100,
+        "reference": {
+          "rms_dbfs": -20.08624116986542,
+          "peak_dbfs": -6.473496825676479,
+          "dc_per_channel": [
+            0.00023573590442538261,
+            -0.00011786795221269131
+          ],
+          "clipped_samples": 0,
+          "silent": false
+        },
+        "candidate": {
+          "rms_dbfs": -20.086241823472125,
+          "peak_dbfs": -6.473496825676479,
+          "dc_per_channel": [
+            0.00023573637008666992,
+            -0.00011786818504333496
+          ],
+          "clipped_samples": 0,
+          "silent": false
+        },
+        "residual_rms_dbfs": -158.31824535344407,
+        "snr_db": 138.23200418357862,
+        "correlation": 1.000000058134105,
+        "level_delta_db": -6.536067047591132e-07,
+        "envelope_rmse": 8.260293782313965e-09,
+        "spectral_magnitude_rmse_db": 5.109404069273066e-07,
+        "normalization": "none",
+        "status": "measurement_only_not_a_compatibility_verdict"
+      }
+    },
+    {
+      "profile": "pitch_up",
+      "rate": 44100,
+      "block": 511,
+      "controls": {
+        "Output": 0,
+        "Pitch": 12,
+        "Formant": 0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "expected_applied_latency_samples": 2048,
+      "reported_latency_samples": 2048,
+      "applied_latency_samples": 2048,
+      "first_nonzero_delay_samples": 158,
+      "peak_delay_samples": 1407,
+      "peak_delay_ms": 31.904761904761905,
+      "input_sha256": "5dd734b0a067864262e6427ecfb0b54a8c15ee786c6dbc052cf75da2e0fde1a6",
+      "native_output_sha256": "2662d0cf6b36c4f7b69b94d383c31aec21beb30a8414d6778ab1a2180253e3a5",
+      "fixed_output_sha256": "2662d0cf6b36c4f7b69b94d383c31aec21beb30a8414d6778ab1a2180253e3a5",
+      "policy_provenance": {
+        "requested": "native",
+        "api_version": 1,
+        "adaptive_capable": true,
+        "selection": "observed_default",
+        "effective": "adaptive",
+        "applied_latency_samples_at_selection": 0,
+        "applied_latency_samples_after_render": 2048
+      },
+      "fixed_baseline_output_sha256": "3c4ef022aef9a81d7b5ec769adf6d9c4a127f59adb4052badc99bd6eed17188e",
+      "fixed_current_output_sha256": "3c4ef022aef9a81d7b5ec769adf6d9c4a127f59adb4052badc99bd6eed17188e",
+      "fixed_bytes_equal_baseline": true,
+      "native_finite": true,
+      "adaptive_studio_bytes_equal_fixed": true
+    },
+    {
+      "profile": "pitch_down",
+      "rate": 44100,
+      "block": 511,
+      "controls": {
+        "Output": 0,
+        "Pitch": -12,
+        "Formant": 0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "expected_applied_latency_samples": 2048,
+      "reported_latency_samples": 2048,
+      "applied_latency_samples": 2048,
+      "first_nonzero_delay_samples": 84,
+      "peak_delay_samples": 1833,
+      "peak_delay_ms": 41.564625850340136,
+      "input_sha256": "5dd734b0a067864262e6427ecfb0b54a8c15ee786c6dbc052cf75da2e0fde1a6",
+      "native_output_sha256": "7cd44fc40ae4944918727f57d774c51971be17b2a619fc55a724b48fdf88fb3a",
+      "fixed_output_sha256": "7cd44fc40ae4944918727f57d774c51971be17b2a619fc55a724b48fdf88fb3a",
+      "policy_provenance": {
+        "requested": "native",
+        "api_version": 1,
+        "adaptive_capable": true,
+        "selection": "observed_default",
+        "effective": "adaptive",
+        "applied_latency_samples_at_selection": 0,
+        "applied_latency_samples_after_render": 2048
+      },
+      "fixed_baseline_output_sha256": "dadb337bb05324f44a7bfa00e1383053f92c96d04444dcd8b13bdcdcd89d0121",
+      "fixed_current_output_sha256": "dadb337bb05324f44a7bfa00e1383053f92c96d04444dcd8b13bdcdcd89d0121",
+      "fixed_bytes_equal_baseline": true,
+      "native_finite": true,
+      "adaptive_studio_bytes_equal_fixed": true
+    },
+    {
+      "profile": "formant_up",
+      "rate": 44100,
+      "block": 511,
+      "controls": {
+        "Output": 0,
+        "Pitch": 0,
+        "Formant": 12,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "expected_applied_latency_samples": 2048,
+      "reported_latency_samples": 2048,
+      "applied_latency_samples": 2048,
+      "first_nonzero_delay_samples": 304,
+      "peak_delay_samples": 2048,
+      "peak_delay_ms": 46.439909297052154,
+      "input_sha256": "5dd734b0a067864262e6427ecfb0b54a8c15ee786c6dbc052cf75da2e0fde1a6",
+      "native_output_sha256": "79f9368cd84d896adaf0c6be665aab59450af1e1b50fea12fef170f6baeb9298",
+      "fixed_output_sha256": "79f9368cd84d896adaf0c6be665aab59450af1e1b50fea12fef170f6baeb9298",
+      "policy_provenance": {
+        "requested": "native",
+        "api_version": 1,
+        "adaptive_capable": true,
+        "selection": "observed_default",
+        "effective": "adaptive",
+        "applied_latency_samples_at_selection": 0,
+        "applied_latency_samples_after_render": 2048
+      },
+      "fixed_baseline_output_sha256": "85d283675b468fd8ac4d60d72cf9026dfc33b917803e9ec98f75389cea9afa74",
+      "fixed_current_output_sha256": "85d283675b468fd8ac4d60d72cf9026dfc33b917803e9ec98f75389cea9afa74",
+      "fixed_bytes_equal_baseline": true,
+      "native_finite": true,
+      "adaptive_studio_bytes_equal_fixed": true
+    },
+    {
+      "profile": "formant_down",
+      "rate": 44100,
+      "block": 511,
+      "controls": {
+        "Output": 0,
+        "Pitch": 0,
+        "Formant": -12,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "expected_applied_latency_samples": 2048,
+      "reported_latency_samples": 2048,
+      "applied_latency_samples": 2048,
+      "first_nonzero_delay_samples": 304,
+      "peak_delay_samples": 2048,
+      "peak_delay_ms": 46.439909297052154,
+      "input_sha256": "5dd734b0a067864262e6427ecfb0b54a8c15ee786c6dbc052cf75da2e0fde1a6",
+      "native_output_sha256": "d534e72ca2e6f058b72a92fc894a1d57e3f70f813e53c981cb7bd031af4c990f",
+      "fixed_output_sha256": "d534e72ca2e6f058b72a92fc894a1d57e3f70f813e53c981cb7bd031af4c990f",
+      "policy_provenance": {
+        "requested": "native",
+        "api_version": 1,
+        "adaptive_capable": true,
+        "selection": "observed_default",
+        "effective": "adaptive",
+        "applied_latency_samples_at_selection": 0,
+        "applied_latency_samples_after_render": 2048
+      },
+      "fixed_baseline_output_sha256": "46ca787c79ac19a6d3608054cab8574c63d730e70ac00879e0f68f2eed4d05a7",
+      "fixed_current_output_sha256": "46ca787c79ac19a6d3608054cab8574c63d730e70ac00879e0f68f2eed4d05a7",
+      "fixed_bytes_equal_baseline": true,
+      "native_finite": true,
+      "adaptive_studio_bytes_equal_fixed": true
+    },
+    {
+      "profile": "quantize",
+      "rate": 44100,
+      "block": 511,
+      "controls": {
+        "Output": 0,
+        "Pitch": 0,
+        "Formant": 0,
+        "Link": 0,
+        "Mode": 1,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "expected_applied_latency_samples": 2048,
+      "reported_latency_samples": 2048,
+      "applied_latency_samples": 2048,
+      "first_nonzero_delay_samples": 2048,
+      "peak_delay_samples": 2048,
+      "peak_delay_ms": 46.439909297052154,
+      "input_sha256": "5dd734b0a067864262e6427ecfb0b54a8c15ee786c6dbc052cf75da2e0fde1a6",
+      "native_output_sha256": "b9c25a44a822cffe2507abc0bf137a64684a17dcbe9b5eff59945cce29f5f41a",
+      "fixed_output_sha256": "b9c25a44a822cffe2507abc0bf137a64684a17dcbe9b5eff59945cce29f5f41a",
+      "policy_provenance": {
+        "requested": "native",
+        "api_version": 1,
+        "adaptive_capable": true,
+        "selection": "observed_default",
+        "effective": "adaptive",
+        "applied_latency_samples_at_selection": 0,
+        "applied_latency_samples_after_render": 2048
+      },
+      "fixed_baseline_output_sha256": "dd790f412058ffe19309f240ea0ffc90a3d9415664a0ff977556cb6d78745df6",
+      "fixed_current_output_sha256": "dd790f412058ffe19309f240ea0ffc90a3d9415664a0ff977556cb6d78745df6",
+      "fixed_bytes_equal_baseline": true,
+      "native_finite": true,
+      "adaptive_studio_bytes_equal_fixed": true
+    },
+    {
+      "profile": "robot",
+      "rate": 44100,
+      "block": 511,
+      "controls": {
+        "Output": 0,
+        "Pitch": 0,
+        "Formant": 0,
+        "Link": 0,
+        "Mode": 2,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "expected_applied_latency_samples": 2048,
+      "reported_latency_samples": 2048,
+      "applied_latency_samples": 2048,
+      "first_nonzero_delay_samples": 2048,
+      "peak_delay_samples": 2048,
+      "peak_delay_ms": 46.439909297052154,
+      "input_sha256": "5dd734b0a067864262e6427ecfb0b54a8c15ee786c6dbc052cf75da2e0fde1a6",
+      "native_output_sha256": "b9c25a44a822cffe2507abc0bf137a64684a17dcbe9b5eff59945cce29f5f41a",
+      "fixed_output_sha256": "b9c25a44a822cffe2507abc0bf137a64684a17dcbe9b5eff59945cce29f5f41a",
+      "policy_provenance": {
+        "requested": "native",
+        "api_version": 1,
+        "adaptive_capable": true,
+        "selection": "observed_default",
+        "effective": "adaptive",
+        "applied_latency_samples_at_selection": 0,
+        "applied_latency_samples_after_render": 2048
+      },
+      "fixed_baseline_output_sha256": "dd790f412058ffe19309f240ea0ffc90a3d9415664a0ff977556cb6d78745df6",
+      "fixed_current_output_sha256": "dd790f412058ffe19309f240ea0ffc90a3d9415664a0ff977556cb6d78745df6",
+      "fixed_bytes_equal_baseline": true,
+      "native_finite": true,
+      "adaptive_studio_bytes_equal_fixed": true
+    },
+    {
+      "profile": "neutral",
+      "rate": 48000,
+      "block": 128,
+      "controls": {
+        "Output": 0,
+        "Pitch": 0,
+        "Formant": 0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "expected_applied_latency_samples": 0,
+      "reported_latency_samples": 0,
+      "applied_latency_samples": 0,
+      "first_nonzero_delay_samples": 0,
+      "peak_delay_samples": 0,
+      "peak_delay_ms": 0.0,
+      "input_sha256": "2b0cc9a91b4781db55db85ea9fff8c3756b91b6c985c671b759771a3f086ccab",
+      "native_output_sha256": "b8db9bad74d0bd5f8a33a9114000173127a99bb1d6d7446469ebef388b47c038",
+      "fixed_output_sha256": "0384348b8c324de8b5ede4a4b23bfe3086b5ac9bff4e9b3e55f8e28e191c48e0",
+      "policy_provenance": {
+        "requested": "native",
+        "api_version": 1,
+        "adaptive_capable": true,
+        "selection": "observed_default",
+        "effective": "adaptive",
+        "applied_latency_samples_at_selection": 0,
+        "applied_latency_samples_after_render": 0
+      },
+      "fixed_baseline_output_sha256": "3f584c1f8c040c993cff5ae951cd0334bd5c94cfb7c3ba54041c165c9f219b3a",
+      "fixed_current_output_sha256": "3f584c1f8c040c993cff5ae951cd0334bd5c94cfb7c3ba54041c165c9f219b3a",
+      "fixed_bytes_equal_baseline": true,
+      "native_finite": true,
+      "direct_vs_fixed": {
+        "original_frames": 16800,
+        "compared_frames": 14752,
+        "candidate_offset_frames": 2048,
+        "sample_rate": 48000,
+        "reference": {
+          "rms_dbfs": -20.065503475543885,
+          "peak_dbfs": -6.473496825676479,
+          "dc_per_channel": [
+            -4.241309579811059e-05,
+            2.1206547899055295e-05
+          ],
+          "clipped_samples": 0,
+          "silent": false
+        },
+        "candidate": {
+          "rms_dbfs": -20.065504127591957,
+          "peak_dbfs": -6.473496825676479,
+          "dc_per_channel": [
+            -4.241276110406034e-05,
+            2.120638055203017e-05
+          ],
+          "clipped_samples": 0,
+          "silent": false
+        },
+        "residual_rms_dbfs": -158.31520169766264,
+        "snr_db": 138.24969822211875,
+        "correlation": 0.9999999474963462,
+        "level_delta_db": -6.520480724248046e-07,
+        "envelope_rmse": 7.902533738501916e-09,
+        "spectral_magnitude_rmse_db": 4.780601546059731e-07,
+        "normalization": "none",
+        "status": "measurement_only_not_a_compatibility_verdict"
+      }
+    },
+    {
+      "profile": "dry",
+      "rate": 48000,
+      "block": 128,
+      "controls": {
+        "Output": 0,
+        "Pitch": 0,
+        "Formant": 0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 0,
+        "Bypass": 0
+      },
+      "expected_applied_latency_samples": 0,
+      "reported_latency_samples": 0,
+      "applied_latency_samples": 0,
+      "first_nonzero_delay_samples": 0,
+      "peak_delay_samples": 0,
+      "peak_delay_ms": 0.0,
+      "input_sha256": "2b0cc9a91b4781db55db85ea9fff8c3756b91b6c985c671b759771a3f086ccab",
+      "native_output_sha256": "b8db9bad74d0bd5f8a33a9114000173127a99bb1d6d7446469ebef388b47c038",
+      "fixed_output_sha256": "e6fffc581d27120af971d56ad49a1421861839159dee7d2d4735c6f3bd511f60",
+      "policy_provenance": {
+        "requested": "native",
+        "api_version": 1,
+        "adaptive_capable": true,
+        "selection": "observed_default",
+        "effective": "adaptive",
+        "applied_latency_samples_at_selection": 0,
+        "applied_latency_samples_after_render": 0
+      },
+      "fixed_baseline_output_sha256": "1a613aaf0cba8daac280ce2d03866c1605854030979f618708e166f073e3c882",
+      "fixed_current_output_sha256": "1a613aaf0cba8daac280ce2d03866c1605854030979f618708e166f073e3c882",
+      "fixed_bytes_equal_baseline": true,
+      "native_finite": true,
+      "direct_vs_fixed": {
+        "original_frames": 16800,
+        "compared_frames": 14752,
+        "candidate_offset_frames": 2048,
+        "sample_rate": 48000,
+        "reference": {
+          "rms_dbfs": -20.065503475543885,
+          "peak_dbfs": -6.473496825676479,
+          "dc_per_channel": [
+            -4.241309579811059e-05,
+            2.1206547899055295e-05
+          ],
+          "clipped_samples": 0,
+          "silent": false
+        },
+        "candidate": {
+          "rms_dbfs": -20.065503475543885,
+          "peak_dbfs": -6.473496825676479,
+          "dc_per_channel": [
+            -4.241309579811059e-05,
+            2.1206547899055295e-05
+          ],
+          "clipped_samples": 0,
+          "silent": false
+        },
+        "residual_rms_dbfs": -240.0,
+        "snr_db": 219.9344965244561,
+        "correlation": 1.0,
+        "level_delta_db": 0.0,
+        "envelope_rmse": 0.0,
+        "spectral_magnitude_rmse_db": 0.0,
+        "normalization": "none",
+        "status": "measurement_only_not_a_compatibility_verdict"
+      }
+    },
+    {
+      "profile": "bypass",
+      "rate": 48000,
+      "block": 128,
+      "controls": {
+        "Output": 0,
+        "Pitch": 0,
+        "Formant": 0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 1
+      },
+      "expected_applied_latency_samples": 0,
+      "reported_latency_samples": 0,
+      "applied_latency_samples": 0,
+      "first_nonzero_delay_samples": 0,
+      "peak_delay_samples": 0,
+      "peak_delay_ms": 0.0,
+      "input_sha256": "2b0cc9a91b4781db55db85ea9fff8c3756b91b6c985c671b759771a3f086ccab",
+      "native_output_sha256": "2644b07edc65c01ef0a3ffa80c8994834cd885e40fbca61d8d8ab0108546c8a0",
+      "fixed_output_sha256": "5dd9151441d6467af19eb5b24f64e1dcf7a22e110a79fe94fabe6a0e654f1a2e",
+      "policy_provenance": {
+        "requested": "native",
+        "api_version": 1,
+        "adaptive_capable": true,
+        "selection": "observed_default",
+        "effective": "adaptive",
+        "applied_latency_samples_at_selection": 0,
+        "applied_latency_samples_after_render": 0
+      },
+      "fixed_baseline_output_sha256": "8eb03189643e0acf265d34a79f9589507b38baaf2c8f7782c639d0dd4a702fcf",
+      "fixed_current_output_sha256": "8eb03189643e0acf265d34a79f9589507b38baaf2c8f7782c639d0dd4a702fcf",
+      "fixed_bytes_equal_baseline": true,
+      "native_finite": true,
+      "direct_vs_fixed": {
+        "original_frames": 16800,
+        "compared_frames": 14752,
+        "candidate_offset_frames": 2048,
+        "sample_rate": 48000,
+        "reference": {
+          "rms_dbfs": -20.06550477964008,
+          "peak_dbfs": -6.473497916537139,
+          "dc_per_channel": [
+            -4.241335409460589e-05,
+            2.1206677047302946e-05
+          ],
+          "clipped_samples": 0,
+          "silent": false
+        },
+        "candidate": {
+          "rms_dbfs": -20.06550477964008,
+          "peak_dbfs": -6.473497916537139,
+          "dc_per_channel": [
+            -4.241335409460589e-05,
+            2.1206677047302946e-05
+          ],
+          "clipped_samples": 0,
+          "silent": false
+        },
+        "residual_rms_dbfs": -240.0,
+        "snr_db": 219.9344952203599,
+        "correlation": 1.0,
+        "level_delta_db": 0.0,
+        "envelope_rmse": 0.0,
+        "spectral_magnitude_rmse_db": 0.0,
+        "normalization": "none",
+        "status": "measurement_only_not_a_compatibility_verdict"
+      }
+    },
+    {
+      "profile": "drive",
+      "rate": 48000,
+      "block": 128,
+      "controls": {
+        "Output": 0,
+        "Pitch": 0,
+        "Formant": 0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 50,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "expected_applied_latency_samples": 0,
+      "reported_latency_samples": 0,
+      "applied_latency_samples": 0,
+      "first_nonzero_delay_samples": 0,
+      "peak_delay_samples": 0,
+      "peak_delay_ms": 0.0,
+      "input_sha256": "2b0cc9a91b4781db55db85ea9fff8c3756b91b6c985c671b759771a3f086ccab",
+      "native_output_sha256": "36aabf8ae9d51f1e5b30658cb40908cc6d73c34122577c8e5b440eb2b4722cf5",
+      "fixed_output_sha256": "4faf6eb8f4421c2586836605a050a8e88e8d321b9f75b2883f85b85166b78799",
+      "policy_provenance": {
+        "requested": "native",
+        "api_version": 1,
+        "adaptive_capable": true,
+        "selection": "observed_default",
+        "effective": "adaptive",
+        "applied_latency_samples_at_selection": 0,
+        "applied_latency_samples_after_render": 0
+      },
+      "fixed_baseline_output_sha256": "8a941fded871d0973115ddfec130816a376043077888f947e12cf732b55e80b0",
+      "fixed_current_output_sha256": "8a941fded871d0973115ddfec130816a376043077888f947e12cf732b55e80b0",
+      "fixed_bytes_equal_baseline": true,
+      "native_finite": true,
+      "direct_vs_fixed": {
+        "original_frames": 16800,
+        "compared_frames": 14752,
+        "candidate_offset_frames": 2048,
+        "sample_rate": 48000,
+        "reference": {
+          "rms_dbfs": -17.689555103134293,
+          "peak_dbfs": -6.635940530670768,
+          "dc_per_channel": [
+            -0.00031092079007066786,
+            -0.0001530871377326548
+          ],
+          "clipped_samples": 0,
+          "silent": false
+        },
+        "candidate": {
+          "rms_dbfs": -17.689555103134293,
+          "peak_dbfs": -6.635941642124697,
+          "dc_per_channel": [
+            -0.00031091264099814,
+            -0.00015308018191717565
+          ],
+          "clipped_samples": 0,
+          "silent": false
+        },
+        "residual_rms_dbfs": -142.14771414137314,
+        "snr_db": 124.45815903823886,
+        "correlation": 1.000000060760966,
+        "level_delta_db": 0.0,
+        "envelope_rmse": 1.6436370486871965e-08,
+        "spectral_magnitude_rmse_db": 1.9732229396540025e-06,
+        "normalization": "none",
+        "status": "measurement_only_not_a_compatibility_verdict"
+      }
+    },
+    {
+      "profile": "gain_mix_drive",
+      "rate": 48000,
+      "block": 128,
+      "controls": {
+        "Output": -6,
+        "Pitch": 0,
+        "Formant": 0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 25,
+        "Mix": 60,
+        "Bypass": 0
+      },
+      "expected_applied_latency_samples": 0,
+      "reported_latency_samples": 0,
+      "applied_latency_samples": 0,
+      "first_nonzero_delay_samples": 0,
+      "peak_delay_samples": 0,
+      "peak_delay_ms": 0.0,
+      "input_sha256": "2b0cc9a91b4781db55db85ea9fff8c3756b91b6c985c671b759771a3f086ccab",
+      "native_output_sha256": "5a78e22c8b805703054275fa529458bd91dc8d1269609aa5d88547c9f8a49329",
+      "fixed_output_sha256": "05ca2e4a0f17ca3c83d0b679c7b3d148106f101e50701e5071d7706330aebbb1",
+      "policy_provenance": {
+        "requested": "native",
+        "api_version": 1,
+        "adaptive_capable": true,
+        "selection": "observed_default",
+        "effective": "adaptive",
+        "applied_latency_samples_at_selection": 0,
+        "applied_latency_samples_after_render": 0
+      },
+      "fixed_baseline_output_sha256": "02df2510ec312faaa04fbc3f95e35099cf55ee1537b26a6d3eb9ae6e8c70ff98",
+      "fixed_current_output_sha256": "02df2510ec312faaa04fbc3f95e35099cf55ee1537b26a6d3eb9ae6e8c70ff98",
+      "fixed_bytes_equal_baseline": true,
+      "native_finite": true,
+      "direct_vs_fixed": {
+        "original_frames": 16800,
+        "compared_frames": 14752,
+        "candidate_offset_frames": 2048,
+        "sample_rate": 48000,
+        "reference": {
+          "rms_dbfs": -25.67354718677397,
+          "peak_dbfs": -12.441250728447773,
+          "dc_per_channel": [
+            -3.195703902747482e-05,
+            3.77185483557696e-06
+          ],
+          "clipped_samples": 0,
+          "silent": false
+        },
+        "candidate": {
+          "rms_dbfs": -25.67354718677397,
+          "peak_dbfs": -12.441250728447773,
+          "dc_per_channel": [
+            -3.195615136064589e-05,
+            3.7660686302842805e-06
+          ],
+          "clipped_samples": 0,
+          "silent": false
+        },
+        "residual_rms_dbfs": -157.92890556025276,
+        "snr_db": 132.2553583734788,
+        "correlation": 1.0,
+        "level_delta_db": 0.0,
+        "envelope_rmse": 2.9744058327452194e-09,
+        "spectral_magnitude_rmse_db": 9.081812910840893e-07,
+        "normalization": "none",
+        "status": "measurement_only_not_a_compatibility_verdict"
+      }
+    },
+    {
+      "profile": "linked_zero",
+      "rate": 48000,
+      "block": 128,
+      "controls": {
+        "Output": 0,
+        "Pitch": 0,
+        "Formant": 0,
+        "Link": 1,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "expected_applied_latency_samples": 0,
+      "reported_latency_samples": 0,
+      "applied_latency_samples": 0,
+      "first_nonzero_delay_samples": 0,
+      "peak_delay_samples": 0,
+      "peak_delay_ms": 0.0,
+      "input_sha256": "2b0cc9a91b4781db55db85ea9fff8c3756b91b6c985c671b759771a3f086ccab",
+      "native_output_sha256": "b8db9bad74d0bd5f8a33a9114000173127a99bb1d6d7446469ebef388b47c038",
+      "fixed_output_sha256": "0384348b8c324de8b5ede4a4b23bfe3086b5ac9bff4e9b3e55f8e28e191c48e0",
+      "policy_provenance": {
+        "requested": "native",
+        "api_version": 1,
+        "adaptive_capable": true,
+        "selection": "observed_default",
+        "effective": "adaptive",
+        "applied_latency_samples_at_selection": 0,
+        "applied_latency_samples_after_render": 0
+      },
+      "fixed_baseline_output_sha256": "3f584c1f8c040c993cff5ae951cd0334bd5c94cfb7c3ba54041c165c9f219b3a",
+      "fixed_current_output_sha256": "3f584c1f8c040c993cff5ae951cd0334bd5c94cfb7c3ba54041c165c9f219b3a",
+      "fixed_bytes_equal_baseline": true,
+      "native_finite": true,
+      "direct_vs_fixed": {
+        "original_frames": 16800,
+        "compared_frames": 14752,
+        "candidate_offset_frames": 2048,
+        "sample_rate": 48000,
+        "reference": {
+          "rms_dbfs": -20.065503475543885,
+          "peak_dbfs": -6.473496825676479,
+          "dc_per_channel": [
+            -4.241309579811059e-05,
+            2.1206547899055295e-05
+          ],
+          "clipped_samples": 0,
+          "silent": false
+        },
+        "candidate": {
+          "rms_dbfs": -20.065504127591957,
+          "peak_dbfs": -6.473496825676479,
+          "dc_per_channel": [
+            -4.241276110406034e-05,
+            2.120638055203017e-05
+          ],
+          "clipped_samples": 0,
+          "silent": false
+        },
+        "residual_rms_dbfs": -158.31520169766264,
+        "snr_db": 138.24969822211875,
+        "correlation": 0.9999999474963462,
+        "level_delta_db": -6.520480724248046e-07,
+        "envelope_rmse": 7.902533738501916e-09,
+        "spectral_magnitude_rmse_db": 4.780601546059731e-07,
+        "normalization": "none",
+        "status": "measurement_only_not_a_compatibility_verdict"
+      }
+    },
+    {
+      "profile": "pitch_up",
+      "rate": 48000,
+      "block": 128,
+      "controls": {
+        "Output": 0,
+        "Pitch": 12,
+        "Formant": 0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "expected_applied_latency_samples": 2048,
+      "reported_latency_samples": 2048,
+      "applied_latency_samples": 2048,
+      "first_nonzero_delay_samples": 253,
+      "peak_delay_samples": 2560,
+      "peak_delay_ms": 53.333333333333336,
+      "input_sha256": "2b0cc9a91b4781db55db85ea9fff8c3756b91b6c985c671b759771a3f086ccab",
+      "native_output_sha256": "b9e25b8fb9a83734ba993f045880028a5166a73370a2e8c4e1d8b147bc3d7182",
+      "fixed_output_sha256": "b9e25b8fb9a83734ba993f045880028a5166a73370a2e8c4e1d8b147bc3d7182",
+      "policy_provenance": {
+        "requested": "native",
+        "api_version": 1,
+        "adaptive_capable": true,
+        "selection": "observed_default",
+        "effective": "adaptive",
+        "applied_latency_samples_at_selection": 0,
+        "applied_latency_samples_after_render": 2048
+      },
+      "fixed_baseline_output_sha256": "e3f14a87aaf17d54d618da4bd5b6300b6fcca240c7b1e95ce5ddbd79729bf65b",
+      "fixed_current_output_sha256": "e3f14a87aaf17d54d618da4bd5b6300b6fcca240c7b1e95ce5ddbd79729bf65b",
+      "fixed_bytes_equal_baseline": true,
+      "native_finite": true,
+      "adaptive_studio_bytes_equal_fixed": true
+    },
+    {
+      "profile": "pitch_down",
+      "rate": 48000,
+      "block": 128,
+      "controls": {
+        "Output": 0,
+        "Pitch": -12,
+        "Formant": 0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "expected_applied_latency_samples": 2048,
+      "reported_latency_samples": 2048,
+      "applied_latency_samples": 2048,
+      "first_nonzero_delay_samples": 235,
+      "peak_delay_samples": 1760,
+      "peak_delay_ms": 36.666666666666664,
+      "input_sha256": "2b0cc9a91b4781db55db85ea9fff8c3756b91b6c985c671b759771a3f086ccab",
+      "native_output_sha256": "d10d647df9d33db2a87bfaf9f62eeedb97ca8f3256cf4fc93492d525b3d10759",
+      "fixed_output_sha256": "d10d647df9d33db2a87bfaf9f62eeedb97ca8f3256cf4fc93492d525b3d10759",
+      "policy_provenance": {
+        "requested": "native",
+        "api_version": 1,
+        "adaptive_capable": true,
+        "selection": "observed_default",
+        "effective": "adaptive",
+        "applied_latency_samples_at_selection": 0,
+        "applied_latency_samples_after_render": 2048
+      },
+      "fixed_baseline_output_sha256": "af65f2dabfa0f62cf56fadf4e6d67c9804b6baf96e23a76b4fb82af28dec2906",
+      "fixed_current_output_sha256": "af65f2dabfa0f62cf56fadf4e6d67c9804b6baf96e23a76b4fb82af28dec2906",
+      "fixed_bytes_equal_baseline": true,
+      "native_finite": true,
+      "adaptive_studio_bytes_equal_fixed": true
+    },
+    {
+      "profile": "formant_up",
+      "rate": 48000,
+      "block": 128,
+      "controls": {
+        "Output": 0,
+        "Pitch": 0,
+        "Formant": 12,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "expected_applied_latency_samples": 2048,
+      "reported_latency_samples": 2048,
+      "applied_latency_samples": 2048,
+      "first_nonzero_delay_samples": 272,
+      "peak_delay_samples": 2048,
+      "peak_delay_ms": 42.666666666666664,
+      "input_sha256": "2b0cc9a91b4781db55db85ea9fff8c3756b91b6c985c671b759771a3f086ccab",
+      "native_output_sha256": "3b2a4b5de148185cd9123b92d4de1c3966bdf5c316a245e7aea5aa5b8272d5fb",
+      "fixed_output_sha256": "3b2a4b5de148185cd9123b92d4de1c3966bdf5c316a245e7aea5aa5b8272d5fb",
+      "policy_provenance": {
+        "requested": "native",
+        "api_version": 1,
+        "adaptive_capable": true,
+        "selection": "observed_default",
+        "effective": "adaptive",
+        "applied_latency_samples_at_selection": 0,
+        "applied_latency_samples_after_render": 2048
+      },
+      "fixed_baseline_output_sha256": "26f311e3c79b82701dd22e167e9cf1b81f974324701966fe9576a65c2379cdb6",
+      "fixed_current_output_sha256": "26f311e3c79b82701dd22e167e9cf1b81f974324701966fe9576a65c2379cdb6",
+      "fixed_bytes_equal_baseline": true,
+      "native_finite": true,
+      "adaptive_studio_bytes_equal_fixed": true
+    },
+    {
+      "profile": "formant_down",
+      "rate": 48000,
+      "block": 128,
+      "controls": {
+        "Output": 0,
+        "Pitch": 0,
+        "Formant": -12,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "expected_applied_latency_samples": 2048,
+      "reported_latency_samples": 2048,
+      "applied_latency_samples": 2048,
+      "first_nonzero_delay_samples": 272,
+      "peak_delay_samples": 2048,
+      "peak_delay_ms": 42.666666666666664,
+      "input_sha256": "2b0cc9a91b4781db55db85ea9fff8c3756b91b6c985c671b759771a3f086ccab",
+      "native_output_sha256": "7f028292ac8f404096eb23017180d23862977053f1fb26c63325f7c66ce0d40b",
+      "fixed_output_sha256": "7f028292ac8f404096eb23017180d23862977053f1fb26c63325f7c66ce0d40b",
+      "policy_provenance": {
+        "requested": "native",
+        "api_version": 1,
+        "adaptive_capable": true,
+        "selection": "observed_default",
+        "effective": "adaptive",
+        "applied_latency_samples_at_selection": 0,
+        "applied_latency_samples_after_render": 2048
+      },
+      "fixed_baseline_output_sha256": "c918690efb2e90ecd1bfb1e3606bfb5612caef712a5b6046200c5580bad24be3",
+      "fixed_current_output_sha256": "c918690efb2e90ecd1bfb1e3606bfb5612caef712a5b6046200c5580bad24be3",
+      "fixed_bytes_equal_baseline": true,
+      "native_finite": true,
+      "adaptive_studio_bytes_equal_fixed": true
+    },
+    {
+      "profile": "quantize",
+      "rate": 48000,
+      "block": 128,
+      "controls": {
+        "Output": 0,
+        "Pitch": 0,
+        "Formant": 0,
+        "Link": 0,
+        "Mode": 1,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "expected_applied_latency_samples": 2048,
+      "reported_latency_samples": 2048,
+      "applied_latency_samples": 2048,
+      "first_nonzero_delay_samples": 2048,
+      "peak_delay_samples": 2048,
+      "peak_delay_ms": 42.666666666666664,
+      "input_sha256": "2b0cc9a91b4781db55db85ea9fff8c3756b91b6c985c671b759771a3f086ccab",
+      "native_output_sha256": "0384348b8c324de8b5ede4a4b23bfe3086b5ac9bff4e9b3e55f8e28e191c48e0",
+      "fixed_output_sha256": "0384348b8c324de8b5ede4a4b23bfe3086b5ac9bff4e9b3e55f8e28e191c48e0",
+      "policy_provenance": {
+        "requested": "native",
+        "api_version": 1,
+        "adaptive_capable": true,
+        "selection": "observed_default",
+        "effective": "adaptive",
+        "applied_latency_samples_at_selection": 0,
+        "applied_latency_samples_after_render": 2048
+      },
+      "fixed_baseline_output_sha256": "3f584c1f8c040c993cff5ae951cd0334bd5c94cfb7c3ba54041c165c9f219b3a",
+      "fixed_current_output_sha256": "3f584c1f8c040c993cff5ae951cd0334bd5c94cfb7c3ba54041c165c9f219b3a",
+      "fixed_bytes_equal_baseline": true,
+      "native_finite": true,
+      "adaptive_studio_bytes_equal_fixed": true
+    },
+    {
+      "profile": "robot",
+      "rate": 48000,
+      "block": 128,
+      "controls": {
+        "Output": 0,
+        "Pitch": 0,
+        "Formant": 0,
+        "Link": 0,
+        "Mode": 2,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "expected_applied_latency_samples": 2048,
+      "reported_latency_samples": 2048,
+      "applied_latency_samples": 2048,
+      "first_nonzero_delay_samples": 2048,
+      "peak_delay_samples": 2048,
+      "peak_delay_ms": 42.666666666666664,
+      "input_sha256": "2b0cc9a91b4781db55db85ea9fff8c3756b91b6c985c671b759771a3f086ccab",
+      "native_output_sha256": "0384348b8c324de8b5ede4a4b23bfe3086b5ac9bff4e9b3e55f8e28e191c48e0",
+      "fixed_output_sha256": "0384348b8c324de8b5ede4a4b23bfe3086b5ac9bff4e9b3e55f8e28e191c48e0",
+      "policy_provenance": {
+        "requested": "native",
+        "api_version": 1,
+        "adaptive_capable": true,
+        "selection": "observed_default",
+        "effective": "adaptive",
+        "applied_latency_samples_at_selection": 0,
+        "applied_latency_samples_after_render": 2048
+      },
+      "fixed_baseline_output_sha256": "3f584c1f8c040c993cff5ae951cd0334bd5c94cfb7c3ba54041c165c9f219b3a",
+      "fixed_current_output_sha256": "3f584c1f8c040c993cff5ae951cd0334bd5c94cfb7c3ba54041c165c9f219b3a",
+      "fixed_bytes_equal_baseline": true,
+      "native_finite": true,
+      "adaptive_studio_bytes_equal_fixed": true
+    },
+    {
+      "profile": "neutral",
+      "rate": 48000,
+      "block": 511,
+      "controls": {
+        "Output": 0,
+        "Pitch": 0,
+        "Formant": 0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "expected_applied_latency_samples": 0,
+      "reported_latency_samples": 0,
+      "applied_latency_samples": 0,
+      "first_nonzero_delay_samples": 0,
+      "peak_delay_samples": 0,
+      "peak_delay_ms": 0.0,
+      "input_sha256": "2b0cc9a91b4781db55db85ea9fff8c3756b91b6c985c671b759771a3f086ccab",
+      "native_output_sha256": "b8db9bad74d0bd5f8a33a9114000173127a99bb1d6d7446469ebef388b47c038",
+      "fixed_output_sha256": "0384348b8c324de8b5ede4a4b23bfe3086b5ac9bff4e9b3e55f8e28e191c48e0",
+      "policy_provenance": {
+        "requested": "native",
+        "api_version": 1,
+        "adaptive_capable": true,
+        "selection": "observed_default",
+        "effective": "adaptive",
+        "applied_latency_samples_at_selection": 0,
+        "applied_latency_samples_after_render": 0
+      },
+      "fixed_baseline_output_sha256": "3f584c1f8c040c993cff5ae951cd0334bd5c94cfb7c3ba54041c165c9f219b3a",
+      "fixed_current_output_sha256": "3f584c1f8c040c993cff5ae951cd0334bd5c94cfb7c3ba54041c165c9f219b3a",
+      "fixed_bytes_equal_baseline": true,
+      "native_finite": true,
+      "direct_vs_fixed": {
+        "original_frames": 16800,
+        "compared_frames": 14752,
+        "candidate_offset_frames": 2048,
+        "sample_rate": 48000,
+        "reference": {
+          "rms_dbfs": -20.065503475543885,
+          "peak_dbfs": -6.473496825676479,
+          "dc_per_channel": [
+            -4.241309579811059e-05,
+            2.1206547899055295e-05
+          ],
+          "clipped_samples": 0,
+          "silent": false
+        },
+        "candidate": {
+          "rms_dbfs": -20.065504127591957,
+          "peak_dbfs": -6.473496825676479,
+          "dc_per_channel": [
+            -4.241276110406034e-05,
+            2.120638055203017e-05
+          ],
+          "clipped_samples": 0,
+          "silent": false
+        },
+        "residual_rms_dbfs": -158.31520169766264,
+        "snr_db": 138.24969822211875,
+        "correlation": 0.9999999474963462,
+        "level_delta_db": -6.520480724248046e-07,
+        "envelope_rmse": 7.902533738501916e-09,
+        "spectral_magnitude_rmse_db": 4.780601546059731e-07,
+        "normalization": "none",
+        "status": "measurement_only_not_a_compatibility_verdict"
+      }
+    },
+    {
+      "profile": "dry",
+      "rate": 48000,
+      "block": 511,
+      "controls": {
+        "Output": 0,
+        "Pitch": 0,
+        "Formant": 0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 0,
+        "Bypass": 0
+      },
+      "expected_applied_latency_samples": 0,
+      "reported_latency_samples": 0,
+      "applied_latency_samples": 0,
+      "first_nonzero_delay_samples": 0,
+      "peak_delay_samples": 0,
+      "peak_delay_ms": 0.0,
+      "input_sha256": "2b0cc9a91b4781db55db85ea9fff8c3756b91b6c985c671b759771a3f086ccab",
+      "native_output_sha256": "b8db9bad74d0bd5f8a33a9114000173127a99bb1d6d7446469ebef388b47c038",
+      "fixed_output_sha256": "e6fffc581d27120af971d56ad49a1421861839159dee7d2d4735c6f3bd511f60",
+      "policy_provenance": {
+        "requested": "native",
+        "api_version": 1,
+        "adaptive_capable": true,
+        "selection": "observed_default",
+        "effective": "adaptive",
+        "applied_latency_samples_at_selection": 0,
+        "applied_latency_samples_after_render": 0
+      },
+      "fixed_baseline_output_sha256": "1a613aaf0cba8daac280ce2d03866c1605854030979f618708e166f073e3c882",
+      "fixed_current_output_sha256": "1a613aaf0cba8daac280ce2d03866c1605854030979f618708e166f073e3c882",
+      "fixed_bytes_equal_baseline": true,
+      "native_finite": true,
+      "direct_vs_fixed": {
+        "original_frames": 16800,
+        "compared_frames": 14752,
+        "candidate_offset_frames": 2048,
+        "sample_rate": 48000,
+        "reference": {
+          "rms_dbfs": -20.065503475543885,
+          "peak_dbfs": -6.473496825676479,
+          "dc_per_channel": [
+            -4.241309579811059e-05,
+            2.1206547899055295e-05
+          ],
+          "clipped_samples": 0,
+          "silent": false
+        },
+        "candidate": {
+          "rms_dbfs": -20.065503475543885,
+          "peak_dbfs": -6.473496825676479,
+          "dc_per_channel": [
+            -4.241309579811059e-05,
+            2.1206547899055295e-05
+          ],
+          "clipped_samples": 0,
+          "silent": false
+        },
+        "residual_rms_dbfs": -240.0,
+        "snr_db": 219.9344965244561,
+        "correlation": 1.0,
+        "level_delta_db": 0.0,
+        "envelope_rmse": 0.0,
+        "spectral_magnitude_rmse_db": 0.0,
+        "normalization": "none",
+        "status": "measurement_only_not_a_compatibility_verdict"
+      }
+    },
+    {
+      "profile": "bypass",
+      "rate": 48000,
+      "block": 511,
+      "controls": {
+        "Output": 0,
+        "Pitch": 0,
+        "Formant": 0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 1
+      },
+      "expected_applied_latency_samples": 0,
+      "reported_latency_samples": 0,
+      "applied_latency_samples": 0,
+      "first_nonzero_delay_samples": 0,
+      "peak_delay_samples": 0,
+      "peak_delay_ms": 0.0,
+      "input_sha256": "2b0cc9a91b4781db55db85ea9fff8c3756b91b6c985c671b759771a3f086ccab",
+      "native_output_sha256": "2644b07edc65c01ef0a3ffa80c8994834cd885e40fbca61d8d8ab0108546c8a0",
+      "fixed_output_sha256": "5dd9151441d6467af19eb5b24f64e1dcf7a22e110a79fe94fabe6a0e654f1a2e",
+      "policy_provenance": {
+        "requested": "native",
+        "api_version": 1,
+        "adaptive_capable": true,
+        "selection": "observed_default",
+        "effective": "adaptive",
+        "applied_latency_samples_at_selection": 0,
+        "applied_latency_samples_after_render": 0
+      },
+      "fixed_baseline_output_sha256": "8eb03189643e0acf265d34a79f9589507b38baaf2c8f7782c639d0dd4a702fcf",
+      "fixed_current_output_sha256": "8eb03189643e0acf265d34a79f9589507b38baaf2c8f7782c639d0dd4a702fcf",
+      "fixed_bytes_equal_baseline": true,
+      "native_finite": true,
+      "direct_vs_fixed": {
+        "original_frames": 16800,
+        "compared_frames": 14752,
+        "candidate_offset_frames": 2048,
+        "sample_rate": 48000,
+        "reference": {
+          "rms_dbfs": -20.06550477964008,
+          "peak_dbfs": -6.473497916537139,
+          "dc_per_channel": [
+            -4.241335409460589e-05,
+            2.1206677047302946e-05
+          ],
+          "clipped_samples": 0,
+          "silent": false
+        },
+        "candidate": {
+          "rms_dbfs": -20.06550477964008,
+          "peak_dbfs": -6.473497916537139,
+          "dc_per_channel": [
+            -4.241335409460589e-05,
+            2.1206677047302946e-05
+          ],
+          "clipped_samples": 0,
+          "silent": false
+        },
+        "residual_rms_dbfs": -240.0,
+        "snr_db": 219.9344952203599,
+        "correlation": 1.0,
+        "level_delta_db": 0.0,
+        "envelope_rmse": 0.0,
+        "spectral_magnitude_rmse_db": 0.0,
+        "normalization": "none",
+        "status": "measurement_only_not_a_compatibility_verdict"
+      }
+    },
+    {
+      "profile": "drive",
+      "rate": 48000,
+      "block": 511,
+      "controls": {
+        "Output": 0,
+        "Pitch": 0,
+        "Formant": 0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 50,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "expected_applied_latency_samples": 0,
+      "reported_latency_samples": 0,
+      "applied_latency_samples": 0,
+      "first_nonzero_delay_samples": 0,
+      "peak_delay_samples": 0,
+      "peak_delay_ms": 0.0,
+      "input_sha256": "2b0cc9a91b4781db55db85ea9fff8c3756b91b6c985c671b759771a3f086ccab",
+      "native_output_sha256": "36aabf8ae9d51f1e5b30658cb40908cc6d73c34122577c8e5b440eb2b4722cf5",
+      "fixed_output_sha256": "4faf6eb8f4421c2586836605a050a8e88e8d321b9f75b2883f85b85166b78799",
+      "policy_provenance": {
+        "requested": "native",
+        "api_version": 1,
+        "adaptive_capable": true,
+        "selection": "observed_default",
+        "effective": "adaptive",
+        "applied_latency_samples_at_selection": 0,
+        "applied_latency_samples_after_render": 0
+      },
+      "fixed_baseline_output_sha256": "8a941fded871d0973115ddfec130816a376043077888f947e12cf732b55e80b0",
+      "fixed_current_output_sha256": "8a941fded871d0973115ddfec130816a376043077888f947e12cf732b55e80b0",
+      "fixed_bytes_equal_baseline": true,
+      "native_finite": true,
+      "direct_vs_fixed": {
+        "original_frames": 16800,
+        "compared_frames": 14752,
+        "candidate_offset_frames": 2048,
+        "sample_rate": 48000,
+        "reference": {
+          "rms_dbfs": -17.689555103134293,
+          "peak_dbfs": -6.635940530670768,
+          "dc_per_channel": [
+            -0.00031092079007066786,
+            -0.0001530871377326548
+          ],
+          "clipped_samples": 0,
+          "silent": false
+        },
+        "candidate": {
+          "rms_dbfs": -17.689555103134293,
+          "peak_dbfs": -6.635941642124697,
+          "dc_per_channel": [
+            -0.00031091264099814,
+            -0.00015308018191717565
+          ],
+          "clipped_samples": 0,
+          "silent": false
+        },
+        "residual_rms_dbfs": -142.14771414137314,
+        "snr_db": 124.45815903823886,
+        "correlation": 1.000000060760966,
+        "level_delta_db": 0.0,
+        "envelope_rmse": 1.6436370486871965e-08,
+        "spectral_magnitude_rmse_db": 1.9732229396540025e-06,
+        "normalization": "none",
+        "status": "measurement_only_not_a_compatibility_verdict"
+      }
+    },
+    {
+      "profile": "gain_mix_drive",
+      "rate": 48000,
+      "block": 511,
+      "controls": {
+        "Output": -6,
+        "Pitch": 0,
+        "Formant": 0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 25,
+        "Mix": 60,
+        "Bypass": 0
+      },
+      "expected_applied_latency_samples": 0,
+      "reported_latency_samples": 0,
+      "applied_latency_samples": 0,
+      "first_nonzero_delay_samples": 0,
+      "peak_delay_samples": 0,
+      "peak_delay_ms": 0.0,
+      "input_sha256": "2b0cc9a91b4781db55db85ea9fff8c3756b91b6c985c671b759771a3f086ccab",
+      "native_output_sha256": "5a78e22c8b805703054275fa529458bd91dc8d1269609aa5d88547c9f8a49329",
+      "fixed_output_sha256": "05ca2e4a0f17ca3c83d0b679c7b3d148106f101e50701e5071d7706330aebbb1",
+      "policy_provenance": {
+        "requested": "native",
+        "api_version": 1,
+        "adaptive_capable": true,
+        "selection": "observed_default",
+        "effective": "adaptive",
+        "applied_latency_samples_at_selection": 0,
+        "applied_latency_samples_after_render": 0
+      },
+      "fixed_baseline_output_sha256": "02df2510ec312faaa04fbc3f95e35099cf55ee1537b26a6d3eb9ae6e8c70ff98",
+      "fixed_current_output_sha256": "02df2510ec312faaa04fbc3f95e35099cf55ee1537b26a6d3eb9ae6e8c70ff98",
+      "fixed_bytes_equal_baseline": true,
+      "native_finite": true,
+      "direct_vs_fixed": {
+        "original_frames": 16800,
+        "compared_frames": 14752,
+        "candidate_offset_frames": 2048,
+        "sample_rate": 48000,
+        "reference": {
+          "rms_dbfs": -25.67354718677397,
+          "peak_dbfs": -12.441250728447773,
+          "dc_per_channel": [
+            -3.195703902747482e-05,
+            3.77185483557696e-06
+          ],
+          "clipped_samples": 0,
+          "silent": false
+        },
+        "candidate": {
+          "rms_dbfs": -25.67354718677397,
+          "peak_dbfs": -12.441250728447773,
+          "dc_per_channel": [
+            -3.195615136064589e-05,
+            3.7660686302842805e-06
+          ],
+          "clipped_samples": 0,
+          "silent": false
+        },
+        "residual_rms_dbfs": -157.92890556025276,
+        "snr_db": 132.2553583734788,
+        "correlation": 1.0,
+        "level_delta_db": 0.0,
+        "envelope_rmse": 2.9744058327452194e-09,
+        "spectral_magnitude_rmse_db": 9.081812910840893e-07,
+        "normalization": "none",
+        "status": "measurement_only_not_a_compatibility_verdict"
+      }
+    },
+    {
+      "profile": "linked_zero",
+      "rate": 48000,
+      "block": 511,
+      "controls": {
+        "Output": 0,
+        "Pitch": 0,
+        "Formant": 0,
+        "Link": 1,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "expected_applied_latency_samples": 0,
+      "reported_latency_samples": 0,
+      "applied_latency_samples": 0,
+      "first_nonzero_delay_samples": 0,
+      "peak_delay_samples": 0,
+      "peak_delay_ms": 0.0,
+      "input_sha256": "2b0cc9a91b4781db55db85ea9fff8c3756b91b6c985c671b759771a3f086ccab",
+      "native_output_sha256": "b8db9bad74d0bd5f8a33a9114000173127a99bb1d6d7446469ebef388b47c038",
+      "fixed_output_sha256": "0384348b8c324de8b5ede4a4b23bfe3086b5ac9bff4e9b3e55f8e28e191c48e0",
+      "policy_provenance": {
+        "requested": "native",
+        "api_version": 1,
+        "adaptive_capable": true,
+        "selection": "observed_default",
+        "effective": "adaptive",
+        "applied_latency_samples_at_selection": 0,
+        "applied_latency_samples_after_render": 0
+      },
+      "fixed_baseline_output_sha256": "3f584c1f8c040c993cff5ae951cd0334bd5c94cfb7c3ba54041c165c9f219b3a",
+      "fixed_current_output_sha256": "3f584c1f8c040c993cff5ae951cd0334bd5c94cfb7c3ba54041c165c9f219b3a",
+      "fixed_bytes_equal_baseline": true,
+      "native_finite": true,
+      "direct_vs_fixed": {
+        "original_frames": 16800,
+        "compared_frames": 14752,
+        "candidate_offset_frames": 2048,
+        "sample_rate": 48000,
+        "reference": {
+          "rms_dbfs": -20.065503475543885,
+          "peak_dbfs": -6.473496825676479,
+          "dc_per_channel": [
+            -4.241309579811059e-05,
+            2.1206547899055295e-05
+          ],
+          "clipped_samples": 0,
+          "silent": false
+        },
+        "candidate": {
+          "rms_dbfs": -20.065504127591957,
+          "peak_dbfs": -6.473496825676479,
+          "dc_per_channel": [
+            -4.241276110406034e-05,
+            2.120638055203017e-05
+          ],
+          "clipped_samples": 0,
+          "silent": false
+        },
+        "residual_rms_dbfs": -158.31520169766264,
+        "snr_db": 138.24969822211875,
+        "correlation": 0.9999999474963462,
+        "level_delta_db": -6.520480724248046e-07,
+        "envelope_rmse": 7.902533738501916e-09,
+        "spectral_magnitude_rmse_db": 4.780601546059731e-07,
+        "normalization": "none",
+        "status": "measurement_only_not_a_compatibility_verdict"
+      }
+    },
+    {
+      "profile": "pitch_up",
+      "rate": 48000,
+      "block": 511,
+      "controls": {
+        "Output": 0,
+        "Pitch": 12,
+        "Formant": 0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "expected_applied_latency_samples": 2048,
+      "reported_latency_samples": 2048,
+      "applied_latency_samples": 2048,
+      "first_nonzero_delay_samples": 253,
+      "peak_delay_samples": 2560,
+      "peak_delay_ms": 53.333333333333336,
+      "input_sha256": "2b0cc9a91b4781db55db85ea9fff8c3756b91b6c985c671b759771a3f086ccab",
+      "native_output_sha256": "b9e25b8fb9a83734ba993f045880028a5166a73370a2e8c4e1d8b147bc3d7182",
+      "fixed_output_sha256": "b9e25b8fb9a83734ba993f045880028a5166a73370a2e8c4e1d8b147bc3d7182",
+      "policy_provenance": {
+        "requested": "native",
+        "api_version": 1,
+        "adaptive_capable": true,
+        "selection": "observed_default",
+        "effective": "adaptive",
+        "applied_latency_samples_at_selection": 0,
+        "applied_latency_samples_after_render": 2048
+      },
+      "fixed_baseline_output_sha256": "e3f14a87aaf17d54d618da4bd5b6300b6fcca240c7b1e95ce5ddbd79729bf65b",
+      "fixed_current_output_sha256": "e3f14a87aaf17d54d618da4bd5b6300b6fcca240c7b1e95ce5ddbd79729bf65b",
+      "fixed_bytes_equal_baseline": true,
+      "native_finite": true,
+      "adaptive_studio_bytes_equal_fixed": true
+    },
+    {
+      "profile": "pitch_down",
+      "rate": 48000,
+      "block": 511,
+      "controls": {
+        "Output": 0,
+        "Pitch": -12,
+        "Formant": 0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "expected_applied_latency_samples": 2048,
+      "reported_latency_samples": 2048,
+      "applied_latency_samples": 2048,
+      "first_nonzero_delay_samples": 235,
+      "peak_delay_samples": 1760,
+      "peak_delay_ms": 36.666666666666664,
+      "input_sha256": "2b0cc9a91b4781db55db85ea9fff8c3756b91b6c985c671b759771a3f086ccab",
+      "native_output_sha256": "d10d647df9d33db2a87bfaf9f62eeedb97ca8f3256cf4fc93492d525b3d10759",
+      "fixed_output_sha256": "d10d647df9d33db2a87bfaf9f62eeedb97ca8f3256cf4fc93492d525b3d10759",
+      "policy_provenance": {
+        "requested": "native",
+        "api_version": 1,
+        "adaptive_capable": true,
+        "selection": "observed_default",
+        "effective": "adaptive",
+        "applied_latency_samples_at_selection": 0,
+        "applied_latency_samples_after_render": 2048
+      },
+      "fixed_baseline_output_sha256": "af65f2dabfa0f62cf56fadf4e6d67c9804b6baf96e23a76b4fb82af28dec2906",
+      "fixed_current_output_sha256": "af65f2dabfa0f62cf56fadf4e6d67c9804b6baf96e23a76b4fb82af28dec2906",
+      "fixed_bytes_equal_baseline": true,
+      "native_finite": true,
+      "adaptive_studio_bytes_equal_fixed": true
+    },
+    {
+      "profile": "formant_up",
+      "rate": 48000,
+      "block": 511,
+      "controls": {
+        "Output": 0,
+        "Pitch": 0,
+        "Formant": 12,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "expected_applied_latency_samples": 2048,
+      "reported_latency_samples": 2048,
+      "applied_latency_samples": 2048,
+      "first_nonzero_delay_samples": 272,
+      "peak_delay_samples": 2048,
+      "peak_delay_ms": 42.666666666666664,
+      "input_sha256": "2b0cc9a91b4781db55db85ea9fff8c3756b91b6c985c671b759771a3f086ccab",
+      "native_output_sha256": "3b2a4b5de148185cd9123b92d4de1c3966bdf5c316a245e7aea5aa5b8272d5fb",
+      "fixed_output_sha256": "3b2a4b5de148185cd9123b92d4de1c3966bdf5c316a245e7aea5aa5b8272d5fb",
+      "policy_provenance": {
+        "requested": "native",
+        "api_version": 1,
+        "adaptive_capable": true,
+        "selection": "observed_default",
+        "effective": "adaptive",
+        "applied_latency_samples_at_selection": 0,
+        "applied_latency_samples_after_render": 2048
+      },
+      "fixed_baseline_output_sha256": "26f311e3c79b82701dd22e167e9cf1b81f974324701966fe9576a65c2379cdb6",
+      "fixed_current_output_sha256": "26f311e3c79b82701dd22e167e9cf1b81f974324701966fe9576a65c2379cdb6",
+      "fixed_bytes_equal_baseline": true,
+      "native_finite": true,
+      "adaptive_studio_bytes_equal_fixed": true
+    },
+    {
+      "profile": "formant_down",
+      "rate": 48000,
+      "block": 511,
+      "controls": {
+        "Output": 0,
+        "Pitch": 0,
+        "Formant": -12,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "expected_applied_latency_samples": 2048,
+      "reported_latency_samples": 2048,
+      "applied_latency_samples": 2048,
+      "first_nonzero_delay_samples": 272,
+      "peak_delay_samples": 2048,
+      "peak_delay_ms": 42.666666666666664,
+      "input_sha256": "2b0cc9a91b4781db55db85ea9fff8c3756b91b6c985c671b759771a3f086ccab",
+      "native_output_sha256": "7f028292ac8f404096eb23017180d23862977053f1fb26c63325f7c66ce0d40b",
+      "fixed_output_sha256": "7f028292ac8f404096eb23017180d23862977053f1fb26c63325f7c66ce0d40b",
+      "policy_provenance": {
+        "requested": "native",
+        "api_version": 1,
+        "adaptive_capable": true,
+        "selection": "observed_default",
+        "effective": "adaptive",
+        "applied_latency_samples_at_selection": 0,
+        "applied_latency_samples_after_render": 2048
+      },
+      "fixed_baseline_output_sha256": "c918690efb2e90ecd1bfb1e3606bfb5612caef712a5b6046200c5580bad24be3",
+      "fixed_current_output_sha256": "c918690efb2e90ecd1bfb1e3606bfb5612caef712a5b6046200c5580bad24be3",
+      "fixed_bytes_equal_baseline": true,
+      "native_finite": true,
+      "adaptive_studio_bytes_equal_fixed": true
+    },
+    {
+      "profile": "quantize",
+      "rate": 48000,
+      "block": 511,
+      "controls": {
+        "Output": 0,
+        "Pitch": 0,
+        "Formant": 0,
+        "Link": 0,
+        "Mode": 1,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "expected_applied_latency_samples": 2048,
+      "reported_latency_samples": 2048,
+      "applied_latency_samples": 2048,
+      "first_nonzero_delay_samples": 2048,
+      "peak_delay_samples": 2048,
+      "peak_delay_ms": 42.666666666666664,
+      "input_sha256": "2b0cc9a91b4781db55db85ea9fff8c3756b91b6c985c671b759771a3f086ccab",
+      "native_output_sha256": "0384348b8c324de8b5ede4a4b23bfe3086b5ac9bff4e9b3e55f8e28e191c48e0",
+      "fixed_output_sha256": "0384348b8c324de8b5ede4a4b23bfe3086b5ac9bff4e9b3e55f8e28e191c48e0",
+      "policy_provenance": {
+        "requested": "native",
+        "api_version": 1,
+        "adaptive_capable": true,
+        "selection": "observed_default",
+        "effective": "adaptive",
+        "applied_latency_samples_at_selection": 0,
+        "applied_latency_samples_after_render": 2048
+      },
+      "fixed_baseline_output_sha256": "3f584c1f8c040c993cff5ae951cd0334bd5c94cfb7c3ba54041c165c9f219b3a",
+      "fixed_current_output_sha256": "3f584c1f8c040c993cff5ae951cd0334bd5c94cfb7c3ba54041c165c9f219b3a",
+      "fixed_bytes_equal_baseline": true,
+      "native_finite": true,
+      "adaptive_studio_bytes_equal_fixed": true
+    },
+    {
+      "profile": "robot",
+      "rate": 48000,
+      "block": 511,
+      "controls": {
+        "Output": 0,
+        "Pitch": 0,
+        "Formant": 0,
+        "Link": 0,
+        "Mode": 2,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "expected_applied_latency_samples": 2048,
+      "reported_latency_samples": 2048,
+      "applied_latency_samples": 2048,
+      "first_nonzero_delay_samples": 2048,
+      "peak_delay_samples": 2048,
+      "peak_delay_ms": 42.666666666666664,
+      "input_sha256": "2b0cc9a91b4781db55db85ea9fff8c3756b91b6c985c671b759771a3f086ccab",
+      "native_output_sha256": "0384348b8c324de8b5ede4a4b23bfe3086b5ac9bff4e9b3e55f8e28e191c48e0",
+      "fixed_output_sha256": "0384348b8c324de8b5ede4a4b23bfe3086b5ac9bff4e9b3e55f8e28e191c48e0",
+      "policy_provenance": {
+        "requested": "native",
+        "api_version": 1,
+        "adaptive_capable": true,
+        "selection": "observed_default",
+        "effective": "adaptive",
+        "applied_latency_samples_at_selection": 0,
+        "applied_latency_samples_after_render": 2048
+      },
+      "fixed_baseline_output_sha256": "3f584c1f8c040c993cff5ae951cd0334bd5c94cfb7c3ba54041c165c9f219b3a",
+      "fixed_current_output_sha256": "3f584c1f8c040c993cff5ae951cd0334bd5c94cfb7c3ba54041c165c9f219b3a",
+      "fixed_bytes_equal_baseline": true,
+      "native_finite": true,
+      "adaptive_studio_bytes_equal_fixed": true
+    },
+    {
+      "profile": "neutral",
+      "rate": 96000,
+      "block": 128,
+      "controls": {
+        "Output": 0,
+        "Pitch": 0,
+        "Formant": 0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "expected_applied_latency_samples": 0,
+      "reported_latency_samples": 0,
+      "applied_latency_samples": 0,
+      "first_nonzero_delay_samples": 0,
+      "peak_delay_samples": 0,
+      "peak_delay_ms": 0.0,
+      "input_sha256": "94cbe0e15f08607b0ee06a317750c19c00d9c7be8e2455035049090ffe1238c3",
+      "native_output_sha256": "1e48650871e90352dd7ad782af016c3a66aedb4c62d0f90f361254bba12fdbbb",
+      "fixed_output_sha256": "3af58bc1f2d683cb895470b10292f57f329517dd56471c1442b5e3ced3532d45",
+      "policy_provenance": {
+        "requested": "native",
+        "api_version": 1,
+        "adaptive_capable": true,
+        "selection": "observed_default",
+        "effective": "adaptive",
+        "applied_latency_samples_at_selection": 0,
+        "applied_latency_samples_after_render": 0
+      },
+      "fixed_baseline_output_sha256": "97ba169384d3738d8903396eae903a150dd4ede7d2c1f4d6e7529799dee82fcd",
+      "fixed_current_output_sha256": "97ba169384d3738d8903396eae903a150dd4ede7d2c1f4d6e7529799dee82fcd",
+      "fixed_bytes_equal_baseline": true,
+      "native_finite": true,
+      "direct_vs_fixed": {
+        "original_frames": 33600,
+        "compared_frames": 31552,
+        "candidate_offset_frames": 2048,
+        "sample_rate": 96000,
+        "reference": {
+          "rms_dbfs": -20.01238542532083,
+          "peak_dbfs": -4.680833738497662,
+          "dc_per_channel": [
+            -0.0005332472501322627,
+            0.00026662362506613135
+          ],
+          "clipped_samples": 0,
+          "silent": false
+        },
+        "candidate": {
+          "rms_dbfs": -20.012386073393508,
+          "peak_dbfs": -4.680833738497662,
+          "dc_per_channel": [
+            -0.0005332478904165328,
+            0.0002666239452082664
+          ],
+          "clipped_samples": 0,
+          "silent": false
+        },
+        "residual_rms_dbfs": -158.32113428555016,
+        "snr_db": 138.30874886022931,
+        "correlation": 1.0000000484988856,
+        "level_delta_db": -6.480726781887824e-07,
+        "envelope_rmse": 6.585445078144403e-09,
+        "spectral_magnitude_rmse_db": 4.185103333441797e-07,
+        "normalization": "none",
+        "status": "measurement_only_not_a_compatibility_verdict"
+      }
+    },
+    {
+      "profile": "dry",
+      "rate": 96000,
+      "block": 128,
+      "controls": {
+        "Output": 0,
+        "Pitch": 0,
+        "Formant": 0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 0,
+        "Bypass": 0
+      },
+      "expected_applied_latency_samples": 0,
+      "reported_latency_samples": 0,
+      "applied_latency_samples": 0,
+      "first_nonzero_delay_samples": 0,
+      "peak_delay_samples": 0,
+      "peak_delay_ms": 0.0,
+      "input_sha256": "94cbe0e15f08607b0ee06a317750c19c00d9c7be8e2455035049090ffe1238c3",
+      "native_output_sha256": "1e48650871e90352dd7ad782af016c3a66aedb4c62d0f90f361254bba12fdbbb",
+      "fixed_output_sha256": "25c95d2e5551c5f69d2837bac20755dabd6c95d77a0b2428851980fb141bafcb",
+      "policy_provenance": {
+        "requested": "native",
+        "api_version": 1,
+        "adaptive_capable": true,
+        "selection": "observed_default",
+        "effective": "adaptive",
+        "applied_latency_samples_at_selection": 0,
+        "applied_latency_samples_after_render": 0
+      },
+      "fixed_baseline_output_sha256": "1521aa985ad5be01e97f284f33ed81d501a53d0be0c6a45fce7a3f346158fb22",
+      "fixed_current_output_sha256": "1521aa985ad5be01e97f284f33ed81d501a53d0be0c6a45fce7a3f346158fb22",
+      "fixed_bytes_equal_baseline": true,
+      "native_finite": true,
+      "direct_vs_fixed": {
+        "original_frames": 33600,
+        "compared_frames": 31552,
+        "candidate_offset_frames": 2048,
+        "sample_rate": 96000,
+        "reference": {
+          "rms_dbfs": -20.01238542532083,
+          "peak_dbfs": -4.680833738497662,
+          "dc_per_channel": [
+            -0.0005332472501322627,
+            0.00026662362506613135
+          ],
+          "clipped_samples": 0,
+          "silent": false
+        },
+        "candidate": {
+          "rms_dbfs": -20.01238542532083,
+          "peak_dbfs": -4.680833738497662,
+          "dc_per_channel": [
+            -0.0005332472501322627,
+            0.00026662362506613135
+          ],
+          "clipped_samples": 0,
+          "silent": false
+        },
+        "residual_rms_dbfs": -240.0,
+        "snr_db": 219.98761457467918,
+        "correlation": 1.0,
+        "level_delta_db": 0.0,
+        "envelope_rmse": 0.0,
+        "spectral_magnitude_rmse_db": 0.0,
+        "normalization": "none",
+        "status": "measurement_only_not_a_compatibility_verdict"
+      }
+    },
+    {
+      "profile": "bypass",
+      "rate": 96000,
+      "block": 128,
+      "controls": {
+        "Output": 0,
+        "Pitch": 0,
+        "Formant": 0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 1
+      },
+      "expected_applied_latency_samples": 0,
+      "reported_latency_samples": 0,
+      "applied_latency_samples": 0,
+      "first_nonzero_delay_samples": 0,
+      "peak_delay_samples": 0,
+      "peak_delay_ms": 0.0,
+      "input_sha256": "94cbe0e15f08607b0ee06a317750c19c00d9c7be8e2455035049090ffe1238c3",
+      "native_output_sha256": "8c25f32fd31b6801a5b9955ce2636f3f00f0d018c74e7da41276a1b4b8b612f9",
+      "fixed_output_sha256": "e35ba484249192cab93170312bf2e2a05261931c47787c64fb87d0679b2ab52d",
+      "policy_provenance": {
+        "requested": "native",
+        "api_version": 1,
+        "adaptive_capable": true,
+        "selection": "observed_default",
+        "effective": "adaptive",
+        "applied_latency_samples_at_selection": 0,
+        "applied_latency_samples_after_render": 0
+      },
+      "fixed_baseline_output_sha256": "4841443b358a37268feda5aeeb136217e261ec84b6df8d23fd0c6fea2898a91a",
+      "fixed_current_output_sha256": "4841443b358a37268feda5aeeb136217e261ec84b6df8d23fd0c6fea2898a91a",
+      "fixed_bytes_equal_baseline": true,
+      "native_finite": true,
+      "direct_vs_fixed": {
+        "original_frames": 33600,
+        "compared_frames": 31552,
+        "candidate_offset_frames": 2048,
+        "sample_rate": 96000,
+        "reference": {
+          "rms_dbfs": -20.012386073393508,
+          "peak_dbfs": -4.6808346259317775,
+          "dc_per_channel": [
+            -0.0005332481232471764,
+            0.0002666240616235882
+          ],
+          "clipped_samples": 0,
+          "silent": false
+        },
+        "candidate": {
+          "rms_dbfs": -20.012386073393508,
+          "peak_dbfs": -4.6808346259317775,
+          "dc_per_channel": [
+            -0.0005332481232471764,
+            0.0002666240616235882
+          ],
+          "clipped_samples": 0,
+          "silent": false
+        },
+        "residual_rms_dbfs": -240.0,
+        "snr_db": 219.9876139266065,
+        "correlation": 1.0,
+        "level_delta_db": 0.0,
+        "envelope_rmse": 0.0,
+        "spectral_magnitude_rmse_db": 0.0,
+        "normalization": "none",
+        "status": "measurement_only_not_a_compatibility_verdict"
+      }
+    },
+    {
+      "profile": "drive",
+      "rate": 96000,
+      "block": 128,
+      "controls": {
+        "Output": 0,
+        "Pitch": 0,
+        "Formant": 0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 50,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "expected_applied_latency_samples": 0,
+      "reported_latency_samples": 0,
+      "applied_latency_samples": 0,
+      "first_nonzero_delay_samples": 0,
+      "peak_delay_samples": 0,
+      "peak_delay_ms": 0.0,
+      "input_sha256": "94cbe0e15f08607b0ee06a317750c19c00d9c7be8e2455035049090ffe1238c3",
+      "native_output_sha256": "b9fddfc5b162fd81a25e8796e84b09b9040d0f9d1450fc2c987a2ebf41c7a8ff",
+      "fixed_output_sha256": "62dfab7a7a409c943f7cbb1a5df91a1878a362c0affcc428d1d4c90387395ad1",
+      "policy_provenance": {
+        "requested": "native",
+        "api_version": 1,
+        "adaptive_capable": true,
+        "selection": "observed_default",
+        "effective": "adaptive",
+        "applied_latency_samples_at_selection": 0,
+        "applied_latency_samples_after_render": 0
+      },
+      "fixed_baseline_output_sha256": "662977b945aff79c2d26ccb08212495becf164026f4656b98cee1d3512879ba7",
+      "fixed_current_output_sha256": "662977b945aff79c2d26ccb08212495becf164026f4656b98cee1d3512879ba7",
+      "fixed_bytes_equal_baseline": true,
+      "native_finite": true,
+      "direct_vs_fixed": {
+        "original_frames": 33600,
+        "compared_frames": 31552,
+        "candidate_offset_frames": 2048,
+        "sample_rate": 96000,
+        "reference": {
+          "rms_dbfs": -17.66372018840356,
+          "peak_dbfs": -5.214681697642676,
+          "dc_per_channel": [
+            -0.00044771016109734774,
+            -7.74530490161851e-05
+          ],
+          "clipped_samples": 0,
+          "silent": false
+        },
+        "candidate": {
+          "rms_dbfs": -17.66372018840356,
+          "peak_dbfs": -5.214679810266604,
+          "dc_per_channel": [
+            -0.00044766379869543016,
+            -7.742629532003775e-05
+          ],
+          "clipped_samples": 0,
+          "silent": false
+        },
+        "residual_rms_dbfs": -139.09994645270095,
+        "snr_db": 121.43622626429739,
+        "correlation": 1.0,
+        "level_delta_db": 0.0,
+        "envelope_rmse": 1.4154877270300403e-08,
+        "spectral_magnitude_rmse_db": 3.5989110450462773e-06,
+        "normalization": "none",
+        "status": "measurement_only_not_a_compatibility_verdict"
+      }
+    },
+    {
+      "profile": "gain_mix_drive",
+      "rate": 96000,
+      "block": 128,
+      "controls": {
+        "Output": -6,
+        "Pitch": 0,
+        "Formant": 0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 25,
+        "Mix": 60,
+        "Bypass": 0
+      },
+      "expected_applied_latency_samples": 0,
+      "reported_latency_samples": 0,
+      "applied_latency_samples": 0,
+      "first_nonzero_delay_samples": 0,
+      "peak_delay_samples": 0,
+      "peak_delay_ms": 0.0,
+      "input_sha256": "94cbe0e15f08607b0ee06a317750c19c00d9c7be8e2455035049090ffe1238c3",
+      "native_output_sha256": "76f753d539a2e28a1e430ea4116a83836f929632d90c5eb769497302a2e04520",
+      "fixed_output_sha256": "7d4bc305d4e46cbaf575440f7568abc80990b6eec9e9f6e1ccf7cf049ff5ad5c",
+      "policy_provenance": {
+        "requested": "native",
+        "api_version": 1,
+        "adaptive_capable": true,
+        "selection": "observed_default",
+        "effective": "adaptive",
+        "applied_latency_samples_at_selection": 0,
+        "applied_latency_samples_after_render": 0
+      },
+      "fixed_baseline_output_sha256": "405afa2bf9c59ab7f3e724b303e883c8c19be600eca0e85747a1bace883bebb4",
+      "fixed_current_output_sha256": "405afa2bf9c59ab7f3e724b303e883c8c19be600eca0e85747a1bace883bebb4",
+      "fixed_bytes_equal_baseline": true,
+      "native_finite": true,
+      "direct_vs_fixed": {
+        "original_frames": 33600,
+        "compared_frames": 31552,
+        "candidate_offset_frames": 2048,
+        "sample_rate": 96000,
+        "reference": {
+          "rms_dbfs": -25.625033790507636,
+          "peak_dbfs": -10.701059162672845,
+          "dc_per_channel": [
+            -0.00022816422278992832,
+            0.00010187860607402399
+          ],
+          "clipped_samples": 0,
+          "silent": false
+        },
+        "candidate": {
+          "rms_dbfs": -25.625033790507636,
+          "peak_dbfs": -10.701059162672845,
+          "dc_per_channel": [
+            -0.00022816614364273846,
+            0.000101869685749989
+          ],
+          "clipped_samples": 0,
+          "silent": false
+        },
+        "residual_rms_dbfs": -154.69604472992336,
+        "snr_db": 129.07101093941574,
+        "correlation": 1.0000000441505967,
+        "level_delta_db": 0.0,
+        "envelope_rmse": 5.4504254443088485e-09,
+        "spectral_magnitude_rmse_db": 7.318621717882797e-07,
+        "normalization": "none",
+        "status": "measurement_only_not_a_compatibility_verdict"
+      }
+    },
+    {
+      "profile": "linked_zero",
+      "rate": 96000,
+      "block": 128,
+      "controls": {
+        "Output": 0,
+        "Pitch": 0,
+        "Formant": 0,
+        "Link": 1,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "expected_applied_latency_samples": 0,
+      "reported_latency_samples": 0,
+      "applied_latency_samples": 0,
+      "first_nonzero_delay_samples": 0,
+      "peak_delay_samples": 0,
+      "peak_delay_ms": 0.0,
+      "input_sha256": "94cbe0e15f08607b0ee06a317750c19c00d9c7be8e2455035049090ffe1238c3",
+      "native_output_sha256": "1e48650871e90352dd7ad782af016c3a66aedb4c62d0f90f361254bba12fdbbb",
+      "fixed_output_sha256": "3af58bc1f2d683cb895470b10292f57f329517dd56471c1442b5e3ced3532d45",
+      "policy_provenance": {
+        "requested": "native",
+        "api_version": 1,
+        "adaptive_capable": true,
+        "selection": "observed_default",
+        "effective": "adaptive",
+        "applied_latency_samples_at_selection": 0,
+        "applied_latency_samples_after_render": 0
+      },
+      "fixed_baseline_output_sha256": "97ba169384d3738d8903396eae903a150dd4ede7d2c1f4d6e7529799dee82fcd",
+      "fixed_current_output_sha256": "97ba169384d3738d8903396eae903a150dd4ede7d2c1f4d6e7529799dee82fcd",
+      "fixed_bytes_equal_baseline": true,
+      "native_finite": true,
+      "direct_vs_fixed": {
+        "original_frames": 33600,
+        "compared_frames": 31552,
+        "candidate_offset_frames": 2048,
+        "sample_rate": 96000,
+        "reference": {
+          "rms_dbfs": -20.01238542532083,
+          "peak_dbfs": -4.680833738497662,
+          "dc_per_channel": [
+            -0.0005332472501322627,
+            0.00026662362506613135
+          ],
+          "clipped_samples": 0,
+          "silent": false
+        },
+        "candidate": {
+          "rms_dbfs": -20.012386073393508,
+          "peak_dbfs": -4.680833738497662,
+          "dc_per_channel": [
+            -0.0005332478904165328,
+            0.0002666239452082664
+          ],
+          "clipped_samples": 0,
+          "silent": false
+        },
+        "residual_rms_dbfs": -158.32113428555016,
+        "snr_db": 138.30874886022931,
+        "correlation": 1.0000000484988856,
+        "level_delta_db": -6.480726781887824e-07,
+        "envelope_rmse": 6.585445078144403e-09,
+        "spectral_magnitude_rmse_db": 4.185103333441797e-07,
+        "normalization": "none",
+        "status": "measurement_only_not_a_compatibility_verdict"
+      }
+    },
+    {
+      "profile": "pitch_up",
+      "rate": 96000,
+      "block": 128,
+      "controls": {
+        "Output": 0,
+        "Pitch": 12,
+        "Formant": 0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "expected_applied_latency_samples": 2048,
+      "reported_latency_samples": 2048,
+      "applied_latency_samples": 2048,
+      "first_nonzero_delay_samples": 245,
+      "peak_delay_samples": 1409,
+      "peak_delay_ms": 14.677083333333334,
+      "input_sha256": "94cbe0e15f08607b0ee06a317750c19c00d9c7be8e2455035049090ffe1238c3",
+      "native_output_sha256": "4974a9bf997b146002c26abf7fbd9432d2bbc5c3ff858ce7492c49daf8681492",
+      "fixed_output_sha256": "4974a9bf997b146002c26abf7fbd9432d2bbc5c3ff858ce7492c49daf8681492",
+      "policy_provenance": {
+        "requested": "native",
+        "api_version": 1,
+        "adaptive_capable": true,
+        "selection": "observed_default",
+        "effective": "adaptive",
+        "applied_latency_samples_at_selection": 0,
+        "applied_latency_samples_after_render": 2048
+      },
+      "fixed_baseline_output_sha256": "2a0002d2a58fea7e87d717cb8772f6a52a351a3ecea2bee7e74f15a27b14ac13",
+      "fixed_current_output_sha256": "2a0002d2a58fea7e87d717cb8772f6a52a351a3ecea2bee7e74f15a27b14ac13",
+      "fixed_bytes_equal_baseline": true,
+      "native_finite": true,
+      "adaptive_studio_bytes_equal_fixed": true
+    },
+    {
+      "profile": "pitch_down",
+      "rate": 96000,
+      "block": 128,
+      "controls": {
+        "Output": 0,
+        "Pitch": -12,
+        "Formant": 0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "expected_applied_latency_samples": 2048,
+      "reported_latency_samples": 2048,
+      "applied_latency_samples": 2048,
+      "first_nonzero_delay_samples": 206,
+      "peak_delay_samples": 2624,
+      "peak_delay_ms": 27.333333333333332,
+      "input_sha256": "94cbe0e15f08607b0ee06a317750c19c00d9c7be8e2455035049090ffe1238c3",
+      "native_output_sha256": "915864ac0da5f7dd617c63e11d2969e4f2d625660d4a5c64ba5efab81cf8c136",
+      "fixed_output_sha256": "915864ac0da5f7dd617c63e11d2969e4f2d625660d4a5c64ba5efab81cf8c136",
+      "policy_provenance": {
+        "requested": "native",
+        "api_version": 1,
+        "adaptive_capable": true,
+        "selection": "observed_default",
+        "effective": "adaptive",
+        "applied_latency_samples_at_selection": 0,
+        "applied_latency_samples_after_render": 2048
+      },
+      "fixed_baseline_output_sha256": "dd38d3e0b833681f4f89141bc14e96e81516f2b176a357b4ddba23cbe7648754",
+      "fixed_current_output_sha256": "dd38d3e0b833681f4f89141bc14e96e81516f2b176a357b4ddba23cbe7648754",
+      "fixed_bytes_equal_baseline": true,
+      "native_finite": true,
+      "adaptive_studio_bytes_equal_fixed": true
+    },
+    {
+      "profile": "formant_up",
+      "rate": 96000,
+      "block": 128,
+      "controls": {
+        "Output": 0,
+        "Pitch": 0,
+        "Formant": 12,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "expected_applied_latency_samples": 2048,
+      "reported_latency_samples": 2048,
+      "applied_latency_samples": 2048,
+      "first_nonzero_delay_samples": 248,
+      "peak_delay_samples": 2048,
+      "peak_delay_ms": 21.333333333333332,
+      "input_sha256": "94cbe0e15f08607b0ee06a317750c19c00d9c7be8e2455035049090ffe1238c3",
+      "native_output_sha256": "2f69a8ce8c771bc0f30bc59a2807067075779e031b2170439cfcabd6cb414db4",
+      "fixed_output_sha256": "2f69a8ce8c771bc0f30bc59a2807067075779e031b2170439cfcabd6cb414db4",
+      "policy_provenance": {
+        "requested": "native",
+        "api_version": 1,
+        "adaptive_capable": true,
+        "selection": "observed_default",
+        "effective": "adaptive",
+        "applied_latency_samples_at_selection": 0,
+        "applied_latency_samples_after_render": 2048
+      },
+      "fixed_baseline_output_sha256": "21cb202a6af9081652e88da8d81ece0e80354ebfb6041a579be0abe1ec91701e",
+      "fixed_current_output_sha256": "21cb202a6af9081652e88da8d81ece0e80354ebfb6041a579be0abe1ec91701e",
+      "fixed_bytes_equal_baseline": true,
+      "native_finite": true,
+      "adaptive_studio_bytes_equal_fixed": true
+    },
+    {
+      "profile": "formant_down",
+      "rate": 96000,
+      "block": 128,
+      "controls": {
+        "Output": 0,
+        "Pitch": 0,
+        "Formant": -12,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "expected_applied_latency_samples": 2048,
+      "reported_latency_samples": 2048,
+      "applied_latency_samples": 2048,
+      "first_nonzero_delay_samples": 248,
+      "peak_delay_samples": 2048,
+      "peak_delay_ms": 21.333333333333332,
+      "input_sha256": "94cbe0e15f08607b0ee06a317750c19c00d9c7be8e2455035049090ffe1238c3",
+      "native_output_sha256": "6b2262b225eb3a6b4d19423c635e71dd509a87552903691b8d9eb2f09944a851",
+      "fixed_output_sha256": "6b2262b225eb3a6b4d19423c635e71dd509a87552903691b8d9eb2f09944a851",
+      "policy_provenance": {
+        "requested": "native",
+        "api_version": 1,
+        "adaptive_capable": true,
+        "selection": "observed_default",
+        "effective": "adaptive",
+        "applied_latency_samples_at_selection": 0,
+        "applied_latency_samples_after_render": 2048
+      },
+      "fixed_baseline_output_sha256": "bea6b1683e912e58f10ee9b79b08309daf8899022783fb754234ab40b0687bcb",
+      "fixed_current_output_sha256": "bea6b1683e912e58f10ee9b79b08309daf8899022783fb754234ab40b0687bcb",
+      "fixed_bytes_equal_baseline": true,
+      "native_finite": true,
+      "adaptive_studio_bytes_equal_fixed": true
+    },
+    {
+      "profile": "quantize",
+      "rate": 96000,
+      "block": 128,
+      "controls": {
+        "Output": 0,
+        "Pitch": 0,
+        "Formant": 0,
+        "Link": 0,
+        "Mode": 1,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "expected_applied_latency_samples": 2048,
+      "reported_latency_samples": 2048,
+      "applied_latency_samples": 2048,
+      "first_nonzero_delay_samples": 2048,
+      "peak_delay_samples": 2048,
+      "peak_delay_ms": 21.333333333333332,
+      "input_sha256": "94cbe0e15f08607b0ee06a317750c19c00d9c7be8e2455035049090ffe1238c3",
+      "native_output_sha256": "3af58bc1f2d683cb895470b10292f57f329517dd56471c1442b5e3ced3532d45",
+      "fixed_output_sha256": "3af58bc1f2d683cb895470b10292f57f329517dd56471c1442b5e3ced3532d45",
+      "policy_provenance": {
+        "requested": "native",
+        "api_version": 1,
+        "adaptive_capable": true,
+        "selection": "observed_default",
+        "effective": "adaptive",
+        "applied_latency_samples_at_selection": 0,
+        "applied_latency_samples_after_render": 2048
+      },
+      "fixed_baseline_output_sha256": "97ba169384d3738d8903396eae903a150dd4ede7d2c1f4d6e7529799dee82fcd",
+      "fixed_current_output_sha256": "97ba169384d3738d8903396eae903a150dd4ede7d2c1f4d6e7529799dee82fcd",
+      "fixed_bytes_equal_baseline": true,
+      "native_finite": true,
+      "adaptive_studio_bytes_equal_fixed": true
+    },
+    {
+      "profile": "robot",
+      "rate": 96000,
+      "block": 128,
+      "controls": {
+        "Output": 0,
+        "Pitch": 0,
+        "Formant": 0,
+        "Link": 0,
+        "Mode": 2,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "expected_applied_latency_samples": 2048,
+      "reported_latency_samples": 2048,
+      "applied_latency_samples": 2048,
+      "first_nonzero_delay_samples": 2048,
+      "peak_delay_samples": 2048,
+      "peak_delay_ms": 21.333333333333332,
+      "input_sha256": "94cbe0e15f08607b0ee06a317750c19c00d9c7be8e2455035049090ffe1238c3",
+      "native_output_sha256": "3af58bc1f2d683cb895470b10292f57f329517dd56471c1442b5e3ced3532d45",
+      "fixed_output_sha256": "3af58bc1f2d683cb895470b10292f57f329517dd56471c1442b5e3ced3532d45",
+      "policy_provenance": {
+        "requested": "native",
+        "api_version": 1,
+        "adaptive_capable": true,
+        "selection": "observed_default",
+        "effective": "adaptive",
+        "applied_latency_samples_at_selection": 0,
+        "applied_latency_samples_after_render": 2048
+      },
+      "fixed_baseline_output_sha256": "97ba169384d3738d8903396eae903a150dd4ede7d2c1f4d6e7529799dee82fcd",
+      "fixed_current_output_sha256": "97ba169384d3738d8903396eae903a150dd4ede7d2c1f4d6e7529799dee82fcd",
+      "fixed_bytes_equal_baseline": true,
+      "native_finite": true,
+      "adaptive_studio_bytes_equal_fixed": true
+    },
+    {
+      "profile": "neutral",
+      "rate": 96000,
+      "block": 511,
+      "controls": {
+        "Output": 0,
+        "Pitch": 0,
+        "Formant": 0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "expected_applied_latency_samples": 0,
+      "reported_latency_samples": 0,
+      "applied_latency_samples": 0,
+      "first_nonzero_delay_samples": 0,
+      "peak_delay_samples": 0,
+      "peak_delay_ms": 0.0,
+      "input_sha256": "94cbe0e15f08607b0ee06a317750c19c00d9c7be8e2455035049090ffe1238c3",
+      "native_output_sha256": "1e48650871e90352dd7ad782af016c3a66aedb4c62d0f90f361254bba12fdbbb",
+      "fixed_output_sha256": "3af58bc1f2d683cb895470b10292f57f329517dd56471c1442b5e3ced3532d45",
+      "policy_provenance": {
+        "requested": "native",
+        "api_version": 1,
+        "adaptive_capable": true,
+        "selection": "observed_default",
+        "effective": "adaptive",
+        "applied_latency_samples_at_selection": 0,
+        "applied_latency_samples_after_render": 0
+      },
+      "fixed_baseline_output_sha256": "97ba169384d3738d8903396eae903a150dd4ede7d2c1f4d6e7529799dee82fcd",
+      "fixed_current_output_sha256": "97ba169384d3738d8903396eae903a150dd4ede7d2c1f4d6e7529799dee82fcd",
+      "fixed_bytes_equal_baseline": true,
+      "native_finite": true,
+      "direct_vs_fixed": {
+        "original_frames": 33600,
+        "compared_frames": 31552,
+        "candidate_offset_frames": 2048,
+        "sample_rate": 96000,
+        "reference": {
+          "rms_dbfs": -20.01238542532083,
+          "peak_dbfs": -4.680833738497662,
+          "dc_per_channel": [
+            -0.0005332472501322627,
+            0.00026662362506613135
+          ],
+          "clipped_samples": 0,
+          "silent": false
+        },
+        "candidate": {
+          "rms_dbfs": -20.012386073393508,
+          "peak_dbfs": -4.680833738497662,
+          "dc_per_channel": [
+            -0.0005332478904165328,
+            0.0002666239452082664
+          ],
+          "clipped_samples": 0,
+          "silent": false
+        },
+        "residual_rms_dbfs": -158.32113428555016,
+        "snr_db": 138.30874886022931,
+        "correlation": 1.0000000484988856,
+        "level_delta_db": -6.480726781887824e-07,
+        "envelope_rmse": 6.585445078144403e-09,
+        "spectral_magnitude_rmse_db": 4.185103333441797e-07,
+        "normalization": "none",
+        "status": "measurement_only_not_a_compatibility_verdict"
+      }
+    },
+    {
+      "profile": "dry",
+      "rate": 96000,
+      "block": 511,
+      "controls": {
+        "Output": 0,
+        "Pitch": 0,
+        "Formant": 0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 0,
+        "Bypass": 0
+      },
+      "expected_applied_latency_samples": 0,
+      "reported_latency_samples": 0,
+      "applied_latency_samples": 0,
+      "first_nonzero_delay_samples": 0,
+      "peak_delay_samples": 0,
+      "peak_delay_ms": 0.0,
+      "input_sha256": "94cbe0e15f08607b0ee06a317750c19c00d9c7be8e2455035049090ffe1238c3",
+      "native_output_sha256": "1e48650871e90352dd7ad782af016c3a66aedb4c62d0f90f361254bba12fdbbb",
+      "fixed_output_sha256": "25c95d2e5551c5f69d2837bac20755dabd6c95d77a0b2428851980fb141bafcb",
+      "policy_provenance": {
+        "requested": "native",
+        "api_version": 1,
+        "adaptive_capable": true,
+        "selection": "observed_default",
+        "effective": "adaptive",
+        "applied_latency_samples_at_selection": 0,
+        "applied_latency_samples_after_render": 0
+      },
+      "fixed_baseline_output_sha256": "1521aa985ad5be01e97f284f33ed81d501a53d0be0c6a45fce7a3f346158fb22",
+      "fixed_current_output_sha256": "1521aa985ad5be01e97f284f33ed81d501a53d0be0c6a45fce7a3f346158fb22",
+      "fixed_bytes_equal_baseline": true,
+      "native_finite": true,
+      "direct_vs_fixed": {
+        "original_frames": 33600,
+        "compared_frames": 31552,
+        "candidate_offset_frames": 2048,
+        "sample_rate": 96000,
+        "reference": {
+          "rms_dbfs": -20.01238542532083,
+          "peak_dbfs": -4.680833738497662,
+          "dc_per_channel": [
+            -0.0005332472501322627,
+            0.00026662362506613135
+          ],
+          "clipped_samples": 0,
+          "silent": false
+        },
+        "candidate": {
+          "rms_dbfs": -20.01238542532083,
+          "peak_dbfs": -4.680833738497662,
+          "dc_per_channel": [
+            -0.0005332472501322627,
+            0.00026662362506613135
+          ],
+          "clipped_samples": 0,
+          "silent": false
+        },
+        "residual_rms_dbfs": -240.0,
+        "snr_db": 219.98761457467918,
+        "correlation": 1.0,
+        "level_delta_db": 0.0,
+        "envelope_rmse": 0.0,
+        "spectral_magnitude_rmse_db": 0.0,
+        "normalization": "none",
+        "status": "measurement_only_not_a_compatibility_verdict"
+      }
+    },
+    {
+      "profile": "bypass",
+      "rate": 96000,
+      "block": 511,
+      "controls": {
+        "Output": 0,
+        "Pitch": 0,
+        "Formant": 0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 1
+      },
+      "expected_applied_latency_samples": 0,
+      "reported_latency_samples": 0,
+      "applied_latency_samples": 0,
+      "first_nonzero_delay_samples": 0,
+      "peak_delay_samples": 0,
+      "peak_delay_ms": 0.0,
+      "input_sha256": "94cbe0e15f08607b0ee06a317750c19c00d9c7be8e2455035049090ffe1238c3",
+      "native_output_sha256": "8c25f32fd31b6801a5b9955ce2636f3f00f0d018c74e7da41276a1b4b8b612f9",
+      "fixed_output_sha256": "e35ba484249192cab93170312bf2e2a05261931c47787c64fb87d0679b2ab52d",
+      "policy_provenance": {
+        "requested": "native",
+        "api_version": 1,
+        "adaptive_capable": true,
+        "selection": "observed_default",
+        "effective": "adaptive",
+        "applied_latency_samples_at_selection": 0,
+        "applied_latency_samples_after_render": 0
+      },
+      "fixed_baseline_output_sha256": "4841443b358a37268feda5aeeb136217e261ec84b6df8d23fd0c6fea2898a91a",
+      "fixed_current_output_sha256": "4841443b358a37268feda5aeeb136217e261ec84b6df8d23fd0c6fea2898a91a",
+      "fixed_bytes_equal_baseline": true,
+      "native_finite": true,
+      "direct_vs_fixed": {
+        "original_frames": 33600,
+        "compared_frames": 31552,
+        "candidate_offset_frames": 2048,
+        "sample_rate": 96000,
+        "reference": {
+          "rms_dbfs": -20.012386073393508,
+          "peak_dbfs": -4.6808346259317775,
+          "dc_per_channel": [
+            -0.0005332481232471764,
+            0.0002666240616235882
+          ],
+          "clipped_samples": 0,
+          "silent": false
+        },
+        "candidate": {
+          "rms_dbfs": -20.012386073393508,
+          "peak_dbfs": -4.6808346259317775,
+          "dc_per_channel": [
+            -0.0005332481232471764,
+            0.0002666240616235882
+          ],
+          "clipped_samples": 0,
+          "silent": false
+        },
+        "residual_rms_dbfs": -240.0,
+        "snr_db": 219.9876139266065,
+        "correlation": 1.0,
+        "level_delta_db": 0.0,
+        "envelope_rmse": 0.0,
+        "spectral_magnitude_rmse_db": 0.0,
+        "normalization": "none",
+        "status": "measurement_only_not_a_compatibility_verdict"
+      }
+    },
+    {
+      "profile": "drive",
+      "rate": 96000,
+      "block": 511,
+      "controls": {
+        "Output": 0,
+        "Pitch": 0,
+        "Formant": 0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 50,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "expected_applied_latency_samples": 0,
+      "reported_latency_samples": 0,
+      "applied_latency_samples": 0,
+      "first_nonzero_delay_samples": 0,
+      "peak_delay_samples": 0,
+      "peak_delay_ms": 0.0,
+      "input_sha256": "94cbe0e15f08607b0ee06a317750c19c00d9c7be8e2455035049090ffe1238c3",
+      "native_output_sha256": "b9fddfc5b162fd81a25e8796e84b09b9040d0f9d1450fc2c987a2ebf41c7a8ff",
+      "fixed_output_sha256": "62dfab7a7a409c943f7cbb1a5df91a1878a362c0affcc428d1d4c90387395ad1",
+      "policy_provenance": {
+        "requested": "native",
+        "api_version": 1,
+        "adaptive_capable": true,
+        "selection": "observed_default",
+        "effective": "adaptive",
+        "applied_latency_samples_at_selection": 0,
+        "applied_latency_samples_after_render": 0
+      },
+      "fixed_baseline_output_sha256": "662977b945aff79c2d26ccb08212495becf164026f4656b98cee1d3512879ba7",
+      "fixed_current_output_sha256": "662977b945aff79c2d26ccb08212495becf164026f4656b98cee1d3512879ba7",
+      "fixed_bytes_equal_baseline": true,
+      "native_finite": true,
+      "direct_vs_fixed": {
+        "original_frames": 33600,
+        "compared_frames": 31552,
+        "candidate_offset_frames": 2048,
+        "sample_rate": 96000,
+        "reference": {
+          "rms_dbfs": -17.66372018840356,
+          "peak_dbfs": -5.214681697642676,
+          "dc_per_channel": [
+            -0.00044771016109734774,
+            -7.74530490161851e-05
+          ],
+          "clipped_samples": 0,
+          "silent": false
+        },
+        "candidate": {
+          "rms_dbfs": -17.66372018840356,
+          "peak_dbfs": -5.214679810266604,
+          "dc_per_channel": [
+            -0.00044766379869543016,
+            -7.742629532003775e-05
+          ],
+          "clipped_samples": 0,
+          "silent": false
+        },
+        "residual_rms_dbfs": -139.09994645270095,
+        "snr_db": 121.43622626429739,
+        "correlation": 1.0,
+        "level_delta_db": 0.0,
+        "envelope_rmse": 1.4154877270300403e-08,
+        "spectral_magnitude_rmse_db": 3.5989110450462773e-06,
+        "normalization": "none",
+        "status": "measurement_only_not_a_compatibility_verdict"
+      }
+    },
+    {
+      "profile": "gain_mix_drive",
+      "rate": 96000,
+      "block": 511,
+      "controls": {
+        "Output": -6,
+        "Pitch": 0,
+        "Formant": 0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 25,
+        "Mix": 60,
+        "Bypass": 0
+      },
+      "expected_applied_latency_samples": 0,
+      "reported_latency_samples": 0,
+      "applied_latency_samples": 0,
+      "first_nonzero_delay_samples": 0,
+      "peak_delay_samples": 0,
+      "peak_delay_ms": 0.0,
+      "input_sha256": "94cbe0e15f08607b0ee06a317750c19c00d9c7be8e2455035049090ffe1238c3",
+      "native_output_sha256": "76f753d539a2e28a1e430ea4116a83836f929632d90c5eb769497302a2e04520",
+      "fixed_output_sha256": "7d4bc305d4e46cbaf575440f7568abc80990b6eec9e9f6e1ccf7cf049ff5ad5c",
+      "policy_provenance": {
+        "requested": "native",
+        "api_version": 1,
+        "adaptive_capable": true,
+        "selection": "observed_default",
+        "effective": "adaptive",
+        "applied_latency_samples_at_selection": 0,
+        "applied_latency_samples_after_render": 0
+      },
+      "fixed_baseline_output_sha256": "405afa2bf9c59ab7f3e724b303e883c8c19be600eca0e85747a1bace883bebb4",
+      "fixed_current_output_sha256": "405afa2bf9c59ab7f3e724b303e883c8c19be600eca0e85747a1bace883bebb4",
+      "fixed_bytes_equal_baseline": true,
+      "native_finite": true,
+      "direct_vs_fixed": {
+        "original_frames": 33600,
+        "compared_frames": 31552,
+        "candidate_offset_frames": 2048,
+        "sample_rate": 96000,
+        "reference": {
+          "rms_dbfs": -25.625033790507636,
+          "peak_dbfs": -10.701059162672845,
+          "dc_per_channel": [
+            -0.00022816422278992832,
+            0.00010187860607402399
+          ],
+          "clipped_samples": 0,
+          "silent": false
+        },
+        "candidate": {
+          "rms_dbfs": -25.625033790507636,
+          "peak_dbfs": -10.701059162672845,
+          "dc_per_channel": [
+            -0.00022816614364273846,
+            0.000101869685749989
+          ],
+          "clipped_samples": 0,
+          "silent": false
+        },
+        "residual_rms_dbfs": -154.69604472992336,
+        "snr_db": 129.07101093941574,
+        "correlation": 1.0000000441505967,
+        "level_delta_db": 0.0,
+        "envelope_rmse": 5.4504254443088485e-09,
+        "spectral_magnitude_rmse_db": 7.318621717882797e-07,
+        "normalization": "none",
+        "status": "measurement_only_not_a_compatibility_verdict"
+      }
+    },
+    {
+      "profile": "linked_zero",
+      "rate": 96000,
+      "block": 511,
+      "controls": {
+        "Output": 0,
+        "Pitch": 0,
+        "Formant": 0,
+        "Link": 1,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "expected_applied_latency_samples": 0,
+      "reported_latency_samples": 0,
+      "applied_latency_samples": 0,
+      "first_nonzero_delay_samples": 0,
+      "peak_delay_samples": 0,
+      "peak_delay_ms": 0.0,
+      "input_sha256": "94cbe0e15f08607b0ee06a317750c19c00d9c7be8e2455035049090ffe1238c3",
+      "native_output_sha256": "1e48650871e90352dd7ad782af016c3a66aedb4c62d0f90f361254bba12fdbbb",
+      "fixed_output_sha256": "3af58bc1f2d683cb895470b10292f57f329517dd56471c1442b5e3ced3532d45",
+      "policy_provenance": {
+        "requested": "native",
+        "api_version": 1,
+        "adaptive_capable": true,
+        "selection": "observed_default",
+        "effective": "adaptive",
+        "applied_latency_samples_at_selection": 0,
+        "applied_latency_samples_after_render": 0
+      },
+      "fixed_baseline_output_sha256": "97ba169384d3738d8903396eae903a150dd4ede7d2c1f4d6e7529799dee82fcd",
+      "fixed_current_output_sha256": "97ba169384d3738d8903396eae903a150dd4ede7d2c1f4d6e7529799dee82fcd",
+      "fixed_bytes_equal_baseline": true,
+      "native_finite": true,
+      "direct_vs_fixed": {
+        "original_frames": 33600,
+        "compared_frames": 31552,
+        "candidate_offset_frames": 2048,
+        "sample_rate": 96000,
+        "reference": {
+          "rms_dbfs": -20.01238542532083,
+          "peak_dbfs": -4.680833738497662,
+          "dc_per_channel": [
+            -0.0005332472501322627,
+            0.00026662362506613135
+          ],
+          "clipped_samples": 0,
+          "silent": false
+        },
+        "candidate": {
+          "rms_dbfs": -20.012386073393508,
+          "peak_dbfs": -4.680833738497662,
+          "dc_per_channel": [
+            -0.0005332478904165328,
+            0.0002666239452082664
+          ],
+          "clipped_samples": 0,
+          "silent": false
+        },
+        "residual_rms_dbfs": -158.32113428555016,
+        "snr_db": 138.30874886022931,
+        "correlation": 1.0000000484988856,
+        "level_delta_db": -6.480726781887824e-07,
+        "envelope_rmse": 6.585445078144403e-09,
+        "spectral_magnitude_rmse_db": 4.185103333441797e-07,
+        "normalization": "none",
+        "status": "measurement_only_not_a_compatibility_verdict"
+      }
+    },
+    {
+      "profile": "pitch_up",
+      "rate": 96000,
+      "block": 511,
+      "controls": {
+        "Output": 0,
+        "Pitch": 12,
+        "Formant": 0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "expected_applied_latency_samples": 2048,
+      "reported_latency_samples": 2048,
+      "applied_latency_samples": 2048,
+      "first_nonzero_delay_samples": 245,
+      "peak_delay_samples": 1409,
+      "peak_delay_ms": 14.677083333333334,
+      "input_sha256": "94cbe0e15f08607b0ee06a317750c19c00d9c7be8e2455035049090ffe1238c3",
+      "native_output_sha256": "4974a9bf997b146002c26abf7fbd9432d2bbc5c3ff858ce7492c49daf8681492",
+      "fixed_output_sha256": "4974a9bf997b146002c26abf7fbd9432d2bbc5c3ff858ce7492c49daf8681492",
+      "policy_provenance": {
+        "requested": "native",
+        "api_version": 1,
+        "adaptive_capable": true,
+        "selection": "observed_default",
+        "effective": "adaptive",
+        "applied_latency_samples_at_selection": 0,
+        "applied_latency_samples_after_render": 2048
+      },
+      "fixed_baseline_output_sha256": "2a0002d2a58fea7e87d717cb8772f6a52a351a3ecea2bee7e74f15a27b14ac13",
+      "fixed_current_output_sha256": "2a0002d2a58fea7e87d717cb8772f6a52a351a3ecea2bee7e74f15a27b14ac13",
+      "fixed_bytes_equal_baseline": true,
+      "native_finite": true,
+      "adaptive_studio_bytes_equal_fixed": true
+    },
+    {
+      "profile": "pitch_down",
+      "rate": 96000,
+      "block": 511,
+      "controls": {
+        "Output": 0,
+        "Pitch": -12,
+        "Formant": 0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "expected_applied_latency_samples": 2048,
+      "reported_latency_samples": 2048,
+      "applied_latency_samples": 2048,
+      "first_nonzero_delay_samples": 206,
+      "peak_delay_samples": 2624,
+      "peak_delay_ms": 27.333333333333332,
+      "input_sha256": "94cbe0e15f08607b0ee06a317750c19c00d9c7be8e2455035049090ffe1238c3",
+      "native_output_sha256": "915864ac0da5f7dd617c63e11d2969e4f2d625660d4a5c64ba5efab81cf8c136",
+      "fixed_output_sha256": "915864ac0da5f7dd617c63e11d2969e4f2d625660d4a5c64ba5efab81cf8c136",
+      "policy_provenance": {
+        "requested": "native",
+        "api_version": 1,
+        "adaptive_capable": true,
+        "selection": "observed_default",
+        "effective": "adaptive",
+        "applied_latency_samples_at_selection": 0,
+        "applied_latency_samples_after_render": 2048
+      },
+      "fixed_baseline_output_sha256": "dd38d3e0b833681f4f89141bc14e96e81516f2b176a357b4ddba23cbe7648754",
+      "fixed_current_output_sha256": "dd38d3e0b833681f4f89141bc14e96e81516f2b176a357b4ddba23cbe7648754",
+      "fixed_bytes_equal_baseline": true,
+      "native_finite": true,
+      "adaptive_studio_bytes_equal_fixed": true
+    },
+    {
+      "profile": "formant_up",
+      "rate": 96000,
+      "block": 511,
+      "controls": {
+        "Output": 0,
+        "Pitch": 0,
+        "Formant": 12,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "expected_applied_latency_samples": 2048,
+      "reported_latency_samples": 2048,
+      "applied_latency_samples": 2048,
+      "first_nonzero_delay_samples": 248,
+      "peak_delay_samples": 2048,
+      "peak_delay_ms": 21.333333333333332,
+      "input_sha256": "94cbe0e15f08607b0ee06a317750c19c00d9c7be8e2455035049090ffe1238c3",
+      "native_output_sha256": "2f69a8ce8c771bc0f30bc59a2807067075779e031b2170439cfcabd6cb414db4",
+      "fixed_output_sha256": "2f69a8ce8c771bc0f30bc59a2807067075779e031b2170439cfcabd6cb414db4",
+      "policy_provenance": {
+        "requested": "native",
+        "api_version": 1,
+        "adaptive_capable": true,
+        "selection": "observed_default",
+        "effective": "adaptive",
+        "applied_latency_samples_at_selection": 0,
+        "applied_latency_samples_after_render": 2048
+      },
+      "fixed_baseline_output_sha256": "21cb202a6af9081652e88da8d81ece0e80354ebfb6041a579be0abe1ec91701e",
+      "fixed_current_output_sha256": "21cb202a6af9081652e88da8d81ece0e80354ebfb6041a579be0abe1ec91701e",
+      "fixed_bytes_equal_baseline": true,
+      "native_finite": true,
+      "adaptive_studio_bytes_equal_fixed": true
+    },
+    {
+      "profile": "formant_down",
+      "rate": 96000,
+      "block": 511,
+      "controls": {
+        "Output": 0,
+        "Pitch": 0,
+        "Formant": -12,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "expected_applied_latency_samples": 2048,
+      "reported_latency_samples": 2048,
+      "applied_latency_samples": 2048,
+      "first_nonzero_delay_samples": 248,
+      "peak_delay_samples": 2048,
+      "peak_delay_ms": 21.333333333333332,
+      "input_sha256": "94cbe0e15f08607b0ee06a317750c19c00d9c7be8e2455035049090ffe1238c3",
+      "native_output_sha256": "6b2262b225eb3a6b4d19423c635e71dd509a87552903691b8d9eb2f09944a851",
+      "fixed_output_sha256": "6b2262b225eb3a6b4d19423c635e71dd509a87552903691b8d9eb2f09944a851",
+      "policy_provenance": {
+        "requested": "native",
+        "api_version": 1,
+        "adaptive_capable": true,
+        "selection": "observed_default",
+        "effective": "adaptive",
+        "applied_latency_samples_at_selection": 0,
+        "applied_latency_samples_after_render": 2048
+      },
+      "fixed_baseline_output_sha256": "bea6b1683e912e58f10ee9b79b08309daf8899022783fb754234ab40b0687bcb",
+      "fixed_current_output_sha256": "bea6b1683e912e58f10ee9b79b08309daf8899022783fb754234ab40b0687bcb",
+      "fixed_bytes_equal_baseline": true,
+      "native_finite": true,
+      "adaptive_studio_bytes_equal_fixed": true
+    },
+    {
+      "profile": "quantize",
+      "rate": 96000,
+      "block": 511,
+      "controls": {
+        "Output": 0,
+        "Pitch": 0,
+        "Formant": 0,
+        "Link": 0,
+        "Mode": 1,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "expected_applied_latency_samples": 2048,
+      "reported_latency_samples": 2048,
+      "applied_latency_samples": 2048,
+      "first_nonzero_delay_samples": 2048,
+      "peak_delay_samples": 2048,
+      "peak_delay_ms": 21.333333333333332,
+      "input_sha256": "94cbe0e15f08607b0ee06a317750c19c00d9c7be8e2455035049090ffe1238c3",
+      "native_output_sha256": "3af58bc1f2d683cb895470b10292f57f329517dd56471c1442b5e3ced3532d45",
+      "fixed_output_sha256": "3af58bc1f2d683cb895470b10292f57f329517dd56471c1442b5e3ced3532d45",
+      "policy_provenance": {
+        "requested": "native",
+        "api_version": 1,
+        "adaptive_capable": true,
+        "selection": "observed_default",
+        "effective": "adaptive",
+        "applied_latency_samples_at_selection": 0,
+        "applied_latency_samples_after_render": 2048
+      },
+      "fixed_baseline_output_sha256": "97ba169384d3738d8903396eae903a150dd4ede7d2c1f4d6e7529799dee82fcd",
+      "fixed_current_output_sha256": "97ba169384d3738d8903396eae903a150dd4ede7d2c1f4d6e7529799dee82fcd",
+      "fixed_bytes_equal_baseline": true,
+      "native_finite": true,
+      "adaptive_studio_bytes_equal_fixed": true
+    },
+    {
+      "profile": "robot",
+      "rate": 96000,
+      "block": 511,
+      "controls": {
+        "Output": 0,
+        "Pitch": 0,
+        "Formant": 0,
+        "Link": 0,
+        "Mode": 2,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "expected_applied_latency_samples": 2048,
+      "reported_latency_samples": 2048,
+      "applied_latency_samples": 2048,
+      "first_nonzero_delay_samples": 2048,
+      "peak_delay_samples": 2048,
+      "peak_delay_ms": 21.333333333333332,
+      "input_sha256": "94cbe0e15f08607b0ee06a317750c19c00d9c7be8e2455035049090ffe1238c3",
+      "native_output_sha256": "3af58bc1f2d683cb895470b10292f57f329517dd56471c1442b5e3ced3532d45",
+      "fixed_output_sha256": "3af58bc1f2d683cb895470b10292f57f329517dd56471c1442b5e3ced3532d45",
+      "policy_provenance": {
+        "requested": "native",
+        "api_version": 1,
+        "adaptive_capable": true,
+        "selection": "observed_default",
+        "effective": "adaptive",
+        "applied_latency_samples_at_selection": 0,
+        "applied_latency_samples_after_render": 2048
+      },
+      "fixed_baseline_output_sha256": "97ba169384d3738d8903396eae903a150dd4ede7d2c1f4d6e7529799dee82fcd",
+      "fixed_current_output_sha256": "97ba169384d3738d8903396eae903a150dd4ede7d2c1f4d6e7529799dee82fcd",
+      "fixed_bytes_equal_baseline": true,
+      "native_finite": true,
+      "adaptive_studio_bytes_equal_fixed": true
+    }
+  ],
+  "limitations": [
+    "Static fresh-instance settings; live handoffs and lifecycle are tested separately",
+    "Native Mac ABI timing, not MPC end-to-end monitoring latency",
+    "Shifted/tuning impulse onsets/peaks may differ from declared algorithmic delay",
+    "Accepted normalized Output zero is not exactly unity gain in float32"
+  ]
+}

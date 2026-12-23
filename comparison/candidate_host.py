@@ -38,6 +38,48 @@ PARAMETERS = [
     ('Link', 0, 1), ('Mode', 0, 2), ('Drive', 0, 100), ('Mix', 0, 100), ('Bypass', 0, 1),
 ]
 DEFAULTS = dict(Output=0, Pitch=0, Formant=0, Link=0, Mode=0, Drive=0, Mix=100, Bypass=0)
+LATENCY_VENDOR_INDEX = 0x56784C74  # Native effVendorSpecific FOURCC 'VxLt'.
+LATENCY_POLICIES = {'fixed': 0, 'adaptive': 1}
+
+
+def select_latency_policy(dispatch, policy='fixed'):
+    """Select VoxShift's native latency policy while the instance is suspended.
+
+    ``fixed`` preserves historical comparison timing. ``adaptive`` explicitly
+    requires the new capability. ``native`` observes the actual compiled
+    default without a setter. Selector-less legacy libraries remain as built;
+    their provenance never claims that an unavailable policy was selected.
+    No signal delay, compensation or fallback DSP is implemented here.
+    """
+    if policy not in (*LATENCY_POLICIES, 'native'):
+        raise ValueError('Unknown VoxShift latency policy: ' + str(policy))
+    version = int(dispatch(50, index=LATENCY_VENDOR_INDEX, value=0))
+    if version == 0:
+        if policy == 'adaptive':
+            raise ValueError('Adaptive latency policy is unavailable in this library')
+        return {'requested': policy, 'api_version': None,
+                'selection': 'unsupported', 'effective': 'legacy_as_built'}
+    if version != 1:
+        raise ValueError('Unsupported VoxShift latency policy API version: ' + str(version))
+    capable = bool(dispatch(50, index=LATENCY_VENDOR_INDEX, value=4))
+    if policy == 'adaptive' and not capable:
+        raise ValueError('Adaptive latency policy is unavailable in this engine')
+    if policy != 'native':
+        accepted = dispatch(50, index=LATENCY_VENDOR_INDEX, value=2,
+                            opt=float(LATENCY_POLICIES[policy]))
+        if accepted != 1:
+            raise ValueError('VoxShift rejected the suspended latency policy selection')
+    accepted_policy = int(dispatch(50, index=LATENCY_VENDOR_INDEX, value=1))
+    applied = int(dispatch(50, index=LATENCY_VENDOR_INDEX, value=3))
+    if accepted_policy not in LATENCY_POLICIES.values() or applied not in (0, 2048):
+        raise ValueError('Invalid native latency policy readback')
+    if policy != 'native' and accepted_policy != LATENCY_POLICIES[policy]:
+        raise ValueError('Native latency policy selection did not persist')
+    return {'requested': policy, 'api_version': version, 'adaptive_capable': capable,
+            'selection': 'observed_default' if policy == 'native' else 'selected',
+            'effective': next(name for name, value in LATENCY_POLICIES.items()
+                              if value == accepted_policy),
+            'applied_latency_samples_at_selection': applied}
 
 
 class ControlStateUnavailable(ValueError):
@@ -83,7 +125,7 @@ def control_actions(controls, order=None):
 
 
 def render(plugin, source, rate, block, controls, *, program=0, telemetry=False,
-           control_order=None, observation_callback=None):
+           control_order=None, observation_callback=None, latency_policy='fixed'):
     if set(controls) != set(DEFAULTS):
         raise ValueError('Every VoxShift control must be explicit')
     if rate <= 0 or block <= 0:
@@ -93,6 +135,8 @@ def render(plugin, source, rate, block, controls, *, program=0, telemetry=False,
         raise ValueError('Expected nonempty finite stereo audio')
     if observation_callback is not None and not callable(observation_callback):
         raise ValueError('Observation callback must be callable or None')
+    if latency_policy not in (*LATENCY_POLICIES, 'native'):
+        raise ValueError('Unknown VoxShift latency policy: ' + str(latency_policy))
     actions = control_actions(controls, control_order)
 
     meter_trace, rendered_frames = [], [0]
@@ -125,6 +169,8 @@ def render(plugin, source, rate, block, controls, *, program=0, telemetry=False,
         if (e.magic != 0x56737450 or e.uniqueID != 0x467A6852 or
                 (e.numInputs, e.numOutputs) != (2, 2) or e.numParams < 8):
             raise ValueError('Expected the VoxShift stereo VST2 ABI and its original eight controls')
+        # Choose before open so fixed historical renders need no latency worker.
+        selected_latency = select_latency_policy(dispatch, latency_policy)
         # Match the SDK host's double-open identification, then resume once.
         for announced in (max(32, block), max(128, block)):
             dispatch(10, opt=rate)
@@ -179,6 +225,7 @@ def render(plugin, source, rate, block, controls, *, program=0, telemetry=False,
                     'sample_rate': rate, 'block_size': block, 'frames': len(source),
                     'program': int(dispatch(3)), 'plugin_sha256': sha256(plugin),
                     'dsp_lab': toolchain(), 'audio_processed': False,
+                    'latency_policy': selected_latency,
                     'reported_latency_samples': int(e.initialDelay)})
         dispatch(12, value=1)
         active = True
@@ -211,6 +258,10 @@ def render(plugin, source, rate, block, controls, *, program=0, telemetry=False,
                         'host_latency_compensation': False, 'normalization': 'none',
                         'plugin_sha256': sha256(plugin), 'dsp_lab': toolchain(),
                         'ui_snapshot': snapshot, 'meter_trace': meter_trace}
+        manifest['latency_policy'] = selected_latency
+        if selected_latency['api_version'] == 1:
+            manifest['latency_policy']['applied_latency_samples_after_render'] = int(
+                dispatch(50, index=LATENCY_VENDOR_INDEX, value=3))
         if control_order is not None:
             manifest.update(control_application_order=control_order,
                             control_application_trace=application_trace,
@@ -242,7 +293,8 @@ def main():
         output, manifest = render(config['plugin'], source, config['rate'], config['block'],
                                   config['controls'], program=config.get('program', 0),
                                   telemetry=config.get('telemetry', False),
-                                  control_order=config.get('control_order'))
+                                  control_order=config.get('control_order'),
+                                  latency_policy=config.get('latency_policy', 'fixed'))
     except ControlStateUnavailable as error:
         write_json(sys.argv[2], error.manifest)
         raise SystemExit(3)

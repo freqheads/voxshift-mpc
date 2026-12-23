@@ -18,7 +18,7 @@ The public API is in namespace `vox` and requires C++17.
 | `gain` | `float` | Linear gain, `10^(Output dB / 20)` | `1` |
 | `mode` | `int` | `0` Transpose, `1` Quantize, `2` Robot | `0` |
 | `link` | `bool` | Add the Pitch control to the Formant offset | `false` |
-| `bypass` | `bool` | Smoothly select latency-aligned dry audio | `false` |
+| `bypass` | `bool` | Smoothly select dry audio in the selected output timeline | `false` |
 
 Plugin adapters accept Drive/Mix percentages and Output decibels, then convert
 them to this representation. The core does not validate every control range;
@@ -47,7 +47,11 @@ offset and add Pitch a second time. See
 | `void tick(float left, float right, float& outLeft, float& outRight, const Controls& controls)` | Consumes one stereo frame and writes one stereo frame. Output references must refer to valid writable floats. |
 | `float trackedHz() const` | Returns the tracker's last frequency estimate in Hz; interpret only together with `voiced()`. |
 | `bool voiced() const` | Indicates whether the current tracking result is voiced. |
-| `Engine::latency` | Compile-time reported/dry-path delay: 2,048 samples. |
+| `Engine::latency` | Original `tick()` output/dry-path delay: 2,048 samples. |
+| `void immediateOutput(float& left, float& right) noexcept` | Optional current-frame output, called exactly once after each `tick()` when using this API. Advances its own DC history, not the engine clock or control smoothers. |
+| `static bool neutralTransposeTargets(const Controls&) noexcept` | True only for Transpose with exact zero Pitch and effective Formant targets, including the linked offset. |
+| `bool neutralTransposeSettled(const Controls&) const noexcept` | Also requires the internal Pitch/Formant smoothers to be within the existing identity threshold; experimental grain mixing must be inactive. Does not establish empty queued audio. |
+| `float queuedAudioPeak() const noexcept` | Conservative maximum across analysis input, future overlap/add and both DC histories, before output gain. An O(N) scan; nonfinite state or active experimental grain work returns infinity. |
 
 `prepare` and `reset` invalidate prior signal history. They are setup/state
 operations, not controls to call for every block. In ordinary processing, reuse
@@ -65,8 +69,44 @@ Nonfinite audio input becomes zero; finite input is bounded to ±8 for stability
 There is no final limiter, so valid output can exceed ±1. Drive includes DC
 filtering. Mix uses aligned dry audio; Bypass selects aligned dry audio after
 the processed output gain, so the Output control does not scale the fully
-bypassed signal. All modes retain the 2,048-sample delay. Added host buffering
+bypassed signal. Existing callers using only `tick()` retain the original
+2,048-sample timeline in every mode, including Bypass. Added host buffering
 and delay compensation are separate host responsibilities.
+
+## Optional immediate output
+
+The immediate output uses that tick's conditioned current input and the same
+already-updated Drive/Mix/Gain/Bypass smoothers. It applies Drive/DC once with
+separate per-channel DC history. It does not transpose Pitch or Formant and
+cannot replace Quantize/Robot processing at zero knob positions.
+
+Start using both calls after a serialized `prepare`/`reset`, and keep calling
+`immediateOutput` once after **every** tick, even while its output is inactive:
+
+```cpp
+float delayedL, delayedR, immediateL, immediateR;
+engine->tick(inputL, inputR, delayedL, delayedR, controls);
+engine->immediateOutput(immediateL, immediateR);
+```
+
+Both outputs use caller-owned writable floats. Do not call `immediateOutput`
+twice for one tick or start it midway through processing with cold DC history.
+Reset clears both DC histories. Tick-only consumers remain supported and need
+not compute the extra output.
+
+The readiness queries select nothing and send no host notifications. Raw
+neutral targets can coexist with settled-shift or overlap/add tails. The
+settled query uses the original `1e-5` Pitch/Formant identity threshold and,
+for experimental profile 2, the actual `1e-7` grain activity threshold.
+`queuedAudioPeak()` scans fixed storage without allocating; call it sparingly
+at a candidate quiet handoff, serialized with processing. Its pre-output units
+are not a universal audible-silence threshold. The caller owns the threshold,
+quiet duration, route and host latency policy.
+
+The native MPC adapter uses this output under `AdaptiveNeutral`; VST3 and bare
+C++ wrapper instances keep `FixedStudio`. Direct output has no added buffering
+delay, but switching between current and delayed audio is not transparent
+retiming. See [adapter latency policies](parameters.md#latency-policies).
 
 ## Minimal use
 
@@ -106,8 +146,8 @@ add fast-math or change contraction flags to repair a mismatch.
 ## Threading and ownership
 
 One caller owns each engine's mutable audio state. Do not process, reset or
-prepare the same engine concurrently, and do not read its tracking fields from
-another thread without an appropriate synchronized snapshot. Neither the core
+prepare the same engine concurrently, or call immediate/readiness/tracking APIs
+from another thread without an appropriate synchronized snapshot. Neither the core
 nor the shared FFT starts audio workers. Separate instances have separate
 histories; scheduling those instances is the host's responsibility.
 

@@ -49,6 +49,19 @@ int main(int argc,char** argv) {
         // identical, and frozen historical measurement records are unchanged.
         if((plugin.e->numParams!=11&&plugin.e->numParams!=13)||plugin.e->numInputs!=2||plugin.e->numOutputs!=2||
            plugin.e->uniqueID!=0x467a6852)throw std::runtime_error("Unexpected VoxShift ABI");
+        // Preserve this campaign's original fixed-latency workload. New MPC
+        // binaries default to adaptive neutral routing; select FixedStudio
+        // while suspended, before preparation and outside the measured work.
+        constexpr VstInt32 latencyMagic=0x56784c74; // VoxShift 'VxLt', API v1.
+        const auto latencyApi=disp(plugin.e,effVendorSpecific,latencyMagic,0);
+        if(latencyApi!=0&&latencyApi!=1)throw std::runtime_error("Unsupported latency-policy API");
+        const char* latencyPolicy="legacy_as_built";
+        if(latencyApi==1){
+            if(disp(plugin.e,effVendorSpecific,latencyMagic,2,nullptr,0.0f)!=1||
+               disp(plugin.e,effVendorSpecific,latencyMagic,1)!=0)
+                throw std::runtime_error("Could not select fixed-latency workload");
+            latencyPolicy="fixed";
+        }
         disp(plugin.e,effSetProgram,0,0);
         constexpr float low[]={-24,-12,-12,0,0,0,0,0};
         constexpr float high[]={12,12,12,1,2,100,100,1};
@@ -100,10 +113,20 @@ int main(int argc,char** argv) {
         }
         const auto notifications=g.automateCalls;
         const int latency=plugin.e->initialDelay;
+        std::array<float,8> parameters;
+        for(int i=0;i<8;++i)parameters[std::size_t(i)]=getParam(plugin.e,i);
+        char policyReadback[32]="null",appliedLatency[32]="null";
+        if(latencyApi==1){
+            std::snprintf(policyReadback,sizeof(policyReadback),"%ld",long(disp(plugin.e,effVendorSpecific,latencyMagic,1)));
+            std::snprintf(appliedLatency,sizeof(appliedLatency),"%ld",long(disp(plugin.e,effVendorSpecific,latencyMagic,3)));
+        }
         mpcClose(plugin);
-        std::printf("{\"schema\":\"voxshift-cpu20-sample-v1\",\"case\":\"%s\",\"sample_rate\":%d,\"block_size\":%d,\"iterations\":%d,\"warmup_iterations\":%d,\"wall_seconds\":%.17g,\"cpu_seconds\":%.17g,\"clock\":\"%s\",\"latency_samples\":%d,\"last_block_energy\":%.17g,\"last_block_peak\":%.17g,\"host_notifications\":%ld,\"timed\":%s}\n",
+        std::printf("{\"schema\":\"voxshift-cpu20-sample-v1\",\"case\":\"%s\",\"sample_rate\":%d,\"block_size\":%d,\"iterations\":%d,\"warmup_iterations\":%d,\"wall_seconds\":%.17g,\"cpu_seconds\":%.17g,\"clock\":\"%s\",\"latency_samples\":%d,\"latency_policy\":\"%s\",\"last_block_energy\":%.17g,\"last_block_peak\":%.17g,\"host_notifications\":%ld,\"timed\":%s,\"latency_policy_api\":%ld,\"latency_policy_readback\":%s,\"applied_latency_samples\":%s,\"audio_parameters_normalized\":[",
             workload->name,rate,block,iterations,warmup,wall,cpu,
-            dsp_lab::benchmark::process_cpu_clock_name(),latency,energy,peak,notifications,dump.empty()?"true":"false");
+            dsp_lab::benchmark::process_cpu_clock_name(),latency,latencyPolicy,energy,peak,notifications,dump.empty()?"true":"false",
+            long(latencyApi),policyReadback,appliedLatency);
+        for(std::size_t i=0;i<parameters.size();++i)std::printf("%s%.9g",i?",":"",double(parameters[i]));
+        std::printf("]}\n");
         return 0;
     } catch(const std::exception& error) {
         std::fprintf(stderr,"cpu20_probe: %s\n",error.what());return 2;

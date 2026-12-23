@@ -19,17 +19,38 @@ retaining the source fundamental when Pitch is zero. Combined extreme settings
 can make pitch and envelope estimates ambiguous; clean monophonic input is the
 most useful starting point.
 
-The engine reports **2,048 samples of latency** in every mode, including dry
-Mix and Bypass: about 46.4 ms at 44.1 kHz, 42.7 ms at 48 kHz and 21.3 ms at
-96 kHz. Raw impulse measurements of the current native build confirm a
-2,048-sample delay for neutral, dry Mix and Bypass at 48 kHz: **42.667 ms**,
-without host delay compensation. This delay remains unresolved for live
-playing. Lower-latency prototypes are isolated research and have not been
-installed or accepted. Host compensation and monitoring paths also affect the
-timing you hear in a session.
+The original shifted engine retains **2,048 samples**: about 46.4 ms at
+44.1 kHz, 42.7 ms at 48 kHz and 21.3 ms at 96 kHz. VST3 and bare C++ wrapper
+instances keep this fixed timeline, including dry Mix and Bypass.
 
-The user also reports unacceptable pad delay with both Pitch and Formant at
-zero. The current meter update does not resolve that monitoring delay.
+The new native MPC default is `AdaptiveNeutral`. A reset in genuinely neutral
+Transpose starts with no added buffering delay. Shifted targets, Quantize,
+Robot and retained nonzero legacy formant targets use the original path.
+After shifting, direct output returns only once neutral settings have settled
+and input, outputs and queued work are quiet. A live entry to the shifted path
+can use a 5 ms blend of the two timelines; this is not transparent retiming.
+Native latency publication is asynchronous and outside audio processing.
+
+Actual native-library measurements include **36 direct-route captures with
+zero-sample onset/peak** and **72 fixed-path comparisons preserving complete
+output bytes**. A separate actual-wrapper check covers both complete vocal
+recordings in 18 native-versus-fixed pairs: only the declared 2,048-sample
+advance is removed, with no gain or delay fitting. Worst SNR is 129.39 dB,
+maximum absolute RMS-level difference is below 0.000001 dB and maximum
+spectral-magnitude RMSE is below 0.000012 dB. Accepted float32 control values,
+rather than rounded display values, are retained in the reports.
+
+An isolated ARM64 SDK-host process on MPC XL also passes all 20 native host
+checks. At 48 kHz its neutral impulse output has zero added samples and is
+byte-identical across block sizes 37, 128 and 511; a linked +12 st tone measures
+440 Hz from a 220 Hz source. Only generated impulses and tones were transferred.
+This offline process does not exercise the live MPC application or pads.
+
+**The neutral-latency update is not yet installed in the MPC application**,
+and end-to-end pad timing and hardware listening remain unqualified. The earlier
+installed build still had the reported neutral pad delay. Host buffers,
+converters and compensation add separate timing behavior; zero added plugin
+delay is not zero total monitoring delay.
 
 ## Sound and level
 
@@ -48,12 +69,14 @@ control is not part of the current processing engine.
 
 VoxShift processes one instance on the host's audio-callback thread. Its DSP
 does not create a pool of audio workers. Scheduling separate tracks and plugin
-instances across cores belongs to the host.
+instances across cores belongs to the host. The native metadata worker only
+publishes latency changes; it does not process audio on another core.
 
 Earlier optimization records are linked below and qualify their identified
-binaries and workloads. The current meter update has no new CPU-performance
-claim. Real input, modes, sample rate, host load and instance count affect
-headroom; test the whole project at its intended monitoring buffer. ARM32 build
+binaries and workloads. The current meter/neutral-latency update has no new
+CPU-performance claim: the original shifted engine continues running while
+direct output is active. Real input, modes, sample rate, host load and instance
+count affect headroom; test the whole project at its intended monitoring buffer. ARM32 build
 and ABI checks alone establish no ARM32 CPU measurement.
 
 ## Platform and format scope
@@ -62,37 +85,39 @@ MPC XL is the hardware used for the current trials. Earlier trials confirmed
 buttons and linked movement; the same-value Link behavior has separate native
 and desktop checks.
 
-The user confirms that both original-art meter bars work on the final installed
+The user confirms that both meter bars work on the earlier installed meter
 update and resume after about one minute of silence. All 535 plugin files were
-verified before MPC restarted. Separate manual observations of peak markers,
+verified before that MPC restart. This acceptance is separate from the new,
+not-yet-installed neutral-latency build. Manual observations of peak markers,
 independent clipping and touch protection remain unqualified. The temporary
 test panel is absent from this package.
 
-The current native/skin suite passes 47 checks with one historical-binary skip.
+The current native/skin suite has **57 tests: 56 pass and one historical-binary
+check is skipped**.
 It checks the original materials, cache budget, control delivery, state and
 meter bindings. Continuous native fill and peak position are firmware
 transforms; exact whole-cell reference rasters do not prove their animation.
-Separately, 48 current/baseline audio comparisons preserve complete output
-bytes without fitted gain, timing or tolerances. The bitmap cache contains
+The native fixed-path preservation and direct-route captures above qualify
+audio separately from firmware behavior. The bitmap cache contains
 527 PNGs: 1,653,150 encoded bytes and 5,178,472 unique decoded RGBA bytes.
 
-The retained isolated ARM-host check identifies an older binary and is
-historical evidence. It does not qualify the newly installed library or the
-live MPC meter display.
+The earlier isolated ARM-host record identifies its older binary and remains
+historical evidence. The new synthetic checks above identify the pending
+neutral-latency binary; neither offline check qualifies the live meter display.
 
 Native checks additionally exercise rapid uneven control delivery, programs,
 legacy/current state recall, in-place processing, silence/resume, block/rate
 changes and finite output. A preview or successful offline render does not
 verify firmware touch, routing or liveness on every MPC model.
 
-The macOS Apple Silicon VST3 builds and passes 200 exact adapter/native audio
+The rebuilt macOS Apple Silicon VST3 passes 200 exact adapter/native audio
 cohorts over five sample rates, four block sizes and mono/stereo buses. These
 checks also cover factory programs, edited-state recall, invalid-state rejection,
 Link audio behavior, latency, silence tails and nonfinite input. Actual JUCE
 editor tests check Link/Bypass toggles, mode lights, preset arrows and numeric
 readouts.
 
-The freshly rebuilt exported VST3 also passes all five DSP Lab/Pedalboard host
+The current exported VST3 also passes all five DSP Lab/Pedalboard host
 tests and 94 check records, including 89 exact native comparisons. Its 81
 static cohorts cover nine settings, three rates and three block sizes, with
 further impulse, Link and mono checks. These compare complete float32 output
@@ -103,6 +128,11 @@ Program delivery and coupled controller feedback are tested with the host's
 normal message loop rather than assuming immediate controller readbacks prove
 processor delivery.
 
+The current-source bundle was built separately from the native library and
+keeps fixed 2,048-sample latency. Its bounded editor check requires a macOS GUI
+session: the first sandboxed attempt aborted during AppKit application
+registration; the unchanged suite passed with GUI access. This does not
+establish compatibility with every desktop host.
 Other operating systems and architectures remain unqualified. Use the
 [build guide](BUILD.md) for the current desktop build procedure and the
 [installation guide](INSTALL.md) for available formats. MPC results do not
@@ -110,7 +140,8 @@ establish compatibility with every VST3 host or operating system.
 
 ## Evidence for contributors
 
-- [Current controls, meters, audio, latency and installation verification](../evidence/visible-controls/verification.json)
+- [Neutral latency policies and current build verification](../evidence/neutral-latency/verification.json)
+- [Earlier accepted controls, meters and installation verification](../evidence/visible-controls/verification.json)
 - [Native control, state and skin test results](../evidence/visible-controls/native-and-skin.json)
 - [Historical isolated ARM functional check](../evidence/visible-controls/installed-arm-functional.json)
 - [Earlier VST3 integration verification](../evidence/vst3/verification.json)

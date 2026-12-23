@@ -36,6 +36,7 @@
 #endif
 
 #include <algorithm>
+#include <atomic>
 #include <cctype>
 #include <chrono>
 #include <cmath>
@@ -184,9 +185,10 @@ struct Host
     double tempo = 120.0;
     VstInt32 uid = 0;
     AEffect* effect = nullptr;
-    int initialDelay = 0;
+    std::atomic<int> initialDelay{0};
     long midiOutEvents = 0, midiOutCalls = 0;
-    long automateCalls = 0, updateDisplayCalls = 0, ioChangedCalls = 0;
+    long automateCalls = 0, updateDisplayCalls = 0;
+    std::atomic<long> ioChangedCalls{0};
     long getTimeCalls = 0, unknownCalls = 0;
     std::set<int> unknownOpcodes;
     VstTimeInfo time{};
@@ -223,7 +225,6 @@ static void fillTimeInfo()
 
 static VstIntPtr hostCallback(AEffect* effect, VstInt32 opcode, VstInt32 index, VstIntPtr value, void* ptr, float opt)
 {
-    (void)effect;
     bool logIt = g.verbose && opcode != audioMasterGetTime;
     VstIntPtr result = 0;
     switch (opcode)
@@ -261,10 +262,16 @@ static VstIntPtr hostCallback(AEffect* effect, VstInt32 opcode, VstInt32 index, 
             return 0;
         case audioMasterUpdateDisplay: ++g.updateDisplayCalls; result = 1; break;
         case audioMasterIOChanged:
-            ++g.ioChangedCalls;
-            if (g.effect) g.initialDelay = g.effect->initialDelay;
-            if (logIt) vlog("[plugin->host] audioMasterIOChanged -> re-read initialDelay = %d", g.initialDelay);
+        {
+            // A plugin may publish latency from a non-audio worker. Keep
+            // diagnostics safe while the main host thread reads its summary,
+            // and use this callback's effect rather than the loader's slot.
+            g.ioChangedCalls.fetch_add(1, std::memory_order_relaxed);
+            const int latency = effect ? effect->initialDelay : g.initialDelay.load(std::memory_order_relaxed);
+            g.initialDelay.store(latency, std::memory_order_relaxed);
+            if (logIt) vlog("[plugin->host] audioMasterIOChanged -> re-read initialDelay = %d", latency);
             return 1;
+        }
         case audioMasterProcessEvents:
         {
             const VstEvents* ev = static_cast<const VstEvents*>(ptr);
@@ -1685,7 +1692,7 @@ static int runTest(const std::string& path, const TestOptions& opt)
     // ---- host callbacks summary --------------------------------------------
     rep.section("Host callbacks seen");
     rep.info("audioMasterGetTime %ld, Automate %ld, UpdateDisplay %ld, IOChanged %ld, ProcessEvents %ld calls (%ld MIDI events out)%s",
-             g.getTimeCalls, g.automateCalls, g.updateDisplayCalls, g.ioChangedCalls, g.midiOutCalls, g.midiOutEvents,
+             g.getTimeCalls, g.automateCalls, g.updateDisplayCalls, g.ioChangedCalls.load(std::memory_order_relaxed), g.midiOutCalls, g.midiOutEvents,
              g.midiOutEvents ? " - note: the MPC ignores plugin MIDI output" : "");
     if (g.unknownCalls)
     {

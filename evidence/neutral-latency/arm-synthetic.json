@@ -1,0 +1,81 @@
+{
+  "status": "passed",
+  "scope": "Isolated SDK host on MPC XL; synthetic input only, nice 19. No live ACVS instance or pad/UI qualification.",
+  "remote_directory": "/tmp/voxshift-neutral-validation.rUQn1U",
+  "input_sha256": {
+    "host_sim": "b7349a77ce9d929d953d6dd268a64bc80dbf5a5c130ed9b71a0fe1f00544097b",
+    "voxshift.so": "2a79d86c43746ac2bd7176060f0f11a51c3fd8ec92af7b0dabb98d283372d070",
+    "impulse.wav": "54bc55a24a4bc991dc0f9c2bd231837290df3e3243e1d6ab402de22d050b219e"
+  },
+  "commands": [
+    {
+      "name": "host-test",
+      "command": "./host_sim ./voxshift.so test --seconds 3 --sr 48000 --block 128",
+      "exit_code": 0
+    },
+    {
+      "name": "neutral-37",
+      "command": "./host_sim ./voxshift.so render --input impulse.wav --out neutral-37.wav --seconds 3 --sr 48000 --block 37",
+      "exit_code": 0
+    },
+    {
+      "name": "neutral-128",
+      "command": "./host_sim ./voxshift.so render --input impulse.wav --out neutral-128.wav --seconds 3 --sr 48000 --block 128",
+      "exit_code": 0
+    },
+    {
+      "name": "neutral-511",
+      "command": "./host_sim ./voxshift.so render --input impulse.wav --out neutral-511.wav --seconds 3 --sr 48000 --block 511",
+      "exit_code": 0
+    },
+    {
+      "name": "shifted",
+      "command": "./host_sim ./voxshift.so render --input tone --out shifted.wav --seconds 3 --sr 48000 --block 128 --set Pitch=12 --set Link=On",
+      "exit_code": 0
+    }
+  ],
+  "checks": [
+    {
+      "case": "neutral-37.wav",
+      "delay_samples": 0,
+      "expected_samples": 0,
+      "passed": true,
+      "wav_sha256": "54bc55a24a4bc991dc0f9c2bd231837290df3e3243e1d6ab402de22d050b219e"
+    },
+    {
+      "case": "neutral-128.wav",
+      "delay_samples": 0,
+      "expected_samples": 0,
+      "passed": true,
+      "wav_sha256": "54bc55a24a4bc991dc0f9c2bd231837290df3e3243e1d6ab402de22d050b219e"
+    },
+    {
+      "case": "neutral-511.wav",
+      "delay_samples": 0,
+      "expected_samples": 0,
+      "passed": true,
+      "wav_sha256": "54bc55a24a4bc991dc0f9c2bd231837290df3e3243e1d6ab402de22d050b219e"
+    },
+    {
+      "case": "shifted.wav",
+      "dominant_hz": 440,
+      "expected_hz": 440,
+      "passed": true,
+      "wav_sha256": "28d81945bd0d96c468e0275e6e243b99737eb8725760cc39aa17feb8690ba328"
+    },
+    {
+      "case": "neutral-callback-invariance",
+      "passed": true
+    }
+  ],
+  "audio_retained": false,
+  "remote_files_removed_after_hash_verification": [
+    "host_sim",
+    "voxshift.so",
+    "impulse.wav",
+    "neutral-37.wav",
+    "neutral-128.wav",
+    "neutral-511.wav",
+    "shifted.wav"
+  ]
+}

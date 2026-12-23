@@ -6,3 +6,4 @@ Local scripts/build.py extension: system native compiler/SDK headers alongside Z
 Local framework/mpc_plugin.h extension: program-change notification hook and scoped state-restore detection for the live preset selector.
 Local framework/mpc_plugin.h extension: nested state/program recall guards and the valid-empty-extra state hook support linked-control migration without changing VST2 parameter IDs.
 Local scripts/host-sim/host_sim.cpp correction: check restored parameters and re-saved chunks immediately after synchronous effSetChunk, before processing applies deferred resets or updates transient telemetry; retain the post-restore processing exercise.
+Local scripts/host-sim/host_sim.cpp correction: use atomic I/O-change diagnostics and the callback's effect pointer when a plugin reports latency from a worker thread.

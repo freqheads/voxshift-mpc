@@ -35,6 +35,7 @@
 #include <cmath>
 #include <complex>
 #include <cstdint>
+#include <limits>
 namespace vox {
 constexpr float pi=3.14159265358979323846f;
 constexpr int N=2048,H=256,B=N/2+1;
@@ -91,6 +92,7 @@ class Engine {
         float dcX=0,dcY=0;
     };
     std::array<Channel,2> ch_{};std::array<float,N> win_{};
+    std::array<float,2> immediateDcX_{},immediateDcY_{};
     FFT fft_;Tracker tracker_;
 #if VOXSHIFT_EXPERIMENTAL_FORMANT == 2
     // Experimental voiced-only pitch-synchronous waveform grains. This is an
@@ -380,6 +382,7 @@ public:
     void reset(const Controls& c=Controls{}){
         for(auto& s:ch_)s=Channel{};
         tracker_.reset();pos_=outPos_=hop_=0;first_=true;
+        immediateDcX_.fill(0);immediateDcY_.fill(0);
 #if VOXSHIFT_EXPERIMENTAL_FORMANT == 2
         for(auto& h:history_)h.fill(0);for(auto& channel:marks_)for(auto& m:channel)m=Mark{};
         for(auto& tracker:grainTrackers_)tracker.reset();
@@ -433,6 +436,66 @@ public:
         ++clock_;
 #endif
         pos_=(pos_+1)%N;outPos_=(outPos_+1)%(N*2);if(++hop_==H){hop_=0;frame(c);}
+    }
+    // A direct neutral path is compatible only with genuinely neutral
+    // Transpose targets. Quantize/Robot may shift at zero knob positions;
+    // linked legacy offsets also remain non-neutral. These queries do not
+    // select a route, change latency, or establish that old OLA tails are gone.
+    static bool neutralTransposeTargets(const Controls& c) noexcept {
+        return c.mode==0&&c.pitch==0.f&&c.formant+(c.link?c.pitch:0.f)==0.f;
+    }
+    bool neutralTransposeSettled(const Controls& c) const noexcept {
+#if VOXSHIFT_EXPERIMENTAL_FORMANT == 2
+        // Grain history can outlive the visible/raw Formant target and OLA.
+        // Match tick()'s actual >1e-7 active test before allowing a handoff.
+        for(float mix:grainMix_)if(!std::isfinite(mix)||mix>1.e-7f)return false;
+#endif
+        return neutralTransposeTargets(c)&&std::fabs(pitch_)<1.e-5f&&std::fabs(formant_)<1.e-5f;
+    }
+    // Call exactly once immediately after EVERY tick(), including while this
+    // output is inactive. It reads that tick's conditioned input and already
+    // updated smoothers; no input/control smoothing is repeated. Separate DC
+    // history stays warm without touching the original delayed state. The
+    // caller owns eligibility, transition policy and host latency reporting.
+    // Instance access must be serialized with tick/reset/prepare.
+    void immediateOutput(float& left,float& right) noexcept {
+        const int current=(pos_+N-1)%N;
+        float result[2];
+        for(int channel=0;channel<2;++channel){
+            const float dry=ch_[channel].input[current];
+            float wet=dry;
+            const float driven=saturate(wet,drive_);
+            const float dc=dsp_lab::runtime::dcBlock(driven,immediateDcX_[channel],immediateDcY_[channel],dcCoef_);
+            wet+=(dc-wet)*drive_;
+            const float effect=(dry+(wet-dry)*mix_)*gain_;
+            result[channel]=effect+(dry-effect)*bypass_;
+        }
+        left=result[0];right=result[1];
+    }
+    // Conservative peak across queued analysis input, future overlap/add and
+    // BOTH post-DSP DC histories, in their pre-output amplitude units. This
+    // O(N) scan allocates nothing; call only at a candidate quiet handoff,
+    // serialized with processing. Any nonfinite state prevents a quiet result.
+    // Thresholds/cadence and the required quiet duration remain caller policy.
+    float queuedAudioPeak() const noexcept {
+#if VOXSHIFT_EXPERIMENTAL_FORMANT == 2
+        // Do not infer safety from an empty input/OLA ring while old grain
+        // history is still mixed. Conservatively defer until it is inactive.
+        for(float mix:grainMix_)if(!std::isfinite(mix)||mix>1.e-7f)return std::numeric_limits<float>::infinity();
+#endif
+        float peak=0;
+        const auto include=[&peak](float value){
+            if(!std::isfinite(value))peak=std::numeric_limits<float>::infinity();
+            else peak=std::max(peak,std::fabs(value));
+        };
+        for(const auto& channel:ch_){
+            for(float value:channel.input)include(value);
+            for(float value:channel.ola)include(value);
+            include(channel.dcX);include(channel.dcY);
+        }
+        for(float value:immediateDcX_)include(value);
+        for(float value:immediateDcY_)include(value);
+        return peak;
     }
 };
 }

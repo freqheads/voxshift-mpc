@@ -1,0 +1,37 @@
+{
+  "commands": [
+    {
+      "name": "host-test-final",
+      "argv": [
+        ".sdk-tools/host_sim",
+        "plugins/VoxShift/build/native/voxshift.dylib",
+        "test",
+        "--seconds",
+        "3",
+        "--wav",
+        "plugins/VoxShift/build/host-test.wav"
+      ],
+      "exit_code": 0,
+      "log": "/private/tmp/voxshift-neutral-latency/measurements/neutral-latency/host-test-final.log",
+      "stdout_tail": "O  state chunk is 225 bytes\nPASS  state round-trip: all 13 parameters restored from the chunk\nPASS  state round-trip: re-saved chunk is byte-identical\nPASS  effSetChunk tolerated invalid data without crashing (returned 0)\n\n== Check: in-place processing (input and output share memory) ==\nPASS  in-place processing matches out-of-place (rms -12.9 dBFS)\n\n== Check 4: all-notes-off and 0.5 s of silence ==\nPASS  effect passes silence (peak -200.0 dBFS in the last 100 ms)\n\n== Check 5: output sanity (all passes) ==\nPASS  no NaN/Inf anywhere in the main pass\nPASS  no clipping in the main pass (peak -5.21 dBFS)\nPASS  no denormals in the main pass\n\n== Check 6: timing ==\nINFO  block of 128 frames = 2.90 ms; processReplacing took on average 1.76% of that, worst block 4.93% (desktop CPU, for orientation only)\nPASS  timing: average 1.76% CPU per block\n\n== Host callbacks seen ==\nINFO  audioMasterGetTime 2168, Automate 1090, UpdateDisplay 0, IOChanged 0, ProcessEvents 0 calls (0 MIDI events out)\n\n== Teardown ==\nPASS  effStopProcess, effMainsChanged(0), effClose\nINFO  wrote plugins/VoxShift/build/host-test.wav (3.00 s, 16-bit stereo, main pass only)\n\nResult: PASS  (20 passed, 0 warnings, 0 failures)\n",
+      "stderr_tail": ""
+    },
+    {
+      "name": "functional-audio-final",
+      "argv": [
+        "/private/tmp/voxshift-efficiency-final-env/bin/python",
+        "plugins/VoxShift/scripts/verify_audio.py",
+        "--plugin",
+        "plugins/VoxShift/build/native/voxshift.dylib",
+        "--host",
+        ".sdk-tools/host_sim"
+      ],
+      "exit_code": 0,
+      "log": "/private/tmp/voxshift-neutral-latency/measurements/neutral-latency/functional-audio-final.log",
+      "stdout_tail": "0}\nPASS neutral null 96000 {\"max_error\": 0.0, \"latency_samples\": 0}\nPASS neutral impulse delay 96000 {\"measured_delay_samples\": 0, \"expected_delay_samples\": 0}\nPASS up frequency 96000 {\"measured_hz\": 439.99999474760176, \"target_hz\": 440, \"cents\": -2.066620619995136e-05}\nPASS down frequency 96000 {\"measured_hz\": 110.00000247918442, \"target_hz\": 110, \"cents\": 3.901862198217975e-05}\nPASS formant frequency 96000 {\"measured_hz\": 219.99999810105692, \"target_hz\": 220, \"cents\": -1.494324971061133e-05}\nPASS robot frequency 96000 {\"measured_hz\": 261.60972939582365, \"target_hz\": 261.6255653, \"cents\": -0.10479284098053557}\nPASS dry path 96000 {\"max_error\": 0.0}\nPASS chromatic snap {\"measured_hz\": 233.03271512135427, \"target_hz\": 233.08188075904496}\nPASS independent formant direction {\"neutral_hz\": 770, \"dark_hz\": 660, \"bright_hz\": 990}\nPASS block size independent audio {\"max_error\": 0.0}\nPASS stereo pitch independence {\"left_hz\": 440.0000019535468, \"right_hz\": 660.0000050266495}\nPASS drive adds harmonics {\"clean_harmonic_ratio\": 5.7411790208704186e-05, \"driven_harmonic_ratio\": 0.22828687317526067}\nPASS bypass preserves aligned dry {\"max_error\": 0.0}\nPASS no self-generated output {\"peak\": 0.0}\n",
+      "stderr_tail": ""
+    }
+  ],
+  "host_source_sha256": "e6b78d1bee9b58683df2a91bcc94163d6710da9ca6789b3eb71bb9306b534346",
+  "host_binary_sha256": "e8c951c29f83de0366b1aa17cb08b70b1dd1fa7e0ba5fb7ebeb0d8376a77ff05"
+}

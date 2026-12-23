@@ -1,0 +1,143 @@
+{
+  "schema": "voxshift-neutral-latency-runtime-source-parity-v1",
+  "status": "passed",
+  "source_root": "/private/tmp/voxshift-neutral-latency",
+  "reference": "ba4fdae87889c9c8f4021a6e4669252de7ecfc8c",
+  "toolchain": {
+    "package": "freqheads-dsp-lab",
+    "version": "1.2.0.dev1",
+    "source_commit": "182cac4bebd4c2fe28714a711bcf00e8f22f0a88"
+  },
+  "source_before_sha256": {
+    "tests/runtime_reuse.py": "04bf765cbd438f0c201aca7d0e9198f8f77bafa1783883fe0aa2a1f8c0f5172f",
+    "tests/runtime_reuse_probe.cpp": "97585d86286d1c572fe83d2c61eb952d140b0f97e3e0990e4d469c930189a89d",
+    "tests/runtime_reuse_fft_probe.cpp": "5dc82f0aa91aa2c7951004cd8366cdab54d8064ee41252f25bdb75da2683dd3b",
+    ".github/workflows/runtime-dsp.yml": "5cf2ba126f8928ac428ba04f007ba531d513b3af1b2b3935a5b15738d3e9b9b1",
+    "plugins/VoxShift/src/VoiceEngine.h": "3b7a6862e0c62ee853a3021ce793d12dc68c4724eb6558f0c1e78e1213346ff1",
+    "plugins/VoxShift/src/VoxShift.cpp": "7222ff903a1333705e1768b510ccaa81c4fb032136b2ad279b282d20c1d09d05",
+    "requirements-dsp-lab.txt": "db283a52beb0095d1a89629a5a8272d2cfcc45d40f4d3fd95f28fd0169d992b4"
+  },
+  "source_after_sha256": {
+    "tests/runtime_reuse.py": "04bf765cbd438f0c201aca7d0e9198f8f77bafa1783883fe0aa2a1f8c0f5172f",
+    "tests/runtime_reuse_probe.cpp": "97585d86286d1c572fe83d2c61eb952d140b0f97e3e0990e4d469c930189a89d",
+    "tests/runtime_reuse_fft_probe.cpp": "5dc82f0aa91aa2c7951004cd8366cdab54d8064ee41252f25bdb75da2683dd3b",
+    ".github/workflows/runtime-dsp.yml": "5cf2ba126f8928ac428ba04f007ba531d513b3af1b2b3935a5b15738d3e9b9b1",
+    "plugins/VoxShift/src/VoiceEngine.h": "3b7a6862e0c62ee853a3021ce793d12dc68c4724eb6558f0c1e78e1213346ff1",
+    "plugins/VoxShift/src/VoxShift.cpp": "7222ff903a1333705e1768b510ccaa81c4fb032136b2ad279b282d20c1d09d05",
+    "requirements-dsp-lab.txt": "db283a52beb0095d1a89629a5a8272d2cfcc45d40f4d3fd95f28fd0169d992b4"
+  },
+  "compiler": "Apple clang version 21.0.0 (clang-2100.3.34.2)",
+  "sdk": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+  "sdk_argument_policy": "Current tests/runtime_reuse.py has no SDK option; workflow supplies none. The adapter resolves Apple SDK C++ headers via xcrun and includes the Engine directly, without native wrapper or host SDK.",
+  "latency_policy": "Original delayed Engine tick() output, Engine::latency=2048; native AdaptiveNeutral routing is outside this source probe.",
+  "cases": [
+    {
+      "case": "fft",
+      "argv": [
+        "/private/tmp/voxshift-efficiency-final-env/bin/python",
+        "-B",
+        "tests/runtime_reuse.py",
+        "--component",
+        "fft",
+        "--output",
+        "/private/tmp/voxshift-neutral-latency/measurements/neutral-latency/runtime-reuse-fft.json"
+      ],
+      "exit_code": 0,
+      "report_path": "/private/tmp/voxshift-neutral-latency/measurements/neutral-latency/runtime-reuse-fft.json",
+      "log_path": "/private/tmp/voxshift-neutral-latency/measurements/neutral-latency/runtime-reuse-fft.log",
+      "log_sha256": "2d8ae274f17c4066c5b0a25fe43d537beed21b89f1f4df3741e8e69ea13f02e8",
+      "report_sha256": "0e5b45c22dace205dba45afa446b89ad1af66d311a5e9013c049684b26854dfe"
+    },
+    {
+      "case": "audio",
+      "argv": [
+        "/private/tmp/voxshift-efficiency-final-env/bin/python",
+        "-B",
+        "tests/runtime_reuse.py",
+        "--output",
+        "/private/tmp/voxshift-neutral-latency/measurements/neutral-latency/runtime-reuse-audio.json"
+      ],
+      "exit_code": 0,
+      "report_path": "/private/tmp/voxshift-neutral-latency/measurements/neutral-latency/runtime-reuse-audio.json",
+      "log_path": "/private/tmp/voxshift-neutral-latency/measurements/neutral-latency/runtime-reuse-audio.log",
+      "log_sha256": "ac17ea503b38e48c21dcd0058d545b6cb1ed0869ad789b534d8e35e6b393ade5",
+      "report_sha256": "6e6325d4c6329640df9b9d03ba49fd791e9785a0bc5040e0613b6111e348efeb"
+    },
+    {
+      "case": "audio-fp-contract-off",
+      "argv": [
+        "/private/tmp/voxshift-efficiency-final-env/bin/python",
+        "-B",
+        "tests/runtime_reuse.py",
+        "--fp-contract",
+        "off",
+        "--output",
+        "/private/tmp/voxshift-neutral-latency/measurements/neutral-latency/runtime-reuse-audio-off.json"
+      ],
+      "exit_code": 0,
+      "report_path": "/private/tmp/voxshift-neutral-latency/measurements/neutral-latency/runtime-reuse-audio-off.json",
+      "log_path": "/private/tmp/voxshift-neutral-latency/measurements/neutral-latency/runtime-reuse-audio-off.log",
+      "log_sha256": "ac17ea503b38e48c21dcd0058d545b6cb1ed0869ad789b534d8e35e6b393ade5",
+      "report_sha256": "68223c2db5ffc3d112b91095bd8653c1b4a06b77f14451a951d37bc77439fbdb"
+    }
+  ],
+  "checks": [
+    {
+      "case": "fft",
+      "profile": 0,
+      "equal": true,
+      "bytes": 131072
+    },
+    {
+      "case": "fft",
+      "profile": 1,
+      "equal": true,
+      "bytes": 131072
+    },
+    {
+      "case": "fft",
+      "profile": 2,
+      "equal": true,
+      "bytes": 131072
+    },
+    {
+      "case": "audio",
+      "profile": 0,
+      "equal": true,
+      "bytes": 4320040
+    },
+    {
+      "case": "audio",
+      "profile": 1,
+      "equal": true,
+      "bytes": 4320040
+    },
+    {
+      "case": "audio",
+      "profile": 2,
+      "equal": true,
+      "bytes": 4320040
+    },
+    {
+      "case": "audio-fp-contract-off",
+      "profile": 0,
+      "equal": true,
+      "bytes": 4320040
+    },
+    {
+      "case": "audio-fp-contract-off",
+      "profile": 1,
+      "equal": true,
+      "bytes": 4320040
+    },
+    {
+      "case": "audio-fp-contract-off",
+      "profile": 2,
+      "equal": true,
+      "bytes": 4320040
+    }
+  ],
+  "exact_comparisons": 9,
+  "compared_output_bytes": 26313456,
+  "sources_unchanged": true
+}

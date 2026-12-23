@@ -1,0 +1,294 @@
+{
+  "schema": "voxshift-cpu20-fixed-policy-freeze-validation-v1",
+  "status": "passed",
+  "dsp_lab": {
+    "package": "freqheads-dsp-lab",
+    "version": "1.2.0.dev1",
+    "source_commit": "182cac4bebd4c2fe28714a711bcf00e8f22f0a88"
+  },
+  "scope": "Plugin-local acceptance correction for FixedStudio CPU studies; no runtime edits, plugin builds, new renders, timing campaign, uploads, installs, commits or pushes in this final validation.",
+  "focused_tests": {
+    "command": [
+      "/private/tmp/voxshift-efficiency-final-env/bin/python",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-p",
+      "test_cpu20_quality.py",
+      "-v"
+    ],
+    "tests_run": 10,
+    "passed": 10,
+    "log": "/private/tmp/voxshift-neutral-latency/measurements/neutral-latency/cpu20-final-quality-policy-tests.log",
+    "log_sha256": "266f0f9ca3c2eb95b68e2be41a287b39a7ecf08c2fb008c2f619da5ef5f44e99"
+  },
+  "actual_native_quality": {
+    "path": "/private/tmp/voxshift-neutral-latency/measurements/neutral-latency/cpu20-fixed-quality-final.json",
+    "sha256": "b41bc2c3948490fc0c84ff4a1243371e1d7cb1de479c81e5577e1c912f308b48",
+    "status": "passed",
+    "case_count": 180,
+    "exact": true,
+    "final_factored_predicate_replay_passed": 180,
+    "predicate_results_unchanged": true,
+    "cohort": "5 sample rates x 4 callback sizes x 9 static cases; complete unfitted output digest/byte count, actual controls, terminal audio, fixed reported/applied timing; untimed"
+  },
+  "production_and_previously_frozen_files": {
+    "unchanged": true,
+    "sha256": {
+      "plugins/VoxShift/build/native/voxshift.dylib": "3c04a5d1acf221299c057a9ba1515eec1c49e8585d15f8923aac8e47513ce828",
+      "plugins/VoxShift/src/VoxShift.cpp": "7222ff903a1333705e1768b510ccaa81c4fb032136b2ad279b282d20c1d09d05",
+      "plugins/VoxShift/src/VoiceEngine.h": "3b7a6862e0c62ee853a3021ce793d12dc68c4724eb6558f0c1e78e1213346ff1",
+      "comparison/candidate_host.py": "d7f0cc7d98c42cbd8ba847a394a3fe65ae524d47678e8c5e9ee0b54fd0080098",
+      "mpc-skin/tests/test_concept_ui.py": "06275022a2fc1c6eb239c393cd95f7ad0b31e3315c3baaabc0e097f906ebc644"
+    }
+  },
+  "owned_files_sha256": {
+    "comparison/cpu20.py": "fba745d78d8c6ee0f0fdf6784dd0f393c3e5befc4b3bb87e48b22f010c40f8cd",
+    "comparison/cpu20_mpc.py": "fd15499a510d6b76f6538b4b75bedb6210e8fcb62e34c9ee7710c3abb8ca7ab9",
+    "comparison/cpu20_probe.cpp": "76c3aa78f87613125f2f2e7e58741532af7e947310312e7413009928d023abe1",
+    "tests/test_cpu20_quality.py": "bd3860a6c0d08c3a49cfa79514d8342aaf52b4e40da98bafe3775802deac88f5"
+  },
+  "probe_build": {
+    "path": "/private/tmp/voxshift-neutral-latency/measurements/neutral-latency/cpu20-probe-state/runner/build.json",
+    "sha256": "2756d52efa641d5273351609738d082dbe53a0e5323b6148178e6e04abe0808a",
+    "source_matches": true,
+    "binaries_sha256": {
+      "native": "f98bf09520ba5da5ab5d5f985d15b4bb63cafb04ba052bdffb8b2bc1ae51aaf4"
+    }
+  },
+  "earlier_native_skin_suite": {
+    "schema": "voxshift-native-latency-policy-checks-v1",
+    "status": "passed",
+    "platform": "macOS-26.7.3-arm64-arm-64bit-Mach-O",
+    "dsp_lab": {
+      "package": "freqheads-dsp-lab",
+      "version": "1.2.0.dev1",
+      "source_commit": "182cac4bebd4c2fe28714a711bcf00e8f22f0a88"
+    },
+    "command": [
+      "python",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "mpc-skin/tests",
+      "-v"
+    ],
+    "frozen_inputs_unchanged": true,
+    "inputs_before": {
+      "comparison/candidate_host.py": "d7f0cc7d98c42cbd8ba847a394a3fe65ae524d47678e8c5e9ee0b54fd0080098",
+      "mpc-skin/tests/test_concept_ui.py": "06275022a2fc1c6eb239c393cd95f7ad0b31e3315c3baaabc0e097f906ebc644",
+      "mpc-skin/tests/test_image_cache.py": "2a62f22f7be3a011131141e8cb9d02e36c6eec6dbb5987676508c66f5a875290",
+      "plugins/VoxShift/src/VoxShift.cpp": "7222ff903a1333705e1768b510ccaa81c4fb032136b2ad279b282d20c1d09d05",
+      "plugins/VoxShift/src/VoiceEngine.h": "3b7a6862e0c62ee853a3021ce793d12dc68c4724eb6558f0c1e78e1213346ff1",
+      "framework/mpc_plugin.h": "5d23a58bcb2b3b0641747835a7081c7891f8d159b07e78cd6db259fc074933fe",
+      "plugins/VoxShift/build/native/voxshift.dylib": "3c04a5d1acf221299c057a9ba1515eec1c49e8585d15f8923aac8e47513ce828",
+      "plugins/VoxShift/skins/TUI.json": "c82dfcbe4853ba06d5069567b7adcff6693aaa369eaba713b55d5d8e82d637d2",
+      "plugins/VoxShift/skins/image-cache.json": "941bdb86f82961de0712db547339cd68a153bfee22ee5e2c45beb550a94fef37"
+    },
+    "inputs_after": {
+      "comparison/candidate_host.py": "d7f0cc7d98c42cbd8ba847a394a3fe65ae524d47678e8c5e9ee0b54fd0080098",
+      "mpc-skin/tests/test_concept_ui.py": "06275022a2fc1c6eb239c393cd95f7ad0b31e3315c3baaabc0e097f906ebc644",
+      "mpc-skin/tests/test_image_cache.py": "2a62f22f7be3a011131141e8cb9d02e36c6eec6dbb5987676508c66f5a875290",
+      "plugins/VoxShift/src/VoxShift.cpp": "7222ff903a1333705e1768b510ccaa81c4fb032136b2ad279b282d20c1d09d05",
+      "plugins/VoxShift/src/VoiceEngine.h": "3b7a6862e0c62ee853a3021ce793d12dc68c4724eb6558f0c1e78e1213346ff1",
+      "framework/mpc_plugin.h": "5d23a58bcb2b3b0641747835a7081c7891f8d159b07e78cd6db259fc074933fe",
+      "plugins/VoxShift/build/native/voxshift.dylib": "3c04a5d1acf221299c057a9ba1515eec1c49e8585d15f8923aac8e47513ce828",
+      "plugins/VoxShift/skins/TUI.json": "c82dfcbe4853ba06d5069567b7adcff6693aaa369eaba713b55d5d8e82d637d2",
+      "plugins/VoxShift/skins/image-cache.json": "941bdb86f82961de0712db547339cd68a153bfee22ee5e2c45beb550a94fef37"
+    },
+    "tests_run": 57,
+    "passed": 56,
+    "skipped": 1,
+    "failures": 0,
+    "errors": 0,
+    "historical_skip": "Previous Mac build not available; existing historical skip unchanged",
+    "log": "measurements/neutral-latency/final-native-skin-tests.log",
+    "log_sha256": "12a8a0c1ed5d99ac31e542e0ec41f0647633fe4aff499369350426406e4923d9",
+    "latency_policy_api": {
+      "vendor_index": "VxLt / 0x56784c74",
+      "version": 1,
+      "fixed": 0,
+      "adaptive": 1,
+      "selection": "Suspended only; before double-open for historical fixed renders",
+      "legacy_behavior": "Unsupported selectors leave a library as built and record legacy_as_built; explicit unsupported Adaptive is rejected without emulation"
+    },
+    "actual_native_checks": {
+      "fresh_native_default": {
+        "policy": "AdaptiveNeutral",
+        "neutral_transpose_applied_and_reported_samples": 0,
+        "sample_timing": "Pulse remains at its original frame",
+        "amplitude": "Exact conditioned input times analytically computed gain from accepted serialized Output; no output fitting",
+        "pulse_cases": [
+          {
+            "rate": 44100,
+            "block": 37
+          },
+          {
+            "rate": 48000,
+            "block": 1
+          },
+          {
+            "rate": 48000,
+            "block": 128
+          },
+          {
+            "rate": 96000,
+            "block": 511
+          }
+        ]
+      },
+      "fixed_reference": {
+        "policy": "FixedStudio",
+        "reported_samples": 2048,
+        "historical_native_tests": "Explicit Fixed selection; old test assertions and thresholds preserved"
+      },
+      "active_shift_and_return": {
+        "live_shift_to_studio_samples": 2048,
+        "delayed_tail_vs_warmed_fixed": "Byte-exact after the transition",
+        "neutral_while_continuing_signal": "Remains at 2048 samples until actual quiet",
+        "post_quiet_pulse_samples": 0,
+        "blocks": [
+          37,
+          128,
+          511
+        ]
+      },
+      "modes_and_legacy": {
+        "quantize_samples": 2048,
+        "robot_samples": 2048,
+        "legacy_visible_neutral_linked_offset_semitones": 6,
+        "legacy_offset_samples": 2048,
+        "legacy_audio_vs_fixed": "Byte-exact"
+      },
+      "near_handoff_cross_block": {
+        "blocks": [
+          1,
+          37,
+          128,
+          511
+        ],
+        "control_event_sample": 12000,
+        "probe_offsets_from_discovered_handoff": [
+          -1,
+          0,
+          1
+        ],
+        "probe_inside_callbacks": true,
+        "complete_output_comparison": "Byte-exact across all four callback sizes for each probe placement",
+        "before_boundary": "Waits in delayed route",
+        "at_or_after_boundary": "Immediate conditioned probe at original frame",
+        "alignment_or_gain_fitting": false
+      },
+      "callbacks_and_lifecycle": {
+        "route_changes_after_optional_initialization": [
+          2048,
+          0
+        ],
+        "io_changed_thread": "Every observed route notification is off the processing thread",
+        "duplicate_open": "No duplicated route-change callbacks under the SDK double-open handshake",
+        "after_close_observation_seconds": 0.08,
+        "callbacks_after_close": 0,
+        "policy_set_while_active": "Rejected; suspended selection preserves all eight audio controls"
+      },
+      "direct_drive_comparison": {
+        "controls": [
+          {
+            "Output": -6
+          },
+          {
+            "Drive": 25
+          },
+          {
+            "Drive": 100,
+            "Mix": 55
+          },
+          {
+            "Drive": 100,
+            "Mix": 0
+          },
+          {
+            "Drive": 100,
+            "Bypass": 1
+          }
+        ],
+        "known_reference_offset_samples": 2048,
+        "atol": 5e-06,
+        "rtol": 2e-05,
+        "scope": "New direct-input path versus existing FFT neutral path; not an exact historical preservation claim",
+        "fitted_gain_or_delay": false
+      }
+    },
+    "earlier_test_expectation_correction": {
+      "log": "measurements/neutral-latency/native-skin-first.log",
+      "observed": "Mathematical 0 dB normalization decoded to accepted 7.152557373046875e-7 dB on this compiler, producing one Float32 ULP of gain above unity",
+      "correction": "Use accepted serialized Output to compute expected gain analytically; exact array assertions remain exact",
+      "production_changes": false,
+      "existing_thresholds_changed": false
+    },
+    "limitations": [
+      "macOS Apple Silicon actual native execution",
+      "No device installation or hardware acceptance claim",
+      "Observed callback/lifecycle tests are not a formal concurrency proof",
+      "Host acceptance of dynamic latency changes on MPC requires separate validation",
+      "Drive direct/FFT comparison uses declared small float32 tolerances; historical Fixed checks remain unchanged"
+    ]
+  },
+  "earlier_python_suite": {
+    "status": "passed",
+    "tests_run": 169,
+    "passed": 164,
+    "skipped": [
+      {
+        "test": "test_formant_experiments.FormantExperimentTests.test_default_model_preserves_released_audio",
+        "reason": "Build and retain all three native research models first"
+      },
+      {
+        "test": "test_formant_experiments.FormantExperimentTests.test_psola_block_independence_and_silent_channel",
+        "reason": "Build and retain all three native research models first"
+      },
+      {
+        "test": "test_formant_experiments.FormantExperimentTests.test_psola_rate_extremes_remain_finite",
+        "reason": "Build and retain all three native research models first"
+      },
+      {
+        "test": "test_formant_experiments.FormantExperimentTests.test_psola_recovers_after_overwritten_history",
+        "reason": "Build and retain all three native research models first"
+      },
+      {
+        "test": "test_formant_experiments.FormantExperimentTests.test_research_models_preserve_neutral_and_other_pitch_modes",
+        "reason": "Build and retain all three native research models first"
+      }
+    ],
+    "failures": [],
+    "errors": [],
+    "excluded_vst3_tests": [
+      "test_vst3_host.VST3Host.test_01_static_actual_exported_vst3_matches_native",
+      "test_vst3_host.VST3Host.test_02_actual_host_reports_and_preserves_latency",
+      "test_vst3_host.VST3Host.test_04_actual_host_link_snap_static_states_and_zero_pitch",
+      "test_vst3_host.VST3Host.test_05_actual_host_link_coordinates_and_edited_state_roundtrip",
+      "test_vst3_host.VST3Host.test_06_actual_host_mono_negotiation_matches_duplicated_native_left"
+    ],
+    "exclusion_policy": "Only actual exported VST3 tests, owned and run separately by root; native/skin suite is a separate already-passed57testcohort",
+    "dsp_lab": {
+      "package": "freqheads-dsp-lab",
+      "version": "1.2.0.dev1",
+      "source_commit": "182cac4bebd4c2fe28714a711bcf00e8f22f0a88"
+    },
+    "log": "measurements/neutral-latency/python-suite-no-vst3.log"
+  },
+  "diff_check": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "limitations": [
+    "Focused MPC tests use synthetic probe records; no new real-device smoke or timed benchmarks.",
+    "Timed-state predicate does not claim full output equality; complete-output evidence comes from separate untimed smoke/quality.",
+    "No CPU performance improvement is claimed.",
+    "Historical raw reports and evidence remain unchanged."
+  ]
+}
