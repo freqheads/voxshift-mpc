@@ -289,11 +289,16 @@ def main():
     if len(raw) % 8:
         raise ValueError('Truncated interleaved stereo float32 input')
     source = np.frombuffer(raw, dtype='<f4').reshape(-1, 2)
+    observer = None
+    if config.get('realtime_observation', False):
+        from realtime_native import observe
+        observer = observe
     try:
         output, manifest = render(config['plugin'], source, config['rate'], config['block'],
                                   config['controls'], program=config.get('program', 0),
                                   telemetry=config.get('telemetry', False),
                                   control_order=config.get('control_order'),
+                                  observation_callback=observer,
                                   latency_policy=config.get('latency_policy', 'fixed'))
     except ControlStateUnavailable as error:
         write_json(sys.argv[2], error.manifest)

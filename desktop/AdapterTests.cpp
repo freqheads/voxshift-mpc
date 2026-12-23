@@ -14,7 +14,17 @@
 #endif
 #undef MPC_PLUGIN_ENTRY
 #define MPC_PLUGIN_ENTRY(PluginClass)
-#include "../plugins/VoxShift/src/VoxShift.cpp"
+#ifndef VOXSHIFT_PROCESSOR_SOURCE
+#define VOXSHIFT_PROCESSOR_SOURCE "../plugins/VoxShift/src/VoxShift.cpp"
+#endif
+#ifndef VOXSHIFT_DEFAULT_PROCESSOR
+#define VOXSHIFT_DEFAULT_PROCESSOR 1
+#endif
+// A generated research processor can export this observer. This independent
+// native oracle must not collide with the adapter translation unit's export.
+#define voxshift_realtime_observer voxshift_adapter_test_realtime_observer
+#include VOXSHIFT_PROCESSOR_SOURCE
+#undef voxshift_realtime_observer
 
 juce::AudioProcessor* JUCE_CALLTYPE createPluginFilter();
 static void require(bool condition, const char* message) { if (!condition) throw std::runtime_error(message); }
@@ -76,10 +86,12 @@ static void checkLegacyState(){
             &&restored.linkedEngineOffset()==oldFormant,"Current native state lost migrated target");
         std::vector<uint8_t> extra;restored.saveExtraState(extra);
         require(extra.size()==6&&extra[0]==3,"Native extra-state schema version wrong");
+#if VOXSHIFT_DEFAULT_PROCESSOR
         vox::Controls expected;
         expected.pitch=pitch;expected.formant=oldFormant;expected.link=true;
         expected.gain=std::pow(10.f,loaded.get(0)/20);
         vox::Engine original;original.prepare(48000);original.reset(expected);
+#endif
         loaded.prepare(48000,128);
         for(int cursor=0;cursor<8192;cursor+=128){
             std::array<float,128> left{},right{},sourceLeft{},sourceRight{};
@@ -87,8 +99,12 @@ static void checkLegacyState(){
             const float* input[]{left.data(),right.data()};float* output[]{left.data(),right.data()};
             mpc::ProcessContext context;context.inputs=input;context.outputs=output;context.numInputs=2;context.numOutputs=2;context.numFrames=128;context.sampleRate=48000;
             mpc::ScopedDenormalsOff noDenormals;loaded.process(context);
+#if VOXSHIFT_DEFAULT_PROCESSOR
             for(int i=0;i<128;++i){float l,r;original.tick(sourceLeft[size_t(i)],sourceRight[size_t(i)],l,r,expected);
                 require(std::memcmp(&l,&left[size_t(i)],4)==0&&std::memcmp(&r,&right[size_t(i)],4)==0,"Legacy migrated audio differs from original additive-engine controls");}
+#else
+            for(int i=0;i<128;++i)require(std::isfinite(left[size_t(i)])&&std::isfinite(right[size_t(i)]),"Nonfinite selected-processor legacy-state output");
+#endif
         }
         restored.setNormalised(1,.875f);
         require(restored.getNormalised(1)==.875f&&restored.getNormalised(2)==.875f
@@ -115,6 +131,10 @@ int main(int argc, char** argv) {
         require(processor->getNumPrograms() == 7, "Seven factory programs required");
         require(processor->getParameters().size() == 8, "Eight stable audio controls required");
         VoxShift native;
+        require(processor->getLatencySamples()==native.info().latencySamples,"Constructor latency differs from selected native processor");
+#if VOXSHIFT_DEFAULT_PROCESSOR
+        require(native.info().latencySamples==2048,"Changed default Studio constructor latency");
+#endif
         for (int i = 0; i < 8; ++i) {
             auto* parameter = dynamic_cast<juce::AudioProcessorParameterWithID*>(processor->getParameters()[i]);
             require(parameter != nullptr && parameter->paramID == juce::String(native.param(i).id), "Native/VST3 parameter IDs differ");
@@ -126,7 +146,11 @@ int main(int argc, char** argv) {
                 require(processor->getParameters()[i]->getValue() == native.getNormalised(i), "Factory values differ");
         }
         checkLegacyState();
+#if VOXSHIFT_DEFAULT_PROCESSOR
         std::cout << "PASS 15 legacy no-extra/v1/v2 native states: equal visible knobs, exact static sound, v3 recall and first-move adoption\n";
+#else
+        std::cout << "PASS 15 selected-processor legacy native state/control cohorts; Studio-only internal-engine sound oracle is not applicable to the explicit processor source\n";
+#endif
         processor->setCurrentProgram(4);
         processor->getParameters()[0]->setValueNotifyingHost(.2712345f);
         processor->getParameters()[2]->setValueNotifyingHost(.713579f);
@@ -196,7 +220,11 @@ int main(int argc, char** argv) {
                 processor->setCurrentProgram(program); native.setProgram(program);
                 processor->setRateAndBufferSizeDetails(rate, block); processor->prepareToPlay(rate, block);
                 native.prepare(rate, block);
-                require(processor->getLatencySamples() == 2048, "Changed declared latency");
+                require(processor->getLatencySamples() == native.info().latencySamples, "Latency differs from selected native processor");
+#if VOXSHIFT_DEFAULT_PROCESSOR
+                require(processor->getLatencySamples() == 2048, "Changed default Studio declared latency");
+#endif
+                require(processor->getTailLengthSeconds()>=native.info().tailSamples/double(rate),"VST3 tail shorter than selected native tail");
                 juce::AudioBuffer<float> audio(channels, block);
                 std::array<std::vector<float>, 2> expected;
                 for (auto& channel : expected) channel.resize(static_cast<size_t>(block));
@@ -368,9 +396,11 @@ int main(int argc, char** argv) {
             juce::AudioProcessor::copyXmlToBinary(*oldXml,oldState);
             processor->setStateInformation(oldState.getData(),int(oldState.getSize()));
             pair(native.param(1).toNormalised(legacyPair[0]),native.param(1).toNormalised(legacyPair[0]));
+#if VOXSHIFT_DEFAULT_PROCESSOR
             vox::Controls expected;expected.pitch=pitch;expected.formant=offset;expected.link=true;
             expected.gain=std::pow(10.f,native.param(0).toPlain(normalized(0))/20);
             vox::Engine original;original.prepare(48000);original.reset(expected);
+#endif
             processor->setRateAndBufferSizeDetails(48000,128);processor->prepareToPlay(48000,128);
             juce::AudioBuffer<float> audio(2,128);juce::MidiBuffer midi;
             for(int cursor=0;cursor<8192;cursor+=128){
@@ -381,9 +411,13 @@ int main(int argc, char** argv) {
                     audio.setSample(0,sample,left[size_t(sample)]);audio.setSample(1,sample,right[size_t(sample)]);
                 }
                 mpc::ScopedDenormalsOff noDenormals;processor->processBlock(audio,midi);
+#if VOXSHIFT_DEFAULT_PROCESSOR
                 for(int sample=0;sample<128;++sample){float l,r;original.tick(left[size_t(sample)],right[size_t(sample)],l,r,expected);
                     require(std::memcmp(&l,audio.getReadPointer(0)+sample,4)==0&&std::memcmp(&r,audio.getReadPointer(1)+sample,4)==0,
                             "Legacy VST3 static audio differs from original additive-engine controls");}
+#else
+                for(int sample=0;sample<128;++sample)require(std::isfinite(audio.getSample(0,sample))&&std::isfinite(audio.getSample(1,sample)),"Nonfinite selected-processor legacy VST3 output");
+#endif
             }
             juce::MemoryBlock currentState;processor->getStateInformation(currentState);
             auto currentXml=juce::AudioProcessor::getXmlFromBinary(currentState.getData(),int(currentState.getSize()));
@@ -407,7 +441,11 @@ int main(int argc, char** argv) {
             juce::MemoryBlock afterInvalid;processor->getStateInformation(afterInvalid);
             require(afterInvalid==repeated,"Unequal linked schema3 state was partially accepted");
         }
+#if VOXSHIFT_DEFAULT_PROCESSOR
         std::cout << "PASS 10 legacy VST3 v1/v2 static audio cohorts, equal knobs, v3 recall, first-move adoption and unequal-v3 rejection\n";
+#else
+        std::cout << "PASS 10 selected-processor legacy VST3 control/state cohorts; Studio-only internal-engine sound oracle is not applicable to the explicit processor source\n";
+#endif
 #if JUCE_MAC
         processor->setCurrentProgram(0);
         auto editor = std::unique_ptr<juce::AudioProcessorEditor>(processor->createEditor());

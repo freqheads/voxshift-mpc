@@ -1,0 +1,58 @@
+{
+  "schema": "voxshift-pitch-correction-guard-test-policy-v1",
+  "status": "frozen_before_natural_clip_evaluation",
+  "scope": "Actual compiled VoiceEngine plus optional actual native wrapper; synthetic functional and preservation checks, no listening verdict.",
+  "profile_semantics": {
+    "0": "Original tracker/correction path; exact baseline preservation required.",
+    "1": "New analysis and smoother with guard disabled; negative control.",
+    "2": "Complete guarded correction candidate."
+  },
+  "analysis_band_hz": [80, 10000],
+  "audible_bandwidth": "Full input/output spectrum retained; band restriction applies only to pitch analysis.",
+  "sample_rates_hz": [8000, 44100, 48000, 96000, 192000],
+  "primary_sample_rate_hz": 48000,
+  "callback_partitions": [1, 37, 128, 511],
+  "controls": {
+    "manual": "Chronological manual Pitch/Formant/Link/Drive/Mix/Bypass automation in Mode0.",
+    "quantize": "Mode1: nearest A440 equal-tempered MIDI note, manual Pitch offset retained; profile2 hysteresis is explicitly checked within0.6st.",
+    "robot": "Mode2: MIDI60 plus manual Pitch offset."
+  },
+  "fixtures": {
+    "steady_harmonic": "P100 declared harmonic envelope at110Hz, fixed analytic body RMS−18dBFS; full-band harmonics through0.45sampleRate;100ms preroll,600ms body,1s tail.",
+    "step": "Phase-continuous harmonic110Hz→220Hz;300ms at each note;100ms preroll and1s tail; one chronological source change.",
+    "moderate_glide": "Phase-continuous harmonic110Hz→220Hz over600ms, after200ms steady110Hz; fixed initial-note input gain,100ms preroll and1s tail.",
+    "short_excursion": "Phase-continuous harmonic110Hz with one3ms220Hz excursion at300ms of the body; otherwise unchanged110Hz. Rejection requires a measured observed/pending excursion, not merely unchanged output.",
+    "detuned_sine": "113Hz peak0.125 with5ms edge fades;100ms preroll,700ms body,1s tail; Quantize/Robot steady target and output-frequency witness.",
+    "impulse": "Stereo impulse0.125/−0.25 after1000zero frames with at least2N+4096 chronological zero tail.",
+    "silence_resume": "Two300ms harmonic110Hz bodies separated by1s silence;100ms leading zero and1s final tail."
+  },
+  "acceptance": {
+    "comparison_fitting": "None: no fitted gain, delay, polarity or F0; only declared latency offsets when measuring output source-time regions.",
+    "profile0_vs_baseline": "Exact complete audio bytes, same-platform production arithmetic recipe, all original formant profiles.",
+    "mode0_profile2_vs_profile0": "Exact complete audio bytes through manual controls/Link/reset/rate/tails.",
+    "partition_and_inplace": "Exact complete audio and diagnostic event times at1/37/128/511; in-place equals separate buffers.",
+    "step_early_cue_ms_max": 10,
+    "step_trusted_new_pitch_ms_max": 100,
+    "trusted_stationary_error_cents_max": 25,
+    "applied_stationary_correction_range_cents_max": 25,
+    "glide_trusted_coverage_min": 0.9,
+    "glide_p95_trusted_error_cents_max": 50,
+    "static_audio_target_error_cents_max": 25,
+    "exact_correction_law_tolerance_st": 0.00002,
+    "silence_resume_trust_ms_max": 150,
+    "tail_last20ms_peak_max": 0.000001,
+    "audio_dropout_10ms_relative_rms_floor": 0.001,
+    "processing_allocations": 0,
+    "processing_deallocations": 0,
+    "explicit_blocking_call_imports": 0,
+    "latency": "Engine shifted latency2048samples retained. Fixed native wrapper reports/applies2048; adaptive neutral Mode0 keeps its existing0-sample route, shifted/tuning paths retain2048. No under1ms complete-plugin claim.",
+    "negative_controls": "Guard-disabled profile1 must expose measured guard-sensitive differences; deliberate allocation/lock-audit controls must be detected."
+  },
+  "limits": [
+    "Synthetic correctness is not natural-vocal, listening, hardware or deadline acceptance.",
+    "Lock imports are a compiled explicit-call audit, not proof about hidden system-library internals.",
+    "Warnings during known estimator jitter can be valid instability flags; do not count every stationary warning as an erroneous guard action.",
+    "A short-excursion case without an actual observed/pending excursion is inconclusive and must not be labelled successful rejection.",
+    "Any criterion change must be explicit and precede natural-clip evaluation; never silently relax a failure."
+  ]
+}

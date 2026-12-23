@@ -1,0 +1,164 @@
+{
+  "schema": "voxshift-actual-engine-pitch-guard-v1",
+  "policy_sha256": "17ee0b3bb2718036c6ce55f5ba78a6562c95757c32c5b5a4e08e5c5720513db0",
+  "source_sha256": {
+    "/private/tmp/voxshift-pitch-change-guard/plugins/VoxShift/src/VoiceEngine.h": "fb7d542cfa2fe3ea9c6cf437b2a0a2a2c02079d84c32db24006c5d0aa6c1b788",
+    "/private/tmp/voxshift-pitch-change-guard/plugins/VoxShift/src/PitchCorrectionGuard.h": "b16569537768877d8544ad2b940cfcaa4331b4f960889d67fae15137d27aefbe",
+    "/private/tmp/voxshift-pitch-change-guard/tests/pitch_correction_guard_probe.cpp": "57bc9068eee5fab6067023db3dc8ad1632dee3b3db238d6e1bb2481ec2ccfd91",
+    "/private/tmp/voxshift-pitch-change-guard/tests/fixtures/pitch-correction-guard-policy.json": "17ee0b3bb2718036c6ce55f5ba78a6562c95757c32c5b5a4e08e5c5720513db0",
+    "/private/tmp/voxshift-pitch-change-guard/tests/test_pitch_correction_guard.py": "dd299d8653f3e04fd3eae181f24fcf457583d41fdd06b0b2922b4bb36ab4885a"
+  },
+  "dsp_lab": {
+    "package": "freqheads-dsp-lab",
+    "version": "1.2.0.dev7",
+    "source_commit": "0d6f1a4b22d7a400d6f941e4dbbed0f0dee45057"
+  },
+  "builds": [
+    {
+      "profile": 2,
+      "argv": [
+        "c++",
+        "-std=c++17",
+        "-O2",
+        "-fvisibility=hidden",
+        "-fvisibility-inlines-hidden",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-isystem",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+        "-DVOXSHIFT_PITCH_GUARD_PROFILE=2",
+        "-I/private/tmp/voxshift-pitch-change-guard/plugins/VoxShift/src",
+        "-I/private/tmp/voxshift-pitch-guard-env/lib/python3.13/site-packages/dsp_lab/include",
+        "/private/tmp/voxshift-pitch-change-guard/tests/pitch_correction_guard_probe.cpp",
+        "-o",
+        "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-b76b84xw/probe-2-0"
+      ],
+      "binary_sha256": "b18b5e727dab8e87366569dfae5cc1adc75df4e216beef80d37d875b34841838",
+      "stderr": ""
+    }
+  ],
+  "captures": [
+    {
+      "case": [
+        "step",
+        "step-robot",
+        2,
+        48000,
+        128,
+        false,
+        false
+      ],
+      "input_sha256": "027c71a417527eb2dfa78b9eadf7cb062707609844ac8051d468d588d81abe4b",
+      "output_sha256": "a48a34a3b033bb906520978977fef756cd92288b16b27a604c867b0ff2bed4d3",
+      "trace_sha256": "6685b95a31be11f2d62b0f82502b704b628c614f9644de9c0c08f2a9fbe76901",
+      "metadata": {
+        "profile": 2,
+        "frames": 81600,
+        "rate": 48000,
+        "latency_samples": 2048,
+        "neutral_targets": 0,
+        "neutral_settled": 0,
+        "processing_allocations": 0,
+        "processing_deallocations": 0
+      }
+    },
+    {
+      "case": [
+        "glide",
+        "glide-robot",
+        2,
+        48000,
+        128,
+        false,
+        false
+      ],
+      "input_sha256": "9bdbf9ac2962b39922b7e6451f12902b7a86e84c091117f803ac90dcd493d347",
+      "output_sha256": "795b127480e218cb5045f39ab4c754e3d60c6212ed8a91571809221d4610a48b",
+      "trace_sha256": "69fb926b063a8b05344dc6b1897212d8331a76dba53b6e92009563030a105005",
+      "metadata": {
+        "profile": 2,
+        "frames": 91200,
+        "rate": 48000,
+        "latency_samples": 2048,
+        "neutral_targets": 0,
+        "neutral_settled": 0,
+        "processing_allocations": 0,
+        "processing_deallocations": 0
+      }
+    },
+    {
+      "case": [
+        "short",
+        "short-robot",
+        2,
+        48000,
+        128,
+        false,
+        false
+      ],
+      "input_sha256": "6575ceac02202cfa9c83b9a9459d58631cb2035c932eb0cb69ac40ffc3d142a5",
+      "output_sha256": "2603fc52bf327efe881b24f3d79d4f052f4653d70d3f32122e3ea03ac2809a37",
+      "trace_sha256": "71f07355b27fd640df05dc6197e98ac469892cafafdb616d519c1581906bbf2e",
+      "metadata": {
+        "profile": 2,
+        "frames": 81600,
+        "rate": 48000,
+        "latency_samples": 2048,
+        "neutral_targets": 0,
+        "neutral_settled": 0,
+        "processing_allocations": 0,
+        "processing_deallocations": 0
+      }
+    },
+    {
+      "case": [
+        "steady",
+        "steady-robot",
+        2,
+        48000,
+        128,
+        false,
+        false
+      ],
+      "input_sha256": "f4ab59de012d49b37e243aaf577ffe5ab24a41a3b27478fdeb8179ee3d6e0170",
+      "output_sha256": "d579afcda1964b8cb1b153a0d2fff9458e6c8fbb4b3225599394904264d9e0b9",
+      "trace_sha256": "e89410c2b66f5aeeea34559a1eb50ffc92705942fb6a0ea7e499a84d40322811",
+      "metadata": {
+        "profile": 2,
+        "frames": 81600,
+        "rate": 48000,
+        "latency_samples": 2048,
+        "neutral_targets": 0,
+        "neutral_settled": 0,
+        "processing_allocations": 0,
+        "processing_deallocations": 0
+      }
+    }
+  ],
+  "checks": [
+    {
+      "name": "live-step",
+      "cue_samples": 157,
+      "trusted_new_note_samples": 1252
+    },
+    {
+      "name": "moderate-glide",
+      "trusted_coverage": 0.01,
+      "p95_error_cents": 35.604984724583474
+    },
+    {
+      "name": "short-excursion",
+      "observed_excursion_samples": 0,
+      "wrong_trusted_samples": 0
+    },
+    {
+      "name": "stationary",
+      "trusted_fraction": 0.3754166666666667,
+      "maximum_error_cents": 0.11430777843176897,
+      "applied_correction_range_cents": 995.7618865977565
+    }
+  ],
+  "scope": "ActualEngine; native/VST3/ARM/natural-vocal validation is a separate root-owned cohort.",
+  "status": "complete",
+  "sources_unchanged": true
+}

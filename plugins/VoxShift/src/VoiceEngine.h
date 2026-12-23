@@ -30,6 +30,7 @@
 #include <dsp_lab/runtime_dynamics.hpp>
 #include <dsp_lab/runtime_filters.hpp>
 #include <dsp_lab/runtime_delay.hpp>
+#include "PitchCorrectionGuard.h"
 #include <algorithm>
 #include <array>
 #include <cmath>
@@ -94,6 +95,9 @@ class Engine {
     std::array<Channel,2> ch_{};std::array<float,N> win_{};
     std::array<float,2> immediateDcX_{},immediateDcY_{};
     FFT fft_;Tracker tracker_;
+#if VOXSHIFT_PITCH_GUARD_PROFILE > 0
+    PitchCorrectionGuard correctionGuard_;
+#endif
 #if VOXSHIFT_EXPERIMENTAL_FORMANT == 2
     // Experimental voiced-only pitch-synchronous waveform grains. This is an
     // independent candidate, not a claim about the reference implementation.
@@ -238,7 +242,11 @@ class Engine {
         formant_=dsp_lab::runtime::smooth(formant_,float((c.formant+(c.link?pitch_:0))),frameCoef_);
         float shift=pitch_;
         // Robot holds MIDI 60 (middle C), then applies the Pitch offset.
+#if VOXSHIFT_PITCH_GUARD_PROFILE == 0
         if(tracker_.voiced&&c.mode){float note=69+12*std::log2(tracker_.hz/440);shift+=(c.mode==1?std::round(note):60)-note;}
+#else
+        if(c.mode)shift+=correctionGuard_.frameCorrection(c.mode,N/2);
+#endif
         float ratio=std::pow(2.f,bound(shift,-36,36)/12),fr=std::pow(2.f,bound(formant_,-24,24)/12);
         int radius=std::max(4,std::min(60,int((tracker_.voiced?tracker_.hz:180)*N/sr_*0.7f)));
         for(auto& s:ch_){
@@ -298,7 +306,11 @@ class Engine {
         formant_=dsp_lab::runtime::smooth(formant_,float((c.formant+(c.link?pitch_:0))),frameCoef_);
         float shift=pitch_;
         // Robot holds MIDI 60 (middle C), then applies the Pitch offset.
+#if VOXSHIFT_PITCH_GUARD_PROFILE == 0
         if(tracker_.voiced&&c.mode){float note=69+12*std::log2(tracker_.hz/440);shift+=(c.mode==1?std::round(note):60)-note;}
+#else
+        if(c.mode)shift+=correctionGuard_.frameCorrection(c.mode,N/2);
+#endif
         float ratio=std::pow(2.f,bound(shift,-36,36)/12),fr=std::pow(2.f,bound(formant_,-24,24)/12);
         int radius=std::max(4,std::min(60,int((tracker_.voiced?tracker_.hz:180)*N/sr_*0.7f)));
         const bool identity=std::fabs(shift)<1.e-5f&&std::fabs(formant_)<1.e-5f;
@@ -374,6 +386,9 @@ public:
         sr_=bound(sr,8000,192000);coef_=1-std::exp(-1/(0.01f*sr_));frameCoef_=1-std::exp(-H/(0.01f*sr_));dcCoef_=std::exp(-2*pi*10/sr_);
         for(int j=0;j<N;++j)win_[j]=0.5f-0.5f*std::cos(2*pi*j/N);
         tracker_.prepare(sr_);
+#if VOXSHIFT_PITCH_GUARD_PROFILE > 0
+        correctionGuard_.prepare(sr_);
+#endif
 #if VOXSHIFT_EXPERIMENTAL_FORMANT == 2
         for(auto& tracker:grainTrackers_)tracker.prepare(sr_);
 #endif
@@ -382,6 +397,9 @@ public:
     void reset(const Controls& c=Controls{}){
         for(auto& s:ch_)s=Channel{};
         tracker_.reset();pos_=outPos_=hop_=0;first_=true;
+#if VOXSHIFT_PITCH_GUARD_PROFILE > 0
+        correctionGuard_.reset();
+#endif
         immediateDcX_.fill(0);immediateDcY_.fill(0);
 #if VOXSHIFT_EXPERIMENTAL_FORMANT == 2
         for(auto& h:history_)h.fill(0);for(auto& channel:marks_)for(auto& m:channel)m=Mark{};
@@ -394,9 +412,20 @@ public:
         pitch_=c.pitch;formant_=c.formant+(c.link?c.pitch:0);mix_=c.mix;gain_=c.gain;drive_=c.drive;bypass_=c.bypass?1:0;
     }
     float trackedHz()const{return tracker_.hz;}bool voiced()const{return tracker_.voiced;}
+    static constexpr int pitchCorrectionProfile()noexcept{return VOXSHIFT_PITCH_GUARD_PROFILE;}
+    PitchCorrectionDiagnostics pitchCorrectionDiagnostics()const noexcept{
+#if VOXSHIFT_PITCH_GUARD_PROFILE > 0
+        return correctionGuard_.diagnostics();
+#else
+        PitchCorrectionDiagnostics result;result.observedHz=tracker_.hz;result.trackerVoiced=tracker_.voiced;return result;
+#endif
+    }
     void tick(float left,float right,float& outL,float& outR,const Controls& c){
         left=std::isfinite(left)?bound(left,-8,8):0;right=std::isfinite(right)?bound(right,-8,8):0;
         tracker_.push((left+right)*0.5f);
+#if VOXSHIFT_PITCH_GUARD_PROFILE > 0
+        correctionGuard_.push((left+right)*0.5f);
+#endif
 #if VOXSHIFT_EXPERIMENTAL_FORMANT == 2
         history_[0][clock_%History]=left;history_[1][clock_%History]=right;
         grainTrackers_[0].push(left);grainTrackers_[1].push(right);

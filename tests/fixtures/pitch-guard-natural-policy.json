@@ -1,0 +1,34 @@
+{
+  "schema": "voxshift-pitch-guard-natural-policy-v1",
+  "status": "frozen_before_first_natural_plugin_render",
+  "objective": "Measure actual native-plugin safety and manual-mode preservation on ten local musical vocals, and observe automatic-mode differences. No ground-truth pitch or listening acceptance is asserted.",
+  "inputs": "All ten entries of the private acquisition manifest: eight copied Splice dry vocals and two existing Mac vocal preparations. Verify original SHA256 before decoding; preserve full native rate, stereo, level and length. No new normalization, resampling, crop or channel mixing.",
+  "profiles": [
+    {"profile": 0, "voice_band": true},
+    {"profile": 1, "voice_band": true},
+    {"profile": 2, "voice_band": true},
+    {"profile": 2, "voice_band": false}
+  ],
+  "cases": ["manual", "pitch-up", "pitch-down", "formant-up", "formant-down", "quantize", "robot"],
+  "common_controls": {"Output": 0, "Pitch": 0, "Formant": 0, "Link": 0, "Mode": 0, "Drive": 0, "Mix": 100, "Bypass": 0},
+  "case_controls": {
+    "pitch-up": {"Pitch": 12}, "pitch-down": {"Pitch": -12},
+    "formant-up": {"Formant": 12}, "formant-down": {"Formant": -12},
+    "quantize": {"Mode": 1}, "robot": {"Mode": 2}
+  },
+  "host": "Fresh actual native-library process per clip/case/profile; SDK wrapper, block128, all eight controls set and read back before mains-on; fixed2048sample latency, no host compensation.",
+  "preroll_ms": 100,
+  "zero_tail_ms": 1000,
+  "metrics": {
+    "manual": "Exact complete unfitted float32 audio bytes across all four variants required.",
+    "finite": "All frames/channels finite and sample count preserved.",
+    "latency": "Native reported fixed latency remains2048samples.",
+    "dropout_flag": "Input-time10ms windows use only declared2048sample alignment; active input RMS>=-50dBFS with output RMS<0.001input RMS is retained as a flagged case, never silently omitted.",
+    "transient_witness": "Count adjacent sample changes>0.5FS and retain maximum. This is a waveform witness, not a calibrated audible-click classifier.",
+    "tails": "Retain last20ms peak after1s silence; synthetic tail threshold remains separately defined.",
+    "automatic": "Retain output identities and signal summaries. Output changes are intentional and do not establish improvement without target/guard diagnostics and independent qualification."
+  },
+  "filters_off": "Remove only optional80Hz high-pass and10kHz low-pass analysis biquads. Same shared anti-alias decimator and original audible signal path remain.",
+  "privacy": "Read and render only on Mac. Keep recordings/output local and out of Git; commit scalar reports/provenance only.",
+  "promotion": "Requires separate synthetic-policy success, guard activity/tracking qualification, complete-consumer/build validation and appropriate CPU evidence. A completed natural cohort alone cannot promote the default."
+}

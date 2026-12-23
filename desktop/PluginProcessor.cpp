@@ -10,7 +10,10 @@
 
 #undef MPC_PLUGIN_ENTRY
 #define MPC_PLUGIN_ENTRY(PluginClass)
-#include "../plugins/VoxShift/src/VoxShift.cpp"
+#ifndef VOXSHIFT_PROCESSOR_SOURCE
+#define VOXSHIFT_PROCESSOR_SOURCE "../plugins/VoxShift/src/VoxShift.cpp"
+#endif
+#include VOXSHIFT_PROCESSOR_SOURCE
 
 namespace {
 constexpr int audioParameterCount = 8;
@@ -84,14 +87,20 @@ public:
             parameters[static_cast<size_t>(i)] = new VoxParameter(dsp, i, notificationsPending);
             addParameter(parameters[static_cast<size_t>(i)]);
         }
-        setLatencySamples(vox::N);
+        setLatencySamples(dsp.info().latencySamples);
         startTimerHz(30);
     }
     ~VoxShiftProcessor() override { stopTimer(); }
     const juce::String getName() const override { return "VoxShift"; }
     bool acceptsMidi() const override { return false; }
     bool producesMidi() const override { return false; }
-    double getTailLengthSeconds() const override { return vox::N / (getSampleRate() > 0 ? getSampleRate() : 44100.0); }
+    double getTailLengthSeconds() const override {
+        // Preserve the established conservative tail when an experimental
+        // processor leaves its tail unspecified; zero latency is not no tail.
+        const int tail = dsp.info().tailSamples > 0 ? dsp.info().tailSamples : 2048;
+        return juce::jmax(tail, dsp.info().latencySamples)
+            / (getSampleRate() > 0 ? getSampleRate() : 44100.0);
+    }
     bool isBusesLayoutSupported(const BusesLayout& layout) const override {
         const auto channels = layout.getMainOutputChannelSet();
         return layout.getMainInputChannelSet() == channels
@@ -100,7 +109,7 @@ public:
     void prepareToPlay(double sampleRate, int maximumBlockSize) override {
         dsp.prepare(sampleRate, maximumBlockSize);
         resetPending.store(false, std::memory_order_release);
-        setLatencySamples(vox::N);
+        setLatencySamples(dsp.info().latencySamples);
     }
     void releaseResources() override {}
     void reset() override { resetPending.store(true, std::memory_order_release); }

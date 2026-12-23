@@ -1,6 +1,6 @@
 # Shared runtime DSP
 
-VoxShift uses one processing engine for MPC and VST3. Plugin composition and
+Production VoxShift uses one processing engine for MPC and VST3. Plugin composition and
 sound controls live in `plugins/VoxShift/src/VoiceEngine.h`; low-level reusable
 blocks come from the pinned [FreqHeads DSP Lab](DSP_LAB.md) headers.
 
@@ -13,9 +13,10 @@ blocks come from the pinned [FreqHeads DSP Lab](DSP_LAB.md) headers.
 | Saturation | `rationalDrive` | Local asymmetric transfer settings and input sanitation. |
 | DC rejection | `dcBlock` | Local 10 Hz pole and channel history. |
 | Dry alignment | `exchangeDelay` | Separate channel rings and 2,048-sample alignment. |
+| Optional rolling pitch analysis | `RollingYin`, `FirF64`, `biquadTransposed`, `DelayLine<double>` | Opt-in guard profiles only: local analysis coefficients, cadence, trust/novelty policy and STFT-aligned decision history. |
 
 The [engine API](api/engine.md) documents controls, lifecycle and buffer rules.
-The [DSP Lab runtime reference](https://github.com/freqheads/dsp-lab/blob/182cac4bebd4c2fe28714a711bcf00e8f22f0a88/docs/RUNTIME_DSP.md)
+The [DSP Lab runtime reference](https://github.com/freqheads/dsp-lab/blob/e6f2cd33f65ef3605825783325dd7b4bb6aed670/docs/RUNTIME_DSP.md)
 describes each shared block's arithmetic, ownership and preconditions.
 
 ## Build dependency
@@ -48,6 +49,38 @@ parameter changes. Qualified Clang builds use stage-invariant FFT indexing;
 other compilers retain the original combined loop. The optional minimum-phase
 research profile also retains its original full frame on non-Clang compilers.
 These policies preserve numerical context without changing quality settings.
+
+The [pitch guard study](PITCH_GUARD.md) is opt-in. Profile 0 retains the original
+automatic correction and does no new analysis work. Profiles 1/2 prepare
+dynamic tracker/filter storage outside processing, then update without
+allocation. Their optional 80 Hz high-pass and 10 kHz low-pass affect analysis
+only; disabling those two biquads leaves required anti-alias filtering intact.
+None of these choices reduces the shifted audio path's 2,048-sample delay.
+
+## Experimental streaming composition
+
+The opt-in [R4 renderer](REALTIME_RENDERER.md) is a separate research engine,
+not a smaller-window setting of Studio. It uses these shared mechanisms:
+
+| Mechanism | Shared block | VoxShift policy |
+| --- | --- | --- |
+| Rolling pitch | `RollingYin` | 65–1,000 Hz search, rate-scaled 512-sample comparison window at 48 kHz, roughly 1,500 updates/second. |
+| Analysis shaping | `biquadTransposed` | 80 Hz high-pass and 10 kHz low-pass on mono analysis only; audible input stays full-band. |
+| Past samples | `DelayLine<double>` | Prepared history bounds cover completed waveform cycles and all sinc taps. |
+| Interpolation | `WindowedSincReader<double,64,1024>` | Prepared cutoff 1, linear phase-table interpolation; checked real past support and cyclic phase-table reads. |
+| Cycle spectrum | `Radix2FFT<2048,double>` | One cycle represented in phase coordinates, unnormalized forward/scaled inverse; no STFT audio queue. |
+| Controls/output | `smooth`, `rationalDrive`, `dcBlock` | Local double precision, cadence, coefficients and current-frame Drive/Mix/Gain/Bypass composition. |
+
+R4's envelope/carrier mapping, generation transitions and full-band unshifted
+innovation remain VoxShift policy. It does not use the shared LPC helpers added
+during the earlier source/filter study. The immutable package provides both
+those helpers and the sinc reader without requiring copied headers.
+
+R4 physically removes its output rings and reports zero queued samples. This
+does not remove source/model age or prove universal sub-2 ms transformed output.
+Natural-vocal quality and unvoiced Formant processing are not qualified. Keep
+Studio's preservation oracle and the experimental qualification reports
+separate; do not apply Studio equality claims to this behavior-changing path.
 
 ## Validate a change
 

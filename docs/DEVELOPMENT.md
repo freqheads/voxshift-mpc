@@ -9,6 +9,8 @@ contribution, start with [CONTRIBUTING.md](../CONTRIBUTING.md).
 | Path | Responsibility |
 | --- | --- |
 | `plugins/VoxShift/src/VoiceEngine.h` | Shared vocal DSP, controls and tracking |
+| `plugins/VoxShift/src/PitchCorrectionGuard.h` | Opt-in automatic-correction trust policy and analysis composition |
+| `plugins/VoxShift/src/LowLatencyVoiceEngine.h` | Opt-in streaming cycle-spectrum renderer; experimental and not sound-qualified |
 | `plugins/VoxShift/src/VoxShift.cpp` | MPC adapter, parameters, presets, state and meter publication |
 | `desktop/` | JUCE VST3 adapter, editor and desktop build |
 | `framework/`, `scripts/` | Bundled MPC SDK snapshot and documented local extensions |
@@ -63,6 +65,22 @@ retains its complete original frame method on non-Clang compilers. Those
 compiler boundaries preserve numerical context; changing only integer loop
 structure can still affect floating-point optimization. See
 [runtime integration](RUNTIME_DSP.md).
+
+The optional [pitch guard](PITCH_GUARD.md) is a behavior-changing experiment,
+separate from preservation work. Its compile-time profile 0 keeps the original
+automatic modes. Profile 1 isolates the new estimator/smoother; profile 2 adds
+trust and early-instability handling. Freeze synthetic policy before evaluating
+natural recordings, retain rejected candidates, and qualify actual native output
+alongside core diagnostics. Disabling optional voice-band shaping is a separate
+quality/CPU experiment and does not disable mandatory downsampling protection.
+Do not describe faster control decisions as lower shifted-audio latency.
+
+The separate [streaming renderer](REALTIME_RENDERER.md) removes the fixed audio
+queue in an opt-in generated native/VST3 build. It changes the algorithm and
+requires its own qualification; it does not inherit Studio sound acceptance.
+Retain the failed candidates and natural-vocal pitch flags. Keep all vocal
+captures on the Mac. Cross-compilation is not device execution, and zero
+reported samples is not a universal sub-2 ms transformed-content result.
 
 ## Preserve the latency policy
 

@@ -1,0 +1,4249 @@
+{
+  "schema": "voxshift-realtime-compact-evidence-v2",
+  "candidate": "R4",
+  "original_report": {
+    "report_basename": "summary.json",
+    "report_sha256": "a45fb0474a688de828cce8b5976f3575b2bc048a1e306996ffd3e2d121c6981e"
+  },
+  "original_freeze": {
+    "report_basename": "freeze.json",
+    "report_sha256": "eebaaa1b806925bda5b992b1565983f1e5c65f817755e4542e8abaf45c051ce0"
+  },
+  "frozen_capture_adapter_sha256": "2d27ff13c60d0063c93e20d3e5fba4f6f9d0e4d093f638ce482058a840ec3f15",
+  "frozen_capture_probe_sha256": "c44995cae9e45226efba1aa4ce45099b255eed2d21d6ac0c93b10c7a4f4e0968",
+  "capture_adapter_note": "Evidence was captured with these frozen hashes. Subsequent prospective CLI timing-contract corrections do not imply a rerender or retroactive qualification.",
+  "status": "initial_functional_pass_transport_unestablished",
+  "all_static_functional_gates_pass": true,
+  "include_timing": true,
+  "no_waveform_fitting_or_normalization": true,
+  "build": {
+    "binary_sha256": "986889cfff2e3bb030195e7aa0937382e0ffa01d60dce97572c73b992ba71fb7",
+    "probe_sha256": "c44995cae9e45226efba1aa4ce45099b255eed2d21d6ac0c93b10c7a4f4e0968",
+    "dsp_lab": {
+      "package": "freqheads-dsp-lab",
+      "version": "1.2.0.dev8",
+      "source_commit": "e6f2cd33f65ef3605825783325dd7b4bb6aed670"
+    },
+    "source_sha256": {
+      "plugins/VoxShift/src/LowLatencyVoiceEngine.h": "ceee89374854d04f647dc7ff917a66e8ea7bb5af41a68557aadcc21a3180233e",
+      "plugins/VoxShift/src/PitchCorrectionGuard.h": "d5cf0c7c272bc4a8669cd634a5b02131d2daa555ad011c0126994732b667fcb1",
+      "plugins/VoxShift/src/VoiceEngine.h": "fb7d542cfa2fe3ea9c6cf437b2a0a2a2c02079d84c32db24006c5d0aa6c1b788"
+    },
+    "shared_header_sha256": {
+      "dsp_lab/benchmark.hpp": "9f558d88c2a3e1f22c59384fc3153ebf6aa7445162032bb25e2660f574441a4b",
+      "dsp_lab/rt_resource.hpp": "0984265b44f13cb159108de3265187c963b202e6daa19ea5d48ecd7500b35663",
+      "dsp_lab/runtime.hpp": "7b56b4e3b5d327ada182240f931f60cf5cf44b00a57b11927a067621409c54fb",
+      "dsp_lab/runtime_blocks.hpp": "f66b5151a8d81854f0f4dca42549d4ef22c7d60ce61e8a4c6d1bfdeb3054f274",
+      "dsp_lab/runtime_cmsis_fir.hpp": "2a820c5ec25655f8102e450615d0784613e13bf6a8616758f2b652151221c963",
+      "dsp_lab/runtime_delay.hpp": "9b47dd4c97ddd1450793c0f3ee9efd68cc42d7ceb38e9699efec9f474010f12a",
+      "dsp_lab/runtime_dynamics.hpp": "4a6236ea2270d8d3efb7a0e2ca9a3331b9d6ebc6808f059201d87b0d88783726",
+      "dsp_lab/runtime_fft.hpp": "d5057c6d565673268d227895c7befe7b6dc361fcc87cab156c0ba432b86e81b3",
+      "dsp_lab/runtime_filters.hpp": "8b2236875fa898af216e7ef222681804b16ab59a05d8b53aeb1ccb223df8dc26",
+      "dsp_lab/runtime_fir.hpp": "14821c2e84503493efc91d9a1ab69892a466248d8299017ac0848a0ca549f0dc",
+      "dsp_lab/runtime_float_quantize.hpp": "464b7bde65f2145dc54cf0c5f2a5e3f4a8b6d614ea79f7bd7a6a136fa0d7119a",
+      "dsp_lab/runtime_fused_tdf2.hpp": "2f0e32e9470c75217ecbc3e51c07824e701b4ddf1f89550fc1502516179d069f",
+      "dsp_lab/runtime_idle.hpp": "b7e38495dfb44093fe918714c305e856c16d9487237f4bd987ff3c79baac43c1",
+      "dsp_lab/runtime_limiter.hpp": "3933995d31e9b3f1060db6bc4a16b49eb1e33f7223dad1a05dd4304784f2f9ae",
+      "dsp_lab/runtime_lpc.hpp": "4dcf6d8052fb2a01ededbcb5873ffb4b562e52c29ac601551e8bd850e20a56d1",
+      "dsp_lab/runtime_pair.hpp": "99797ef7ef311d19a2d92bdc593a3e729c95941444708c64ef1ae507af343394",
+      "dsp_lab/runtime_pitch.hpp": "72b183a7a0b7377f57e9019f4d3ddbbe74d0164d951865ad5efc66e29bd19b0b",
+      "dsp_lab/runtime_profile.hpp": "98930cba8b6442f8414cd3d3466c42e280b0ba014966de4dddaef2856ec5f658",
+      "dsp_lab/runtime_reflected_mapped.hpp": "75ba25cbdb2ec10a8939faf844093a66666baaa330171ceabaac8acf4ec0103c",
+      "dsp_lab/runtime_resampling.hpp": "c1dbc1116c405dd3e2eaa4823183d8a969db2e2bb7e25152b57cd9eaa0dfab5b",
+      "dsp_lab/runtime_smoothing.hpp": "604a824ec3980adf16dd5854e87f898e5eea53d26c53f58ade0cafb61301ad13",
+      "dsp_lab/runtime_tiny_state.hpp": "6679c7d17e44328104691cfbe6e850aa55148ad4eb8573fc4a84e0b26043bbee",
+      "dsp_lab/runtime_vital.hpp": "343367d0afdc595ff68933e0d74556573bbeb655d11b56211d513fdb1aa9e81d",
+      "dsp_lab/ui_plotter.hpp": "0f5d91aef37d0de8fdb4b956005f23647d61925b1553520ebfe5408d94f41ddf",
+      "dsp_lab/ui_scalar_widgets.hpp": "ba9d4e97e658241d7fe669980f9e05c418f1203bad40dbe15ba9c49e1a1cf1c2",
+      "dsp_lab/ui_spectrum.hpp": "bfc8a40f0672716e2b27c1b7914f7e9f96f11b352d934ecd91ebafbaaa6f2aa4",
+      "dsp_lab/words.hpp": "ae1f633a277602cb2291b300171c0b476c5efa4f9b4a0ccf5cea8fb3b8663433"
+    },
+    "git_head": "778e695135eb3e8096d4f96e14a389dd1db456cd",
+    "development_runtime_explicit": false
+  },
+  "policy": {
+    "schema": "voxshift-realtime-initial48-policy-v1",
+    "parent_policy_sha256": "4e3e3edd6ace37bc26409331ba146e5f3943d0acd2a9f4b13f349d610d88a725",
+    "sample_rate": 48000,
+    "block": 128,
+    "in_place": false,
+    "grid_pitch_formant_st": [
+      [
+        -12,
+        -12
+      ],
+      [
+        -12,
+        0
+      ],
+      [
+        -12,
+        12
+      ],
+      [
+        0,
+        -12
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        12
+      ],
+      [
+        12,
+        -12
+      ],
+      [
+        12,
+        0
+      ],
+      [
+        12,
+        12
+      ]
+    ],
+    "controls": {
+      "mode": 0,
+      "drive": 0.0,
+      "mix": 1.0,
+      "bypass": false,
+      "link": false,
+      "linear_gain": 1.0
+    },
+    "stationary_frames": [
+      36000,
+      60000
+    ],
+    "fixture_frames": {
+      "harmonic110": 72000,
+      "sine110": 72000,
+      "paired_perturbation": 72000,
+      "impulse": 24000
+    },
+    "execution_order": "Static nine-grid first. Timing fixtures require --include-timing after parent review; broader qualification never automatic.",
+    "paired_event_frame": 38400,
+    "paired_difference_observation_frames": [
+      48000,
+      67200
+    ],
+    "impulse_frame": 4800,
+    "reported_delay_target_samples": 64,
+    "thresholds": {
+      "pitch_absolute_cents_max": 25.0,
+      "formant_identifiable_center_error_st_max": 1.0,
+      "octave_up_source_exclusive_odd_power_db_relative_to_wet_rms_max": -30.0,
+      "transport_strictly_below_ms": 2.0,
+      "transport_engineering_max_samples": 64,
+      "first_response_absolute_amplitude": 0.001,
+      "wet_reconstruction_max_absolute_error": 4.76837158203125e-07,
+      "output_stem_max_absolute_error": 0.0
+    },
+    "resonance_estimator": "Top3 >3dB-prominent independent harmonic-amplitude peaks, local3-point log interpolation; observed f0 only; source-only ideal-grid calibration.",
+    "shape_fit_role": "Descriptive only; explicit profiled dB offset does not change audio or primary formant gate.",
+    "timing_scope": "Raw paired STEP difference first/peak/centroid/percentiles over remaining33600frames; energy moments depend on finite observation duration, not a bulk-delay estimate. Later correct pitch does not backdate early transformed transport. Periodic and innovation separated.",
+    "observer_window_samples": 19200,
+    "stems_columns_f32": [
+      "periodicL",
+      "periodicR",
+      "innovationL",
+      "innovationR",
+      "wetL",
+      "wetR",
+      "dryL",
+      "dryR",
+      "outputL",
+      "outputR"
+    ],
+    "observations_columns_f64": [
+      "frame",
+      "samples",
+      "modelUpdates",
+      "modelFailures",
+      "pitchUpdates",
+      "voicedSamples",
+      "unmodelledSamples",
+      "templateUpdates",
+      "futureReadAttempts",
+      "sourceHz",
+      "confidence",
+      "pitchRatio",
+      "formantRatio",
+      "warp",
+      "templateAgeSamples",
+      "maximumTemplateAgeSamples",
+      "coefficientAgeSamples",
+      "pitchReady",
+      "voiced",
+      "modelValid",
+      "templateValid",
+      "latencySamples",
+      "modelOrder",
+      "modelWindow",
+      "pitchWindow",
+      "staleReadAttempts",
+      "filterFailures",
+      "periodicExcitationL",
+      "periodicExcitationR",
+      "innovationExcitationL",
+      "innovationExcitationR",
+      "analysisModelErrorL",
+      "analysisModelErrorR",
+      "modelGainL",
+      "modelGainR"
+    ],
+    "clock_policy": "Stems delayed64/output-aligned; observations current model after tick; no silent clock equivalence.",
+    "output_audio_fitting": false,
+    "source_normalization": "Fixed analytic input RMS only; none on captures.",
+    "qualification_limits": "First synthetic functional diagnostic only; not full latency/quality/listening/device qualification."
+  },
+  "policy_annotation": "R4 preserves the pre-existing static/timing policy, including its inherited 64-sample reported-delay/clock fields. Those fields do not describe R4: physical output rings are removed and every captured route reports0. Static thresholds unchanged; the independent prospective R4 lifecycle policy explicitly requires0samples. No transport acceptance is inferred from this inherited policy.",
+  "source_only_ideal_resonance_qualification": {
+    "-12,-12": {
+      "input_sha256": "9c5928b26e83fb4b769aa6299e18f187be208a523d2e13c977e4127078a33f37",
+      "fixed_input_gain": 0.06726035000189168,
+      "raw_centers_hz": [
+        400.7383366584654,
+        799.8300016229421,
+        1599.6786403156996
+      ],
+      "true_centers_hz": [
+        400.0,
+        800.0,
+        1600.0
+      ],
+      "errors_st": [
+        0.03192638260335234,
+        -0.0036792281612156833,
+        -0.003477529413853731
+      ],
+      "identifiable_resonance_indices": [
+        0,
+        1,
+        2
+      ],
+      "qualified": true
+    },
+    "-12,0": {
+      "input_sha256": "16fdbc38fb9b165673cdfaee7161735571dae8be2999854f6fb16ec95658c6eb",
+      "fixed_input_gain": 0.04756050916176418,
+      "raw_centers_hz": [
+        801.2138062869778,
+        1599.651747361923,
+        3199.3860104812916
+      ],
+      "true_centers_hz": [
+        800.0,
+        1600.0,
+        3200.0
+      ],
+      "errors_st": [
+        0.026247377673781467,
+        -0.0037685777997187855,
+        -0.0033220673423312247
+      ],
+      "identifiable_resonance_indices": [
+        0,
+        1,
+        2
+      ],
+      "qualified": true
+    },
+    "-12,12": {
+      "input_sha256": "480ae72fd6e1da4df139e87509cc5e2b0f4a18694bb4c9c2e6d43e944fcc1031",
+      "fixed_input_gain": 0.03363738814220271,
+      "raw_centers_hz": [
+        1602.338365295648,
+        3199.365029996769,
+        6398.786060080871
+      ],
+      "true_centers_hz": [
+        1600.0,
+        3200.0,
+        6400.0
+      ],
+      "errors_st": [
+        0.025283139235779878,
+        -0.0034355961511313886,
+        -0.003284083534101227
+      ],
+      "identifiable_resonance_indices": [
+        0,
+        1,
+        2
+      ],
+      "qualified": true
+    },
+    "0,-12": {
+      "input_sha256": "cef59192730139691e0c985749a0f25f4ec5579b9a252f1a3b8c2f83e1233170",
+      "fixed_input_gain": 0.09515806979812445,
+      "raw_centers_hz": [
+        404.0843254085078,
+        798.3100164134322,
+        1599.7106203557514
+      ],
+      "true_centers_hz": [
+        400.0,
+        800.0,
+        1600.0
+      ],
+      "errors_st": [
+        0.17587667871661808,
+        -0.03661064734276147,
+        -0.0031314325202328286
+      ],
+      "identifiable_resonance_indices": [
+        0,
+        1,
+        2
+      ],
+      "qualified": true
+    },
+    "0,0": {
+      "input_sha256": "43b5874d05c27dc3edc1397cacdcf8db29bbda4176855fa8211174404cb6c576",
+      "fixed_input_gain": 0.06726178747776447,
+      "raw_centers_hz": [
+        801.4766239186688,
+        1599.6600208017549,
+        3199.3572825260176
+      ],
+      "true_centers_hz": [
+        800.0,
+        1600.0,
+        3200.0
+      ],
+      "errors_st": [
+        0.031925315573473036,
+        -0.003679038162585284,
+        -0.003477519161706878
+      ],
+      "identifiable_resonance_indices": [
+        0,
+        1,
+        2
+      ],
+      "qualified": true
+    },
+    "0,12": {
+      "input_sha256": "c7f8cecf5cad22fe6b50edcd1fc46a7908122cc1909578f35a269139042dbaf3",
+      "fixed_input_gain": 0.04757079844284898,
+      "raw_centers_hz": [
+        1602.4275901282479,
+        3199.303500150841,
+        6398.772019458856
+      ],
+      "true_centers_hz": [
+        1600.0,
+        3200.0,
+        6400.0
+      ],
+      "errors_st": [
+        0.026247135174378138,
+        -0.0037685484327062793,
+        -0.0033220714107741267
+      ],
+      "identifiable_resonance_indices": [
+        0,
+        1,
+        2
+      ],
+      "qualified": true
+    },
+    "12,-12": {
+      "input_sha256": "554b8dad63998474552045071afea04102c9d91b695f96f3775172d1b03f255a",
+      "fixed_input_gain": 0.13175330743317568,
+      "raw_centers_hz": [
+        477.0981984125889,
+        803.2200429551425,
+        1598.3009779172419
+      ],
+      "true_centers_hz": [
+        400.0,
+        800.0,
+        1600.0
+      ],
+      "errors_st": [
+        3.0514348622477243,
+        0.06954323611382024,
+        -0.018393548179399064
+      ],
+      "identifiable_resonance_indices": [
+        1,
+        2
+      ],
+      "qualified": true
+    },
+    "12,0": {
+      "input_sha256": "5410c062776d2c0f430cd5d1936efa695776a23360ebeae7988023d2df432af0",
+      "fixed_input_gain": 0.09516008023032625,
+      "raw_centers_hz": [
+        808.1686513918743,
+        1596.620031632435,
+        3199.4212396234966
+      ],
+      "true_centers_hz": [
+        800.0,
+        1600.0,
+        3200.0
+      ],
+      "errors_st": [
+        0.17587669103106535,
+        -0.036610660294101684,
+        -0.0031314384075265475
+      ],
+      "identifiable_resonance_indices": [
+        0,
+        1,
+        2
+      ],
+      "qualified": true
+    },
+    "12,12": {
+      "input_sha256": "5d3a65aeef471f5eb62d48054c167fa84c2901906387200c7183db80f6ba9b5e",
+      "fixed_input_gain": 0.0672762504574153,
+      "raw_centers_hz": [
+        1602.9532479168804,
+        3199.3200395862573,
+        6398.714559411536
+      ],
+      "true_centers_hz": [
+        1600.0,
+        3200.0,
+        6400.0
+      ],
+      "errors_st": [
+        0.03192531643255708,
+        -0.003679049078455427,
+        -0.0034775344226226305
+      ],
+      "identifiable_resonance_indices": [
+        0,
+        1,
+        2
+      ],
+      "qualified": true
+    }
+  },
+  "qualified_before_candidate_capture": true,
+  "cases": [
+    {
+      "pitch_st": -12,
+      "formant_st": -12,
+      "paired_prefix_exact_audio": true,
+      "paired_prefix_exact_stems": true,
+      "static_functional_gates_pass": true,
+      "captures": {
+        "harmonic110": {
+          "frames": 72000,
+          "rate": 48000,
+          "block": 128,
+          "in_place": false,
+          "latency_samples": 0,
+          "accepted_gain_override": false,
+          "accepted_linear_gain": 1,
+          "wet_reconstruction_max_absolute_error": 0,
+          "output_stem_max_absolute_error": 0,
+          "audio_sha256": "29025549f11bc64f62aede648e12d732c91e7cffc3b301cbb5da18eb0b0c8c2b",
+          "stems_sha256": "4834ae3117f4750600ec0957eabdb23b93cd522c7d05ef63d724ad57dc59d755",
+          "observations_sha256": "3efaf7bb417dee35925b9c34a5683e519a4aa504fa697f8315a07dd6cb9c31ed",
+          "last_observation": {
+            "samples": 72000.0,
+            "modelFailures": 0.0,
+            "futureReadAttempts": 0.0,
+            "staleReadAttempts": 0.0,
+            "filterFailures": 0.0,
+            "sourceHz": 110.00072726010096,
+            "confidence": 0.9962810798663456,
+            "pitchRatio": 0.5,
+            "formantRatio": 0.5,
+            "latencySamples": 0.0,
+            "maximumTemplateAgeSamples": 906.3612525173558,
+            "templateAgeSamples": 476.360751383967,
+            "coefficientAgeSamples": 443.0,
+            "modelGainL": 0.998833237091687,
+            "modelGainR": 0.998833237091687
+          },
+          "maximum_observations": {
+            "samples": 72000.0,
+            "modelFailures": 0.0,
+            "futureReadAttempts": 0.0,
+            "staleReadAttempts": 0.0,
+            "filterFailures": 0.0,
+            "sourceHz": 220.0,
+            "confidence": 0.9963454861353069,
+            "pitchRatio": 0.5,
+            "formantRatio": 0.5,
+            "latencySamples": 0.0,
+            "maximumTemplateAgeSamples": 906.3612525173558,
+            "templateAgeSamples": 904.3607679057532,
+            "coefficientAgeSamples": 467.0,
+            "modelGainL": 4.0,
+            "modelGainR": 4.0
+          }
+        },
+        "sine110": {
+          "frames": 72000,
+          "rate": 48000,
+          "block": 128,
+          "in_place": false,
+          "latency_samples": 0,
+          "accepted_gain_override": false,
+          "accepted_linear_gain": 1,
+          "wet_reconstruction_max_absolute_error": 0,
+          "output_stem_max_absolute_error": 0,
+          "audio_sha256": "6a40f6535b06d53913325e2f01fe21e819b6261c14623eacd8a304940e36d06c",
+          "stems_sha256": "5fabd61c0da9b285e814aa5df0fb60d4048ae40b46131633c95ad12c77de6568",
+          "observations_sha256": "460463138c74482a81d0965f918c0ae228fea10c78879e73224b8d32f3232ca9",
+          "last_observation": {
+            "samples": 72000.0,
+            "modelFailures": 0.0,
+            "futureReadAttempts": 0.0,
+            "staleReadAttempts": 0.0,
+            "filterFailures": 0.0,
+            "sourceHz": 110.0001543053639,
+            "confidence": 0.9999838181264816,
+            "pitchRatio": 0.5,
+            "formantRatio": 0.5,
+            "latencySamples": 0.0,
+            "maximumTemplateAgeSamples": 906.3630485447429,
+            "templateAgeSamples": 476.3630242440413,
+            "coefficientAgeSamples": 442.0,
+            "modelGainL": 1.0002014162959048,
+            "modelGainR": 1.0002014162959048
+          },
+          "maximum_observations": {
+            "samples": 72000.0,
+            "modelFailures": 0.0,
+            "futureReadAttempts": 0.0,
+            "staleReadAttempts": 0.0,
+            "filterFailures": 0.0,
+            "sourceHz": 220.0,
+            "confidence": 0.9999910606493138,
+            "pitchRatio": 0.5,
+            "formantRatio": 0.5,
+            "latencySamples": 0.0,
+            "maximumTemplateAgeSamples": 906.3630485447429,
+            "templateAgeSamples": 903.3629833698214,
+            "coefficientAgeSamples": 466.0,
+            "modelGainL": 4.0,
+            "modelGainR": 4.0
+          }
+        },
+        "paired_perturbation": {
+          "frames": 72000,
+          "rate": 48000,
+          "block": 128,
+          "in_place": false,
+          "latency_samples": 0,
+          "accepted_gain_override": false,
+          "accepted_linear_gain": 1,
+          "wet_reconstruction_max_absolute_error": 0,
+          "output_stem_max_absolute_error": 0,
+          "audio_sha256": "322cac4c31db93f05e7d48d70b17c516236093a7e5f78688d94bc0c3f0c4eabe",
+          "stems_sha256": "69bc0d29e7d6d70e5d274abd03ba878eab5076912ad5bc5e7e7c203ce441cf97",
+          "observations_sha256": "97d9940fc5f2ce8088803e3208741220a8e002c637a32a2539efdf492dd7ba7c",
+          "last_observation": {
+            "samples": 72000.0,
+            "modelFailures": 0.0,
+            "futureReadAttempts": 0.0,
+            "staleReadAttempts": 0.0,
+            "filterFailures": 0.0,
+            "sourceHz": 110.00072853195,
+            "confidence": 0.9963158140622353,
+            "pitchRatio": 0.5,
+            "formantRatio": 0.5,
+            "latencySamples": 0.0,
+            "maximumTemplateAgeSamples": 906.3781396259292,
+            "templateAgeSamples": 476.36074633867247,
+            "coefficientAgeSamples": 443.0,
+            "modelGainL": 0.9988334241967796,
+            "modelGainR": 0.9988334241967796
+          },
+          "maximum_observations": {
+            "samples": 72000.0,
+            "modelFailures": 0.0,
+            "futureReadAttempts": 0.0,
+            "staleReadAttempts": 0.0,
+            "filterFailures": 0.0,
+            "sourceHz": 220.0,
+            "confidence": 0.9963778067929996,
+            "pitchRatio": 0.5,
+            "formantRatio": 0.5,
+            "latencySamples": 0.0,
+            "maximumTemplateAgeSamples": 906.3781396259292,
+            "templateAgeSamples": 904.3607679057532,
+            "coefficientAgeSamples": 467.0,
+            "modelGainL": 4.0,
+            "modelGainR": 4.0
+          }
+        },
+        "impulse": {
+          "frames": 24000,
+          "rate": 48000,
+          "block": 128,
+          "in_place": false,
+          "latency_samples": 0,
+          "accepted_gain_override": false,
+          "accepted_linear_gain": 1,
+          "wet_reconstruction_max_absolute_error": 0,
+          "output_stem_max_absolute_error": 0,
+          "audio_sha256": "8ff3b5d7271fecbde6e78e43713cb7c9101fc0c052879a6c9adca27797ed1572",
+          "stems_sha256": "6822e292711c8404351d5070cdae8c1d772d580d2c9b0bff356d7e1629912470",
+          "observations_sha256": "d4f6390b742bbd61b8f54bd1808a46deb0e5047525b14698a0fa28e2d6ea7f95",
+          "last_observation": {
+            "samples": 24000.0,
+            "modelFailures": 0.0,
+            "futureReadAttempts": 0.0,
+            "staleReadAttempts": 0.0,
+            "filterFailures": 0.0,
+            "sourceHz": 82.30970381677847,
+            "confidence": 0.0,
+            "pitchRatio": 0.5,
+            "formantRatio": 0.5,
+            "latencySamples": 0.0,
+            "maximumTemplateAgeSamples": 5112.399514420511,
+            "templateAgeSamples": 0.0,
+            "coefficientAgeSamples": 18685.0,
+            "modelGainL": 1.0,
+            "modelGainR": 1.0
+          },
+          "maximum_observations": {
+            "samples": 24000.0,
+            "modelFailures": 0.0,
+            "futureReadAttempts": 0.0,
+            "staleReadAttempts": 0.0,
+            "filterFailures": 0.0,
+            "sourceHz": 220.0,
+            "confidence": 0.9994698939945214,
+            "pitchRatio": 0.5,
+            "formantRatio": 0.5,
+            "latencySamples": 0.0,
+            "maximumTemplateAgeSamples": 5112.399514420511,
+            "templateAgeSamples": 5112.399514420511,
+            "coefficientAgeSamples": 18685.0,
+            "modelGainL": 1.0,
+            "modelGainR": 1.0
+          }
+        }
+      },
+      "static": {
+        "harmonic110": {
+          "selected_hz": 54.99959728657671,
+          "pitch_error_cents": -0.01267624987030226,
+          "selection": "blind_primitive_harmonic_family",
+          "pitch_gate": true,
+          "formant_errors_st": [
+            0.033076353317138596,
+            -0.008052687437885897,
+            -0.0034355760704060725
+          ],
+          "source_calibrated_identifiable_indices": [
+            0,
+            1,
+            2
+          ],
+          "formant_gate": true,
+          "source_exclusive_odd_power_db_relative_to_wet_rms": -6.292151164526362,
+          "octave_up_leakage_gate": null,
+          "yin": {
+            "voiced": true,
+            "reason": "voiced",
+            "frequency_hz": 54.99959728657671,
+            "confidence": 0.9994411749729176,
+            "rms": 0.12709553873830554
+          },
+          "formant_centers_hz": [
+            400.76495655178235,
+            799.6279733563167,
+            1599.6825168538694
+          ],
+          "descriptive_shape_fit_scalars": {
+            "harmonic_count": 124,
+            "shift_st": -12.0,
+            "profiled_level_offset_db": -23.444948458998404,
+            "fit_rms_db": 0.0630681365020571,
+            "near_minimum_width_st": 0.3999999999999986,
+            "near_minimum_delta_db2": 0.25,
+            "confidence": "descriptive; identifiability calibration/interpretation is separate"
+          },
+          "stems": {
+            "periodic": {
+              "selected_hz": 54.999597314037096,
+              "pitch_error_cents": -0.012675385493907173,
+              "selection": "blind_primitive_harmonic_family",
+              "yin": {
+                "voiced": true,
+                "reason": "voiced",
+                "frequency_hz": 54.999597314037096,
+                "confidence": 0.9994412570024507,
+                "rms": 0.12705402187399265
+              }
+            },
+            "innovation": {
+              "selected_hz": null,
+              "pitch_error_cents": null,
+              "selection": "blind_primitive_harmonic_family",
+              "yin": {
+                "voiced": true,
+                "reason": "voiced",
+                "frequency_hz": 110.00705765546735,
+                "confidence": 0.9794601735572804,
+                "rms": 0.00012623927016926705
+              }
+            },
+            "wet": {
+              "selected_hz": 54.99959728657671,
+              "pitch_error_cents": -0.01267624987030226,
+              "selection": "blind_primitive_harmonic_family",
+              "yin": {
+                "voiced": true,
+                "reason": "voiced",
+                "frequency_hz": 54.99959728657671,
+                "confidence": 0.9994411749729176,
+                "rms": 0.12709553873830554
+              }
+            }
+          }
+        },
+        "sine110": {
+          "selected_hz": 54.99994059609062,
+          "pitch_error_cents": -0.0018698568383511353,
+          "selection": "sine_YIN_single_harmonic_calibration",
+          "pitch_gate": true,
+          "yin": {
+            "voiced": true,
+            "reason": "voiced",
+            "frequency_hz": 54.99994059609062,
+            "confidence": 0.9999980848321032,
+            "rms": 0.08901933103455774
+          }
+        }
+      },
+      "changed_input_response": {
+        "periodic": {
+          "event_frame": 38400,
+          "first_above_minus60dbfs_samples": 125,
+          "peak_samples": 316,
+          "peak_absolute": 0.3094788193702698,
+          "energy_centroid_samples": 15671.826452784879,
+          "energy_percentile_samples": {
+            "10": 1024,
+            "50": 15579,
+            "90": 29840
+          },
+          "rms_dbfs": -33.20118272715988,
+          "timing_is_raw_no_alignment_or_gain_fit": true,
+          "early_transform_verdict": "unestablished; later stationary frequency cannot backdate first difference response"
+        },
+        "innovation": {
+          "event_frame": 38400,
+          "first_above_minus60dbfs_samples": 0,
+          "peak_samples": 288,
+          "peak_absolute": 0.08259686082601547,
+          "energy_centroid_samples": 219.10591661621658,
+          "energy_percentile_samples": {
+            "10": 136,
+            "50": 213,
+            "90": 299
+          },
+          "rms_dbfs": -52.995522311394645,
+          "timing_is_raw_no_alignment_or_gain_fit": true,
+          "early_transform_verdict": "unestablished; later stationary frequency cannot backdate first difference response"
+        },
+        "wet": {
+          "event_frame": 38400,
+          "first_above_minus60dbfs_samples": 0,
+          "peak_samples": 316,
+          "peak_absolute": 0.2901555299758911,
+          "energy_centroid_samples": 15359.561613528811,
+          "energy_percentile_samples": {
+            "10": 630,
+            "50": 15012,
+            "90": 29823
+          },
+          "rms_dbfs": -33.113046681952426,
+          "timing_is_raw_no_alignment_or_gain_fit": true,
+          "early_transform_verdict": "unestablished; later stationary frequency cannot backdate first difference response"
+        },
+        "output": {
+          "event_frame": 38400,
+          "first_above_minus60dbfs_samples": 0,
+          "peak_samples": 316,
+          "peak_absolute": 0.2901555299758911,
+          "energy_centroid_samples": 15359.561613528811,
+          "energy_percentile_samples": {
+            "10": 630,
+            "50": 15012,
+            "90": 29823
+          },
+          "rms_dbfs": -33.113046681952426,
+          "timing_is_raw_no_alignment_or_gain_fit": true,
+          "early_transform_verdict": "unestablished; later stationary frequency cannot backdate first difference response"
+        }
+      },
+      "cold_impulse_response": {
+        "periodic": {
+          "event_frame": 4800,
+          "first_above_minus60dbfs_samples": null,
+          "peak_samples": null,
+          "peak_absolute": 0.0,
+          "energy_centroid_samples": null,
+          "energy_percentile_samples": {},
+          "rms_dbfs": -240.0,
+          "timing_is_raw_no_alignment_or_gain_fit": true
+        },
+        "innovation": {
+          "event_frame": 4800,
+          "first_above_minus60dbfs_samples": 0,
+          "peak_samples": 0,
+          "peak_absolute": 0.125,
+          "energy_centroid_samples": 0.0,
+          "energy_percentile_samples": {
+            "10": 0,
+            "50": 0,
+            "90": 0
+          },
+          "rms_dbfs": -60.89481202687437,
+          "timing_is_raw_no_alignment_or_gain_fit": true
+        },
+        "wet": {
+          "event_frame": 4800,
+          "first_above_minus60dbfs_samples": 0,
+          "peak_samples": 0,
+          "peak_absolute": 0.125,
+          "energy_centroid_samples": 0.0,
+          "energy_percentile_samples": {
+            "10": 0,
+            "50": 0,
+            "90": 0
+          },
+          "rms_dbfs": -60.89481202687437,
+          "timing_is_raw_no_alignment_or_gain_fit": true
+        },
+        "dry": {
+          "event_frame": 4800,
+          "first_above_minus60dbfs_samples": 0,
+          "peak_samples": 0,
+          "peak_absolute": 0.125,
+          "energy_centroid_samples": 0.0,
+          "energy_percentile_samples": {
+            "10": 0,
+            "50": 0,
+            "90": 0
+          },
+          "rms_dbfs": -60.89481202687437,
+          "timing_is_raw_no_alignment_or_gain_fit": true
+        },
+        "output": {
+          "event_frame": 4800,
+          "first_above_minus60dbfs_samples": 0,
+          "peak_samples": 0,
+          "peak_absolute": 0.125,
+          "energy_centroid_samples": 0.0,
+          "energy_percentile_samples": {
+            "10": 0,
+            "50": 0,
+            "90": 0
+          },
+          "rms_dbfs": -60.89481202687437,
+          "timing_is_raw_no_alignment_or_gain_fit": true
+        }
+      }
+    },
+    {
+      "pitch_st": -12,
+      "formant_st": 0,
+      "paired_prefix_exact_audio": true,
+      "paired_prefix_exact_stems": true,
+      "static_functional_gates_pass": true,
+      "captures": {
+        "harmonic110": {
+          "frames": 72000,
+          "rate": 48000,
+          "block": 128,
+          "in_place": false,
+          "latency_samples": 0,
+          "accepted_gain_override": false,
+          "accepted_linear_gain": 1,
+          "wet_reconstruction_max_absolute_error": 0,
+          "output_stem_max_absolute_error": 0,
+          "audio_sha256": "9ba731e148f6c001362cb1f9122b5ef2d3062fca02623f79ad7c7aff71858c8d",
+          "stems_sha256": "b26e3e7083ccb88e667fdeddb977290fb003ba81834312fbb35ceac3b54719f0",
+          "observations_sha256": "db9cc3877785cb39825f98d0ffa3bb08a1cd8268d31167ec3141f38ce7991b2c",
+          "last_observation": {
+            "samples": 72000.0,
+            "modelFailures": 0.0,
+            "futureReadAttempts": 0.0,
+            "staleReadAttempts": 0.0,
+            "filterFailures": 0.0,
+            "sourceHz": 110.00072726010096,
+            "confidence": 0.9962810798663456,
+            "pitchRatio": 0.5,
+            "formantRatio": 1.0,
+            "latencySamples": 0.0,
+            "maximumTemplateAgeSamples": 906.3612525173558,
+            "templateAgeSamples": 476.360751383967,
+            "coefficientAgeSamples": 443.0,
+            "modelGainL": 0.998833237091687,
+            "modelGainR": 0.998833237091687
+          },
+          "maximum_observations": {
+            "samples": 72000.0,
+            "modelFailures": 0.0,
+            "futureReadAttempts": 0.0,
+            "staleReadAttempts": 0.0,
+            "filterFailures": 0.0,
+            "sourceHz": 220.0,
+            "confidence": 0.9963454861353069,
+            "pitchRatio": 0.5,
+            "formantRatio": 1.0,
+            "latencySamples": 0.0,
+            "maximumTemplateAgeSamples": 906.3612525173558,
+            "templateAgeSamples": 904.3607679057532,
+            "coefficientAgeSamples": 467.0,
+            "modelGainL": 4.0,
+            "modelGainR": 4.0
+          }
+        },
+        "sine110": {
+          "frames": 72000,
+          "rate": 48000,
+          "block": 128,
+          "in_place": false,
+          "latency_samples": 0,
+          "accepted_gain_override": false,
+          "accepted_linear_gain": 1,
+          "wet_reconstruction_max_absolute_error": 0,
+          "output_stem_max_absolute_error": 0,
+          "audio_sha256": "c844e42835abea7713e603655159c59806aeca4e9632114460073944e66004b3",
+          "stems_sha256": "651103fa49faebf6099ccaf901eb6b168359a1808de5f01eef41cd61234aa44d",
+          "observations_sha256": "238f2f8f1376427ceedff5e9097054e0dbf90910b02bd208a3516734e0da6ff3",
+          "last_observation": {
+            "samples": 72000.0,
+            "modelFailures": 0.0,
+            "futureReadAttempts": 0.0,
+            "staleReadAttempts": 0.0,
+            "filterFailures": 0.0,
+            "sourceHz": 110.0001543053639,
+            "confidence": 0.9999838181264816,
+            "pitchRatio": 0.5,
+            "formantRatio": 1.0,
+            "latencySamples": 0.0,
+            "maximumTemplateAgeSamples": 906.3630485447429,
+            "templateAgeSamples": 476.3630242440413,
+            "coefficientAgeSamples": 442.0,
+            "modelGainL": 1.0002014162959048,
+            "modelGainR": 1.0002014162959048
+          },
+          "maximum_observations": {
+            "samples": 72000.0,
+            "modelFailures": 0.0,
+            "futureReadAttempts": 0.0,
+            "staleReadAttempts": 0.0,
+            "filterFailures": 0.0,
+            "sourceHz": 220.0,
+            "confidence": 0.9999910606493138,
+            "pitchRatio": 0.5,
+            "formantRatio": 1.0,
+            "latencySamples": 0.0,
+            "maximumTemplateAgeSamples": 906.3630485447429,
+            "templateAgeSamples": 903.3629833698214,
+            "coefficientAgeSamples": 466.0,
+            "modelGainL": 4.0,
+            "modelGainR": 4.0
+          }
+        },
+        "paired_perturbation": {
+          "frames": 72000,
+          "rate": 48000,
+          "block": 128,
+          "in_place": false,
+          "latency_samples": 0,
+          "accepted_gain_override": false,
+          "accepted_linear_gain": 1,
+          "wet_reconstruction_max_absolute_error": 0,
+          "output_stem_max_absolute_error": 0,
+          "audio_sha256": "1c01f7acaa4e1d1ff157c1a2050b13bca2d34217b703702482e629c303709ed7",
+          "stems_sha256": "7aa3361d0dd260cca967e3db475e775f85e003bb51b42bb9f4323eaf26cb7773",
+          "observations_sha256": "6aeb9393330cda541691c82443cf3fd51c3144fb81fcd9c645a85b27b700e91e",
+          "last_observation": {
+            "samples": 72000.0,
+            "modelFailures": 0.0,
+            "futureReadAttempts": 0.0,
+            "staleReadAttempts": 0.0,
+            "filterFailures": 0.0,
+            "sourceHz": 110.00072853195,
+            "confidence": 0.9963158140622353,
+            "pitchRatio": 0.5,
+            "formantRatio": 1.0,
+            "latencySamples": 0.0,
+            "maximumTemplateAgeSamples": 906.3781396259292,
+            "templateAgeSamples": 476.36074633867247,
+            "coefficientAgeSamples": 443.0,
+            "modelGainL": 0.9988334241967796,
+            "modelGainR": 0.9988334241967796
+          },
+          "maximum_observations": {
+            "samples": 72000.0,
+            "modelFailures": 0.0,
+            "futureReadAttempts": 0.0,
+            "staleReadAttempts": 0.0,
+            "filterFailures": 0.0,
+            "sourceHz": 220.0,
+            "confidence": 0.9963778067929996,
+            "pitchRatio": 0.5,
+            "formantRatio": 1.0,
+            "latencySamples": 0.0,
+            "maximumTemplateAgeSamples": 906.3781396259292,
+            "templateAgeSamples": 904.3607679057532,
+            "coefficientAgeSamples": 467.0,
+            "modelGainL": 4.0,
+            "modelGainR": 4.0
+          }
+        },
+        "impulse": {
+          "frames": 24000,
+          "rate": 48000,
+          "block": 128,
+          "in_place": false,
+          "latency_samples": 0,
+          "accepted_gain_override": false,
+          "accepted_linear_gain": 1,
+          "wet_reconstruction_max_absolute_error": 0,
+          "output_stem_max_absolute_error": 0,
+          "audio_sha256": "8ff3b5d7271fecbde6e78e43713cb7c9101fc0c052879a6c9adca27797ed1572",
+          "stems_sha256": "6822e292711c8404351d5070cdae8c1d772d580d2c9b0bff356d7e1629912470",
+          "observations_sha256": "80938afcbeaa724afb265678c42ad21f3212ab3c6a2ffe034c0534c2b96cf6d4",
+          "last_observation": {
+            "samples": 24000.0,
+            "modelFailures": 0.0,
+            "futureReadAttempts": 0.0,
+            "staleReadAttempts": 0.0,
+            "filterFailures": 0.0,
+            "sourceHz": 82.30970381677847,
+            "confidence": 0.0,
+            "pitchRatio": 0.5,
+            "formantRatio": 1.0,
+            "latencySamples": 0.0,
+            "maximumTemplateAgeSamples": 5112.399514420511,
+            "templateAgeSamples": 0.0,
+            "coefficientAgeSamples": 18685.0,
+            "modelGainL": 1.0,
+            "modelGainR": 1.0
+          },
+          "maximum_observations": {
+            "samples": 24000.0,
+            "modelFailures": 0.0,
+            "futureReadAttempts": 0.0,
+            "staleReadAttempts": 0.0,
+            "filterFailures": 0.0,
+            "sourceHz": 220.0,
+            "confidence": 0.9994698939945214,
+            "pitchRatio": 0.5,
+            "formantRatio": 1.0,
+            "latencySamples": 0.0,
+            "maximumTemplateAgeSamples": 5112.399514420511,
+            "templateAgeSamples": 5112.399514420511,
+            "coefficientAgeSamples": 18685.0,
+            "modelGainL": 1.0,
+            "modelGainR": 1.0
+          }
+        }
+      },
+      "static": {
+        "harmonic110": {
+          "selected_hz": 54.99950233720584,
+          "pitch_error_cents": -0.015664994039121284,
+          "selection": "blind_primitive_harmonic_family",
+          "pitch_gate": true,
+          "formant_errors_st": [
+            -0.31377555534147283,
+            0.26898405778032164,
+            -0.02921629421371975
+          ],
+          "source_calibrated_identifiable_indices": [
+            0,
+            1,
+            2
+          ],
+          "formant_gate": true,
+          "source_exclusive_odd_power_db_relative_to_wet_rms": -5.992131241590785,
+          "octave_up_leakage_gate": null,
+          "yin": {
+            "voiced": true,
+            "reason": "voiced",
+            "frequency_hz": 54.99950233720584,
+            "confidence": 0.997800468568937,
+            "rms": 0.17755136882779948
+          },
+          "formant_centers_hz": [
+            785.6310976761552,
+            1625.0535314738706,
+            3194.6042363679626
+          ],
+          "descriptive_shape_fit_scalars": {
+            "harmonic_count": 124,
+            "shift_st": 0.0,
+            "profiled_level_offset_db": -23.438402105845313,
+            "fit_rms_db": 0.14540182703411408,
+            "near_minimum_width_st": 0.29999999999999893,
+            "near_minimum_delta_db2": 0.25,
+            "confidence": "descriptive; identifiability calibration/interpretation is separate"
+          },
+          "stems": {
+            "periodic": {
+              "selected_hz": 54.999502441936485,
+              "pitch_error_cents": -0.015661697404532368,
+              "selection": "blind_primitive_harmonic_family",
+              "yin": {
+                "voiced": true,
+                "reason": "voiced",
+                "frequency_hz": 54.999502441936485,
+                "confidence": 0.9977992246576495,
+                "rms": 0.17752079233309553
+              }
+            },
+            "innovation": {
+              "selected_hz": null,
+              "pitch_error_cents": null,
+              "selection": "blind_primitive_harmonic_family",
+              "yin": {
+                "voiced": true,
+                "reason": "voiced",
+                "frequency_hz": 110.00705765546735,
+                "confidence": 0.9794601735572804,
+                "rms": 0.00012623927016926705
+              }
+            },
+            "wet": {
+              "selected_hz": 54.99950233720584,
+              "pitch_error_cents": -0.015664994039121284,
+              "selection": "blind_primitive_harmonic_family",
+              "yin": {
+                "voiced": true,
+                "reason": "voiced",
+                "frequency_hz": 54.99950233720584,
+                "confidence": 0.997800468568937,
+                "rms": 0.17755136882779948
+              }
+            }
+          }
+        },
+        "sine110": {
+          "selected_hz": 54.99994059609062,
+          "pitch_error_cents": -0.0018698568383511353,
+          "selection": "sine_YIN_single_harmonic_calibration",
+          "pitch_gate": true,
+          "yin": {
+            "voiced": true,
+            "reason": "voiced",
+            "frequency_hz": 54.99994059609062,
+            "confidence": 0.9999980848321032,
+            "rms": 0.08901933103455774
+          }
+        }
+      },
+      "changed_input_response": {
+        "periodic": {
+          "event_frame": 38400,
+          "first_above_minus60dbfs_samples": 90,
+          "peak_samples": 32883,
+          "peak_absolute": 0.12800118327140808,
+          "energy_centroid_samples": 16978.330093931374,
+          "energy_percentile_samples": {
+            "10": 3785,
+            "50": 16899,
+            "90": 30263
+          },
+          "rms_dbfs": -32.787172564904594,
+          "timing_is_raw_no_alignment_or_gain_fit": true,
+          "early_transform_verdict": "unestablished; later stationary frequency cannot backdate first difference response"
+        },
+        "innovation": {
+          "event_frame": 38400,
+          "first_above_minus60dbfs_samples": 0,
+          "peak_samples": 288,
+          "peak_absolute": 0.08259686082601547,
+          "energy_centroid_samples": 219.10591661621658,
+          "energy_percentile_samples": {
+            "10": 136,
+            "50": 213,
+            "90": 299
+          },
+          "rms_dbfs": -52.995522311394645,
+          "timing_is_raw_no_alignment_or_gain_fit": true,
+          "early_transform_verdict": "unestablished; later stationary frequency cannot backdate first difference response"
+        },
+        "wet": {
+          "event_frame": 38400,
+          "first_above_minus60dbfs_samples": 0,
+          "peak_samples": 2914,
+          "peak_absolute": 0.12802182137966156,
+          "energy_centroid_samples": 16814.25433272493,
+          "energy_percentile_samples": {
+            "10": 3216,
+            "50": 16878,
+            "90": 30258
+          },
+          "rms_dbfs": -32.74282728102145,
+          "timing_is_raw_no_alignment_or_gain_fit": true,
+          "early_transform_verdict": "unestablished; later stationary frequency cannot backdate first difference response"
+        },
+        "output": {
+          "event_frame": 38400,
+          "first_above_minus60dbfs_samples": 0,
+          "peak_samples": 2914,
+          "peak_absolute": 0.12802182137966156,
+          "energy_centroid_samples": 16814.25433272493,
+          "energy_percentile_samples": {
+            "10": 3216,
+            "50": 16878,
+            "90": 30258
+          },
+          "rms_dbfs": -32.74282728102145,
+          "timing_is_raw_no_alignment_or_gain_fit": true,
+          "early_transform_verdict": "unestablished; later stationary frequency cannot backdate first difference response"
+        }
+      },
+      "cold_impulse_response": {
+        "periodic": {
+          "event_frame": 4800,
+          "first_above_minus60dbfs_samples": null,
+          "peak_samples": null,
+          "peak_absolute": 0.0,
+          "energy_centroid_samples": null,
+          "energy_percentile_samples": {},
+          "rms_dbfs": -240.0,
+          "timing_is_raw_no_alignment_or_gain_fit": true
+        },
+        "innovation": {
+          "event_frame": 4800,
+          "first_above_minus60dbfs_samples": 0,
+          "peak_samples": 0,
+          "peak_absolute": 0.125,
+          "energy_centroid_samples": 0.0,
+          "energy_percentile_samples": {
+            "10": 0,
+            "50": 0,
+            "90": 0
+          },
+          "rms_dbfs": -60.89481202687437,
+          "timing_is_raw_no_alignment_or_gain_fit": true
+        },
+        "wet": {
+          "event_frame": 4800,
+          "first_above_minus60dbfs_samples": 0,
+          "peak_samples": 0,
+          "peak_absolute": 0.125,
+          "energy_centroid_samples": 0.0,
+          "energy_percentile_samples": {
+            "10": 0,
+            "50": 0,
+            "90": 0
+          },
+          "rms_dbfs": -60.89481202687437,
+          "timing_is_raw_no_alignment_or_gain_fit": true
+        },
+        "dry": {
+          "event_frame": 4800,
+          "first_above_minus60dbfs_samples": 0,
+          "peak_samples": 0,
+          "peak_absolute": 0.125,
+          "energy_centroid_samples": 0.0,
+          "energy_percentile_samples": {
+            "10": 0,
+            "50": 0,
+            "90": 0
+          },
+          "rms_dbfs": -60.89481202687437,
+          "timing_is_raw_no_alignment_or_gain_fit": true
+        },
+        "output": {
+          "event_frame": 4800,
+          "first_above_minus60dbfs_samples": 0,
+          "peak_samples": 0,
+          "peak_absolute": 0.125,
+          "energy_centroid_samples": 0.0,
+          "energy_percentile_samples": {
+            "10": 0,
+            "50": 0,
+            "90": 0
+          },
+          "rms_dbfs": -60.89481202687437,
+          "timing_is_raw_no_alignment_or_gain_fit": true
+        }
+      }
+    },
+    {
+      "pitch_st": -12,
+      "formant_st": 12,
+      "paired_prefix_exact_audio": true,
+      "paired_prefix_exact_stems": true,
+      "static_functional_gates_pass": true,
+      "captures": {
+        "harmonic110": {
+          "frames": 72000,
+          "rate": 48000,
+          "block": 128,
+          "in_place": false,
+          "latency_samples": 0,
+          "accepted_gain_override": false,
+          "accepted_linear_gain": 1,
+          "wet_reconstruction_max_absolute_error": 0,
+          "output_stem_max_absolute_error": 0,
+          "audio_sha256": "fc4c591aab4873adc5b2be9f8e80704be51b53a80bfb011c1790c37889e8349b",
+          "stems_sha256": "59ed15b2234c539249e1fc00e9fff809e6842d5b263052b6ec4c6a31785d1d4c",
+          "observations_sha256": "a496cb369ea9c65327737c952dafc9cd1e80f4fb6192571ee94a5edaec56b747",
+          "last_observation": {
+            "samples": 72000.0,
+            "modelFailures": 0.0,
+            "futureReadAttempts": 0.0,
+            "staleReadAttempts": 0.0,
+            "filterFailures": 0.0,
+            "sourceHz": 110.00072726010096,
+            "confidence": 0.9962810798663456,
+            "pitchRatio": 0.5,
+            "formantRatio": 2.0,
+            "latencySamples": 0.0,
+            "maximumTemplateAgeSamples": 906.3612525173558,
+            "templateAgeSamples": 476.360751383967,
+            "coefficientAgeSamples": 443.0,
+            "modelGainL": 0.998833237091687,
+            "modelGainR": 0.998833237091687
+          },
+          "maximum_observations": {
+            "samples": 72000.0,
+            "modelFailures": 0.0,
+            "futureReadAttempts": 0.0,
+            "staleReadAttempts": 0.0,
+            "filterFailures": 0.0,
+            "sourceHz": 220.0,
+            "confidence": 0.9963454861353069,
+            "pitchRatio": 0.5,
+            "formantRatio": 2.0,
+            "latencySamples": 0.0,
+            "maximumTemplateAgeSamples": 906.3612525173558,
+            "templateAgeSamples": 904.3607679057532,
+            "coefficientAgeSamples": 467.0,
+            "modelGainL": 4.0,
+            "modelGainR": 4.0
+          }
+        },
+        "sine110": {
+          "frames": 72000,
+          "rate": 48000,
+          "block": 128,
+          "in_place": false,
+          "latency_samples": 0,
+          "accepted_gain_override": false,
+          "accepted_linear_gain": 1,
+          "wet_reconstruction_max_absolute_error": 0,
+          "output_stem_max_absolute_error": 0,
+          "audio_sha256": "4be59b10b901de3768ac637f16f3e35c61c783901ceca4a26a32aca090de9e47",
+          "stems_sha256": "a6aee1623a9c67d89931cbd33274e39236acb7edf2e0bfd8c1fc9aa053dc1164",
+          "observations_sha256": "d60b6c775db879853dfc66d5a408fd3ae5fd9c4569484eb154e811d6e2f5ad80",
+          "last_observation": {
+            "samples": 72000.0,
+            "modelFailures": 0.0,
+            "futureReadAttempts": 0.0,
+            "staleReadAttempts": 0.0,
+            "filterFailures": 0.0,
+            "sourceHz": 110.0001543053639,
+            "confidence": 0.9999838181264816,
+            "pitchRatio": 0.5,
+            "formantRatio": 2.0,
+            "latencySamples": 0.0,
+            "maximumTemplateAgeSamples": 906.3630485447429,
+            "templateAgeSamples": 476.3630242440413,
+            "coefficientAgeSamples": 442.0,
+            "modelGainL": 1.0002014162959048,
+            "modelGainR": 1.0002014162959048
+          },
+          "maximum_observations": {
+            "samples": 72000.0,
+            "modelFailures": 0.0,
+            "futureReadAttempts": 0.0,
+            "staleReadAttempts": 0.0,
+            "filterFailures": 0.0,
+            "sourceHz": 220.0,
+            "confidence": 0.9999910606493138,
+            "pitchRatio": 0.5,
+            "formantRatio": 2.0,
+            "latencySamples": 0.0,
+            "maximumTemplateAgeSamples": 906.3630485447429,
+            "templateAgeSamples": 903.3629833698214,
+            "coefficientAgeSamples": 466.0,
+            "modelGainL": 4.0,
+            "modelGainR": 4.0
+          }
+        },
+        "paired_perturbation": {
+          "frames": 72000,
+          "rate": 48000,
+          "block": 128,
+          "in_place": false,
+          "latency_samples": 0,
+          "accepted_gain_override": false,
+          "accepted_linear_gain": 1,
+          "wet_reconstruction_max_absolute_error": 0,
+          "output_stem_max_absolute_error": 0,
+          "audio_sha256": "2f9a667ddfa5d54367d6f6b9d98fb4d63821c4ced4a3d729fd750ee3e607379b",
+          "stems_sha256": "afd8c8f15f3a05936352aa4aa6fc5a2fde055917672ce3514f9662800a5ec528",
+          "observations_sha256": "9b41d8b7843126b0adfe9058ca0bd9e1be3cfd54d597715158a78f95db3338d2",
+          "last_observation": {
+            "samples": 72000.0,
+            "modelFailures": 0.0,
+            "futureReadAttempts": 0.0,
+            "staleReadAttempts": 0.0,
+            "filterFailures": 0.0,
+            "sourceHz": 110.00072853195,
+            "confidence": 0.9963158140622353,
+            "pitchRatio": 0.5,
+            "formantRatio": 2.0,
+            "latencySamples": 0.0,
+            "maximumTemplateAgeSamples": 906.3781396259292,
+            "templateAgeSamples": 476.36074633867247,
+            "coefficientAgeSamples": 443.0,
+            "modelGainL": 0.9988334241967796,
+            "modelGainR": 0.9988334241967796
+          },
+          "maximum_observations": {
+            "samples": 72000.0,
+            "modelFailures": 0.0,
+            "futureReadAttempts": 0.0,
+            "staleReadAttempts": 0.0,
+            "filterFailures": 0.0,
+            "sourceHz": 220.0,
+            "confidence": 0.9963778067929996,
+            "pitchRatio": 0.5,
+            "formantRatio": 2.0,
+            "latencySamples": 0.0,
+            "maximumTemplateAgeSamples": 906.3781396259292,
+            "templateAgeSamples": 904.3607679057532,
+            "coefficientAgeSamples": 467.0,
+            "modelGainL": 4.0,
+            "modelGainR": 4.0
+          }
+        },
+        "impulse": {
+          "frames": 24000,
+          "rate": 48000,
+          "block": 128,
+          "in_place": false,
+          "latency_samples": 0,
+          "accepted_gain_override": false,
+          "accepted_linear_gain": 1,
+          "wet_reconstruction_max_absolute_error": 0,
+          "output_stem_max_absolute_error": 0,
+          "audio_sha256": "8ff3b5d7271fecbde6e78e43713cb7c9101fc0c052879a6c9adca27797ed1572",
+          "stems_sha256": "6822e292711c8404351d5070cdae8c1d772d580d2c9b0bff356d7e1629912470",
+          "observations_sha256": "972119859cfcba68785ab7774fcc8f0864f0668e9df7546323dc87f0f1dd5153",
+          "last_observation": {
+            "samples": 24000.0,
+            "modelFailures": 0.0,
+            "futureReadAttempts": 0.0,
+            "staleReadAttempts": 0.0,
+            "filterFailures": 0.0,
+            "sourceHz": 82.30970381677847,
+            "confidence": 0.0,
+            "pitchRatio": 0.5,
+            "formantRatio": 2.0,
+            "latencySamples": 0.0,
+            "maximumTemplateAgeSamples": 5112.399514420511,
+            "templateAgeSamples": 0.0,
+            "coefficientAgeSamples": 18685.0,
+            "modelGainL": 1.0,
+            "modelGainR": 1.0
+          },
+          "maximum_observations": {
+            "samples": 24000.0,
+            "modelFailures": 0.0,
+            "futureReadAttempts": 0.0,
+            "staleReadAttempts": 0.0,
+            "filterFailures": 0.0,
+            "sourceHz": 220.0,
+            "confidence": 0.9994698939945214,
+            "pitchRatio": 0.5,
+            "formantRatio": 2.0,
+            "latencySamples": 0.0,
+            "maximumTemplateAgeSamples": 5112.399514420511,
+            "templateAgeSamples": 5112.399514420511,
+            "coefficientAgeSamples": 18685.0,
+            "modelGainL": 1.0,
+            "modelGainR": 1.0
+          }
+        }
+      },
+      "static": {
+        "harmonic110": {
+          "selected_hz": 54.99909877293894,
+          "pitch_error_cents": -0.028368141039093492,
+          "selection": "blind_primitive_harmonic_family",
+          "pitch_gate": true,
+          "formant_errors_st": [
+            -0.48790975468165243,
+            0.3971781454630546,
+            -0.04235626062398812
+          ],
+          "source_calibrated_identifiable_indices": [
+            0,
+            1,
+            2
+          ],
+          "formant_gate": true,
+          "source_exclusive_odd_power_db_relative_to_wet_rms": -6.185402918252353,
+          "octave_up_leakage_gate": null,
+          "yin": {
+            "voiced": true,
+            "reason": "voiced",
+            "frequency_hz": 54.99909877293894,
+            "confidence": 0.9913516514712436,
+            "rms": 0.2500980166294515
+          },
+          "formant_centers_hz": [
+            1555.537051395717,
+            3274.2627168426357,
+            6384.360940276084
+          ],
+          "descriptive_shape_fit_scalars": {
+            "harmonic_count": 124,
+            "shift_st": 12.0,
+            "profiled_level_offset_db": -23.436657195454046,
+            "fit_rms_db": 0.2197900911585047,
+            "near_minimum_width_st": 0.3000000000000007,
+            "near_minimum_delta_db2": 0.25,
+            "confidence": "descriptive; identifiability calibration/interpretation is separate"
+          },
+          "stems": {
+            "periodic": {
+              "selected_hz": 54.9990988156635,
+              "pitch_error_cents": -0.028366796176838186,
+              "selection": "blind_primitive_harmonic_family",
+              "yin": {
+                "voiced": true,
+                "reason": "voiced",
+                "frequency_hz": 54.9990988156635,
+                "confidence": 0.9913505311541511,
+                "rms": 0.250087403465248
+              }
+            },
+            "innovation": {
+              "selected_hz": null,
+              "pitch_error_cents": null,
+              "selection": "blind_primitive_harmonic_family",
+              "yin": {
+                "voiced": true,
+                "reason": "voiced",
+                "frequency_hz": 110.00705765546735,
+                "confidence": 0.9794601735572804,
+                "rms": 0.00012623927016926705
+              }
+            },
+            "wet": {
+              "selected_hz": 54.99909877293894,
+              "pitch_error_cents": -0.028368141039093492,
+              "selection": "blind_primitive_harmonic_family",
+              "yin": {
+                "voiced": true,
+                "reason": "voiced",
+                "frequency_hz": 54.99909877293894,
+                "confidence": 0.9913516514712436,
+                "rms": 0.2500980166294515
+              }
+            }
+          }
+        },
+        "sine110": {
+          "selected_hz": 54.99994059609062,
+          "pitch_error_cents": -0.0018698568383511353,
+          "selection": "sine_YIN_single_harmonic_calibration",
+          "pitch_gate": true,
+          "yin": {
+            "voiced": true,
+            "reason": "voiced",
+            "frequency_hz": 54.99994059609062,
+            "confidence": 0.9999980848321032,
+            "rms": 0.08901933103455774
+          }
+        }
+      },
+      "changed_input_response": {
+        "periodic": {
+          "event_frame": 38400,
+          "first_above_minus60dbfs_samples": 112,
+          "peak_samples": 20591,
+          "peak_absolute": 0.23966118693351746,
+          "energy_centroid_samples": 16935.154821207365,
+          "energy_percentile_samples": {
+            "10": 3855,
+            "50": 16957,
+            "90": 30190
+          },
+          "rms_dbfs": -30.61121657886002,
+          "timing_is_raw_no_alignment_or_gain_fit": true,
+          "early_transform_verdict": "unestablished; later stationary frequency cannot backdate first difference response"
+        },
+        "innovation": {
+          "event_frame": 38400,
+          "first_above_minus60dbfs_samples": 0,
+          "peak_samples": 288,
+          "peak_absolute": 0.08259686082601547,
+          "energy_centroid_samples": 219.10591661621658,
+          "energy_percentile_samples": {
+            "10": 136,
+            "50": 213,
+            "90": 299
+          },
+          "rms_dbfs": -52.995522311394645,
+          "timing_is_raw_no_alignment_or_gain_fit": true,
+          "early_transform_verdict": "unestablished; later stationary frequency cannot backdate first difference response"
+        },
+        "wet": {
+          "event_frame": 38400,
+          "first_above_minus60dbfs_samples": 0,
+          "peak_samples": 20591,
+          "peak_absolute": 0.23965610563755035,
+          "energy_centroid_samples": 16831.100204073686,
+          "energy_percentile_samples": {
+            "10": 3146,
+            "50": 16952,
+            "90": 30187
+          },
+          "rms_dbfs": -30.584347608078374,
+          "timing_is_raw_no_alignment_or_gain_fit": true,
+          "early_transform_verdict": "unestablished; later stationary frequency cannot backdate first difference response"
+        },
+        "output": {
+          "event_frame": 38400,
+          "first_above_minus60dbfs_samples": 0,
+          "peak_samples": 20591,
+          "peak_absolute": 0.23965610563755035,
+          "energy_centroid_samples": 16831.100204073686,
+          "energy_percentile_samples": {
+            "10": 3146,
+            "50": 16952,
+            "90": 30187
+          },
+          "rms_dbfs": -30.584347608078374,
+          "timing_is_raw_no_alignment_or_gain_fit": true,
+          "early_transform_verdict": "unestablished; later stationary frequency cannot backdate first difference response"
+        }
+      },
+      "cold_impulse_response": {
+        "periodic": {
+          "event_frame": 4800,
+          "first_above_minus60dbfs_samples": null,
+          "peak_samples": null,
+          "peak_absolute": 0.0,
+          "energy_centroid_samples": null,
+          "energy_percentile_samples": {},
+          "rms_dbfs": -240.0,
+          "timing_is_raw_no_alignment_or_gain_fit": true
+        },
+        "innovation": {
+          "event_frame": 4800,
+          "first_above_minus60dbfs_samples": 0,
+          "peak_samples": 0,
+          "peak_absolute": 0.125,
+          "energy_centroid_samples": 0.0,
+          "energy_percentile_samples": {
+            "10": 0,
+            "50": 0,
+            "90": 0
+          },
+          "rms_dbfs": -60.89481202687437,
+          "timing_is_raw_no_alignment_or_gain_fit": true
+        },
+        "wet": {
+          "event_frame": 4800,
+          "first_above_minus60dbfs_samples": 0,
+          "peak_samples": 0,
+          "peak_absolute": 0.125,
+          "energy_centroid_samples": 0.0,
+          "energy_percentile_samples": {
+            "10": 0,
+            "50": 0,
+            "90": 0
+          },
+          "rms_dbfs": -60.89481202687437,
+          "timing_is_raw_no_alignment_or_gain_fit": true
+        },
+        "dry": {
+          "event_frame": 4800,
+          "first_above_minus60dbfs_samples": 0,
+          "peak_samples": 0,
+          "peak_absolute": 0.125,
+          "energy_centroid_samples": 0.0,
+          "energy_percentile_samples": {
+            "10": 0,
+            "50": 0,
+            "90": 0
+          },
+          "rms_dbfs": -60.89481202687437,
+          "timing_is_raw_no_alignment_or_gain_fit": true
+        },
+        "output": {
+          "event_frame": 4800,
+          "first_above_minus60dbfs_samples": 0,
+          "peak_samples": 0,
+          "peak_absolute": 0.125,
+          "energy_centroid_samples": 0.0,
+          "energy_percentile_samples": {
+            "10": 0,
+            "50": 0,
+            "90": 0
+          },
+          "rms_dbfs": -60.89481202687437,
+          "timing_is_raw_no_alignment_or_gain_fit": true
+        }
+      }
+    },
+    {
+      "pitch_st": 0,
+      "formant_st": -12,
+      "paired_prefix_exact_audio": true,
+      "paired_prefix_exact_stems": true,
+      "static_functional_gates_pass": true,
+      "captures": {
+        "harmonic110": {
+          "frames": 72000,
+          "rate": 48000,
+          "block": 128,
+          "in_place": false,
+          "latency_samples": 0,
+          "accepted_gain_override": false,
+          "accepted_linear_gain": 1,
+          "wet_reconstruction_max_absolute_error": 0,
+          "output_stem_max_absolute_error": 0,
+          "audio_sha256": "2ddb677f5045c407933b3e0288f675df5988c3967d57ebb0a171570a08139563",
+          "stems_sha256": "516d19875624bffe60692d0c3069407c24c540e9958a1d5426b372614ab4eb18",
+          "observations_sha256": "cc5d17c9e53e2b7214920eaabe6ec5addd79f17ec543bc40d66edccdcffc1926",
+          "last_observation": {
+            "samples": 72000.0,
+            "modelFailures": 0.0,
+            "futureReadAttempts": 0.0,
+            "staleReadAttempts": 0.0,
+            "filterFailures": 0.0,
+            "sourceHz": 110.00072726010096,
+            "confidence": 0.9962810798663456,
+            "pitchRatio": 1.0,
+            "formantRatio": 0.5,
+            "latencySamples": 0.0,
+            "maximumTemplateAgeSamples": 906.3612525173558,
+            "templateAgeSamples": 476.360751383967,
+            "coefficientAgeSamples": 443.0,
+            "modelGainL": 0.998833237091687,
+            "modelGainR": 0.998833237091687
+          },
+          "maximum_observations": {
+            "samples": 72000.0,
+            "modelFailures": 0.0,
+            "futureReadAttempts": 0.0,
+            "staleReadAttempts": 0.0,
+            "filterFailures": 0.0,
+            "sourceHz": 220.0,
+            "confidence": 0.9963454861353069,
+            "pitchRatio": 1.0,
+            "formantRatio": 0.5,
+            "latencySamples": 0.0,
+            "maximumTemplateAgeSamples": 906.3612525173558,
+            "templateAgeSamples": 904.3607679057532,
+            "coefficientAgeSamples": 467.0,
+            "modelGainL": 4.0,
+            "modelGainR": 4.0
+          }
+        },
+        "sine110": {
+          "frames": 72000,
+          "rate": 48000,
+          "block": 128,
+          "in_place": false,
+          "latency_samples": 0,
+          "accepted_gain_override": false,
+          "accepted_linear_gain": 1,
+          "wet_reconstruction_max_absolute_error": 0,
+          "output_stem_max_absolute_error": 0,
+          "audio_sha256": "7993b60e6632813225222f7cf7c75521e76b71122ecec39e8545917d4a53f6f0",
+          "stems_sha256": "ab324e58a927aee608e386a017563602e8e56c06a5c07b9d8278fa46fdec12c1",
+          "observations_sha256": "335c4049079cad14dd26a52ca7f96a25b244fa9d953ce7024a6a393cd5549ae0",
+          "last_observation": {
+            "samples": 72000.0,
+            "modelFailures": 0.0,
+            "futureReadAttempts": 0.0,
+            "staleReadAttempts": 0.0,
+            "filterFailures": 0.0,
+            "sourceHz": 110.0001543053639,
+            "confidence": 0.9999838181264816,
+            "pitchRatio": 1.0,
+            "formantRatio": 0.5,
+            "latencySamples": 0.0,
+            "maximumTemplateAgeSamples": 906.3630485447429,
+            "templateAgeSamples": 476.3630242440413,
+            "coefficientAgeSamples": 442.0,
+            "modelGainL": 1.0002014162959048,
+            "modelGainR": 1.0002014162959048
+          },
+          "maximum_observations": {
+            "samples": 72000.0,
+            "modelFailures": 0.0,
+            "futureReadAttempts": 0.0,
+            "staleReadAttempts": 0.0,
+            "filterFailures": 0.0,
+            "sourceHz": 220.0,
+            "confidence": 0.9999910606493138,
+            "pitchRatio": 1.0,
+            "formantRatio": 0.5,
+            "latencySamples": 0.0,
+            "maximumTemplateAgeSamples": 906.3630485447429,
+            "templateAgeSamples": 903.3629833698214,
+            "coefficientAgeSamples": 466.0,
+            "modelGainL": 4.0,
+            "modelGainR": 4.0
+          }
+        },
+        "paired_perturbation": {
+          "frames": 72000,
+          "rate": 48000,
+          "block": 128,
+          "in_place": false,
+          "latency_samples": 0,
+          "accepted_gain_override": false,
+          "accepted_linear_gain": 1,
+          "wet_reconstruction_max_absolute_error": 0,
+          "output_stem_max_absolute_error": 0,
+          "audio_sha256": "7b3364e6c95a48acb094535a36f0df3803666a14ef12626cd40e9979a3827fee",
+          "stems_sha256": "ccd21505450aba1e91f4800c5abb2555d354e8dcbcf754e2fca2d35f23b9ef87",
+          "observations_sha256": "c9b50e5a6d79f6c4d83b93089ff3022ed457f0ad8be5896d33edc79dbcb9efec",
+          "last_observation": {
+            "samples": 72000.0,
+            "modelFailures": 0.0,
+            "futureReadAttempts": 0.0,
+            "staleReadAttempts": 0.0,
+            "filterFailures": 0.0,
+            "sourceHz": 110.00072853195,
+            "confidence": 0.9963158140622353,
+            "pitchRatio": 1.0,
+            "formantRatio": 0.5,
+            "latencySamples": 0.0,
+            "maximumTemplateAgeSamples": 906.3781396259292,
+            "templateAgeSamples": 476.36074633867247,
+            "coefficientAgeSamples": 443.0,
+            "modelGainL": 0.9988334241967796,
+            "modelGainR": 0.9988334241967796
+          },
+          "maximum_observations": {
+            "samples": 72000.0,
+            "modelFailures": 0.0,
+            "futureReadAttempts": 0.0,
+            "staleReadAttempts": 0.0,
+            "filterFailures": 0.0,
+            "sourceHz": 220.0,
+            "confidence": 0.9963778067929996,
+            "pitchRatio": 1.0,
+            "formantRatio": 0.5,
+            "latencySamples": 0.0,
+            "maximumTemplateAgeSamples": 906.3781396259292,
+            "templateAgeSamples": 904.3607679057532,
+            "coefficientAgeSamples": 467.0,
+            "modelGainL": 4.0,
+            "modelGainR": 4.0
+          }
+        },
+        "impulse": {
+          "frames": 24000,
+          "rate": 48000,
+          "block": 128,
+          "in_place": false,
+          "latency_samples": 0,
+          "accepted_gain_override": false,
+          "accepted_linear_gain": 1,
+          "wet_reconstruction_max_absolute_error": 0,
+          "output_stem_max_absolute_error": 0,
+          "audio_sha256": "8ff3b5d7271fecbde6e78e43713cb7c9101fc0c052879a6c9adca27797ed1572",
+          "stems_sha256": "6822e292711c8404351d5070cdae8c1d772d580d2c9b0bff356d7e1629912470",
+          "observations_sha256": "5e14438d0f2a1d1070832b7998bc5ae0b5ee7802b3e010214384b08d8449a7a1",
+          "last_observation": {
+            "samples": 24000.0,
+            "modelFailures": 0.0,
+            "futureReadAttempts": 0.0,
+            "staleReadAttempts": 0.0,
+            "filterFailures": 0.0,
+            "sourceHz": 82.30970381677847,
+            "confidence": 0.0,
+            "pitchRatio": 1.0,
+            "formantRatio": 0.5,
+            "latencySamples": 0.0,
+            "maximumTemplateAgeSamples": 5112.399514420511,
+            "templateAgeSamples": 0.0,
+            "coefficientAgeSamples": 18685.0,
+            "modelGainL": 1.0,
+            "modelGainR": 1.0
+          },
+          "maximum_observations": {
+            "samples": 24000.0,
+            "modelFailures": 0.0,
+            "futureReadAttempts": 0.0,
+            "staleReadAttempts": 0.0,
+            "filterFailures": 0.0,
+            "sourceHz": 220.0,
+            "confidence": 0.9994698939945214,
+            "pitchRatio": 1.0,
+            "formantRatio": 0.5,
+            "latencySamples": 0.0,
+            "maximumTemplateAgeSamples": 5112.399514420511,
+            "templateAgeSamples": 5112.399514420511,
+            "coefficientAgeSamples": 18685.0,
+            "modelGainL": 1.0,
+            "modelGainR": 1.0
+          }
+        }
+      },
+      "static": {
+        "harmonic110": {
+          "selected_hz": 110.00112890348983,
+          "pitch_error_cents": 0.01776714664558503,
+          "selection": "blind_primitive_harmonic_family",
+          "pitch_gate": true,
+          "formant_errors_st": [
+            0.1764933362275345,
+            -0.03643735186450061,
+            -0.0033975025804867443
+          ],
+          "source_calibrated_identifiable_indices": [
+            0,
+            1,
+            2
+          ],
+          "formant_gate": true,
+          "source_exclusive_odd_power_db_relative_to_wet_rms": -3.203868694006064,
+          "octave_up_leakage_gate": null,
+          "yin": {
+            "voiced": true,
+            "reason": "voiced",
+            "frequency_hz": 110.00112890348983,
+            "confidence": 0.9989017481649372,
+            "rms": 0.08901399245198732
+          },
+          "formant_centers_hz": [
+            404.0987189604577,
+            798.3180074882714,
+            1599.6860348971509
+          ],
+          "descriptive_shape_fit_scalars": {
+            "harmonic_count": 62,
+            "shift_st": -12.0,
+            "profiled_level_offset_db": -23.40960467233091,
+            "fit_rms_db": 0.04906732309382051,
+            "near_minimum_width_st": 0.3999999999999986,
+            "near_minimum_delta_db2": 0.25,
+            "confidence": "descriptive; identifiability calibration/interpretation is separate"
+          },
+          "stems": {
+            "periodic": {
+              "selected_hz": 110.00112782374022,
+              "pitch_error_cents": 0.017750153190212694,
+              "selection": "blind_primitive_harmonic_family",
+              "yin": {
+                "voiced": true,
+                "reason": "voiced",
+                "frequency_hz": 110.00112782374022,
+                "confidence": 0.9989025125380675,
+                "rms": 0.08896645930601926
+              }
+            },
+            "innovation": {
+              "selected_hz": null,
+              "pitch_error_cents": null,
+              "selection": "blind_primitive_harmonic_family",
+              "yin": {
+                "voiced": true,
+                "reason": "voiced",
+                "frequency_hz": 110.00705765546735,
+                "confidence": 0.9794601735572804,
+                "rms": 0.00012623927016926705
+              }
+            },
+            "wet": {
+              "selected_hz": 110.00112890348983,
+              "pitch_error_cents": 0.01776714664558503,
+              "selection": "blind_primitive_harmonic_family",
+              "yin": {
+                "voiced": true,
+                "reason": "voiced",
+                "frequency_hz": 110.00112890348983,
+                "confidence": 0.9989017481649372,
+                "rms": 0.08901399245198732
+              }
+            }
+          }
+        },
+        "sine110": {
+          "selected_hz": 110.00017334707861,
+          "pitch_error_cents": 0.002728219348629944,
+          "selection": "sine_YIN_single_harmonic_calibration",
+          "pitch_gate": true,
+          "yin": {
+            "voiced": true,
+            "reason": "voiced",
+            "frequency_hz": 110.00017334707861,
+            "confidence": 0.9999863335703053,
+            "rms": 0.08901962731483182
+          }
+        }
+      },
+      "changed_input_response": {
+        "periodic": {
+          "event_frame": 38400,
+          "first_above_minus60dbfs_samples": 0,
+          "peak_samples": 316,
+          "peak_absolute": 0.22032585740089417,
+          "energy_centroid_samples": 15500.70941171983,
+          "energy_percentile_samples": {
+            "10": 736,
+            "50": 15412,
+            "90": 29954
+          },
+          "rms_dbfs": -37.28661950856791,
+          "timing_is_raw_no_alignment_or_gain_fit": true,
+          "early_transform_verdict": "unestablished; later stationary frequency cannot backdate first difference response"
+        },
+        "innovation": {
+          "event_frame": 38400,
+          "first_above_minus60dbfs_samples": 0,
+          "peak_samples": 288,
+          "peak_absolute": 0.08259686082601547,
+          "energy_centroid_samples": 219.10591661621658,
+          "energy_percentile_samples": {
+            "10": 136,
+            "50": 213,
+            "90": 299
+          },
+          "rms_dbfs": -52.995522311394645,
+          "timing_is_raw_no_alignment_or_gain_fit": true,
+          "early_transform_verdict": "unestablished; later stationary frequency cannot backdate first difference response"
+        },
+        "wet": {
+          "event_frame": 38400,
+          "first_above_minus60dbfs_samples": 0,
+          "peak_samples": 312,
+          "peak_absolute": 0.21211019158363342,
+          "energy_centroid_samples": 14755.532698062,
+          "energy_percentile_samples": {
+            "10": 313,
+            "50": 14512,
+            "90": 29812
+          },
+          "rms_dbfs": -37.06962413585448,
+          "timing_is_raw_no_alignment_or_gain_fit": true,
+          "early_transform_verdict": "unestablished; later stationary frequency cannot backdate first difference response"
+        },
+        "output": {
+          "event_frame": 38400,
+          "first_above_minus60dbfs_samples": 0,
+          "peak_samples": 312,
+          "peak_absolute": 0.21211019158363342,
+          "energy_centroid_samples": 14755.532698062,
+          "energy_percentile_samples": {
+            "10": 313,
+            "50": 14512,
+            "90": 29812
+          },
+          "rms_dbfs": -37.06962413585448,
+          "timing_is_raw_no_alignment_or_gain_fit": true,
+          "early_transform_verdict": "unestablished; later stationary frequency cannot backdate first difference response"
+        }
+      },
+      "cold_impulse_response": {
+        "periodic": {
+          "event_frame": 4800,
+          "first_above_minus60dbfs_samples": null,
+          "peak_samples": null,
+          "peak_absolute": 0.0,
+          "energy_centroid_samples": null,
+          "energy_percentile_samples": {},
+          "rms_dbfs": -240.0,
+          "timing_is_raw_no_alignment_or_gain_fit": true
+        },
+        "innovation": {
+          "event_frame": 4800,
+          "first_above_minus60dbfs_samples": 0,
+          "peak_samples": 0,
+          "peak_absolute": 0.125,
+          "energy_centroid_samples": 0.0,
+          "energy_percentile_samples": {
+            "10": 0,
+            "50": 0,
+            "90": 0
+          },
+          "rms_dbfs": -60.89481202687437,
+          "timing_is_raw_no_alignment_or_gain_fit": true
+        },
+        "wet": {
+          "event_frame": 4800,
+          "first_above_minus60dbfs_samples": 0,
+          "peak_samples": 0,
+          "peak_absolute": 0.125,
+          "energy_centroid_samples": 0.0,
+          "energy_percentile_samples": {
+            "10": 0,
+            "50": 0,
+            "90": 0
+          },
+          "rms_dbfs": -60.89481202687437,
+          "timing_is_raw_no_alignment_or_gain_fit": true
+        },
+        "dry": {
+          "event_frame": 4800,
+          "first_above_minus60dbfs_samples": 0,
+          "peak_samples": 0,
+          "peak_absolute": 0.125,
+          "energy_centroid_samples": 0.0,
+          "energy_percentile_samples": {
+            "10": 0,
+            "50": 0,
+            "90": 0
+          },
+          "rms_dbfs": -60.89481202687437,
+          "timing_is_raw_no_alignment_or_gain_fit": true
+        },
+        "output": {
+          "event_frame": 4800,
+          "first_above_minus60dbfs_samples": 0,
+          "peak_samples": 0,
+          "peak_absolute": 0.125,
+          "energy_centroid_samples": 0.0,
+          "energy_percentile_samples": {
+            "10": 0,
+            "50": 0,
+            "90": 0
+          },
+          "rms_dbfs": -60.89481202687437,
+          "timing_is_raw_no_alignment_or_gain_fit": true
+        }
+      }
+    },
+    {
+      "pitch_st": 0,
+      "formant_st": 0,
+      "paired_prefix_exact_audio": true,
+      "paired_prefix_exact_stems": true,
+      "static_functional_gates_pass": true,
+      "captures": {
+        "harmonic110": {
+          "frames": 72000,
+          "rate": 48000,
+          "block": 128,
+          "in_place": false,
+          "latency_samples": 0,
+          "accepted_gain_override": false,
+          "accepted_linear_gain": 1,
+          "wet_reconstruction_max_absolute_error": 0,
+          "output_stem_max_absolute_error": 0,
+          "audio_sha256": "43b5874d05c27dc3edc1397cacdcf8db29bbda4176855fa8211174404cb6c576",
+          "stems_sha256": "987879bc69ff1f9ae2f5154c7845de692771e51f14336c26c39ae460623051eb",
+          "observations_sha256": "41034dffc28d67024a4319b769602b5a6c5923bbdbce3221efac1fa1ce04a57a",
+          "last_observation": {
+            "samples": 72000.0,
+            "modelFailures": 0.0,
+            "futureReadAttempts": 0.0,
+            "staleReadAttempts": 0.0,
+            "filterFailures": 0.0,
+            "sourceHz": 110.00072726010096,
+            "confidence": 0.9962810798663456,
+            "pitchRatio": 1.0,
+            "formantRatio": 1.0,
+            "latencySamples": 0.0,
+            "maximumTemplateAgeSamples": 906.3612525173558,
+            "templateAgeSamples": 476.360751383967,
+            "coefficientAgeSamples": 443.0,
+            "modelGainL": 0.998833237091687,
+            "modelGainR": 0.998833237091687
+          },
+          "maximum_observations": {
+            "samples": 72000.0,
+            "modelFailures": 0.0,
+            "futureReadAttempts": 0.0,
+            "staleReadAttempts": 0.0,
+            "filterFailures": 0.0,
+            "sourceHz": 220.0,
+            "confidence": 0.9963454861353069,
+            "pitchRatio": 1.0,
+            "formantRatio": 1.0,
+            "latencySamples": 0.0,
+            "maximumTemplateAgeSamples": 906.3612525173558,
+            "templateAgeSamples": 904.3607679057532,
+            "coefficientAgeSamples": 467.0,
+            "modelGainL": 4.0,
+            "modelGainR": 4.0
+          }
+        },
+        "sine110": {
+          "frames": 72000,
+          "rate": 48000,
+          "block": 128,
+          "in_place": false,
+          "latency_samples": 0,
+          "accepted_gain_override": false,
+          "accepted_linear_gain": 1,
+          "wet_reconstruction_max_absolute_error": 0,
+          "output_stem_max_absolute_error": 0,
+          "audio_sha256": "c992a552287f580b8ef4393c10297490e8942559964d02722fcfa6f87093f651",
+          "stems_sha256": "20e278ae1582e3e2db9b8208c9d2e52ee08752e43d2812142c8942c118f401c7",
+          "observations_sha256": "daff256c823f8f38200005cab43a110993145192a428a44ad6e196ce9855afbb",
+          "last_observation": {
+            "samples": 72000.0,
+            "modelFailures": 0.0,
+            "futureReadAttempts": 0.0,
+            "staleReadAttempts": 0.0,
+            "filterFailures": 0.0,
+            "sourceHz": 110.0001543053639,
+            "confidence": 0.9999838181264816,
+            "pitchRatio": 1.0,
+            "formantRatio": 1.0,
+            "latencySamples": 0.0,
+            "maximumTemplateAgeSamples": 906.3630485447429,
+            "templateAgeSamples": 476.3630242440413,
+            "coefficientAgeSamples": 442.0,
+            "modelGainL": 1.0002014162959048,
+            "modelGainR": 1.0002014162959048
+          },
+          "maximum_observations": {
+            "samples": 72000.0,
+            "modelFailures": 0.0,
+            "futureReadAttempts": 0.0,
+            "staleReadAttempts": 0.0,
+            "filterFailures": 0.0,
+            "sourceHz": 220.0,
+            "confidence": 0.9999910606493138,
+            "pitchRatio": 1.0,
+            "formantRatio": 1.0,
+            "latencySamples": 0.0,
+            "maximumTemplateAgeSamples": 906.3630485447429,
+            "templateAgeSamples": 903.3629833698214,
+            "coefficientAgeSamples": 466.0,
+            "modelGainL": 4.0,
+            "modelGainR": 4.0
+          }
+        },
+        "paired_perturbation": {
+          "frames": 72000,
+          "rate": 48000,
+          "block": 128,
+          "in_place": false,
+          "latency_samples": 0,
+          "accepted_gain_override": false,
+          "accepted_linear_gain": 1,
+          "wet_reconstruction_max_absolute_error": 0,
+          "output_stem_max_absolute_error": 0,
+          "audio_sha256": "16a70e720609bc63c3e0546abc36b9b631a6cdd00d64ca1aa1e3d8be25093b74",
+          "stems_sha256": "ebd1a91cb8b59cdf14b0e160be8c2fe32630d6edd07177a4c220eb3c0f69ca5a",
+          "observations_sha256": "98901555d4e05ad0c82f24811f56c7d57df74e51a9749538a738c7b844759a11",
+          "last_observation": {
+            "samples": 72000.0,
+            "modelFailures": 0.0,
+            "futureReadAttempts": 0.0,
+            "staleReadAttempts": 0.0,
+            "filterFailures": 0.0,
+            "sourceHz": 110.00072853195,
+            "confidence": 0.9963158140622353,
+            "pitchRatio": 1.0,
+            "formantRatio": 1.0,
+            "latencySamples": 0.0,
+            "maximumTemplateAgeSamples": 906.3781396259292,
+            "templateAgeSamples": 476.36074633867247,
+            "coefficientAgeSamples": 443.0,
+            "modelGainL": 0.9988334241967796,
+            "modelGainR": 0.9988334241967796
+          },
+          "maximum_observations": {
+            "samples": 72000.0,
+            "modelFailures": 0.0,
+            "futureReadAttempts": 0.0,
+            "staleReadAttempts": 0.0,
+            "filterFailures": 0.0,
+            "sourceHz": 220.0,
+            "confidence": 0.9963778067929996,
+            "pitchRatio": 1.0,
+            "formantRatio": 1.0,
+            "latencySamples": 0.0,
+            "maximumTemplateAgeSamples": 906.3781396259292,
+            "templateAgeSamples": 904.3607679057532,
+            "coefficientAgeSamples": 467.0,
+            "modelGainL": 4.0,
+            "modelGainR": 4.0
+          }
+        },
+        "impulse": {
+          "frames": 24000,
+          "rate": 48000,
+          "block": 128,
+          "in_place": false,
+          "latency_samples": 0,
+          "accepted_gain_override": false,
+          "accepted_linear_gain": 1,
+          "wet_reconstruction_max_absolute_error": 0,
+          "output_stem_max_absolute_error": 0,
+          "audio_sha256": "8ff3b5d7271fecbde6e78e43713cb7c9101fc0c052879a6c9adca27797ed1572",
+          "stems_sha256": "6822e292711c8404351d5070cdae8c1d772d580d2c9b0bff356d7e1629912470",
+          "observations_sha256": "32b7347d3e9731a5c0488264084d81efd32a1ed69f0f8c1ea6372bdbb52a2913",
+          "last_observation": {
+            "samples": 24000.0,
+            "modelFailures": 0.0,
+            "futureReadAttempts": 0.0,
+            "staleReadAttempts": 0.0,
+            "filterFailures": 0.0,
+            "sourceHz": 82.30970381677847,
+            "confidence": 0.0,
+            "pitchRatio": 1.0,
+            "formantRatio": 1.0,
+            "latencySamples": 0.0,
+            "maximumTemplateAgeSamples": 5112.399514420511,
+            "templateAgeSamples": 0.0,
+            "coefficientAgeSamples": 18685.0,
+            "modelGainL": 1.0,
+            "modelGainR": 1.0
+          },
+          "maximum_observations": {
+            "samples": 24000.0,
+            "modelFailures": 0.0,
+            "futureReadAttempts": 0.0,
+            "staleReadAttempts": 0.0,
+            "filterFailures": 0.0,
+            "sourceHz": 220.0,
+            "confidence": 0.9994698939945214,
+            "pitchRatio": 1.0,
+            "formantRatio": 1.0,
+            "latencySamples": 0.0,
+            "maximumTemplateAgeSamples": 5112.399514420511,
+            "templateAgeSamples": 5112.399514420511,
+            "coefficientAgeSamples": 18685.0,
+            "modelGainL": 1.0,
+            "modelGainR": 1.0
+          }
+        }
+      },
+      "static": {
+        "harmonic110": {
+          "selected_hz": 110.00099340498949,
+          "pitch_error_cents": 0.015634625241407813,
+          "selection": "blind_primitive_harmonic_family",
+          "pitch_gate": true,
+          "formant_errors_st": [
+            0.032066292417572466,
+            -0.003549938150467562,
+            -0.0033826507361935454
+          ],
+          "source_calibrated_identifiable_indices": [
+            0,
+            1,
+            2
+          ],
+          "formant_gate": true,
+          "source_exclusive_odd_power_db_relative_to_wet_rms": -3.010609659904471,
+          "octave_up_leakage_gate": null,
+          "yin": {
+            "voiced": true,
+            "reason": "voiced",
+            "frequency_hz": 110.00099340498949,
+            "confidence": 0.9958653629765463,
+            "rms": 0.12589254130415933
+          },
+          "formant_centers_hz": [
+            801.4831504830676,
+            1599.6719496855583,
+            3199.3748144605256
+          ],
+          "descriptive_shape_fit_scalars": {
+            "harmonic_count": 62,
+            "shift_st": 0.0,
+            "profiled_level_offset_db": -23.44639348711589,
+            "fit_rms_db": 0.001702312845661902,
+            "near_minimum_width_st": 0.29999999999999893,
+            "near_minimum_delta_db2": 0.25,
+            "confidence": "descriptive; identifiability calibration/interpretation is separate"
+          },
+          "stems": {
+            "periodic": {
+              "selected_hz": null,
+              "pitch_error_cents": null,
+              "selection": "blind_primitive_harmonic_family",
+              "yin": {
+                "voiced": false,
+                "reason": "below_rms_floor",
+                "frequency_hz": null,
+                "confidence": null,
+                "rms": 0.0
+              }
+            },
+            "innovation": {
+              "selected_hz": 110.00099340498949,
+              "pitch_error_cents": 0.015634625241407813,
+              "selection": "blind_primitive_harmonic_family",
+              "yin": {
+                "voiced": true,
+                "reason": "voiced",
+                "frequency_hz": 110.00099340498949,
+                "confidence": 0.9958653629765463,
+                "rms": 0.12589254130415933
+              }
+            },
+            "wet": {
+              "selected_hz": 110.00099340498949,
+              "pitch_error_cents": 0.015634625241407813,
+              "selection": "blind_primitive_harmonic_family",
+              "yin": {
+                "voiced": true,
+                "reason": "voiced",
+                "frequency_hz": 110.00099340498949,
+                "confidence": 0.9958653629765463,
+                "rms": 0.12589254130415933
+              }
+            }
+          }
+        },
+        "sine110": {
+          "selected_hz": 110.00017332136245,
+          "pitch_error_cents": 0.002727814615421374,
+          "selection": "sine_YIN_single_harmonic_calibration",
+          "pitch_gate": true,
+          "yin": {
+            "voiced": true,
+            "reason": "voiced",
+            "frequency_hz": 110.00017332136245,
+            "confidence": 0.999986333563388,
+            "rms": 0.08901946955854476
+          }
+        }
+      },
+      "changed_input_response": {
+        "periodic": {
+          "event_frame": 38400,
+          "first_above_minus60dbfs_samples": null,
+          "peak_samples": null,
+          "peak_absolute": 0.0,
+          "energy_centroid_samples": null,
+          "energy_percentile_samples": {},
+          "rms_dbfs": -240.0,
+          "timing_is_raw_no_alignment_or_gain_fit": true,
+          "early_transform_verdict": "unestablished; later stationary frequency cannot backdate first difference response"
+        },
+        "innovation": {
+          "event_frame": 38400,
+          "first_above_minus60dbfs_samples": 0,
+          "peak_samples": 1894,
+          "peak_absolute": 0.08783218264579773,
+          "energy_centroid_samples": 16799.698926560253,
+          "energy_percentile_samples": {
+            "10": 3342,
+            "50": 16799,
+            "90": 30258
+          },
+          "rms_dbfs": -33.51051809260052,
+          "timing_is_raw_no_alignment_or_gain_fit": true,
+          "early_transform_verdict": "unestablished; later stationary frequency cannot backdate first difference response"
+        },
+        "wet": {
+          "event_frame": 38400,
+          "first_above_minus60dbfs_samples": 0,
+          "peak_samples": 1894,
+          "peak_absolute": 0.08783218264579773,
+          "energy_centroid_samples": 16799.698926560253,
+          "energy_percentile_samples": {
+            "10": 3342,
+            "50": 16799,
+            "90": 30258
+          },
+          "rms_dbfs": -33.51051809260052,
+          "timing_is_raw_no_alignment_or_gain_fit": true,
+          "early_transform_verdict": "unestablished; later stationary frequency cannot backdate first difference response"
+        },
+        "output": {
+          "event_frame": 38400,
+          "first_above_minus60dbfs_samples": 0,
+          "peak_samples": 1894,
+          "peak_absolute": 0.08783218264579773,
+          "energy_centroid_samples": 16799.698926560253,
+          "energy_percentile_samples": {
+            "10": 3342,
+            "50": 16799,
+            "90": 30258
+          },
+          "rms_dbfs": -33.51051809260052,
+          "timing_is_raw_no_alignment_or_gain_fit": true,
+          "early_transform_verdict": "unestablished; later stationary frequency cannot backdate first difference response"
+        }
+      },
+      "cold_impulse_response": {
+        "periodic": {
+          "event_frame": 4800,
+          "first_above_minus60dbfs_samples": null,
+          "peak_samples": null,
+          "peak_absolute": 0.0,
+          "energy_centroid_samples": null,
+          "energy_percentile_samples": {},
+          "rms_dbfs": -240.0,
+          "timing_is_raw_no_alignment_or_gain_fit": true
+        },
+        "innovation": {
+          "event_frame": 4800,
+          "first_above_minus60dbfs_samples": 0,
+          "peak_samples": 0,
+          "peak_absolute": 0.125,
+          "energy_centroid_samples": 0.0,
+          "energy_percentile_samples": {
+            "10": 0,
+            "50": 0,
+            "90": 0
+          },
+          "rms_dbfs": -60.89481202687437,
+          "timing_is_raw_no_alignment_or_gain_fit": true
+        },
+        "wet": {
+          "event_frame": 4800,
+          "first_above_minus60dbfs_samples": 0,
+          "peak_samples": 0,
+          "peak_absolute": 0.125,
+          "energy_centroid_samples": 0.0,
+          "energy_percentile_samples": {
+            "10": 0,
+            "50": 0,
+            "90": 0
+          },
+          "rms_dbfs": -60.89481202687437,
+          "timing_is_raw_no_alignment_or_gain_fit": true
+        },
+        "dry": {
+          "event_frame": 4800,
+          "first_above_minus60dbfs_samples": 0,
+          "peak_samples": 0,
+          "peak_absolute": 0.125,
+          "energy_centroid_samples": 0.0,
+          "energy_percentile_samples": {
+            "10": 0,
+            "50": 0,
+            "90": 0
+          },
+          "rms_dbfs": -60.89481202687437,
+          "timing_is_raw_no_alignment_or_gain_fit": true
+        },
+        "output": {
+          "event_frame": 4800,
+          "first_above_minus60dbfs_samples": 0,
+          "peak_samples": 0,
+          "peak_absolute": 0.125,
+          "energy_centroid_samples": 0.0,
+          "energy_percentile_samples": {
+            "10": 0,
+            "50": 0,
+            "90": 0
+          },
+          "rms_dbfs": -60.89481202687437,
+          "timing_is_raw_no_alignment_or_gain_fit": true
+        }
+      }
+    },
+    {
+      "pitch_st": 0,
+      "formant_st": 12,
+      "paired_prefix_exact_audio": true,
+      "paired_prefix_exact_stems": true,
+      "static_functional_gates_pass": true,
+      "captures": {
+        "harmonic110": {
+          "frames": 72000,
+          "rate": 48000,
+          "block": 128,
+          "in_place": false,
+          "latency_samples": 0,
+          "accepted_gain_override": false,
+          "accepted_linear_gain": 1,
+          "wet_reconstruction_max_absolute_error": 0,
+          "output_stem_max_absolute_error": 0,
+          "audio_sha256": "dfca008a23280954adec46ad9cd02afe3f18725ea2c6160c85c66242ab65606e",
+          "stems_sha256": "eea7faf89a142b8de93010a97e47fae015bad66ae1b484ac11e85aa67f46ded3",
+          "observations_sha256": "5021458dd80b6d047e984951086380e9992f4193321049a8869b6fa62357c2a5",
+          "last_observation": {
+            "samples": 72000.0,
+            "modelFailures": 0.0,
+            "futureReadAttempts": 0.0,
+            "staleReadAttempts": 0.0,
+            "filterFailures": 0.0,
+            "sourceHz": 110.00072726010096,
+            "confidence": 0.9962810798663456,
+            "pitchRatio": 1.0,
+            "formantRatio": 2.0,
+            "latencySamples": 0.0,
+            "maximumTemplateAgeSamples": 906.3612525173558,
+            "templateAgeSamples": 476.360751383967,
+            "coefficientAgeSamples": 443.0,
+            "modelGainL": 0.998833237091687,
+            "modelGainR": 0.998833237091687
+          },
+          "maximum_observations": {
+            "samples": 72000.0,
+            "modelFailures": 0.0,
+            "futureReadAttempts": 0.0,
+            "staleReadAttempts": 0.0,
+            "filterFailures": 0.0,
+            "sourceHz": 220.0,
+            "confidence": 0.9963454861353069,
+            "pitchRatio": 1.0,
+            "formantRatio": 2.0,
+            "latencySamples": 0.0,
+            "maximumTemplateAgeSamples": 906.3612525173558,
+            "templateAgeSamples": 904.3607679057532,
+            "coefficientAgeSamples": 467.0,
+            "modelGainL": 4.0,
+            "modelGainR": 4.0
+          }
+        },
+        "sine110": {
+          "frames": 72000,
+          "rate": 48000,
+          "block": 128,
+          "in_place": false,
+          "latency_samples": 0,
+          "accepted_gain_override": false,
+          "accepted_linear_gain": 1,
+          "wet_reconstruction_max_absolute_error": 0,
+          "output_stem_max_absolute_error": 0,
+          "audio_sha256": "06c1bc1128721401f4d3253acabb8437e1351334e5f621b21dd4a25698ae5a76",
+          "stems_sha256": "2db45da32c6b76227fb442b4a6b0cfd05d239ea7dae8a37bf0ff0395e9354100",
+          "observations_sha256": "8d9150fbe20fc12219a0208a343a80c060fc7d62ee1da7813cf2b8755f05db05",
+          "last_observation": {
+            "samples": 72000.0,
+            "modelFailures": 0.0,
+            "futureReadAttempts": 0.0,
+            "staleReadAttempts": 0.0,
+            "filterFailures": 0.0,
+            "sourceHz": 110.0001543053639,
+            "confidence": 0.9999838181264816,
+            "pitchRatio": 1.0,
+            "formantRatio": 2.0,
+            "latencySamples": 0.0,
+            "maximumTemplateAgeSamples": 906.3630485447429,
+            "templateAgeSamples": 476.3630242440413,
+            "coefficientAgeSamples": 442.0,
+            "modelGainL": 1.0002014162959048,
+            "modelGainR": 1.0002014162959048
+          },
+          "maximum_observations": {
+            "samples": 72000.0,
+            "modelFailures": 0.0,
+            "futureReadAttempts": 0.0,
+            "staleReadAttempts": 0.0,
+            "filterFailures": 0.0,
+            "sourceHz": 220.0,
+            "confidence": 0.9999910606493138,
+            "pitchRatio": 1.0,
+            "formantRatio": 2.0,
+            "latencySamples": 0.0,
+            "maximumTemplateAgeSamples": 906.3630485447429,
+            "templateAgeSamples": 903.3629833698214,
+            "coefficientAgeSamples": 466.0,
+            "modelGainL": 4.0,
+            "modelGainR": 4.0
+          }
+        },
+        "paired_perturbation": {
+          "frames": 72000,
+          "rate": 48000,
+          "block": 128,
+          "in_place": false,
+          "latency_samples": 0,
+          "accepted_gain_override": false,
+          "accepted_linear_gain": 1,
+          "wet_reconstruction_max_absolute_error": 0,
+          "output_stem_max_absolute_error": 0,
+          "audio_sha256": "314962f055dea8cf4016fb52c15ae2af621d5de58003c871d9b416b76683db29",
+          "stems_sha256": "f81c5ac94963ad7f88f42451f26c3418ce6490157d689e39aac5f8d172bb58f6",
+          "observations_sha256": "466f94dfa7e0f9ab3c4991d710f4a84f056ebaac73becf4fe2aa4ee457e4f08f",
+          "last_observation": {
+            "samples": 72000.0,
+            "modelFailures": 0.0,
+            "futureReadAttempts": 0.0,
+            "staleReadAttempts": 0.0,
+            "filterFailures": 0.0,
+            "sourceHz": 110.00072853195,
+            "confidence": 0.9963158140622353,
+            "pitchRatio": 1.0,
+            "formantRatio": 2.0,
+            "latencySamples": 0.0,
+            "maximumTemplateAgeSamples": 906.3781396259292,
+            "templateAgeSamples": 476.36074633867247,
+            "coefficientAgeSamples": 443.0,
+            "modelGainL": 0.9988334241967796,
+            "modelGainR": 0.9988334241967796
+          },
+          "maximum_observations": {
+            "samples": 72000.0,
+            "modelFailures": 0.0,
+            "futureReadAttempts": 0.0,
+            "staleReadAttempts": 0.0,
+            "filterFailures": 0.0,
+            "sourceHz": 220.0,
+            "confidence": 0.9963778067929996,
+            "pitchRatio": 1.0,
+            "formantRatio": 2.0,
+            "latencySamples": 0.0,
+            "maximumTemplateAgeSamples": 906.3781396259292,
+            "templateAgeSamples": 904.3607679057532,
+            "coefficientAgeSamples": 467.0,
+            "modelGainL": 4.0,
+            "modelGainR": 4.0
+          }
+        },
+        "impulse": {
+          "frames": 24000,
+          "rate": 48000,
+          "block": 128,
+          "in_place": false,
+          "latency_samples": 0,
+          "accepted_gain_override": false,
+          "accepted_linear_gain": 1,
+          "wet_reconstruction_max_absolute_error": 0,
+          "output_stem_max_absolute_error": 0,
+          "audio_sha256": "8ff3b5d7271fecbde6e78e43713cb7c9101fc0c052879a6c9adca27797ed1572",
+          "stems_sha256": "6822e292711c8404351d5070cdae8c1d772d580d2c9b0bff356d7e1629912470",
+          "observations_sha256": "e6db4e57d377f72d5adfb54be67fd4a2cfd8801e885d5672a29a10a2b1061022",
+          "last_observation": {
+            "samples": 24000.0,
+            "modelFailures": 0.0,
+            "futureReadAttempts": 0.0,
+            "staleReadAttempts": 0.0,
+            "filterFailures": 0.0,
+            "sourceHz": 82.30970381677847,
+            "confidence": 0.0,
+            "pitchRatio": 1.0,
+            "formantRatio": 2.0,
+            "latencySamples": 0.0,
+            "maximumTemplateAgeSamples": 5112.399514420511,
+            "templateAgeSamples": 0.0,
+            "coefficientAgeSamples": 18685.0,
+            "modelGainL": 1.0,
+            "modelGainR": 1.0
+          },
+          "maximum_observations": {
+            "samples": 24000.0,
+            "modelFailures": 0.0,
+            "futureReadAttempts": 0.0,
+            "staleReadAttempts": 0.0,
+            "filterFailures": 0.0,
+            "sourceHz": 220.0,
+            "confidence": 0.9994698939945214,
+            "pitchRatio": 1.0,
+            "formantRatio": 2.0,
+            "latencySamples": 0.0,
+            "maximumTemplateAgeSamples": 5112.399514420511,
+            "templateAgeSamples": 5112.399514420511,
+            "coefficientAgeSamples": 18685.0,
+            "modelGainL": 1.0,
+            "modelGainR": 1.0
+          }
+        }
+      },
+      "static": {
+        "harmonic110": {
+          "selected_hz": 110.00241534428984,
+          "pitch_error_cents": 0.03801345788328983,
+          "selection": "blind_primitive_harmonic_family",
+          "pitch_gate": true,
+          "formant_errors_st": [
+            -0.3113142149783148,
+            0.2664328058162277,
+            -0.02950200320593054
+          ],
+          "source_calibrated_identifiable_indices": [
+            0,
+            1,
+            2
+          ],
+          "formant_gate": true,
+          "source_exclusive_odd_power_db_relative_to_wet_rms": -3.1278603964679292,
+          "octave_up_leakage_gate": null,
+          "yin": {
+            "voiced": true,
+            "reason": "voiced",
+            "frequency_hz": 110.00241534428984,
+            "confidence": 0.9837759595153571,
+            "rms": 0.17586131423086515
+          },
+          "formant_centers_hz": [
+            1571.4856016558988,
+            3249.6281426599753,
+            6389.103031230086
+          ],
+          "descriptive_shape_fit_scalars": {
+            "harmonic_count": 62,
+            "shift_st": 12.0,
+            "profiled_level_offset_db": -23.466400239009868,
+            "fit_rms_db": 0.19700655385797367,
+            "near_minimum_width_st": 0.3000000000000007,
+            "near_minimum_delta_db2": 0.25,
+            "confidence": "descriptive; identifiability calibration/interpretation is separate"
+          },
+          "stems": {
+            "periodic": {
+              "selected_hz": 110.00241559060039,
+              "pitch_error_cents": 0.03801733435465981,
+              "selection": "blind_primitive_harmonic_family",
+              "yin": {
+                "voiced": true,
+                "reason": "voiced",
+                "frequency_hz": 110.00241559060039,
+                "confidence": 0.9837705288158475,
+                "rms": 0.17581421208667586
+              }
+            },
+            "innovation": {
+              "selected_hz": null,
+              "pitch_error_cents": null,
+              "selection": "blind_primitive_harmonic_family",
+              "yin": {
+                "voiced": true,
+                "reason": "voiced",
+                "frequency_hz": 110.00705765546735,
+                "confidence": 0.9794601735572804,
+                "rms": 0.00012623927016926705
+              }
+            },
+            "wet": {
+              "selected_hz": 110.00241534428984,
+              "pitch_error_cents": 0.03801345788328983,
+              "selection": "blind_primitive_harmonic_family",
+              "yin": {
+                "voiced": true,
+                "reason": "voiced",
+                "frequency_hz": 110.00241534428984,
+                "confidence": 0.9837759595153571,
+                "rms": 0.17586131423086515
+              }
+            }
+          }
+        },
+        "sine110": {
+          "selected_hz": 110.00017334707861,
+          "pitch_error_cents": 0.002728219348629944,
+          "selection": "sine_YIN_single_harmonic_calibration",
+          "pitch_gate": true,
+          "yin": {
+            "voiced": true,
+            "reason": "voiced",
+            "frequency_hz": 110.00017334707861,
+            "confidence": 0.9999863335703053,
+            "rms": 0.08901962731483182
+          }
+        }
+      },
+      "changed_input_response": {
+        "periodic": {
+          "event_frame": 38400,
+          "first_above_minus60dbfs_samples": 0,
+          "peak_samples": 1235,
+          "peak_absolute": 0.12804946303367615,
+          "energy_centroid_samples": 16977.939801579978,
+          "energy_percentile_samples": {
+            "10": 3600,
+            "50": 16951,
+            "90": 30190
+          },
+          "rms_dbfs": -32.788507869327624,
+          "timing_is_raw_no_alignment_or_gain_fit": true,
+          "early_transform_verdict": "unestablished; later stationary frequency cannot backdate first difference response"
+        },
+        "innovation": {
+          "event_frame": 38400,
+          "first_above_minus60dbfs_samples": 0,
+          "peak_samples": 288,
+          "peak_absolute": 0.08259686082601547,
+          "energy_centroid_samples": 219.10591661621658,
+          "energy_percentile_samples": {
+            "10": 136,
+            "50": 213,
+            "90": 299
+          },
+          "rms_dbfs": -52.995522311394645,
+          "timing_is_raw_no_alignment_or_gain_fit": true,
+          "early_transform_verdict": "unestablished; later stationary frequency cannot backdate first difference response"
+        },
+        "wet": {
+          "event_frame": 38400,
+          "first_above_minus60dbfs_samples": 0,
+          "peak_samples": 1235,
+          "peak_absolute": 0.12810449302196503,
+          "energy_centroid_samples": 16823.40929723497,
+          "energy_percentile_samples": {
+            "10": 3417,
+            "50": 16877,
+            "90": 30184
+          },
+          "rms_dbfs": -32.748349731211626,
+          "timing_is_raw_no_alignment_or_gain_fit": true,
+          "early_transform_verdict": "unestablished; later stationary frequency cannot backdate first difference response"
+        },
+        "output": {
+          "event_frame": 38400,
+          "first_above_minus60dbfs_samples": 0,
+          "peak_samples": 1235,
+          "peak_absolute": 0.12810449302196503,
+          "energy_centroid_samples": 16823.40929723497,
+          "energy_percentile_samples": {
+            "10": 3417,
+            "50": 16877,
+            "90": 30184
+          },
+          "rms_dbfs": -32.748349731211626,
+          "timing_is_raw_no_alignment_or_gain_fit": true,
+          "early_transform_verdict": "unestablished; later stationary frequency cannot backdate first difference response"
+        }
+      },
+      "cold_impulse_response": {
+        "periodic": {
+          "event_frame": 4800,
+          "first_above_minus60dbfs_samples": null,
+          "peak_samples": null,
+          "peak_absolute": 0.0,
+          "energy_centroid_samples": null,
+          "energy_percentile_samples": {},
+          "rms_dbfs": -240.0,
+          "timing_is_raw_no_alignment_or_gain_fit": true
+        },
+        "innovation": {
+          "event_frame": 4800,
+          "first_above_minus60dbfs_samples": 0,
+          "peak_samples": 0,
+          "peak_absolute": 0.125,
+          "energy_centroid_samples": 0.0,
+          "energy_percentile_samples": {
+            "10": 0,
+            "50": 0,
+            "90": 0
+          },
+          "rms_dbfs": -60.89481202687437,
+          "timing_is_raw_no_alignment_or_gain_fit": true
+        },
+        "wet": {
+          "event_frame": 4800,
+          "first_above_minus60dbfs_samples": 0,
+          "peak_samples": 0,
+          "peak_absolute": 0.125,
+          "energy_centroid_samples": 0.0,
+          "energy_percentile_samples": {
+            "10": 0,
+            "50": 0,
+            "90": 0
+          },
+          "rms_dbfs": -60.89481202687437,
+          "timing_is_raw_no_alignment_or_gain_fit": true
+        },
+        "dry": {
+          "event_frame": 4800,
+          "first_above_minus60dbfs_samples": 0,
+          "peak_samples": 0,
+          "peak_absolute": 0.125,
+          "energy_centroid_samples": 0.0,
+          "energy_percentile_samples": {
+            "10": 0,
+            "50": 0,
+            "90": 0
+          },
+          "rms_dbfs": -60.89481202687437,
+          "timing_is_raw_no_alignment_or_gain_fit": true
+        },
+        "output": {
+          "event_frame": 4800,
+          "first_above_minus60dbfs_samples": 0,
+          "peak_samples": 0,
+          "peak_absolute": 0.125,
+          "energy_centroid_samples": 0.0,
+          "energy_percentile_samples": {
+            "10": 0,
+            "50": 0,
+            "90": 0
+          },
+          "rms_dbfs": -60.89481202687437,
+          "timing_is_raw_no_alignment_or_gain_fit": true
+        }
+      }
+    },
+    {
+      "pitch_st": 12,
+      "formant_st": -12,
+      "paired_prefix_exact_audio": true,
+      "paired_prefix_exact_stems": true,
+      "static_functional_gates_pass": true,
+      "captures": {
+        "harmonic110": {
+          "frames": 72000,
+          "rate": 48000,
+          "block": 128,
+          "in_place": false,
+          "latency_samples": 0,
+          "accepted_gain_override": false,
+          "accepted_linear_gain": 1,
+          "wet_reconstruction_max_absolute_error": 0,
+          "output_stem_max_absolute_error": 0,
+          "audio_sha256": "983a5d18abb325ec7797cf609224150f683f3a8b216a3700fca276d82d081826",
+          "stems_sha256": "e0828cb5ff43be566d32503fb5d090c9499d159ebcb974bb7a45196796edcd45",
+          "observations_sha256": "33057a4e403d9f121d6cc77df65ab9fb5d19d80cd87b4c7712dd959820ef0630",
+          "last_observation": {
+            "samples": 72000.0,
+            "modelFailures": 0.0,
+            "futureReadAttempts": 0.0,
+            "staleReadAttempts": 0.0,
+            "filterFailures": 0.0,
+            "sourceHz": 110.00072726010096,
+            "confidence": 0.9962810798663456,
+            "pitchRatio": 2.0,
+            "formantRatio": 0.5,
+            "latencySamples": 0.0,
+            "maximumTemplateAgeSamples": 906.3612525173558,
+            "templateAgeSamples": 476.360751383967,
+            "coefficientAgeSamples": 443.0,
+            "modelGainL": 0.998833237091687,
+            "modelGainR": 0.998833237091687
+          },
+          "maximum_observations": {
+            "samples": 72000.0,
+            "modelFailures": 0.0,
+            "futureReadAttempts": 0.0,
+            "staleReadAttempts": 0.0,
+            "filterFailures": 0.0,
+            "sourceHz": 220.0,
+            "confidence": 0.9963454861353069,
+            "pitchRatio": 2.0,
+            "formantRatio": 0.5,
+            "latencySamples": 0.0,
+            "maximumTemplateAgeSamples": 906.3612525173558,
+            "templateAgeSamples": 904.3607679057532,
+            "coefficientAgeSamples": 467.0,
+            "modelGainL": 4.0,
+            "modelGainR": 4.0
+          }
+        },
+        "sine110": {
+          "frames": 72000,
+          "rate": 48000,
+          "block": 128,
+          "in_place": false,
+          "latency_samples": 0,
+          "accepted_gain_override": false,
+          "accepted_linear_gain": 1,
+          "wet_reconstruction_max_absolute_error": 0,
+          "output_stem_max_absolute_error": 0,
+          "audio_sha256": "cd7eb65e8ac706b1ff50fe617c7f64ea49036acb99802cd6b621256979262fee",
+          "stems_sha256": "8f52a3a415b9a3dac87b32122e0d939f7f8b9c40f818109fbf67049bc4b0cbc8",
+          "observations_sha256": "a0925a6c692b19311673315c32a5630d68d3bf10589a4a5c673398056e2b00e0",
+          "last_observation": {
+            "samples": 72000.0,
+            "modelFailures": 0.0,
+            "futureReadAttempts": 0.0,
+            "staleReadAttempts": 0.0,
+            "filterFailures": 0.0,
+            "sourceHz": 110.0001543053639,
+            "confidence": 0.9999838181264816,
+            "pitchRatio": 2.0,
+            "formantRatio": 0.5,
+            "latencySamples": 0.0,
+            "maximumTemplateAgeSamples": 906.3630485447429,
+            "templateAgeSamples": 476.3630242440413,
+            "coefficientAgeSamples": 442.0,
+            "modelGainL": 1.0002014162959048,
+            "modelGainR": 1.0002014162959048
+          },
+          "maximum_observations": {
+            "samples": 72000.0,
+            "modelFailures": 0.0,
+            "futureReadAttempts": 0.0,
+            "staleReadAttempts": 0.0,
+            "filterFailures": 0.0,
+            "sourceHz": 220.0,
+            "confidence": 0.9999910606493138,
+            "pitchRatio": 2.0,
+            "formantRatio": 0.5,
+            "latencySamples": 0.0,
+            "maximumTemplateAgeSamples": 906.3630485447429,
+            "templateAgeSamples": 903.3629833698214,
+            "coefficientAgeSamples": 466.0,
+            "modelGainL": 4.0,
+            "modelGainR": 4.0
+          }
+        },
+        "paired_perturbation": {
+          "frames": 72000,
+          "rate": 48000,
+          "block": 128,
+          "in_place": false,
+          "latency_samples": 0,
+          "accepted_gain_override": false,
+          "accepted_linear_gain": 1,
+          "wet_reconstruction_max_absolute_error": 0,
+          "output_stem_max_absolute_error": 0,
+          "audio_sha256": "f08c026d0da15c0cc08613a1394bd8481c739d4d75234d444676e6ddbe379a42",
+          "stems_sha256": "ed5999447c6888c77b90a887527092e37f80431bb90ef694e68fdfce385972af",
+          "observations_sha256": "5b207e95f5bceba26460cac2fb4e27b002487a4c73fbc3b46175ec3833dbb306",
+          "last_observation": {
+            "samples": 72000.0,
+            "modelFailures": 0.0,
+            "futureReadAttempts": 0.0,
+            "staleReadAttempts": 0.0,
+            "filterFailures": 0.0,
+            "sourceHz": 110.00072853195,
+            "confidence": 0.9963158140622353,
+            "pitchRatio": 2.0,
+            "formantRatio": 0.5,
+            "latencySamples": 0.0,
+            "maximumTemplateAgeSamples": 906.3781396259292,
+            "templateAgeSamples": 476.36074633867247,
+            "coefficientAgeSamples": 443.0,
+            "modelGainL": 0.9988334241967796,
+            "modelGainR": 0.9988334241967796
+          },
+          "maximum_observations": {
+            "samples": 72000.0,
+            "modelFailures": 0.0,
+            "futureReadAttempts": 0.0,
+            "staleReadAttempts": 0.0,
+            "filterFailures": 0.0,
+            "sourceHz": 220.0,
+            "confidence": 0.9963778067929996,
+            "pitchRatio": 2.0,
+            "formantRatio": 0.5,
+            "latencySamples": 0.0,
+            "maximumTemplateAgeSamples": 906.3781396259292,
+            "templateAgeSamples": 904.3607679057532,
+            "coefficientAgeSamples": 467.0,
+            "modelGainL": 4.0,
+            "modelGainR": 4.0
+          }
+        },
+        "impulse": {
+          "frames": 24000,
+          "rate": 48000,
+          "block": 128,
+          "in_place": false,
+          "latency_samples": 0,
+          "accepted_gain_override": false,
+          "accepted_linear_gain": 1,
+          "wet_reconstruction_max_absolute_error": 0,
+          "output_stem_max_absolute_error": 0,
+          "audio_sha256": "8ff3b5d7271fecbde6e78e43713cb7c9101fc0c052879a6c9adca27797ed1572",
+          "stems_sha256": "6822e292711c8404351d5070cdae8c1d772d580d2c9b0bff356d7e1629912470",
+          "observations_sha256": "d5d75cf5cda883d30b790f9fede2c46919738a898e855f5b8f7cf515fbc5460d",
+          "last_observation": {
+            "samples": 24000.0,
+            "modelFailures": 0.0,
+            "futureReadAttempts": 0.0,
+            "staleReadAttempts": 0.0,
+            "filterFailures": 0.0,
+            "sourceHz": 82.30970381677847,
+            "confidence": 0.0,
+            "pitchRatio": 2.0,
+            "formantRatio": 0.5,
+            "latencySamples": 0.0,
+            "maximumTemplateAgeSamples": 5112.399514420511,
+            "templateAgeSamples": 0.0,
+            "coefficientAgeSamples": 18685.0,
+            "modelGainL": 1.0,
+            "modelGainR": 1.0
+          },
+          "maximum_observations": {
+            "samples": 24000.0,
+            "modelFailures": 0.0,
+            "futureReadAttempts": 0.0,
+            "staleReadAttempts": 0.0,
+            "filterFailures": 0.0,
+            "sourceHz": 220.0,
+            "confidence": 0.9994698939945214,
+            "pitchRatio": 2.0,
+            "formantRatio": 0.5,
+            "latencySamples": 0.0,
+            "maximumTemplateAgeSamples": 5112.399514420511,
+            "templateAgeSamples": 5112.399514420511,
+            "coefficientAgeSamples": 18685.0,
+            "modelGainL": 1.0,
+            "modelGainR": 1.0
+          }
+        }
+      },
+      "static": {
+        "harmonic110": {
+          "selected_hz": 220.0078580262543,
+          "pitch_error_cents": 0.061835634810568335,
+          "selection": "blind_primitive_harmonic_family",
+          "pitch_gate": true,
+          "formant_errors_st": [
+            3.0518684280770203,
+            0.06989456871677181,
+            -0.01837559941063218
+          ],
+          "source_calibrated_identifiable_indices": [
+            1,
+            2
+          ],
+          "formant_gate": true,
+          "source_exclusive_odd_power_db_relative_to_wet_rms": -56.994646736515605,
+          "octave_up_leakage_gate": true,
+          "yin": {
+            "voiced": true,
+            "reason": "voiced",
+            "frequency_hz": 220.0078580262543,
+            "confidence": 0.9997239213773623,
+            "rms": 0.06427729105071132
+          },
+          "formant_centers_hz": [
+            477.110146887515,
+            803.2363434808876,
+            1598.3026349750821
+          ],
+          "descriptive_shape_fit_scalars": {
+            "harmonic_count": 31,
+            "shift_st": -12.0,
+            "profiled_level_offset_db": -23.55743829750739,
+            "fit_rms_db": 0.14014914958730462,
+            "near_minimum_width_st": 0.3999999999999986,
+            "near_minimum_delta_db2": 0.25,
+            "confidence": "descriptive; identifiability calibration/interpretation is separate"
+          },
+          "stems": {
+            "periodic": {
+              "selected_hz": 220.0078104668376,
+              "pitch_error_cents": 0.061461391403209796,
+              "selection": "blind_primitive_harmonic_family",
+              "yin": {
+                "voiced": true,
+                "reason": "voiced",
+                "frequency_hz": 220.0078104668376,
+                "confidence": 0.9997274823561286,
+                "rms": 0.06426573415696832
+              }
+            },
+            "innovation": {
+              "selected_hz": null,
+              "pitch_error_cents": null,
+              "selection": "blind_primitive_harmonic_family",
+              "yin": {
+                "voiced": true,
+                "reason": "voiced",
+                "frequency_hz": 110.00705765546735,
+                "confidence": 0.9794601735572804,
+                "rms": 0.00012623927016926705
+              }
+            },
+            "wet": {
+              "selected_hz": 220.0078580262543,
+              "pitch_error_cents": 0.061835634810568335,
+              "selection": "blind_primitive_harmonic_family",
+              "yin": {
+                "voiced": true,
+                "reason": "voiced",
+                "frequency_hz": 220.0078580262543,
+                "confidence": 0.9997239213773623,
+                "rms": 0.06427729105071132
+              }
+            }
+          }
+        },
+        "sine110": {
+          "selected_hz": 220.00225903234997,
+          "pitch_error_cents": 0.01777678928655842,
+          "selection": "sine_YIN_single_harmonic_calibration",
+          "pitch_gate": true,
+          "yin": {
+            "voiced": true,
+            "reason": "voiced",
+            "frequency_hz": 220.00225903234997,
+            "confidence": 0.9999863278812449,
+            "rms": 0.08901999324820566
+          }
+        }
+      },
+      "changed_input_response": {
+        "periodic": {
+          "event_frame": 38400,
+          "first_above_minus60dbfs_samples": 0,
+          "peak_samples": 214,
+          "peak_absolute": 0.7349768280982971,
+          "energy_centroid_samples": 6982.788245820242,
+          "energy_percentile_samples": {
+            "10": 211,
+            "50": 221,
+            "90": 25373
+          },
+          "rms_dbfs": -35.521690624274484,
+          "timing_is_raw_no_alignment_or_gain_fit": true,
+          "early_transform_verdict": "unestablished; later stationary frequency cannot backdate first difference response"
+        },
+        "innovation": {
+          "event_frame": 38400,
+          "first_above_minus60dbfs_samples": 0,
+          "peak_samples": 288,
+          "peak_absolute": 0.08259686082601547,
+          "energy_centroid_samples": 219.10591661621658,
+          "energy_percentile_samples": {
+            "10": 136,
+            "50": 213,
+            "90": 299
+          },
+          "rms_dbfs": -52.995522311394645,
+          "timing_is_raw_no_alignment_or_gain_fit": true,
+          "early_transform_verdict": "unestablished; later stationary frequency cannot backdate first difference response"
+        },
+        "wet": {
+          "event_frame": 38400,
+          "first_above_minus60dbfs_samples": 0,
+          "peak_samples": 214,
+          "peak_absolute": 0.7234646081924438,
+          "energy_centroid_samples": 6865.628011047429,
+          "energy_percentile_samples": {
+            "10": 210,
+            "50": 222,
+            "90": 25224
+          },
+          "rms_dbfs": -35.44381255639769,
+          "timing_is_raw_no_alignment_or_gain_fit": true,
+          "early_transform_verdict": "unestablished; later stationary frequency cannot backdate first difference response"
+        },
+        "output": {
+          "event_frame": 38400,
+          "first_above_minus60dbfs_samples": 0,
+          "peak_samples": 214,
+          "peak_absolute": 0.7234646081924438,
+          "energy_centroid_samples": 6865.628011047429,
+          "energy_percentile_samples": {
+            "10": 210,
+            "50": 222,
+            "90": 25224
+          },
+          "rms_dbfs": -35.44381255639769,
+          "timing_is_raw_no_alignment_or_gain_fit": true,
+          "early_transform_verdict": "unestablished; later stationary frequency cannot backdate first difference response"
+        }
+      },
+      "cold_impulse_response": {
+        "periodic": {
+          "event_frame": 4800,
+          "first_above_minus60dbfs_samples": null,
+          "peak_samples": null,
+          "peak_absolute": 0.0,
+          "energy_centroid_samples": null,
+          "energy_percentile_samples": {},
+          "rms_dbfs": -240.0,
+          "timing_is_raw_no_alignment_or_gain_fit": true
+        },
+        "innovation": {
+          "event_frame": 4800,
+          "first_above_minus60dbfs_samples": 0,
+          "peak_samples": 0,
+          "peak_absolute": 0.125,
+          "energy_centroid_samples": 0.0,
+          "energy_percentile_samples": {
+            "10": 0,
+            "50": 0,
+            "90": 0
+          },
+          "rms_dbfs": -60.89481202687437,
+          "timing_is_raw_no_alignment_or_gain_fit": true
+        },
+        "wet": {
+          "event_frame": 4800,
+          "first_above_minus60dbfs_samples": 0,
+          "peak_samples": 0,
+          "peak_absolute": 0.125,
+          "energy_centroid_samples": 0.0,
+          "energy_percentile_samples": {
+            "10": 0,
+            "50": 0,
+            "90": 0
+          },
+          "rms_dbfs": -60.89481202687437,
+          "timing_is_raw_no_alignment_or_gain_fit": true
+        },
+        "dry": {
+          "event_frame": 4800,
+          "first_above_minus60dbfs_samples": 0,
+          "peak_samples": 0,
+          "peak_absolute": 0.125,
+          "energy_centroid_samples": 0.0,
+          "energy_percentile_samples": {
+            "10": 0,
+            "50": 0,
+            "90": 0
+          },
+          "rms_dbfs": -60.89481202687437,
+          "timing_is_raw_no_alignment_or_gain_fit": true
+        },
+        "output": {
+          "event_frame": 4800,
+          "first_above_minus60dbfs_samples": 0,
+          "peak_samples": 0,
+          "peak_absolute": 0.125,
+          "energy_centroid_samples": 0.0,
+          "energy_percentile_samples": {
+            "10": 0,
+            "50": 0,
+            "90": 0
+          },
+          "rms_dbfs": -60.89481202687437,
+          "timing_is_raw_no_alignment_or_gain_fit": true
+        }
+      }
+    },
+    {
+      "pitch_st": 12,
+      "formant_st": 0,
+      "paired_prefix_exact_audio": true,
+      "paired_prefix_exact_stems": true,
+      "static_functional_gates_pass": true,
+      "captures": {
+        "harmonic110": {
+          "frames": 72000,
+          "rate": 48000,
+          "block": 128,
+          "in_place": false,
+          "latency_samples": 0,
+          "accepted_gain_override": false,
+          "accepted_linear_gain": 1,
+          "wet_reconstruction_max_absolute_error": 0,
+          "output_stem_max_absolute_error": 0,
+          "audio_sha256": "c210dfcc360a70529465a3fcc4aaec8ab7c21236fb0397c6c0c1b01d9612ea0f",
+          "stems_sha256": "f3d2008e2b6f7eca0716be7156e74d348d0ad980fd3c484962d232d320e4469b",
+          "observations_sha256": "dcfa87a0d35694d14c2142bb52623363f3eb7713dff9d898ca13a76686e9cfae",
+          "last_observation": {
+            "samples": 72000.0,
+            "modelFailures": 0.0,
+            "futureReadAttempts": 0.0,
+            "staleReadAttempts": 0.0,
+            "filterFailures": 0.0,
+            "sourceHz": 110.00072726010096,
+            "confidence": 0.9962810798663456,
+            "pitchRatio": 2.0,
+            "formantRatio": 1.0,
+            "latencySamples": 0.0,
+            "maximumTemplateAgeSamples": 906.3612525173558,
+            "templateAgeSamples": 476.360751383967,
+            "coefficientAgeSamples": 443.0,
+            "modelGainL": 0.998833237091687,
+            "modelGainR": 0.998833237091687
+          },
+          "maximum_observations": {
+            "samples": 72000.0,
+            "modelFailures": 0.0,
+            "futureReadAttempts": 0.0,
+            "staleReadAttempts": 0.0,
+            "filterFailures": 0.0,
+            "sourceHz": 220.0,
+            "confidence": 0.9963454861353069,
+            "pitchRatio": 2.0,
+            "formantRatio": 1.0,
+            "latencySamples": 0.0,
+            "maximumTemplateAgeSamples": 906.3612525173558,
+            "templateAgeSamples": 904.3607679057532,
+            "coefficientAgeSamples": 467.0,
+            "modelGainL": 4.0,
+            "modelGainR": 4.0
+          }
+        },
+        "sine110": {
+          "frames": 72000,
+          "rate": 48000,
+          "block": 128,
+          "in_place": false,
+          "latency_samples": 0,
+          "accepted_gain_override": false,
+          "accepted_linear_gain": 1,
+          "wet_reconstruction_max_absolute_error": 0,
+          "output_stem_max_absolute_error": 0,
+          "audio_sha256": "70589d40cc4b6c95a385ccaaa79d213ac6bf450ec2a8c1ab5a7ff7f7e7897bca",
+          "stems_sha256": "911bb7006d733d76d460b2e37676a8e9f2c8e359fffeeb709409cb6a34aed337",
+          "observations_sha256": "7e5f4e5da13fe34d9b86fe7cd15789e1d3ec5a16d0e24d2a584864de02d954da",
+          "last_observation": {
+            "samples": 72000.0,
+            "modelFailures": 0.0,
+            "futureReadAttempts": 0.0,
+            "staleReadAttempts": 0.0,
+            "filterFailures": 0.0,
+            "sourceHz": 110.0001543053639,
+            "confidence": 0.9999838181264816,
+            "pitchRatio": 2.0,
+            "formantRatio": 1.0,
+            "latencySamples": 0.0,
+            "maximumTemplateAgeSamples": 906.3630485447429,
+            "templateAgeSamples": 476.3630242440413,
+            "coefficientAgeSamples": 442.0,
+            "modelGainL": 1.0002014162959048,
+            "modelGainR": 1.0002014162959048
+          },
+          "maximum_observations": {
+            "samples": 72000.0,
+            "modelFailures": 0.0,
+            "futureReadAttempts": 0.0,
+            "staleReadAttempts": 0.0,
+            "filterFailures": 0.0,
+            "sourceHz": 220.0,
+            "confidence": 0.9999910606493138,
+            "pitchRatio": 2.0,
+            "formantRatio": 1.0,
+            "latencySamples": 0.0,
+            "maximumTemplateAgeSamples": 906.3630485447429,
+            "templateAgeSamples": 903.3629833698214,
+            "coefficientAgeSamples": 466.0,
+            "modelGainL": 4.0,
+            "modelGainR": 4.0
+          }
+        },
+        "paired_perturbation": {
+          "frames": 72000,
+          "rate": 48000,
+          "block": 128,
+          "in_place": false,
+          "latency_samples": 0,
+          "accepted_gain_override": false,
+          "accepted_linear_gain": 1,
+          "wet_reconstruction_max_absolute_error": 0,
+          "output_stem_max_absolute_error": 0,
+          "audio_sha256": "8b1fb4cf1dad21e4fd6167abe9e574ab00bb786494ab804dc11aaf84e735a7e2",
+          "stems_sha256": "3a6859ce3781054679ad0c07904c06d5ed832915e383df1348764a280fcc4d9f",
+          "observations_sha256": "01e26f9c8bcb5b0fd95ebbf7a8b85fcb9c3f9960eb02f048443acc8de40df772",
+          "last_observation": {
+            "samples": 72000.0,
+            "modelFailures": 0.0,
+            "futureReadAttempts": 0.0,
+            "staleReadAttempts": 0.0,
+            "filterFailures": 0.0,
+            "sourceHz": 110.00072853195,
+            "confidence": 0.9963158140622353,
+            "pitchRatio": 2.0,
+            "formantRatio": 1.0,
+            "latencySamples": 0.0,
+            "maximumTemplateAgeSamples": 906.3781396259292,
+            "templateAgeSamples": 476.36074633867247,
+            "coefficientAgeSamples": 443.0,
+            "modelGainL": 0.9988334241967796,
+            "modelGainR": 0.9988334241967796
+          },
+          "maximum_observations": {
+            "samples": 72000.0,
+            "modelFailures": 0.0,
+            "futureReadAttempts": 0.0,
+            "staleReadAttempts": 0.0,
+            "filterFailures": 0.0,
+            "sourceHz": 220.0,
+            "confidence": 0.9963778067929996,
+            "pitchRatio": 2.0,
+            "formantRatio": 1.0,
+            "latencySamples": 0.0,
+            "maximumTemplateAgeSamples": 906.3781396259292,
+            "templateAgeSamples": 904.3607679057532,
+            "coefficientAgeSamples": 467.0,
+            "modelGainL": 4.0,
+            "modelGainR": 4.0
+          }
+        },
+        "impulse": {
+          "frames": 24000,
+          "rate": 48000,
+          "block": 128,
+          "in_place": false,
+          "latency_samples": 0,
+          "accepted_gain_override": false,
+          "accepted_linear_gain": 1,
+          "wet_reconstruction_max_absolute_error": 0,
+          "output_stem_max_absolute_error": 0,
+          "audio_sha256": "8ff3b5d7271fecbde6e78e43713cb7c9101fc0c052879a6c9adca27797ed1572",
+          "stems_sha256": "6822e292711c8404351d5070cdae8c1d772d580d2c9b0bff356d7e1629912470",
+          "observations_sha256": "556616d75498c10e8e95040971e6b67fcf9c7f70b95559f6f92f443f669bda5f",
+          "last_observation": {
+            "samples": 24000.0,
+            "modelFailures": 0.0,
+            "futureReadAttempts": 0.0,
+            "staleReadAttempts": 0.0,
+            "filterFailures": 0.0,
+            "sourceHz": 82.30970381677847,
+            "confidence": 0.0,
+            "pitchRatio": 2.0,
+            "formantRatio": 1.0,
+            "latencySamples": 0.0,
+            "maximumTemplateAgeSamples": 5112.399514420511,
+            "templateAgeSamples": 0.0,
+            "coefficientAgeSamples": 18685.0,
+            "modelGainL": 1.0,
+            "modelGainR": 1.0
+          },
+          "maximum_observations": {
+            "samples": 24000.0,
+            "modelFailures": 0.0,
+            "futureReadAttempts": 0.0,
+            "staleReadAttempts": 0.0,
+            "filterFailures": 0.0,
+            "sourceHz": 220.0,
+            "confidence": 0.9994698939945214,
+            "pitchRatio": 2.0,
+            "formantRatio": 1.0,
+            "latencySamples": 0.0,
+            "maximumTemplateAgeSamples": 5112.399514420511,
+            "templateAgeSamples": 5112.399514420511,
+            "coefficientAgeSamples": 18685.0,
+            "modelGainL": 1.0,
+            "modelGainR": 1.0
+          }
+        }
+      },
+      "static": {
+        "harmonic110": {
+          "selected_hz": 220.0058993911989,
+          "pitch_error_cents": 0.04642313626716695,
+          "selection": "blind_primitive_harmonic_family",
+          "pitch_gate": true,
+          "formant_errors_st": [
+            0.17622471949932234,
+            -0.036420808977957034,
+            -0.0034012902685132914
+          ],
+          "source_calibrated_identifiable_indices": [
+            0,
+            1,
+            2
+          ],
+          "formant_gate": true,
+          "source_exclusive_odd_power_db_relative_to_wet_rms": -59.11346285840701,
+          "octave_up_leakage_gate": true,
+          "yin": {
+            "voiced": true,
+            "reason": "voiced",
+            "frequency_hz": 220.0058993911989,
+            "confidence": 0.9989699031806193,
+            "rms": 0.08893343811941214
+          },
+          "formant_centers_hz": [
+            808.1848980989638,
+            1596.6375406501559,
+            3199.3713698183533
+          ],
+          "descriptive_shape_fit_scalars": {
+            "harmonic_count": 31,
+            "shift_st": 0.0,
+            "profiled_level_offset_db": -23.485018789202048,
+            "fit_rms_db": 0.03562113918127301,
+            "near_minimum_width_st": 0.29999999999999893,
+            "near_minimum_delta_db2": 0.25,
+            "confidence": "descriptive; identifiability calibration/interpretation is separate"
+          },
+          "stems": {
+            "periodic": {
+              "selected_hz": 220.00587654556386,
+              "pitch_error_cents": 0.04624336316386096,
+              "selection": "blind_primitive_harmonic_family",
+              "yin": {
+                "voiced": true,
+                "reason": "voiced",
+                "frequency_hz": 220.00587654556386,
+                "confidence": 0.9989703403977809,
+                "rms": 0.08895215157440389
+              }
+            },
+            "innovation": {
+              "selected_hz": null,
+              "pitch_error_cents": null,
+              "selection": "blind_primitive_harmonic_family",
+              "yin": {
+                "voiced": true,
+                "reason": "voiced",
+                "frequency_hz": 110.00705765546735,
+                "confidence": 0.9794601735572804,
+                "rms": 0.00012623927016926705
+              }
+            },
+            "wet": {
+              "selected_hz": 220.0058993911989,
+              "pitch_error_cents": 0.04642313626716695,
+              "selection": "blind_primitive_harmonic_family",
+              "yin": {
+                "voiced": true,
+                "reason": "voiced",
+                "frequency_hz": 220.0058993911989,
+                "confidence": 0.9989699031806193,
+                "rms": 0.08893343811941214
+              }
+            }
+          }
+        },
+        "sine110": {
+          "selected_hz": 220.00225903234997,
+          "pitch_error_cents": 0.01777678928655842,
+          "selection": "sine_YIN_single_harmonic_calibration",
+          "pitch_gate": true,
+          "yin": {
+            "voiced": true,
+            "reason": "voiced",
+            "frequency_hz": 220.00225903234997,
+            "confidence": 0.9999863278812449,
+            "rms": 0.08901999324820566
+          }
+        }
+      },
+      "changed_input_response": {
+        "periodic": {
+          "event_frame": 38400,
+          "first_above_minus60dbfs_samples": 0,
+          "peak_samples": 214,
+          "peak_absolute": 1.4015452861785889,
+          "energy_centroid_samples": 5493.6035476091865,
+          "energy_percentile_samples": {
+            "10": 212,
+            "50": 216,
+            "90": 23045
+          },
+          "rms_dbfs": -32.673678426058565,
+          "timing_is_raw_no_alignment_or_gain_fit": true,
+          "early_transform_verdict": "unestablished; later stationary frequency cannot backdate first difference response"
+        },
+        "innovation": {
+          "event_frame": 38400,
+          "first_above_minus60dbfs_samples": 0,
+          "peak_samples": 288,
+          "peak_absolute": 0.08259686082601547,
+          "energy_centroid_samples": 219.10591661621658,
+          "energy_percentile_samples": {
+            "10": 136,
+            "50": 213,
+            "90": 299
+          },
+          "rms_dbfs": -52.995522311394645,
+          "timing_is_raw_no_alignment_or_gain_fit": true,
+          "early_transform_verdict": "unestablished; later stationary frequency cannot backdate first difference response"
+        },
+        "wet": {
+          "event_frame": 38400,
+          "first_above_minus60dbfs_samples": 0,
+          "peak_samples": 214,
+          "peak_absolute": 1.3900330066680908,
+          "energy_centroid_samples": 5576.058339180513,
+          "energy_percentile_samples": {
+            "10": 212,
+            "50": 217,
+            "90": 23201
+          },
+          "rms_dbfs": -32.74401049541122,
+          "timing_is_raw_no_alignment_or_gain_fit": true,
+          "early_transform_verdict": "unestablished; later stationary frequency cannot backdate first difference response"
+        },
+        "output": {
+          "event_frame": 38400,
+          "first_above_minus60dbfs_samples": 0,
+          "peak_samples": 214,
+          "peak_absolute": 1.3900330066680908,
+          "energy_centroid_samples": 5576.058339180513,
+          "energy_percentile_samples": {
+            "10": 212,
+            "50": 217,
+            "90": 23201
+          },
+          "rms_dbfs": -32.74401049541122,
+          "timing_is_raw_no_alignment_or_gain_fit": true,
+          "early_transform_verdict": "unestablished; later stationary frequency cannot backdate first difference response"
+        }
+      },
+      "cold_impulse_response": {
+        "periodic": {
+          "event_frame": 4800,
+          "first_above_minus60dbfs_samples": null,
+          "peak_samples": null,
+          "peak_absolute": 0.0,
+          "energy_centroid_samples": null,
+          "energy_percentile_samples": {},
+          "rms_dbfs": -240.0,
+          "timing_is_raw_no_alignment_or_gain_fit": true
+        },
+        "innovation": {
+          "event_frame": 4800,
+          "first_above_minus60dbfs_samples": 0,
+          "peak_samples": 0,
+          "peak_absolute": 0.125,
+          "energy_centroid_samples": 0.0,
+          "energy_percentile_samples": {
+            "10": 0,
+            "50": 0,
+            "90": 0
+          },
+          "rms_dbfs": -60.89481202687437,
+          "timing_is_raw_no_alignment_or_gain_fit": true
+        },
+        "wet": {
+          "event_frame": 4800,
+          "first_above_minus60dbfs_samples": 0,
+          "peak_samples": 0,
+          "peak_absolute": 0.125,
+          "energy_centroid_samples": 0.0,
+          "energy_percentile_samples": {
+            "10": 0,
+            "50": 0,
+            "90": 0
+          },
+          "rms_dbfs": -60.89481202687437,
+          "timing_is_raw_no_alignment_or_gain_fit": true
+        },
+        "dry": {
+          "event_frame": 4800,
+          "first_above_minus60dbfs_samples": 0,
+          "peak_samples": 0,
+          "peak_absolute": 0.125,
+          "energy_centroid_samples": 0.0,
+          "energy_percentile_samples": {
+            "10": 0,
+            "50": 0,
+            "90": 0
+          },
+          "rms_dbfs": -60.89481202687437,
+          "timing_is_raw_no_alignment_or_gain_fit": true
+        },
+        "output": {
+          "event_frame": 4800,
+          "first_above_minus60dbfs_samples": 0,
+          "peak_samples": 0,
+          "peak_absolute": 0.125,
+          "energy_centroid_samples": 0.0,
+          "energy_percentile_samples": {
+            "10": 0,
+            "50": 0,
+            "90": 0
+          },
+          "rms_dbfs": -60.89481202687437,
+          "timing_is_raw_no_alignment_or_gain_fit": true
+        }
+      }
+    },
+    {
+      "pitch_st": 12,
+      "formant_st": 12,
+      "paired_prefix_exact_audio": true,
+      "paired_prefix_exact_stems": true,
+      "static_functional_gates_pass": true,
+      "captures": {
+        "harmonic110": {
+          "frames": 72000,
+          "rate": 48000,
+          "block": 128,
+          "in_place": false,
+          "latency_samples": 0,
+          "accepted_gain_override": false,
+          "accepted_linear_gain": 1,
+          "wet_reconstruction_max_absolute_error": 0,
+          "output_stem_max_absolute_error": 0,
+          "audio_sha256": "cfef09453ed4d4bdd24eb745390e766373fedec5471386f94dc993c19c3c3335",
+          "stems_sha256": "65a33544507f1d8067cfc4fa4acbbf07756bc1908810167ec07d9e11d31cd6f7",
+          "observations_sha256": "c49a4ea9a16a666b3ddd404659fa1e51272cfd2c8da6637780c1346d32472141",
+          "last_observation": {
+            "samples": 72000.0,
+            "modelFailures": 0.0,
+            "futureReadAttempts": 0.0,
+            "staleReadAttempts": 0.0,
+            "filterFailures": 0.0,
+            "sourceHz": 110.00072726010096,
+            "confidence": 0.9962810798663456,
+            "pitchRatio": 2.0,
+            "formantRatio": 2.0,
+            "latencySamples": 0.0,
+            "maximumTemplateAgeSamples": 906.3612525173558,
+            "templateAgeSamples": 476.360751383967,
+            "coefficientAgeSamples": 443.0,
+            "modelGainL": 0.998833237091687,
+            "modelGainR": 0.998833237091687
+          },
+          "maximum_observations": {
+            "samples": 72000.0,
+            "modelFailures": 0.0,
+            "futureReadAttempts": 0.0,
+            "staleReadAttempts": 0.0,
+            "filterFailures": 0.0,
+            "sourceHz": 220.0,
+            "confidence": 0.9963454861353069,
+            "pitchRatio": 2.0,
+            "formantRatio": 2.0,
+            "latencySamples": 0.0,
+            "maximumTemplateAgeSamples": 906.3612525173558,
+            "templateAgeSamples": 904.3607679057532,
+            "coefficientAgeSamples": 467.0,
+            "modelGainL": 4.0,
+            "modelGainR": 4.0
+          }
+        },
+        "sine110": {
+          "frames": 72000,
+          "rate": 48000,
+          "block": 128,
+          "in_place": false,
+          "latency_samples": 0,
+          "accepted_gain_override": false,
+          "accepted_linear_gain": 1,
+          "wet_reconstruction_max_absolute_error": 0,
+          "output_stem_max_absolute_error": 0,
+          "audio_sha256": "867ba28f89b4ce89f1bab9b47d61e766261dac17ff920a2a5c0a1eaf21f83014",
+          "stems_sha256": "ddc47ba93c8ab1e56e06bfce1fcf5991e959848b266aa6ef36030085a9dd7fbc",
+          "observations_sha256": "08708222316c7d8977c7fe212e557fb8692034b87087223f2eef82bf5416d5b5",
+          "last_observation": {
+            "samples": 72000.0,
+            "modelFailures": 0.0,
+            "futureReadAttempts": 0.0,
+            "staleReadAttempts": 0.0,
+            "filterFailures": 0.0,
+            "sourceHz": 110.0001543053639,
+            "confidence": 0.9999838181264816,
+            "pitchRatio": 2.0,
+            "formantRatio": 2.0,
+            "latencySamples": 0.0,
+            "maximumTemplateAgeSamples": 906.3630485447429,
+            "templateAgeSamples": 476.3630242440413,
+            "coefficientAgeSamples": 442.0,
+            "modelGainL": 1.0002014162959048,
+            "modelGainR": 1.0002014162959048
+          },
+          "maximum_observations": {
+            "samples": 72000.0,
+            "modelFailures": 0.0,
+            "futureReadAttempts": 0.0,
+            "staleReadAttempts": 0.0,
+            "filterFailures": 0.0,
+            "sourceHz": 220.0,
+            "confidence": 0.9999910606493138,
+            "pitchRatio": 2.0,
+            "formantRatio": 2.0,
+            "latencySamples": 0.0,
+            "maximumTemplateAgeSamples": 906.3630485447429,
+            "templateAgeSamples": 903.3629833698214,
+            "coefficientAgeSamples": 466.0,
+            "modelGainL": 4.0,
+            "modelGainR": 4.0
+          }
+        },
+        "paired_perturbation": {
+          "frames": 72000,
+          "rate": 48000,
+          "block": 128,
+          "in_place": false,
+          "latency_samples": 0,
+          "accepted_gain_override": false,
+          "accepted_linear_gain": 1,
+          "wet_reconstruction_max_absolute_error": 0,
+          "output_stem_max_absolute_error": 0,
+          "audio_sha256": "703178f14260162e559a97e2f1dada81ece2e36236fef051813e64812c43d49e",
+          "stems_sha256": "3bc4d0c41d994e9aef9e1909f614d9e26173d98f2e736bec07ec3f894bd0c314",
+          "observations_sha256": "2684936a1e534230d261cd35603134465d3beda424d95fc9b9d3dcaba9011984",
+          "last_observation": {
+            "samples": 72000.0,
+            "modelFailures": 0.0,
+            "futureReadAttempts": 0.0,
+            "staleReadAttempts": 0.0,
+            "filterFailures": 0.0,
+            "sourceHz": 110.00072853195,
+            "confidence": 0.9963158140622353,
+            "pitchRatio": 2.0,
+            "formantRatio": 2.0,
+            "latencySamples": 0.0,
+            "maximumTemplateAgeSamples": 906.3781396259292,
+            "templateAgeSamples": 476.36074633867247,
+            "coefficientAgeSamples": 443.0,
+            "modelGainL": 0.9988334241967796,
+            "modelGainR": 0.9988334241967796
+          },
+          "maximum_observations": {
+            "samples": 72000.0,
+            "modelFailures": 0.0,
+            "futureReadAttempts": 0.0,
+            "staleReadAttempts": 0.0,
+            "filterFailures": 0.0,
+            "sourceHz": 220.0,
+            "confidence": 0.9963778067929996,
+            "pitchRatio": 2.0,
+            "formantRatio": 2.0,
+            "latencySamples": 0.0,
+            "maximumTemplateAgeSamples": 906.3781396259292,
+            "templateAgeSamples": 904.3607679057532,
+            "coefficientAgeSamples": 467.0,
+            "modelGainL": 4.0,
+            "modelGainR": 4.0
+          }
+        },
+        "impulse": {
+          "frames": 24000,
+          "rate": 48000,
+          "block": 128,
+          "in_place": false,
+          "latency_samples": 0,
+          "accepted_gain_override": false,
+          "accepted_linear_gain": 1,
+          "wet_reconstruction_max_absolute_error": 0,
+          "output_stem_max_absolute_error": 0,
+          "audio_sha256": "8ff3b5d7271fecbde6e78e43713cb7c9101fc0c052879a6c9adca27797ed1572",
+          "stems_sha256": "6822e292711c8404351d5070cdae8c1d772d580d2c9b0bff356d7e1629912470",
+          "observations_sha256": "a861352b9b2f4e6b5f63d0d0fa50690e48dbae154ae1f003ddfd51f1279a51de",
+          "last_observation": {
+            "samples": 24000.0,
+            "modelFailures": 0.0,
+            "futureReadAttempts": 0.0,
+            "staleReadAttempts": 0.0,
+            "filterFailures": 0.0,
+            "sourceHz": 82.30970381677847,
+            "confidence": 0.0,
+            "pitchRatio": 2.0,
+            "formantRatio": 2.0,
+            "latencySamples": 0.0,
+            "maximumTemplateAgeSamples": 5112.399514420511,
+            "templateAgeSamples": 0.0,
+            "coefficientAgeSamples": 18685.0,
+            "modelGainL": 1.0,
+            "modelGainR": 1.0
+          },
+          "maximum_observations": {
+            "samples": 24000.0,
+            "modelFailures": 0.0,
+            "futureReadAttempts": 0.0,
+            "staleReadAttempts": 0.0,
+            "filterFailures": 0.0,
+            "sourceHz": 220.0,
+            "confidence": 0.9994698939945214,
+            "pitchRatio": 2.0,
+            "formantRatio": 2.0,
+            "latencySamples": 0.0,
+            "maximumTemplateAgeSamples": 5112.399514420511,
+            "templateAgeSamples": 5112.399514420511,
+            "coefficientAgeSamples": 18685.0,
+            "modelGainL": 1.0,
+            "modelGainR": 1.0
+          }
+        }
+      },
+      "static": {
+        "harmonic110": {
+          "selected_hz": 220.01088914959465,
+          "pitch_error_cents": 0.08568727280340913,
+          "selection": "blind_primitive_harmonic_family",
+          "pitch_gate": true,
+          "formant_errors_st": [
+            0.031246891642405086,
+            -0.005942778670889943,
+            -0.008968275873537063
+          ],
+          "source_calibrated_identifiable_indices": [
+            0,
+            1,
+            2
+          ],
+          "formant_gate": true,
+          "source_exclusive_odd_power_db_relative_to_wet_rms": -60.51937783859132,
+          "octave_up_leakage_gate": true,
+          "yin": {
+            "voiced": true,
+            "reason": "voiced",
+            "frequency_hz": 220.01088914959465,
+            "confidence": 0.9959923207918591,
+            "rms": 0.12578452220610517
+          },
+          "formant_centers_hz": [
+            1602.8904336536148,
+            3198.901729770048,
+            6396.685479841806
+          ],
+          "descriptive_shape_fit_scalars": {
+            "harmonic_count": 31,
+            "shift_st": 12.0,
+            "profiled_level_offset_db": -23.505967302195465,
+            "fit_rms_db": 0.042532724918183155,
+            "near_minimum_width_st": 0.3000000000000007,
+            "near_minimum_delta_db2": 0.25,
+            "confidence": "descriptive; identifiability calibration/interpretation is separate"
+          },
+          "stems": {
+            "periodic": {
+              "selected_hz": 220.0108790525148,
+              "pitch_error_cents": 0.08560782033205303,
+              "selection": "blind_primitive_harmonic_family",
+              "yin": {
+                "voiced": true,
+                "reason": "voiced",
+                "frequency_hz": 220.0108790525148,
+                "confidence": 0.9959938493878796,
+                "rms": 0.12581368473690505
+              }
+            },
+            "innovation": {
+              "selected_hz": null,
+              "pitch_error_cents": null,
+              "selection": "blind_primitive_harmonic_family",
+              "yin": {
+                "voiced": true,
+                "reason": "voiced",
+                "frequency_hz": 110.00705765546735,
+                "confidence": 0.9794601735572804,
+                "rms": 0.00012623927016926705
+              }
+            },
+            "wet": {
+              "selected_hz": 220.01088914959465,
+              "pitch_error_cents": 0.08568727280340913,
+              "selection": "blind_primitive_harmonic_family",
+              "yin": {
+                "voiced": true,
+                "reason": "voiced",
+                "frequency_hz": 220.01088914959465,
+                "confidence": 0.9959923207918591,
+                "rms": 0.12578452220610517
+              }
+            }
+          }
+        },
+        "sine110": {
+          "selected_hz": 220.00225903234997,
+          "pitch_error_cents": 0.01777678928655842,
+          "selection": "sine_YIN_single_harmonic_calibration",
+          "pitch_gate": true,
+          "yin": {
+            "voiced": true,
+            "reason": "voiced",
+            "frequency_hz": 220.00225903234997,
+            "confidence": 0.9999863278812449,
+            "rms": 0.08901999324820566
+          }
+        }
+      },
+      "changed_input_response": {
+        "periodic": {
+          "event_frame": 38400,
+          "first_above_minus60dbfs_samples": 1,
+          "peak_samples": 214,
+          "peak_absolute": 2.6429443359375,
+          "energy_centroid_samples": 6400.122347468307,
+          "energy_percentile_samples": {
+            "10": 213,
+            "50": 216,
+            "90": 24576
+          },
+          "rms_dbfs": -29.228655600447425,
+          "timing_is_raw_no_alignment_or_gain_fit": true,
+          "early_transform_verdict": "unestablished; later stationary frequency cannot backdate first difference response"
+        },
+        "innovation": {
+          "event_frame": 38400,
+          "first_above_minus60dbfs_samples": 0,
+          "peak_samples": 288,
+          "peak_absolute": 0.08259686082601547,
+          "energy_centroid_samples": 219.10591661621658,
+          "energy_percentile_samples": {
+            "10": 136,
+            "50": 213,
+            "90": 299
+          },
+          "rms_dbfs": -52.995522311394645,
+          "timing_is_raw_no_alignment_or_gain_fit": true,
+          "early_transform_verdict": "unestablished; later stationary frequency cannot backdate first difference response"
+        },
+        "wet": {
+          "event_frame": 38400,
+          "first_above_minus60dbfs_samples": 0,
+          "peak_samples": 214,
+          "peak_absolute": 2.631432056427002,
+          "energy_centroid_samples": 6405.537750198403,
+          "energy_percentile_samples": {
+            "10": 213,
+            "50": 216,
+            "90": 24577
+          },
+          "rms_dbfs": -29.231247954842395,
+          "timing_is_raw_no_alignment_or_gain_fit": true,
+          "early_transform_verdict": "unestablished; later stationary frequency cannot backdate first difference response"
+        },
+        "output": {
+          "event_frame": 38400,
+          "first_above_minus60dbfs_samples": 0,
+          "peak_samples": 214,
+          "peak_absolute": 2.631432056427002,
+          "energy_centroid_samples": 6405.537750198403,
+          "energy_percentile_samples": {
+            "10": 213,
+            "50": 216,
+            "90": 24577
+          },
+          "rms_dbfs": -29.231247954842395,
+          "timing_is_raw_no_alignment_or_gain_fit": true,
+          "early_transform_verdict": "unestablished; later stationary frequency cannot backdate first difference response"
+        }
+      },
+      "cold_impulse_response": {
+        "periodic": {
+          "event_frame": 4800,
+          "first_above_minus60dbfs_samples": null,
+          "peak_samples": null,
+          "peak_absolute": 0.0,
+          "energy_centroid_samples": null,
+          "energy_percentile_samples": {},
+          "rms_dbfs": -240.0,
+          "timing_is_raw_no_alignment_or_gain_fit": true
+        },
+        "innovation": {
+          "event_frame": 4800,
+          "first_above_minus60dbfs_samples": 0,
+          "peak_samples": 0,
+          "peak_absolute": 0.125,
+          "energy_centroid_samples": 0.0,
+          "energy_percentile_samples": {
+            "10": 0,
+            "50": 0,
+            "90": 0
+          },
+          "rms_dbfs": -60.89481202687437,
+          "timing_is_raw_no_alignment_or_gain_fit": true
+        },
+        "wet": {
+          "event_frame": 4800,
+          "first_above_minus60dbfs_samples": 0,
+          "peak_samples": 0,
+          "peak_absolute": 0.125,
+          "energy_centroid_samples": 0.0,
+          "energy_percentile_samples": {
+            "10": 0,
+            "50": 0,
+            "90": 0
+          },
+          "rms_dbfs": -60.89481202687437,
+          "timing_is_raw_no_alignment_or_gain_fit": true
+        },
+        "dry": {
+          "event_frame": 4800,
+          "first_above_minus60dbfs_samples": 0,
+          "peak_samples": 0,
+          "peak_absolute": 0.125,
+          "energy_centroid_samples": 0.0,
+          "energy_percentile_samples": {
+            "10": 0,
+            "50": 0,
+            "90": 0
+          },
+          "rms_dbfs": -60.89481202687437,
+          "timing_is_raw_no_alignment_or_gain_fit": true
+        },
+        "output": {
+          "event_frame": 4800,
+          "first_above_minus60dbfs_samples": 0,
+          "peak_samples": 0,
+          "peak_absolute": 0.125,
+          "energy_centroid_samples": 0.0,
+          "energy_percentile_samples": {
+            "10": 0,
+            "50": 0,
+            "90": 0
+          },
+          "rms_dbfs": -60.89481202687437,
+          "timing_is_raw_no_alignment_or_gain_fit": true
+        }
+      }
+    }
+  ],
+  "limits": [
+    "Static functional diagnostic only; no whole-renderer, natural pitch, listening or hardware acceptance.",
+    "First raw response can be carried by unshifted innovation. It does not establish correctness of early transformed content, unknown-note acquisition, model age or physical pad-to-output latency.",
+    "The source-only ideal-grid calibration excludes resonance0 at Pitch+12/Formant-12 before candidate capture; its three-semitone source-estimator error is retained. No output-based exclusion.",
+    "Phase-table FFT length2048 is not a2048sample audio queue."
+  ]
+}

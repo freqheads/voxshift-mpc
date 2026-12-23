@@ -36,7 +36,8 @@ Signature:
 
 ```python
 render(plugin, source, rate, block, controls, *, program=0,
-       telemetry=False, control_order=None, observation_callback=None)
+       telemetry=False, control_order=None, observation_callback=None,
+       latency_policy='fixed')
 ```
 
 `source` must be nonempty finite stereo audio shaped `(frames, 2)`; it is
@@ -66,6 +67,57 @@ isolation, invoke it through the existing shared process/float32 transport in
 DSP Lab rather than building another plugin-host framework. Validate the actual
 VST3 through DSP Lab's loader or the desktop host checks; do not relabel a native
 render as a VST3 result.
+
+## Experimental streaming renderer
+
+The opt-in [renderer guide](../REALTIME_RENDERER.md) covers native/VST3 builds,
+source API, static/timing probes and lifecycle qualification. Normal builds
+retain Studio. The generated native wrapper uses the same parameter/state/host
+adapter and exposes its actual zero-sample queue through standard readback.
+Its suspended scalar observer is requested by `realtime_observation: true` in
+the existing worker JSON. This option never reads/formats observer data in the
+audio callback.
+
+`comparison/realtime_validation.py prepare` freezes generated inputs and the
+selected source before a compiled-engine run. `--latency-samples 0` is the R4
+default; `64` describes earlier candidates. Current v2 runs reject mismatched
+queue/stem readbacks or unequal pre-event prefixes. Source hashes prevent
+using a changed adapter with an old freeze. The retained R4 v1 study predates
+this correction and explicitly records its inherited 64-sample policy-label
+discrepancy. No unchanged static sound threshold was relaxed.
+
+[`comparison/realtime_vocals.py`](../../comparison/realtime_vocals.py) composes
+DSP Lab decoding, process transport, metrics, provenance and audio scratch with
+the native adapter. It owns the fixed ten-clip/nine-setting vocal cohort:
+
+```sh
+python comparison/realtime_vocals.py prepare \
+  --manifest /path/to/verified-local-clip-manifest.json \
+  --build measurements/realtime-native-001/build.json \
+  --latency-samples 0 --output measurements/realtime-vocal-freeze-001
+python comparison/realtime_vocals.py capture \
+  --freeze measurements/realtime-vocal-freeze-001/freeze.json \
+  --ready-flag /path/to/coordinator-ready.json \
+  --output measurements/realtime-vocal-run-001 --retain-audio
+```
+
+Both destinations must be new. Before capture, the coordinator's JSON must
+contain `ready: true`, matching `engine_source_sha256` and `freeze_sha256`.
+Preparation validates all ten source records, binary/source/policy identities
+and the native setter/read-all protocol. Captures retain native rates/stereo,
+100 ms silence before each complete clip, a 1 s tail, block 128, program zero,
+all eight accepted controls, meters and suspended model counters. There is no
+resampling, output normalization, fitted gain/delay or host compensation.
+`--retain-audio` keeps full raw local WAVs; otherwise the shared disposable
+workspace owns the audio lifetime. Never commit or transfer these vocals to MPC.
+
+Reports distinguish signal/host safety from pitch correctness and listening.
+`audio_summary(source, output, rate, *, latency_samples=2048)` in the older
+`pitch_guard_vocals` adapter retains its historical default; the streaming
+adapter passes its frozen 0/64-sample alignment explicitly. This alignment is
+a declared dropout-comparison policy, not a fitted latency estimate. Peaks
+above full scale remain visible. The independent natural F0 proxy is retained
+as evidence with all inconclusive windows; it does not supply a sonic verdict.
 
 ## Exported VST3 host checks
 
@@ -148,6 +200,18 @@ successful host qualification. Passing this host does not establish arbitrary
 DAW, GUI-touch, operating-system or hardware behavior.
 
 ## Frozen source preservation
+
+The opt-in pitch guard has separate [qualification instructions](../PITCH_GUARD.md).
+Its synthetic policy is frozen in
+[`pitch-correction-guard-policy.json`](../../tests/fixtures/pitch-correction-guard-policy.json),
+and its natural-vocal policy in
+[`pitch-guard-natural-policy.json`](../../tests/fixtures/pitch-guard-natural-policy.json).
+The native build/capture adapter is
+[`pitch_guard_vocals.py`](../../comparison/pitch_guard_vocals.py).
+Natural vocals stay local; the adapter verifies source hashes, preserves their
+native rates/stereo/levels, and records complete output identities. Manual-mode
+outputs must remain exact across profiles. Automatic differences require
+separate functional evidence; no waveform statistic is a listening verdict.
 
 The existing source oracle uses DSP Lab's immutable Git-source comparison API:
 
@@ -249,7 +313,7 @@ The current probe repeats two seconds rounded down to whole callbacks. It does
 not create a chronological silent tail. Batch average wall/process-CPU cost,
 worst-case callback deadlines, multi-instance scheduling and whole-app CPU are
 separate quantities. Shared units/order/statistics are documented in the
-[DSP Lab benchmark API](https://github.com/freqheads/dsp-lab/blob/182cac4bebd4c2fe28714a711bcf00e8f22f0a88/docs/api/benchmark.md).
+[DSP Lab benchmark API](https://github.com/freqheads/dsp-lab/blob/e6f2cd33f65ef3605825783325dd7b4bb6aed670/docs/api/benchmark.md).
 Historical campaign measurements belong to their own archived source versions.
 
 ## UI checks

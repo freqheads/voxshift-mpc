@@ -5,6 +5,11 @@ installed DSP Lab include directory to your compiler's include paths. The
 [build guide](../BUILD.md) configures the packaged plugins for you.
 The public API is in namespace `vox` and requires C++17.
 
+This page describes the production Studio engine. The separate opt-in
+[`RealtimeEngine` API](../REALTIME_RENDERER.md#source-api-and-observations)
+documents the zero-output-queue experiment, its different processing model and
+remaining quality/latency limits. It is not selected by a normal plugin build.
+
 ## Controls
 
 `vox::Controls` is a value snapshot. Give it finite values in these units:
@@ -42,11 +47,13 @@ offset and add Pitch a second time. See
 | API | Contract |
 | --- | --- |
 | `Engine()` | Constructs fixed storage and FFT tables. Construct outside processing. |
-| `void prepare(float sampleRate)` | Prepares coefficients/window/tracker and resets history. Supply a finite rate matching the audio; the supported core range is 8,000…192,000 Hz. |
+| `void prepare(float sampleRate)` | Prepares coefficients/window/tracker and resets history. Supply a finite rate matching the audio; the supported core range is 8,000…192,000 Hz. Opt-in pitch-guard profiles also allocate their analysis histories here, outside processing. |
 | `void reset(const Controls& controls = Controls{})` | Clears audio, phase and tracking history; starts control smoothing from the supplied snapshot. Perform at a serialized lifecycle boundary. |
 | `void tick(float left, float right, float& outLeft, float& outRight, const Controls& controls)` | Consumes one stereo frame and writes one stereo frame. Output references must refer to valid writable floats. |
-| `float trackedHz() const` | Returns the tracker's last frequency estimate in Hz; interpret only together with `voiced()`. |
-| `bool voiced() const` | Indicates whether the current tracking result is voiced. |
+| `float trackedHz() const` | Returns the original envelope tracker's last frequency estimate in Hz; interpret only together with `voiced()`. Opt-in automatic-correction diagnostics are separate. |
+| `bool voiced() const` | Indicates whether the original envelope tracker's current result is voiced. |
+| `static constexpr int pitchCorrectionProfile() noexcept` | Compile-time automatic-correction profile: default `0` legacy, `1` estimator/smoothing control, or `2` guarded candidate. |
+| `PitchCorrectionDiagnostics pitchCorrectionDiagnostics() const noexcept` | Returns an allocation-free value snapshot of analysis/trust and the last automatic frame correction. Units, sample clocks and inactive-profile behavior are specified in the [pitch-guard guide](../PITCH_GUARD.md#diagnostics). |
 | `Engine::latency` | Original `tick()` output/dry-path delay: 2,048 samples. |
 | `void immediateOutput(float& left, float& right) noexcept` | Optional current-frame output, called exactly once after each `tick()` when using this API. Advances its own DC history, not the engine clock or control smoothers. |
 | `static bool neutralTransposeTargets(const Controls&) noexcept` | True only for Transpose with exact zero Pitch and effective Formant targets, including the linked offset. |
@@ -56,9 +63,11 @@ offset and add Pitch a second time. See
 `prepare` and `reset` invalidate prior signal history. They are setup/state
 operations, not controls to call for every block. In ordinary processing, reuse
 one prepared engine and feed samples in their original chronological order.
-The engine does no file I/O and owns fixed arrays rather than a heap allocator.
-Its large object belongs in an owner allocated during setup, not as a temporary
-on a small audio-thread stack.
+The engine does no file I/O. Default profile 0 uses the existing fixed arrays;
+opt-in pitch-guard profiles additionally own shared analysis buffers allocated
+by `prepare`. Tick, reset and diagnostic readback do not allocate. Its large
+object belongs in an owner allocated during setup, not as a temporary on a
+small audio-thread stack.
 
 The production algorithm uses an FFT size of 2,048 and hop of 256 samples.
 Pitch/Formant smoothing updates at the hop cadence. Mix, gain, Drive and Bypass
@@ -108,6 +117,41 @@ C++ wrapper instances keep `FixedStudio`. Direct output has no added buffering
 delay, but switching between current and delayed audio is not transparent
 retiming. See [adapter latency policies](parameters.md#latency-policies).
 
+## Experimental automatic-correction guard
+
+`VOXSHIFT_PITCH_GUARD_PROFILE` selects a development experiment at compile time;
+the default remains `0`. Profile 1 adds a separate rolling pitch estimator and
+light logarithmic smoothing. Profile 2 adds early novelty advice, pending and
+trusted pitch decisions, confidence/innovation hysteresis and a smooth trust
+weight. They affect only Quantize/Robot automatic correction. The original
+tracker remains responsible for envelope shaping in all profiles; Transpose,
+manual Pitch/Formant/Link, Drive, Mix and the audio timeline are retained.
+Exact manual-path preservation is a qualification requirement, not a substitute
+for checking the final compiled consumer.
+
+The separate `VOXSHIFT_PITCH_GUARD_VOICE_BAND` flag defaults to `1` and enables
+80 Hz/10 kHz analysis-only rolloffs. Setting it to `0` omits those optional
+biquads while retaining mandatory anti-alias filtering when downsampling.
+Neither setting high-passes or low-passes the audible signal. Profiles 1/2
+keep analysis warm in Transpose, so their added CPU work must be measured even
+when automatic correction is inactive. Profile 0 compiles that work out.
+
+The automatic path models each pitch observation's comparison-pair midpoint,
+including known FIR age, and smooths that source clock with the logarithmic
+pitch value. A frame selects the newest pitch snapshot whose modeled evidence
+center does not postdate the STFT center, `N/2` samples before its endpoint.
+Early-advisory weight uses the actual center-time decision. This avoids a
+redundant full-window lookback but is not proof of exact acoustic alignment:
+filter phase, acquisition and confidence gating still affect control age.
+Diagnostics expose the recording, modeled-evidence and applied clocks
+separately. This does not reduce the existing 2,048-sample shifted-audio path or promise
+sub-millisecond detection or audible correction. No parameter IDs, saved-state
+schema, native latency policy or host notification API is added.
+
+See [the pitch-guard guide](../PITCH_GUARD.md) for the fixed candidate policy,
+diagnostics, source/build provenance and separate synthetic, natural-vocal and
+CPU qualification adapters.
+
 ## Minimal use
 
 ```cpp
@@ -146,7 +190,7 @@ add fast-math or change contraction flags to repair a mismatch.
 ## Threading and ownership
 
 One caller owns each engine's mutable audio state. Do not process, reset or
-prepare the same engine concurrently, or call immediate/readiness/tracking APIs
+prepare the same engine concurrently, or call immediate/readiness/tracking/guard diagnostic APIs
 from another thread without an appropriate synchronized snapshot. Neither the core
 nor the shared FFT starts audio workers. Separate instances have separate
 histories; scheduling those instances is the host's responsibility.

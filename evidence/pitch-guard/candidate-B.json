@@ -1,0 +1,369 @@
+{
+  "schema": "voxshift-actual-engine-pitch-guard-v1",
+  "policy_sha256": "17ee0b3bb2718036c6ce55f5ba78a6562c95757c32c5b5a4e08e5c5720513db0",
+  "policy_addendum_sha256": "610f83f51a9e21dca443d2feb278c561cc5ecfb12d5a208f2e80e4e6cccafa54",
+  "source_sha256": {
+    "/private/tmp/voxshift-pitch-change-guard/plugins/VoxShift/src/VoiceEngine.h": "fb7d542cfa2fe3ea9c6cf437b2a0a2a2c02079d84c32db24006c5d0aa6c1b788",
+    "/private/tmp/voxshift-pitch-change-guard/plugins/VoxShift/src/PitchCorrectionGuard.h": "fa7f008c4d0f00f37c3ef11f4b68c08ea2259137adbd235a858e8eefa6699289",
+    "/private/tmp/voxshift-pitch-change-guard/tests/pitch_correction_guard_probe.cpp": "1569a7e8cfc75e2abd70077e05bc8d6a52f8371304f157254e58932836f3e4e5",
+    "/private/tmp/voxshift-pitch-change-guard/tests/fixtures/pitch-correction-guard-policy.json": "17ee0b3bb2718036c6ce55f5ba78a6562c95757c32c5b5a4e08e5c5720513db0",
+    "/private/tmp/voxshift-pitch-change-guard/tests/fixtures/pitch-correction-guard-policy-addendum-v1.json": "610f83f51a9e21dca443d2feb278c561cc5ecfb12d5a208f2e80e4e6cccafa54",
+    "/private/tmp/voxshift-pitch-change-guard/tests/test_pitch_correction_guard.py": "367c4b27d42bd6da6bd5df5c1fa30029a9a11f60f25970615f81b6cbef63c8ab"
+  },
+  "dsp_lab": {
+    "package": "freqheads-dsp-lab",
+    "version": "1.2.0.dev7",
+    "source_commit": "0d6f1a4b22d7a400d6f941e4dbbed0f0dee45057"
+  },
+  "builds": [
+    {
+      "profile": 2,
+      "argv": [
+        "c++",
+        "-std=c++17",
+        "-O2",
+        "-fvisibility=hidden",
+        "-fvisibility-inlines-hidden",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-isystem",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+        "-DVOXSHIFT_PITCH_GUARD_PROFILE=2",
+        "-I/private/tmp/voxshift-pitch-change-guard/plugins/VoxShift/src",
+        "-I/private/tmp/voxshift-pitch-guard-env/lib/python3.13/site-packages/dsp_lab/include",
+        "/private/tmp/voxshift-pitch-change-guard/tests/pitch_correction_guard_probe.cpp",
+        "-o",
+        "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-fuw4bm1w/probe-2-0"
+      ],
+      "binary_sha256": "e97b5cb55fbac8e1ff28c173b3a53f7bfcf81f35eb61e471daafe00753dc0f08",
+      "stderr": ""
+    }
+  ],
+  "captures": [
+    {
+      "case": [
+        "step",
+        "step-robot",
+        2,
+        48000,
+        128,
+        false,
+        false,
+        null
+      ],
+      "input_sha256": "027c71a417527eb2dfa78b9eadf7cb062707609844ac8051d468d588d81abe4b",
+      "output_sha256": "ba50bf31d520d22a0a2d7cc28803a617775bb6ba5adb31c99d0ab49d11057df2",
+      "trace_sha256": "02ee4b9f4eaa3d0f9ac84930a46fbafc03ddba56dbb46fa3294e554fee3c801a",
+      "retained_control_trace": "/private/tmp/voxshift-pitch-change-guard/measurements/pitch-correction-guard/1798001726335206000/trace-0.f64",
+      "trace_fields": [
+        "frame",
+        "inputSamples",
+        "analysisSamples",
+        "estimateUpdates",
+        "noveltyEvents",
+        "innovationEvents",
+        "acceptedPitches",
+        "frameDecisionSample",
+        "observedHz",
+        "confidence",
+        "trustedHz",
+        "pendingHz",
+        "noveltyRatio",
+        "guardWeight",
+        "appliedHz",
+        "appliedMidi",
+        "targetMidi",
+        "appliedWeight",
+        "targetCorrectionSt",
+        "appliedCorrectionSt",
+        "trackerReady",
+        "trackerVoiced",
+        "trusted",
+        "unstable",
+        "frameTrusted",
+        "correctionAvailable",
+        "analysisStride",
+        "analysisRate",
+        "estimateCadence",
+        "windowSamples",
+        "analysisFilterDelaySamples",
+        "frameLookbackSamples"
+      ],
+      "trace_shape": [
+        2809,
+        32
+      ],
+      "contains_audio": false,
+      "metadata": {
+        "profile": 2,
+        "frames": 81600,
+        "rate": 48000,
+        "latency_samples": 2048,
+        "neutral_targets": 0,
+        "neutral_settled": 0,
+        "accepted_gain_override": 0,
+        "accepted_linear_gain": 1,
+        "processing_allocations": 0,
+        "processing_deallocations": 0
+      }
+    },
+    {
+      "case": [
+        "glide",
+        "glide-robot",
+        2,
+        48000,
+        128,
+        false,
+        false,
+        null
+      ],
+      "input_sha256": "9bdbf9ac2962b39922b7e6451f12902b7a86e84c091117f803ac90dcd493d347",
+      "output_sha256": "711e73c1d6f099b02a293d7f681daa53db5ec617b8a93b4fc08ac61b4b35dc32",
+      "trace_sha256": "1411701fb84f4013b6d8ff695e505c123bdec9efcc555846c7ca341575e52382",
+      "retained_control_trace": "/private/tmp/voxshift-pitch-change-guard/measurements/pitch-correction-guard/1798001726335206000/trace-1.f64",
+      "trace_fields": [
+        "frame",
+        "inputSamples",
+        "analysisSamples",
+        "estimateUpdates",
+        "noveltyEvents",
+        "innovationEvents",
+        "acceptedPitches",
+        "frameDecisionSample",
+        "observedHz",
+        "confidence",
+        "trustedHz",
+        "pendingHz",
+        "noveltyRatio",
+        "guardWeight",
+        "appliedHz",
+        "appliedMidi",
+        "targetMidi",
+        "appliedWeight",
+        "targetCorrectionSt",
+        "appliedCorrectionSt",
+        "trackerReady",
+        "trackerVoiced",
+        "trusted",
+        "unstable",
+        "frameTrusted",
+        "correctionAvailable",
+        "analysisStride",
+        "analysisRate",
+        "estimateCadence",
+        "windowSamples",
+        "analysisFilterDelaySamples",
+        "frameLookbackSamples"
+      ],
+      "trace_shape": [
+        3152,
+        32
+      ],
+      "contains_audio": false,
+      "metadata": {
+        "profile": 2,
+        "frames": 91200,
+        "rate": 48000,
+        "latency_samples": 2048,
+        "neutral_targets": 0,
+        "neutral_settled": 0,
+        "accepted_gain_override": 0,
+        "accepted_linear_gain": 1,
+        "processing_allocations": 0,
+        "processing_deallocations": 0
+      }
+    },
+    {
+      "case": [
+        "short",
+        "short-robot",
+        2,
+        48000,
+        128,
+        false,
+        false,
+        null
+      ],
+      "input_sha256": "6575ceac02202cfa9c83b9a9459d58631cb2035c932eb0cb69ac40ffc3d142a5",
+      "output_sha256": "ae18932ecddb85c6eaedff63a03abe3f8c5f42015ba8489ffd811b3450470d31",
+      "trace_sha256": "26c51eb85940ed5047c5ba64ddd266123137e75f77bcd3e98a267648051dfce3",
+      "retained_control_trace": "/private/tmp/voxshift-pitch-change-guard/measurements/pitch-correction-guard/1798001726335206000/trace-2.f64",
+      "trace_fields": [
+        "frame",
+        "inputSamples",
+        "analysisSamples",
+        "estimateUpdates",
+        "noveltyEvents",
+        "innovationEvents",
+        "acceptedPitches",
+        "frameDecisionSample",
+        "observedHz",
+        "confidence",
+        "trustedHz",
+        "pendingHz",
+        "noveltyRatio",
+        "guardWeight",
+        "appliedHz",
+        "appliedMidi",
+        "targetMidi",
+        "appliedWeight",
+        "targetCorrectionSt",
+        "appliedCorrectionSt",
+        "trackerReady",
+        "trackerVoiced",
+        "trusted",
+        "unstable",
+        "frameTrusted",
+        "correctionAvailable",
+        "analysisStride",
+        "analysisRate",
+        "estimateCadence",
+        "windowSamples",
+        "analysisFilterDelaySamples",
+        "frameLookbackSamples"
+      ],
+      "trace_shape": [
+        2810,
+        32
+      ],
+      "contains_audio": false,
+      "metadata": {
+        "profile": 2,
+        "frames": 81600,
+        "rate": 48000,
+        "latency_samples": 2048,
+        "neutral_targets": 0,
+        "neutral_settled": 0,
+        "accepted_gain_override": 0,
+        "accepted_linear_gain": 1,
+        "processing_allocations": 0,
+        "processing_deallocations": 0
+      }
+    },
+    {
+      "case": [
+        "steady",
+        "steady-robot",
+        2,
+        48000,
+        128,
+        false,
+        false,
+        null
+      ],
+      "input_sha256": "f4ab59de012d49b37e243aaf577ffe5ab24a41a3b27478fdeb8179ee3d6e0170",
+      "output_sha256": "ea66fb86e02739a9a6a83253bae5e1a668ec36841a1a9ab2c2b7c5c40f0ce49e",
+      "trace_sha256": "fc008370a5c84460244651970f93298f19136b1a56f1cdb7937f2ec34f23e67d",
+      "retained_control_trace": "/private/tmp/voxshift-pitch-change-guard/measurements/pitch-correction-guard/1798001726335206000/trace-3.f64",
+      "trace_fields": [
+        "frame",
+        "inputSamples",
+        "analysisSamples",
+        "estimateUpdates",
+        "noveltyEvents",
+        "innovationEvents",
+        "acceptedPitches",
+        "frameDecisionSample",
+        "observedHz",
+        "confidence",
+        "trustedHz",
+        "pendingHz",
+        "noveltyRatio",
+        "guardWeight",
+        "appliedHz",
+        "appliedMidi",
+        "targetMidi",
+        "appliedWeight",
+        "targetCorrectionSt",
+        "appliedCorrectionSt",
+        "trackerReady",
+        "trackerVoiced",
+        "trusted",
+        "unstable",
+        "frameTrusted",
+        "correctionAvailable",
+        "analysisStride",
+        "analysisRate",
+        "estimateCadence",
+        "windowSamples",
+        "analysisFilterDelaySamples",
+        "frameLookbackSamples"
+      ],
+      "trace_shape": [
+        2809,
+        32
+      ],
+      "contains_audio": false,
+      "metadata": {
+        "profile": 2,
+        "frames": 81600,
+        "rate": 48000,
+        "latency_samples": 2048,
+        "neutral_targets": 0,
+        "neutral_settled": 0,
+        "accepted_gain_override": 0,
+        "accepted_linear_gain": 1,
+        "processing_allocations": 0,
+        "processing_deallocations": 0
+      }
+    }
+  ],
+  "checks": [
+    {
+      "name": "live-step",
+      "cue_samples": 157,
+      "trusted_new_note_samples": 900
+    },
+    {
+      "name": "moderate-glide",
+      "trusted_coverage": 0.971875,
+      "p95_error_cents": 28.233533825803335
+    },
+    {
+      "name": "short-excursion",
+      "observed_excursion_samples": 448,
+      "wrong_trusted_samples": 144,
+      "qualification": "observed_proposal"
+    },
+    {
+      "name": "stationary",
+      "trusted_fraction": 1.0,
+      "maximum_error_cents": 0.12535392853227467,
+      "applied_correction_range_cents": 0.084686279296875
+    }
+  ],
+  "test_methods": [
+    {
+      "name": "test_01_live_step_cue_precedes_trusted_new_note",
+      "status": "passed",
+      "skip_reason": []
+    },
+    {
+      "name": "test_02_moderate_glide_remains_available",
+      "status": "passed",
+      "skip_reason": []
+    },
+    {
+      "name": "test_03_short_bad_period_is_observed_and_rejected",
+      "status": "failed",
+      "skip_reason": []
+    },
+    {
+      "name": "test_04_stationary_correction_does_not_chatter",
+      "status": "passed",
+      "skip_reason": []
+    }
+  ],
+  "failures": [
+    {
+      "test": "test_03_short_bad_period_is_observed_and_rejected",
+      "errors": [
+        "Traceback (most recent call last):\n  File \"/private/tmp/voxshift-pitch-change-guard/tests/test_pitch_correction_guard.py\", line 228, in test_03_short_bad_period_is_observed_and_rejected\n    self.assertEqual(bad,0,'Short period excursion became trusted')\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 144 != 0 : Short period excursion became trusted\n"
+      ]
+    }
+  ],
+  "scope": "ActualEngine; native/VST3/ARM/natural-vocal validation is a separate root-owned cohort.",
+  "status": "failed",
+  "sources_unchanged": true
+}

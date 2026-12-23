@@ -1,0 +1,262 @@
+{
+  "schema": "voxshift-realtime-rejected-candidate-v1",
+  "candidate": "R1",
+  "qualified": false,
+  "scope": "Compiled-engine static harmonic/sine checks; no latency, natural-vocal or listening acceptance.",
+  "original_report_sha256": "93c9bdd0d29877e6d3997d52a6d1797036880b4fa3ec96fd1c874df59bf264c4",
+  "original_local_report": "/private/tmp/voxshift-realtime-initial48-R1/summary.json",
+  "freeze_sha256": "76b7967059a0e496dee9bc96f0de01be41cdff95420462708cc428188f4b8317",
+  "build": {
+    "command": [
+      "c++",
+      "-std=c++17",
+      "-O2",
+      "-fvisibility=hidden",
+      "-fvisibility-inlines-hidden",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-isystem",
+      "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+      "-I/private/tmp/voxshift-pitch-change-guard/plugins/VoxShift/src",
+      "-I/private/tmp/dsp-lab-low-latency-primitives/src/dsp_lab/include",
+      "/private/tmp/voxshift-pitch-change-guard/tests/realtime_voice_probe.cpp",
+      "-o",
+      "/private/tmp/voxshift-realtime-initial48-R1/realtime_voice_probe"
+    ],
+    "compiler_version": "Apple clang version 21.0.0 (clang-2100.3.34.2)\nTarget: arm64-apple-darwin25.6.0\nThread model: posix\nInstalledDir: /Library/Developer/CommandLineTools/usr/bin\n",
+    "binary_sha256": "2ce0d6e38cb78261c52678e9bf647020fca82d6d04545198e47f2258edb4746c",
+    "probe_sha256": "c44995cae9e45226efba1aa4ce45099b255eed2d21d6ac0c93b10c7a4f4e0968",
+    "dsp_lab": {
+      "package": "freqheads-dsp-lab",
+      "version": "1.2.0.dev8",
+      "editable_install": true
+    },
+    "dsp_lab_direct_url": {
+      "dir_info": {
+        "editable": true
+      },
+      "url": "file:///private/tmp/dsp-lab-low-latency-primitives"
+    },
+    "installed_include": "/private/tmp/dsp-lab-low-latency-primitives/src/dsp_lab/include",
+    "development_runtime_explicit": true,
+    "source_sha256": {
+      "plugins/VoxShift/src/LowLatencyVoiceEngine.h": "edbe2cd29efc067cea7643c3af183e5e2a0badda6eed53b7ceb9d3fbd07d0ee4",
+      "plugins/VoxShift/src/PitchCorrectionGuard.h": "d5cf0c7c272bc4a8669cd634a5b02131d2daa555ad011c0126994732b667fcb1",
+      "plugins/VoxShift/src/VoiceEngine.h": "fb7d542cfa2fe3ea9c6cf437b2a0a2a2c02079d84c32db24006c5d0aa6c1b788"
+    },
+    "shared_header_sha256": {
+      "dsp_lab/benchmark.hpp": "9f558d88c2a3e1f22c59384fc3153ebf6aa7445162032bb25e2660f574441a4b",
+      "dsp_lab/rt_resource.hpp": "0984265b44f13cb159108de3265187c963b202e6daa19ea5d48ecd7500b35663",
+      "dsp_lab/runtime.hpp": "7b56b4e3b5d327ada182240f931f60cf5cf44b00a57b11927a067621409c54fb",
+      "dsp_lab/runtime_blocks.hpp": "f66b5151a8d81854f0f4dca42549d4ef22c7d60ce61e8a4c6d1bfdeb3054f274",
+      "dsp_lab/runtime_cmsis_fir.hpp": "2a820c5ec25655f8102e450615d0784613e13bf6a8616758f2b652151221c963",
+      "dsp_lab/runtime_delay.hpp": "9b47dd4c97ddd1450793c0f3ee9efd68cc42d7ceb38e9699efec9f474010f12a",
+      "dsp_lab/runtime_dynamics.hpp": "4a6236ea2270d8d3efb7a0e2ca9a3331b9d6ebc6808f059201d87b0d88783726",
+      "dsp_lab/runtime_fft.hpp": "d5057c6d565673268d227895c7befe7b6dc361fcc87cab156c0ba432b86e81b3",
+      "dsp_lab/runtime_filters.hpp": "8b2236875fa898af216e7ef222681804b16ab59a05d8b53aeb1ccb223df8dc26",
+      "dsp_lab/runtime_fir.hpp": "14821c2e84503493efc91d9a1ab69892a466248d8299017ac0848a0ca549f0dc",
+      "dsp_lab/runtime_float_quantize.hpp": "464b7bde65f2145dc54cf0c5f2a5e3f4a8b6d614ea79f7bd7a6a136fa0d7119a",
+      "dsp_lab/runtime_fused_tdf2.hpp": "2f0e32e9470c75217ecbc3e51c07824e701b4ddf1f89550fc1502516179d069f",
+      "dsp_lab/runtime_idle.hpp": "b7e38495dfb44093fe918714c305e856c16d9487237f4bd987ff3c79baac43c1",
+      "dsp_lab/runtime_limiter.hpp": "3933995d31e9b3f1060db6bc4a16b49eb1e33f7223dad1a05dd4304784f2f9ae",
+      "dsp_lab/runtime_lpc.hpp": "5c625bc694208d2c30b31f91f57e7b22209a95c44db8a407c340f58301e3fc84",
+      "dsp_lab/runtime_pair.hpp": "99797ef7ef311d19a2d92bdc593a3e729c95941444708c64ef1ae507af343394",
+      "dsp_lab/runtime_pitch.hpp": "72b183a7a0b7377f57e9019f4d3ddbbe74d0164d951865ad5efc66e29bd19b0b",
+      "dsp_lab/runtime_profile.hpp": "98930cba8b6442f8414cd3d3466c42e280b0ba014966de4dddaef2856ec5f658",
+      "dsp_lab/runtime_reflected_mapped.hpp": "75ba25cbdb2ec10a8939faf844093a66666baaa330171ceabaac8acf4ec0103c",
+      "dsp_lab/runtime_smoothing.hpp": "604a824ec3980adf16dd5854e87f898e5eea53d26c53f58ade0cafb61301ad13",
+      "dsp_lab/runtime_tiny_state.hpp": "6679c7d17e44328104691cfbe6e850aa55148ad4eb8573fc4a84e0b26043bbee",
+      "dsp_lab/runtime_vital.hpp": "343367d0afdc595ff68933e0d74556573bbeb655d11b56211d513fdb1aa9e81d",
+      "dsp_lab/ui_plotter.hpp": "0f5d91aef37d0de8fdb4b956005f23647d61925b1553520ebfe5408d94f41ddf",
+      "dsp_lab/ui_scalar_widgets.hpp": "ba9d4e97e658241d7fe669980f9e05c418f1203bad40dbe15ba9c49e1a1cf1c2",
+      "dsp_lab/ui_spectrum.hpp": "bfc8a40f0672716e2b27c1b7914f7e9f96f11b352d934ecd91ebafbaaa6f2aa4",
+      "dsp_lab/words.hpp": "ae1f633a277602cb2291b300171c0b476c5efa4f9b4a0ccf5cea8fb3b8663433"
+    },
+    "git_head": "778e695135eb3e8096d4f96e14a389dd1db456cd",
+    "git_status": " M docs/API.md\n M docs/DEVELOPMENT.md\n M docs/DSP_LAB.md\n M docs/README.md\n M docs/RUNTIME_DSP.md\n M docs/api/engine.md\n M docs/api/validation.md\n M plugins/VoxShift/src/VoiceEngine.h\n M requirements-build.txt\n M requirements-dsp-lab.txt\n?? comparison/pitch_guard_cpu.py\n?? comparison/pitch_guard_vocals.py\n?? comparison/realtime_native.py\n?? comparison/realtime_validation.py\n?? docs/PITCH_GUARD.md\n?? evidence/pitch-guard/\n?? plugins/VoxShift/src/LowLatencyVoiceEngine.h\n?? plugins/VoxShift/src/PitchCorrectionGuard.h\n?? tests/fixtures/pitch-correction-guard-policy-addendum-v1.json\n?? tests/fixtures/pitch-correction-guard-policy.json\n?? tests/fixtures/pitch-guard-natural-policy.json\n?? tests/pitch_correction_guard_probe.cpp\n?? tests/realtime_voice_probe.cpp\n?? tests/test_pitch_correction_guard.py\n?? tests/test_pitch_guard_cpu.py\n?? tests/test_pitch_guard_vocals.py\n"
+  },
+  "cases": [
+    {
+      "pitch_st": -12,
+      "formant_st": -12,
+      "static_functional_pass": true,
+      "harmonic_pitch_error_cents": -0.018206102652039532,
+      "sine_pitch_error_cents": 0.18923656531546398,
+      "formant_errors_st": [
+        0.034489233868717106,
+        0.11686556407434408,
+        -0.2721068265266775
+      ],
+      "detected_formant_centers_hz": [
+        400.79766478781045,
+        805.4186040990996,
+        1575.0485900244514
+      ],
+      "original_odd_grid_db_relative_wet_rms": -6.338561051439041,
+      "capture_sha256": {
+        "harmonic110": "fbe8656854a93d020c02ff8bba4983919003b2ac5089ee6f09495b29730dcfea",
+        "sine110": "830dcc8f4c2130ae0d41a3ef108f1a35c8737ebef3fbae5ea5d2bb9abe9b840f"
+      }
+    },
+    {
+      "pitch_st": -12,
+      "formant_st": 0,
+      "static_functional_pass": false,
+      "harmonic_pitch_error_cents": -0.014404184929964476,
+      "sine_pitch_error_cents": 0.14110015497622228,
+      "formant_errors_st": [
+        -12.457411114565467,
+        -11.26763630376529,
+        -12.863917081674508
+      ],
+      "detected_formant_centers_hz": [
+        389.5699525982865,
+        834.5684071846455,
+        1522.116532367106
+      ],
+      "original_odd_grid_db_relative_wet_rms": -6.184728991890131,
+      "capture_sha256": {
+        "harmonic110": "a0b4aebbaca2ebf97ec6b09a1c993b604600d0a7e57a59169e38700f0d3e04b7",
+        "sine110": "4ecda0ea468c48507a2629d5939910ea11a8a7a2287e27e67e5cc2aab429063e"
+      }
+    },
+    {
+      "pitch_st": -12,
+      "formant_st": 12,
+      "static_functional_pass": false,
+      "harmonic_pitch_error_cents": -0.020217667967410896,
+      "sine_pitch_error_cents": -0.2639188414583272,
+      "formant_errors_st": [
+        -24.592623313556853,
+        -23.329171602126376,
+        -21.622641541141952
+      ],
+      "detected_formant_centers_hz": [
+        386.53919856431753,
+        831.6072677191872,
+        1835.515261699825
+      ],
+      "original_odd_grid_db_relative_wet_rms": -6.218436914718762,
+      "capture_sha256": {
+        "harmonic110": "ece9c762abc87f8e8a080c809d44d768ea6306d53a0f0304584310f8a7feacdf",
+        "sine110": "a0563ba3d137b55685a6ef4cfdb86ba81992fa6b625eb278d7b06766db91557d"
+      }
+    },
+    {
+      "pitch_st": 0,
+      "formant_st": -12,
+      "static_functional_pass": false,
+      "harmonic_pitch_error_cents": 0.021615587709042205,
+      "sine_pitch_error_cents": 0.0015894895741934195,
+      "formant_errors_st": [
+        9.223147115010182,
+        12.572532663433915,
+        11.025152534430665
+      ],
+      "detected_formant_centers_hz": [
+        681.4442311794833,
+        1653.7979201707642,
+        3024.789227269035
+      ],
+      "original_odd_grid_db_relative_wet_rms": -2.8530891029681498,
+      "capture_sha256": {
+        "harmonic110": "b29bb4317553fb513382be931d02c3446fc594d2ca526ab63048e0d96df1dbc4",
+        "sine110": "22aac91215673bb7535ba9e48a5d7657f2966b86794c8b2bd1ebeb8699cfe832"
+      }
+    },
+    {
+      "pitch_st": 0,
+      "formant_st": 0,
+      "static_functional_pass": true,
+      "harmonic_pitch_error_cents": 0.015634681565209727,
+      "sine_pitch_error_cents": 0.002745973954839137,
+      "formant_errors_st": [
+        0.03206627084517021,
+        -0.00354996010785403,
+        -0.0033826728750260843
+      ],
+      "detected_formant_centers_hz": [
+        801.4831494843629,
+        1599.671947656681,
+        3199.3748103692
+      ],
+      "original_odd_grid_db_relative_wet_rms": -3.010610636447952,
+      "capture_sha256": {
+        "harmonic110": "cdd098d4b108345463d23ab66042426b4b03bf6389660ba5d3c092a9b2580afe",
+        "sine110": "b90f4e9b631feb3c27d4a559f477cfac4cc407fe5b844713b15e66627991ef70"
+      }
+    },
+    {
+      "pitch_st": 0,
+      "formant_st": 12,
+      "static_functional_pass": false,
+      "harmonic_pitch_error_cents": 0.033169661604783754,
+      "sine_pitch_error_cents": -0.011256048476684455,
+      "formant_errors_st": [
+        -12.383170072145052,
+        -11.19787146703835,
+        -13.06425960282423
+      ],
+      "detected_formant_centers_hz": [
+        782.4882891835772,
+        1675.8766310102208,
+        3009.20752856128
+      ],
+      "original_odd_grid_db_relative_wet_rms": -3.0271461968814433,
+      "capture_sha256": {
+        "harmonic110": "5dcde09297dfe091a2738b39e412431d64769586ad616504dd6368fcbf6415d7",
+        "sine110": "442731047e1dcdf4be8d85d60f26fb6e059e9f1ad0a8357fcfcbb739a12edac0"
+      }
+    },
+    {
+      "pitch_st": 12,
+      "formant_st": -12,
+      "static_functional_pass": false,
+      "harmonic_pitch_error_cents": -1199.9105715419764,
+      "sine_pitch_error_cents": 0.9345594205255519,
+      "formant_errors_st": [
+        23.534133209462397,
+        24.53538499497575,
+        22.71035570425083
+      ],
+      "detected_formant_centers_hz": [
+        1557.5189027676477,
+        3300.5062301642997,
+        5940.570750721528
+      ],
+      "original_odd_grid_db_relative_wet_rms": -8.151100153447421,
+      "capture_sha256": {
+        "harmonic110": "71a7167fe42325d11fa7e4b98f388a71f17d3eebcace61aa232b26af31ded578",
+        "sine110": "7671dc1cb16f733eb754c92df3bdd5cf567ed2b34ae6dd5c446fd3de3950a097"
+      }
+    },
+    {
+      "pitch_st": 12,
+      "formant_st": 0,
+      "static_functional_pass": false,
+      "harmonic_pitch_error_cents": null,
+      "sine_pitch_error_cents": 0.18669687691035566,
+      "formant_errors_st": [],
+      "detected_formant_centers_hz": [],
+      "original_odd_grid_db_relative_wet_rms": -8.979200844038468,
+      "capture_sha256": {
+        "harmonic110": "29c80a8fa3610ad856a20609c9aaa2cf7c97d03ff4cdd86a8dc7dd57dd5bc288",
+        "sine110": "64d2ec8450efdedc637234a8abe541c5e83795d68a9b57ce2bfc74e37cb4cf5c"
+      }
+    },
+    {
+      "pitch_st": 12,
+      "formant_st": 12,
+      "static_functional_pass": false,
+      "harmonic_pitch_error_cents": null,
+      "sine_pitch_error_cents": 0.15942260868430813,
+      "formant_errors_st": [],
+      "detected_formant_centers_hz": [],
+      "original_odd_grid_db_relative_wet_rms": -9.13627514528309,
+      "capture_sha256": {
+        "harmonic110": "e010c5a3961cc52f9363923f13eb4f2c7893eb57f7d30ac12f643a5256cdfade",
+        "sine110": "fe63092781afcb6c8b5c2e0be742c9d867f9e63ad4216692caedd686d160fc21"
+      }
+    }
+  ]
+}

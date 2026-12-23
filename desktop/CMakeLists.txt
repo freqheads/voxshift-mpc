@@ -1,6 +1,21 @@
 cmake_minimum_required(VERSION 3.22)
 project(VoxShiftDesktop VERSION 0.2.0 LANGUAGES C CXX)
 
+set(VOXSHIFT_PROCESSOR_SOURCE "" CACHE FILEPATH
+    "Optional experimental VoxShift processor .cpp; empty selects the canonical Studio processor")
+if(NOT "${VOXSHIFT_PROCESSOR_SOURCE}" STREQUAL "")
+    get_filename_component(_voxshift_processor_source "${VOXSHIFT_PROCESSOR_SOURCE}" ABSOLUTE
+        BASE_DIR "${CMAKE_CURRENT_SOURCE_DIR}")
+    if(NOT EXISTS "${_voxshift_processor_source}" OR IS_DIRECTORY "${_voxshift_processor_source}")
+        message(FATAL_ERROR "VOXSHIFT_PROCESSOR_SOURCE must name an existing processor source file")
+    endif()
+    set(_voxshift_default_processor 0)
+    message(STATUS "VoxShift experimental processor: ${_voxshift_processor_source}")
+else()
+    set(_voxshift_default_processor 1)
+    message(STATUS "VoxShift canonical Studio processor")
+endif()
+
 set(JUCE_DIR "" CACHE PATH "JUCE 8.0.12 source checkout")
 if(NOT EXISTS "${JUCE_DIR}/CMakeLists.txt")
     message(FATAL_ERROR "Set JUCE_DIR to a JUCE 8.0.12 source checkout")
@@ -48,6 +63,10 @@ if(CMAKE_CXX_COMPILER_ID MATCHES "Clang|GNU")
 endif()
 target_compile_definitions(VoxShift PUBLIC
     JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0 JUCE_VST3_CAN_REPLACE_VST2=0)
+target_compile_definitions(VoxShift PRIVATE VOXSHIFT_DEFAULT_PROCESSOR=${_voxshift_default_processor})
+if(NOT "${VOXSHIFT_PROCESSOR_SOURCE}" STREQUAL "")
+    target_compile_definitions(VoxShift PRIVATE VOXSHIFT_PROCESSOR_SOURCE="${_voxshift_processor_source}")
+endif()
 target_link_libraries(VoxShift PRIVATE DSPLab::runtime juce::juce_audio_utils
     PUBLIC juce::juce_recommended_config_flags juce::juce_recommended_warning_flags)
 if(APPLE)
@@ -67,7 +86,11 @@ if(BUILD_TESTING)
         target_compile_options(VoxShiftAdapterTests PRIVATE -O2 -fno-fast-math)
     endif()
     target_compile_definitions(VoxShiftAdapterTests PRIVATE
-        JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0 JUCE_VST3_CAN_REPLACE_VST2=0 JUCE_GLOBAL_MODULE_SETTINGS_INCLUDED=1)
+        JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0 JUCE_VST3_CAN_REPLACE_VST2=0 JUCE_GLOBAL_MODULE_SETTINGS_INCLUDED=1
+        VOXSHIFT_DEFAULT_PROCESSOR=${_voxshift_default_processor})
+    if(NOT "${VOXSHIFT_PROCESSOR_SOURCE}" STREQUAL "")
+        target_compile_definitions(VoxShiftAdapterTests PRIVATE VOXSHIFT_PROCESSOR_SOURCE="${_voxshift_processor_source}")
+    endif()
     target_link_libraries(VoxShiftAdapterTests PRIVATE VoxShift DSPLab::runtime)
     add_test(NAME VoxShiftAdapter COMMAND VoxShiftAdapterTests)
 endif()

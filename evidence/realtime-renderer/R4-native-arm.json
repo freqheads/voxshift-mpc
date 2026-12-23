@@ -1,0 +1,923 @@
+{
+  "schema": "voxshift-R4-native-arm-compact-evidence-v1",
+  "original_native_report": {
+    "report_basename": "report.json",
+    "report_sha256": "dcd9a1fe4b3246caffbc0009f4394122eeffe39cb003a8c561b039811dda4eb4"
+  },
+  "status": "passed",
+  "dsp_lab": {
+    "package": "freqheads-dsp-lab",
+    "version": "1.2.0.dev8",
+    "source_commit": "e6f2cd33f65ef3605825783325dd7b4bb6aed670"
+  },
+  "worker_sha256": "71518d0c249c40c6d6f6562ba14f56375d15f7ab4ef6677c3373ac54e91b5008",
+  "driver_sha256": "9da7fd97397fec16f312952971322f70454ebd52463fb3fc8f8c8d7cb73d488d",
+  "candidate_host_sha256": "4e0a548f53e915e6e493903188b90a7e2367bd12733935c1fa3e068710ed8691",
+  "fixture_adapter_sha256": "2d27ff13c60d0063c93e20d3e5fba4f6f9d0e4d093f638ce482058a840ec3f15",
+  "policy": {
+    "rate": 48000,
+    "block": 128,
+    "zero_tail_frames": 1024,
+    "declared_removed_delay_samples": 64,
+    "comparison": "Exact float32 bytes R4[:-64] == R3[64:] over entire overlap, including startup and available zero tail; no fitted gain/delay/polarity.",
+    "control_order": [
+      "Link=0",
+      "Output",
+      "Pitch",
+      "Formant",
+      "Mode",
+      "Drive",
+      "Mix",
+      "Bypass",
+      "Link=requested",
+      "read_all"
+    ],
+    "expected_parameter_ids": [
+      "output",
+      "pitch",
+      "formant",
+      "link",
+      "mode",
+      "drive",
+      "mix",
+      "bypass",
+      "meter_left",
+      "meter_right",
+      "preset",
+      "clip_left",
+      "clip_right"
+    ],
+    "extra_mode_frequency_error_cents_max": 25.0,
+    "scope": "Actual native synthetic signals and ABI only; no CPU timing, natural material, device execution or broad quality claim."
+  },
+  "failures": [],
+  "fixture": {
+    "source_frames": 72000,
+    "tail_frames": 1024,
+    "source_sha256_float32": "43b5874d05c27dc3edc1397cacdcf8db29bbda4176855fa8211174404cb6c576",
+    "full_input_sha256_float32": "715cd9b582e0fc28bcd6ef0797daf33327933f04cfb8da10ebfa9afb82b8c08e",
+    "frozen_fixture_manifest_sha256": "e1b972963ff8117245be7f1185f25d0f2d9d56d8d8d61bf0bda29e726cd730d6"
+  },
+  "idle_inventory": {
+    "all_13_parameter_descriptions_equal": true,
+    "all_13_plain_readbacks_equal": true,
+    "all_13_normalized_readbacks_equal": true,
+    "ids": [
+      "output",
+      "pitch",
+      "formant",
+      "link",
+      "mode",
+      "drive",
+      "mix",
+      "bypass",
+      "meter_left",
+      "meter_right",
+      "preset",
+      "clip_left",
+      "clip_right"
+    ]
+  },
+  "source_and_binaries_unchanged": true,
+  "builds": {
+    "R3": {
+      "library_sha256": "0c65a9a2108035ceb62d48ed595c193a5d0c83927c39656904d2631d08df0f3d",
+      "source_sha256": {
+        "LowLatencyVoiceEngine.h": "4a0419a4bdada99e5f346bf4d7bcb31220b59889915a7d6b0d9fe751855dbdb8",
+        "PitchCorrectionGuard.h": "d5cf0c7c272bc4a8669cd634a5b02131d2daa555ad011c0126994732b667fcb1",
+        "VoiceEngine.h": "fb7d542cfa2fe3ea9c6cf437b2a0a2a2c02079d84c32db24006c5d0aa6c1b788",
+        "VoxShift.cpp": "d64a7253e509657b09ef5be1b2a570f25c0f3d995dda1ff8d1ed1dd55b83e92c"
+      },
+      "definitions": [
+        "VOXSHIFT_PITCH_GUARD_PROFILE=0",
+        "VOXSHIFT_PITCH_GUARD_VOICE_BAND=1"
+      ],
+      "adapter_sha256": "676b748d3d10f345cfade7b0032bcffc03728074a26f2b716a172af1d038b748",
+      "git_head": "778e695135eb3e8096d4f96e14a389dd1db456cd"
+    },
+    "R4": {
+      "library_sha256": "602801daa9bb3e9d9e89466dfb94920eb90ffdaffba4c64d66a246f6129759f4",
+      "source_sha256": {
+        "LowLatencyVoiceEngine.h": "ceee89374854d04f647dc7ff917a66e8ea7bb5af41a68557aadcc21a3180233e",
+        "PitchCorrectionGuard.h": "d5cf0c7c272bc4a8669cd634a5b02131d2daa555ad011c0126994732b667fcb1",
+        "VoiceEngine.h": "fb7d542cfa2fe3ea9c6cf437b2a0a2a2c02079d84c32db24006c5d0aa6c1b788",
+        "VoxShift.cpp": "401f06bc985b1bf0d68034454e0fa8adbe5daa1fbc0d29837f11b087da341fc3"
+      },
+      "definitions": [
+        "VOXSHIFT_PITCH_GUARD_PROFILE=0",
+        "VOXSHIFT_PITCH_GUARD_VOICE_BAND=1"
+      ],
+      "adapter_sha256": "71011b98f769da88deb55a4ab443cf04a7cce2615b6e0a9bfa6422f421086d02",
+      "git_head": "778e695135eb3e8096d4f96e14a389dd1db456cd"
+    }
+  },
+  "static": [
+    {
+      "case": "p-12f-12",
+      "controls": {
+        "Output": 0,
+        "Pitch": -12,
+        "Formant": -12,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "input_sha256_float32": "715cd9b582e0fc28bcd6ef0797daf33327933f04cfb8da10ebfa9afb82b8c08e",
+      "frames": 73024,
+      "overlap_frames": 72960,
+      "declared_advance_samples": 64,
+      "exact_bytes": true,
+      "first_differing_frame_channel": null,
+      "differing_float32_words": 0,
+      "max_absolute_error": 0.0,
+      "R3_output_sha256_float32": "89cae8dc71951b8283a0c0fd4f30034de26dde1c6924c3729d971c5457d7c201",
+      "R4_output_sha256_float32": "6a4e4c439e593dae050fbcd080dc3ca228d0e7677322226d6521eed22b46fdd0",
+      "R3_overlap_sha256_float32": "438e999590f60835167b6d4f61475849a9fa1ac2f1c23396242f04e6fcbf7dc3",
+      "R4_overlap_sha256_float32": "438e999590f60835167b6d4f61475849a9fa1ac2f1c23396242f04e6fcbf7dc3",
+      "R3_initial_64_all_zero": true,
+      "controls_readback_equal": true,
+      "parameter_descriptions_equal": true,
+      "reported_latency_samples": {
+        "R3": 64,
+        "R4": 0
+      },
+      "R4_output_rms": 0.12497791647911072,
+      "R4_output_peak": 1.0734295845031738,
+      "R4_end_observer": {
+        "samples": 73024,
+        "modelUpdates": 328,
+        "modelFailures": 0,
+        "pitchUpdates": 2243,
+        "voicedSamples": 70784,
+        "unmodelledSamples": 2240,
+        "futureReadAttempts": 0,
+        "staleReadAttempts": 0,
+        "filterFailures": 0,
+        "latencySamples": 0,
+        "phaseTableSize": 2048,
+        "sourceTableAgeSamples": 1030,
+        "targetTableAgeSamples": 1030,
+        "sourceSupportOldestAgeSamples": 1532,
+        "sourceSupportNewestAgeSamples": 1033
+      }
+    },
+    {
+      "case": "p-12f0",
+      "controls": {
+        "Output": 0,
+        "Pitch": -12,
+        "Formant": 0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "input_sha256_float32": "715cd9b582e0fc28bcd6ef0797daf33327933f04cfb8da10ebfa9afb82b8c08e",
+      "frames": 73024,
+      "overlap_frames": 72960,
+      "declared_advance_samples": 64,
+      "exact_bytes": true,
+      "first_differing_frame_channel": null,
+      "differing_float32_words": 0,
+      "max_absolute_error": 0.0,
+      "R3_output_sha256_float32": "7bf99bf135324a514b62bb347ad0ac7b057292aeeb20feacb8dad2a94b1f052f",
+      "R4_output_sha256_float32": "4e336fb8cf8b5dc714538e7fe8caf055a802ed57a18c4ac23d53aba2d6c25364",
+      "R3_overlap_sha256_float32": "83e34e486743798abe94a9b51820f67b3df361fc3471caf750482e06cc6de0c9",
+      "R4_overlap_sha256_float32": "83e34e486743798abe94a9b51820f67b3df361fc3471caf750482e06cc6de0c9",
+      "R3_initial_64_all_zero": true,
+      "controls_readback_equal": true,
+      "parameter_descriptions_equal": true,
+      "reported_latency_samples": {
+        "R3": 64,
+        "R4": 0
+      },
+      "R4_output_rms": 0.17354190349578857,
+      "R4_output_peak": 1.8355153799057007,
+      "R4_end_observer": {
+        "samples": 73024,
+        "modelUpdates": 328,
+        "modelFailures": 0,
+        "pitchUpdates": 2243,
+        "voicedSamples": 70784,
+        "unmodelledSamples": 2240,
+        "futureReadAttempts": 0,
+        "staleReadAttempts": 0,
+        "filterFailures": 0,
+        "latencySamples": 0,
+        "phaseTableSize": 2048,
+        "sourceTableAgeSamples": 1030,
+        "targetTableAgeSamples": 1030,
+        "sourceSupportOldestAgeSamples": 1532,
+        "sourceSupportNewestAgeSamples": 1033
+      }
+    },
+    {
+      "case": "p-12f12",
+      "controls": {
+        "Output": 0,
+        "Pitch": -12,
+        "Formant": 12,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "input_sha256_float32": "715cd9b582e0fc28bcd6ef0797daf33327933f04cfb8da10ebfa9afb82b8c08e",
+      "frames": 73024,
+      "overlap_frames": 72960,
+      "declared_advance_samples": 64,
+      "exact_bytes": true,
+      "first_differing_frame_channel": null,
+      "differing_float32_words": 0,
+      "max_absolute_error": 0.0,
+      "R3_output_sha256_float32": "74ecb4ff9eec89b7ce8234d631fc95715989c7b1cb23a3db5170fdc60188429e",
+      "R4_output_sha256_float32": "f6761a6b711de78acaffc465be2e464ab9aa03b14aacb9ac92f6d500ea2a507f",
+      "R3_overlap_sha256_float32": "27c64ba2478a6eececb8633f30de8a9f8f842d09279583c80723a927fc21dcc5",
+      "R4_overlap_sha256_float32": "27c64ba2478a6eececb8633f30de8a9f8f842d09279583c80723a927fc21dcc5",
+      "R3_initial_64_all_zero": true,
+      "controls_readback_equal": true,
+      "parameter_descriptions_equal": true,
+      "reported_latency_samples": {
+        "R3": 64,
+        "R4": 0
+      },
+      "R4_output_rms": 0.24315999448299408,
+      "R4_output_peak": 3.5010457038879395,
+      "R4_end_observer": {
+        "samples": 73024,
+        "modelUpdates": 328,
+        "modelFailures": 0,
+        "pitchUpdates": 2243,
+        "voicedSamples": 70784,
+        "unmodelledSamples": 2240,
+        "futureReadAttempts": 0,
+        "staleReadAttempts": 0,
+        "filterFailures": 0,
+        "latencySamples": 0,
+        "phaseTableSize": 2048,
+        "sourceTableAgeSamples": 1030,
+        "targetTableAgeSamples": 1030,
+        "sourceSupportOldestAgeSamples": 1532,
+        "sourceSupportNewestAgeSamples": 1033
+      }
+    },
+    {
+      "case": "p0f-12",
+      "controls": {
+        "Output": 0,
+        "Pitch": 0,
+        "Formant": -12,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "input_sha256_float32": "715cd9b582e0fc28bcd6ef0797daf33327933f04cfb8da10ebfa9afb82b8c08e",
+      "frames": 73024,
+      "overlap_frames": 72960,
+      "declared_advance_samples": 64,
+      "exact_bytes": true,
+      "first_differing_frame_channel": null,
+      "differing_float32_words": 0,
+      "max_absolute_error": 0.0,
+      "R3_output_sha256_float32": "7d0ec887dae524d9102d8c3c31e328566a9cd4c3683b14af58077ee22089e832",
+      "R4_output_sha256_float32": "ea1296baac702a884c25e0bf255035c471b2036c275dac1fbf25dc0c964d72db",
+      "R3_overlap_sha256_float32": "7ed92a7e660b3447c6cad5df5470c207ec35ed0bdd5bb5005377ca23b1491721",
+      "R4_overlap_sha256_float32": "7ed92a7e660b3447c6cad5df5470c207ec35ed0bdd5bb5005377ca23b1491721",
+      "R3_initial_64_all_zero": true,
+      "controls_readback_equal": true,
+      "parameter_descriptions_equal": true,
+      "reported_latency_samples": {
+        "R3": 64,
+        "R4": 0
+      },
+      "R4_output_rms": 0.089563749730587,
+      "R4_output_peak": 0.9584159255027771,
+      "R4_end_observer": {
+        "samples": 73024,
+        "modelUpdates": 328,
+        "modelFailures": 0,
+        "pitchUpdates": 2243,
+        "voicedSamples": 70784,
+        "unmodelledSamples": 2240,
+        "futureReadAttempts": 0,
+        "staleReadAttempts": 0,
+        "filterFailures": 0,
+        "latencySamples": 0,
+        "phaseTableSize": 2048,
+        "sourceTableAgeSamples": 1030,
+        "targetTableAgeSamples": 1030,
+        "sourceSupportOldestAgeSamples": 1532,
+        "sourceSupportNewestAgeSamples": 1033
+      }
+    },
+    {
+      "case": "p0f0",
+      "controls": {
+        "Output": 0,
+        "Pitch": 0,
+        "Formant": 0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "input_sha256_float32": "715cd9b582e0fc28bcd6ef0797daf33327933f04cfb8da10ebfa9afb82b8c08e",
+      "frames": 73024,
+      "overlap_frames": 72960,
+      "declared_advance_samples": 64,
+      "exact_bytes": true,
+      "first_differing_frame_channel": null,
+      "differing_float32_words": 0,
+      "max_absolute_error": 0.0,
+      "R3_output_sha256_float32": "b43eeabdc3dc573104a012246b77a05132c82f1ba375ec371ec0ec9ff550fdf5",
+      "R4_output_sha256_float32": "8fb8b4e897e5e7da7ad2a6012888ff746baff7d961b29ca71082ef65ebeb9056",
+      "R3_overlap_sha256_float32": "5bc067844c62052d52584c3f7f8aeed7ce827a24653b714969cddca5f6e8a5b3",
+      "R4_overlap_sha256_float32": "5bc067844c62052d52584c3f7f8aeed7ce827a24653b714969cddca5f6e8a5b3",
+      "R3_initial_64_all_zero": true,
+      "controls_readback_equal": true,
+      "parameter_descriptions_equal": true,
+      "reported_latency_samples": {
+        "R3": 64,
+        "R4": 0
+      },
+      "R4_output_rms": 0.1250067502260208,
+      "R4_output_peak": 0.9584159255027771,
+      "R4_end_observer": {
+        "samples": 73024,
+        "modelUpdates": 328,
+        "modelFailures": 0,
+        "pitchUpdates": 2243,
+        "voicedSamples": 70784,
+        "unmodelledSamples": 2240,
+        "futureReadAttempts": 0,
+        "staleReadAttempts": 0,
+        "filterFailures": 0,
+        "latencySamples": 0,
+        "phaseTableSize": 2048,
+        "sourceTableAgeSamples": 1030,
+        "targetTableAgeSamples": 1030,
+        "sourceSupportOldestAgeSamples": 1532,
+        "sourceSupportNewestAgeSamples": 1033
+      }
+    },
+    {
+      "case": "p0f12",
+      "controls": {
+        "Output": 0,
+        "Pitch": 0,
+        "Formant": 12,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "input_sha256_float32": "715cd9b582e0fc28bcd6ef0797daf33327933f04cfb8da10ebfa9afb82b8c08e",
+      "frames": 73024,
+      "overlap_frames": 72960,
+      "declared_advance_samples": 64,
+      "exact_bytes": true,
+      "first_differing_frame_channel": null,
+      "differing_float32_words": 0,
+      "max_absolute_error": 0.0,
+      "R3_output_sha256_float32": "476587114d5475e4e63643e9ee64fff8bc36c0fbbfb34ff1cb3d28e040ed4ae4",
+      "R4_output_sha256_float32": "8420a9b87caf89fba6faebbda6c0a0be449f220836237d499d4a6e840fe7e53e",
+      "R3_overlap_sha256_float32": "7c7c3d690941862941b394501552bcf93e502835dde7dabde06822635f105fcb",
+      "R4_overlap_sha256_float32": "7c7c3d690941862941b394501552bcf93e502835dde7dabde06822635f105fcb",
+      "R3_initial_64_all_zero": true,
+      "controls_readback_equal": true,
+      "parameter_descriptions_equal": true,
+      "reported_latency_samples": {
+        "R3": 64,
+        "R4": 0
+      },
+      "R4_output_rms": 0.1735975295305252,
+      "R4_output_peak": 1.833961844444275,
+      "R4_end_observer": {
+        "samples": 73024,
+        "modelUpdates": 328,
+        "modelFailures": 0,
+        "pitchUpdates": 2243,
+        "voicedSamples": 70784,
+        "unmodelledSamples": 2240,
+        "futureReadAttempts": 0,
+        "staleReadAttempts": 0,
+        "filterFailures": 0,
+        "latencySamples": 0,
+        "phaseTableSize": 2048,
+        "sourceTableAgeSamples": 1030,
+        "targetTableAgeSamples": 1030,
+        "sourceSupportOldestAgeSamples": 1532,
+        "sourceSupportNewestAgeSamples": 1033
+      }
+    },
+    {
+      "case": "p12f-12",
+      "controls": {
+        "Output": 0,
+        "Pitch": 12,
+        "Formant": -12,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "input_sha256_float32": "715cd9b582e0fc28bcd6ef0797daf33327933f04cfb8da10ebfa9afb82b8c08e",
+      "frames": 73024,
+      "overlap_frames": 72960,
+      "declared_advance_samples": 64,
+      "exact_bytes": true,
+      "first_differing_frame_channel": null,
+      "differing_float32_words": 0,
+      "max_absolute_error": 0.0,
+      "R3_output_sha256_float32": "37068760019e57fff581341fed9fa337bf7d41159dbb9da45b039fd322d9ef59",
+      "R4_output_sha256_float32": "dc339527549df6ce61b72ceecf9439a27f1a62f4a73de26d6ca91addbda8bf52",
+      "R3_overlap_sha256_float32": "abb2461e6693e8e71ff3fb796ef4607b0357bd0b8142d3794c278f68183f562b",
+      "R4_overlap_sha256_float32": "abb2461e6693e8e71ff3fb796ef4607b0357bd0b8142d3794c278f68183f562b",
+      "R3_initial_64_all_zero": true,
+      "controls_readback_equal": true,
+      "parameter_descriptions_equal": true,
+      "reported_latency_samples": {
+        "R3": 64,
+        "R4": 0
+      },
+      "R4_output_rms": 0.06601870805025101,
+      "R4_output_peak": 0.9584159255027771,
+      "R4_end_observer": {
+        "samples": 73024,
+        "modelUpdates": 328,
+        "modelFailures": 0,
+        "pitchUpdates": 2243,
+        "voicedSamples": 70784,
+        "unmodelledSamples": 2240,
+        "futureReadAttempts": 0,
+        "staleReadAttempts": 0,
+        "filterFailures": 0,
+        "latencySamples": 0,
+        "phaseTableSize": 2048,
+        "sourceTableAgeSamples": 1030,
+        "targetTableAgeSamples": 1030,
+        "sourceSupportOldestAgeSamples": 1532,
+        "sourceSupportNewestAgeSamples": 1033
+      }
+    },
+    {
+      "case": "p12f0",
+      "controls": {
+        "Output": 0,
+        "Pitch": 12,
+        "Formant": 0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "input_sha256_float32": "715cd9b582e0fc28bcd6ef0797daf33327933f04cfb8da10ebfa9afb82b8c08e",
+      "frames": 73024,
+      "overlap_frames": 72960,
+      "declared_advance_samples": 64,
+      "exact_bytes": true,
+      "first_differing_frame_channel": null,
+      "differing_float32_words": 0,
+      "max_absolute_error": 0.0,
+      "R3_output_sha256_float32": "6a6fe26acd6ac38fa2dfa1c934a46da3717f096280aa85a9c068bbc6d08c83cb",
+      "R4_output_sha256_float32": "32bb9816ad2fa22471c17705d425250489b1697de1a1d9fd98b0bd4266b81018",
+      "R3_overlap_sha256_float32": "08b649192411f101ad0c1a3e3212fd89e624714982835d02a404050a8315bc79",
+      "R4_overlap_sha256_float32": "08b649192411f101ad0c1a3e3212fd89e624714982835d02a404050a8315bc79",
+      "R3_initial_64_all_zero": true,
+      "controls_readback_equal": true,
+      "parameter_descriptions_equal": true,
+      "reported_latency_samples": {
+        "R3": 64,
+        "R4": 0
+      },
+      "R4_output_rms": 0.08932974934577942,
+      "R4_output_peak": 0.9584159255027771,
+      "R4_end_observer": {
+        "samples": 73024,
+        "modelUpdates": 328,
+        "modelFailures": 0,
+        "pitchUpdates": 2243,
+        "voicedSamples": 70784,
+        "unmodelledSamples": 2240,
+        "futureReadAttempts": 0,
+        "staleReadAttempts": 0,
+        "filterFailures": 0,
+        "latencySamples": 0,
+        "phaseTableSize": 2048,
+        "sourceTableAgeSamples": 1030,
+        "targetTableAgeSamples": 1030,
+        "sourceSupportOldestAgeSamples": 1532,
+        "sourceSupportNewestAgeSamples": 1033
+      }
+    },
+    {
+      "case": "p12f12",
+      "controls": {
+        "Output": 0,
+        "Pitch": 12,
+        "Formant": 12,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "input_sha256_float32": "715cd9b582e0fc28bcd6ef0797daf33327933f04cfb8da10ebfa9afb82b8c08e",
+      "frames": 73024,
+      "overlap_frames": 72960,
+      "declared_advance_samples": 64,
+      "exact_bytes": true,
+      "first_differing_frame_channel": null,
+      "differing_float32_words": 0,
+      "max_absolute_error": 0.0,
+      "R3_output_sha256_float32": "649b573c795277c55e833552f448d07490abc7d9fd788a0b2d2934926d0c2168",
+      "R4_output_sha256_float32": "5fba01f693160bc4cd28c4a5f5f5ce7e9da690e588c86ec823292ed588ee9ed4",
+      "R3_overlap_sha256_float32": "615678ce001ecf20518cbaa45863ef8856e1b1add0da71ef8ab89694407d8db5",
+      "R4_overlap_sha256_float32": "615678ce001ecf20518cbaa45863ef8856e1b1add0da71ef8ab89694407d8db5",
+      "R3_initial_64_all_zero": true,
+      "controls_readback_equal": true,
+      "parameter_descriptions_equal": true,
+      "reported_latency_samples": {
+        "R3": 64,
+        "R4": 0
+      },
+      "R4_output_rms": 0.12487267702817917,
+      "R4_output_peak": 0.9584159255027771,
+      "R4_end_observer": {
+        "samples": 73024,
+        "modelUpdates": 328,
+        "modelFailures": 0,
+        "pitchUpdates": 2243,
+        "voicedSamples": 70784,
+        "unmodelledSamples": 2240,
+        "futureReadAttempts": 0,
+        "staleReadAttempts": 0,
+        "filterFailures": 0,
+        "latencySamples": 0,
+        "phaseTableSize": 2048,
+        "sourceTableAgeSamples": 1030,
+        "targetTableAgeSamples": 1030,
+        "sourceSupportOldestAgeSamples": 1532,
+        "sourceSupportNewestAgeSamples": 1033
+      }
+    }
+  ],
+  "automatic_modes": [
+    {
+      "case": "mode1p-12",
+      "controls": {
+        "Output": 0,
+        "Pitch": -12,
+        "Formant": 0,
+        "Link": 0,
+        "Mode": 1,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "source_f0_hz": 117.0,
+      "source_sha256_float32": "58500ca4b401668e3896c3c2318e480aa6fec33272930fe7961a6a502533fe3e",
+      "input_sha256_float32": "b5b9250dc116a7baa5a495850cde58afcf137dfd6e719711a22f2282fad2f3cb",
+      "expected_hz": 58.27047018976124,
+      "pitch_gate": true,
+      "reported_latency_samples": 0,
+      "readback": {
+        "Output": {
+          "normalized": 0.6666666865348816,
+          "units": 7.152557373046875e-07
+        },
+        "Pitch": {
+          "normalized": 0.0,
+          "units": -12.0
+        },
+        "Formant": {
+          "normalized": 0.5,
+          "units": 0.0
+        },
+        "Link": {
+          "normalized": 0.0,
+          "units": 0.0
+        },
+        "Mode": {
+          "normalized": 0.5,
+          "units": 1.0
+        },
+        "Drive": {
+          "normalized": 0.0,
+          "units": 0.0
+        },
+        "Mix": {
+          "normalized": 1.0,
+          "units": 100.0
+        },
+        "Bypass": {
+          "normalized": 0.0,
+          "units": 0.0
+        }
+      },
+      "output_sha256_float32": "6260a99a370c10bf6cd26fd8c654010fee66f8a5171ffb271d27e717e48169f8",
+      "output_rms": 0.17351065576076508,
+      "output_peak": 1.7816792726516724,
+      "observed": {
+        "selected_hz": 58.26934658293814,
+        "pitch_error_cents": -0.033383034980613076,
+        "selection": "blind_primitive_harmonic_family",
+        "yin": {
+          "voiced": true,
+          "reason": "voiced",
+          "frequency_hz": 58.26934658293814,
+          "confidence": 0.9982178212714876,
+          "rms": 0.1752391093616641
+        }
+      }
+    },
+    {
+      "case": "mode1p12",
+      "controls": {
+        "Output": 0,
+        "Pitch": 12,
+        "Formant": 0,
+        "Link": 0,
+        "Mode": 1,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "source_f0_hz": 117.0,
+      "source_sha256_float32": "58500ca4b401668e3896c3c2318e480aa6fec33272930fe7961a6a502533fe3e",
+      "input_sha256_float32": "b5b9250dc116a7baa5a495850cde58afcf137dfd6e719711a22f2282fad2f3cb",
+      "expected_hz": 233.08188075904496,
+      "pitch_gate": true,
+      "reported_latency_samples": 0,
+      "readback": {
+        "Output": {
+          "normalized": 0.6666666865348816,
+          "units": 7.152557373046875e-07
+        },
+        "Pitch": {
+          "normalized": 1.0,
+          "units": 12.0
+        },
+        "Formant": {
+          "normalized": 0.5,
+          "units": 0.0
+        },
+        "Link": {
+          "normalized": 0.0,
+          "units": 0.0
+        },
+        "Mode": {
+          "normalized": 0.5,
+          "units": 1.0
+        },
+        "Drive": {
+          "normalized": 0.0,
+          "units": 0.0
+        },
+        "Mix": {
+          "normalized": 1.0,
+          "units": 100.0
+        },
+        "Bypass": {
+          "normalized": 0.0,
+          "units": 0.0
+        }
+      },
+      "output_sha256_float32": "2b47e9d2baa5909321d9e1a9fb66289903f1e2a2ae30d8b1dcdec297733df7f3",
+      "output_rms": 0.08933715522289276,
+      "output_peak": 0.9291970729827881,
+      "observed": {
+        "selected_hz": 233.0821458432438,
+        "pitch_error_cents": 0.001968932670518583,
+        "selection": "blind_primitive_harmonic_family",
+        "yin": {
+          "voiced": true,
+          "reason": "voiced",
+          "frequency_hz": 233.0821458432438,
+          "confidence": 0.999873948818758,
+          "rms": 0.08887019159737619
+        }
+      }
+    },
+    {
+      "case": "mode2p-12",
+      "controls": {
+        "Output": 0,
+        "Pitch": -12,
+        "Formant": 0,
+        "Link": 0,
+        "Mode": 2,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "source_f0_hz": 117.0,
+      "source_sha256_float32": "58500ca4b401668e3896c3c2318e480aa6fec33272930fe7961a6a502533fe3e",
+      "input_sha256_float32": "b5b9250dc116a7baa5a495850cde58afcf137dfd6e719711a22f2282fad2f3cb",
+      "expected_hz": 130.8127826502993,
+      "pitch_gate": true,
+      "reported_latency_samples": 0,
+      "readback": {
+        "Output": {
+          "normalized": 0.6666666865348816,
+          "units": 7.152557373046875e-07
+        },
+        "Pitch": {
+          "normalized": 0.0,
+          "units": -12.0
+        },
+        "Formant": {
+          "normalized": 0.5,
+          "units": 0.0
+        },
+        "Link": {
+          "normalized": 0.0,
+          "units": 0.0
+        },
+        "Mode": {
+          "normalized": 1.0,
+          "units": 2.0
+        },
+        "Drive": {
+          "normalized": 0.0,
+          "units": 0.0
+        },
+        "Mix": {
+          "normalized": 1.0,
+          "units": 100.0
+        },
+        "Bypass": {
+          "normalized": 0.0,
+          "units": 0.0
+        }
+      },
+      "output_sha256_float32": "fb6b00a1ed7d75dc5abbc97affff86bec3ff023bcd9b0f3c2a9aed1e9d6232dc",
+      "output_rms": 0.11561142653226852,
+      "output_peak": 0.9291970729827881,
+      "observed": {
+        "selected_hz": 130.81181910206394,
+        "pitch_error_cents": -0.01275206920024848,
+        "selection": "blind_primitive_harmonic_family",
+        "yin": {
+          "voiced": true,
+          "reason": "voiced",
+          "frequency_hz": 130.81181910206394,
+          "confidence": 0.9998805399247327,
+          "rms": 0.1167407540183617
+        }
+      }
+    },
+    {
+      "case": "mode2p12",
+      "controls": {
+        "Output": 0,
+        "Pitch": 12,
+        "Formant": 0,
+        "Link": 0,
+        "Mode": 2,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "source_f0_hz": 117.0,
+      "source_sha256_float32": "58500ca4b401668e3896c3c2318e480aa6fec33272930fe7961a6a502533fe3e",
+      "input_sha256_float32": "b5b9250dc116a7baa5a495850cde58afcf137dfd6e719711a22f2282fad2f3cb",
+      "expected_hz": 523.2511306011972,
+      "pitch_gate": true,
+      "reported_latency_samples": 0,
+      "readback": {
+        "Output": {
+          "normalized": 0.6666666865348816,
+          "units": 7.152557373046875e-07
+        },
+        "Pitch": {
+          "normalized": 1.0,
+          "units": 12.0
+        },
+        "Formant": {
+          "normalized": 0.5,
+          "units": 0.0
+        },
+        "Link": {
+          "normalized": 0.0,
+          "units": 0.0
+        },
+        "Mode": {
+          "normalized": 1.0,
+          "units": 2.0
+        },
+        "Drive": {
+          "normalized": 0.0,
+          "units": 0.0
+        },
+        "Mix": {
+          "normalized": 1.0,
+          "units": 100.0
+        },
+        "Bypass": {
+          "normalized": 0.0,
+          "units": 0.0
+        }
+      },
+      "output_sha256_float32": "727e31a5ea97a07dd1e37eb004c5419d2c0c6dbcc592053352966fdf6c0be141",
+      "output_rms": 0.05584108084440231,
+      "output_peak": 0.9291970729827881,
+      "observed": {
+        "selected_hz": 523.2518844620839,
+        "pitch_error_cents": 0.0024942300529411936,
+        "selection": "blind_primitive_harmonic_family",
+        "yin": {
+          "voiced": true,
+          "reason": "voiced",
+          "frequency_hz": 523.2518844620839,
+          "confidence": 0.9972524617449781,
+          "rms": 0.05304954728022597
+        }
+      }
+    }
+  ],
+  "ARM": {
+    "original_report": {
+      "report_basename": "report.json",
+      "report_sha256": "ed7d9d0d0200a487c71e3db96b9366e399a40ea083759ec8c575c12a95d179ca"
+    },
+    "status": "passed",
+    "zig_sha256": "90b31f6630e0489bc4f6fd41b70dcfde8fce434636cff15a61d57061b10a4abb",
+    "zig_version": "0.13.0",
+    "sdk_builder_sha256": "ba835f434a348e5438f9cea57622ce9b928617941dd93ff1fbbff4f98de32389",
+    "driver_sha256": "eebbab89a976d0835a4423183608e5a165d02668ef5aacd389f51c3d7c12c783",
+    "failures": [],
+    "scope": "Cross-compilation only; no ARM execution, installation, device transfer, natural audio or CPU timing.",
+    "input_sha256": {
+      "project": {
+        "plugin.json": "c5f8c50c8c18801787d63675d505f3b9099b677c70e9de4143363d7c8476935c",
+        "src/LowLatencyVoiceEngine.h": "ceee89374854d04f647dc7ff917a66e8ea7bb5af41a68557aadcc21a3180233e",
+        "src/PitchCorrectionGuard.h": "d5cf0c7c272bc4a8669cd634a5b02131d2daa555ad011c0126994732b667fcb1",
+        "src/VoiceEngine.h": "fb7d542cfa2fe3ea9c6cf437b2a0a2a2c02079d84c32db24006c5d0aa6c1b788",
+        "src/VoxShift.cpp": "401f06bc985b1bf0d68034454e0fa8adbe5daa1fbc0d29837f11b087da341fc3"
+      },
+      "runtime_headers": {
+        "dsp_lab/benchmark.hpp": "9f558d88c2a3e1f22c59384fc3153ebf6aa7445162032bb25e2660f574441a4b",
+        "dsp_lab/rt_resource.hpp": "0984265b44f13cb159108de3265187c963b202e6daa19ea5d48ecd7500b35663",
+        "dsp_lab/runtime.hpp": "7b56b4e3b5d327ada182240f931f60cf5cf44b00a57b11927a067621409c54fb",
+        "dsp_lab/runtime_blocks.hpp": "f66b5151a8d81854f0f4dca42549d4ef22c7d60ce61e8a4c6d1bfdeb3054f274",
+        "dsp_lab/runtime_cmsis_fir.hpp": "2a820c5ec25655f8102e450615d0784613e13bf6a8616758f2b652151221c963",
+        "dsp_lab/runtime_delay.hpp": "9b47dd4c97ddd1450793c0f3ee9efd68cc42d7ceb38e9699efec9f474010f12a",
+        "dsp_lab/runtime_dynamics.hpp": "4a6236ea2270d8d3efb7a0e2ca9a3331b9d6ebc6808f059201d87b0d88783726",
+        "dsp_lab/runtime_fft.hpp": "d5057c6d565673268d227895c7befe7b6dc361fcc87cab156c0ba432b86e81b3",
+        "dsp_lab/runtime_filters.hpp": "8b2236875fa898af216e7ef222681804b16ab59a05d8b53aeb1ccb223df8dc26",
+        "dsp_lab/runtime_fir.hpp": "14821c2e84503493efc91d9a1ab69892a466248d8299017ac0848a0ca549f0dc",
+        "dsp_lab/runtime_float_quantize.hpp": "464b7bde65f2145dc54cf0c5f2a5e3f4a8b6d614ea79f7bd7a6a136fa0d7119a",
+        "dsp_lab/runtime_fused_tdf2.hpp": "2f0e32e9470c75217ecbc3e51c07824e701b4ddf1f89550fc1502516179d069f",
+        "dsp_lab/runtime_idle.hpp": "b7e38495dfb44093fe918714c305e856c16d9487237f4bd987ff3c79baac43c1",
+        "dsp_lab/runtime_limiter.hpp": "3933995d31e9b3f1060db6bc4a16b49eb1e33f7223dad1a05dd4304784f2f9ae",
+        "dsp_lab/runtime_lpc.hpp": "4dcf6d8052fb2a01ededbcb5873ffb4b562e52c29ac601551e8bd850e20a56d1",
+        "dsp_lab/runtime_pair.hpp": "99797ef7ef311d19a2d92bdc593a3e729c95941444708c64ef1ae507af343394",
+        "dsp_lab/runtime_pitch.hpp": "72b183a7a0b7377f57e9019f4d3ddbbe74d0164d951865ad5efc66e29bd19b0b",
+        "dsp_lab/runtime_profile.hpp": "98930cba8b6442f8414cd3d3466c42e280b0ba014966de4dddaef2856ec5f658",
+        "dsp_lab/runtime_reflected_mapped.hpp": "75ba25cbdb2ec10a8939faf844093a66666baaa330171ceabaac8acf4ec0103c",
+        "dsp_lab/runtime_resampling.hpp": "c1dbc1116c405dd3e2eaa4823183d8a969db2e2bb7e25152b57cd9eaa0dfab5b",
+        "dsp_lab/runtime_smoothing.hpp": "604a824ec3980adf16dd5854e87f898e5eea53d26c53f58ade0cafb61301ad13",
+        "dsp_lab/runtime_tiny_state.hpp": "6679c7d17e44328104691cfbe6e850aa55148ad4eb8573fc4a84e0b26043bbee",
+        "dsp_lab/runtime_vital.hpp": "343367d0afdc595ff68933e0d74556573bbeb655d11b56211d513fdb1aa9e81d",
+        "dsp_lab/ui_plotter.hpp": "0f5d91aef37d0de8fdb4b956005f23647d61925b1553520ebfe5408d94f41ddf",
+        "dsp_lab/ui_scalar_widgets.hpp": "ba9d4e97e658241d7fe669980f9e05c418f1203bad40dbe15ba9c49e1a1cf1c2",
+        "dsp_lab/ui_spectrum.hpp": "bfc8a40f0672716e2b27c1b7914f7e9f96f11b352d934ecd91ebafbaaa6f2aa4",
+        "dsp_lab/words.hpp": "ae1f633a277602cb2291b300171c0b476c5efa4f9b4a0ccf5cea8fb3b8663433"
+      }
+    },
+    "inputs_unchanged": true,
+    "targets": [
+      {
+        "target": "arm32",
+        "status": "passed",
+        "sha256": "ed426304d0b70d390feedc6291f40a35d5ae94c2687d8d945a5f98af88eb841d",
+        "bytes": 263864,
+        "elf_class": 1,
+        "elf_machine": 40,
+        "log_sha256": "3c3443e42a4ed21fc74aaddc7ff19234a1a754b44ebf7c8d08eade5e35894fe2",
+        "executed": false
+      },
+      {
+        "target": "arm64",
+        "status": "passed",
+        "sha256": "a4635c83f97c376887d1443325d50c710775958f1e51709a2c7bb8fbb847d476",
+        "bytes": 349960,
+        "elf_class": 2,
+        "elf_machine": 183,
+        "log_sha256": "df849d447458755c3558f70ec7e83e2062e08f2c3481240731bb42905b5a013e",
+        "executed": false
+      }
+    ]
+  }
+}

@@ -11,6 +11,8 @@ guides are for integrations, tests and contributions.
 | Render the actual native plugin or check a change | [Validation tools](api/validation.md) |
 | Build either plugin format | [Build guide](BUILD.md) |
 | Extend reusable test/runtime components | [DSP Lab integration](DSP_LAB.md) |
+| Inspect experimental pitch tracking and qualification | [Pitch guard study](PITCH_GUARD.md) |
+| Build and inspect the experimental streaming renderer | [Renderer API and qualification](REALTIME_RENDERER.md) |
 
 The engine lives in [`VoiceEngine.h`](../plugins/VoxShift/src/VoiceEngine.h).
 The MPC adapter is [`VoxShift.cpp`](../plugins/VoxShift/src/VoxShift.cpp), using
@@ -29,7 +31,7 @@ MPC and VST3 state containers are format-specific and are not interchangeable.
 
 Generic signals, hosting support, file I/O, metrics, browser transport, temporary
 storage, provenance and CPU statistics belong in the pinned DSP Lab package.
-The [shared API reference](https://github.com/freqheads/dsp-lab/blob/182cac4bebd4c2fe28714a711bcf00e8f22f0a88/docs/API.md)
+The [shared API reference](https://github.com/freqheads/dsp-lab/blob/e6f2cd33f65ef3605825783325dd7b4bb6aed670/docs/API.md)
 documents those mechanisms; VoxShift owns its control mappings, composition,
 fixtures and acceptance criteria.
 

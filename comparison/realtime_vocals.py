@@ -1,0 +1,331 @@
+"""Frozen actual-native vocal signal study for the streaming renderer.
+
+DSP Lab owns decode, process transport, audio scratch, metrics and provenance;
+VoxShift's existing candidate_host owns native ABI, controls, meters and reset.
+This adapter owns only the fixed ten-clip/nine-control cohort and its witnesses.
+It does not build/install a plugin, fit audio, label F0 truth or claim listening.
+
+First run ``prepare --manifest FILE --build FILE --latency-samples 0|64
+--output NEW_FREEZE``. Before capture the coordinator must write a JSON flag
+with ``ready:true``, matching ``engine_source_sha256`` and ``freeze_sha256``. Then run
+``capture --freeze NEW_FREEZE/freeze.json --ready-flag FILE --output NEW_RUN``.
+Both destinations must be new. All recordings and optional outputs stay local.
+"""
+from __future__ import annotations
+
+import argparse
+from datetime import datetime, timezone
+import hashlib
+import json
+from pathlib import Path
+import sys
+import warnings
+
+import numpy as np
+from dsp_lab.audio import read_stereo
+from dsp_lab.hosts import render_float32
+from dsp_lab.metrics import rms
+from dsp_lab.provenance import sha256, write_json
+from dsp_lab.workspace import audio_workspace
+
+from candidate_host import DEFAULTS, PARAMETERS, control_actions
+from pitch_guard_vocals import audio_summary, identity
+
+ROOT = Path(__file__).resolve().parents[1]
+POLICY = ROOT / 'tests/fixtures/realtime-natural-policy.json'
+GRID = [(p, f) for p in (-12, 0, 12) for f in (-12, 0, 12)]
+CLIP_IDS = [f'splice-{i:02d}' for i in range(1, 9)] + ['existing-vocal-0', 'existing-vocal-1']
+SOURCE_FILES = [Path(__file__).resolve(), ROOT / 'comparison/candidate_host.py',
+                ROOT / 'comparison/realtime_native.py', ROOT / 'comparison/pitch_guard_vocals.py']
+CONTROL_ORDER = ['Link=0', 'Output', 'Pitch', 'Formant', 'Mode', 'Drive', 'Mix',
+                 'Bypass', 'Link=requested', 'read_all']
+
+
+def worker_configuration(library, rate, controls):
+    """Use the existing host's validated coupled-control/read-all protocol."""
+    control_actions(controls, CONTROL_ORDER)
+    return {'plugin': str(library), 'rate': rate, 'block': 128, 'program': 0,
+            'controls': controls, 'control_order': CONTROL_ORDER,
+            'latency_policy': 'native', 'telemetry': True, 'realtime_observation': True}
+
+
+def decoded_hash(audio):
+    return hashlib.sha256(np.asarray(audio, dtype='<f4').tobytes()).hexdigest()
+
+
+def load_policy(path):
+    """Require the fixed matrix and transport choices before any capture."""
+    policy = json.loads(path.read_text())
+    host = policy.get('host', {})
+    if (policy.get('schema') != 'voxshift-realtime-natural-policy-v1' or
+            policy.get('pitch_formant_grid_st') != [list(row) for row in GRID] or
+            policy.get('common_controls') != DEFAULTS or host.get('block_frames') != 128 or
+            host.get('program') != 0 or host.get('preroll_ms') != 100 or
+            host.get('zero_tail_ms') != 1000 or host.get('latency_policy') != 'native' or
+            host.get('host_compensation') is not False or
+            host.get('final_readback_normalized_atol') != 1e-6 or
+            policy.get('metrics', {}).get('tail_last20ms_peak_max_after_1s_zero') != 1e-6):
+        raise ValueError('Natural policy does not match this adapter')
+    return policy
+
+
+def clip_records(manifest):
+    """Freeze all canonical scalar identities; do not decode audio here."""
+    records = manifest.get('records', [])
+    if [row.get('id') for row in records] != CLIP_IDS:
+        raise ValueError('Require all ten canonical clips in acquisition order')
+    result = []
+    for row in records:
+        probe = row.get('local_probe', {})
+        if (not row.get('exact_copy_verified') or probe.get('channels') != 2 or
+                probe.get('sample_rate') not in (44100, 48000) or
+                not probe.get('all_samples_finite') or probe.get('frames', 0) <= 0):
+            raise ValueError('Unsupported or unverified canonical clip: ' + row['id'])
+        result.append({'id': row['id'], 'source_sha256': row['local_sha256'],
+                       'rate': int(probe['sample_rate']), 'source_frames': int(probe['frames']),
+                       'channels': 2})
+    return result
+
+
+def prepare(args):
+    """Write a new immutable-input policy snapshot without any vocal rendering."""
+    runtime = identity()
+    policy_path = args.policy.resolve(strict=True)
+    policy = load_policy(policy_path)
+    manifest_path = args.manifest.resolve(strict=True)
+    manifest = json.loads(manifest_path.read_text())
+    clips = clip_records(manifest)
+    build_path = args.build.resolve(strict=True)
+    build = json.loads(build_path.read_text())
+    library = Path(build['library']).resolve(strict=True)
+    renderer = build.get('renderer', {})
+    if (build.get('schema') != 'voxshift-realtime-native-build-v1' or
+            renderer.get('dsp_class') != 'vox::RealtimeEngine' or
+            renderer.get('initial_latency_samples_at_48k') != args.latency_samples or
+            build.get('dsp_lab', {}).get('source_commit') != runtime.get('source_commit') or
+            build.get('dsp_lab', {}).get('editable_install') or
+            sha256(library) != build.get('library_sha256')):
+        raise ValueError('Require a matching immutable actual-native renderer build')
+    engine_hash = build.get('source_sha256', {}).get('LowLatencyVoiceEngine.h', '')
+    if len(engine_hash) != 64:
+        raise ValueError('Native build omitted the streaming engine source identity')
+    # Validate the REAL host protocol before freezing, loading or sending audio.
+    for p, f in GRID:
+        worker_configuration(library, 48000, {**DEFAULTS, 'Pitch': p, 'Formant': f})
+    folder = args.output.resolve()
+    folder.mkdir(parents=True, exist_ok=False)
+    record = {
+        'schema': 'voxshift-realtime-natural-freeze-v1',
+        'created_at_utc': datetime.now(timezone.utc).isoformat(),
+        'status': 'frozen_before_first_realtime_natural_render',
+        'policy_path': str(policy_path), 'policy_sha256': sha256(policy_path), 'policy': policy,
+        'manifest_path': str(manifest_path), 'manifest_sha256': sha256(manifest_path),
+        'clips': clips, 'build_path': str(build_path), 'build_sha256': sha256(build_path),
+        'build': build, 'engine_source_sha256': engine_hash,
+        'expected_latency_samples': args.latency_samples, 'dsp_lab': runtime,
+        'adapter_sources_sha256': {str(p): sha256(p) for p in SOURCE_FILES},
+        'control_order': CONTROL_ORDER,
+        'control_cases': [{'id': f'p{p:+d}f{f:+d}',
+                           'controls': {**DEFAULTS, 'Pitch': p, 'Formant': f}} for p, f in GRID],
+        'no_natural_audio_decoded_or_rendered_by_prepare': True,
+    }
+    write_json(folder / 'freeze.json', record)
+    print(folder / 'freeze.json', flush=True)
+
+
+def validate_frozen(freeze):
+    """Reject changed tooling/build/acquisition identities before another case."""
+    if freeze.get('schema') != 'voxshift-realtime-natural-freeze-v1':
+        raise ValueError('Unknown natural freeze schema')
+    runtime = identity()
+    if runtime.get('source_commit') != freeze['dsp_lab'].get('source_commit'):
+        raise ValueError('Installed shared runtime changed after freeze')
+    for key, hash_key in [('policy_path', 'policy_sha256'), ('manifest_path', 'manifest_sha256'),
+                          ('build_path', 'build_sha256')]:
+        if sha256(freeze[key]) != freeze[hash_key]:
+            raise ValueError('Frozen policy/manifest/build changed: ' + key)
+    for path, expected in freeze['adapter_sources_sha256'].items():
+        if sha256(path) != expected:
+            raise ValueError('Capture adapter changed after freeze: ' + path)
+    build = freeze['build']
+    if sha256(build['library']) != build['library_sha256']:
+        raise ValueError('Native library changed after freeze')
+    manifest = json.loads(Path(freeze['manifest_path']).read_text())
+    if clip_records(manifest) != freeze['clips']:
+        raise ValueError('Canonical clip cohort changed after freeze')
+    return manifest
+
+
+def require_ready(path, freeze, freeze_sha256=None):
+    """A coordinator signal is an execution gate, not a scientific verdict."""
+    ready = json.loads(path.read_text())
+    if (ready.get('ready') is not True or ready.get('engine_source_sha256') != freeze['engine_source_sha256'] or
+            (freeze_sha256 is not None and ready.get('freeze_sha256') != freeze_sha256)):
+        raise ValueError('Hold vocal rendering until matching coordinator ready:true flag')
+    return ready
+
+
+def meter_summary(observation):
+    """Summarize actual native output-meter callbacks; retain raw traces locally."""
+    result = {}
+    for index, name in ((8, 'left'), (9, 'right')):
+        events = [event for event in observation.get('meter_trace', []) if event.get('parameter') == index]
+        values = np.asarray([event['value'] for event in events], dtype=float)
+        result[name] = {
+            'events': len(events), 'finite_in_unit_range': bool(len(values) and
+                np.isfinite(values).all() and np.all((values >= 0.) & (values <= 1.))),
+            'nonzero_events': int(np.count_nonzero(values > 0.)),
+            'minimum': float(np.min(values)) if len(values) else None,
+            'maximum': float(np.max(values)) if len(values) else None,
+            'first_frame': int(events[0]['frame']) if events else None,
+            'last_frame': int(events[-1]['frame']) if events else None,
+        }
+    result['final_ui_readback'] = [row for row in observation.get('ui_snapshot', []) if row.get('index') in (8, 9)]
+    return result
+
+
+def host_checks(observed, controls, rate, frames, latency, meters):
+    """Keep host semantics separate from the audio's unfitted signal witnesses."""
+    readback = observed.get('readback', {})
+    controls_ok = set(readback) == set(DEFAULTS)
+    for name, lower, upper in PARAMETERS:
+        value = readback.get(name, {}).get('normalized')
+        expected = (controls[name]-lower)/(upper-lower)
+        controls_ok = controls_ok and value is not None and np.isfinite(value) and abs(value-expected) <= 1e-6
+    native = observed.get('native_observation', {})
+    return {
+        'complete_control_readback': bool(controls_ok),
+        'native_rate_block_frames': observed.get('sample_rate') == rate and observed.get('block_size') == 128 and observed.get('frames') == frames,
+        'reported_latency': observed.get('reported_latency_samples') == latency,
+        'engine_latency': native.get('latencySamples') == latency,
+        'engine_sample_count': native.get('samples') == frames,
+        'no_host_compensation_or_normalization': observed.get('host_latency_compensation') is False and observed.get('normalization') == 'none',
+        'meters_finite_present_both_channels': all(meters[side]['finite_in_unit_range'] and meters[side]['nonzero_events'] > 0 for side in ('left', 'right')),
+        'no_native_model_filter_or_history_failures': all(native.get(name) == 0 for name in
+            ('modelFailures', 'filterFailures', 'futureReadAttempts', 'staleReadAttempts')),
+    }
+
+
+def capture(args):
+    """Run the frozen90-case cohort serially once, retaining every failure flag.
+
+    Each actual candidate_host worker starts a fresh plugin instance, sets all
+    eight controls, verifies final readback and renders unnormalized complete
+    stereo with100ms silence before and1s after. Dense manifests/audio are local;
+    summary.json contains scalar provenance, witnesses and detached diagnostics.
+    """
+    freeze_path = args.freeze.resolve(strict=True)
+    freeze = json.loads(freeze_path.read_text())
+    ready_path = args.ready_flag.resolve(strict=True)
+    ready = require_ready(ready_path, freeze, sha256(freeze_path))
+    manifest = validate_frozen(freeze)
+    folder = args.output.resolve();folder.mkdir(parents=True, exist_ok=False)
+    observations = folder / 'observations';observations.mkdir()
+    report = {'schema': 'voxshift-realtime-natural-report-v1', 'status': 'running',
+              'freeze_path': str(freeze_path), 'freeze_sha256': sha256(freeze_path),
+              'policy_sha256': freeze['policy_sha256'], 'manifest_sha256': freeze['manifest_sha256'],
+              'build': freeze['build'], 'dsp_lab': identity(),
+              'ready_flag': ready, 'ready_flag_sha256': sha256(ready_path),
+              'expected_latency_samples': freeze['expected_latency_samples'],
+              'expected_clips': len(freeze['clips']), 'expected_cases': len(freeze['clips'])*len(GRID),
+              'retained_audio': bool(args.retain_audio), 'clips': [], 'cases': [],
+              'scope': 'Actual native signal/host witnesses; no F0 ground truth, fidelity/listening/hardware or transformed-feature latency verdict.'}
+    write_json(folder / 'summary.json', report)
+    try:
+        with audio_workspace() as scratch:
+            for original, frozen_clip in zip(manifest['records'], freeze['clips']):
+                validate_frozen(freeze)
+                path = Path(original['local_path']).resolve(strict=True)
+                if sha256(path) != frozen_clip['source_sha256']:
+                    raise ValueError('Canonical local recording changed: ' + original['id'])
+                rate = frozen_clip['rate']
+                with warnings.catch_warnings(record=True) as caught:
+                    source = np.asarray(read_stereo(path, sample_rate=rate), dtype=np.float32)
+                if len(source) != frozen_clip['source_frames'] or source.shape[1] != 2:
+                    raise ValueError('Decoded frame/channel count changed')
+                preroll = np.zeros((round(rate*.1), 2), dtype=np.float32)
+                audio = np.concatenate((preroll, source, np.zeros((rate, 2), dtype=np.float32)))
+                report['clips'].append({**frozen_clip, 'decoded_float32_sha256': decoded_hash(source),
+                    'source_rms': float(rms(source)), 'source_channel_peak': np.max(np.abs(source), axis=0).astype(float).tolist(),
+                    'complete_transport_frames': len(audio), 'transport_float32_sha256': decoded_hash(audio),
+                    'decode_warnings': [str(w.message) for w in caught]})
+                for case in freeze['control_cases']:
+                    validate_frozen(freeze)
+                    name = original['id'] + '--' + case['id']
+                    record = {'id': name, 'clip_id': original['id'], 'rate': rate,
+                              'controls': case['controls'], 'status': 'started'}
+                    report['cases'].append(record);report['current'] = name
+                    write_json(folder / 'summary.json', report)
+                    configuration = scratch / (name + '.json')
+                    observation_path = observations / (name + '.json')
+                    write_json(configuration, worker_configuration(freeze['build']['library'], rate, case['controls']))
+                    command = [sys.executable, ROOT / 'comparison/candidate_host.py', configuration, observation_path]
+                    record['configuration_sha256'] = sha256(configuration)
+                    try:
+                        output = render_float32(command, audio)
+                        observed = json.loads(observation_path.read_text())
+                        meters = meter_summary(observed)
+                        signal = audio_summary(audio[:-rate], output, rate,
+                                               latency_samples=freeze['expected_latency_samples'])
+                        checks = host_checks(observed, case['controls'], rate, len(audio),
+                                             freeze['expected_latency_samples'], meters)
+                        checks.update(finite=signal['all_finite'], exact_transport_length=signal['frames'] == len(audio),
+                            no_flagged_dropouts=not signal['dropout_10ms_windows'],
+                            tail_last20ms_peak=signal['tail_last20ms_peak'] <= 1e-6,
+                            actual_binary_hash=observed.get('plugin_sha256') == freeze['build']['library_sha256'])
+                        record.update(status='rendered', signal=signal, checks=checks, meters=meters,
+                            all_signal_host_checks_pass=all(checks.values()),
+                            actual_readback=observed['readback'], native_observation=observed.get('native_observation'),
+                            observation_file=str(observation_path.relative_to(folder)), observation_sha256=sha256(observation_path))
+                        if args.retain_audio:
+                            from scipy.io import wavfile
+                            wavfile.write(folder / (name + '.wav'), rate, output)
+                        structural = ('complete_control_readback', 'native_rate_block_frames',
+                                      'reported_latency', 'engine_latency', 'engine_sample_count',
+                                      'no_host_compensation_or_normalization', 'actual_binary_hash')
+                        if not all(checks[key] for key in structural):
+                            record['status'] = 'host_contract_failure'
+                            raise ValueError('Actual host/build/readback validation failed: ' + name)
+                    except Exception as error:
+                        record.update(status='render_or_host_failure', error=repr(error), all_signal_host_checks_pass=False)
+                        if observation_path.exists():
+                            record.update(observation_file=str(observation_path.relative_to(folder)), observation_sha256=sha256(observation_path))
+                        write_json(folder / 'summary.json', report)
+                        raise
+                    write_json(folder / 'summary.json', report)
+                    print(name, record['status'], 'checks=' + str(record['all_signal_host_checks_pass']), flush=True)
+                if sha256(path) != frozen_clip['source_sha256']:
+                    raise ValueError('Canonical recording changed during its cases')
+    except Exception as error:
+        report.update(status='capture_aborted', error=repr(error))
+        write_json(folder / 'summary.json', report)
+        raise
+    report.pop('current', None)
+    report['all_signal_host_checks_pass'] = all(row['all_signal_host_checks_pass'] for row in report['cases'])
+    report['completed_cases'] = len(report['cases'])
+    report['status'] = 'complete_signal_checks_pass' if report['all_signal_host_checks_pass'] else 'complete_with_flags'
+    report['listening_acceptance'] = 'not assessed'
+    write_json(folder / 'summary.json', report)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    commands = parser.add_subparsers(dest='command', required=True)
+    p = commands.add_parser('prepare', help='Freeze policy/build/all10 metadata; no audio render')
+    p.add_argument('--manifest', type=Path, required=True)
+    p.add_argument('--build', type=Path, required=True)
+    p.add_argument('--policy', type=Path, default=POLICY)
+    p.add_argument('--latency-samples', type=int, choices=(0, 64), required=True)
+    p.add_argument('--output', type=Path, required=True)
+    p.set_defaults(run=prepare)
+    c = commands.add_parser('capture', help='Run fixed90 cases only after coordinator ready flag')
+    c.add_argument('--freeze', type=Path, required=True)
+    c.add_argument('--ready-flag', type=Path, required=True)
+    c.add_argument('--output', type=Path, required=True)
+    c.add_argument('--retain-audio', action='store_true', help='Keep full private local output WAVs for later audition')
+    c.set_defaults(run=capture)
+    args = parser.parse_args();args.run(args)
+
+
+if __name__ == '__main__':
+    main()

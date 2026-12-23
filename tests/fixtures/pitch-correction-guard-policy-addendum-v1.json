@@ -1,0 +1,10 @@
+{
+  "schema": "voxshift-pitch-correction-guard-policy-addendum-v1",
+  "base_policy_sha256": "17ee0b3bb2718036c6ce55f5ba78a6562c95757c32c5b5a4e08e5c5720513db0",
+  "base_policy_changed": false,
+  "reason": "Root explicitly requested classifying a live short-input fixture that induces no observed/pending pitch excursion as inconclusive, with a separate diagnostic-perturbation sensitivity control. CandidateA failures remain preserved.",
+  "inconclusive_short_fixture": "If the actual tracker never proposes an outlying observed/pending period, report an explicit unittest skip/inconclusive result. This is not evidence that the guard rejected a period and cannot be called a pass.",
+  "diagnostic_negative_control": "After an actual Engine capture, perturb a detached copy of the serialized diagnostic trace with an outlying trusted period. The same rejection assertion must fail. This tests assertion sensitivity only, not the production guard or audio.",
+  "accepted_native_gain": "Optional exact linear-gain CLI argument is derived externally from actual SDK control readback. No input/output gain fitting; synthetic invocations omit it and remain gain1. CandidateA diagnostic repeat proved unchanged synthetic audio and32-column trace hashes.",
+  "natural_recordings_used_for_this_addendum": false
+}

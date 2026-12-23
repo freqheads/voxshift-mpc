@@ -1,0 +1,59 @@
+{
+  "schema": "voxshift-streaming-final-review-v1",
+  "created_at_utc": "2026-12-23T07:07:04.416773+00:00",
+  "qualification": "experimental only; not promoted or installed",
+  "dsp_lab": {
+    "source_commit": "e6f2cd33f65ef3605825783325dd7b4bb6aed670"
+  },
+  "source_sha256": {
+    "plugins/VoxShift/src/LowLatencyVoiceEngine.h": "ceee89374854d04f647dc7ff917a66e8ea7bb5af41a68557aadcc21a3180233e",
+    "comparison/realtime_validation.py": "f15dd02d7143444a85d5c41c93af17747e6282c607f9b84c4c74ba973958dca3",
+    "tests/test_realtime_validation.py": "8d8b72fc1df1546cd93d570b7aaa20fadd095225f2c9363c5e651c5ce8a6b2e9"
+  },
+  "repository_suite": {
+    "command": "python -m unittest discover -s tests -v",
+    "methods_run": 218,
+    "skipped": 29,
+    "result": "OK",
+    "log_sha256": "35b36bfae1fdd5d3ca60431423f8e80d57ae3f56d6156db281e5e2494f401791",
+    "skip_scope": "Includes explicit opt-in guard/lifecycle studies and native/VST3 artifact-dependent tests. Separate R4 lifecycle/native/VST3 qualification is retained alongside this record."
+  },
+  "hygiene": {
+    "diff_check": "pass",
+    "no_tracked_audio_or_dense_arrays": "pass",
+    "changed_document_relative_links": {
+      "checked_documents": 10,
+      "missing": 0
+    }
+  },
+  "prospective_validation_correction": {
+    "policy_schema": "voxshift-realtime-initial48-policy-v2",
+    "expected_queue_default_samples": 0,
+    "historical_option_samples": 64,
+    "checks": [
+      "actual queue readback",
+      "finite/bounded wet reconstruction error",
+      "exact output stem",
+      "paired identical-prefix equality"
+    ],
+    "focused_contract_methods_passed": 4,
+    "historical_captures_rerendered": false,
+    "historical_freezes_rewritten": false,
+    "scope": "Metadata/stem/prefix contracts, not transformed-content latency acceptance."
+  },
+  "read_only_review": {
+    "default_studio_wiring_regressions_found": false,
+    "unfixed_r4_robustness_issue": "A failed tuneTarget during retuneChangedTables may leave a partial target table valid with old metadata. No failures occurred in measured cohort; fix with failure injection in a new revision before promotion.",
+    "frozen_r4_source_unchanged": true
+  },
+  "not_qualified": [
+    "universal sub-2ms transformed response",
+    "natural-vocal sonic quality",
+    "unvoiced Formant transformation",
+    "retune failure-path robustness",
+    "listening",
+    "MPC ARM execution and CPU deadlines",
+    "physical monitoring latency"
+  ],
+  "private_vocals_transferred_to_mpc": false
+}

@@ -21,6 +21,8 @@ effect for MPC standalone and VST3, with an optional MPC desktop build.
 | Integrate the engine or use the adapters | [API index](API.md) |
 | Set up shared developer tools | [DSP Lab](DSP_LAB.md) |
 | Understand the shared processing blocks | [Runtime DSP](RUNTIME_DSP.md) |
+| Evaluate the optional early pitch guard | [Pitch guard study](PITCH_GUARD.md) |
+| Investigate audio latency below 2 ms | [Streaming renderer experiment](REALTIME_RENDERER.md) |
 | Change the MPC artwork and bindings | [Skin development](../mpc-skin/README.md) |
 
 ## SDK reference and research

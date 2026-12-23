@@ -1,0 +1,220 @@
+{
+  "schema": "voxshift-low-latency-renderer-qualification-proposal-v1",
+  "status": "proposed_before_renderer_captures_not_applied_to_old_studies",
+  "created_at_utc": "2026-12-23T05:16:24.278416+00:00",
+  "objective": "Replace the2048-sample STFT renderer with verified low-delay wet pitch/formant processing, not merely a faster tracker.",
+  "bulk_delay": {
+    "hard_limit_ms_strictly_less_than": 2,
+    "engineering_target_max_samples": {
+      "44100": 64,
+      "48000": 64
+    },
+    "other_rates_proposed_target": "ceil(sampleRate*64/48000), still strictlybelow2ms",
+    "budget_includes": "Every extra audio queue, resampler delay and explicit lookahead buffer.",
+    "separate_reports": [
+      "hostADC/DAC/callback/routing",
+      "filterphase/groupdelay/energyspreading",
+      "grain/source-materialage",
+      "newnoteacquisition/settling"
+    ],
+    "claim_scope": "Actual wet signal transport; no unconditionalsub2ms unknownpitch-identification claim."
+  },
+  "controls": {
+    "mode": 0,
+    "drive": 0,
+    "mix_percent": 100,
+    "bypass": false,
+    "link": false,
+    "gain": "Exact accepted control/readback, no fitted output gain.",
+    "pitch_formant_grid_semitones": [
+      [
+        -12,
+        -12
+      ],
+      [
+        -12,
+        0
+      ],
+      [
+        -12,
+        12
+      ],
+      [
+        0,
+        -12
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        12
+      ],
+      [
+        12,
+        -12
+      ],
+      [
+        12,
+        0
+      ],
+      [
+        12,
+        12
+      ]
+    ],
+    "ratios": "Independent2^(semitones/12)forpitchandformants; endpoints0.5and2."
+  },
+  "rates_hz": {
+    "primary": 48000,
+    "qualification": [
+      44100,
+      48000,
+      96000,
+      192000
+    ],
+    "robustness_only": [
+      8000
+    ]
+  },
+  "partitions": [
+    1,
+    37,
+    128,
+    511
+  ],
+  "conditions": [
+    "cachedsteadyF0/newmaterial",
+    "coldunknownonset",
+    "silencepreroll",
+    "octave/non-octavenotechanges",
+    "constantF0amplitude/phase/envelopeevents",
+    "up/downglides",
+    "same/differentnotesilenceresume",
+    "fullbandstereo"
+  ],
+  "minimum_probe_families": {
+    "sine_f0_hz": [
+      65,
+      80,
+      110,
+      220,
+      400,
+      800
+    ],
+    "harmonic_f0_hz": [
+      80,
+      110,
+      220
+    ],
+    "source_family_qualification": "Unchangedfamilyobservercalibratedbeforecandidate; no candidate-drivenfixtureselection.",
+    "stereo": [
+      "leftonly",
+      "rightonly",
+      "coherentstereo",
+      "dualF0110/173"
+    ],
+    "timing": [
+      "impulse",
+      "broadbandburst",
+      "pairedamplitude/harmonic-envelopeperturbation"
+    ],
+    "source_generation": "DSP Lab signals; fixedphases/seeds andexplicitinput-only analyticRMSgain; no F0/event/identity feed to renderer."
+  },
+  "hard_gates": {
+    "reported_vs_actual_delay": "Truthfulrawbulkdelay,target64samplescommonrates,strictlybelow2ms.",
+    "wet_verification": "All9P/Fsettingsmustcarrycurrentmaterialinacorrectlytransformedwetpath. Dry/bypass/oldcarrier-onlytimingdoesnotpass.",
+    "prefix_causality": "Exactidenticalrawoutputthroughanyidenticalinputprefix; nofuturecallbackpeek.",
+    "partition_invariance": "Samecandidateaudio/eventtimesexactatdeclaredpartitionswithidenticalinputs/controls/reset/RNG.",
+    "static_processed_pitch_max_error_cents": 25,
+    "static_pitch_engineering_goal_cents": 5,
+    "identifiable_formant_shift_max_error_semitones": 1,
+    "octave_up_source_exclusive_grid_power_max_db_relative_to_wet_rms": -30,
+    "moderate_glide_valid_pitch_coverage_min": 0.9,
+    "moderate_glide_p95_pitch_error_cents_max": 50,
+    "control_acquisition_goal_ms_max": 100,
+    "silence_resume_goal_ms_max": 150,
+    "acquisition_metric_caution": "Causalobserverconfirmationwindowanduncertaintyreportedseparately; latercorrectfrequencycannotbackdateeffectonset.",
+    "active_10ms_rms_min_relative_to_fixed_input": 0.001,
+    "tail_last20ms_peak_max_after_1s_tail": 1e-06,
+    "neutral_band_gain_error_db_max": 0.1,
+    "nonfinite_output_samples": 0,
+    "new_audio_or_output_normalization": "Forbidden",
+    "listening_acceptance": "Requiredseparately;noscientificmetriccreatesalisteningverdict."
+  },
+  "timing_fields": [
+    "first_above_minus60dbfs",
+    "peak",
+    "energy_centroid",
+    "energy_10_50_90_percent",
+    "transformed_band_difference_response",
+    "observer_window_and_confirmation",
+    "source_support_and_prediction_horizon"
+  ],
+  "psola_assessment": {
+    "conditional_bound": "Ifwholecenteredanalysisgrainmustfinishbeforeearliestsynthesissample: D>=R_analysis+L_synthesis+anyadditionalepochfinalizationage.",
+    "symmetric_example": "R=L=TgivesD>=2TforTHATscheduler;notuniversalforeveryPSOLA/streaming/predictivealgorithm.",
+    "examples": [
+      {
+        "f0_hz": 65,
+        "period_ms": 15.384615384615385,
+        "conditional_two_period_ms": 30.76923076923077
+      },
+      {
+        "f0_hz": 110,
+        "period_ms": 9.090909090909092,
+        "conditional_two_period_ms": 18.181818181818183
+      },
+      {
+        "f0_hz": 220,
+        "period_ms": 4.545454545454546,
+        "conditional_two_period_ms": 9.090909090909092
+      },
+      {
+        "f0_hz": 400,
+        "period_ms": 2.5,
+        "conditional_two_period_ms": 5.0
+      },
+      {
+        "f0_hz": 800,
+        "period_ms": 1.25,
+        "conditional_two_period_ms": 2.5
+      }
+    ],
+    "prediction_limits": "CachedF0canallowfaststeadysynthesis; arbitrarynewcontent/pitch/noisemustnotbefalselyclaimedknown. Testunpredictableeventswithoutfixturetruth."
+  },
+  "candidate_directions": [
+    "causal/past-grainPSOLAwithsupportageaccounting",
+    "predictivesource-filterresynthesis",
+    "model-predictiveharmonicresynthesis"
+  ],
+  "execution_order": [
+    "onefixed48k9settingwetcohort",
+    "cold/change/resume/stereoandcausality",
+    "rate/lifecycle/realtime",
+    "actualEngine-native-VST3acceptedcontrolparity",
+    "MPCARMexecutionwhereauthorized",
+    "preregisterednatural/listeningacceptance"
+  ],
+  "old_policies_unchanged": true,
+  "reference_hashes": {
+    "/private/tmp/voxshift-pitch-change-guard/tests/fixtures/pitch-correction-guard-policy.json": "17ee0b3bb2718036c6ce55f5ba78a6562c95757c32c5b5a4e08e5c5720513db0",
+    "/private/tmp/voxshift-extreme-latency-review/sub2ms-asymmetric/summary.json": "28f66823c973a4fa63aa1e4f62cd64f763851e4af7e240094bc6295bf08f43be",
+    "/private/tmp/voxshift-rolling-pitch-final-bridge/report.json": "f06b8f8dce228e89157e85d852bed5208ccc71abd28fb4399bea45f11dea01f1"
+  },
+  "markdown_policy_sha256": "4f77d017277cf649c45dbe1d9fbe217653ee9151f96357fd23f02f3a9fa4dad9",
+  "actions_performed": [
+    "readexistingresearch",
+    "writeproposal"
+  ],
+  "actions_not_performed": [
+    "rendererbuild",
+    "audiorender",
+    "naturalrecordingread",
+    "runtimeedit",
+    "install",
+    "commit",
+    "push"
+  ]
+}

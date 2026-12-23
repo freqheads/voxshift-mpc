@@ -1,0 +1,181 @@
+{
+  "schema": "voxshift-R4-vst3-compact-evidence-v1",
+  "original_report": {
+    "report_basename": "summary.json",
+    "report_sha256": "674f7d17cddc87a361cc773ed33782d29525111697b5e484ca70fe72e2ad48ae"
+  },
+  "status": "passed_with_retained_initial_GUI_environment_abort",
+  "dsp_lab": {
+    "package": "freqheads-dsp-lab",
+    "version": "1.2.0.dev8",
+    "source_commit": "e6f2cd33f65ef3605825783325dd7b4bb6aed670"
+  },
+  "final_bundles_equal_tested_bundles": true,
+  "scope": "Build and local host/adapter format interoperability only. No install, release, MPC execution, natural audio or whole-renderer quality/physical-latency/CPU claim.",
+  "Studio": {
+    "all_five_original_host_methods_passed_across_initial_and_GUI_supplement": true,
+    "methods": [
+      {
+        "name": "test_01_static_actual_exported_vst3_matches_native",
+        "status": "passed"
+      },
+      {
+        "name": "test_02_actual_host_reports_and_preserves_latency",
+        "status": "passed"
+      },
+      {
+        "name": "test_04_actual_host_link_snap_static_states_and_zero_pitch",
+        "status": "passed"
+      },
+      {
+        "name": "test_05_actual_host_link_coordinates_and_edited_state_roundtrip",
+        "status": "passed"
+      },
+      {
+        "name": "test_06_actual_host_mono_negotiation_matches_duplicated_native_left",
+        "status": "passed"
+      }
+    ],
+    "static_actual_native_export_cases": 81,
+    "original_latency_samples": 2048,
+    "gates": "Unchanged original Studio2048, audio, controller, editor, mono and state tests; no skip or threshold relaxation."
+  },
+  "R4": {
+    "actual_native_export_cases": 21,
+    "all_complete_float32_bytes_exact": true,
+    "max_absolute_error": 0.0,
+    "reported_latency_samples": 0,
+    "state_audio_exact": true,
+    "adapter_scope": "200 selected-native exact cohorts plus common state/control/rapid automation/editor checks. Explicit custom builds identify25 Studio-only legacy internal-engine sound oracle cases as inapplicable; those remain active/passing in Studio."
+  },
+  "builds": {
+    "studio": {
+      "original_report": {
+        "report_basename": "studio-build.json",
+        "report_sha256": "f66ed64e3b14a0edc1dd0df601d3fe3021ee7b607357fb575289790a520a3efb"
+      },
+      "status": "passed",
+      "variant": "studio",
+      "driver_sha256": "07fea9cebc753895adc422e410dde03139f3f44c3fd8556b35dae34237e69105",
+      "source_sha256": {
+        "desktop/CMakeLists.txt": "e02afae0150e94718b30710ed2599e1399400abfa2603751d16a9f04688e2e0e",
+        "desktop/PluginProcessor.cpp": "7de637dff450db5df326dc4ab710031c732f5d471be3a5d4eec45bf392ec8687",
+        "desktop/AdapterTests.cpp": "d8a121db87ef244045f72b544ea61d959cf662ad1e2edfad9bc53c46563203cd"
+      },
+      "juce_git_head": "29396c22c93392d6738e021b83196283d6e4d850",
+      "failures": [],
+      "bundle_hashes": {
+        "Contents/Info.plist": "405cb8b89686569c1a6f5fb24e48429f9d90427b75fe17e1b234a5757e6ad2ef",
+        "Contents/MacOS/VoxShift": "0b1f145f2b6387a19a823d7166c29451fce31a6ba6057a0437a02dc8c3cf1be1",
+        "Contents/PkgInfo": "d06a80ba92de0833d0ed03de1b02b7c8913f126d9e8c8931b190765dd5d83b11",
+        "Contents/Resources/Content/DSP-Lab-LICENSE.txt": "a59a7de54b9945f0db820f0de1dad070f47823e276d32bdf9c83be0e79736bb2",
+        "Contents/Resources/Content/JUCE-LICENSE.md": "2633539bb26d244f0966fbc4df59400ea99bdf575fa96291851c1c3ff3456146",
+        "Contents/Resources/Content/THIRD_PARTY_NOTICES.md": "3e976705043fcf2bd4f95832d6b015b9149ae224442e4f5036cba5abad642cdc",
+        "Contents/Resources/Content/VoxShift-MPC-SDK-LICENSE.txt": "45ef332006f9958d3d342bd23b09ce18f728364de6173e10e1c54c4e8465c36c",
+        "Contents/Resources/moduleinfo.json": "f5cb17684f6d8fa0ecc7505ac0886fa85d2bf632745964e6770d9dbebd7f61c1",
+        "Contents/_CodeSignature/CodeResources": "412bcf0cfb427e8d5e61ff89379548b48c9613b6a2c28e2b5eba702ba08e1dcb"
+      },
+      "inputs_unchanged": true,
+      "steps": [
+        {
+          "label": "invalid-source",
+          "returncode": 1,
+          "log_sha256": "46df58bca2264fc8d03993954377b2b1275f3a4075f6ce94a93e1463b6f459ad"
+        },
+        {
+          "label": "configure",
+          "returncode": 0,
+          "log_sha256": "f23d43783a870b79afb96614d6c360f09fe8f0208454c4a8e6f48830f28e19ec"
+        },
+        {
+          "label": "build",
+          "returncode": 0,
+          "log_sha256": "e10f98ce4288f58b45683a1cfa230ef09df61b6c6fdafb911a0689b784f348e1"
+        },
+        {
+          "label": "ctest",
+          "returncode": 0,
+          "log_sha256": "8e0c0db65e91dea479dba6364e62896a6478f8f08a4f8462128b83036489bb21"
+        },
+        {
+          "label": "signature",
+          "returncode": 0,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    "R4": {
+      "original_report": {
+        "report_basename": "R4-build.json",
+        "report_sha256": "598e39ad707672c850b05115c2a7c076abc231b82cb67d48ec30de57ace664fd"
+      },
+      "status": "passed",
+      "variant": "R4",
+      "driver_sha256": "07fea9cebc753895adc422e410dde03139f3f44c3fd8556b35dae34237e69105",
+      "source_sha256": {
+        "desktop/CMakeLists.txt": "e02afae0150e94718b30710ed2599e1399400abfa2603751d16a9f04688e2e0e",
+        "desktop/PluginProcessor.cpp": "7de637dff450db5df326dc4ab710031c732f5d471be3a5d4eec45bf392ec8687",
+        "desktop/AdapterTests.cpp": "d8a121db87ef244045f72b544ea61d959cf662ad1e2edfad9bc53c46563203cd"
+      },
+      "juce_git_head": "29396c22c93392d6738e021b83196283d6e4d850",
+      "failures": [],
+      "bundle_hashes": {
+        "Contents/Info.plist": "405cb8b89686569c1a6f5fb24e48429f9d90427b75fe17e1b234a5757e6ad2ef",
+        "Contents/MacOS/VoxShift": "b6824d345923fec6c68847a359376b3046093f6d247b5435b066432b9c705cbd",
+        "Contents/PkgInfo": "d06a80ba92de0833d0ed03de1b02b7c8913f126d9e8c8931b190765dd5d83b11",
+        "Contents/Resources/Content/DSP-Lab-LICENSE.txt": "a59a7de54b9945f0db820f0de1dad070f47823e276d32bdf9c83be0e79736bb2",
+        "Contents/Resources/Content/JUCE-LICENSE.md": "2633539bb26d244f0966fbc4df59400ea99bdf575fa96291851c1c3ff3456146",
+        "Contents/Resources/Content/THIRD_PARTY_NOTICES.md": "3e976705043fcf2bd4f95832d6b015b9149ae224442e4f5036cba5abad642cdc",
+        "Contents/Resources/Content/VoxShift-MPC-SDK-LICENSE.txt": "45ef332006f9958d3d342bd23b09ce18f728364de6173e10e1c54c4e8465c36c",
+        "Contents/Resources/moduleinfo.json": "f5cb17684f6d8fa0ecc7505ac0886fa85d2bf632745964e6770d9dbebd7f61c1",
+        "Contents/_CodeSignature/CodeResources": "412bcf0cfb427e8d5e61ff89379548b48c9613b6a2c28e2b5eba702ba08e1dcb"
+      },
+      "inputs_unchanged": true,
+      "steps": [
+        {
+          "label": "configure",
+          "returncode": 0,
+          "log_sha256": "17bd7708ca432007d44228320f4af6c2eec427fa6d3b0148a39bfc76c3ce93fa"
+        },
+        {
+          "label": "build",
+          "returncode": 0,
+          "log_sha256": "dc9bc540e9e59b442d6dcb6a81e894a70ae3e53105a60c964532c487e869b0ca"
+        },
+        {
+          "label": "ctest",
+          "returncode": 0,
+          "log_sha256": "820d4cf1a6417d88cf25f6c9ec53e8bf731e43374eca6bbf8baf9496cc0d2a05"
+        },
+        {
+          "label": "signature",
+          "returncode": 0,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    }
+  },
+  "final_source_option_validation": {
+    "original_report": {
+      "report_basename": "final-source-option.json",
+      "report_sha256": "36323280860a6053d3121fe420fb6ed53816f30414c98fdf1b1165040f8732a9"
+    },
+    "status": "passed",
+    "driver_sha256": "c0d6a26cca74e89bbd82fcded5863e16bb164f56f98911f88a99d898e65089b7",
+    "failures": [],
+    "reason": "CMake nonempty check also rejects false-like nonempty FILEPATH values; C++ files and compile selection remain unchanged.",
+    "variants": {
+      "studio": {
+        "bundle_hashes_unchanged": true
+      },
+      "R4": {
+        "bundle_hashes_unchanged": true
+      }
+    }
+  },
+  "retained_initial_environment_abort": {
+    "artifact_sha256": "c714e49e3e901ec94882bc60d830ff53fe3b41170f63d37df192650f1a4367f1",
+    "reason": "AppKit application registration aborted in the sandbox before plugin GUI assertions; unfinished methods subsequently passed in a GUI-capable run. Original audio methods were not silently discarded.",
+    "GUI_supplement_sha256": "11967a710d7841ca235c970a7e27f9455d049b87511e213f4001f5a22ec48e79"
+  }
+}
