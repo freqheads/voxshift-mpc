@@ -7,6 +7,7 @@ callbacks, controls and the acceptance cohort. Never use it to install a plugin.
 import argparse
 import importlib.util
 import json
+import math
 import os
 from pathlib import Path
 import platform
@@ -122,8 +123,8 @@ def measure(args):
                 result=subprocess.run(argv,check=True,capture_output=True,text=True,timeout=120)
                 row[label]=json.loads(result.stdout)
                 write_json(destination/(case+'-pair'+str(index)+'-'+label+'.json'),row[label])
-            for field in ('last_block_energy','last_block_peak','host_notifications','latency_samples'):
-                if row['reference'][field]!=row['candidate'][field]:raise ValueError('Benchmark output/readback differs: '+field)
+            row['comparison']=fixed_state_comparison(row['reference'],row['candidate'])
+            if not row['comparison']['equal']:raise ValueError('Benchmark controls, terminal audio or fixed-latency contract differs')
             pairs.append(row)
         reports[case]=summarize_pairs(pairs)
         write_json(destination/'summary.json',{'schema':'voxshift-cpu20-timing-v1','platform':platform.platform(),
@@ -132,12 +133,86 @@ def measure(args):
         print(case,'CPU reduction percent',reports[case]['statistics']['cpu']['reduction_percent']['median'],flush=True)
 
 
+def fixed_state_comparison(reference, candidate):
+    """Compare two raw probe readbacks under the fixed-study state contract.
+
+    Applies to timed and untimed probes; does not establish full output parity.
+    Eight actual normalized controls and terminal audio must match exactly.
+    Modern libraries must confirm FixedStudio and 2048 applied samples;
+    selector-less legacy libraries retain their explicit as-built provenance
+    and 2048 reported samples. Callback counts and selection provenance stay
+    in the raw records without becoming signal-preservation requirements.
+    Missing snapshots raise ValueError instead of silently using old reports.
+    """
+    policies = {}
+    for label, readback in (('reference', reference), ('candidate', candidate)):
+        if not isinstance(readback, dict):
+            raise ValueError('Missing probe readback: '+label)
+        parameters = readback.get('audio_parameters_normalized')
+        if (not isinstance(parameters, list) or len(parameters) != 8 or
+                any(type(value) not in (int, float) or not math.isfinite(value) or
+                    not 0 <= value <= 1 for value in parameters)):
+            raise ValueError('Expected eight actual normalized audio controls: '+label)
+        for key in ('last_block_energy', 'last_block_peak'):
+            value = readback.get(key)
+            if type(value) not in (int, float) or not math.isfinite(value) or value < 0:
+                raise ValueError('Expected finite terminal audio summary: '+label)
+        if any(key not in readback for key in
+               ('latency_policy_api', 'latency_policy_readback', 'applied_latency_samples')):
+            raise ValueError('Rebuild the CPU probe for explicit policy observations: '+label)
+        api = readback.get('latency_policy_api')
+        if type(api) is int and api == 1:
+            policies[label] = (readback.get('latency_policy') == 'fixed' and
+                               readback.get('latency_policy_readback') == 0 and
+                               readback.get('applied_latency_samples') == 2048)
+        elif type(api) is int and api == 0:
+            policies[label] = (readback.get('latency_policy') == 'legacy_as_built' and
+                               readback.get('latency_policy_readback') is None and
+                               readback.get('applied_latency_samples') is None)
+        else:
+            policies[label] = False
+    left, right = reference, candidate
+    context = ('schema', 'case', 'sample_rate', 'block_size', 'iterations', 'warmup_iterations')
+    checks = {
+        'audio_controls_equal': left['audio_parameters_normalized'] == right['audio_parameters_normalized'],
+        'workload_equal': all(key in left and key in right and left[key] == right[key] for key in context),
+        'reported_latency_fixed': left.get('latency_samples') == right.get('latency_samples') == 2048,
+        'fixed_policy_evidence': policies,
+        'terminal_audio_equal': all(key in left and key in right and left[key] == right[key]
+                                    for key in ('last_block_energy', 'last_block_peak')),
+    }
+    checks['equal'] = all(value if not isinstance(value, dict) else all(value.values())
+                          for value in checks.values())
+    return checks
+
+
+def quality_comparison(reference, candidate):
+    """Add exact full-output and untimed requirements to the fixed-state gate.
+
+    Each input contains ``sha256``, positive ``bytes`` and raw ``readback``.
+    The raw readbacks and callback/provenance counters are never modified.
+    """
+    for label, output in (('reference', reference), ('candidate', candidate)):
+        if not isinstance(output.get('sha256'), str) or len(output['sha256']) != 64:
+            raise ValueError('Missing output digest: '+label)
+        if type(output.get('bytes')) is not int or output['bytes'] <= 0:
+            raise ValueError('Missing output byte count: '+label)
+    left, right = reference.get('readback'), candidate.get('readback')
+    checks = fixed_state_comparison(left, right)
+    checks.update(
+        audio_bytes_equal=all(reference[key] == candidate[key] for key in ('sha256', 'bytes')),
+        untimed=all(row.get('timed') is False and row.get('wall_seconds') == 0 and
+                    row.get('cpu_seconds') == 0 for row in (left, right)))
+    checks['equal'] = checks['equal'] and checks['audio_bytes_equal'] and checks['untimed']
+    return checks
+
+
 def quality(args):
     reference=verified_build(args.reference);candidate=verified_build(args.candidate)
     runner=verified_runner();probe=runner['binaries']['native'];checks=[]
     report={'schema':'voxshift-cpu20-native-quality-v1','status':'running','exact':False,
         'builds':{'reference':reference,'candidate':candidate},'runner':runner,'checks':checks,
-        'scope':'Unfitted raw float32 complete actual-plugin outputs and terminal state; static cases only. Automation/reset source oracle is separate.'}
+        'scope':'Exact unfitted complete float32 outputs, actual eight-control state, terminal audio summaries and fixed policy/latency; static cases only. Raw callback counts and policy-selection provenance are retained separately. Automation/reset source oracle is separate.'}
     args.out.parent.mkdir(parents=True,exist_ok=True)
     if args.out.exists():raise FileExistsError(args.out)
     write_json(args.out,report)
@@ -159,9 +234,10 @@ def quality(args):
                             current[label+'_execution']={'argv':argv,'returncode':result.returncode,'stdout':result.stdout,'stderr':result.stderr}
                             result.check_returncode()
                             outputs.append({'sha256':sha256(output),'bytes':output.stat().st_size,'readback':json.loads(result.stdout)})
-                        same=all(outputs[0][field]==outputs[1][field] for field in ('sha256','bytes','readback'))
-                        checks.append({'rate':rate,'block':block,'case':case,'equal':same,'outputs':outputs})
-                        if not same:raise ValueError('Native output differs')
+                        comparison=quality_comparison(outputs[0],outputs[1])
+                        checks.append({'rate':rate,'block':block,'case':case,
+                                       'equal':comparison['equal'],'comparison':comparison,'outputs':outputs})
+                        if not comparison['equal']:raise ValueError('Native output, controls or fixed-latency contract differs')
             report.pop('current',None)
             report.update(status='passed',exact=True)
         except Exception as error:

@@ -4,7 +4,10 @@ import base64
 import ctypes as C
 import json
 from pathlib import Path
+import struct
 import sys
+import threading
+import time
 import unittest
 
 import numpy as np
@@ -13,7 +16,8 @@ from dsp_lab.signals import time_axis, tone, stereo
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT/'comparison'))
-from candidate_host import Dispatch, EP, DEFAULTS, render
+from candidate_host import (Dispatch, EP, DEFAULTS, LATENCY_VENDOR_INDEX, render,
+                            select_latency_policy)
 from run import CANDIDATE
 
 PROGRAMS = [[0,0,0,0,0,0,100,0], [-3,-12,-3,0,0,15,55,0], [-3,12,2,0,0,5,35,0],
@@ -22,7 +26,8 @@ RANGES = [(-24,12),(-12,12),(-12,12),(0,1),(0,2),(0,100),(0,100),(0,1)]
 
 
 @contextmanager
-def loaded(path=CANDIDATE, rate=48000, block=128, host_trace=None):
+def loaded(path=CANDIDATE, rate=48000, block=128, host_trace=None,
+           latency_policy='fixed', latency_trace=None):
     events, cache = [], {}
 
     @Dispatch
@@ -35,19 +40,29 @@ def loaded(path=CANDIDATE, rate=48000, block=128, host_trace=None):
         if op == 0:
             events.append((index, float(opt)))
             cache[index] = float(opt)
+        if op == 13:
+            if latency_trace is not None:
+                latency_trace.append({'samples': int(effect.contents.initialDelay),
+                                      'thread': threading.get_ident()})
+            return 1
         return 0
 
     library = C.CDLL(str(path))
     entry = library.VSTPluginMain;entry.argtypes=[Dispatch];entry.restype=EP
     effect = entry(callback);e=effect.contents
     d = lambda op,index=0,value=0,ptr=None,opt=0: e.dispatcher(effect,op,index,value,ptr,opt)
-    for _ in range(2):
-        d(10,opt=rate);d(11,value=max(block,128));d(0)
-    d(2,value=0);d(12,value=1)
+    active = False
     try:
+        select_latency_policy(d, latency_policy)
+        for _ in range(2):
+            d(10,opt=rate);d(11,value=max(block,128));d(0)
+        d(2,value=0);d(12,value=1)
+        active = True
         yield effect,d,events,cache
     finally:
-        d(12,value=0);d(1)
+        if active:
+            d(12,value=0)
+        d(1)
 
 
 def process(effect, source, block=128):
@@ -83,6 +98,31 @@ def extra_state(data):
         offset+=1+data[offset]+4+(4 if version>=2 else 0)
     size=int.from_bytes(data[offset:offset+4],'little')
     return data[offset+4:offset+4+size]
+
+
+class LatencyPolicyAdapterTests(unittest.TestCase):
+    def test_legacy_library_stays_as_built_and_cannot_emulate_adaptive(self):
+        calls = []
+        def legacy_dispatch(op, index=0, value=0, ptr=None, opt=0):
+            calls.append((op, index, value, opt))
+            return 0
+        fixed = select_latency_policy(legacy_dispatch, 'fixed')
+        self.assertEqual(fixed['effective'], 'legacy_as_built')
+        self.assertEqual(fixed['selection'], 'unsupported')
+        self.assertEqual(calls, [(50, LATENCY_VENDOR_INDEX, 0, 0)])
+        calls.clear()
+        with self.assertRaisesRegex(ValueError, 'unavailable'):
+            select_latency_policy(legacy_dispatch, 'adaptive')
+        self.assertEqual(calls, [(50, LATENCY_VENDOR_INDEX, 0, 0)])
+
+    def test_fixed_only_engine_rejects_adaptive_before_a_policy_setter(self):
+        calls = []
+        def fixed_engine(op, index=0, value=0, ptr=None, opt=0):
+            calls.append(value)
+            return {0: 1, 4: 0}[value]
+        with self.assertRaisesRegex(ValueError, 'unavailable'):
+            select_latency_policy(fixed_engine, 'adaptive')
+        self.assertEqual(calls, [0, 4])
 
 
 @unittest.skipUnless(CANDIDATE.exists(),'Build the native plugin first')
@@ -627,6 +667,247 @@ class ConceptPluginTests(unittest.TestCase):
             a,_=render(old,source,48000,128,controls)
             b,_=render(CANDIDATE,source,48000,128,controls)
             np.testing.assert_array_equal(a,b)
+
+
+@unittest.skipUnless(CANDIDATE.exists(), 'Build the native plugin first')
+class NativeAdaptiveLatencyTests(unittest.TestCase):
+    """Actual native routing; historical tests above explicitly select Fixed."""
+
+    @staticmethod
+    def query(dispatch, operation):
+        return dispatch(50, index=LATENCY_VENDOR_INDEX, value=operation)
+
+    def require_adaptive_native(self, effect, dispatch):
+        self.assertEqual(self.query(dispatch, 0), 1, 'Rebuild the native policy API')
+        self.assertEqual(self.query(dispatch, 4), 1)
+        self.assertEqual(self.query(dispatch, 1), 1, 'Actual native default must be AdaptiveNeutral')
+
+    def accepted_output_gain(self, dispatch):
+        # Read the accepted physical Output from the SDK state record, not
+        # display text or fitted audio. Its normalized Float can decode to a
+        # tiny nonzero dB value on a platform using fused arithmetic.
+        state = chunk(dispatch)
+        length = state[12]
+        self.assertEqual(state[13:13+length], b'output')
+        plain = struct.unpack_from('<f', state, 13+length)[0]
+        return np.float32(np.power(np.float32(10), np.float32(plain)/np.float32(20)))
+
+    def wait_reported(self, effect, samples, notifications=None):
+        # Audio advances the route; this bounded wait services only the
+        # non-audio metadata publisher after the processing callback returned.
+        deadline = time.monotonic()+1
+        def ready():
+            return effect.contents.initialDelay == samples and (notifications is None or
+                any(item['samples'] == samples for item in notifications))
+        while not ready() and time.monotonic() < deadline:
+            time.sleep(.002)
+        self.assertEqual(effect.contents.initialDelay, samples)
+        if notifications is not None:
+            self.assertTrue(any(item['samples'] == samples for item in notifications))
+
+    @staticmethod
+    def signal(rate, seconds):
+        t = time_axis(rate, round(rate*seconds))
+        return stereo(tone(t, 173, .17), tone(t, 281, .11)).astype('float32')
+
+    def test_native_default_is_immediate_and_explicit_fixed_keeps_original_delay(self):
+        for rate, block in ((44100, 37), (48000, 1), (48000, 128), (96000, 511)):
+            source = np.zeros((8192, 2), dtype='float32')
+            source[37] = [.25, -.125]
+            with self.subTest(rate=rate, block=block):
+                with loaded(rate=rate, block=block, latency_policy='native') as (effect, d, events, cache):
+                    self.require_adaptive_native(effect, d)
+                    self.assertEqual(self.query(d, 3), 0)
+                    self.assertEqual(effect.contents.initialDelay, 0)
+                    expected = source*self.accepted_output_gain(d)
+                    np.testing.assert_array_equal(process(effect, source, block), expected)
+                fixed, manifest = render(CANDIDATE, source, rate, block, DEFAULTS,
+                                         latency_policy='fixed')
+                self.assertEqual(manifest['latency_policy']['effective'], 'fixed')
+                self.assertEqual(manifest['reported_latency_samples'], 2048)
+                self.assertEqual(int(np.argmax(np.abs(fixed[:, 0]))), 37+2048)
+                np.testing.assert_allclose(fixed[2048:], source[:-2048], atol=1e-7, rtol=0)
+
+    def test_native_policy_selector_is_quiescent_and_does_not_change_controls(self):
+        with loaded(latency_policy='native') as (effect, d, events, cache):
+            self.require_adaptive_native(effect, d)
+            self.assertEqual(d(50, index=LATENCY_VENDOR_INDEX, value=2, opt=0), 0)
+            self.assertEqual(self.query(d, 1), 1)
+            d(12, value=0)
+            before = [effect.contents.getParameter(effect, i) for i in range(8)]
+            for invalid in (-1, .5, 2):
+                self.assertEqual(d(50, index=LATENCY_VENDOR_INDEX, value=2, opt=invalid), 0)
+            self.assertEqual(d(50, index=LATENCY_VENDOR_INDEX, value=2, opt=0), 1)
+            self.assertEqual(self.query(d, 1), 0)
+            self.assertEqual(self.query(d, 3), 2048)
+            self.assertEqual(effect.contents.initialDelay, 2048)
+            self.assertEqual([effect.contents.getParameter(effect, i) for i in range(8)], before)
+            d(12, value=1)
+            self.assertEqual(self.query(d, 3), 2048)
+
+
+    def test_shifted_audio_matches_fixed_and_return_requires_real_quiet(self):
+        rate = 48000
+        for block in (37, 128, 511):
+            with self.subTest(block=block), loaded(rate=rate, block=block, latency_policy='native') as adaptive, loaded(rate=rate, block=block) as fixed:
+                effect, d, events, cache = adaptive
+                self.require_adaptive_native(effect, d)
+                reference, fixed_d, _, _ = fixed
+                # Consume the initial program reset before this live gesture;
+                # otherwise the first audio callback could start directly in
+                # Studio and never exercise an active direct-to-Studio fade.
+                warm = self.signal(rate, .1)
+                process(effect, warm, block);process(reference, warm, block)
+                self.assertEqual(self.query(d, 3), 0)
+                for instance in (effect, reference):
+                    instance.contents.setParameter(instance, 1, 19/24)
+                source = self.signal(rate, .75)
+                actual, expected = process(effect, source, block), process(reference, source, block)
+                self.assertTrue(np.isfinite(actual).all())
+                self.assertEqual(self.query(d, 3), 2048)
+                np.testing.assert_array_equal(actual[8192:], expected[8192:])
+                self.wait_reported(effect, 2048)
+                for instance in (effect, reference):
+                    instance.contents.setParameter(instance, 1, .5)
+                source = self.signal(rate, .75)
+                actual, expected = process(effect, source, block), process(reference, source, block)
+                self.assertEqual(self.query(d, 3), 2048, 'A busy vocal must not jump back in time')
+                np.testing.assert_array_equal(actual, expected)
+                process(effect, np.zeros((3*rate, 2), dtype='float32'), block)
+                self.assertEqual(self.query(d, 3), 0)
+                self.wait_reported(effect, 0)
+                impulse = np.zeros((4096, 2), dtype='float32');impulse[37] = [.125, -.25]
+                expected = impulse*self.accepted_output_gain(d)
+                np.testing.assert_array_equal(process(effect, impulse, block), expected)
+
+    def test_modes_and_legacy_linked_offsets_keep_the_delayed_path(self):
+        rate = 48000
+        for mode in (1, 2):
+            with self.subTest(mode=mode), loaded(latency_policy='native') as (effect, d, events, cache):
+                self.require_adaptive_native(effect, d)
+                d(12, value=0)
+                effect.contents.setParameter(effect, 4, mode/2)
+                d(12, value=1)
+                process(effect, self.signal(rate, .5))
+                self.assertEqual(self.query(d, 3), 2048)
+                self.wait_reported(effect, 2048)
+        with loaded(latency_policy='native') as (effect, d, events, cache), loaded() as (fixed, fixed_d, _, _):
+            d(12, value=0)
+            effect.contents.setParameter(effect, 3, 1)
+            state = chunk(d)
+            self.assertEqual(extra_state(state), state[-6:])
+            legacy = state[:-6]+bytes((3, 0))+struct.pack('<f', 6)
+            restore(d, legacy);restore(fixed_d, legacy)
+            d(12, value=1)
+            source = self.signal(rate, .5)
+            actual, expected = process(effect, source), process(fixed, source)
+            self.assertEqual(effect.contents.getParameter(effect, 1), .5)
+            self.assertEqual(effect.contents.getParameter(effect, 2), .5)
+            self.assertEqual(self.query(d, 3), 2048, 'A hidden legacy offset is not neutral')
+            np.testing.assert_array_equal(actual, expected)
+
+    def test_quiet_handoff_and_nearby_pad_are_exact_across_callback_sizes(self):
+        rate = 48000
+        event = rate//4
+        voiced = self.signal(rate, event/rate)
+
+        def start_shifted(effect, dispatch):
+            dispatch(12, value=0)
+            effect.contents.setParameter(effect, 1, 19/24)
+            dispatch(12, value=1)
+            self.assertEqual(self.query(dispatch, 3), 2048)
+
+        # Discover the actual no-probe handoff using one-sample callbacks,
+        # then place hits just before, at and after that eligibility boundary.
+        # This is event placement, not fitted audio alignment or compensation.
+        with loaded(latency_policy='native', block=1) as (effect, d, events, cache):
+            self.require_adaptive_native(effect, d)
+            start_shifted(effect, d)
+            process(effect, voiced, 1)
+            effect.contents.setParameter(effect, 1, .5)
+            quiet = np.zeros((1, 2), dtype='float32')
+            handoff = None
+            for elapsed in range(1, rate+1):
+                process(effect, quiet, 1)
+                if self.query(d, 3) == 0:
+                    handoff = event+elapsed
+                    break
+            self.assertIsNotNone(handoff, 'Neutral quiet input never reached the direct path')
+
+        for offset in (-1, 0, 1):
+            hit = handoff+offset
+            source = np.zeros((handoff+8192, 2), dtype='float32')
+            source[:event] = voiced
+            source[hit] = [.25, -.125]
+            reference = None
+            for block in (1, 37, 128, 511):
+                with self.subTest(hit_offset=offset, block=block), loaded(latency_policy='native', block=block) as (effect, d, events, cache):
+                    start_shifted(effect, d)
+                    gain = self.accepted_output_gain(d)
+                    before = process(effect, source[:event], block)
+                    # Every run writes the SAME control at the SAME sample.
+                    # Do not split callbacks at the later probe hit: doing so
+                    # would conceal a callback-end-only handoff regression.
+                    effect.contents.setParameter(effect, 1, .5)
+                    after = process(effect, source[event:], block)
+                    actual = np.concatenate((before, after))
+                    if reference is None:
+                        reference = actual
+                        if offset >= 0:
+                            np.testing.assert_array_equal(actual[hit], source[hit]*gain)
+                        else:
+                            self.assertLess(float(np.max(np.abs(actual[hit]))), 1e-5)
+                    else:
+                        np.testing.assert_array_equal(actual, reference)
+
+    def test_immediate_path_conditions_input_and_retains_drive_mix_gain_and_bypass(self):
+        source = np.array([[np.nan, np.inf], [-np.inf, .25], [9, -9], [0, 0]], dtype='float32')
+        with loaded(latency_policy='native') as (effect, d, events, cache):
+            self.require_adaptive_native(effect, d)
+            gain = self.accepted_output_gain(d)
+            np.testing.assert_array_equal(process(effect, source),
+                np.array([[0, 0], [0, .25], [8, -8], [0, 0]], dtype='float32')*gain)
+        rate = 48000
+        source = np.concatenate((np.zeros((4096, 2), dtype='float32'), self.signal(rate, .5),
+                                 np.zeros((8192, 2), dtype='float32')))
+        for controls in ({'Output': -6}, {'Drive': 25}, {'Drive': 100, 'Mix': 55},
+                         {'Drive': 100, 'Mix': 0}, {'Drive': 100, 'Bypass': 1}):
+            settings = {**DEFAULTS, **controls}
+            immediate, live = render(CANDIDATE, source, rate, 128, settings, latency_policy='native')
+            delayed, studio = render(CANDIDATE, source, rate, 128, settings, latency_policy='fixed')
+            with self.subTest(controls=controls):
+                self.assertEqual(live['reported_latency_samples'], 0)
+                self.assertEqual(studio['reported_latency_samples'], 2048)
+                # Explicit known route offset, no fitted gain/delay. Original
+                # FFT neutral reconstruction has float32 roundoff. This new
+                # direct/FFT comparison is not an exact-preservation cohort.
+                np.testing.assert_allclose(immediate[:-2048], delayed[2048:], atol=5e-6, rtol=2e-5)
+
+    def test_latency_notifications_are_off_audio_thread_and_stop_at_close(self):
+        trace = []
+        processing_thread = threading.get_ident()
+        with loaded(latency_policy='native', latency_trace=trace) as (effect, d, events, cache):
+            self.require_adaptive_native(effect, d)
+            process(effect, self.signal(48000, .1), 37)
+            self.assertEqual(self.query(d, 3), 0)
+            trace.clear()
+            effect.contents.setParameter(effect, 2, .75)
+            process(effect, self.signal(48000, .5), 37)
+            self.assertEqual(self.query(d, 3), 2048)
+            self.wait_reported(effect, 2048, trace)
+            effect.contents.setParameter(effect, 2, .5)
+            process(effect, np.zeros((3*48000, 2), dtype='float32'), 37)
+            self.assertEqual(self.query(d, 3), 0)
+            self.wait_reported(effect, 0, trace)
+            self.assertTrue(any(item['samples'] == 2048 for item in trace))
+            self.assertTrue(any(item['samples'] == 0 for item in trace))
+            self.assertTrue(all(item['thread'] != processing_thread for item in trace))
+            updates = [item['samples'] for item in trace]
+            self.assertEqual(updates[updates.index(2048):], [2048, 0],
+                             'Double-open must not duplicate route-change notifications')
+        count = len(trace)
+        time.sleep(.08)
+        self.assertEqual(len(trace), count, 'Latency callbacks escaped native close/join')
 
 
 @unittest.skipUnless((ROOT/'plugins/VoxShift/skins/concept-layout.json').exists(),'Generate the skin first')

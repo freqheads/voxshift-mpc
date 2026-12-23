@@ -15,10 +15,18 @@ import tarfile
 from dsp_lab.benchmark import paired_order, summarize_pairs
 from dsp_lab.audio import read_float32_stereo
 from dsp_lab.provenance import sha256, write_json
-from cpu20 import CASES, ROOT, verified_build, verified_runner
+from cpu20 import (CASES, ROOT, fixed_state_comparison, quality_comparison,
+                   verified_build, verified_runner)
 
 sys.path.insert(0,str(ROOT/'scripts'))
 from mpc_remote import Remote
+
+
+def smoke_comparison(reference, candidate):
+    """Check actual remote dump hashes/sizes plus untimed fixed-state evidence."""
+    return quality_comparison(*(
+        {'sha256': row.get('output_sha256'), 'bytes': row.get('output_bytes'),
+         'readback': row} for row in (reference, candidate)))
 
 
 def main():
@@ -103,9 +111,11 @@ def main():
                 command=prefix+[directory+'/probe',directory+'/'+label+'.so',case,str(args.rate),str(args.block),str(record['smoke_warmup_iterations']),str(record['smoke_iterations']),input_argument,destination]
                 sample=run_probe(command,case+'-smoke-'+label)
                 sample['output_sha256']=run('sha256sum '+shlex.quote(destination)).split()[0]
+                sample['output_bytes']=int(run('wc -c < '+shlex.quote(destination)).strip())
                 smoke[label]=sample
+            smoke['comparison']=smoke_comparison(smoke['reference'],smoke['candidate'])
             record['smoke'][case]=smoke;save()
-            if smoke['reference']!=smoke['candidate']:
+            if not smoke['comparison']['equal']:
                 raise RuntimeError('Actual ARM functional smoke differs: '+case)
             pairs=[]
             for index,labels in enumerate(order):
@@ -114,8 +124,8 @@ def main():
                     command=prefix+[directory+'/probe',directory+'/'+label+'.so',case,str(args.rate),str(args.block),str(args.warmup),str(args.iterations),input_argument]
                     row[label]=run_probe(command,case+'-pair'+str(index)+'-'+label)
                     write_json(args.out/(case+'-pair'+str(index)+'-'+label+'.json'),row[label])
-                for field in ('last_block_energy','last_block_peak','host_notifications','latency_samples'):
-                    if row['reference'][field]!=row['candidate'][field]:raise RuntimeError('Measured output differs: '+field)
+                row['comparison']=fixed_state_comparison(row['reference'],row['candidate'])
+                if not row['comparison']['equal']:raise RuntimeError('Measured controls, terminal audio or fixed-latency contract differs: '+case)
                 pairs.append(row)
                 record['cases'][case]=summarize_pairs(pairs);save()
             print(case,'CPU reduction percent',record['cases'][case]['statistics']['cpu']['reduction_percent']['median'],flush=True)

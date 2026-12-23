@@ -35,8 +35,12 @@ equivalent rewrite can change rounding in a complete plugin.
 Each instance processes on the host's audio thread. Its left/right spectral
 work is sequential. Thread-safe parameter access does not create DSP workers;
 shared runtime blocks execute on their calling thread. Keep allocation, file
-I/O, locks and logging outside audio processing. The reported latency remains
-2,048 samples through Mix and Bypass.
+I/O, locks and logging outside audio processing. The original shifted engine
+retains 2,048 samples through Mix and Bypass. Native MPC can select the separate
+immediate path only for genuinely neutral Transpose; VST3 remains fixed.
+The [adapter latency policy](api/parameters.md#latency-policies) describes route
+changes and host notifications. This does not provide zero-delay shifting at
+nonzero Pitch or Formant settings.
 
 Neutral frames skip only scratch and synthesis work that would be overwritten.
 Tracking, phase/frequency history and overlap/add remain active for later

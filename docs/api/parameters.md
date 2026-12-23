@@ -24,6 +24,10 @@ values are `0`, `1`, `2` in the order above. The adapters are responsible for
 physical/normalized conversion and host notifications. A normalized value of
 0.5 does not mean the physical neutral value for every control: Output's 0 dB
 is two-thirds of its −24…+12 dB range, while Pitch/Formant zero is the midpoint.
+Read accepted float32 values when checking precision. For example, requesting
+Output 0 dB accepts normalized `0.6666666865348816`, corresponding to about
+`+7.15e-7 dB` in the linear mapping; do not assume exact unity in a sample-level
+comparison or fit that difference away.
 
 Do not reorder or rename released IDs. Changes to control delivery, smoothing,
 rounding or normalization can affect saved sessions and audio automation even
@@ -96,9 +100,10 @@ channels and writable output storage for every requested output frame. Missing
 first input becomes silence; a missing second input duplicates the first.
 In-place input/output is supported. Prepare the wrapper before processing;
 changing `context.sampleRate` alone does not prepare a new rate. The method
-advances normal DSP/meter history and retains the 2,048-sample delay. A true
-`forceBypass` temporarily selects the smoothed aligned dry path together with
-the saved Bypass control; it never changes parameter 7 or latches host bypass.
+advances normal DSP/meter history under the selected latency policy. A true
+`forceBypass` temporarily selects the smoothed dry path together with the saved
+Bypass control; it never changes parameter 7, latches host bypass or changes
+latency policy on its own.
 
 One audio caller owns processing/history. Serialize all control writers with
 one another, and perform bulk restores, prepare/reset and state/lifecycle work
@@ -107,6 +112,90 @@ not authorize concurrent bulk writers or concurrent engine lifecycle calls.
 Callbacks must use already prepared storage and must not allocate, block or
 perform I/O. Publish format-specific host notifications from the appropriate
 host/message thread.
+
+## Latency policies
+
+`VoxShift::LatencyPolicy` is an adapter setup choice, not another sound control:
+
+| Policy | Value | Behavior |
+| --- | ---: | --- |
+| `FixedStudio` | 0 | Original 2,048-sample output for all settings, including neutral, dry Mix and Bypass. Default for bare C++ wrapper instances and VST3. |
+| `AdaptiveNeutral` | 1 | Native MPC default. A reset with genuinely neutral Transpose targets starts with zero added buffering delay; shifted or tuning processing retains the original 2,048-sample path. |
+
+The canonical wrapper exposes `supportsAdaptiveLatency()`, `latencyPolicy()`,
+`selectLatencyPolicy(LatencyPolicy)` and `appliedLatencySamples()`.
+Policy selection requires suspended audio, no active processing call and a
+serialized lifecycle boundary; it resets history and returns false on an
+unsupported/busy request. Older tick-only research engines remain fixed rather
+than falsely claiming immediate-output support.
+If the native notification worker cannot start, the wrapper falls back to
+FixedStudio; read back the accepted policy and latency after setup.
+
+Neutral means exact zero Pitch and effective Formant with Mode=Transpose.
+An imported hidden linked offset can remain non-neutral even when visible
+knobs show zero. Quantize/Robot always use the shifted route, irrespective of
+temporary tracker voicing. Drive/Mix/Output/Bypass do not independently request
+a route change.
+
+On a non-neutral request, native processing enters the original route
+immediately if queued audio is quiet; otherwise a 5 ms unity-sum raised-cosine
+fade blends current and delayed audio. This mixes two different input times
+and can color or smear a transient; it is not transparent retiming. A started
+fade finishes before a quiet return is considered.
+
+Return to direct output requires settled neutral targets for at least `N+H`,
+input no greater than `1e-8` for `2N` samples, both outputs no greater than
+`1e-5` for `H` samples, and queued state no greater than `1e-8`. Here `N=2048`
+and `H=256`. Checks follow the processed-sample hop grid, with at most one
+queued-state scan per hop. Grain activity also blocks readiness in experimental
+profile 2. Low-level continuous input can therefore keep the delayed route.
+
+Native latency changes are published outside the audio callback, through a
+metadata worker and `audioMasterIOChanged`. Publication is asynchronous; the
+host determines when to apply compensation. The applied-latency query and
+eventually published `AEffect::initialDelay` describe stable routes, not a
+single pure delay during the mixed handoff. VST3 retains fixed latency and
+does not use this native publication worker. Host buffers add separate delay.
+
+The native worker starts once on the first `effOpen`, tolerates the SDK's
+duplicate open, pauses publication while suspended, and joins before `effClose`
+deletes the instance. Lifecycle calls must be serialized with processing and
+control writers. Host callbacks may query the instance, but must not close or
+destroy it synchronously from any callback; defer destruction to the host's
+ordinary lifecycle thread after the callback returns.
+
+### Native vendor ABI
+
+Call the VST2 dispatcher with opcode `effVendorSpecific` (`50`),
+`index=0x56784C74` (FOURCC `VxLt`), `ptr=nullptr`, and the selector in `value`:
+
+| Selector | Request / return |
+| --- | --- |
+| 0 | API version: `1`; unsupported legacy libraries return `0`. Check this first. |
+| 1 | Current policy: `0` FixedStudio, `1` AdaptiveNeutral. |
+| 2 | Select policy using `opt=0.f` or `1.f`; returns `1` if accepted, `0` otherwise. Requires the suspended lifecycle above. |
+| 3 | Applied latency samples: `0` or `2048` for the current production engine. |
+| 4 | Adaptive capability: `1` supported, `0` unavailable. |
+
+Ordinary parameter and state APIs are unchanged. The choice is not serialized
+as a new parameter or state field; a restore resets the route using the
+instance's selected adapter policy.
+
+### Comparison adapter selection
+
+`comparison.candidate_host.render(..., latency_policy=...)` accepts `fixed`
+(the default for reproducible historical comparisons), `adaptive` (explicit
+capability required), and `native` (observe the compiled default without a
+setter). Its manifest records requested/effective policy, selection support,
+accepted controls, reported latency and applied latency after rendering.
+The worker CLI accepts the same `latency_policy` config key.
+
+For selector-less legacy libraries, `fixed`/`native` retain the library as built
+and record `effective: legacy_as_built`; they do not claim that a policy was
+selected. `adaptive` fails if unsupported. Always use the recorded controls and
+latency for comparisons. A native direct candidate compared with a fixed
+reference has a known 2,048-sample advance; retain that explicit offset without
+fitting delay or gain. See [validation APIs](validation.md).
 
 ## MPC-specific fields and identity
 
@@ -237,7 +326,8 @@ state API.
 VST3 processing supports matching mono/mono or stereo/stereo bus layouts and
 float32 audio, with no MIDI input/output. For mono input, the canonical wrapper duplicates the source into the engine's
 two input channels and returns the left result; the core's stereo API is unchanged.
-Both formats declare the same 2,048-sample latency, including during Bypass.
+VST3 declares a fixed 2,048-sample latency, including during Bypass. Native MPC
+uses the adaptive policy described above; host buffering is additional.
 
 The adapter source and [desktop guide](../../desktop/README.md) are the authority
 for the current VST3 class, state validation and build identity. Validate real

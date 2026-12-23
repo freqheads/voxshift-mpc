@@ -1,0 +1,119 @@
+{
+  "schema": "voxshift-shifted-low-latency-follow-up-v1",
+  "status": "requested-full-range-low-latency-not-yet-qualified",
+  "targets": {
+    "preferred_added_delay_ms_exclusive": 1,
+    "fallback_added_delay_ms_exclusive": 2,
+    "analysis_band_hz": [
+      600,
+      10000
+    ],
+    "analysis_band_is_fundamental_pitch_floor": false,
+    "audible_bandwidth": "Preserve full signal; do not insert600Hz high-pass into audio",
+    "recommended_general_voice_analysis_band_hz": [
+      80,
+      10000
+    ],
+    "recommended_band_not_applied_without_user_choice": true
+  },
+  "native_current": {
+    "settings": 19,
+    "renders": 38,
+    "rate": 48000,
+    "block": 128,
+    "native_binary_sha256": "3c04a5d1acf221299c057a9ba1515eec1c49e8585d15f8923aac8e47513ce828",
+    "neutral_transpose_samples": 0,
+    "shifted_applied_reported_samples": 2048,
+    "shifted_burst_energy_median_displacement_ms": [
+      37.6875,
+      44.229166666666664
+    ],
+    "no_gain_or_delay_fitting": true
+  },
+  "asymmetric_prototypes": {
+    "fixed_configs": [
+      {
+        "analysis_N": 2048,
+        "D": 32,
+        "H": 16,
+        "nominal_ms": 0.6666666666666666
+      },
+      {
+        "analysis_N": 2048,
+        "D": 64,
+        "H": 16,
+        "nominal_ms": 1.3333333333333333
+      }
+    ],
+    "cases": 216,
+    "all_finite": true,
+    "qualified": false,
+    "witness": "Full-band110Hz vowel octave-up retains strong original110Hz family instead of supported220Hz family",
+    "analysis_band_policy": "600\u201310k not implemented in these prototypes; in-band fixtures are diagnostic only"
+  },
+  "causal_formant_prototypes": {
+    "variants": [
+      "preserved unrestricted",
+      "600\u201310k analysis only; full-band audio"
+    ],
+    "captures": 120,
+    "all_finite": true,
+    "qualified": false,
+    "first_change_vs_neutral_samples": 183,
+    "first_change_ms": 3.8125,
+    "shifted_cases_unchanged_through_first_96_samples": 16,
+    "fundamental_error_cents_maximum": 0.25,
+    "limits": "Past-calibrated filter onset0 does not establish cold effect onset0. Conservative unity-outside correction limits downward formant relocation; FIR phase/group delay remains frequency-dependent."
+  },
+  "reference_installed": {
+    "version": "5.5.4.18982",
+    "executable_sha256": "324d40e5e6106ab8c581aa7cf327e57a620e7fbb729385a386ed73e192446a75",
+    "states": 9,
+    "normal_licensed_captures": 27,
+    "rate": 48000,
+    "block": 128,
+    "reported_samples": 2417,
+    "reported_ms": 50.354166666666664,
+    "neutral_impulse_peak_samples": 2419,
+    "neutral_impulse_peak_ms": 50.395833333333336,
+    "repeated_extreme_impulse_peak_ms": [
+      48.48,
+      61.79
+    ],
+    "startup_DC_control": "Separate matching zero-input captures; indeterminate events retained, never called zero latency"
+  },
+  "mpc_compensation": {
+    "sdk_observation": "Bundled host contract records a latency read during load",
+    "external_plugin_playback_PDC": "Not hardware-verified by this work",
+    "live_pad_or_mic_delay_removal": false,
+    "reason": "Playback alignment can delay or schedule other audio; it cannot provide future samples from an unpredictable live hit",
+    "printing_samples": "Render effect into samples before live triggering to avoid live insert buffering; no project modified"
+  },
+  "research_reports": {
+    "native-measurements/findings.json": {
+      "path": "/private/tmp/voxshift-extreme-latency-review/native-measurements/findings.json",
+      "sha256": "15c7b18327af69fa84d25788d9d37ae361acb0961a2d67f78b5a35c1a09af1fc"
+    },
+    "sub2ms-asymmetric/summary.json": {
+      "path": "/private/tmp/voxshift-extreme-latency-review/sub2ms-asymmetric/summary.json",
+      "sha256": "28f66823c973a4fa63aa1e4f62cd64f763851e4af7e240094bc6295bf08f43be"
+    },
+    "sub2ms-formant/findings.json": {
+      "path": "/private/tmp/voxshift-extreme-latency-review/sub2ms-formant/findings.json",
+      "sha256": "836a5fd9430e356bb20b0dd8964ee7ba88b4dbba4b05511ef5ca1dc17988db72"
+    },
+    "pitch-design/causal-bounds.json": {
+      "path": "/private/tmp/voxshift-extreme-latency-review/pitch-design/causal-bounds.json",
+      "sha256": "923db43f4d008b2139f6f7f5de5bdfa9ceaa035428cb2d714465967e358b67c5"
+    },
+    "reference-latency/findings.json": {
+      "path": "/private/tmp/voxshift-extreme-latency-review/reference-latency/findings.json",
+      "sha256": "aa8072869c8e1387e2a3b9e1e9b9402e6d7f09bd4105ee6e1e070ae37ec8a7f4"
+    }
+  },
+  "production_changes": false,
+  "dependency_pin_changes": false,
+  "installed_mpc_changes": false,
+  "audio_retained": false,
+  "conclusion": "Neutral PR13 is not a full-range sub1/sub2ms solution. Causal long-history analysis can have short output buffering, but these concrete implementations do not qualify. No universal one-cycle latency lower bound is claimed."
+}

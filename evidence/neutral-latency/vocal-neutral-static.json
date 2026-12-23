@@ -1,0 +1,1971 @@
+{
+  "schema": "voxshift-actual-wrapper-neutral-vocals-v1",
+  "created_utc": "2026-12-23T00:49:14.535362+00:00",
+  "objective": "Actual wrapper native0 versus fixed2048 static neutral/post-DSP fidelity on unchanged Mac voices",
+  "frozen_files_sha256": {
+    "plugins/VoxShift/build/native/voxshift.dylib": "3c04a5d1acf221299c057a9ba1515eec1c49e8585d15f8923aac8e47513ce828",
+    "comparison/candidate_host.py": "d7f0cc7d98c42cbd8ba847a394a3fe65ae524d47678e8c5e9ee0b54fd0080098",
+    "plugins/VoxShift/src/VoxShift.cpp": "7222ff903a1333705e1768b510ccaa81c4fb032136b2ad279b282d20c1d09d05",
+    "plugins/VoxShift/src/VoiceEngine.h": "3b7a6862e0c62ee853a3021ce793d12dc68c4724eb6558f0c1e78e1213346ff1",
+    "framework/mpc_plugin.h": "5d23a58bcb2b3b0641747835a7081c7891f8d159b07e78cd6db259fc074933fe",
+    "framework/mpc_vst2_abi.h": "92a6dd115535ed15f355790807543b48eeda5cb78a1918422ffae205b3ec786b"
+  },
+  "dsp_lab": {
+    "package": "freqheads-dsp-lab",
+    "version": "1.2.0.dev1",
+    "source_commit": "182cac4bebd4c2fe28714a711bcf00e8f22f0a88"
+  },
+  "rate": 48000,
+  "block": 128,
+  "program": 0,
+  "controls": [
+    {
+      "id": "neutral",
+      "values": {
+        "Output": 0,
+        "Pitch": 0,
+        "Formant": 0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      }
+    },
+    {
+      "id": "drive25",
+      "values": {
+        "Output": 0,
+        "Pitch": 0,
+        "Formant": 0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 25,
+        "Mix": 100,
+        "Bypass": 0
+      }
+    },
+    {
+      "id": "drive100",
+      "values": {
+        "Output": 0,
+        "Pitch": 0,
+        "Formant": 0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 100,
+        "Mix": 100,
+        "Bypass": 0
+      }
+    },
+    {
+      "id": "drive65_mix0",
+      "values": {
+        "Output": 0,
+        "Pitch": 0,
+        "Formant": 0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 65,
+        "Mix": 0,
+        "Bypass": 0
+      }
+    },
+    {
+      "id": "drive65_mix50",
+      "values": {
+        "Output": 0,
+        "Pitch": 0,
+        "Formant": 0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 65,
+        "Mix": 50,
+        "Bypass": 0
+      }
+    },
+    {
+      "id": "output_minus6",
+      "values": {
+        "Output": -6,
+        "Pitch": 0,
+        "Formant": 0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      }
+    },
+    {
+      "id": "output_plus6_drive25",
+      "values": {
+        "Output": 6,
+        "Pitch": 0,
+        "Formant": 0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 25,
+        "Mix": 100,
+        "Bypass": 0
+      }
+    },
+    {
+      "id": "neutral_bypass",
+      "values": {
+        "Output": 0,
+        "Pitch": 0,
+        "Formant": 0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 1
+      }
+    },
+    {
+      "id": "linked_zero",
+      "values": {
+        "Output": 0,
+        "Pitch": 0,
+        "Formant": 0,
+        "Link": 1,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "vocal-0",
+      "wav_sha256": "ba8fc1760142982dbf546228c87d9808c3fa6bd04fded77d4d32a759c3b3fe5f",
+      "source_frames": 192000,
+      "channels": 2,
+      "dtype": "float32",
+      "rate": 48000,
+      "preroll_frames": 12000,
+      "tail_frames": 48000,
+      "prepared_frames": 252000,
+      "prepared_raw_float32_sha256": "79fca9030f46c59f37da48efe5c4c42a064459517ba49f251e2c909a0de07360",
+      "source_samples_unchanged": true
+    },
+    {
+      "id": "vocal-1",
+      "wav_sha256": "423ec2d883092b92bf7724f7fba4fb996fe465501890a53a7a13fa157c3d2811",
+      "source_frames": 192000,
+      "channels": 2,
+      "dtype": "float32",
+      "rate": 48000,
+      "preroll_frames": 12000,
+      "tail_frames": 48000,
+      "prepared_frames": 252000,
+      "prepared_raw_float32_sha256": "951fd7da8fd7e505166aa54de8a539ee90cca8e7f7e8093343b37e0d93ab597e",
+      "source_samples_unchanged": true
+    }
+  ],
+  "policies": [
+    "native",
+    "fixed"
+  ],
+  "control_order": [
+    "Link=0",
+    "Mode",
+    "Pitch",
+    "Formant",
+    "Drive",
+    "Mix",
+    "Output",
+    "Bypass",
+    "Link=requested",
+    "read_all"
+  ],
+  "planned_renders": 36,
+  "comparison": "reference=fixed,candidate=native,offset=-2048 only; no fitted gain/delay/polarity",
+  "retention": "Private audio stays in memory/owned local DSP Lab scratch; only manifests/scalars/raw hashes survive",
+  "completed_utc": "2026-12-23T00:49:23.383858+00:00",
+  "status": "completed_actual_binary_static_fidelity",
+  "rows": [
+    {
+      "id": "vocal-0/neutral",
+      "controls_requested": {
+        "Output": 0,
+        "Pitch": 0,
+        "Formant": 0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "controls_accepted": {
+        "Output": {
+          "normalized": 0.6666666865348816,
+          "units": 7.152557373046875e-07
+        },
+        "Pitch": {
+          "normalized": 0.5,
+          "units": 0.0
+        },
+        "Formant": {
+          "normalized": 0.5,
+          "units": 0.0
+        },
+        "Link": {
+          "normalized": 0.0,
+          "units": 0.0
+        },
+        "Mode": {
+          "normalized": 0.0,
+          "units": 0.0
+        },
+        "Drive": {
+          "normalized": 0.0,
+          "units": 0.0
+        },
+        "Mix": {
+          "normalized": 1.0,
+          "units": 100.0
+        },
+        "Bypass": {
+          "normalized": 0.0,
+          "units": 0.0
+        }
+      },
+      "accepted_output_normalized": 0.6666666865348816,
+      "accepted_output_physical_db": 7.152557373046875e-07,
+      "analytic_gain_from_accepted_db": 1.0000000823468633,
+      "gain_note": "Forward gain from accepted readback only; never fitted to output",
+      "reported_latencies": {
+        "native": 0,
+        "fixed": 2048
+      },
+      "raw_float32_output_sha256": {
+        "native": "d192ffdaf01752377ce8f3ad859666771d6444d5d406f7f784dd0cfd96b4085e",
+        "fixed": "88d7f9debf36aeb91d7ff1dc3166ff7ff6f3f7192d85f3c93a9f1292c9b359ae"
+      },
+      "raw_input_sha256": "79fca9030f46c59f37da48efe5c4c42a064459517ba49f251e2c909a0de07360",
+      "comparison": {
+        "original_frames": 252000,
+        "compared_frames": 249952,
+        "candidate_offset_frames": -2048,
+        "sample_rate": 48000,
+        "reference": {
+          "rms_dbfs": -23.540387314298915,
+          "peak_dbfs": -8.201343398228683,
+          "dc_per_channel": [
+            -2.7076615879195742e-05,
+            -2.707703606574796e-05
+          ],
+          "clipped_samples": 0,
+          "silent": false
+        },
+        "candidate": {
+          "rms_dbfs": -23.540387314298915,
+          "peak_dbfs": -8.201343398228683,
+          "dc_per_channel": [
+            -2.707666135393083e-05,
+            -2.7077059712610207e-05
+          ],
+          "clipped_samples": 0,
+          "silent": false
+        },
+        "residual_rms_dbfs": -162.09332604564293,
+        "snr_db": 138.552938731344,
+        "correlation": 1.0,
+        "level_delta_db": 0.0,
+        "envelope_rmse": 4.913506490566988e-09,
+        "spectral_magnitude_rmse_db": 1.0581157395842197e-05,
+        "normalization": "none",
+        "status": "measurement_only_not_a_compatibility_verdict"
+      },
+      "native_manifest": "vocal-0/neutral/native-manifest.json",
+      "fixed_manifest": "vocal-0/neutral/fixed-manifest.json",
+      "all_audio_finite": true,
+      "fresh_process_and_instance_each_capture": true
+    },
+    {
+      "id": "vocal-0/drive25",
+      "controls_requested": {
+        "Output": 0,
+        "Pitch": 0,
+        "Formant": 0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 25,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "controls_accepted": {
+        "Output": {
+          "normalized": 0.6666666865348816,
+          "units": 7.152557373046875e-07
+        },
+        "Pitch": {
+          "normalized": 0.5,
+          "units": 0.0
+        },
+        "Formant": {
+          "normalized": 0.5,
+          "units": 0.0
+        },
+        "Link": {
+          "normalized": 0.0,
+          "units": 0.0
+        },
+        "Mode": {
+          "normalized": 0.0,
+          "units": 0.0
+        },
+        "Drive": {
+          "normalized": 0.25,
+          "units": 25.0
+        },
+        "Mix": {
+          "normalized": 1.0,
+          "units": 100.0
+        },
+        "Bypass": {
+          "normalized": 0.0,
+          "units": 0.0
+        }
+      },
+      "accepted_output_normalized": 0.6666666865348816,
+      "accepted_output_physical_db": 7.152557373046875e-07,
+      "analytic_gain_from_accepted_db": 1.0000000823468633,
+      "gain_note": "Forward gain from accepted readback only; never fitted to output",
+      "reported_latencies": {
+        "native": 0,
+        "fixed": 2048
+      },
+      "raw_float32_output_sha256": {
+        "native": "73c3c873b03b01cbcfab59da7e0a303724fdc609dad60ddf22730914701f634f",
+        "fixed": "07a5334879ff576f552ca10c8ce1f8691100c1dba0b25de45a53c4704e78ccb1"
+      },
+      "raw_input_sha256": "79fca9030f46c59f37da48efe5c4c42a064459517ba49f251e2c909a0de07360",
+      "comparison": {
+        "original_frames": 252000,
+        "compared_frames": 249952,
+        "candidate_offset_frames": -2048,
+        "sample_rate": 48000,
+        "reference": {
+          "rms_dbfs": -22.84940732537908,
+          "peak_dbfs": -8.045865580436676,
+          "dc_per_channel": [
+            -2.0306599253672175e-05,
+            -2.030638097494375e-05
+          ],
+          "clipped_samples": 0,
+          "silent": false
+        },
+        "candidate": {
+          "rms_dbfs": -22.849406426968685,
+          "peak_dbfs": -8.045864926767996,
+          "dc_per_channel": [
+            -2.0306219084886834e-05,
+            -2.030641189776361e-05
+          ],
+          "clipped_samples": 0,
+          "silent": false
+        },
+        "residual_rms_dbfs": -160.40528849686115,
+        "snr_db": 137.55588117148207,
+        "correlation": 1.0000000000000044,
+        "level_delta_db": 8.984103949671862e-07,
+        "envelope_rmse": 5.696480176453633e-09,
+        "spectral_magnitude_rmse_db": 1.0916138040777988e-05,
+        "normalization": "none",
+        "status": "measurement_only_not_a_compatibility_verdict"
+      },
+      "native_manifest": "vocal-0/drive25/native-manifest.json",
+      "fixed_manifest": "vocal-0/drive25/fixed-manifest.json",
+      "all_audio_finite": true,
+      "fresh_process_and_instance_each_capture": true
+    },
+    {
+      "id": "vocal-0/drive100",
+      "controls_requested": {
+        "Output": 0,
+        "Pitch": 0,
+        "Formant": 0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 100,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "controls_accepted": {
+        "Output": {
+          "normalized": 0.6666666865348816,
+          "units": 7.152557373046875e-07
+        },
+        "Pitch": {
+          "normalized": 0.5,
+          "units": 0.0
+        },
+        "Formant": {
+          "normalized": 0.5,
+          "units": 0.0
+        },
+        "Link": {
+          "normalized": 0.0,
+          "units": 0.0
+        },
+        "Mode": {
+          "normalized": 0.0,
+          "units": 0.0
+        },
+        "Drive": {
+          "normalized": 1.0,
+          "units": 100.0
+        },
+        "Mix": {
+          "normalized": 1.0,
+          "units": 100.0
+        },
+        "Bypass": {
+          "normalized": 0.0,
+          "units": 0.0
+        }
+      },
+      "accepted_output_normalized": 0.6666666865348816,
+      "accepted_output_physical_db": 7.152557373046875e-07,
+      "analytic_gain_from_accepted_db": 1.0000000823468633,
+      "gain_note": "Forward gain from accepted readback only; never fitted to output",
+      "reported_latencies": {
+        "native": 0,
+        "fixed": 2048
+      },
+      "raw_float32_output_sha256": {
+        "native": "b00adf196e272124f50222400af2ecfc5bc0f7111187ba1b03b385d0c87ac3ec",
+        "fixed": "a9e122aad322a431505cc93794200876d4e5b5f91a1d405f68eb269446270447"
+      },
+      "raw_input_sha256": "79fca9030f46c59f37da48efe5c4c42a064459517ba49f251e2c909a0de07360",
+      "comparison": {
+        "original_frames": 252000,
+        "compared_frames": 249952,
+        "candidate_offset_frames": -2048,
+        "sample_rate": 48000,
+        "reference": {
+          "rms_dbfs": -17.55339156473375,
+          "peak_dbfs": -8.927203960829397,
+          "dc_per_channel": [
+            -5.332055352802456e-10,
+            2.807611698685264e-09
+          ],
+          "clipped_samples": 0,
+          "silent": false
+        },
+        "candidate": {
+          "rms_dbfs": -17.55339156473375,
+          "peak_dbfs": -8.927205407783132,
+          "dc_per_channel": [
+            5.71962122108971e-09,
+            7.366358634186554e-09
+          ],
+          "clipped_samples": 0,
+          "silent": false
+        },
+        "residual_rms_dbfs": -147.92874444066814,
+        "snr_db": 130.3753528759344,
+        "correlation": 1.0,
+        "level_delta_db": 0.0,
+        "envelope_rmse": 1.0893066892947445e-08,
+        "spectral_magnitude_rmse_db": 6.923867045529378e-06,
+        "normalization": "none",
+        "status": "measurement_only_not_a_compatibility_verdict"
+      },
+      "native_manifest": "vocal-0/drive100/native-manifest.json",
+      "fixed_manifest": "vocal-0/drive100/fixed-manifest.json",
+      "all_audio_finite": true,
+      "fresh_process_and_instance_each_capture": true
+    },
+    {
+      "id": "vocal-0/drive65_mix0",
+      "controls_requested": {
+        "Output": 0,
+        "Pitch": 0,
+        "Formant": 0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 65,
+        "Mix": 0,
+        "Bypass": 0
+      },
+      "controls_accepted": {
+        "Output": {
+          "normalized": 0.6666666865348816,
+          "units": 7.152557373046875e-07
+        },
+        "Pitch": {
+          "normalized": 0.5,
+          "units": 0.0
+        },
+        "Formant": {
+          "normalized": 0.5,
+          "units": 0.0
+        },
+        "Link": {
+          "normalized": 0.0,
+          "units": 0.0
+        },
+        "Mode": {
+          "normalized": 0.0,
+          "units": 0.0
+        },
+        "Drive": {
+          "normalized": 0.6499999761581421,
+          "units": 64.99999761581421
+        },
+        "Mix": {
+          "normalized": 0.0,
+          "units": 0.0
+        },
+        "Bypass": {
+          "normalized": 0.0,
+          "units": 0.0
+        }
+      },
+      "accepted_output_normalized": 0.6666666865348816,
+      "accepted_output_physical_db": 7.152557373046875e-07,
+      "analytic_gain_from_accepted_db": 1.0000000823468633,
+      "gain_note": "Forward gain from accepted readback only; never fitted to output",
+      "reported_latencies": {
+        "native": 0,
+        "fixed": 2048
+      },
+      "raw_float32_output_sha256": {
+        "native": "d192ffdaf01752377ce8f3ad859666771d6444d5d406f7f784dd0cfd96b4085e",
+        "fixed": "56b6c89b753964de80dfc52b963f2164c9bf9740149e65ac4ed9376756f8dba3"
+      },
+      "raw_input_sha256": "79fca9030f46c59f37da48efe5c4c42a064459517ba49f251e2c909a0de07360",
+      "comparison": {
+        "original_frames": 252000,
+        "compared_frames": 249952,
+        "candidate_offset_frames": -2048,
+        "sample_rate": 48000,
+        "reference": {
+          "rms_dbfs": -23.540387314298915,
+          "peak_dbfs": -8.201343398228683,
+          "dc_per_channel": [
+            -2.707666135393083e-05,
+            -2.7077059712610207e-05
+          ],
+          "clipped_samples": 0,
+          "silent": false
+        },
+        "candidate": {
+          "rms_dbfs": -23.540387314298915,
+          "peak_dbfs": -8.201343398228683,
+          "dc_per_channel": [
+            -2.707666135393083e-05,
+            -2.7077059712610207e-05
+          ],
+          "clipped_samples": 0,
+          "silent": false
+        },
+        "residual_rms_dbfs": -240.0,
+        "snr_db": 216.45961268570107,
+        "correlation": 1.0,
+        "level_delta_db": 0.0,
+        "envelope_rmse": 0.0,
+        "spectral_magnitude_rmse_db": 0.0,
+        "normalization": "none",
+        "status": "measurement_only_not_a_compatibility_verdict"
+      },
+      "native_manifest": "vocal-0/drive65_mix0/native-manifest.json",
+      "fixed_manifest": "vocal-0/drive65_mix0/fixed-manifest.json",
+      "all_audio_finite": true,
+      "fresh_process_and_instance_each_capture": true
+    },
+    {
+      "id": "vocal-0/drive65_mix50",
+      "controls_requested": {
+        "Output": 0,
+        "Pitch": 0,
+        "Formant": 0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 65,
+        "Mix": 50,
+        "Bypass": 0
+      },
+      "controls_accepted": {
+        "Output": {
+          "normalized": 0.6666666865348816,
+          "units": 7.152557373046875e-07
+        },
+        "Pitch": {
+          "normalized": 0.5,
+          "units": 0.0
+        },
+        "Formant": {
+          "normalized": 0.5,
+          "units": 0.0
+        },
+        "Link": {
+          "normalized": 0.0,
+          "units": 0.0
+        },
+        "Mode": {
+          "normalized": 0.0,
+          "units": 0.0
+        },
+        "Drive": {
+          "normalized": 0.6499999761581421,
+          "units": 64.99999761581421
+        },
+        "Mix": {
+          "normalized": 0.5,
+          "units": 50.0
+        },
+        "Bypass": {
+          "normalized": 0.0,
+          "units": 0.0
+        }
+      },
+      "accepted_output_normalized": 0.6666666865348816,
+      "accepted_output_physical_db": 7.152557373046875e-07,
+      "analytic_gain_from_accepted_db": 1.0000000823468633,
+      "gain_note": "Forward gain from accepted readback only; never fitted to output",
+      "reported_latencies": {
+        "native": 0,
+        "fixed": 2048
+      },
+      "raw_float32_output_sha256": {
+        "native": "04b2a58ab62e2f04f1c3668a87c77fe355e4fd75c1188ec8499903d2a5e39c6e",
+        "fixed": "fedad7d8f32e3e95299075d32b15738860f3efa1597a4f7b1d455691a8d3c7b8"
+      },
+      "raw_input_sha256": "79fca9030f46c59f37da48efe5c4c42a064459517ba49f251e2c909a0de07360",
+      "comparison": {
+        "original_frames": 252000,
+        "compared_frames": 249952,
+        "candidate_offset_frames": -2048,
+        "sample_rate": 48000,
+        "reference": {
+          "rms_dbfs": -21.55636374448189,
+          "peak_dbfs": -8.170086457043396,
+          "dc_per_channel": [
+            -1.827548840083182e-05,
+            -1.8276205082656816e-05
+          ],
+          "clipped_samples": 0,
+          "silent": false
+        },
+        "candidate": {
+          "rms_dbfs": -21.55636374448189,
+          "peak_dbfs": -8.170086457043396,
+          "dc_per_channel": [
+            -1.827519736252725e-05,
+            -1.8275602997164242e-05
+          ],
+          "clipped_samples": 0,
+          "silent": false
+        },
+        "residual_rms_dbfs": -159.0951112670167,
+        "snr_db": 137.53874752253483,
+        "correlation": 1.0,
+        "level_delta_db": 0.0,
+        "envelope_rmse": 4.796540054030629e-09,
+        "spectral_magnitude_rmse_db": 1.160080623369167e-05,
+        "normalization": "none",
+        "status": "measurement_only_not_a_compatibility_verdict"
+      },
+      "native_manifest": "vocal-0/drive65_mix50/native-manifest.json",
+      "fixed_manifest": "vocal-0/drive65_mix50/fixed-manifest.json",
+      "all_audio_finite": true,
+      "fresh_process_and_instance_each_capture": true
+    },
+    {
+      "id": "vocal-0/output_minus6",
+      "controls_requested": {
+        "Output": -6,
+        "Pitch": 0,
+        "Formant": 0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "controls_accepted": {
+        "Output": {
+          "normalized": 0.5,
+          "units": -6.0
+        },
+        "Pitch": {
+          "normalized": 0.5,
+          "units": 0.0
+        },
+        "Formant": {
+          "normalized": 0.5,
+          "units": 0.0
+        },
+        "Link": {
+          "normalized": 0.0,
+          "units": 0.0
+        },
+        "Mode": {
+          "normalized": 0.0,
+          "units": 0.0
+        },
+        "Drive": {
+          "normalized": 0.0,
+          "units": 0.0
+        },
+        "Mix": {
+          "normalized": 1.0,
+          "units": 100.0
+        },
+        "Bypass": {
+          "normalized": 0.0,
+          "units": 0.0
+        }
+      },
+      "accepted_output_normalized": 0.5,
+      "accepted_output_physical_db": -6.0,
+      "analytic_gain_from_accepted_db": 0.5011872336272722,
+      "gain_note": "Forward gain from accepted readback only; never fitted to output",
+      "reported_latencies": {
+        "native": 0,
+        "fixed": 2048
+      },
+      "raw_float32_output_sha256": {
+        "native": "2e9e2f76cf1701744d4c366b7171c5507f0afa548e89e6628879d2b859499d55",
+        "fixed": "66644644099f163caf70f9d332ced383220cfbc4041465c64c7b486268045035"
+      },
+      "raw_input_sha256": "79fca9030f46c59f37da48efe5c4c42a064459517ba49f251e2c909a0de07360",
+      "comparison": {
+        "original_frames": 252000,
+        "compared_frames": 249952,
+        "candidate_offset_frames": -2048,
+        "sample_rate": 48000,
+        "reference": {
+          "rms_dbfs": -29.540388301658034,
+          "peak_dbfs": -14.20134535690547,
+          "dc_per_channel": [
+            -1.3570289411291014e-05,
+            -1.3570499504567124e-05
+          ],
+          "clipped_samples": 0,
+          "silent": false
+        },
+        "candidate": {
+          "rms_dbfs": -29.540388301658034,
+          "peak_dbfs": -14.20134535690547,
+          "dc_per_channel": [
+            -1.3570336705015507e-05,
+            -1.3570532246376388e-05
+          ],
+          "clipped_samples": 0,
+          "silent": false
+        },
+        "residual_rms_dbfs": -168.08662646812064,
+        "snr_db": 138.54623816646262,
+        "correlation": 1.0,
+        "level_delta_db": 0.0,
+        "envelope_rmse": 2.3073536414841556e-09,
+        "spectral_magnitude_rmse_db": 1.0606306186521233e-05,
+        "normalization": "none",
+        "status": "measurement_only_not_a_compatibility_verdict"
+      },
+      "native_manifest": "vocal-0/output_minus6/native-manifest.json",
+      "fixed_manifest": "vocal-0/output_minus6/fixed-manifest.json",
+      "all_audio_finite": true,
+      "fresh_process_and_instance_each_capture": true
+    },
+    {
+      "id": "vocal-0/output_plus6_drive25",
+      "controls_requested": {
+        "Output": 6,
+        "Pitch": 0,
+        "Formant": 0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 25,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "controls_accepted": {
+        "Output": {
+          "normalized": 0.8333333134651184,
+          "units": 5.999999284744263
+        },
+        "Pitch": {
+          "normalized": 0.5,
+          "units": 0.0
+        },
+        "Formant": {
+          "normalized": 0.5,
+          "units": 0.0
+        },
+        "Link": {
+          "normalized": 0.0,
+          "units": 0.0
+        },
+        "Mode": {
+          "normalized": 0.0,
+          "units": 0.0
+        },
+        "Drive": {
+          "normalized": 0.25,
+          "units": 25.0
+        },
+        "Mix": {
+          "normalized": 1.0,
+          "units": 100.0
+        },
+        "Bypass": {
+          "normalized": 0.0,
+          "units": 0.0
+        }
+      },
+      "accepted_output_normalized": 0.8333333134651184,
+      "accepted_output_physical_db": 5.999999284744263,
+      "analytic_gain_from_accepted_db": 1.9952621506653,
+      "gain_note": "Forward gain from accepted readback only; never fitted to output",
+      "reported_latencies": {
+        "native": 0,
+        "fixed": 2048
+      },
+      "raw_float32_output_sha256": {
+        "native": "11d39f10dd702c9f7adad939c0d5359bc6e7e5b2ff9f9a20af227c60f8627c07",
+        "fixed": "40f21888987abb9691517055d65221805d42e3da76470dde1dc6c54fb6e5472b"
+      },
+      "raw_input_sha256": "79fca9030f46c59f37da48efe5c4c42a064459517ba49f251e2c909a0de07360",
+      "comparison": {
+        "original_frames": 252000,
+        "compared_frames": 249952,
+        "candidate_offset_frames": -2048,
+        "sample_rate": 48000,
+        "reference": {
+          "rms_dbfs": -16.849409918002994,
+          "peak_dbfs": -2.0458675713822103,
+          "dc_per_channel": [
+            -4.051701762364246e-05,
+            -4.051669020554982e-05
+          ],
+          "clipped_samples": 0,
+          "silent": false
+        },
+        "candidate": {
+          "rms_dbfs": -16.849409918002994,
+          "peak_dbfs": -2.045866916161263,
+          "dc_per_channel": [
+            -4.05165774282068e-05,
+            -4.051675205118954e-05
+          ],
+          "clipped_samples": 0,
+          "silent": false
+        },
+        "residual_rms_dbfs": -154.39992244707045,
+        "snr_db": 137.55051252906745,
+        "correlation": 1.0,
+        "level_delta_db": 0.0,
+        "envelope_rmse": 1.0934217087310572e-08,
+        "spectral_magnitude_rmse_db": 1.0952079626110946e-05,
+        "normalization": "none",
+        "status": "measurement_only_not_a_compatibility_verdict"
+      },
+      "native_manifest": "vocal-0/output_plus6_drive25/native-manifest.json",
+      "fixed_manifest": "vocal-0/output_plus6_drive25/fixed-manifest.json",
+      "all_audio_finite": true,
+      "fresh_process_and_instance_each_capture": true
+    },
+    {
+      "id": "vocal-0/neutral_bypass",
+      "controls_requested": {
+        "Output": 0,
+        "Pitch": 0,
+        "Formant": 0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 1
+      },
+      "controls_accepted": {
+        "Output": {
+          "normalized": 0.6666666865348816,
+          "units": 7.152557373046875e-07
+        },
+        "Pitch": {
+          "normalized": 0.5,
+          "units": 0.0
+        },
+        "Formant": {
+          "normalized": 0.5,
+          "units": 0.0
+        },
+        "Link": {
+          "normalized": 0.0,
+          "units": 0.0
+        },
+        "Mode": {
+          "normalized": 0.0,
+          "units": 0.0
+        },
+        "Drive": {
+          "normalized": 0.0,
+          "units": 0.0
+        },
+        "Mix": {
+          "normalized": 1.0,
+          "units": 100.0
+        },
+        "Bypass": {
+          "normalized": 1.0,
+          "units": 1.0
+        }
+      },
+      "accepted_output_normalized": 0.6666666865348816,
+      "accepted_output_physical_db": 7.152557373046875e-07,
+      "analytic_gain_from_accepted_db": 1.0000000823468633,
+      "gain_note": "Forward gain from accepted readback only; never fitted to output",
+      "reported_latencies": {
+        "native": 0,
+        "fixed": 2048
+      },
+      "raw_float32_output_sha256": {
+        "native": "79fca9030f46c59f37da48efe5c4c42a064459517ba49f251e2c909a0de07360",
+        "fixed": "36e6cd1e04a6add8cca0aa1587ee0a291e319a2b9baa08f2f64e5fac7e742a6a"
+      },
+      "raw_input_sha256": "79fca9030f46c59f37da48efe5c4c42a064459517ba49f251e2c909a0de07360",
+      "comparison": {
+        "original_frames": 252000,
+        "compared_frames": 249952,
+        "candidate_offset_frames": -2048,
+        "sample_rate": 48000,
+        "reference": {
+          "rms_dbfs": -23.54038828709948,
+          "peak_dbfs": -8.201344729178297,
+          "dc_per_channel": [
+            -2.7076521291746758e-05,
+            -2.7076888727606274e-05
+          ],
+          "clipped_samples": 0,
+          "silent": false
+        },
+        "candidate": {
+          "rms_dbfs": -23.54038828709948,
+          "peak_dbfs": -8.201344729178297,
+          "dc_per_channel": [
+            -2.7076521291746758e-05,
+            -2.7076888727606274e-05
+          ],
+          "clipped_samples": 0,
+          "silent": false
+        },
+        "residual_rms_dbfs": -240.0,
+        "snr_db": 216.45961171290054,
+        "correlation": 1.0,
+        "level_delta_db": 0.0,
+        "envelope_rmse": 0.0,
+        "spectral_magnitude_rmse_db": 4.732272188516108e-17,
+        "normalization": "none",
+        "status": "measurement_only_not_a_compatibility_verdict"
+      },
+      "native_manifest": "vocal-0/neutral_bypass/native-manifest.json",
+      "fixed_manifest": "vocal-0/neutral_bypass/fixed-manifest.json",
+      "all_audio_finite": true,
+      "fresh_process_and_instance_each_capture": true
+    },
+    {
+      "id": "vocal-0/linked_zero",
+      "controls_requested": {
+        "Output": 0,
+        "Pitch": 0,
+        "Formant": 0,
+        "Link": 1,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "controls_accepted": {
+        "Output": {
+          "normalized": 0.6666666865348816,
+          "units": 7.152557373046875e-07
+        },
+        "Pitch": {
+          "normalized": 0.5,
+          "units": 0.0
+        },
+        "Formant": {
+          "normalized": 0.5,
+          "units": 0.0
+        },
+        "Link": {
+          "normalized": 1.0,
+          "units": 1.0
+        },
+        "Mode": {
+          "normalized": 0.0,
+          "units": 0.0
+        },
+        "Drive": {
+          "normalized": 0.0,
+          "units": 0.0
+        },
+        "Mix": {
+          "normalized": 1.0,
+          "units": 100.0
+        },
+        "Bypass": {
+          "normalized": 0.0,
+          "units": 0.0
+        }
+      },
+      "accepted_output_normalized": 0.6666666865348816,
+      "accepted_output_physical_db": 7.152557373046875e-07,
+      "analytic_gain_from_accepted_db": 1.0000000823468633,
+      "gain_note": "Forward gain from accepted readback only; never fitted to output",
+      "reported_latencies": {
+        "native": 0,
+        "fixed": 2048
+      },
+      "raw_float32_output_sha256": {
+        "native": "d192ffdaf01752377ce8f3ad859666771d6444d5d406f7f784dd0cfd96b4085e",
+        "fixed": "88d7f9debf36aeb91d7ff1dc3166ff7ff6f3f7192d85f3c93a9f1292c9b359ae"
+      },
+      "raw_input_sha256": "79fca9030f46c59f37da48efe5c4c42a064459517ba49f251e2c909a0de07360",
+      "comparison": {
+        "original_frames": 252000,
+        "compared_frames": 249952,
+        "candidate_offset_frames": -2048,
+        "sample_rate": 48000,
+        "reference": {
+          "rms_dbfs": -23.540387314298915,
+          "peak_dbfs": -8.201343398228683,
+          "dc_per_channel": [
+            -2.7076615879195742e-05,
+            -2.707703606574796e-05
+          ],
+          "clipped_samples": 0,
+          "silent": false
+        },
+        "candidate": {
+          "rms_dbfs": -23.540387314298915,
+          "peak_dbfs": -8.201343398228683,
+          "dc_per_channel": [
+            -2.707666135393083e-05,
+            -2.7077059712610207e-05
+          ],
+          "clipped_samples": 0,
+          "silent": false
+        },
+        "residual_rms_dbfs": -162.09332604564293,
+        "snr_db": 138.552938731344,
+        "correlation": 1.0,
+        "level_delta_db": 0.0,
+        "envelope_rmse": 4.913506490566988e-09,
+        "spectral_magnitude_rmse_db": 1.0581157395842197e-05,
+        "normalization": "none",
+        "status": "measurement_only_not_a_compatibility_verdict"
+      },
+      "native_manifest": "vocal-0/linked_zero/native-manifest.json",
+      "fixed_manifest": "vocal-0/linked_zero/fixed-manifest.json",
+      "all_audio_finite": true,
+      "fresh_process_and_instance_each_capture": true
+    },
+    {
+      "id": "vocal-1/neutral",
+      "controls_requested": {
+        "Output": 0,
+        "Pitch": 0,
+        "Formant": 0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "controls_accepted": {
+        "Output": {
+          "normalized": 0.6666666865348816,
+          "units": 7.152557373046875e-07
+        },
+        "Pitch": {
+          "normalized": 0.5,
+          "units": 0.0
+        },
+        "Formant": {
+          "normalized": 0.5,
+          "units": 0.0
+        },
+        "Link": {
+          "normalized": 0.0,
+          "units": 0.0
+        },
+        "Mode": {
+          "normalized": 0.0,
+          "units": 0.0
+        },
+        "Drive": {
+          "normalized": 0.0,
+          "units": 0.0
+        },
+        "Mix": {
+          "normalized": 1.0,
+          "units": 100.0
+        },
+        "Bypass": {
+          "normalized": 0.0,
+          "units": 0.0
+        }
+      },
+      "accepted_output_normalized": 0.6666666865348816,
+      "accepted_output_physical_db": 7.152557373046875e-07,
+      "analytic_gain_from_accepted_db": 1.0000000823468633,
+      "gain_note": "Forward gain from accepted readback only; never fitted to output",
+      "reported_latencies": {
+        "native": 0,
+        "fixed": 2048
+      },
+      "raw_float32_output_sha256": {
+        "native": "02a16bfa56d95cbb7657242d8aea6e5102b412d0a6b1ece4537037b2cc70df88",
+        "fixed": "82a2d774646608399f2a8efd04fa70985371b96fd182bedb81664b701d483335"
+      },
+      "raw_input_sha256": "951fd7da8fd7e505166aa54de8a539ee90cca8e7f7e8093343b37e0d93ab597e",
+      "comparison": {
+        "original_frames": 252000,
+        "compared_frames": 249952,
+        "candidate_offset_frames": -2048,
+        "sample_rate": 48000,
+        "reference": {
+          "rms_dbfs": -26.59016457357739,
+          "peak_dbfs": -14.349739641041614,
+          "dc_per_channel": [
+            -2.963499355246313e-05,
+            -2.9634586098836735e-05
+          ],
+          "clipped_samples": 0,
+          "silent": false
+        },
+        "candidate": {
+          "rms_dbfs": -26.590163882570085,
+          "peak_dbfs": -14.349738965703306,
+          "dc_per_channel": [
+            -2.9634951715706848e-05,
+            -2.963459337479435e-05
+          ],
+          "clipped_samples": 0,
+          "silent": false
+        },
+        "residual_rms_dbfs": -164.8627238475466,
+        "snr_db": 138.2725592739692,
+        "correlation": 1.0000000556813629,
+        "level_delta_db": 6.910073047095011e-07,
+        "envelope_rmse": 3.895495481742728e-09,
+        "spectral_magnitude_rmse_db": 3.150090545472573e-06,
+        "normalization": "none",
+        "status": "measurement_only_not_a_compatibility_verdict"
+      },
+      "native_manifest": "vocal-1/neutral/native-manifest.json",
+      "fixed_manifest": "vocal-1/neutral/fixed-manifest.json",
+      "all_audio_finite": true,
+      "fresh_process_and_instance_each_capture": true
+    },
+    {
+      "id": "vocal-1/drive25",
+      "controls_requested": {
+        "Output": 0,
+        "Pitch": 0,
+        "Formant": 0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 25,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "controls_accepted": {
+        "Output": {
+          "normalized": 0.6666666865348816,
+          "units": 7.152557373046875e-07
+        },
+        "Pitch": {
+          "normalized": 0.5,
+          "units": 0.0
+        },
+        "Formant": {
+          "normalized": 0.5,
+          "units": 0.0
+        },
+        "Link": {
+          "normalized": 0.0,
+          "units": 0.0
+        },
+        "Mode": {
+          "normalized": 0.0,
+          "units": 0.0
+        },
+        "Drive": {
+          "normalized": 0.25,
+          "units": 25.0
+        },
+        "Mix": {
+          "normalized": 1.0,
+          "units": 100.0
+        },
+        "Bypass": {
+          "normalized": 0.0,
+          "units": 0.0
+        }
+      },
+      "accepted_output_normalized": 0.6666666865348816,
+      "accepted_output_physical_db": 7.152557373046875e-07,
+      "analytic_gain_from_accepted_db": 1.0000000823468633,
+      "gain_note": "Forward gain from accepted readback only; never fitted to output",
+      "reported_latencies": {
+        "native": 0,
+        "fixed": 2048
+      },
+      "raw_float32_output_sha256": {
+        "native": "6b7a23753a3ab078830258f6098cd993a7980deb61f8049c928566ad5c5ce424",
+        "fixed": "33ec0456118633b88d56c739579bd61cbc8a3cdf64dfa6cf42a0b018277469ef"
+      },
+      "raw_input_sha256": "951fd7da8fd7e505166aa54de8a539ee90cca8e7f7e8093343b37e0d93ab597e",
+      "comparison": {
+        "original_frames": 252000,
+        "compared_frames": 249952,
+        "candidate_offset_frames": -2048,
+        "sample_rate": 48000,
+        "reference": {
+          "rms_dbfs": -25.61980793125974,
+          "peak_dbfs": -13.812667603259985,
+          "dc_per_channel": [
+            -2.2225183784030378e-05,
+            -2.2224670829018578e-05
+          ],
+          "clipped_samples": 0,
+          "silent": false
+        },
+        "candidate": {
+          "rms_dbfs": -25.61980793125974,
+          "peak_dbfs": -13.812666968414867,
+          "dc_per_channel": [
+            -2.2224998247111216e-05,
+            -2.2224545318749733e-05
+          ],
+          "clipped_samples": 0,
+          "silent": false
+        },
+        "residual_rms_dbfs": -162.75741514289166,
+        "snr_db": 137.13760721163192,
+        "correlation": 1.0000000445322095,
+        "level_delta_db": 0.0,
+        "envelope_rmse": 4.116792240438372e-09,
+        "spectral_magnitude_rmse_db": 3.3173678498338395e-06,
+        "normalization": "none",
+        "status": "measurement_only_not_a_compatibility_verdict"
+      },
+      "native_manifest": "vocal-1/drive25/native-manifest.json",
+      "fixed_manifest": "vocal-1/drive25/fixed-manifest.json",
+      "all_audio_finite": true,
+      "fresh_process_and_instance_each_capture": true
+    },
+    {
+      "id": "vocal-1/drive100",
+      "controls_requested": {
+        "Output": 0,
+        "Pitch": 0,
+        "Formant": 0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 100,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "controls_accepted": {
+        "Output": {
+          "normalized": 0.6666666865348816,
+          "units": 7.152557373046875e-07
+        },
+        "Pitch": {
+          "normalized": 0.5,
+          "units": 0.0
+        },
+        "Formant": {
+          "normalized": 0.5,
+          "units": 0.0
+        },
+        "Link": {
+          "normalized": 0.0,
+          "units": 0.0
+        },
+        "Mode": {
+          "normalized": 0.0,
+          "units": 0.0
+        },
+        "Drive": {
+          "normalized": 1.0,
+          "units": 100.0
+        },
+        "Mix": {
+          "normalized": 1.0,
+          "units": 100.0
+        },
+        "Bypass": {
+          "normalized": 0.0,
+          "units": 0.0
+        }
+      },
+      "accepted_output_normalized": 0.6666666865348816,
+      "accepted_output_physical_db": 7.152557373046875e-07,
+      "analytic_gain_from_accepted_db": 1.0000000823468633,
+      "gain_note": "Forward gain from accepted readback only; never fitted to output",
+      "reported_latencies": {
+        "native": 0,
+        "fixed": 2048
+      },
+      "raw_float32_output_sha256": {
+        "native": "8b8216b9923d93e667b50ec10270ca8d084de9ae44b59a930222515c03632fba",
+        "fixed": "b6083bc107dd254d537b42c1ec9f5bd7ef7895dd4b9b699bab061f520f6f0ee7"
+      },
+      "raw_input_sha256": "951fd7da8fd7e505166aa54de8a539ee90cca8e7f7e8093343b37e0d93ab597e",
+      "comparison": {
+        "original_frames": 252000,
+        "compared_frames": 249952,
+        "candidate_offset_frames": -2048,
+        "sample_rate": 48000,
+        "reference": {
+          "rms_dbfs": -17.597771755891454,
+          "peak_dbfs": -10.556234543070818,
+          "dc_per_channel": [
+            -3.1596296690139525e-09,
+            -4.72376493476645e-09
+          ],
+          "clipped_samples": 0,
+          "silent": false
+        },
+        "candidate": {
+          "rms_dbfs": -17.597771755891454,
+          "peak_dbfs": -10.556232797626118,
+          "dc_per_channel": [
+            -3.6326894825577938e-09,
+            -6.529480511829888e-09
+          ],
+          "clipped_samples": 0,
+          "silent": false
+        },
+        "residual_rms_dbfs": -146.9885875579814,
+        "snr_db": 129.39081580208995,
+        "correlation": 1.0,
+        "level_delta_db": 0.0,
+        "envelope_rmse": 1.1140031119794003e-08,
+        "spectral_magnitude_rmse_db": 1.8416185504540683e-06,
+        "normalization": "none",
+        "status": "measurement_only_not_a_compatibility_verdict"
+      },
+      "native_manifest": "vocal-1/drive100/native-manifest.json",
+      "fixed_manifest": "vocal-1/drive100/fixed-manifest.json",
+      "all_audio_finite": true,
+      "fresh_process_and_instance_each_capture": true
+    },
+    {
+      "id": "vocal-1/drive65_mix0",
+      "controls_requested": {
+        "Output": 0,
+        "Pitch": 0,
+        "Formant": 0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 65,
+        "Mix": 0,
+        "Bypass": 0
+      },
+      "controls_accepted": {
+        "Output": {
+          "normalized": 0.6666666865348816,
+          "units": 7.152557373046875e-07
+        },
+        "Pitch": {
+          "normalized": 0.5,
+          "units": 0.0
+        },
+        "Formant": {
+          "normalized": 0.5,
+          "units": 0.0
+        },
+        "Link": {
+          "normalized": 0.0,
+          "units": 0.0
+        },
+        "Mode": {
+          "normalized": 0.0,
+          "units": 0.0
+        },
+        "Drive": {
+          "normalized": 0.6499999761581421,
+          "units": 64.99999761581421
+        },
+        "Mix": {
+          "normalized": 0.0,
+          "units": 0.0
+        },
+        "Bypass": {
+          "normalized": 0.0,
+          "units": 0.0
+        }
+      },
+      "accepted_output_normalized": 0.6666666865348816,
+      "accepted_output_physical_db": 7.152557373046875e-07,
+      "analytic_gain_from_accepted_db": 1.0000000823468633,
+      "gain_note": "Forward gain from accepted readback only; never fitted to output",
+      "reported_latencies": {
+        "native": 0,
+        "fixed": 2048
+      },
+      "raw_float32_output_sha256": {
+        "native": "02a16bfa56d95cbb7657242d8aea6e5102b412d0a6b1ece4537037b2cc70df88",
+        "fixed": "d89715e2b33df5d32f601e996f9cb968275dc9af697cbc048ba81ccb42235411"
+      },
+      "raw_input_sha256": "951fd7da8fd7e505166aa54de8a539ee90cca8e7f7e8093343b37e0d93ab597e",
+      "comparison": {
+        "original_frames": 252000,
+        "compared_frames": 249952,
+        "candidate_offset_frames": -2048,
+        "sample_rate": 48000,
+        "reference": {
+          "rms_dbfs": -26.590163882570085,
+          "peak_dbfs": -14.349738965703306,
+          "dc_per_channel": [
+            -2.9634951715706848e-05,
+            -2.963459337479435e-05
+          ],
+          "clipped_samples": 0,
+          "silent": false
+        },
+        "candidate": {
+          "rms_dbfs": -26.590163882570085,
+          "peak_dbfs": -14.349738965703306,
+          "dc_per_channel": [
+            -2.9634951715706848e-05,
+            -2.963459337479435e-05
+          ],
+          "clipped_samples": 0,
+          "silent": false
+        },
+        "residual_rms_dbfs": -240.0,
+        "snr_db": 213.4098361174299,
+        "correlation": 1.0,
+        "level_delta_db": 0.0,
+        "envelope_rmse": 0.0,
+        "spectral_magnitude_rmse_db": 0.0,
+        "normalization": "none",
+        "status": "measurement_only_not_a_compatibility_verdict"
+      },
+      "native_manifest": "vocal-1/drive65_mix0/native-manifest.json",
+      "fixed_manifest": "vocal-1/drive65_mix0/fixed-manifest.json",
+      "all_audio_finite": true,
+      "fresh_process_and_instance_each_capture": true
+    },
+    {
+      "id": "vocal-1/drive65_mix50",
+      "controls_requested": {
+        "Output": 0,
+        "Pitch": 0,
+        "Formant": 0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 65,
+        "Mix": 50,
+        "Bypass": 0
+      },
+      "controls_accepted": {
+        "Output": {
+          "normalized": 0.6666666865348816,
+          "units": 7.152557373046875e-07
+        },
+        "Pitch": {
+          "normalized": 0.5,
+          "units": 0.0
+        },
+        "Formant": {
+          "normalized": 0.5,
+          "units": 0.0
+        },
+        "Link": {
+          "normalized": 0.0,
+          "units": 0.0
+        },
+        "Mode": {
+          "normalized": 0.0,
+          "units": 0.0
+        },
+        "Drive": {
+          "normalized": 0.6499999761581421,
+          "units": 64.99999761581421
+        },
+        "Mix": {
+          "normalized": 0.5,
+          "units": 50.0
+        },
+        "Bypass": {
+          "normalized": 0.0,
+          "units": 0.0
+        }
+      },
+      "accepted_output_normalized": 0.6666666865348816,
+      "accepted_output_physical_db": 7.152557373046875e-07,
+      "analytic_gain_from_accepted_db": 1.0000000823468633,
+      "gain_note": "Forward gain from accepted readback only; never fitted to output",
+      "reported_latencies": {
+        "native": 0,
+        "fixed": 2048
+      },
+      "raw_float32_output_sha256": {
+        "native": "22a58454c7499dd67aa174ebb89bbd77ed4c107d969b1219ac65ef722bf008b1",
+        "fixed": "4ec0b05650a77380652ca2681a7571306378e7e94dcca68c557d9356c790625f"
+      },
+      "raw_input_sha256": "951fd7da8fd7e505166aa54de8a539ee90cca8e7f7e8093343b37e0d93ab597e",
+      "comparison": {
+        "original_frames": 252000,
+        "compared_frames": 249952,
+        "candidate_offset_frames": -2048,
+        "sample_rate": 48000,
+        "reference": {
+          "rms_dbfs": -23.485418420955405,
+          "peak_dbfs": -12.963606722250535,
+          "dc_per_channel": [
+            -2.0002524252049625e-05,
+            -2.0002695237053558e-05
+          ],
+          "clipped_samples": 0,
+          "silent": false
+        },
+        "candidate": {
+          "rms_dbfs": -23.485418420955405,
+          "peak_dbfs": -12.963605570801493,
+          "dc_per_channel": [
+            -2.0003226381959394e-05,
+            -2.0003637473564595e-05
+          ],
+          "clipped_samples": 0,
+          "silent": false
+        },
+        "residual_rms_dbfs": -159.63117014064534,
+        "snr_db": 136.1457517196899,
+        "correlation": 1.0,
+        "level_delta_db": 0.0,
+        "envelope_rmse": 4.408457154880807e-09,
+        "spectral_magnitude_rmse_db": 3.039259973461031e-06,
+        "normalization": "none",
+        "status": "measurement_only_not_a_compatibility_verdict"
+      },
+      "native_manifest": "vocal-1/drive65_mix50/native-manifest.json",
+      "fixed_manifest": "vocal-1/drive65_mix50/fixed-manifest.json",
+      "all_audio_finite": true,
+      "fresh_process_and_instance_each_capture": true
+    },
+    {
+      "id": "vocal-1/output_minus6",
+      "controls_requested": {
+        "Output": -6,
+        "Pitch": 0,
+        "Formant": 0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "controls_accepted": {
+        "Output": {
+          "normalized": 0.5,
+          "units": -6.0
+        },
+        "Pitch": {
+          "normalized": 0.5,
+          "units": 0.0
+        },
+        "Formant": {
+          "normalized": 0.5,
+          "units": 0.0
+        },
+        "Link": {
+          "normalized": 0.0,
+          "units": 0.0
+        },
+        "Mode": {
+          "normalized": 0.0,
+          "units": 0.0
+        },
+        "Drive": {
+          "normalized": 0.0,
+          "units": 0.0
+        },
+        "Mix": {
+          "normalized": 1.0,
+          "units": 100.0
+        },
+        "Bypass": {
+          "normalized": 0.0,
+          "units": 0.0
+        }
+      },
+      "accepted_output_normalized": 0.5,
+      "accepted_output_physical_db": -6.0,
+      "analytic_gain_from_accepted_db": 0.5011872336272722,
+      "gain_note": "Forward gain from accepted readback only; never fitted to output",
+      "reported_latencies": {
+        "native": 0,
+        "fixed": 2048
+      },
+      "raw_float32_output_sha256": {
+        "native": "44e47984b017c1908835086f65e584c501878ee782b87dd7ebc03800467f67d8",
+        "fixed": "a718b3ba7d03167821ac83230bdd7b7cafd9bb2cedd9113959dce62b2b7acac8"
+      },
+      "raw_input_sha256": "951fd7da8fd7e505166aa54de8a539ee90cca8e7f7e8093343b37e0d93ab597e",
+      "comparison": {
+        "original_frames": 252000,
+        "compared_frames": 249952,
+        "candidate_offset_frames": -2048,
+        "sample_rate": 48000,
+        "reference": {
+          "rms_dbfs": -32.59016512787989,
+          "peak_dbfs": -20.349741191195662,
+          "dc_per_channel": [
+            -1.4852538697596174e-05,
+            -1.485224947828101e-05
+          ],
+          "clipped_samples": 0,
+          "silent": false
+        },
+        "candidate": {
+          "rms_dbfs": -32.59016512787989,
+          "peak_dbfs": -20.349740517457008,
+          "dc_per_channel": [
+            -1.4852533240627963e-05,
+            -1.4852253116259817e-05
+          ],
+          "clipped_samples": 0,
+          "silent": false
+        },
+        "residual_rms_dbfs": -170.85626819617428,
+        "snr_db": 138.2661030682944,
+        "correlation": 0.9999999445821132,
+        "level_delta_db": 0.0,
+        "envelope_rmse": 1.9707471210494987e-09,
+        "spectral_magnitude_rmse_db": 3.1576540294282673e-06,
+        "normalization": "none",
+        "status": "measurement_only_not_a_compatibility_verdict"
+      },
+      "native_manifest": "vocal-1/output_minus6/native-manifest.json",
+      "fixed_manifest": "vocal-1/output_minus6/fixed-manifest.json",
+      "all_audio_finite": true,
+      "fresh_process_and_instance_each_capture": true
+    },
+    {
+      "id": "vocal-1/output_plus6_drive25",
+      "controls_requested": {
+        "Output": 6,
+        "Pitch": 0,
+        "Formant": 0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 25,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "controls_accepted": {
+        "Output": {
+          "normalized": 0.8333333134651184,
+          "units": 5.999999284744263
+        },
+        "Pitch": {
+          "normalized": 0.5,
+          "units": 0.0
+        },
+        "Formant": {
+          "normalized": 0.5,
+          "units": 0.0
+        },
+        "Link": {
+          "normalized": 0.0,
+          "units": 0.0
+        },
+        "Mode": {
+          "normalized": 0.0,
+          "units": 0.0
+        },
+        "Drive": {
+          "normalized": 0.25,
+          "units": 25.0
+        },
+        "Mix": {
+          "normalized": 1.0,
+          "units": 100.0
+        },
+        "Bypass": {
+          "normalized": 0.0,
+          "units": 0.0
+        }
+      },
+      "accepted_output_normalized": 0.8333333134651184,
+      "accepted_output_physical_db": 5.999999284744263,
+      "analytic_gain_from_accepted_db": 1.9952621506653,
+      "gain_note": "Forward gain from accepted readback only; never fitted to output",
+      "reported_latencies": {
+        "native": 0,
+        "fixed": 2048
+      },
+      "raw_float32_output_sha256": {
+        "native": "617b29901071e460f4ffda9ef1e53ce40caf887fdcdf74cc3f0f9790698162b7",
+        "fixed": "fa54601e02d3d99e1a8bfc5ad15b125676d7a55e2d9b39e763fc2601ff80bc23"
+      },
+      "raw_input_sha256": "951fd7da8fd7e505166aa54de8a539ee90cca8e7f7e8093343b37e0d93ab597e",
+      "comparison": {
+        "original_frames": 252000,
+        "compared_frames": 249952,
+        "candidate_offset_frames": -2048,
+        "sample_rate": 48000,
+        "reference": {
+          "rms_dbfs": -19.619809473669434,
+          "peak_dbfs": -7.812669338262577,
+          "dc_per_channel": [
+            -4.434518268681131e-05,
+            -4.434361107996665e-05
+          ],
+          "clipped_samples": 0,
+          "silent": false
+        },
+        "candidate": {
+          "rms_dbfs": -19.619809473669434,
+          "peak_dbfs": -7.812668701909913,
+          "dc_per_channel": [
+            -4.4344509660732e-05,
+            -4.434360744198784e-05
+          ],
+          "clipped_samples": 0,
+          "silent": false
+        },
+        "residual_rms_dbfs": -156.75376267071306,
+        "snr_db": 137.13395319704364,
+        "correlation": 1.0,
+        "level_delta_db": 0.0,
+        "envelope_rmse": 9.233112052697834e-09,
+        "spectral_magnitude_rmse_db": 3.3282044568478442e-06,
+        "normalization": "none",
+        "status": "measurement_only_not_a_compatibility_verdict"
+      },
+      "native_manifest": "vocal-1/output_plus6_drive25/native-manifest.json",
+      "fixed_manifest": "vocal-1/output_plus6_drive25/fixed-manifest.json",
+      "all_audio_finite": true,
+      "fresh_process_and_instance_each_capture": true
+    },
+    {
+      "id": "vocal-1/neutral_bypass",
+      "controls_requested": {
+        "Output": 0,
+        "Pitch": 0,
+        "Formant": 0,
+        "Link": 0,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 1
+      },
+      "controls_accepted": {
+        "Output": {
+          "normalized": 0.6666666865348816,
+          "units": 7.152557373046875e-07
+        },
+        "Pitch": {
+          "normalized": 0.5,
+          "units": 0.0
+        },
+        "Formant": {
+          "normalized": 0.5,
+          "units": 0.0
+        },
+        "Link": {
+          "normalized": 0.0,
+          "units": 0.0
+        },
+        "Mode": {
+          "normalized": 0.0,
+          "units": 0.0
+        },
+        "Drive": {
+          "normalized": 0.0,
+          "units": 0.0
+        },
+        "Mix": {
+          "normalized": 1.0,
+          "units": 100.0
+        },
+        "Bypass": {
+          "normalized": 1.0,
+          "units": 1.0
+        }
+      },
+      "accepted_output_normalized": 0.6666666865348816,
+      "accepted_output_physical_db": 7.152557373046875e-07,
+      "analytic_gain_from_accepted_db": 1.0000000823468633,
+      "gain_note": "Forward gain from accepted readback only; never fitted to output",
+      "reported_latencies": {
+        "native": 0,
+        "fixed": 2048
+      },
+      "raw_float32_output_sha256": {
+        "native": "951fd7da8fd7e505166aa54de8a539ee90cca8e7f7e8093343b37e0d93ab597e",
+        "fixed": "89960ce6a033487eb3c963ade793055b387360fde1c9e61f452f62348bb099cf"
+      },
+      "raw_input_sha256": "951fd7da8fd7e505166aa54de8a539ee90cca8e7f7e8093343b37e0d93ab597e",
+      "comparison": {
+        "original_frames": 252000,
+        "compared_frames": 249952,
+        "candidate_offset_frames": -2048,
+        "sample_rate": 48000,
+        "reference": {
+          "rms_dbfs": -26.59016457357739,
+          "peak_dbfs": -14.349740316379975,
+          "dc_per_channel": [
+            -2.9634904421982355e-05,
+            -2.9634544262080453e-05
+          ],
+          "clipped_samples": 0,
+          "silent": false
+        },
+        "candidate": {
+          "rms_dbfs": -26.59016457357739,
+          "peak_dbfs": -14.349740316379975,
+          "dc_per_channel": [
+            -2.9634904421982355e-05,
+            -2.9634544262080453e-05
+          ],
+          "clipped_samples": 0,
+          "silent": false
+        },
+        "residual_rms_dbfs": -240.0,
+        "snr_db": 213.4098354264226,
+        "correlation": 1.0,
+        "level_delta_db": 0.0,
+        "envelope_rmse": 0.0,
+        "spectral_magnitude_rmse_db": 0.0,
+        "normalization": "none",
+        "status": "measurement_only_not_a_compatibility_verdict"
+      },
+      "native_manifest": "vocal-1/neutral_bypass/native-manifest.json",
+      "fixed_manifest": "vocal-1/neutral_bypass/fixed-manifest.json",
+      "all_audio_finite": true,
+      "fresh_process_and_instance_each_capture": true
+    },
+    {
+      "id": "vocal-1/linked_zero",
+      "controls_requested": {
+        "Output": 0,
+        "Pitch": 0,
+        "Formant": 0,
+        "Link": 1,
+        "Mode": 0,
+        "Drive": 0,
+        "Mix": 100,
+        "Bypass": 0
+      },
+      "controls_accepted": {
+        "Output": {
+          "normalized": 0.6666666865348816,
+          "units": 7.152557373046875e-07
+        },
+        "Pitch": {
+          "normalized": 0.5,
+          "units": 0.0
+        },
+        "Formant": {
+          "normalized": 0.5,
+          "units": 0.0
+        },
+        "Link": {
+          "normalized": 1.0,
+          "units": 1.0
+        },
+        "Mode": {
+          "normalized": 0.0,
+          "units": 0.0
+        },
+        "Drive": {
+          "normalized": 0.0,
+          "units": 0.0
+        },
+        "Mix": {
+          "normalized": 1.0,
+          "units": 100.0
+        },
+        "Bypass": {
+          "normalized": 0.0,
+          "units": 0.0
+        }
+      },
+      "accepted_output_normalized": 0.6666666865348816,
+      "accepted_output_physical_db": 7.152557373046875e-07,
+      "analytic_gain_from_accepted_db": 1.0000000823468633,
+      "gain_note": "Forward gain from accepted readback only; never fitted to output",
+      "reported_latencies": {
+        "native": 0,
+        "fixed": 2048
+      },
+      "raw_float32_output_sha256": {
+        "native": "02a16bfa56d95cbb7657242d8aea6e5102b412d0a6b1ece4537037b2cc70df88",
+        "fixed": "82a2d774646608399f2a8efd04fa70985371b96fd182bedb81664b701d483335"
+      },
+      "raw_input_sha256": "951fd7da8fd7e505166aa54de8a539ee90cca8e7f7e8093343b37e0d93ab597e",
+      "comparison": {
+        "original_frames": 252000,
+        "compared_frames": 249952,
+        "candidate_offset_frames": -2048,
+        "sample_rate": 48000,
+        "reference": {
+          "rms_dbfs": -26.59016457357739,
+          "peak_dbfs": -14.349739641041614,
+          "dc_per_channel": [
+            -2.963499355246313e-05,
+            -2.9634586098836735e-05
+          ],
+          "clipped_samples": 0,
+          "silent": false
+        },
+        "candidate": {
+          "rms_dbfs": -26.590163882570085,
+          "peak_dbfs": -14.349738965703306,
+          "dc_per_channel": [
+            -2.9634951715706848e-05,
+            -2.963459337479435e-05
+          ],
+          "clipped_samples": 0,
+          "silent": false
+        },
+        "residual_rms_dbfs": -164.8627238475466,
+        "snr_db": 138.2725592739692,
+        "correlation": 1.0000000556813629,
+        "level_delta_db": 6.910073047095011e-07,
+        "envelope_rmse": 3.895495481742728e-09,
+        "spectral_magnitude_rmse_db": 3.150090545472573e-06,
+        "normalization": "none",
+        "status": "measurement_only_not_a_compatibility_verdict"
+      },
+      "native_manifest": "vocal-1/linked_zero/native-manifest.json",
+      "fixed_manifest": "vocal-1/linked_zero/fixed-manifest.json",
+      "all_audio_finite": true,
+      "fresh_process_and_instance_each_capture": true
+    }
+  ],
+  "case_pairs": 18,
+  "actual_plugin_renders": 36,
+  "all_audio_finite": true,
+  "all_accepted_controls_match_between_policies": true,
+  "frozen_files_unchanged": true,
+  "minimum_snr_db": 129.39081580208995,
+  "maximum_absolute_rms_level_delta_db": 8.984103949671862e-07,
+  "maximum_spectral_magnitude_rmse_db": 1.160080623369167e-05,
+  "limitations": [
+    "Actual native library on this Mac, not MPC hardware or VST3",
+    "Static neutral/post-DSP snapshots only; live route transitions are qualified separately",
+    "Accepted nominal0dB Output is not assumed mathematically exact0dB or unity",
+    "No output gain/alignment fitting and no vocal transfer"
+  ],
+  "audio_workspace_cleaned": true,
+  "runner_sha256": "220691a4be468807313f258bb320a87cc230eba941a015c43ee9724e99a2ec04"
+}

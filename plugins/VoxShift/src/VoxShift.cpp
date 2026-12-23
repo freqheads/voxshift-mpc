@@ -2,8 +2,130 @@
 // Original implementation by FreqHeads. SPDX-License-Identifier: MIT
 #include "mpc_plugin.h"
 #include "VoiceEngine.h"
+#include <chrono>
+#include <limits>
+#include <thread>
+#include <type_traits>
+#include <utility>
+
+namespace voxshift_detail {
+// Frozen research engines may implement only prepare/reset/tick. They retain
+// their existing fixed policy rather than acquiring a false direct-path claim.
+template<class Engine,class=void>struct HasImmediateOutput:std::false_type{};
+template<class Engine>struct HasImmediateOutput<Engine,std::void_t<
+    decltype(Engine::neutralTransposeTargets(std::declval<const vox::Controls&>())),
+    decltype(std::declval<const Engine&>().neutralTransposeSettled(std::declval<const vox::Controls&>())),
+    decltype(std::declval<Engine&>().immediateOutput(std::declval<float&>(),std::declval<float&>())),
+    decltype(std::declval<const Engine&>().queuedAudioPeak())>>:std::true_type{};
+template<class Engine>bool neutralTargets(const vox::Controls& controls){
+    if constexpr(HasImmediateOutput<Engine>::value)return Engine::neutralTransposeTargets(controls);
+    return false;
+}
+template<class Engine>bool neutralSettled(const Engine& engine,const vox::Controls& controls){
+    if constexpr(HasImmediateOutput<Engine>::value)return engine.neutralTransposeSettled(controls);
+    return false;
+}
+template<class Engine>void immediate(Engine& engine,float& left,float& right){
+    if constexpr(HasImmediateOutput<Engine>::value)engine.immediateOutput(left,right);
+}
+template<class Engine>float queuedPeak(const Engine& engine){
+    if constexpr(HasImmediateOutput<Engine>::value)return engine.queuedAudioPeak();
+    return std::numeric_limits<float>::infinity();
+}
+}
+
 class VoxShift:public mpc::Plugin {
+public:
+    enum class LatencyPolicy:int{FixedStudio=0,AdaptiveNeutral=1};
+    // effVendorSpecific/index='VxLt': value0 version,1 policy,2 set(opt0/1),
+    // 3 applied samples,4 capability. Policy changes require suspended audio.
+    static constexpr int latencyPolicyMagic=MPC_FOURCC('V','x','L','t');
+private:
     enum{Output,Pitch,Formant,Link,Mode,Drive,Mix,Bypass,MeterL,MeterR,Preset,ClipL,ClipR};vox::Engine engine_;
+    std::atomic<int> latencyPolicy_{int(LatencyPolicy::FixedStudio)};
+    std::atomic<int> appliedLatency_{vox::N},publishedLatency_{vox::N};
+    std::atomic<bool> suspended_{true},processing_{false},nativeOpened_{false},stopLatencyWorker_{false};
+    std::atomic_flag publishingLatency_=ATOMIC_FLAG_INIT;
+    std::thread latencyWorker_;
+    enum class Route{Direct,EnteringStudio,Studio};
+    Route route_=Route::Studio;
+    int fadePosition_=0,fadeSamples_=240,inputQuiet_=0,outputsQuiet_=0,neutralSettledAge_=0;
+    std::uint64_t routeClock_=0,lastQuietScan_=0;
+
+    bool adaptivePolicy()const noexcept{
+        return supportsAdaptiveLatency()&&latencyPolicy_.load(std::memory_order_acquire)==int(LatencyPolicy::AdaptiveNeutral);
+    }
+    void resetRoute(const vox::Controls& controls){
+        const bool direct=adaptivePolicy()&&voxshift_detail::neutralTargets<vox::Engine>(controls);
+        route_=direct?Route::Direct:Route::Studio;fadePosition_=0;
+        inputQuiet_=outputsQuiet_=neutralSettledAge_=0;routeClock_=lastQuietScan_=0;
+        // Custom older engines can retain a generated, rate-dependent fixed
+        // latency. This wrapper must not overwrite their existing SDK value.
+        const int delayed=supportsAdaptiveLatency()?vox::N:info().latencySamples;
+        appliedLatency_.store(direct?0:delayed,std::memory_order_release);
+    }
+    void synchronizeLatencyClaimed(){
+        const int latency=appliedLatency_.load(std::memory_order_acquire);
+        if(publishedLatency_.load(std::memory_order_relaxed)==latency&&
+           info().latencySamples==latency&&(!effect_||effect_->initialDelay==latency))return;
+        // Publish first so a reentrant host query sees this completed value.
+        publishedLatency_.store(latency,std::memory_order_release);
+        setLatency(latency);
+    }
+    void synchronizeLatency(bool activeWorkerOnly=false){
+        if(activeWorkerOnly&&suspended_.load(std::memory_order_acquire))return;
+        if(publishingLatency_.test_and_set(std::memory_order_acquire))return;
+        // Recheck after claiming publication: suspension may have begun after
+        // the worker's first observation. Quiescent callers still synchronize.
+        if(!activeWorkerOnly||!suspended_.load(std::memory_order_acquire))synchronizeLatencyClaimed();
+        publishingLatency_.clear(std::memory_order_release);
+    }
+    bool stopNativeLatencyWorker(){
+        stopLatencyWorker_.store(true,std::memory_order_release);
+        if(!latencyWorker_.joinable())return true;
+        // Synchronous destruction from inside our host callback is outside
+        // the documented MPC UI-thread close contract; do not self-join.
+        if(latencyWorker_.get_id()==std::this_thread::get_id())return false;
+        latencyWorker_.join();return true;
+    }
+    bool startNativeLatencyWorker(){
+        if(!adaptivePolicy()||latencyWorker_.joinable())return true;
+        stopLatencyWorker_.store(false,std::memory_order_release);
+        try{
+            latencyWorker_=std::thread([this]{
+                while(!stopLatencyWorker_.load(std::memory_order_acquire)){
+                    std::this_thread::sleep_for(std::chrono::milliseconds(16));
+                    if(stopLatencyWorker_.load(std::memory_order_acquire))break;
+                    synchronizeLatency(true);
+                }
+            });
+            return true;
+        }catch(...){
+            // Creation happens only at quiescent open/policy selection.
+            // Preserve an honest delayed mode if notifications are unavailable.
+            latencyPolicy_.store(int(LatencyPolicy::FixedStudio),std::memory_order_release);
+            resetRoute(controls());
+            return false;
+        }
+    }
+    void beginStudioIfRequested(const vox::Controls& controls){
+        if(route_!=Route::Direct||voxshift_detail::neutralTargets<vox::Engine>(controls))return;
+        // This scan runs once for this route change, before consuming any new
+        // input in the callback. A queued hit must not be silently discarded.
+        if(voxshift_detail::queuedPeak(engine_)<=1.e-8f){
+            route_=Route::Studio;appliedLatency_.store(vox::N,std::memory_order_release);
+        }else{
+            route_=Route::EnteringStudio;fadePosition_=0;
+        }
+    }
+    void tryReturnToDirect(const vox::Controls& controls){
+        if(route_!=Route::Studio||neutralSettledAge_<vox::N+vox::H||
+           inputQuiet_<2*vox::N||outputsQuiet_<vox::H||routeClock_-lastQuietScan_<std::uint64_t(vox::H))return;
+        lastQuietScan_=routeClock_;
+        if(!voxshift_detail::neutralTargets<vox::Engine>(controls)||
+           !voxshift_detail::neutralSettled(engine_,controls)||voxshift_detail::queuedPeak(engine_)>1.e-8f)return;
+        route_=Route::Direct;appliedLatency_.store(0,std::memory_order_release);
+    }
     std::atomic<bool> syncingPreset_{false};
     // Serialized control writers may enter from the host or UI. These atomics
     // keep control updates separate from the audio-owned Engine history.
@@ -127,11 +249,77 @@ public:
         addProgram("Linked Tape",{-3,-5,-5,1,0,10,100,0});
         refreshLinkedControls();
     }
+    ~VoxShift()override{stopNativeLatencyWorker();}
+    static constexpr bool supportsAdaptiveLatency()noexcept{
+        return voxshift_detail::HasImmediateOutput<vox::Engine>::value;
+    }
+    LatencyPolicy latencyPolicy()const noexcept{
+        return LatencyPolicy(latencyPolicy_.load(std::memory_order_acquire));
+    }
+    int appliedLatencySamples()const noexcept{return appliedLatency_.load(std::memory_order_acquire);}
+    // Quiescent setup only. Native factory chooses AdaptiveNeutral; embedded
+    // desktop processors retain FixedStudio unless an adapter selects otherwise.
+    bool selectLatencyPolicy(LatencyPolicy policy){
+        if((policy!=LatencyPolicy::FixedStudio&&policy!=LatencyPolicy::AdaptiveNeutral)||
+           (policy==LatencyPolicy::AdaptiveNeutral&&!supportsAdaptiveLatency())||
+           !suspended_.load(std::memory_order_acquire)||processing_.load(std::memory_order_acquire))return false;
+        if(publishingLatency_.test_and_set(std::memory_order_acquire))return false;
+        if(!stopNativeLatencyWorker()){
+            publishingLatency_.clear(std::memory_order_release);return false;
+        }
+        latencyPolicy_.store(int(policy),std::memory_order_release);
+        reset();
+        bool result=true;
+        if(nativeOpened_.load(std::memory_order_acquire)&&adaptivePolicy())result=startNativeLatencyWorker();
+        synchronizeLatencyClaimed();
+        publishingLatency_.clear(std::memory_order_release);
+        return result;
+    }
+    static VstIntPtr nativeDispatcher(AEffect* effect,VstInt32 opcode,VstInt32 index,VstIntPtr value,void* ptr,float opt){
+        auto* plugin=static_cast<VoxShift*>(mpc::detail::self(effect));
+        if(!plugin)return 0;
+        if(opcode==effVendorSpecific&&index==latencyPolicyMagic){
+            switch(value){
+                case 0:return 1;
+                case 1:return int(plugin->latencyPolicy());
+                case 2:
+                    if(opt!=0.f&&opt!=1.f)return 0;
+                    return plugin->selectLatencyPolicy(LatencyPolicy(int(opt)))?1:0;
+                case 3:return plugin->appliedLatencySamples();
+                case 4:return supportsAdaptiveLatency()?1:0;
+                default:return 0;
+            }
+        }
+        if(opcode==effOpen){
+            if(!plugin->nativeOpened_.exchange(true,std::memory_order_acq_rel)){
+                plugin->startNativeLatencyWorker();plugin->synchronizeLatency();
+            }
+        }else if(opcode==effClose){
+            if(!plugin->stopNativeLatencyWorker())return 0;
+            plugin->nativeOpened_.store(false,std::memory_order_release);
+            return mpc::detail::dispatcher(effect,opcode,index,value,ptr,opt);
+        }else if(opcode==effMainsChanged){
+            // The documented lifecycle is quiescent/UI-side. No setters or
+            // audio callbacks call the synchronous SDK latency notification.
+            plugin->suspended_.store(true,std::memory_order_release);
+            const auto result=mpc::detail::dispatcher(effect,opcode,index,value,ptr,opt);
+            if(value!=0){
+                plugin->synchronizeLatency();
+                plugin->suspended_.store(false,std::memory_order_release);
+            }
+            return result;
+        }
+        return mpc::detail::dispatcher(effect,opcode,index,value,ptr,opt);
+    }
     void prepare(double sr,int)override{
         engine_.prepare(float(sr));meterRelease_=std::exp(-1.f/(.25f*float(sr)));
-        meterInterval_=std::max(1,int(std::lround(sr/30)));reset();
+        meterInterval_=std::max(1,int(std::lround(sr/30)));
+        fadeSamples_=std::max(1,int(std::lround(sr*.005)));reset();
     }
-    void reset()override{engine_.reset(controls());meterL_=meterR_=0;meterClipL_=meterClipR_=false;meterClock_=0;publishMeters();}
+    void reset()override{
+        const auto state=controls();engine_.reset(state);resetRoute(state);
+        meterL_=meterR_=0;meterClipL_=meterClipR_=false;meterClock_=0;publishMeters();
+    }
     void parameterChanged(int index,float value)override{
         if(couplingUpdate_.load(std::memory_order_acquire)||bulkControls_.load(std::memory_order_acquire)||isRestoringState())return;
         if(index==Pitch||index==Formant){
@@ -206,11 +394,40 @@ public:
     void process(mpc::ProcessContext& ctx)override{processWithBypass(ctx,false);}
     // Host bypass is temporary rendering policy, never a persistent control edit.
     void processWithBypass(mpc::ProcessContext& ctx,bool forceBypass){
+        struct AudioScope{
+            std::atomic<bool>& active;
+            explicit AudioScope(std::atomic<bool>& value):active(value){active.store(true,std::memory_order_release);}
+            ~AudioScope(){active.store(false,std::memory_order_release);}
+        } scope(processing_);
         auto c=controls();c.bypass=c.bypass||forceBypass;
+        const bool adaptive=adaptivePolicy();
+        if(adaptive)beginStudioIfRequested(c);
         for(int i=0;i<ctx.numFrames;++i){
             const float l=ctx.inputs&&ctx.numInputs>0&&ctx.inputs[0]?ctx.inputs[0][i]:0;
             const float r=ctx.inputs&&ctx.numInputs>1&&ctx.inputs[1]?ctx.inputs[1][i]:l;
             float a,b;engine_.tick(l,r,a,b,c);
+            if(adaptive){
+                float directL=0,directR=0;
+                voxshift_detail::immediate(engine_,directL,directR);
+                const float inputPeak=std::isfinite(l)&&std::isfinite(r)?std::max(std::fabs(l),std::fabs(r))
+                    :std::numeric_limits<float>::infinity();
+                const float outputPeak=std::max(std::max(std::fabs(a),std::fabs(b)),
+                    std::max(std::fabs(directL),std::fabs(directR)));
+                inputQuiet_=inputPeak<=1.e-8f?std::min(inputQuiet_+1,2*vox::N):0;
+                outputsQuiet_=std::isfinite(outputPeak)&&outputPeak<=1.e-5f?std::min(outputsQuiet_+1,vox::H):0;
+                neutralSettledAge_=voxshift_detail::neutralSettled(engine_,c)?std::min(neutralSettledAge_+1,vox::N+vox::H):0;
+                ++routeClock_;
+                if(route_==Route::Direct){a=directL;b=directR;}
+                else if(route_==Route::EnteringStudio){
+                    const float position=fadeSamples_==1?1.f:float(fadePosition_)/float(fadeSamples_-1);
+                    const float amount=.5f-.5f*std::cos(vox::pi*position);
+                    if(++fadePosition_>=fadeSamples_){
+                        route_=Route::Studio;appliedLatency_.store(vox::N,std::memory_order_release);
+                    }else{
+                        a=directL+(a-directL)*amount;b=directR+(b-directR)*amount;
+                    }
+                }
+            }
             if(ctx.numOutputs>0&&ctx.outputs[0])ctx.outputs[0][i]=a;
             if(ctx.numOutputs>1&&ctx.outputs[1])ctx.outputs[1][i]=b;
             meterL_=std::max(std::fabs(a),meterL_*meterRelease_);
@@ -218,7 +435,20 @@ public:
             meterClipL_=meterClipL_||std::fabs(a)>=1.f;
             meterClipR_=meterClipR_||std::fabs(b)>=1.f;
             if(++meterClock_>=meterInterval_){meterClock_=0;publishMeters();}
+            // The handoff grid follows processed samples, not host callback
+            // sizes. A hit after this quiet hop gets the same route at1/511.
+            if(adaptive&&routeClock_%std::uint64_t(vox::H)==0)tryReturnToDirect(c);
         }
     }
 };
+namespace mpc::detail {
+// Exact-match overload selected by the SDK entry macro. The SDK still owns the
+// complete AEffect layout, allocation, ABI aliases and ordinary dispatch.
+inline AEffect* createEffect(VoxShift* plugin,audioMasterCallback host){
+    if(VoxShift::supportsAdaptiveLatency())plugin->selectLatencyPolicy(VoxShift::LatencyPolicy::AdaptiveNeutral);
+    auto* effect=createEffect(static_cast<Plugin*>(plugin),host);
+    if(effect)effect->dispatcher=&VoxShift::nativeDispatcher;
+    return effect;
+}
+}
 MPC_PLUGIN_ENTRY(VoxShift)

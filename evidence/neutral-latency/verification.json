@@ -1,0 +1,178 @@
+{
+  "schema": "voxshift-neutral-latency-verification-v1",
+  "status": "native-and-desktop-qualified-pending-live-mpc-install",
+  "base_commit": "b8e494159e438467cee3d2a2ccc39a7043349a21",
+  "source_context": "Working-tree source snapshots identified by SHA256; parent Git revision alone is not the tested source.",
+  "source_sha256": {
+    "plugins/VoxShift/src/VoxShift.cpp": "7222ff903a1333705e1768b510ccaa81c4fb032136b2ad279b282d20c1d09d05",
+    "plugins/VoxShift/src/VoiceEngine.h": "3b7a6862e0c62ee853a3021ce793d12dc68c4724eb6558f0c1e78e1213346ff1",
+    "framework/mpc_plugin.h": "5d23a58bcb2b3b0641747835a7081c7891f8d159b07e78cd6db259fc074933fe",
+    "scripts/host-sim/host_sim.cpp": "e6b78d1bee9b58683df2a91bcc94163d6710da9ca6789b3eb71bb9306b534346",
+    "comparison/candidate_host.py": "d7f0cc7d98c42cbd8ba847a394a3fe65ae524d47678e8c5e9ee0b54fd0080098",
+    "mpc-skin/tests/test_concept_ui.py": "06275022a2fc1c6eb239c393cd95f7ad0b31e3315c3baaabc0e097f906ebc644",
+    "plugins/VoxShift/scripts/verify_audio.py": "a67bcac45b8d864a346732a01b4cef256b363d7395119b45df12d11df87cb60c",
+    "requirements-dsp-lab.txt": "db283a52beb0095d1a89629a5a8272d2cfcc45d40f4d3fd95f28fd0169d992b4",
+    "comparison/cpu20.py": "fba745d78d8c6ee0f0fdf6784dd0f393c3e5befc4b3bb87e48b22f010c40f8cd",
+    "comparison/cpu20_mpc.py": "fd15499a510d6b76f6538b4b75bedb6210e8fcb62e34c9ee7710c3abb8ca7ab9",
+    "comparison/cpu20_probe.cpp": "76c3aa78f87613125f2f2e7e58741532af7e947310312e7413009928d023abe1",
+    "tests/test_cpu20_quality.py": "bd3860a6c0d08c3a49cfa79514d8342aaf52b4e40da98bafe3775802deac88f5",
+    "docs/api/validation.md": "358f2ae8b83cd4f0ed4adfae0aad276cae0331d8c43c3286807200cd3139e6b0"
+  },
+  "dsp_lab": {
+    "package": "freqheads-dsp-lab",
+    "version": "1.2.0.dev1",
+    "source_commit": "182cac4bebd4c2fe28714a711bcf00e8f22f0a88"
+  },
+  "latency_policy": {
+    "native_default": "AdaptiveNeutral",
+    "vst3_and_bare_cpp_default": "FixedStudio",
+    "direct_eligibility": "Exact zero effective Pitch and Formant in Transpose; includes hidden legacy offsets",
+    "direct_delay_samples": 0,
+    "shifted_and_tuning_delay_samples": 2048,
+    "handoff_to_shifted": "5ms raised-cosine unity-sum blend when audio is queued; mixes different input times and is not transparent retiming",
+    "direct_return": "Settled neutral controls and quiet input, outputs and queued history; deterministic hop grid",
+    "notification": "Off-audio native metadata worker; no audio workers; host compensation is asynchronous",
+    "new_parameters": false,
+    "state_versions_changed": false
+  },
+  "binaries": {
+    "native_sha256": "3c04a5d1acf221299c057a9ba1515eec1c49e8585d15f8923aac8e47513ce828",
+    "arm64_sha256": "2a79d86c43746ac2bd7176060f0f11a51c3fd8ec92af7b0dabb98d283372d070",
+    "arm32_sha256": "33c4727274fd1864e74dcc2008aa95b25bb9864513ba75aacd0eedd7d4215fb6",
+    "vst3_sha256": "fa21aad579a3f09b8eb6e503e64a98ca3fe40e6df55d44f1df57d2db65479bc6"
+  },
+  "native_tests": {
+    "total": 57,
+    "passed": 56,
+    "historical_skips": 1,
+    "report": "native-and-skin.json"
+  },
+  "preservation": {
+    "fixed_actual_native_byte_exact_cases": 72,
+    "direct_onset_peak_reported_zero_cases": 36,
+    "declared_direct_vs_fixed_offset_samples": 2048,
+    "gain_delay_fitting": false,
+    "report": "native-policy-measurements.json",
+    "engine_profiles_delayed_output_unchanged": [
+      0,
+      1,
+      2
+    ],
+    "engine_bytes_per_profile": 4320040,
+    "engine_report": "engine-delayed-parity.json"
+  },
+  "vocal_static_measurements": {
+    "renders": 36,
+    "pairs": 18,
+    "minimum_snr_db": 129.39081580208995,
+    "maximum_absolute_level_delta_db": 8.984103949671862e-07,
+    "maximum_spectral_magnitude_rmse_db": 1.160080623369167e-05,
+    "policy": "Only explicit2048 offset, no gain/delay fitting; both original recordings remain on Mac",
+    "report": "vocal-neutral-static.json"
+  },
+  "functional_audio": {
+    "passed": 28,
+    "total": 28,
+    "report": "functional-audio.json"
+  },
+  "isolated_arm64": {
+    "status": "passed",
+    "host_checks": 20,
+    "synthetic_only": true,
+    "neutral_delay_samples": 0,
+    "rates": [
+      48000
+    ],
+    "blocks": [
+      37,
+      128,
+      511
+    ],
+    "linked_plus12_frequency_hz": 440,
+    "live_mpc_app_tested": false,
+    "report": "arm-synthetic.json"
+  },
+  "desktop": {
+    "status": "passed",
+    "cpp_adapter_cohorts": 200,
+    "actual_host_methods": 5,
+    "actual_host_records": 94,
+    "exact_native_comparisons": 89,
+    "latency_samples": 2048,
+    "gui_environment": "Unchanged suite passed with GUI access after initial sandboxed AppKit registration abort",
+    "report": "desktop-current-source.json"
+  },
+  "package": {
+    "sha256": "8686e9b739c4fb9aae623ed0a1d6ba708669d872dc6cae851e7c35541080045f",
+    "entries": 537,
+    "plugin_files": 535,
+    "only_changed_entries": [
+      "FreqHeads - VST - VoxShift/VST/voxshift-arm32.so",
+      "FreqHeads - VST - VoxShift/VST/voxshift-arm64.so"
+    ],
+    "skin_tui_sha256": "c82dfcbe4853ba06d5069567b7adcff6693aaa369eaba713b55d5d8e82d637d2",
+    "skin_matches_accepted_meter_build": true,
+    "image_cache": {
+      "pngs": 527,
+      "png_bytes": 1653150,
+      "decoded_rgba_bytes": 5178472
+    },
+    "manifest": "package-manifest.json"
+  },
+  "device": {
+    "installation": "Pending fresh saved-project/restart confirmation; accepted prior meter build remains installed",
+    "live_pad_response": "Not yet tested",
+    "prior_meter_acceptance": "Both original-art bars move and resume after approximately60seconds silence; applies to prior meter binary and same skin only"
+  },
+  "limitations": [
+    "Shifted audio, Quantize and Robot still require2048samples",
+    "Zero plugin buffering is not zero end-to-end pad/interface delay",
+    "Live mixed-timeline transition is not claimed inaudible",
+    "No new CPU performance claim; original delayed engine remains running",
+    "ARM32 compiled/ABI-validated, not executed on ARM32 hardware",
+    "Existing historical and missing-research-model skips remain disclosed"
+  ],
+  "runtime_source_parity": {
+    "status": "passed",
+    "profiles": [
+      0,
+      1,
+      2
+    ],
+    "components": [
+      "FFT",
+      "Engine tick default contraction",
+      "Engine tick contraction off"
+    ],
+    "exact_comparisons": 9,
+    "compared_output_bytes": 26313456,
+    "report": "runtime-source-parity-validation.json"
+  },
+  "ci": {
+    "existing_meter_pr": 12,
+    "failing_run": "https://github.com/freqheads/voxshift-mpc/actions/runs/51202259545",
+    "job": "macos-vst3",
+    "failed_case": "test_05_actual_host_link_coordinates_and_edited_state_roundtrip",
+    "observed": "Non-grid linked-controller feedback reverted to zero instead of accepted0.713578999 within existing1s gate",
+    "scope": "Existing meter branch: build, CTest and four other actual-host tests passed. Identical desktop controller, host test and DSP Lab pin pass locally in current-source validation. Root cause unresolved; no source change, increased timeout or relaxed assertion.",
+    "main_merge": "Pending qualification; no merge performed"
+  },
+  "probe_quality": {
+    "status": "passed",
+    "actual_fixed_output_cases": 180,
+    "focused_tests": 10,
+    "final_predicate_replay": "All180 mappings identical after factoring shared fixed-state validation",
+    "controls": "Exact actual eight normalized values",
+    "policies": "Modern FixedStudio0+2048applied; legacy explicitly as-built+2048reported",
+    "raw_notification_counts": "Retained; not mistaken for signal equality",
+    "timing": "Untimed output exports only; no new CPU performance claim",
+    "report": "cpu20-final-freeze.json",
+    "raw_cases": "cpu20-fixed-quality.json"
+  },
+  "python_suite": {
+    "passed": 164,
+    "preexisting_missing_research_model_skips": 5,
+    "report": "python-suite.json",
+    "additional_focused_quality_tests_passed": 10
+  }
+}

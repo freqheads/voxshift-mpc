@@ -16,8 +16,11 @@ The engine lives in [`VoiceEngine.h`](../plugins/VoxShift/src/VoiceEngine.h).
 The MPC adapter is [`VoxShift.cpp`](../plugins/VoxShift/src/VoxShift.cpp), using
 the bundled SDK. The VST3 adapter lives in [`desktop/`](../desktop/README.md)
 and uses JUCE around the canonical MPC processor. Both formats use the same
-production engine, normalized control conversion and programs, and report 2,048
-samples of latency.
+production engine, normalized control conversion and programs. VST3 keeps a
+fixed 2,048-sample delay. Native MPC uses the documented
+[adaptive latency policy](api/parameters.md#latency-policies): genuinely neutral
+Transpose can start direct, while shifted or tuning processing retains the
+original delayed engine.
 
 The core is a source-level C++17 API, not a stable shared-library ABI. Native
 parameter IDs, format identities and accepted saved-state formats are

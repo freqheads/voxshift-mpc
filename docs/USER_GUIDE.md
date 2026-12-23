@@ -9,8 +9,9 @@ Quantize and Robot the best chance of following the intended note.
 ## Start clean
 
 Select **Neutral**. Pitch and Formant start at 0 st, Drive at 0%, Mix at 100%,
-and Output at 0 dB. Link and Bypass are off. In this setting the sound passes
-through with the plugin's fixed latency.
+and Output at 0 dB. Link and Bypass are off. Start with this preset before
+playing for direct, unshifted monitoring on MPC, with no added plugin delay.
+The VST3 version keeps its fixed processing delay described below.
 
 Play a representative phrase, then change one control at a time. Match the
 output level when comparing a processed sound with Bypass.
@@ -120,7 +121,22 @@ but is not a limiter, and strong settings can add high-frequency aliasing.
 
 ## Latency and input limits
 
-All modes, Mix settings and Bypass retain **2,048 samples of latency**:
+On MPC, a clean **Neutral** preset starts direct monitoring: **Transpose**,
+**Pitch 0** and **Formant 0** add no plugin buffering delay. Drive, Mix, Output
+and Bypass remain available. Older linked settings can retain a saved formant
+target, so choose Neutral to start clean.
+
+Moving Pitch or Formant away from zero, or choosing Quantize/Robot, uses the
+original **2,048-sample** processing path. Returning both knobs to zero in
+Transpose waits for a quiet gap before removing that delay, so it does not cut
+off a queued hit. Mute or stop the source briefly after a shifted setting to
+return to direct monitoring; continuous input or microphone noise can keep the
+delayed path active. Selecting Neutral gives a fresh start. Changing into a
+shift during sound uses a 5 ms transition between the two timings and may
+briefly color an attack.
+
+VST3 keeps 2,048 samples in every mode, including dry Mix and Bypass. The
+2,048-sample path has these delays:
 
 | Sample rate | Delay |
 | --- | ---: |
@@ -128,9 +144,10 @@ All modes, Mix settings and Bypass retain **2,048 samples of latency**:
 | 48 kHz | 42.67 ms |
 | 96 kHz | 21.33 ms |
 
-The dry signal inside Mix is aligned to the processed path. Host compensation
-on other tracks or parallel buses is the host's responsibility. The delay can
-be noticeable when singing through the plugin live.
+The dry signal inside Mix follows the selected processing path. Your MPC,
+audio interface and host buffers add separate monitoring delay, even when
+VoxShift adds none. Host compensation on other tracks or parallel buses is the
+host's responsibility; it does not remove physical monitoring delay.
 
 Pitch tracking is intended for monophonic material, approximately 65–1,000 Hz.
 Chords, very low notes, breathy material, reverb and opposite-phase stereo can

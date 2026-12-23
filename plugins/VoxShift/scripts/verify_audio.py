@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Functional audio checks against the built plugin, not a sound-match claim.
 Run from SDK root: python3 plugins/VoxShift/scripts/verify_audio.py
-Requires NumPy. Produces deterministic WAVs and a machine-readable report.
+Requires NumPy and the pinned DSP Lab package. Produces deterministic WAVs and
+a machine-readable report.
 """
 import argparse
 import json
@@ -9,6 +10,7 @@ from pathlib import Path
 import subprocess
 import wave
 import numpy as np
+from dsp_lab.signals import generate
 
 ROOT = Path(__file__).resolve().parents[3]
 PROJECT = Path(__file__).resolve().parents[1]
@@ -17,7 +19,11 @@ OUT.mkdir(parents=True, exist_ok=True)
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--host', type=Path, default=ROOT / '.sdk-tools' / 'host_sim')
 parser.add_argument('--plugin', type=Path, default=PROJECT / 'build' / 'native' / 'voxshift.so')
+parser.add_argument('--expected-neutral-latency', type=int, default=0,
+                    help='Declared neutral delay in samples; current MPC builds use 0, legacy fixed builds use 2048')
 args = parser.parse_args()
+if args.expected_neutral_latency < 0:
+    parser.error('--expected-neutral-latency must be nonnegative')
 HOST, PLUGIN = args.host.resolve(), args.plugin.resolve()
 
 def write(name, data, sr):
@@ -65,8 +71,21 @@ for sr in (44100, 48000, 96000):
     source = write(f'tone-{sr}', .15 * np.sin(2 * np.pi * 220 * t), sr)
     original = read(source)
     neutral = render(f'neutral-{sr}', source, sr, block=32)
-    error = np.max(np.abs(neutral[4096:] - original[2048:len(neutral)-2048]))
-    check(f'neutral delayed null {sr}', error < 1e-4, max_error=float(error), latency_samples=2048)
+    # Use the declared policy, never an estimated or fitted alignment. Keep
+    # the original settling region and error limit for the null comparison.
+    latency = args.expected_neutral_latency
+    begin = max(4096, latency)
+    error = np.max(np.abs(neutral[begin:] - original[begin-latency:len(neutral)-latency]))
+    check(f'neutral null {sr}', error < 1e-4, max_error=float(error), latency_samples=latency)
+    impulse = generate('impulse', sample_rate=sr, seconds=3,
+                       level_db=20*np.log10(.5)).astype('float32')
+    impulse = np.roll(impulse, sr//4, axis=0)
+    impulse_source = write(f'neutral-impulse-input-{sr}', impulse, sr)
+    impulse_output = render(f'neutral-impulse-{sr}', impulse_source, sr)
+    observed = np.flatnonzero(np.max(np.abs(impulse_output), axis=1) > 1e-4)
+    delay = int(observed[0])-sr//4 if len(observed) else None
+    check(f'neutral impulse delay {sr}', delay == latency,
+          measured_delay_samples=delay, expected_delay_samples=latency)
     for name, settings, target in (
         ('up', dict(Pitch=12, Link='On'), 440),
         ('down', dict(Pitch=-12, Link='On'), 110),
@@ -137,6 +156,6 @@ silence=write('silence',np.zeros(3*sr),sr)
 silent=render('silence-driven',silence,sr,Drive=100,Mode='Robot')
 check('no self-generated output',np.max(np.abs(silent))==0,peak=float(np.max(np.abs(silent))))
 
-report={'kind':'functional verification; no Little AlterBoy reference supplied','checks':checks}
+report={'kind':'functional signal verification of the native MPC adapter','checks':checks}
 (OUT/'report.json').write_text(json.dumps(report,indent=2)+'\n')
 raise SystemExit(0 if all(c['passed'] for c in checks) else 1)

@@ -43,8 +43,10 @@ experiments keep their original pins and semantics. See [DSP Lab setup](DSP_LAB.
 ## Preserve audio behavior
 
 Keep the engine's sample precision, arithmetic grouping, contraction policy,
-nonfinite/denormal behavior, FFT size/hop, control smoothing cadence and reported
-2,048-sample latency. Preserve stereo history and the mono-sum tracker input.
+nonfinite/denormal behavior, FFT size/hop and control smoothing cadence. Preserve
+the original shifted/fixed path's 2,048-sample latency, stereo history and
+mono-sum tracker input. Native direct monitoring is a separate documented
+output policy, not a smaller-window substitute for the shifted algorithm.
 Prepare/reset and ordinary control automation have different semantics.
 
 Do not introduce fast-math, a smaller window/hop, reduced quality, different
@@ -61,6 +63,44 @@ retains its complete original frame method on non-Clang compilers. Those
 compiler boundaries preserve numerical context; changing only integer loop
 structure can still affect floating-point optimization. See
 [runtime integration](RUNTIME_DSP.md).
+
+## Preserve the latency policy
+
+Native MPC creation selects `AdaptiveNeutral`; VST3 and bare C++ wrapper
+instances default to `FixedStudio`. A genuinely neutral Transpose reset starts
+direct in the native policy. Nonzero effective Pitch/Formant, hidden linked
+legacy targets, Quantize and Robot retain the original shifted output. Do not
+classify tuning modes from a temporary voiced decision or visible knobs alone.
+
+Adaptive processing ticks the original engine once and then consumes its
+immediate output once per sample, keeping both independent DC histories warm.
+Reuse the already-updated controls; do not add another control smoother or run
+Drive twice on one signal. The optional Engine API leaves existing tick-only
+consumers valid. See [engine contracts](api/engine.md#optional-immediate-output).
+
+Entering shifted processing during audio uses a bounded 5 ms unity-sum fade.
+It can mix audio from different times and is not universally transparent.
+Return to direct requires settled neutral settings plus a long quiet input
+interval, quiet outputs and no significant queued work. Keep the actual
+sample-grid gates and experimental-grain readiness checks; a zero crossing or
+an instantaneous silent meter does not prove that an older hit is absent.
+The O(N) queued-state scan runs only at candidate hop boundaries.
+
+Native host latency publication runs outside the audio callback and is
+asynchronous. Keep the applied route, SDK metadata and host notifications
+consistent, while retaining host-buffer/PDC limits in validation claims. Never
+replace the actual transport path by changing reported latency alone. The
+native vendor setup ABI, suspended policy selection and its lifecycle are in
+[latency policies](api/parameters.md#latency-policies).
+
+Historical comparison renders must explicitly use
+`candidate_host.render(..., latency_policy='fixed')`, which is also that
+adapter's default. Use `native` to observe the built MPC default and `adaptive`
+to require the new capability. Selector-less binaries record
+`legacy_as_built`; do not label them fixed merely because it was requested.
+Keep policy/readback provenance alongside every capture. Compare current and
+delayed outputs only with their declared offset; retain original output hashes
+and never fit gain or timing to obtain a pass.
 
 ## Keep hosts and state compatible
 
@@ -80,13 +120,19 @@ State recall restores controls and initializes DSP history; it does not resume
 private phase/delay history. Test edited-program save/restore as well as stock
 presets. Exercise automation and state through the actual format adapter:
 a direct `Engine` render cannot validate host parameter delivery or notifications.
+Latency policy adds no audio parameter or serialized field: the 13 native IDs,
+SDK envelope version 2, extra-state version 3 and VST3 XML version 3 remain
+unchanged. Restoring controls resets the route according to the instance's
+selected adapter policy; it does not serialize a partly completed fade.
 
 ## Respect real-time boundaries
 
 Each engine is owned by one processing caller. Current DSP runs on the host's
 audio callback thread; neither VoxShift nor the shared kernels automatically
 start multicore audio workers. UI/parameter synchronization is a separate
-concern from parallel processing.
+concern from parallel processing. Native MPC's latency worker publishes only
+metadata after audio has selected a route. It starts after the native host/effect
+are established and stops before close; VST3 fixed processing does not use it.
 
 Do not allocate, lock, wait, log or perform file I/O in audio processing. Prepare
 buffers and immutable resources before the callback. Serialize lifecycle/state

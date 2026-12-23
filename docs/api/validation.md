@@ -203,8 +203,31 @@ It still uses the selected shared headers, so reproducing an older full runtime
 also requires that runtime's explicit include directory. A current engine
 candidate uses `--engine plugins/VoxShift/src/VoiceEngine.h`.
 
-`quality` fails on unequal complete raw output/state, a failed child or malformed
-output, and preserves partial reports, diagnostics and available failure audio.
+The probe explicitly selects FixedStudio when the native policy API exists,
+before preparing or timing audio. Legacy libraries retain `legacy_as_built`
+provenance; their timing is checked rather than relabeled as a selected policy.
+
+`fixed_state_comparison(reference, candidate)` accepts two raw probe readbacks
+and returns exact predicates for the eight actual controls, matching workload,
+terminal energy/peak and fixed policy/reported/applied timing described below.
+Native and MPC timing pairs use this shared plugin-specific gate; elapsed
+times and host callback counts may differ. It does not compare complete audio.
+
+`quality_comparison(reference, candidate)` adds complete-output and untimed
+requirements. It accepts the two output records
+containing `sha256`, `bytes` and raw probe `readback`. It requires exact complete
+output bytes, eight actual normalized audio controls, terminal energy/peak,
+matching workload dimensions and 2,048 reported samples. Modern libraries must
+also read back FixedStudio and 2,048 applied samples. The capture must be untimed
+with zero wall/CPU seconds. The returned mapping includes each predicate and
+an aggregate `equal`; missing or malformed control/policy snapshots raise
+`ValueError`. Rebuild the probe instead of passing an older report that lacks
+those observations. The function performs no audio rendering or mutation.
+
+Host callback counts and policy-selection provenance remain in the raw records;
+they are not signal-equality requirements. `quality` fails on any signal,
+control, workload or timing predicate, a failed child or malformed output, and
+preserves partial reports, diagnostics and available failure audio.
 `measure` retains raw balanced pair records without fitting or filtering. Keep
 warmup and timed durations large enough to pass the 2,048-sample latency and
 exercise representative steady-state work. Output export is a separate untimed
@@ -213,7 +236,11 @@ run, not I/O inside a measured callback.
 [`comparison/cpu20_mpc.py`](../../comparison/cpu20_mpc.py) is the explicit
 MPC-device adapter. It uses the SDK Remote transport, temporary libraries,
 transferred-binary hashes, exact raw-output smoke checks and serial paired
-measurements. It does not install or restart the MPC app. Choose the device,
+measurements. Smoke captures use remote `sha256sum` and `wc -c` for actual dump
+digest and byte count, then apply `quality_comparison`. Timed pairs apply only
+`fixed_state_comparison`; they do not invent complete-output evidence. Both
+retain all raw observations and the comparison predicates. The adapter does
+not install or restart the MPC app. Choose the device,
 core/rate/block, inputs and run duration deliberately. Its default one-core
 affinity applies to the temporary probe; future multicore tests need an
 appropriate allowed core set.
