@@ -16,7 +16,7 @@ blocks come from the pinned [FreqHeads DSP Lab](DSP_LAB.md) headers.
 | Optional rolling pitch analysis | `RollingYin`, `FirF64`, `biquadTransposed`, `DelayLine<double>` | Opt-in guard profiles only: local analysis coefficients, cadence, trust/novelty policy and STFT-aligned decision history. |
 
 The [engine API](api/engine.md) documents controls, lifecycle and buffer rules.
-The [DSP Lab runtime reference](https://github.com/freqheads/dsp-lab/blob/e6f2cd33f65ef3605825783325dd7b4bb6aed670/docs/RUNTIME_DSP.md)
+The [DSP Lab runtime reference](https://github.com/freqheads/dsp-lab/blob/efad9cf9ab572b5a75f5a61f5e653a7e1c720c61/docs/RUNTIME_DSP.md)
 describes each shared block's arithmetic, ownership and preconditions.
 
 ## Build dependency

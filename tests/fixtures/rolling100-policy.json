@@ -1,0 +1,99 @@
+{
+  "schema": "voxshift-rolling100-qualification-policy-v1",
+  "status": "prospective before new candidate captures",
+  "base_commit": "47d966e",
+  "original_renderer_policy_unchanged": true,
+  "objective": "Functional independent pitch/formant transformation with as little additional audio latency as possible; new user ceiling is strictly less than5ms, aiming lower. Do not substitute zero metadata, dry innovation response or old periodic material for transformed content.",
+  "latency": {
+    "hard_ceiling_ms_strictly_less_than": 5.0,
+    "preferred_goal_ms": 2.0,
+    "output_queue_goal_samples": 0,
+    "report_separately": [
+      "explicit audio buffering and reported latency",
+      "paired new-material periodic/wet responses",
+      "source support and model evidence age",
+      "cold pitch acquisition",
+      "changing-note settling",
+      "host/converter/physical path"
+    ],
+    "feature_qualification": "Input-only frozen unpredictably timed tagged harmonic amplitude/phase/envelope changes; retained expected target vs unshifted bands; no candidate event/F0 truth. Report earliest transformed evidence plus sustained feature settling; first difference alone is not acceptance.",
+    "no_universal_claim": "Unknown arbitrary low-note information cannot be guaranteed identified within5ms. Any failed/ambiguous onset or transition remains a reported limit; cached steady-model results do not qualify it."
+  },
+  "quality_gates": {
+    "static_pitch_max_absolute_cents": 25.0,
+    "identifiable_formant_center_max_error_st": 1.0,
+    "octave_up_unwanted_source_grid_power_max_dBr": -30.0,
+    "neutral_identity": "exact accepted Float gain with zero alignment in neutral controls",
+    "processing": "finite output; zero history/model/filter failure counters in ordinary qualification; separately injected failures recover without corrupting live state",
+    "natural": "Freeze input-only high-confidence stable windows and retain all output voiced/inconclusive counts; investigate octave/stability failures rather than discard or tune estimator thresholds. Report unvoiced coverage separately.",
+    "listening": "Separate acceptance required; automated success cannot be labeled listening acceptance.",
+    "levels": "No hidden output normalization, fitted gain, limiter or clipping. Preserve raw peaks and levels; any explicit sound-policy gain change must be separately declared and tested."
+  },
+  "study_controls": {
+    "pitch_formant_semitones": [
+      -12,
+      0,
+      12
+    ],
+    "modes": [
+      0,
+      1,
+      2
+    ],
+    "analysis_rolloffs_hz": [
+      80,
+      10000
+    ],
+    "tracker_search_hz": [
+      65,
+      1000
+    ],
+    "audible_bandwidth": "full-band; no audible voice-band truncation"
+  },
+  "robustness": {
+    "sample_rates_hz": [
+      8000,
+      44100,
+      48000,
+      96000,
+      192000
+    ],
+    "partitions": [
+      1,
+      37,
+      128,
+      511
+    ],
+    "in_place": true,
+    "no_tick_or_reset_cpp_allocations": true,
+    "tests": [
+      "reset/reprepare",
+      "instanceisolation",
+      "nonfiniteinputsanitation",
+      "silenceandtails",
+      "automation",
+      "control/state/latencyreadback",
+      "actualnative",
+      "actualVST3"
+    ]
+  },
+  "natural_partition": {
+    "development": [
+      "splice-01",
+      "splice-02",
+      "splice-03",
+      "splice-04",
+      "splice-05",
+      "splice-06",
+      "existing-vocal-0",
+      "existing-vocal-1"
+    ],
+    "reserved_for_new_candidate_validation": [
+      "splice-07",
+      "splice-08"
+    ],
+    "prior_exposure": "Prior R4 baseline covers all10. New model tuning reserves07/08 prospectively; not a wholly unseen corpus."
+  },
+  "privacy": "All source/rendered vocals stay onMac. No network/MPC transfer. Only scalar evidence and hashes committed.",
+  "promotion": "Studio remains default; no automatic MPC install/restart. Full consumer, callbackCPU and listening qualification distinct."
+}

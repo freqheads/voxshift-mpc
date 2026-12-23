@@ -1,0 +1,2977 @@
+{
+  "schema": "voxshift-innovation-u4-compact-evidence-v1",
+  "status": "complete; not qualified",
+  "conclusion": "Burg-only U4 passes the qualified original noise literal and independent warp center gates for every frozen ratio/build, but fails strict runtime/safety qualification. No promotion.",
+  "scope": "Actual compiled standalone InnovationFormantPolicy sample outputs and lifecycle; no engine integration, CPU timing, listening, natural vocals, native/VST3 host, hardware or production-default claim",
+  "dsp_lab": {
+    "package": "freqheads-dsp-lab",
+    "version": "1.2.0.dev10",
+    "source_commit": "08e6f0a53e0aeff956e5cfc98a2dee27fa943d75"
+  },
+  "policy_file": "tests/fixtures/innovation-u4-policy.json",
+  "freeze_file": "evidence/rolling100/innovation-u4-freeze.json",
+  "freeze_sha256": "2a88d2f3694ca9094682d196a61bc5f0002ef99c7ec009d97eaa2dca130ae65b",
+  "full_raw_report": {
+    "path": "/private/tmp/voxshift-rolling100-039/run/summary.json",
+    "sha256": "7633a8c01b4bc78fc45700429d20b082a020d1ec090f13a069aa946d6d9f71de",
+    "spectral_rows": 24
+  },
+  "pre_edit_u3_archive": {
+    "path": "/private/tmp/voxshift-rolling100-039/historical-u3",
+    "manifest": "/private/tmp/voxshift-rolling100-039/historical-u3-manifest.json",
+    "manifest_sha256": "18927105474d9c1f6f39f7b7ccc1fe40db5cb43d38964f776d31cf53954cf802"
+  },
+  "frozen_source_archive": "/private/tmp/voxshift-rolling100-039/frozen-u4-source",
+  "prior_diagnosis": {
+    "/private/tmp/voxshift-rolling100-021/findings.md": "cc2897b3f40e2172781cabd6e0dd4e96775313c22247eb251efe4a292f74a461",
+    "/private/tmp/voxshift-rolling100-027/report.md": "850e8fe8c09d32ed505197b35ce5a091c462f45327d4ddddca473ad3c28c23a3"
+  },
+  "sources": {
+    "plugins/VoxShift/src/InnovationFormantPolicy.h": "3b37665a5544a15d38fa833232c6c1720235a6f9a61a81647dfaaae5bcb8e38c",
+    "tests/innovation_formant_policy_probe.cpp": "e6edd780d6b2bf12dba5f6145243508a5236b7117f2de3e02ddd3d68630f2d99",
+    "comparison/innovation_formant_study.py": "7726d72eacf1bcdd009ae504c0c4c33f78972d8eb8ac3e2c42fcb02eb3dc205b",
+    "tests/fixtures/innovation-u4-policy.json": "e3f2608514530b9728dc20304a1f83f78fe07a917791abd8803d990093e526fa",
+    "tests/fixtures/innovation-u1-policy.json": "d0e046db491ae647d8a81c322b65e99f7dd347d03e4b3bc287cb6c1dbff8a9fb",
+    "evidence/rolling100/innovation-u1-reference.json": "bc56b4fc3c8fdf69bb2df2aa778bad3ba68462e9f64b91948e7dbb83b5bdfa99",
+    "tests/fixtures/innovation-u2-policy.json": "3d3c4f1237238b51cf170d2bf3bd9f101c95b619ce79b2f216ce9ce863554d03",
+    "evidence/rolling100/innovation-u2.json": "57791fa7846a492e5319ea41db6e6e86fb0bcd148b2d61fa5656090c5808c011",
+    "tests/fixtures/innovation-u3-policy.json": "353198ca27a2c92758b86c2f410e5fab961d7b1d13beed50da2b6e3142e1f7d7",
+    "evidence/rolling100/innovation-u3.json": "263f6df78ea7e8e23c329b401ed0ecdcea615493487408ea05fa94191844d3e9"
+  },
+  "fixture": {
+    "source_sha256": "1b8969e5292d418afe9e81fddd2d5080f1633365f22d5387d0acad529399b3ab",
+    "coefficients": [
+      1.0,
+      -5.683299169115682,
+      13.66528130243193,
+      -17.79593209632135,
+      13.239678751680916,
+      -5.335705460999555,
+      0.9100572406760248
+    ],
+    "frames": 144000,
+    "channels": [
+      "noise",
+      "voice110Hz"
+    ],
+    "raw_peak": [
+      0.1761942356824875,
+      0.026888659223914146
+    ],
+    "analytic_peaks": [
+      {
+        "hz": 805.206298828125,
+        "db": 3.015894206480086,
+        "prominence_db": 15.096898502783905
+      },
+      {
+        "hz": 1569.671630859375,
+        "db": -2.254764920806548,
+        "prominence_db": 3.67722070304191
+      },
+      {
+        "hz": 3141.8151855468755,
+        "db": -24.620564358780516,
+        "prominence_db": 2.403489491021311
+      }
+    ],
+    "source_measured_peaks": [
+      [
+        {
+          "hz": 805.6640625,
+          "db": -54.89982604980469,
+          "prominence_db": 18.590057373046875
+        },
+        {
+          "hz": 1567.3828125,
+          "db": -60.65964889526367,
+          "prominence_db": 3.345996856689453
+        },
+        {
+          "hz": 3102.5390625,
+          "db": -82.82564544677734,
+          "prominence_db": 2.3969650268554688
+        }
+      ],
+      [
+        {
+          "hz": 861.328125,
+          "db": -121.8465805053711,
+          "prominence_db": 6.248970031738281
+        },
+        {
+          "hz": 1546.875,
+          "db": -131.13177490234375,
+          "prominence_db": 12.998031616210938
+        },
+        {
+          "hz": 3073.2421875,
+          "db": -159.7362518310547,
+          "prominence_db": 7.4730987548828125
+        }
+      ]
+    ],
+    "source_qualified": false,
+    "channel_source_qualified": {
+      "noise": true,
+      "voice110Hz": false
+    },
+    "coefficient_sha256": "a7744c900486653762f8ba27e8e6c144775364759b65d5008fb98f6539b6f949"
+  },
+  "compiler_version": "Apple clang version 21.0.0 (clang-2100.3.34.2)\nTarget: arm64-apple-darwin25.6.0\nThread model: posix\nInstalledDir: /Library/Developer/CommandLineTools/usr/bin\n",
+  "builds": [
+    {
+      "arithmetic": "production-default",
+      "command": [
+        "c++",
+        "-std=c++17",
+        "-O2",
+        "-fvisibility=hidden",
+        "-fvisibility-inlines-hidden",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-isystem",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+        "-I/private/tmp/voxshift-rolling-renderer-100/plugins/VoxShift/src",
+        "-I/private/tmp/voxshift-rolling100-burg-pin-env/lib/python3.13/site-packages/dsp_lab/include",
+        "/private/tmp/voxshift-rolling-renderer-100/tests/innovation_formant_policy_probe.cpp",
+        "-o",
+        "/private/tmp/voxshift-rolling100-039/run/innovation-production-default"
+      ],
+      "returncode": 0,
+      "compiler_defines": {
+        "VOXSHIFT_INNOVATION_BURG_ANALYSIS": 0
+      },
+      "model_strategy": "autocorrelation-yule-walker",
+      "stdout": "",
+      "stderr": "",
+      "binary_sha256": "baca963bbb96a6f741279e9c751d8f3d7790c7875c2e37d4bef9ff6bf8caf96d"
+    },
+    {
+      "arithmetic": "production-default",
+      "command": [
+        "c++",
+        "-std=c++17",
+        "-O2",
+        "-fvisibility=hidden",
+        "-fvisibility-inlines-hidden",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-DVOXSHIFT_INNOVATION_BURG_ANALYSIS=1",
+        "-isystem",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+        "-I/private/tmp/voxshift-rolling-renderer-100/plugins/VoxShift/src",
+        "-I/private/tmp/voxshift-rolling100-burg-pin-env/lib/python3.13/site-packages/dsp_lab/include",
+        "/private/tmp/voxshift-rolling-renderer-100/tests/innovation_formant_policy_probe.cpp",
+        "-o",
+        "/private/tmp/voxshift-rolling100-039/run/innovation-production-default-burg"
+      ],
+      "returncode": 0,
+      "compiler_defines": {
+        "VOXSHIFT_INNOVATION_BURG_ANALYSIS": 1
+      },
+      "model_strategy": "burg",
+      "stdout": "",
+      "stderr": "",
+      "binary_sha256": "cfc5d5ba0c6152b7f6413c8f6faba1e8967304cdc2280e7e683fbcc80a2f36c7"
+    },
+    {
+      "arithmetic": "contract-off",
+      "command": [
+        "c++",
+        "-std=c++17",
+        "-O2",
+        "-fvisibility=hidden",
+        "-fvisibility-inlines-hidden",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-ffp-contract=off",
+        "-isystem",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+        "-I/private/tmp/voxshift-rolling-renderer-100/plugins/VoxShift/src",
+        "-I/private/tmp/voxshift-rolling100-burg-pin-env/lib/python3.13/site-packages/dsp_lab/include",
+        "/private/tmp/voxshift-rolling-renderer-100/tests/innovation_formant_policy_probe.cpp",
+        "-o",
+        "/private/tmp/voxshift-rolling100-039/run/innovation-contract-off"
+      ],
+      "returncode": 0,
+      "compiler_defines": {
+        "VOXSHIFT_INNOVATION_BURG_ANALYSIS": 0
+      },
+      "model_strategy": "autocorrelation-yule-walker",
+      "stdout": "",
+      "stderr": "",
+      "binary_sha256": "db901d237b2c9e02551bcc5076ea05a41b2d2c64bd2e7825b40ab5d508d7d647"
+    },
+    {
+      "arithmetic": "contract-off",
+      "command": [
+        "c++",
+        "-std=c++17",
+        "-O2",
+        "-fvisibility=hidden",
+        "-fvisibility-inlines-hidden",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-ffp-contract=off",
+        "-DVOXSHIFT_INNOVATION_BURG_ANALYSIS=1",
+        "-isystem",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+        "-I/private/tmp/voxshift-rolling-renderer-100/plugins/VoxShift/src",
+        "-I/private/tmp/voxshift-rolling100-burg-pin-env/lib/python3.13/site-packages/dsp_lab/include",
+        "/private/tmp/voxshift-rolling-renderer-100/tests/innovation_formant_policy_probe.cpp",
+        "-o",
+        "/private/tmp/voxshift-rolling100-039/run/innovation-contract-off-burg"
+      ],
+      "returncode": 0,
+      "compiler_defines": {
+        "VOXSHIFT_INNOVATION_BURG_ANALYSIS": 1
+      },
+      "model_strategy": "burg",
+      "stdout": "",
+      "stderr": "",
+      "binary_sha256": "9984501320184bd04679313f6ed25ead518d2df3409224267d74cbe38b5fbaaf"
+    }
+  ],
+  "shared_burg_header": {
+    "path": "/private/tmp/voxshift-rolling100-burg-pin-env/lib/python3.13/site-packages/dsp_lab/include/dsp_lab/runtime_burg_lpc.hpp",
+    "sha256": "4fc4fe9781a1cea50e09149a3e213d0f0ba650023b19cf5b5790c8f9ffd30442"
+  },
+  "u1_preserved": true,
+  "u2_preserved": true,
+  "u3_preserved": true,
+  "sources_unchanged": true,
+  "historical_preservation": {
+    "archived_manifest_sha256": "18927105474d9c1f6f39f7b7ccc1fe40db5cb43d38964f776d31cf53954cf802",
+    "unchanged": [
+      "docs/INNOVATION_FORMANT_STUDY.md",
+      "docs/INNOVATION_FORMANT_U3_STUDY.md",
+      "evidence/rolling100/innovation-u1-reference.json",
+      "evidence/rolling100/innovation-u2-freeze.json",
+      "evidence/rolling100/innovation-u2-preflight-build-failure.json",
+      "evidence/rolling100/innovation-u2-preflight-freeze.json",
+      "evidence/rolling100/innovation-u2.json",
+      "evidence/rolling100/innovation-u3-freeze.json",
+      "evidence/rolling100/innovation-u3.json",
+      "tests/fixtures/innovation-u1-policy.json",
+      "tests/fixtures/innovation-u2-policy.json",
+      "tests/fixtures/innovation-u3-policy.json"
+    ],
+    "intentional_owned_source_changes": [
+      "comparison/innovation_formant_study.py",
+      "plugins/VoxShift/src/InnovationFormantPolicy.h",
+      "tests/innovation_formant_policy_probe.cpp",
+      "tests/test_innovation_formant_policy.py"
+    ],
+    "source_freeze_unchanged": true,
+    "historical_output_preservation": {
+      "u1_preserved": true,
+      "u2_preserved": true,
+      "u3_preserved": true
+    },
+    "legacy_runtime_headers_matched": 27,
+    "legacy_e6_macro0_compatibility": true
+  },
+  "legacy_e6_default_macro_check": {
+    "path": "/private/tmp/voxshift-rolling100-039/legacy-e6-default-macro.json",
+    "sha256": "cf310d43db2ca24c6b6ef460cf786d711048cdc7a2e456d7a09077a8cd3267b7",
+    "passed": true
+  },
+  "settings_readback": [
+    {
+      "arithmetic": "production-default",
+      "profile": "u4-burg-w512-d0-r9995",
+      "actual": {
+        "window_samples": 512,
+        "order": 24,
+        "hop_samples": 64,
+        "replay_samples": 1024,
+        "crossfade_samples": 64
+      },
+      "matched": true,
+      "model_design": {
+        "relative_diagonal_load": 0,
+        "reflection_limit": 0.9995,
+        "minimum_windowed_energy": 1e-12,
+        "maximum_filter_magnitude": 64
+      },
+      "analyzer": {
+        "strategy": "burg",
+        "VOXSHIFT_INNOVATION_BURG_ANALYSIS": 1,
+        "relative_diagonal_load_policy": "unused; zero declared",
+        "scratch_capacity": 512,
+        "long_double_digits": 53,
+        "long_double_bytes": 8
+      }
+    },
+    {
+      "arithmetic": "contract-off",
+      "profile": "u4-burg-w512-d0-r9995",
+      "actual": {
+        "window_samples": 512,
+        "order": 24,
+        "hop_samples": 64,
+        "replay_samples": 1024,
+        "crossfade_samples": 64
+      },
+      "matched": true,
+      "model_design": {
+        "relative_diagonal_load": 0,
+        "reflection_limit": 0.9995,
+        "minimum_windowed_energy": 1e-12,
+        "maximum_filter_magnitude": 64
+      },
+      "analyzer": {
+        "strategy": "burg",
+        "VOXSHIFT_INNOVATION_BURG_ANALYSIS": 1,
+        "relative_diagonal_load_policy": "unused; zero declared",
+        "scratch_capacity": 512,
+        "long_double_digits": 53,
+        "long_double_bytes": 8
+      }
+    }
+  ],
+  "lifecycle": [
+    {
+      "arithmetic": "production-default",
+      "profile": "u4-burg-w512-d0-r9995",
+      "returncode": 0,
+      "stdout": "{\"passed\":true,\"allocation_positive_control\":true,\"invalid_setup_preserves_state\":true,\"neutral_float_exact\":true,\"antisymmetry_exact\":true,\"one_sided_zero_exact\":true,\"finite_tails\":true,\"quiet_rejection_holds_model\":true,\"partition_exact\":true,\"detached_snapshots\":true,\"reset_exact\":true,\"audio_fault_pair_recovery\":true,\"nonfinite_reset\":true,\"invalid_ratio_raw\":true,\"no_processing_cpp_allocations\":true,\"cpp_allocations\":0,\"cpp_deallocations\":0}\n",
+      "stderr": "",
+      "result": {
+        "passed": true,
+        "allocation_positive_control": true,
+        "invalid_setup_preserves_state": true,
+        "neutral_float_exact": true,
+        "antisymmetry_exact": true,
+        "one_sided_zero_exact": true,
+        "finite_tails": true,
+        "quiet_rejection_holds_model": true,
+        "partition_exact": true,
+        "detached_snapshots": true,
+        "reset_exact": true,
+        "audio_fault_pair_recovery": true,
+        "nonfinite_reset": true,
+        "invalid_ratio_raw": true,
+        "no_processing_cpp_allocations": true,
+        "cpp_allocations": 0,
+        "cpp_deallocations": 0
+      }
+    },
+    {
+      "arithmetic": "contract-off",
+      "profile": "u4-burg-w512-d0-r9995",
+      "returncode": 0,
+      "stdout": "{\"passed\":true,\"allocation_positive_control\":true,\"invalid_setup_preserves_state\":true,\"neutral_float_exact\":true,\"antisymmetry_exact\":true,\"one_sided_zero_exact\":true,\"finite_tails\":true,\"quiet_rejection_holds_model\":true,\"partition_exact\":true,\"detached_snapshots\":true,\"reset_exact\":true,\"audio_fault_pair_recovery\":true,\"nonfinite_reset\":true,\"invalid_ratio_raw\":true,\"no_processing_cpp_allocations\":true,\"cpp_allocations\":0,\"cpp_deallocations\":0}\n",
+      "stderr": "",
+      "result": {
+        "passed": true,
+        "allocation_positive_control": true,
+        "invalid_setup_preserves_state": true,
+        "neutral_float_exact": true,
+        "antisymmetry_exact": true,
+        "one_sided_zero_exact": true,
+        "finite_tails": true,
+        "quiet_rejection_holds_model": true,
+        "partition_exact": true,
+        "detached_snapshots": true,
+        "reset_exact": true,
+        "audio_fault_pair_recovery": true,
+        "nonfinite_reset": true,
+        "invalid_ratio_raw": true,
+        "no_processing_cpp_allocations": true,
+        "cpp_allocations": 0,
+        "cpp_deallocations": 0
+      }
+    }
+  ],
+  "sample_adapter_safety": [
+    {
+      "arithmetic": "production-default",
+      "profile": "u4-burg-w512-d0-r9995",
+      "returncode": 1,
+      "stdout": "{\"passed\":false,\"finite_automation_and_tails\":true,\"caller_partition_exact\":true,\"opposite_channel_zero_exact\":true,\"neutral_automation_exact\":true,\"zero_output_queue_readback\":true,\"reset_output_exact\":true,\"ordinary_audio_failures\":6,\"sanitized_inputs\":15,\"no_processing_cpp_allocations\":true,\"rates_hz\":[8000,44100,48000,96000,192000]}\n",
+      "stderr": "",
+      "result": {
+        "passed": false,
+        "finite_automation_and_tails": true,
+        "caller_partition_exact": true,
+        "opposite_channel_zero_exact": true,
+        "neutral_automation_exact": true,
+        "zero_output_queue_readback": true,
+        "reset_output_exact": true,
+        "ordinary_audio_failures": 6,
+        "sanitized_inputs": 15,
+        "no_processing_cpp_allocations": true,
+        "rates_hz": [
+          8000,
+          44100,
+          48000,
+          96000,
+          192000
+        ]
+      }
+    },
+    {
+      "arithmetic": "contract-off",
+      "profile": "u4-burg-w512-d0-r9995",
+      "returncode": 1,
+      "stdout": "{\"passed\":false,\"finite_automation_and_tails\":true,\"caller_partition_exact\":true,\"opposite_channel_zero_exact\":true,\"neutral_automation_exact\":true,\"zero_output_queue_readback\":true,\"reset_output_exact\":true,\"ordinary_audio_failures\":4,\"sanitized_inputs\":15,\"no_processing_cpp_allocations\":true,\"rates_hz\":[8000,44100,48000,96000,192000]}\n",
+      "stderr": "",
+      "result": {
+        "passed": false,
+        "finite_automation_and_tails": true,
+        "caller_partition_exact": true,
+        "opposite_channel_zero_exact": true,
+        "neutral_automation_exact": true,
+        "zero_output_queue_readback": true,
+        "reset_output_exact": true,
+        "ordinary_audio_failures": 4,
+        "sanitized_inputs": 15,
+        "no_processing_cpp_allocations": true,
+        "rates_hz": [
+          8000,
+          44100,
+          48000,
+          96000,
+          192000
+        ]
+      }
+    }
+  ],
+  "held_oracle": [
+    {
+      "arithmetic": "production-default",
+      "profile": "u4-burg-w512-d0-r9995",
+      "ratio": 0.5,
+      "input_sha256": "92fb50b0cf67c81b7cb28de5aa0d3e1b9f5e4c9402adfe736ba4573300beaceb",
+      "output_sha256": "e4b8a53c0019b841f35ba52653711cd5859ef7227d41a8bee48538779aec146d",
+      "max_abs_error": [
+        7.18777058814242e-12,
+        8.919569076393241e-12
+      ],
+      "oracle_raw_peak": [
+        0.00029201851695935933,
+        0.0004037375871678806
+      ],
+      "candidate_raw_peak": [
+        0.00029201852157711983,
+        0.0004037375911138952
+      ],
+      "passed": true,
+      "stats": {
+        "left": {
+          "samples": 4096,
+          "accepted_models": 0,
+          "rejected_models": 57,
+          "quiet_models": 57,
+          "replay_failures": 0,
+          "audio_failures": 0,
+          "raw_fallback_samples": 0,
+          "neutral_samples": 0,
+          "processed_model_samples": 4096,
+          "generation": 1,
+          "model_age_samples": 4096,
+          "last_replay_samples": 0,
+          "model_valid": true,
+          "lambda": 0.3333333333333333,
+          "held_ratio": 0.5,
+          "analysis_energy": 1.0170266164320584e-23,
+          "prediction_error": 1,
+          "observed_residual_mse": 4.004547256335306e-06,
+          "input_peak": 0.0008316503372043371,
+          "output_peak": 0.00029201851695935933,
+          "candidate_peak": 0.00029201851695935933,
+          "burg": {
+            "fits": 0,
+            "fit_failures": 0,
+            "clipped_stages": 0,
+            "last_clipped_stages": 0,
+            "maximum_absolute_raw_reflection": 0,
+            "last_initial_mean_square": 0,
+            "last_reflection": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "right": {
+          "samples": 4096,
+          "accepted_models": 0,
+          "rejected_models": 57,
+          "quiet_models": 57,
+          "replay_failures": 0,
+          "audio_failures": 0,
+          "raw_fallback_samples": 0,
+          "neutral_samples": 0,
+          "processed_model_samples": 4096,
+          "generation": 1,
+          "model_age_samples": 4096,
+          "last_replay_samples": 0,
+          "model_valid": true,
+          "lambda": 0.3333333333333333,
+          "held_ratio": 0.5,
+          "analysis_energy": 6.941835509517982e-23,
+          "prediction_error": 1,
+          "observed_residual_mse": 4.220555519745472e-06,
+          "input_peak": 0.0011666836217045784,
+          "output_peak": 0.0004037375871678807,
+          "candidate_peak": 0.0004037375871678807,
+          "burg": {
+            "fits": 0,
+            "fit_failures": 0,
+            "clipped_stages": 0,
+            "last_clipped_stages": 0,
+            "maximum_absolute_raw_reflection": 0,
+            "last_initial_mean_square": 0,
+            "last_reflection": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      }
+    },
+    {
+      "arithmetic": "production-default",
+      "profile": "u4-burg-w512-d0-r9995",
+      "ratio": 1.0,
+      "input_sha256": "92fb50b0cf67c81b7cb28de5aa0d3e1b9f5e4c9402adfe736ba4573300beaceb",
+      "output_sha256": "92fb50b0cf67c81b7cb28de5aa0d3e1b9f5e4c9402adfe736ba4573300beaceb",
+      "max_abs_error": [
+        0.0,
+        0.0
+      ],
+      "oracle_raw_peak": [
+        0.0008316503372043371,
+        0.0011666836217045784
+      ],
+      "candidate_raw_peak": [
+        0.0008316503372043371,
+        0.0011666836217045784
+      ],
+      "passed": true,
+      "stats": {
+        "left": {
+          "samples": 4096,
+          "accepted_models": 0,
+          "rejected_models": 57,
+          "quiet_models": 57,
+          "replay_failures": 0,
+          "audio_failures": 0,
+          "raw_fallback_samples": 0,
+          "neutral_samples": 4096,
+          "processed_model_samples": 0,
+          "generation": 1,
+          "model_age_samples": 4096,
+          "last_replay_samples": 0,
+          "model_valid": true,
+          "lambda": 0,
+          "held_ratio": 1,
+          "analysis_energy": 1.0170266164320584e-23,
+          "prediction_error": 1,
+          "observed_residual_mse": 4.004547256335306e-06,
+          "input_peak": 0.0008316503372043371,
+          "output_peak": 0.0008316503372043371,
+          "candidate_peak": 0.0008316503372043371,
+          "burg": {
+            "fits": 0,
+            "fit_failures": 0,
+            "clipped_stages": 0,
+            "last_clipped_stages": 0,
+            "maximum_absolute_raw_reflection": 0,
+            "last_initial_mean_square": 0,
+            "last_reflection": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "right": {
+          "samples": 4096,
+          "accepted_models": 0,
+          "rejected_models": 57,
+          "quiet_models": 57,
+          "replay_failures": 0,
+          "audio_failures": 0,
+          "raw_fallback_samples": 0,
+          "neutral_samples": 4096,
+          "processed_model_samples": 0,
+          "generation": 1,
+          "model_age_samples": 4096,
+          "last_replay_samples": 0,
+          "model_valid": true,
+          "lambda": 0,
+          "held_ratio": 1,
+          "analysis_energy": 6.941835509517982e-23,
+          "prediction_error": 1,
+          "observed_residual_mse": 4.220555519745472e-06,
+          "input_peak": 0.0011666836217045784,
+          "output_peak": 0.0011666836217045784,
+          "candidate_peak": 0.0011666836217045784,
+          "burg": {
+            "fits": 0,
+            "fit_failures": 0,
+            "clipped_stages": 0,
+            "last_clipped_stages": 0,
+            "maximum_absolute_raw_reflection": 0,
+            "last_initial_mean_square": 0,
+            "last_reflection": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      }
+    },
+    {
+      "arithmetic": "production-default",
+      "profile": "u4-burg-w512-d0-r9995",
+      "ratio": 2.0,
+      "input_sha256": "92fb50b0cf67c81b7cb28de5aa0d3e1b9f5e4c9402adfe736ba4573300beaceb",
+      "output_sha256": "c4fe3c8c06a4a51ec141d8bcef66e10766dba284b186182712dea1fd7a4e95d2",
+      "max_abs_error": [
+        9.290639334247341e-10,
+        1.6435565616812475e-09
+      ],
+      "oracle_raw_peak": [
+        0.02586739966071622,
+        0.036903069292020474
+      ],
+      "candidate_raw_peak": [
+        0.02586739882826805,
+        0.03690306842327118
+      ],
+      "passed": true,
+      "stats": {
+        "left": {
+          "samples": 4096,
+          "accepted_models": 0,
+          "rejected_models": 57,
+          "quiet_models": 57,
+          "replay_failures": 0,
+          "audio_failures": 0,
+          "raw_fallback_samples": 0,
+          "neutral_samples": 0,
+          "processed_model_samples": 4096,
+          "generation": 1,
+          "model_age_samples": 4096,
+          "last_replay_samples": 0,
+          "model_valid": true,
+          "lambda": -0.3333333333333333,
+          "held_ratio": 2,
+          "analysis_energy": 1.0170266164320584e-23,
+          "prediction_error": 1,
+          "observed_residual_mse": 4.004547256335306e-06,
+          "input_peak": 0.0008316503372043371,
+          "output_peak": 0.025867399660734768,
+          "candidate_peak": 0.025867399660734768,
+          "burg": {
+            "fits": 0,
+            "fit_failures": 0,
+            "clipped_stages": 0,
+            "last_clipped_stages": 0,
+            "maximum_absolute_raw_reflection": 0,
+            "last_initial_mean_square": 0,
+            "last_reflection": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "right": {
+          "samples": 4096,
+          "accepted_models": 0,
+          "rejected_models": 57,
+          "quiet_models": 57,
+          "replay_failures": 0,
+          "audio_failures": 0,
+          "raw_fallback_samples": 0,
+          "neutral_samples": 0,
+          "processed_model_samples": 4096,
+          "generation": 1,
+          "model_age_samples": 4096,
+          "last_replay_samples": 0,
+          "model_valid": true,
+          "lambda": -0.3333333333333333,
+          "held_ratio": 2,
+          "analysis_energy": 6.941835509517982e-23,
+          "prediction_error": 1,
+          "observed_residual_mse": 4.220555519745472e-06,
+          "input_peak": 0.0011666836217045784,
+          "output_peak": 0.03690306929204848,
+          "candidate_peak": 0.03690306929204848,
+          "burg": {
+            "fits": 0,
+            "fit_failures": 0,
+            "clipped_stages": 0,
+            "last_clipped_stages": 0,
+            "maximum_absolute_raw_reflection": 0,
+            "last_initial_mean_square": 0,
+            "last_reflection": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      }
+    },
+    {
+      "arithmetic": "contract-off",
+      "profile": "u4-burg-w512-d0-r9995",
+      "ratio": 0.5,
+      "input_sha256": "92fb50b0cf67c81b7cb28de5aa0d3e1b9f5e4c9402adfe736ba4573300beaceb",
+      "output_sha256": "7b9c391702a0257fe654471dcd7d233c5578b7d05496940b122178c16506ddf6",
+      "max_abs_error": [
+        7.18777058814242e-12,
+        8.919569076393241e-12
+      ],
+      "oracle_raw_peak": [
+        0.00029201851695935933,
+        0.0004037375871678806
+      ],
+      "candidate_raw_peak": [
+        0.00029201852157711983,
+        0.0004037375911138952
+      ],
+      "passed": true,
+      "stats": {
+        "left": {
+          "samples": 4096,
+          "accepted_models": 0,
+          "rejected_models": 57,
+          "quiet_models": 57,
+          "replay_failures": 0,
+          "audio_failures": 0,
+          "raw_fallback_samples": 0,
+          "neutral_samples": 0,
+          "processed_model_samples": 4096,
+          "generation": 1,
+          "model_age_samples": 4096,
+          "last_replay_samples": 0,
+          "model_valid": true,
+          "lambda": 0.3333333333333333,
+          "held_ratio": 0.5,
+          "analysis_energy": 1.0170266164205919e-23,
+          "prediction_error": 1,
+          "observed_residual_mse": 4.004547256335306e-06,
+          "input_peak": 0.0008316503372043371,
+          "output_peak": 0.00029201851695935933,
+          "candidate_peak": 0.00029201851695935933,
+          "burg": {
+            "fits": 0,
+            "fit_failures": 0,
+            "clipped_stages": 0,
+            "last_clipped_stages": 0,
+            "maximum_absolute_raw_reflection": 0,
+            "last_initial_mean_square": 0,
+            "last_reflection": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "right": {
+          "samples": 4096,
+          "accepted_models": 0,
+          "rejected_models": 57,
+          "quiet_models": 57,
+          "replay_failures": 0,
+          "audio_failures": 0,
+          "raw_fallback_samples": 0,
+          "neutral_samples": 0,
+          "processed_model_samples": 4096,
+          "generation": 1,
+          "model_age_samples": 4096,
+          "last_replay_samples": 0,
+          "model_valid": true,
+          "lambda": 0.3333333333333333,
+          "held_ratio": 0.5,
+          "analysis_energy": 6.941835509539281e-23,
+          "prediction_error": 1,
+          "observed_residual_mse": 4.220555519745472e-06,
+          "input_peak": 0.0011666836217045784,
+          "output_peak": 0.0004037375871678806,
+          "candidate_peak": 0.0004037375871678806,
+          "burg": {
+            "fits": 0,
+            "fit_failures": 0,
+            "clipped_stages": 0,
+            "last_clipped_stages": 0,
+            "maximum_absolute_raw_reflection": 0,
+            "last_initial_mean_square": 0,
+            "last_reflection": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      }
+    },
+    {
+      "arithmetic": "contract-off",
+      "profile": "u4-burg-w512-d0-r9995",
+      "ratio": 1.0,
+      "input_sha256": "92fb50b0cf67c81b7cb28de5aa0d3e1b9f5e4c9402adfe736ba4573300beaceb",
+      "output_sha256": "92fb50b0cf67c81b7cb28de5aa0d3e1b9f5e4c9402adfe736ba4573300beaceb",
+      "max_abs_error": [
+        0.0,
+        0.0
+      ],
+      "oracle_raw_peak": [
+        0.0008316503372043371,
+        0.0011666836217045784
+      ],
+      "candidate_raw_peak": [
+        0.0008316503372043371,
+        0.0011666836217045784
+      ],
+      "passed": true,
+      "stats": {
+        "left": {
+          "samples": 4096,
+          "accepted_models": 0,
+          "rejected_models": 57,
+          "quiet_models": 57,
+          "replay_failures": 0,
+          "audio_failures": 0,
+          "raw_fallback_samples": 0,
+          "neutral_samples": 4096,
+          "processed_model_samples": 0,
+          "generation": 1,
+          "model_age_samples": 4096,
+          "last_replay_samples": 0,
+          "model_valid": true,
+          "lambda": 0,
+          "held_ratio": 1,
+          "analysis_energy": 1.0170266164205919e-23,
+          "prediction_error": 1,
+          "observed_residual_mse": 4.004547256335306e-06,
+          "input_peak": 0.0008316503372043371,
+          "output_peak": 0.0008316503372043371,
+          "candidate_peak": 0.0008316503372043371,
+          "burg": {
+            "fits": 0,
+            "fit_failures": 0,
+            "clipped_stages": 0,
+            "last_clipped_stages": 0,
+            "maximum_absolute_raw_reflection": 0,
+            "last_initial_mean_square": 0,
+            "last_reflection": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "right": {
+          "samples": 4096,
+          "accepted_models": 0,
+          "rejected_models": 57,
+          "quiet_models": 57,
+          "replay_failures": 0,
+          "audio_failures": 0,
+          "raw_fallback_samples": 0,
+          "neutral_samples": 4096,
+          "processed_model_samples": 0,
+          "generation": 1,
+          "model_age_samples": 4096,
+          "last_replay_samples": 0,
+          "model_valid": true,
+          "lambda": 0,
+          "held_ratio": 1,
+          "analysis_energy": 6.941835509539281e-23,
+          "prediction_error": 1,
+          "observed_residual_mse": 4.220555519745472e-06,
+          "input_peak": 0.0011666836217045784,
+          "output_peak": 0.0011666836217045784,
+          "candidate_peak": 0.0011666836217045784,
+          "burg": {
+            "fits": 0,
+            "fit_failures": 0,
+            "clipped_stages": 0,
+            "last_clipped_stages": 0,
+            "maximum_absolute_raw_reflection": 0,
+            "last_initial_mean_square": 0,
+            "last_reflection": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      }
+    },
+    {
+      "arithmetic": "contract-off",
+      "profile": "u4-burg-w512-d0-r9995",
+      "ratio": 2.0,
+      "input_sha256": "92fb50b0cf67c81b7cb28de5aa0d3e1b9f5e4c9402adfe736ba4573300beaceb",
+      "output_sha256": "d6252ea311ea1f1200eb957d94c2c4a8724f4bcdc4e5807f11bf90bd409d26d6",
+      "max_abs_error": [
+        9.290639334247341e-10,
+        1.6435565616812475e-09
+      ],
+      "oracle_raw_peak": [
+        0.02586739966071622,
+        0.036903069292020474
+      ],
+      "candidate_raw_peak": [
+        0.02586739882826805,
+        0.03690306842327118
+      ],
+      "passed": true,
+      "stats": {
+        "left": {
+          "samples": 4096,
+          "accepted_models": 0,
+          "rejected_models": 57,
+          "quiet_models": 57,
+          "replay_failures": 0,
+          "audio_failures": 0,
+          "raw_fallback_samples": 0,
+          "neutral_samples": 0,
+          "processed_model_samples": 4096,
+          "generation": 1,
+          "model_age_samples": 4096,
+          "last_replay_samples": 0,
+          "model_valid": true,
+          "lambda": -0.3333333333333333,
+          "held_ratio": 2,
+          "analysis_energy": 1.0170266164205919e-23,
+          "prediction_error": 1,
+          "observed_residual_mse": 4.004547256335306e-06,
+          "input_peak": 0.0008316503372043371,
+          "output_peak": 0.02586739966072069,
+          "candidate_peak": 0.02586739966072069,
+          "burg": {
+            "fits": 0,
+            "fit_failures": 0,
+            "clipped_stages": 0,
+            "last_clipped_stages": 0,
+            "maximum_absolute_raw_reflection": 0,
+            "last_initial_mean_square": 0,
+            "last_reflection": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "right": {
+          "samples": 4096,
+          "accepted_models": 0,
+          "rejected_models": 57,
+          "quiet_models": 57,
+          "replay_failures": 0,
+          "audio_failures": 0,
+          "raw_fallback_samples": 0,
+          "neutral_samples": 0,
+          "processed_model_samples": 4096,
+          "generation": 1,
+          "model_age_samples": 4096,
+          "last_replay_samples": 0,
+          "model_valid": true,
+          "lambda": -0.3333333333333333,
+          "held_ratio": 2,
+          "analysis_energy": 6.941835509539281e-23,
+          "prediction_error": 1,
+          "observed_residual_mse": 4.220555519745472e-06,
+          "input_peak": 0.0011666836217045784,
+          "output_peak": 0.03690306929194713,
+          "candidate_peak": 0.03690306929194713,
+          "burg": {
+            "fits": 0,
+            "fit_failures": 0,
+            "clipped_stages": 0,
+            "last_clipped_stages": 0,
+            "maximum_absolute_raw_reflection": 0,
+            "last_initial_mean_square": 0,
+            "last_reflection": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "spectral": [
+    {
+      "arithmetic": "production-default",
+      "profile": "u4-burg-w512-d0-r9995",
+      "ratio": 0.5,
+      "output_sha256": "c446ebf1bbdab3439691867960d38c0af93d7cd5dc231c363047159d1737e679",
+      "raw_peak": [
+        10.545677185058594,
+        25.859031677246094
+      ],
+      "neutral_float_exact": null,
+      "stats": {
+        "left": {
+          "samples": 144000,
+          "accepted_models": 1512,
+          "rejected_models": 731,
+          "quiet_models": 730,
+          "replay_failures": 1,
+          "audio_failures": 0,
+          "raw_fallback_samples": 511,
+          "neutral_samples": 0,
+          "processed_model_samples": 143489,
+          "generation": 1512,
+          "model_age_samples": 46720,
+          "last_replay_samples": 1024,
+          "model_valid": true,
+          "lambda": 0.3333333333333333,
+          "held_ratio": 0.5,
+          "analysis_energy": 6.84366380307e-313,
+          "prediction_error": 5.922075143634478e-39,
+          "observed_residual_mse": 0,
+          "input_peak": 0.1761942356824875,
+          "output_peak": 10.545677100529824,
+          "candidate_peak": 64.7484040862297,
+          "burg": {
+            "fits": 1513,
+            "fit_failures": 0,
+            "clipped_stages": 13,
+            "last_clipped_stages": 1,
+            "maximum_absolute_raw_reflection": 0.9999548575113429,
+            "last_initial_mean_square": 3.780149448395094e-12,
+            "last_reflection": [
+              0,
+              -0.9995,
+              0.9978576949675781,
+              -0.9972678229989991,
+              0.9976573040235032,
+              -0.9974204537898171,
+              0.9973302641410491,
+              -0.9973890302357413,
+              0.9967769259817677,
+              -0.9970111339561561,
+              0.9958998473860131,
+              -0.9863126956266279,
+              -0.38850852890512966,
+              0.744300451646295,
+              0.7766683396469064,
+              0.43408517648872713,
+              -0.5125549384756304,
+              -0.7631246006739127,
+              -0.4414063933241202,
+              -0.19386201035147793,
+              0.3078885598382142,
+              0.5726289599722929,
+              0.49815881894953395,
+              0.3275682643192146,
+              -0.12101297309973708
+            ]
+          }
+        },
+        "right": {
+          "samples": 144000,
+          "accepted_models": 1513,
+          "rejected_models": 730,
+          "quiet_models": 730,
+          "replay_failures": 0,
+          "audio_failures": 1,
+          "raw_fallback_samples": 548,
+          "neutral_samples": 0,
+          "processed_model_samples": 143452,
+          "generation": 1513,
+          "model_age_samples": 46720,
+          "last_replay_samples": 1024,
+          "model_valid": true,
+          "lambda": 0.3333333333333333,
+          "held_ratio": 0.5,
+          "analysis_energy": 6.5213883185e-313,
+          "prediction_error": 5.686528567250407e-39,
+          "observed_residual_mse": 0,
+          "input_peak": 0.026888659223914146,
+          "output_peak": 25.859032320507264,
+          "candidate_peak": 64.43177428879879,
+          "burg": {
+            "fits": 1513,
+            "fit_failures": 0,
+            "clipped_stages": 13,
+            "last_clipped_stages": 1,
+            "maximum_absolute_raw_reflection": 0.9999550215384385,
+            "last_initial_mean_square": 3.4942904437848507e-12,
+            "last_reflection": [
+              0,
+              -0.9995,
+              0.9980334342669546,
+              -0.9974544721442794,
+              0.9978173535174623,
+              -0.9975914950045652,
+              0.9974276585002186,
+              -0.9974763650756002,
+              0.9967212588855168,
+              -0.9968980510517976,
+              0.9955573495607747,
+              -0.9825484676668473,
+              -0.4648262194734144,
+              0.7578823151714223,
+              0.7762175164132471,
+              0.3543140492133695,
+              -0.5019978902838322,
+              -0.749761690332709,
+              -0.4830416232995263,
+              -0.02338782318782003,
+              0.3245260788898158,
+              0.5706264308708604,
+              0.47756655914015556,
+              0.2389049951327828,
+              -0.23855506968423024
+            ]
+          }
+        }
+      },
+      "channels": [
+        {
+          "name": "noise",
+          "measured_peaks": [
+            {
+              "hz": 404.296875,
+              "db": -56.5464973449707,
+              "prominence_db": 16.704242706298828
+            },
+            {
+              "hz": 785.15625,
+              "db": -59.210166931152344,
+              "prominence_db": 1.8723831176757812
+            },
+            {
+              "hz": 1564.453125,
+              "db": -80.25064849853516,
+              "prominence_db": 2.675933837890625
+            }
+          ],
+          "literal_target_hz": [
+            402.6031494140625,
+            784.8358154296875,
+            1570.9075927734377
+          ],
+          "warp_prediction_hz": [
+            402.882886708882,
+            786.9121644036717,
+            1587.6906595771718
+          ],
+          "literal_error_semitones": [
+            0.07267913302614994,
+            0.007066879617307155,
+            -0.07127862577048406
+          ],
+          "warp_error_semitones": [
+            0.06065432496401176,
+            -0.03867389026063707,
+            -0.2552570099789259
+          ],
+          "literal_gate_passed": true,
+          "warp_gate_passed": true,
+          "raw_tail_peak_last_2048": 0.0,
+          "source_qualified": true,
+          "warp_selected_peaks": [
+            {
+              "hz": 404.296875,
+              "db": -56.5464973449707,
+              "prominence_db": 16.704242706298828
+            },
+            {
+              "hz": 785.15625,
+              "db": -59.210166931152344,
+              "prominence_db": 1.8723831176757812
+            },
+            {
+              "hz": 1564.453125,
+              "db": -80.25064849853516,
+              "prominence_db": 2.675933837890625
+            }
+          ],
+          "independent_warp_error_semitones": [
+            0.06065432496401176,
+            -0.03867389026063707,
+            -0.2552570099789259
+          ],
+          "independent_warp_gate_passed": true
+        },
+        {
+          "name": "voice110Hz",
+          "measured_peaks": [
+            {
+              "hz": 392.578125,
+              "db": -99.05293273925781,
+              "prominence_db": 6.8378448486328125
+            },
+            {
+              "hz": 785.15625,
+              "db": -105.12873840332031,
+              "prominence_db": 2.8097763061523438
+            },
+            {
+              "hz": 1333.0078125,
+              "db": -125.98223876953125,
+              "prominence_db": 1.3887710571289062
+            }
+          ],
+          "literal_target_hz": [
+            402.6031494140625,
+            784.8358154296875,
+            1570.9075927734377
+          ],
+          "warp_prediction_hz": [
+            402.882886708882,
+            786.9121644036717,
+            1587.6906595771718
+          ],
+          "literal_error_semitones": [
+            -0.43654406281861047,
+            0.007066879617307155,
+            -2.8429569849884286
+          ],
+          "warp_error_semitones": [
+            -0.44856887088074676,
+            -0.03867389026063707,
+            -3.0269353691968695
+          ],
+          "literal_gate_passed": false,
+          "warp_gate_passed": false,
+          "raw_tail_peak_last_2048": 0.0,
+          "source_qualified": false,
+          "warp_selected_peaks": [
+            {
+              "hz": 392.578125,
+              "db": -99.05293273925781,
+              "prominence_db": 6.8378448486328125
+            },
+            {
+              "hz": 785.15625,
+              "db": -105.12873840332031,
+              "prominence_db": 2.8097763061523438
+            },
+            {
+              "hz": 1333.0078125,
+              "db": -125.98223876953125,
+              "prominence_db": 1.3887710571289062
+            }
+          ],
+          "independent_warp_error_semitones": [
+            -0.44856887088074676,
+            -0.03867389026063707,
+            -3.0269353691968695
+          ],
+          "independent_warp_gate_passed": false
+        }
+      ]
+    },
+    {
+      "arithmetic": "production-default",
+      "profile": "u4-burg-w512-d0-r9995",
+      "ratio": 1.0,
+      "output_sha256": "1b8969e5292d418afe9e81fddd2d5080f1633365f22d5387d0acad529399b3ab",
+      "raw_peak": [
+        0.1761942356824875,
+        0.026888659223914146
+      ],
+      "neutral_float_exact": true,
+      "stats": {
+        "left": {
+          "samples": 144000,
+          "accepted_models": 1511,
+          "rejected_models": 732,
+          "quiet_models": 730,
+          "replay_failures": 2,
+          "audio_failures": 0,
+          "raw_fallback_samples": 0,
+          "neutral_samples": 144000,
+          "processed_model_samples": 0,
+          "generation": 1511,
+          "model_age_samples": 46720,
+          "last_replay_samples": 1024,
+          "model_valid": true,
+          "lambda": 0,
+          "held_ratio": 1,
+          "analysis_energy": 6.84366380307e-313,
+          "prediction_error": 5.922075143634478e-39,
+          "observed_residual_mse": 0,
+          "input_peak": 0.1761942356824875,
+          "output_peak": 0.1761942356824875,
+          "candidate_peak": 64.50646435855815,
+          "burg": {
+            "fits": 1513,
+            "fit_failures": 0,
+            "clipped_stages": 13,
+            "last_clipped_stages": 1,
+            "maximum_absolute_raw_reflection": 0.9999548575113429,
+            "last_initial_mean_square": 3.780149448395094e-12,
+            "last_reflection": [
+              0,
+              -0.9995,
+              0.9978576949675781,
+              -0.9972678229989991,
+              0.9976573040235032,
+              -0.9974204537898171,
+              0.9973302641410491,
+              -0.9973890302357413,
+              0.9967769259817677,
+              -0.9970111339561561,
+              0.9958998473860131,
+              -0.9863126956266279,
+              -0.38850852890512966,
+              0.744300451646295,
+              0.7766683396469064,
+              0.43408517648872713,
+              -0.5125549384756304,
+              -0.7631246006739127,
+              -0.4414063933241202,
+              -0.19386201035147793,
+              0.3078885598382142,
+              0.5726289599722929,
+              0.49815881894953395,
+              0.3275682643192146,
+              -0.12101297309973708
+            ]
+          }
+        },
+        "right": {
+          "samples": 144000,
+          "accepted_models": 1512,
+          "rejected_models": 731,
+          "quiet_models": 730,
+          "replay_failures": 1,
+          "audio_failures": 0,
+          "raw_fallback_samples": 0,
+          "neutral_samples": 144000,
+          "processed_model_samples": 0,
+          "generation": 1512,
+          "model_age_samples": 46720,
+          "last_replay_samples": 1024,
+          "model_valid": true,
+          "lambda": 0,
+          "held_ratio": 1,
+          "analysis_energy": 6.5213883185e-313,
+          "prediction_error": 5.686528567250407e-39,
+          "observed_residual_mse": 0,
+          "input_peak": 0.026888659223914146,
+          "output_peak": 0.026888659223914146,
+          "candidate_peak": 66.32386426863685,
+          "burg": {
+            "fits": 1513,
+            "fit_failures": 0,
+            "clipped_stages": 13,
+            "last_clipped_stages": 1,
+            "maximum_absolute_raw_reflection": 0.9999550215384385,
+            "last_initial_mean_square": 3.4942904437848507e-12,
+            "last_reflection": [
+              0,
+              -0.9995,
+              0.9980334342669546,
+              -0.9974544721442794,
+              0.9978173535174623,
+              -0.9975914950045652,
+              0.9974276585002186,
+              -0.9974763650756002,
+              0.9967212588855168,
+              -0.9968980510517976,
+              0.9955573495607747,
+              -0.9825484676668473,
+              -0.4648262194734144,
+              0.7578823151714223,
+              0.7762175164132471,
+              0.3543140492133695,
+              -0.5019978902838322,
+              -0.749761690332709,
+              -0.4830416232995263,
+              -0.02338782318782003,
+              0.3245260788898158,
+              0.5706264308708604,
+              0.47756655914015556,
+              0.2389049951327828,
+              -0.23855506968423024
+            ]
+          }
+        }
+      },
+      "channels": [
+        {
+          "name": "noise",
+          "measured_peaks": [
+            {
+              "hz": 805.6640625,
+              "db": -54.89982604980469,
+              "prominence_db": 18.590057373046875
+            },
+            {
+              "hz": 1567.3828125,
+              "db": -60.65964889526367,
+              "prominence_db": 3.345996856689453
+            },
+            {
+              "hz": 3102.5390625,
+              "db": -82.82564544677734,
+              "prominence_db": 2.3969650268554688
+            }
+          ],
+          "literal_target_hz": [
+            805.206298828125,
+            1569.671630859375,
+            3141.8151855468755
+          ],
+          "warp_prediction_hz": [
+            805.206298828125,
+            1569.671630859375,
+            3141.8151855468755
+          ],
+          "literal_error_semitones": [
+            0.009839352632381717,
+            -0.02526243041384878,
+            -0.21778731811309412
+          ],
+          "warp_error_semitones": [
+            0.009839352632381717,
+            -0.02526243041384878,
+            -0.21778731811309412
+          ],
+          "literal_gate_passed": true,
+          "warp_gate_passed": true,
+          "raw_tail_peak_last_2048": 0.0,
+          "source_qualified": true,
+          "warp_selected_peaks": [
+            {
+              "hz": 805.6640625,
+              "db": -54.89982604980469,
+              "prominence_db": 18.590057373046875
+            },
+            {
+              "hz": 1567.3828125,
+              "db": -60.65964889526367,
+              "prominence_db": 3.345996856689453
+            },
+            {
+              "hz": 3102.5390625,
+              "db": -82.82564544677734,
+              "prominence_db": 2.3969650268554688
+            }
+          ],
+          "independent_warp_error_semitones": [
+            0.009839352632381717,
+            -0.02526243041384878,
+            -0.21778731811309412
+          ],
+          "independent_warp_gate_passed": true
+        },
+        {
+          "name": "voice110Hz",
+          "measured_peaks": [
+            {
+              "hz": 861.328125,
+              "db": -121.8465805053711,
+              "prominence_db": 6.248970031738281
+            },
+            {
+              "hz": 1546.875,
+              "db": -131.13177490234375,
+              "prominence_db": 12.998031616210938
+            },
+            {
+              "hz": 3073.2421875,
+              "db": -159.7362518310547,
+              "prominence_db": 7.4730987548828125
+            }
+          ],
+          "literal_target_hz": [
+            805.206298828125,
+            1569.671630859375,
+            3141.8151855468755
+          ],
+          "warp_prediction_hz": [
+            805.206298828125,
+            1569.671630859375,
+            3141.8151855468755
+          ],
+          "literal_error_semitones": [
+            1.1664537897244942,
+            -0.2532739735745206,
+            -0.3820422550939203
+          ],
+          "warp_error_semitones": [
+            1.1664537897244942,
+            -0.2532739735745206,
+            -0.3820422550939203
+          ],
+          "literal_gate_passed": false,
+          "warp_gate_passed": false,
+          "raw_tail_peak_last_2048": 0.0,
+          "source_qualified": false,
+          "warp_selected_peaks": [
+            {
+              "hz": 861.328125,
+              "db": -121.8465805053711,
+              "prominence_db": 6.248970031738281
+            },
+            {
+              "hz": 1546.875,
+              "db": -131.13177490234375,
+              "prominence_db": 12.998031616210938
+            },
+            {
+              "hz": 3073.2421875,
+              "db": -159.7362518310547,
+              "prominence_db": 7.4730987548828125
+            }
+          ],
+          "independent_warp_error_semitones": [
+            1.1664537897244942,
+            -0.2532739735745206,
+            -0.3820422550939203
+          ],
+          "independent_warp_gate_passed": false
+        }
+      ]
+    },
+    {
+      "arithmetic": "production-default",
+      "profile": "u4-burg-w512-d0-r9995",
+      "ratio": 2.0,
+      "output_sha256": "b3170c338723530d40030ceba8a06878bdae2653ab01af466b247ec93f508bcf",
+      "raw_peak": [
+        1.0947941541671753,
+        4.123795509338379
+      ],
+      "neutral_float_exact": null,
+      "stats": {
+        "left": {
+          "samples": 144000,
+          "accepted_models": 1505,
+          "rejected_models": 738,
+          "quiet_models": 730,
+          "replay_failures": 8,
+          "audio_failures": 0,
+          "raw_fallback_samples": 511,
+          "neutral_samples": 0,
+          "processed_model_samples": 143489,
+          "generation": 1505,
+          "model_age_samples": 46720,
+          "last_replay_samples": 1024,
+          "model_valid": true,
+          "lambda": -0.3333333333333333,
+          "held_ratio": 2,
+          "analysis_energy": 6.84366380307e-313,
+          "prediction_error": 5.922075143634478e-39,
+          "observed_residual_mse": 0,
+          "input_peak": 0.1761942356824875,
+          "output_peak": 1.0947941633865081,
+          "candidate_peak": 124.10309741395723,
+          "burg": {
+            "fits": 1513,
+            "fit_failures": 0,
+            "clipped_stages": 13,
+            "last_clipped_stages": 1,
+            "maximum_absolute_raw_reflection": 0.9999548575113429,
+            "last_initial_mean_square": 3.780149448395094e-12,
+            "last_reflection": [
+              0,
+              -0.9995,
+              0.9978576949675781,
+              -0.9972678229989991,
+              0.9976573040235032,
+              -0.9974204537898171,
+              0.9973302641410491,
+              -0.9973890302357413,
+              0.9967769259817677,
+              -0.9970111339561561,
+              0.9958998473860131,
+              -0.9863126956266279,
+              -0.38850852890512966,
+              0.744300451646295,
+              0.7766683396469064,
+              0.43408517648872713,
+              -0.5125549384756304,
+              -0.7631246006739127,
+              -0.4414063933241202,
+              -0.19386201035147793,
+              0.3078885598382142,
+              0.5726289599722929,
+              0.49815881894953395,
+              0.3275682643192146,
+              -0.12101297309973708
+            ]
+          }
+        },
+        "right": {
+          "samples": 144000,
+          "accepted_models": 1505,
+          "rejected_models": 738,
+          "quiet_models": 730,
+          "replay_failures": 8,
+          "audio_failures": 0,
+          "raw_fallback_samples": 511,
+          "neutral_samples": 0,
+          "processed_model_samples": 143489,
+          "generation": 1505,
+          "model_age_samples": 46720,
+          "last_replay_samples": 1024,
+          "model_valid": true,
+          "lambda": -0.3333333333333333,
+          "held_ratio": 2,
+          "analysis_energy": 6.5213883185e-313,
+          "prediction_error": 5.686528567250407e-39,
+          "observed_residual_mse": 0,
+          "input_peak": 0.026888659223914146,
+          "output_peak": 4.12379540927043,
+          "candidate_peak": 95.13293886429479,
+          "burg": {
+            "fits": 1513,
+            "fit_failures": 0,
+            "clipped_stages": 13,
+            "last_clipped_stages": 1,
+            "maximum_absolute_raw_reflection": 0.9999550215384385,
+            "last_initial_mean_square": 3.4942904437848507e-12,
+            "last_reflection": [
+              0,
+              -0.9995,
+              0.9980334342669546,
+              -0.9974544721442794,
+              0.9978173535174623,
+              -0.9975914950045652,
+              0.9974276585002186,
+              -0.9974763650756002,
+              0.9967212588855168,
+              -0.9968980510517976,
+              0.9955573495607747,
+              -0.9825484676668473,
+              -0.4648262194734144,
+              0.7578823151714223,
+              0.7762175164132471,
+              0.3543140492133695,
+              -0.5019978902838322,
+              -0.749761690332709,
+              -0.4830416232995263,
+              -0.02338782318782003,
+              0.3245260788898158,
+              0.5706264308708604,
+              0.47756655914015556,
+              0.2389049951327828,
+              -0.23855506968423024
+            ]
+          }
+        }
+      },
+      "channels": [
+        {
+          "name": "noise",
+          "measured_peaks": [
+            {
+              "hz": 1584.9609375,
+              "db": -51.079689025878906,
+              "prominence_db": 22.33625030517578
+            },
+            {
+              "hz": 3058.59375,
+              "db": -58.670833587646484,
+              "prominence_db": 3.7295074462890625
+            },
+            {
+              "hz": 6046.875,
+              "db": -81.99288940429688,
+              "prominence_db": 2.2459030151367188
+            }
+          ],
+          "literal_target_hz": [
+            1610.41259765625,
+            3139.34326171875,
+            6283.630371093751
+          ],
+          "warp_prediction_hz": [
+            1605.9645904444433,
+            3106.8916872348627,
+            6038.372905514068
+          ],
+          "literal_error_semitones": [
+            -0.2757969423900967,
+            -0.4511314470373474,
+            -0.6649027409420819
+          ],
+          "warp_error_semitones": [
+            -0.2279135879557091,
+            -0.2712413960191014,
+            0.02435881829781131
+          ],
+          "literal_gate_passed": true,
+          "warp_gate_passed": true,
+          "raw_tail_peak_last_2048": 0.0,
+          "source_qualified": true,
+          "warp_selected_peaks": [
+            {
+              "hz": 1584.9609375,
+              "db": -51.079689025878906,
+              "prominence_db": 22.33625030517578
+            },
+            {
+              "hz": 3058.59375,
+              "db": -58.670833587646484,
+              "prominence_db": 3.7295074462890625
+            },
+            {
+              "hz": 6046.875,
+              "db": -81.99288940429688,
+              "prominence_db": 2.2459030151367188
+            }
+          ],
+          "independent_warp_error_semitones": [
+            -0.2279135879557091,
+            -0.2712413960191014,
+            0.02435881829781131
+          ],
+          "independent_warp_gate_passed": true
+        },
+        {
+          "name": "voice110Hz",
+          "measured_peaks": [
+            {
+              "hz": 1330.078125,
+              "db": -97.7336654663086,
+              "prominence_db": 6.56524658203125
+            },
+            {
+              "hz": 3058.59375,
+              "db": -105.3262710571289,
+              "prominence_db": 3.27130126953125
+            },
+            {
+              "hz": 6169.921875,
+              "db": -121.75679779052734,
+              "prominence_db": 13.535514831542969
+            }
+          ],
+          "literal_target_hz": [
+            1610.41259765625,
+            3139.34326171875,
+            6283.630371093751
+          ],
+          "warp_prediction_hz": [
+            1605.9645904444433,
+            3106.8916872348627,
+            6038.372905514068
+          ],
+          "literal_error_semitones": [
+            -3.3110325008208994,
+            -0.4511314470373474,
+            -0.31615315371253017
+          ],
+          "warp_error_semitones": [
+            -3.263149146386513,
+            -0.2712413960191014,
+            0.37310840552736674
+          ],
+          "literal_gate_passed": false,
+          "warp_gate_passed": false,
+          "raw_tail_peak_last_2048": 0.0,
+          "source_qualified": false,
+          "warp_selected_peaks": [
+            {
+              "hz": 1330.078125,
+              "db": -97.7336654663086,
+              "prominence_db": 6.56524658203125
+            },
+            {
+              "hz": 3058.59375,
+              "db": -105.3262710571289,
+              "prominence_db": 3.27130126953125
+            },
+            {
+              "hz": 6169.921875,
+              "db": -121.75679779052734,
+              "prominence_db": 13.535514831542969
+            }
+          ],
+          "independent_warp_error_semitones": [
+            -3.263149146386513,
+            -0.2712413960191014,
+            0.37310840552736674
+          ],
+          "independent_warp_gate_passed": false
+        }
+      ]
+    },
+    {
+      "arithmetic": "contract-off",
+      "profile": "u4-burg-w512-d0-r9995",
+      "ratio": 0.5,
+      "output_sha256": "97e36701e6c732f8675e9d291e2502f0a4598b9aacebb5c7d515dc893741e6ff",
+      "raw_peak": [
+        3.6240391731262207,
+        6.0963568687438965
+      ],
+      "neutral_float_exact": null,
+      "stats": {
+        "left": {
+          "samples": 144000,
+          "accepted_models": 1511,
+          "rejected_models": 732,
+          "quiet_models": 730,
+          "replay_failures": 2,
+          "audio_failures": 0,
+          "raw_fallback_samples": 511,
+          "neutral_samples": 0,
+          "processed_model_samples": 143489,
+          "generation": 1511,
+          "model_age_samples": 46720,
+          "last_replay_samples": 1024,
+          "model_valid": true,
+          "lambda": 0.3333333333333333,
+          "held_ratio": 0.5,
+          "analysis_energy": 6.84366380307e-313,
+          "prediction_error": 5.524436485545837e-39,
+          "observed_residual_mse": 0,
+          "input_peak": 0.1761942356824875,
+          "output_peak": 3.6240392163276196,
+          "candidate_peak": 64.29160244305766,
+          "burg": {
+            "fits": 1513,
+            "fit_failures": 0,
+            "clipped_stages": 13,
+            "last_clipped_stages": 1,
+            "maximum_absolute_raw_reflection": 0.9999548575113446,
+            "last_initial_mean_square": 3.7801494484004745e-12,
+            "last_reflection": [
+              0,
+              -0.9995,
+              0.9978576949675768,
+              -0.9972678229989961,
+              0.9976573040235005,
+              -0.9974204537898149,
+              0.9973302641410563,
+              -0.9973890302359151,
+              0.9967769260104575,
+              -0.9970111369904106,
+              0.9959014406947074,
+              -0.9869780524656048,
+              -0.3708134850160422,
+              0.7887775372766681,
+              0.7782041463707212,
+              0.2973917263306259,
+              -0.4855562592383213,
+              -0.7681103251248218,
+              -0.4466592239835273,
+              -0.15006554479767012,
+              0.31662408785586854,
+              0.5894706172742175,
+              0.4997897938356221,
+              0.27687267346448846,
+              -0.13156613825645966
+            ]
+          }
+        },
+        "right": {
+          "samples": 144000,
+          "accepted_models": 1513,
+          "rejected_models": 730,
+          "quiet_models": 730,
+          "replay_failures": 0,
+          "audio_failures": 0,
+          "raw_fallback_samples": 511,
+          "neutral_samples": 0,
+          "processed_model_samples": 143489,
+          "generation": 1513,
+          "model_age_samples": 46720,
+          "last_replay_samples": 1024,
+          "model_valid": true,
+          "lambda": 0.3333333333333333,
+          "held_ratio": 0.5,
+          "analysis_energy": 6.5213883185e-313,
+          "prediction_error": 6.294329556713535e-39,
+          "observed_residual_mse": 0,
+          "input_peak": 0.026888659223914146,
+          "output_peak": 6.096356843461021,
+          "candidate_peak": 10.651650932717123,
+          "burg": {
+            "fits": 1513,
+            "fit_failures": 0,
+            "clipped_stages": 13,
+            "last_clipped_stages": 1,
+            "maximum_absolute_raw_reflection": 0.9999550215384383,
+            "last_initial_mean_square": 3.4942904437838547e-12,
+            "last_reflection": [
+              0,
+              -0.9995,
+              0.998033434266954,
+              -0.9974544721442771,
+              0.9978173535174589,
+              -0.9975914950045587,
+              0.9974276585002159,
+              -0.9974763650756163,
+              0.9967212588866424,
+              -0.996898057464991,
+              0.9955614701956648,
+              -0.9843557740630874,
+              -0.41135700428453087,
+              0.781220068780874,
+              0.7723913945561842,
+              0.2620058628016913,
+              -0.4717466716269322,
+              -0.7020225703003817,
+              -0.4716989289348489,
+              -0.20928085343521688,
+              0.344698945464547,
+              0.5625393921953097,
+              0.4589264231048948,
+              0.3175043049659744,
+              -0.15373966275706863
+            ]
+          }
+        }
+      },
+      "channels": [
+        {
+          "name": "noise",
+          "measured_peaks": [
+            {
+              "hz": 404.296875,
+              "db": -56.5464973449707,
+              "prominence_db": 16.704242706298828
+            },
+            {
+              "hz": 785.15625,
+              "db": -59.210166931152344,
+              "prominence_db": 1.8723831176757812
+            },
+            {
+              "hz": 1564.453125,
+              "db": -80.25064849853516,
+              "prominence_db": 2.675933837890625
+            }
+          ],
+          "literal_target_hz": [
+            402.6031494140625,
+            784.8358154296875,
+            1570.9075927734377
+          ],
+          "warp_prediction_hz": [
+            402.882886708882,
+            786.9121644036717,
+            1587.6906595771718
+          ],
+          "literal_error_semitones": [
+            0.07267913302614994,
+            0.007066879617307155,
+            -0.07127862577048406
+          ],
+          "warp_error_semitones": [
+            0.06065432496401176,
+            -0.03867389026063707,
+            -0.2552570099789259
+          ],
+          "literal_gate_passed": true,
+          "warp_gate_passed": true,
+          "raw_tail_peak_last_2048": 0.0,
+          "source_qualified": true,
+          "warp_selected_peaks": [
+            {
+              "hz": 404.296875,
+              "db": -56.5464973449707,
+              "prominence_db": 16.704242706298828
+            },
+            {
+              "hz": 785.15625,
+              "db": -59.210166931152344,
+              "prominence_db": 1.8723831176757812
+            },
+            {
+              "hz": 1564.453125,
+              "db": -80.25064849853516,
+              "prominence_db": 2.675933837890625
+            }
+          ],
+          "independent_warp_error_semitones": [
+            0.06065432496401176,
+            -0.03867389026063707,
+            -0.2552570099789259
+          ],
+          "independent_warp_gate_passed": true
+        },
+        {
+          "name": "voice110Hz",
+          "measured_peaks": [
+            {
+              "hz": 392.578125,
+              "db": -99.05292510986328,
+              "prominence_db": 6.837898254394531
+            },
+            {
+              "hz": 785.15625,
+              "db": -105.12873077392578,
+              "prominence_db": 2.8096237182617188
+            },
+            {
+              "hz": 1333.0078125,
+              "db": -125.98225402832031,
+              "prominence_db": 1.3888626098632812
+            }
+          ],
+          "literal_target_hz": [
+            402.6031494140625,
+            784.8358154296875,
+            1570.9075927734377
+          ],
+          "warp_prediction_hz": [
+            402.882886708882,
+            786.9121644036717,
+            1587.6906595771718
+          ],
+          "literal_error_semitones": [
+            -0.43654406281861047,
+            0.007066879617307155,
+            -2.8429569849884286
+          ],
+          "warp_error_semitones": [
+            -0.44856887088074676,
+            -0.03867389026063707,
+            -3.0269353691968695
+          ],
+          "literal_gate_passed": false,
+          "warp_gate_passed": false,
+          "raw_tail_peak_last_2048": 0.0,
+          "source_qualified": false,
+          "warp_selected_peaks": [
+            {
+              "hz": 392.578125,
+              "db": -99.05292510986328,
+              "prominence_db": 6.837898254394531
+            },
+            {
+              "hz": 785.15625,
+              "db": -105.12873077392578,
+              "prominence_db": 2.8096237182617188
+            },
+            {
+              "hz": 1333.0078125,
+              "db": -125.98225402832031,
+              "prominence_db": 1.3888626098632812
+            }
+          ],
+          "independent_warp_error_semitones": [
+            -0.44856887088074676,
+            -0.03867389026063707,
+            -3.0269353691968695
+          ],
+          "independent_warp_gate_passed": false
+        }
+      ]
+    },
+    {
+      "arithmetic": "contract-off",
+      "profile": "u4-burg-w512-d0-r9995",
+      "ratio": 1.0,
+      "output_sha256": "1b8969e5292d418afe9e81fddd2d5080f1633365f22d5387d0acad529399b3ab",
+      "raw_peak": [
+        0.1761942356824875,
+        0.026888659223914146
+      ],
+      "neutral_float_exact": true,
+      "stats": {
+        "left": {
+          "samples": 144000,
+          "accepted_models": 1510,
+          "rejected_models": 733,
+          "quiet_models": 730,
+          "replay_failures": 3,
+          "audio_failures": 1,
+          "raw_fallback_samples": 0,
+          "neutral_samples": 144000,
+          "processed_model_samples": 0,
+          "generation": 1510,
+          "model_age_samples": 46720,
+          "last_replay_samples": 1024,
+          "model_valid": true,
+          "lambda": 0,
+          "held_ratio": 1,
+          "analysis_energy": 6.84366380307e-313,
+          "prediction_error": 5.524436485545837e-39,
+          "observed_residual_mse": 0,
+          "input_peak": 0.1761942356824875,
+          "output_peak": 0.1761942356824875,
+          "candidate_peak": 65.05443595873662,
+          "burg": {
+            "fits": 1513,
+            "fit_failures": 0,
+            "clipped_stages": 13,
+            "last_clipped_stages": 1,
+            "maximum_absolute_raw_reflection": 0.9999548575113446,
+            "last_initial_mean_square": 3.7801494484004745e-12,
+            "last_reflection": [
+              0,
+              -0.9995,
+              0.9978576949675768,
+              -0.9972678229989961,
+              0.9976573040235005,
+              -0.9974204537898149,
+              0.9973302641410563,
+              -0.9973890302359151,
+              0.9967769260104575,
+              -0.9970111369904106,
+              0.9959014406947074,
+              -0.9869780524656048,
+              -0.3708134850160422,
+              0.7887775372766681,
+              0.7782041463707212,
+              0.2973917263306259,
+              -0.4855562592383213,
+              -0.7681103251248218,
+              -0.4466592239835273,
+              -0.15006554479767012,
+              0.31662408785586854,
+              0.5894706172742175,
+              0.4997897938356221,
+              0.27687267346448846,
+              -0.13156613825645966
+            ]
+          }
+        },
+        "right": {
+          "samples": 144000,
+          "accepted_models": 1511,
+          "rejected_models": 732,
+          "quiet_models": 730,
+          "replay_failures": 2,
+          "audio_failures": 0,
+          "raw_fallback_samples": 0,
+          "neutral_samples": 144000,
+          "processed_model_samples": 0,
+          "generation": 1511,
+          "model_age_samples": 46720,
+          "last_replay_samples": 1024,
+          "model_valid": true,
+          "lambda": 0,
+          "held_ratio": 1,
+          "analysis_energy": 6.5213883185e-313,
+          "prediction_error": 6.294329556713535e-39,
+          "observed_residual_mse": 0,
+          "input_peak": 0.026888659223914146,
+          "output_peak": 0.026888659223914146,
+          "candidate_peak": 64.736330788965,
+          "burg": {
+            "fits": 1513,
+            "fit_failures": 0,
+            "clipped_stages": 13,
+            "last_clipped_stages": 1,
+            "maximum_absolute_raw_reflection": 0.9999550215384383,
+            "last_initial_mean_square": 3.4942904437838547e-12,
+            "last_reflection": [
+              0,
+              -0.9995,
+              0.998033434266954,
+              -0.9974544721442771,
+              0.9978173535174589,
+              -0.9975914950045587,
+              0.9974276585002159,
+              -0.9974763650756163,
+              0.9967212588866424,
+              -0.996898057464991,
+              0.9955614701956648,
+              -0.9843557740630874,
+              -0.41135700428453087,
+              0.781220068780874,
+              0.7723913945561842,
+              0.2620058628016913,
+              -0.4717466716269322,
+              -0.7020225703003817,
+              -0.4716989289348489,
+              -0.20928085343521688,
+              0.344698945464547,
+              0.5625393921953097,
+              0.4589264231048948,
+              0.3175043049659744,
+              -0.15373966275706863
+            ]
+          }
+        }
+      },
+      "channels": [
+        {
+          "name": "noise",
+          "measured_peaks": [
+            {
+              "hz": 805.6640625,
+              "db": -54.89982604980469,
+              "prominence_db": 18.590057373046875
+            },
+            {
+              "hz": 1567.3828125,
+              "db": -60.65964889526367,
+              "prominence_db": 3.345996856689453
+            },
+            {
+              "hz": 3102.5390625,
+              "db": -82.82564544677734,
+              "prominence_db": 2.3969650268554688
+            }
+          ],
+          "literal_target_hz": [
+            805.206298828125,
+            1569.671630859375,
+            3141.8151855468755
+          ],
+          "warp_prediction_hz": [
+            805.206298828125,
+            1569.671630859375,
+            3141.8151855468755
+          ],
+          "literal_error_semitones": [
+            0.009839352632381717,
+            -0.02526243041384878,
+            -0.21778731811309412
+          ],
+          "warp_error_semitones": [
+            0.009839352632381717,
+            -0.02526243041384878,
+            -0.21778731811309412
+          ],
+          "literal_gate_passed": true,
+          "warp_gate_passed": true,
+          "raw_tail_peak_last_2048": 0.0,
+          "source_qualified": true,
+          "warp_selected_peaks": [
+            {
+              "hz": 805.6640625,
+              "db": -54.89982604980469,
+              "prominence_db": 18.590057373046875
+            },
+            {
+              "hz": 1567.3828125,
+              "db": -60.65964889526367,
+              "prominence_db": 3.345996856689453
+            },
+            {
+              "hz": 3102.5390625,
+              "db": -82.82564544677734,
+              "prominence_db": 2.3969650268554688
+            }
+          ],
+          "independent_warp_error_semitones": [
+            0.009839352632381717,
+            -0.02526243041384878,
+            -0.21778731811309412
+          ],
+          "independent_warp_gate_passed": true
+        },
+        {
+          "name": "voice110Hz",
+          "measured_peaks": [
+            {
+              "hz": 861.328125,
+              "db": -121.8465805053711,
+              "prominence_db": 6.248970031738281
+            },
+            {
+              "hz": 1546.875,
+              "db": -131.13177490234375,
+              "prominence_db": 12.998031616210938
+            },
+            {
+              "hz": 3073.2421875,
+              "db": -159.7362518310547,
+              "prominence_db": 7.4730987548828125
+            }
+          ],
+          "literal_target_hz": [
+            805.206298828125,
+            1569.671630859375,
+            3141.8151855468755
+          ],
+          "warp_prediction_hz": [
+            805.206298828125,
+            1569.671630859375,
+            3141.8151855468755
+          ],
+          "literal_error_semitones": [
+            1.1664537897244942,
+            -0.2532739735745206,
+            -0.3820422550939203
+          ],
+          "warp_error_semitones": [
+            1.1664537897244942,
+            -0.2532739735745206,
+            -0.3820422550939203
+          ],
+          "literal_gate_passed": false,
+          "warp_gate_passed": false,
+          "raw_tail_peak_last_2048": 0.0,
+          "source_qualified": false,
+          "warp_selected_peaks": [
+            {
+              "hz": 861.328125,
+              "db": -121.8465805053711,
+              "prominence_db": 6.248970031738281
+            },
+            {
+              "hz": 1546.875,
+              "db": -131.13177490234375,
+              "prominence_db": 12.998031616210938
+            },
+            {
+              "hz": 3073.2421875,
+              "db": -159.7362518310547,
+              "prominence_db": 7.4730987548828125
+            }
+          ],
+          "independent_warp_error_semitones": [
+            1.1664537897244942,
+            -0.2532739735745206,
+            -0.3820422550939203
+          ],
+          "independent_warp_gate_passed": false
+        }
+      ]
+    },
+    {
+      "arithmetic": "contract-off",
+      "profile": "u4-burg-w512-d0-r9995",
+      "ratio": 2.0,
+      "output_sha256": "afbf63712533baa43f6848aa8cecd56f11a493b15c4e8ba8fc853a32f2c8c420",
+      "raw_peak": [
+        1.0947941541671753,
+        4.123795509338379
+      ],
+      "neutral_float_exact": null,
+      "stats": {
+        "left": {
+          "samples": 144000,
+          "accepted_models": 1505,
+          "rejected_models": 738,
+          "quiet_models": 730,
+          "replay_failures": 8,
+          "audio_failures": 0,
+          "raw_fallback_samples": 511,
+          "neutral_samples": 0,
+          "processed_model_samples": 143489,
+          "generation": 1505,
+          "model_age_samples": 46720,
+          "last_replay_samples": 1024,
+          "model_valid": true,
+          "lambda": -0.3333333333333333,
+          "held_ratio": 2,
+          "analysis_energy": 6.84366380307e-313,
+          "prediction_error": 5.524436485545837e-39,
+          "observed_residual_mse": 0,
+          "input_peak": 0.1761942356824875,
+          "output_peak": 1.0947941640407428,
+          "candidate_peak": 116.62265213902319,
+          "burg": {
+            "fits": 1513,
+            "fit_failures": 0,
+            "clipped_stages": 13,
+            "last_clipped_stages": 1,
+            "maximum_absolute_raw_reflection": 0.9999548575113446,
+            "last_initial_mean_square": 3.7801494484004745e-12,
+            "last_reflection": [
+              0,
+              -0.9995,
+              0.9978576949675768,
+              -0.9972678229989961,
+              0.9976573040235005,
+              -0.9974204537898149,
+              0.9973302641410563,
+              -0.9973890302359151,
+              0.9967769260104575,
+              -0.9970111369904106,
+              0.9959014406947074,
+              -0.9869780524656048,
+              -0.3708134850160422,
+              0.7887775372766681,
+              0.7782041463707212,
+              0.2973917263306259,
+              -0.4855562592383213,
+              -0.7681103251248218,
+              -0.4466592239835273,
+              -0.15006554479767012,
+              0.31662408785586854,
+              0.5894706172742175,
+              0.4997897938356221,
+              0.27687267346448846,
+              -0.13156613825645966
+            ]
+          }
+        },
+        "right": {
+          "samples": 144000,
+          "accepted_models": 1505,
+          "rejected_models": 738,
+          "quiet_models": 730,
+          "replay_failures": 8,
+          "audio_failures": 0,
+          "raw_fallback_samples": 511,
+          "neutral_samples": 0,
+          "processed_model_samples": 143489,
+          "generation": 1505,
+          "model_age_samples": 46720,
+          "last_replay_samples": 1024,
+          "model_valid": true,
+          "lambda": -0.3333333333333333,
+          "held_ratio": 2,
+          "analysis_energy": 6.5213883185e-313,
+          "prediction_error": 6.294329556713535e-39,
+          "observed_residual_mse": 0,
+          "input_peak": 0.026888659223914146,
+          "output_peak": 4.123795417114616,
+          "candidate_peak": 83.6429988900078,
+          "burg": {
+            "fits": 1513,
+            "fit_failures": 0,
+            "clipped_stages": 13,
+            "last_clipped_stages": 1,
+            "maximum_absolute_raw_reflection": 0.9999550215384383,
+            "last_initial_mean_square": 3.4942904437838547e-12,
+            "last_reflection": [
+              0,
+              -0.9995,
+              0.998033434266954,
+              -0.9974544721442771,
+              0.9978173535174589,
+              -0.9975914950045587,
+              0.9974276585002159,
+              -0.9974763650756163,
+              0.9967212588866424,
+              -0.996898057464991,
+              0.9955614701956648,
+              -0.9843557740630874,
+              -0.41135700428453087,
+              0.781220068780874,
+              0.7723913945561842,
+              0.2620058628016913,
+              -0.4717466716269322,
+              -0.7020225703003817,
+              -0.4716989289348489,
+              -0.20928085343521688,
+              0.344698945464547,
+              0.5625393921953097,
+              0.4589264231048948,
+              0.3175043049659744,
+              -0.15373966275706863
+            ]
+          }
+        }
+      },
+      "channels": [
+        {
+          "name": "noise",
+          "measured_peaks": [
+            {
+              "hz": 1584.9609375,
+              "db": -51.079689025878906,
+              "prominence_db": 22.33625030517578
+            },
+            {
+              "hz": 3058.59375,
+              "db": -58.670833587646484,
+              "prominence_db": 3.7295074462890625
+            },
+            {
+              "hz": 6046.875,
+              "db": -81.99288940429688,
+              "prominence_db": 2.2459030151367188
+            }
+          ],
+          "literal_target_hz": [
+            1610.41259765625,
+            3139.34326171875,
+            6283.630371093751
+          ],
+          "warp_prediction_hz": [
+            1605.9645904444433,
+            3106.8916872348627,
+            6038.372905514068
+          ],
+          "literal_error_semitones": [
+            -0.2757969423900967,
+            -0.4511314470373474,
+            -0.6649027409420819
+          ],
+          "warp_error_semitones": [
+            -0.2279135879557091,
+            -0.2712413960191014,
+            0.02435881829781131
+          ],
+          "literal_gate_passed": true,
+          "warp_gate_passed": true,
+          "raw_tail_peak_last_2048": 0.0,
+          "source_qualified": true,
+          "warp_selected_peaks": [
+            {
+              "hz": 1584.9609375,
+              "db": -51.079689025878906,
+              "prominence_db": 22.33625030517578
+            },
+            {
+              "hz": 3058.59375,
+              "db": -58.670833587646484,
+              "prominence_db": 3.7295074462890625
+            },
+            {
+              "hz": 6046.875,
+              "db": -81.99288940429688,
+              "prominence_db": 2.2459030151367188
+            }
+          ],
+          "independent_warp_error_semitones": [
+            -0.2279135879557091,
+            -0.2712413960191014,
+            0.02435881829781131
+          ],
+          "independent_warp_gate_passed": true
+        },
+        {
+          "name": "voice110Hz",
+          "measured_peaks": [
+            {
+              "hz": 1330.078125,
+              "db": -97.733642578125,
+              "prominence_db": 6.565223693847656
+            },
+            {
+              "hz": 3058.59375,
+              "db": -105.32627868652344,
+              "prominence_db": 3.2712478637695312
+            },
+            {
+              "hz": 6169.921875,
+              "db": -121.75679779052734,
+              "prominence_db": 13.535484313964844
+            }
+          ],
+          "literal_target_hz": [
+            1610.41259765625,
+            3139.34326171875,
+            6283.630371093751
+          ],
+          "warp_prediction_hz": [
+            1605.9645904444433,
+            3106.8916872348627,
+            6038.372905514068
+          ],
+          "literal_error_semitones": [
+            -3.3110325008208994,
+            -0.4511314470373474,
+            -0.31615315371253017
+          ],
+          "warp_error_semitones": [
+            -3.263149146386513,
+            -0.2712413960191014,
+            0.37310840552736674
+          ],
+          "literal_gate_passed": false,
+          "warp_gate_passed": false,
+          "raw_tail_peak_last_2048": 0.0,
+          "source_qualified": false,
+          "warp_selected_peaks": [
+            {
+              "hz": 1330.078125,
+              "db": -97.733642578125,
+              "prominence_db": 6.565223693847656
+            },
+            {
+              "hz": 3058.59375,
+              "db": -105.32627868652344,
+              "prominence_db": 3.2712478637695312
+            },
+            {
+              "hz": 6169.921875,
+              "db": -121.75679779052734,
+              "prominence_db": 13.535484313964844
+            }
+          ],
+          "independent_warp_error_semitones": [
+            -3.263149146386513,
+            -0.2712413960191014,
+            0.37310840552736674
+          ],
+          "independent_warp_gate_passed": false
+        }
+      ]
+    }
+  ],
+  "functional_passed": false,
+  "candidate_qualification": {
+    "profile": "u4-burg-w512-d0-r9995",
+    "runtime_functional_passed": false,
+    "qualified_noise_literal_gate_passed": true,
+    "qualified_noise_warp_gate_passed": true,
+    "qualified_noise_passed": false,
+    "voiced_transform_qualification": "inconclusive: original voiced source failed qualification",
+    "aggregate_functional_meaning": "unchanged; all profiles including failed U3 control"
+  },
+  "profile_quality": [
+    {
+      "profile": "u1",
+      "all_sources_qualified": false,
+      "qualified_noise_literal_gate_passed": false,
+      "qualified_noise_warp_gate_passed": false,
+      "all_channel_literal_gate_passed": false,
+      "voiced_transform_qualification": "inconclusive: original voiced source failed qualification"
+    },
+    {
+      "profile": "u2-w512",
+      "all_sources_qualified": false,
+      "qualified_noise_literal_gate_passed": false,
+      "qualified_noise_warp_gate_passed": false,
+      "all_channel_literal_gate_passed": false,
+      "voiced_transform_qualification": "inconclusive: original voiced source failed qualification"
+    },
+    {
+      "profile": "u3-w512-d0-r9995",
+      "all_sources_qualified": false,
+      "qualified_noise_literal_gate_passed": false,
+      "qualified_noise_warp_gate_passed": false,
+      "all_channel_literal_gate_passed": false,
+      "voiced_transform_qualification": "inconclusive: original voiced source failed qualification"
+    },
+    {
+      "profile": "u4-burg-w512-d0-r9995",
+      "all_sources_qualified": false,
+      "qualified_noise_literal_gate_passed": true,
+      "qualified_noise_warp_gate_passed": true,
+      "all_channel_literal_gate_passed": false,
+      "voiced_transform_qualification": "inconclusive: original voiced source failed qualification"
+    }
+  ],
+  "tests": [
+    {
+      "name": "U4 strict actual evidence",
+      "command": [
+        "/private/tmp/voxshift-rolling100-burg-pin-env/bin/python",
+        "tests/test_innovation_formant_policy.py",
+        "--report",
+        "/private/tmp/voxshift-rolling100-039/run/summary.json",
+        "-v"
+      ],
+      "returncode": 1,
+      "log": "/private/tmp/voxshift-rolling100-039/tests-u4.log",
+      "log_sha256": "a5e37c2ed2b6b9bd8907bd8be11cd1bf18f353cdde29df0a73a727db49fec36c",
+      "interpretation": "8 tests; 5 assertion/subtest failures in 3 methods: aggregate qualification, strict U4 runtime qualification, ordinary safety. These are retained candidate/control failures."
+    },
+    {
+      "name": "historical-u2",
+      "command": [
+        "/private/tmp/voxshift-rolling100-burg-pin-env/bin/python",
+        "tests/test_innovation_formant_policy.py",
+        "--report",
+        "/private/tmp/voxshift-rolling-renderer-100/evidence/rolling100/innovation-u2.json",
+        "-v"
+      ],
+      "returncode": 0,
+      "log": "/private/tmp/voxshift-rolling100-039/tests-historical-u2.log",
+      "log_sha256": "711f4ed29f30c6851922f212d2708c43c6d93de4cd83f6f9c5f44c33f4f14eb7"
+    },
+    {
+      "name": "historical-u3",
+      "command": [
+        "/private/tmp/voxshift-rolling100-burg-pin-env/bin/python",
+        "tests/test_innovation_formant_policy.py",
+        "--report",
+        "/private/tmp/voxshift-rolling100-024/run/summary.json",
+        "-v"
+      ],
+      "returncode": 1,
+      "log": "/private/tmp/voxshift-rolling100-039/tests-historical-u3.log",
+      "log_sha256": "5fc61fe6dd42d8a8bb20900876eb35874b2ebc5b9a6a58209d0dac04ae203529"
+    }
+  ],
+  "initial_prepare_timeout": {
+    "path": "/private/tmp/voxshift-rolling100-039/prepare-startup-timeout.json",
+    "sha256": "f5316ab935515b1eee0a42ceca5460b840c34e26ea37352c4c5175b651fe134f",
+    "before_compile_or_render": true
+  },
+  "promotion": "None. Finish this one Burg-only standalone comparison regardless of quality outcome; no retuning, extra candidate, engine/default/pin edit, private vocals, CPU timing, install, commit or deployment.",
+  "audio_retained": false,
+  "limitations": [
+    "Single unchanged 48kHz synthetic noise/110Hz-voice fixture; voice source unqualified.",
+    "Passing static center gates does not qualify runtime safety, acquisition, settling, intelligibility or perceptual quality.",
+    "Raw output remains unnormalized, with peaks above unity; maximum filter magnitude64 rejection is unchanged.",
+    "No whole-engine/native/VST3/MPC hardware, private/natural-vocal, CPU timing or listening claim.",
+    "Actual local ARM64 macOS component binaries only; long double is53significand bits/8bytes on this host.",
+    "Historical e6 freezes require their archived original sources. The new conditional header keeps macro0 fitting and old includes; actual e6 macro0 compile/lifecycle compatibility passed."
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "schema": "voxshift-rolling100-initial-findings-v1",
+  "atomic_retune": {
+    "agent": 1,
+    "passed": true,
+    "faults": 6,
+    "arithmetic_modes": 2,
+    "default_output_preserved": true,
+    "fixed_scratch_bytes": 32768,
+    "full_report_sha256": "f59c8d840c29e6a5ee0295775682ebe5453eb4e32329ecfb26e221450ac8d97c"
+  },
+  "extreme_diagnosis": {
+    "agent": 2,
+    "development_windows": 312,
+    "P12_Fminus12_voiced": 46,
+    "unresolved": 266,
+    "all46_voiced_lowconfidence": true,
+    "interpretation": "Expected target fundamental often exists; weak/time-varying target exposes source-grid residual. No proved oscillator octave failure. No natural stems retained."
+  },
+  "gain_diagnosis": {
+    "agent": 4,
+    "interpretation": "Fast gain exact for proportional source/model; mismatch and near-reference nulls may produce source-rate AM, not causally proved by final snapshots.",
+    "proposed_time_seconds": [
+      0.00035,
+      0.00075
+    ],
+    "no_limiter_or_normalization": true
+  },
+  "pitch_age": {
+    "agent": 5,
+    "R4_cold_ready_at48k_samples": 1251,
+    "R4_cold_ready_ms": 26.0625,
+    "oscillator_crossing_not_waveform_crossing": true,
+    "initial_dummy_hz": 220
+  },
+  "settings": {
+    "agent": 9,
+    "passed": true,
+    "defaults_exact_against": [
+      "R4",
+      "R5"
+    ],
+    "rates_hz": [
+      8000,
+      44100,
+      48000,
+      96000,
+      192000
+    ],
+    "arithmetic_modes": 2,
+    "default_max_capture_gap_at48k_samples": 437,
+    "configured2ms_max_capture_gap_samples": 96,
+    "capture_cadence_is_not_transformed_latency": true,
+    "full_report_sha256": "e2974dfb407cf2dd545e2f9027850e0029b4a02780e13b56b646413f21d3a05c"
+  },
+  "unvoiced_design": {
+    "agent": 3,
+    "interpretation": "Existing shared inverse+warped allpole is causal but does not deliver exact uniform0.5/2 frequency ratios; pole remapping needs shared support. No implementation/qualification yet."
+  },
+  "phase_design": {
+    "agent": 6,
+    "interpretation": "Source-aligned phase-offset changes can cause target AM/PM under accumulated tracking phase error; exact stationary sine is coherent. Separate target-origin policy requires reliable shared-stereo phase evidence."
+  },
+  "production_default_unchanged": true,
+  "listening_acceptance": false,
+  "natural_quality_acceptance": false,
+  "sub5ms_acceptance": false
+}

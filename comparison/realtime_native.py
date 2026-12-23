@@ -11,6 +11,7 @@ from __future__ import annotations
 import argparse
 import ctypes as C
 import json
+import math
 from pathlib import Path
 import shutil
 from types import SimpleNamespace
@@ -21,6 +22,96 @@ from parameter100_native import replace_once
 from pitch_guard_vocals import build
 
 ROOT = Path(__file__).resolve().parents[1]
+CURRENT_RUNTIME_PIN = 'efad9cf9ab572b5a75f5a61f5e653a7e1c720c61'
+# This adapter owns the plugin's setup policy. No user-supplied C++ identifiers
+# or expressions enter generated source. Bounds mirror RealtimeSettings::prepare.
+NUMERIC_SETTINGS = {
+    'maxCaptureIntervalMs': (0., 5., True),
+    'modelGainTimeSeconds': (0., None, False),
+    'minimumPitchWindowPeriods': (0., 2., True),
+    'maximumFormantSemitones': (12., 24., True),
+}
+BOOLEAN_SETTINGS = ('initializePitchFromFirstEstimate', 'invalidateModelOnUnvoiced',
+                    'stabilizeTargetPhase', 'scaleSourcePhaseResiduals',
+                    'adaptivePitchAnalysis', 'allowProvisionalPitch')
+ENVELOPE_PROFILES = ('r4SignificantLines', 'vocal180Hz2F0', 'vocal300Hz3F0')
+ANALYSIS_REFERENCES = ('legacyMid', 'stableEnergyChannel')
+CYCLE_TRANSFORM_MODES = ('fixed2048', 'adaptiveSourceOversampled')
+# JSON accepts values only; namespaces and field names stay under source control.
+ENUM_SETTINGS = {
+    'envelopeProfile': ('CycleEnvelopeProfile', ENVELOPE_PROFILES),
+    'analysisReference': ('VoiceAnalysisReferencePolicy', ANALYSIS_REFERENCES),
+    'cycleTransformMode': ('CycleTransformMode', CYCLE_TRANSFORM_MODES),
+}
+
+
+def validate_settings(settings):
+    """Copy a partial setup JSON object after strict type/range validation.
+
+    Numeric values are finite JSON numbers (booleans excluded), with capture in
+    [0,5] ms, gain time >0 seconds, minimum window in [0,2] periods and maximum
+    formant in [12,24] semitones. Other fields require actual JSON booleans or an
+    exact enum spelling. Omitted fields retain engine defaults. Phase residuals
+    require stabilizeTargetPhase to affect rendering; provisional evidence
+    requires adaptivePitchAnalysis. These combinations are engine semantics,
+    not adapter-side implicit assignments or production qualification.
+    """
+    if not isinstance(settings, dict):
+        raise ValueError('Realtime settings must be a JSON object')
+    allowed = set(NUMERIC_SETTINGS) | set(BOOLEAN_SETTINGS) | set(ENUM_SETTINGS)
+    if any(not isinstance(key, str) or key not in allowed for key in settings):
+        raise ValueError('Unknown realtime setup setting')
+    for name, value in settings.items():
+        if name in NUMERIC_SETTINGS:
+            lower, upper, inclusive = NUMERIC_SETTINGS[name]
+            try:
+                finite = type(value) in (int, float) and math.isfinite(value)
+            except OverflowError:
+                finite = False
+            if (not finite or value < lower or (not inclusive and value == lower)
+                    or (upper is not None and value > upper)):
+                raise ValueError('Out-of-range or nonfinite realtime setup number: ' + name)
+        elif name in BOOLEAN_SETTINGS:
+            if type(value) is not bool:
+                raise ValueError('Realtime setup flag requires a JSON boolean: ' + name)
+        elif type(value) is not str or value not in ENUM_SETTINGS[name][1]:
+            raise ValueError('Unknown realtime setup enum: ' + name)
+    return dict(settings)
+
+
+def load_settings(path):
+    """Read one setup JSON object, rejecting duplicate keys before generation."""
+    def unique_object(pairs):
+        result = {}
+        for key, value in pairs:
+            if key in result:
+                raise ValueError('Duplicate realtime setup setting: ' + key)
+            result[key] = value
+        return result
+    return validate_settings(json.loads(path.read_text(), object_pairs_hook=unique_object))
+
+
+def prepare_sequence(settings):
+    """Emit only whitelisted assignments at the wrapper's quiescent prepare."""
+    if settings is None:
+        return 'engine_.prepare(float(sr));setLatency(engine_.latencySamples());'
+    settings = validate_settings(settings)
+    lines = ['vox::RealtimeSettings realtimeSettings;']
+    for name in (*NUMERIC_SETTINGS, *BOOLEAN_SETTINGS, *ENUM_SETTINGS):
+        if name not in settings:
+            continue
+        value = settings[name]
+        if name in NUMERIC_SETTINGS:
+            literal = format(float(value), '.17g')
+            if '.' not in literal and 'e' not in literal:
+                literal += '.0'
+        elif name in BOOLEAN_SETTINGS:
+            literal = 'true' if value else 'false'
+        else:
+            literal = 'vox::' + ENUM_SETTINGS[name][0] + '::' + value
+        lines.append('realtimeSettings.' + name + '=' + literal + ';')
+    lines.append('engine_.prepare(float(sr),realtimeSettings);setLatency(engine_.latencySamples());')
+    return '\n        '.join(lines)
 
 
 def observer_export():
@@ -87,8 +178,10 @@ def observe(library, effect):
     return value
 
 
-def generate(destination):
+def generate(destination, settings=None):
     """Freeze a fresh SDK project from local source; fail on changed anchors."""
+    settings = None if settings is None else validate_settings(settings)
+    setup = prepare_sequence(settings)
     source = ROOT / 'plugins/VoxShift'
     if not (source / 'src/LowLatencyVoiceEngine.h').is_file():
         raise FileNotFoundError('RealtimeEngine implementation is required')
@@ -104,7 +197,7 @@ def generate(destination):
     text = replace_once(text, 'i.latencySamples=vox::N;i.tailSamples=vox::N;',
                         'i.latencySamples=0;i.tailSamples=0;')
     text = replace_once(text, 'engine_.prepare(float(sr));',
-                        'engine_.prepare(float(sr));setLatency(engine_.latencySamples());')
+                        setup)
     # The released VxLt v1 contract enumerates0/2048. A different renderer
     # must not advertise that contract; standard VST latency stays observable.
     text = replace_once(text,
@@ -116,6 +209,10 @@ def generate(destination):
         'purpose': 'Experimental actual audio-latency and sound validation; no installed-plugin change.',
         'dsp_class': 'vox::RealtimeEngine', 'initial_latency_samples_at_48k': 0,
         'prepared_latency': 'RealtimeEngine::latencySamples(), applied at quiescent prepare',
+        'setup_settings': settings,
+        'setup_cpp': setup,
+        'setup_policy': 'Setup-only partial RealtimeSettings; omitted fields retain engine defaults; no parameter, state or UI change.',
+        'expected_runtime_pin': CURRENT_RUNTIME_PIN,
         'latency_policy_extension': 'Released0/2048-onlyVxLt not advertised; standard native initialDelay is measured.',
         'parent_wrapper_sha256': sha256(source / 'src/VoxShift.cpp'),
         'source_sha256': {p.name: sha256(p) for p in sorted((destination / 'src').iterdir()) if p.is_file()},
@@ -130,16 +227,24 @@ def generate(destination):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', type=Path, required=True, help='Fresh research output directory')
+    parser.add_argument('--settings', type=Path,
+                        help='Optional setup-only RealtimeSettings JSON object; omitted fields keep engine defaults')
     parser.add_argument('--development-runtime', action='store_true',
                         help='Explicitly allow the editable shared prototype; never a final qualification')
     args = parser.parse_args()
+    settings = None if args.settings is None else load_settings(args.settings.resolve(strict=True))
     folder = args.output.resolve()
     folder.mkdir(parents=True, exist_ok=False)
     project = folder / 'project'
-    generated = generate(project)
+    generated = generate(project, settings)
+    if args.settings is not None:
+        generated['settings_file'] = str(args.settings.resolve(strict=True))
+        generated['settings_file_sha256'] = sha256(args.settings)
+        write_json(project / 'renderer-provenance.json', generated)
     build(SimpleNamespace(output=folder / 'native', source_project=project,
                           profile=0, voice_band=1, skip_guard_probe=True,
-                          allow_development_runtime=args.development_runtime))
+                          allow_development_runtime=args.development_runtime),
+          expected_pin=CURRENT_RUNTIME_PIN)
     record = json.loads((folder / 'native/build.json').read_text())
     record['renderer'] = generated
     record['schema'] = 'voxshift-realtime-native-build-v1'

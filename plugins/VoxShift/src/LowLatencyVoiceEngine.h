@@ -1,6 +1,12 @@
 // VoxShift causal cycle-spectrum research composition. SPDX-License-Identifier: MIT
 #pragma once
 #include "VoiceEngine.h" // Controls only; no legacy Engine is constructed.
+#include "CycleEnvelopePolicy.h"
+#include "CycleTransformPolicy.h"
+#include "CyclePhasePolicy.h"
+#include "CycleResidualPhasePolicy.h"
+#include "AdaptiveVoiceTracker.h"
+#include "VoiceAnalysisReference.h"
 #include <dsp_lab/runtime_pitch.hpp>
 #include <dsp_lab/runtime_delay.hpp>
 #include <dsp_lab/runtime_fft.hpp>
@@ -13,8 +19,28 @@
 #include <cmath>
 #include <complex>
 #include <cstdint>
+#include <stdexcept>
 
 namespace vox {
+// Setup-only experimental policy. prepare() copies this value; changing the
+// caller's value after preparation never changes an audio-thread policy.
+struct RealtimeSettings {
+    double maxCaptureIntervalMs=0.; // Zero keeps phase-crossing capture only.
+    double modelGainTimeSeconds=.00015;
+    double minimumPitchWindowPeriods=0.; // Zero preserves R4's fixed window.
+    double maximumFormantSemitones=12.; // 24 restores legacy hidden targets.
+    CycleEnvelopeProfile envelopeProfile=CycleEnvelopeProfile::r4SignificantLines;
+    CycleTransformMode cycleTransformMode=CycleTransformMode::fixed2048;
+    bool stabilizeTargetPhase=false;
+    // Setup-only source-C1 residual experiment; meaningful only with the
+    // target-phase option. False retains its established audible-target lock.
+    bool scaleSourcePhaseResiduals=false;
+    bool initializePitchFromFirstEstimate=false;
+    bool invalidateModelOnUnvoiced=false;
+    bool adaptivePitchAnalysis=false;
+    bool allowProvisionalPitch=false; // Explicit permission; not octave certainty.
+    VoiceAnalysisReferencePolicy analysisReference=VoiceAnalysisReferencePolicy::legacyMid;
+};
 struct RealtimeStems {
     // Current output time, with no output ring. Wet stems precede Drive, Mix,
     // Output andBypass. Their sum is wet; output is the actual final signal.
@@ -33,8 +59,34 @@ struct RealtimeObservation {
     double periodicExcitationL=0,periodicExcitationR=0,innovationExcitationL=0,innovationExcitationR=0;
     double analysisModelErrorL=0,analysisModelErrorR=0,modelGainL=1,modelGainR=1;
     std::uint64_t tableGeneration=0,targetTableUpdates=0;
+    std::uint64_t targetPhaseAlignments=0,targetPhaseUnqualified=0;
+    // Detached phase diagnostics; no changes to existing age/pitch evidence.
+    // Qualified describes the last accepted capture, not true-F0/unwrap proof.
+    CycleResidualPhasePolicy::Status sourcePhaseStatus=CycleResidualPhasePolicy::Status::unseeded;
+    CyclePhasePolicy::StereoC1 sourcePhaseC1{}; // ORIGINAL pre-target FFT C1/peaks.
+    std::uint64_t sourcePhaseSeeds=0,sourcePhaseAdvances=0,sourcePhaseReseeds=0;
+    std::uint64_t sourcePhaseFailures=0,sourcePhaseFallbacks=0,sourcePhaseTargetFailures=0;
+    std::uint64_t sourcePhaseGapFailures=0,sourcePhaseIncrementFailures=0,sourcePhaseClockFailures=0;
+    std::uint64_t sourcePhaseMissingFundamental=0,sourcePhaseIncoherent=0;
+    std::uint64_t sourcePhaseUnvoicedBreaks=0,sourcePhaseCappedSamples=0;
+    std::uint64_t sourcePhaseCaptureSample=0,sourcePhaseIntervalSamples=0;
+    double sourcePhaseOffset=0,sourcePhaseTargetOffset=0,sourcePhaseLogicalKappaCycles=0;
+    double sourcePhaseDeltaBetaCycles=0,sourcePhaseIntervalMeanScale=0,sourcePhaseCoherence=0;
+    unsigned sourcePhaseContributingChannels=0;
+    bool sourcePhaseEnabled=false,sourcePhaseQualified=false,sourcePhaseRecoveryRequired=false;
+    bool sourcePhaseTargetQualified=false,sourcePhaseClockUncapped=true;
     double sourceTableAgeSamples=0,targetTableAgeSamples=0,controlTableAgeSamples=0;
     double sourceSupportOldestAgeSamples=0,sourceSupportNewestAgeSamples=0,tableBlendWeight=1;
+    // Pitch-detector evidence has a different history from the audible cycle
+    // model. These fields never replace sourceSupport/analysisWindow ages.
+    VoicePitchSource pitchSource=VoicePitchSource::none;
+    std::uint64_t pitchEvidenceAgeSamples=0;
+    double pitchEvidenceOldestAgeSamples=0,pitchEvidenceNewestAgeSamples=0;
+    double pitchYinConfidence=0,pitchCrossingConsistency=0,pitchWaveformAgreement=0;
+    bool pitchProvisional=false,pitchIntegerMultipleAmbiguity=false,pitchLowerFundamentalUnexcluded=false;
+    bool pitchProvisionalAvailable=false,pitchConfirmedAvailable=false,pitchCrossingYinConflict=false;
+    VoiceAnalysisReferenceChannel analysisReferenceChannel=VoiceAnalysisReferenceChannel::none;
+    std::uint64_t analysisReferenceSwitches=0,analysisReferenceInvalidFrames=0;
     bool pitchReady=false,voiced=false,modelValid=false,templateValid=false;
     int latencySamples=0,modelOrder=0,modelWindow=0,pitchWindow=512,phaseTableSize=2048;
 };
@@ -46,11 +98,17 @@ struct RealtimeObservation {
 // causal policy before this renderer can be promoted. Innovation-only response
 // cannot demonstrate successfully transformed low-latency wet audio.
 class RealtimeEngine {
-    static constexpr int Delay=0,Size=2048,Bins=Size/2+1,RetuneCadence=64;
+#if defined(VOXSHIFT_REALTIME_TEST_ACCESS) && VOXSHIFT_REALTIME_TEST_ACCESS
+    // Test-only state access: no fault hook, branch or storage in normal builds.
+    friend struct RealtimeEngineTestAccess;
+#endif
+    static constexpr int Delay=0,Size=2048,MaximumSize=int(CycleTransformPolicy::maximumSize),
+        Bins=MaximumSize/2+1,RetuneCadence=64;
     static constexpr int HistoryGuard=34;
     static constexpr double SignificantAmplitude=.001;
     using Complex=std::complex<double>;
     using Spectrum=std::array<Complex,Size>;
+    using WideSpectrum=CycleTransformPolicy::MaxArray;
     using Sinc=dsp_lab::runtime::WindowedSincReader<double,64,1024>;
     struct Section {
         double b0=1,b1=0,b2=0,a1=0,a2=0,z1=0,z2=0;
@@ -58,18 +116,21 @@ class RealtimeEngine {
         void reset()noexcept{z1=z2=0;}
     };
     struct ModelChannel {
-        std::array<double,Size> source{},target{};
-        Spectrum spectrum{};
+        std::array<double,MaximumSize> source{},target{};
+        WideSpectrum spectrum{};
         std::array<double,Bins> logMagnitude{};
         std::array<int,Bins> significant{};
         int significantCount=0;
         double magnitudeFloor=0;
+        ExtendedCycleEnvelopePolicy envelope;
     };
     struct Generation {
         std::array<ModelChannel,2> channel;
         double start=0,period=0,phaseOffset=0,sourceHz=0,pitchRatio=1,formantRatio=1;
+        double targetPhaseOffset=0;
+        CyclePhasePolicy::StereoC1 sourceC1{},targetC1{};
         std::uint64_t captureSample=0,targetSample=0,id=0;
-        int maximumHarmonic=0;
+        int maximumHarmonic=0,tableSize=Size;
         bool valid=false;
     };
     struct Channel {
@@ -79,21 +140,103 @@ class RealtimeEngine {
     std::array<Channel,2> channels_;
     std::array<Generation,2> generations_;
     Spectrum scratch_{};
+    WideSpectrum wideScratch_{};
+    std::array<std::array<double,MaximumSize>,2> targetScratch_{};
+    CycleTransformPolicy adaptiveTransform_;
     dsp_lab::runtime::Radix2FFT<Size,double> fft_;
     Sinc reader_;
     dsp_lab::runtime::RollingYin pitchTracker_;
+    AdaptiveVoiceTracker adaptivePitchTracker_;
+    VoiceAnalysisReference analysisReference_;
+    // Explicit experimental acceptance bounds. Observed nearest-branch motion
+    // <=.25 cycles and <=20ms is necessary, never proof of no hidden turn.
+    // Caller/model uncertainty must still satisfy a true <half-cycle bound.
+    static constexpr double ResidualMaximumGapSeconds=.020,ResidualMaximumIncrementCycles=.25;
+    CycleResidualPhasePolicy sourcePhase_{{1,ResidualMaximumIncrementCycles}};
+    double sourcePhaseScaleSum_=0.;
+    std::uint64_t sourcePhaseScaleSamples_=0;
+    bool sourcePhaseCappedInterval_=false;
     Section pitchHighpass_,pitchLowpass_;
+    std::array<Section,2> referenceHighpass_,referenceLowpass_;
     RealtimeStems stems_{};
     RealtimeObservation observation_{};
+    RealtimeSettings settings_{};
     double rate_=48000,hz_=220,confidence_=0,inputPhase_=0,outputPhase_=0;
     double pitch_=0,formant_=0,drive_=0,mix_=1,gain_=1,bypass_=0,voicedWeight_=0;
     double controlCoefficient_=0,pitchCoefficient_=0,voicingCoefficient_=0,gainCoefficient_=0,dcPole_=0;
     std::size_t historyCapacity_=0;
     std::uint64_t clock_=0,lastCapture_=0,lastRetune_=0,nextGeneration_=0;
+    std::uint64_t captureIntervalSamples_=0;
+    std::uint64_t adaptiveEvidenceSample_=0,lastAdaptivePitchUpdate_=0;
+    VoicePitchSource adaptiveEvidenceSource_=VoicePitchSource::none;
+    bool adaptiveEvidenceAvailable_=false;
     int pitchWindow_=512,current_=0,previous_=1,blendPosition_=0,blendLength_=1;
-    bool pitchVoiced_=false,cycleValid_=false;
+    bool pitchVoiced_=false,cycleValid_=false,pitchInitialized_=false;
 
     static double wrapPhase(double x)noexcept{return x-std::floor(x);}
+    bool residualPhaseEnabled()const noexcept{return settings_.stabilizeTargetPhase&&settings_.scaleSourcePhaseResiduals;}
+    void breakSourcePhaseHistory()noexcept{
+        sourcePhase_.requireReseed();
+        observation_.sourcePhaseQualified=false;
+        observation_.sourcePhaseRecoveryRequired=sourcePhase_.recoveryRequired();
+    }
+    void applySourceResidualPhase(Generation& generation)noexcept{
+        using Policy=CycleResidualPhasePolicy;
+        auto& o=observation_;
+        o.sourcePhaseC1=generation.sourceC1;o.sourcePhaseOffset=generation.phaseOffset;
+        o.sourcePhaseCaptureSample=generation.captureSample;
+        o.sourcePhaseIntervalSamples=sourcePhaseScaleSamples_;
+        o.sourcePhaseIntervalMeanScale=sourcePhaseScaleSamples_
+            ?sourcePhaseScaleSum_/double(sourcePhaseScaleSamples_):0.;
+        o.sourcePhaseDeltaBetaCycles=0.;o.sourcePhaseCoherence=0.;o.sourcePhaseContributingChannels=0;
+        // Explicit unqualified fallback: hold the LAST logical kappa and use
+        // this generation's own source origin. No unknown motion is integrated.
+        // It is neither the audible blend origin nor a continuity certificate.
+        const double kappa=sourcePhase_.logicalKappaCycles();
+        generation.targetPhaseOffset=kappa==0.?generation.phaseOffset:wrapPhase(generation.phaseOffset+wrapPhase(kappa));
+        const auto target=CyclePhasePolicy::align(generation.targetC1,generation.targetC1);
+        o.sourcePhaseTargetQualified=target.qualified();
+        Policy::Result result;
+        if(sourcePhaseCappedInterval_){
+            breakSourcePhaseHistory();result.status=Policy::Status::reseedRequired;
+        }else if(!target.qualified()){
+            // Target qualification is independent of ORIGINAL source peaks.
+            // Never advance only one half of the phase state on a lost bin.
+            breakSourcePhaseHistory();++o.sourcePhaseTargetFailures;
+            result.status=target.status==CyclePhasePolicy::Status::missingFundamental?Policy::Status::missingFundamental:
+                target.status==CyclePhasePolicy::Status::incoherentChannels?Policy::Status::incoherentChannels:Policy::Status::invalidInput;
+        }else{
+            const Policy::SourceObservation source{generation.sourceC1,generation.phaseOffset,generation.captureSample};
+            if(sourcePhase_.recoveryRequired()){
+                result=sourcePhase_.reseed(source,Policy::Recovery::keepLogicalKappa);
+                if(result.qualified())++o.sourcePhaseReseeds;
+            }else if(!sourcePhase_.hasAnchor()){
+                result=sourcePhase_.seed(source);if(result.qualified())++o.sourcePhaseSeeds;
+            }else{
+                result=sourcePhase_.advance(source,o.sourcePhaseIntervalMeanScale);
+                if(result.qualified())++o.sourcePhaseAdvances;
+            }
+        }
+        o.sourcePhaseStatus=result.status;o.sourcePhaseQualified=result.qualified();
+        if(result.qualified()){
+            generation.targetPhaseOffset=result.targetOffset;
+            o.sourcePhaseDeltaBetaCycles=result.deltaBetaCycles;
+            o.sourcePhaseCoherence=result.coherence;o.sourcePhaseContributingChannels=result.contributingChannels;
+        }else{
+            ++o.sourcePhaseFailures;++o.sourcePhaseFallbacks;
+            if(result.status==Policy::Status::excessiveGap)++o.sourcePhaseGapFailures;
+            if(result.status==Policy::Status::excessivePhaseIncrement)++o.sourcePhaseIncrementFailures;
+            if(result.status==Policy::Status::nonMonotonicClock)++o.sourcePhaseClockFailures;
+            if(result.status==Policy::Status::missingFundamental)++o.sourcePhaseMissingFundamental;
+            if(result.status==Policy::Status::incoherentChannels)++o.sourcePhaseIncoherent;
+        }
+        o.sourcePhaseRecoveryRequired=sourcePhase_.recoveryRequired();
+        o.sourcePhaseLogicalKappaCycles=sourcePhase_.logicalKappaCycles();
+        o.sourcePhaseTargetOffset=generation.targetPhaseOffset;
+        // This capture is a commit clock even when it explicitly falls back.
+        // A later recovery anchor integrates no interval over the lost history.
+        sourcePhaseScaleSum_=0.;sourcePhaseScaleSamples_=0;sourcePhaseCappedInterval_=false;
+    }
     static double coefficient(double seconds,double rate)noexcept{return 1.-std::exp(-1./(seconds*rate));}
     static Section section(double rate,double hz,bool highpass){
         const double omega=2.*double(pi)*hz/rate,c=std::cos(omega),alpha=std::sin(omega)/std::sqrt(2.),r=1./(1.+alpha);
@@ -101,6 +244,20 @@ class RealtimeEngine {
         if(highpass){s.b0=(1.+c)*.5*r;s.b1=-(1.+c)*r;s.b2=s.b0;}
         else{s.b0=(1.-c)*.5*r;s.b1=(1.-c)*r;s.b2=s.b0;}
         s.a1=-2.*c*r;s.a2=(1.-alpha)*r;return s;
+    }
+    double stableFilteredAnalysis(double left,double right)noexcept{
+        // Selection sees analysis-band energy, so a raw DC/off-band channel
+        // cannot win merely by bypassing the pitch filters. Each side retains
+        // its own continuous filter state; the selected sample is ALREADY
+        // filtered and must not pass through the mono chain a second time.
+        const double l=referenceLowpass_[0].tick(referenceHighpass_[0].tick(left));
+        const double r=referenceLowpass_[1].tick(referenceHighpass_[1].tick(right));
+        const double sample=analysisReference_.tick(l,r);
+        const auto reference=analysisReference_.observation();
+        observation_.analysisReferenceChannel=reference.selected;
+        observation_.analysisReferenceSwitches=reference.channelSwitches;
+        observation_.analysisReferenceInvalidFrames=reference.invalidFrames;
+        return sample;
     }
     double historySample(int channel,double sourceSample)noexcept{
         // All raw histories include the current sample. Shared sinc refuses
@@ -127,53 +284,104 @@ class RealtimeEngine {
         return model.logMagnitude[std::size_t(a)]+fraction*(model.logMagnitude[std::size_t(b)]-model.logMagnitude[std::size_t(a)]);
     }
     bool tuneTarget(Generation& generation,double P,double F)noexcept{
+        // A generation can already be audible during control retuning. Build
+        // and validate both channels before replacing any active table or its
+        // metadata. Fixed member scratch keeps rejection allocation-free.
+        CyclePhasePolicy::StereoC1 nextC1{};
+        const int n=generation.tableSize;
+        const bool adaptive=settings_.cycleTransformMode==CycleTransformMode::adaptiveSourceOversampled;
+        Complex* transformed=adaptive?wideScratch_.data():scratch_.data();
         for(int channel=0;channel<2;++channel){
-            auto& model=generation.channel[std::size_t(channel)];scratch_.fill(Complex{});
-            scratch_[0]=model.spectrum[0];
+            auto& model=generation.channel[std::size_t(channel)];
+            if(adaptive)wideScratch_.fill(Complex{});else scratch_.fill(Complex{});
+            transformed[0]=model.spectrum[0];
             for(int h=1;h<=generation.maximumHarmonic;++h){
                 // Q=0 below significance and outside the known source range.
                 // Physical OUTPUT Nyquist is an independent hard alias bound.
                 if(h*P*hz_>=rate_*.5)break;
                 const double magnitude=std::abs(model.spectrum[std::size_t(h)]);
-                if(magnitude<model.magnitudeFloor||!(model.magnitudeFloor>0.))continue;
-                const double sourceEnvelope=std::max(std::exp(envelopeLog(model,h)),model.magnitudeFloor);
-                const double targetEnvelope=std::exp(envelopeLog(model,h*P/F));
-                const Complex value=(model.spectrum[std::size_t(h)]/sourceEnvelope)*targetEnvelope;
+                if(settings_.envelopeProfile==CycleEnvelopeProfile::r4SignificantLines){
+                    if(magnitude<model.magnitudeFloor||!(model.magnitudeFloor>0.))continue;
+                }else if(magnitude==0.)continue;
+                Complex value;
+                if(settings_.envelopeProfile==CycleEnvelopeProfile::r4SignificantLines){
+                    const double sourceEnvelope=std::max(std::exp(envelopeLog(model,h)),model.magnitudeFloor);
+                    const double targetEnvelope=std::exp(envelopeLog(model,h*P/F));
+                    value=(model.spectrum[std::size_t(h)]/sourceEnvelope)*targetEnvelope;
+                }else if(!model.envelope.targetCoefficient(model.spectrum[std::size_t(h)],h,P,F,value))return false;
                 if(!std::isfinite(value.real())||!std::isfinite(value.imag()))return false;
-                scratch_[std::size_t(h)]=value;scratch_[std::size_t(Size-h)]=std::conj(value);
+                if(h==1)nextC1.coefficient[std::size_t(channel)]=value;
+                nextC1.peakMagnitude[std::size_t(channel)]=std::max(nextC1.peakMagnitude[std::size_t(channel)],std::abs(value));
+                transformed[std::size_t(h)]=value;transformed[std::size_t(n-h)]=std::conj(value);
             }
-            fft_.run(scratch_,true);
-            for(int i=0;i<Size;++i){
-                const double value=scratch_[std::size_t(i)].real();
+            if(adaptive){
+                if(!adaptiveTransform_.inverseCommon(wideScratch_,std::size_t(n)))return false;
+            }else fft_.run(scratch_,true);
+            for(int i=0;i<n;++i){
+                const double value=transformed[std::size_t(i)].real();
                 if(!std::isfinite(value)||std::abs(value)>64.)return false;
-                model.target[std::size_t(i)]=value;
+                targetScratch_[std::size_t(channel)][std::size_t(i)]=value;
             }
-            ++observation_.targetTableUpdates;
         }
+        for(int channel=0;channel<2;++channel)
+            for(int i=0;i<n;++i)generation.channel[std::size_t(channel)].target[std::size_t(i)]=targetScratch_[std::size_t(channel)][std::size_t(i)];
+        observation_.targetTableUpdates+=2;
+        generation.targetC1=nextC1;
         generation.pitchRatio=P;generation.formantRatio=F;generation.targetSample=clock_;return true;
     }
     bool captureCycle(double P,double F)noexcept{
         const double period=rate_/hz_;
+        std::size_t selectedSize=Size;
+        if(settings_.cycleTransformMode==CycleTransformMode::adaptiveSourceOversampled
+            &&!CycleTransformPolicy::chooseSize(rate_,std::clamp(hz_,65.,1000.),
+                settings_.cycleTransformMode,selectedSize))return false;
+        const int n=int(selectedSize);
         // Include ALL sinc support in the valid-written-history requirement.
         if(clock_<=std::uint64_t(std::ceil(period))+HistoryGuard+Sinc::rightSupport+2)return false;
+        CyclePhasePolicy::StereoC1 oldAudible{};
+        bool haveOldAudible=false;
+        if(settings_.stabilizeTargetPhase&&!residualPhaseEnabled()&&cycleValid_){
+            const auto& old=generations_[std::size_t(previous_)];
+            const auto& now=generations_[std::size_t(current_)];
+            // Last audible blend weight, before reusing the inactive storage.
+            const double oldWeight=std::min(1.,double(blendPosition_)/blendLength_);
+            haveOldAudible=CyclePhasePolicy::audible({old.targetC1,old.targetPhaseOffset,old.valid},
+                {now.targetC1,now.targetPhaseOffset,now.valid},oldWeight,oldAudible);
+        }
         const int next=generations_[std::size_t(current_)].valid?1-current_:current_;
         auto& generation=generations_[std::size_t(next)];generation.valid=false;
         generation.start=double(clock_)-HistoryGuard-period;generation.period=period;
         generation.phaseOffset=wrapPhase((double(clock_)-generation.start)/period-inputPhase_);
-        generation.captureSample=clock_;generation.sourceHz=hz_;
-        generation.maximumHarmonic=std::min(Size/2-1,int(std::floor(rate_*.5/hz_)));
+        generation.targetPhaseOffset=generation.phaseOffset;
+        generation.captureSample=clock_;generation.sourceHz=hz_;generation.sourceC1={};
+        generation.tableSize=n;
+        generation.maximumHarmonic=std::min(n/2-1,int(std::floor(rate_*.5/hz_)));
         while(generation.maximumHarmonic>0&&generation.maximumHarmonic*hz_>=rate_*.5)--generation.maximumHarmonic;
         for(int channel=0;channel<2;++channel){
             auto& model=generation.channel[std::size_t(channel)];
-            for(int i=0;i<Size;++i){
-                const double value=historySample(channel,generation.start+period*i/Size);
+            for(int i=0;i<n;++i){
+                const double value=historySample(channel,generation.start+period*i/n);
                 model.source[std::size_t(i)]=value;model.spectrum[std::size_t(i)]=Complex(value,0.);
             }
             // A complete, uniformly sampled phase cycle, not a Hann/STFT frame.
             // Shared forward is unnormalized; inverse is exactly scaled1/N.
-            fft_.run(model.spectrum);
+            if(settings_.cycleTransformMode==CycleTransformMode::fixed2048){
+                // Preserve the established combined fixed FFT boundary and
+                // avoid identity scaling in the historical N2048 path.
+                for(int i=0;i<Size;++i)scratch_[std::size_t(i)]=model.spectrum[std::size_t(i)];
+                fft_.run(scratch_);
+                for(int i=0;i<Size;++i)model.spectrum[std::size_t(i)]=scratch_[std::size_t(i)];
+            }else if(!adaptiveTransform_.forwardCommon(model.spectrum,selectedSize)){
+                ++observation_.modelFailures;
+                if(residualPhaseEnabled())breakSourcePhaseHistory();
+                return false;
+            }
             double peak=0;
             for(int h=1;h<=generation.maximumHarmonic;++h)peak=std::max(peak,std::abs(model.spectrum[std::size_t(h)]));
+            if(residualPhaseEnabled()){
+                generation.sourceC1.coefficient[std::size_t(channel)]=model.spectrum[1];
+                generation.sourceC1.peakMagnitude[std::size_t(channel)]=peak;
+            }
             model.magnitudeFloor=peak*SignificantAmplitude;model.significantCount=0;
             model.logMagnitude.fill(0.);
             if(peak>1.e-12)for(int h=1;h<=generation.maximumHarmonic;++h){
@@ -183,11 +391,36 @@ class RealtimeEngine {
                     model.significant[std::size_t(model.significantCount++)]=h;
                 }
             }
+            if(settings_.envelopeProfile!=CycleEnvelopeProfile::r4SignificantLines){
+                if(!model.envelope.prepare(settings_.envelopeProfile)
+                    ||!model.envelope.analyse(model.spectrum.data(),model.spectrum.size(),
+                        generation.maximumHarmonic,hz_)){
+                    ++observation_.modelFailures;
+                    if(residualPhaseEnabled())breakSourcePhaseHistory();
+                    return false;
+                }
+            }
         }
-        if(!tuneTarget(generation,P,F)){++observation_.modelFailures;return false;}
+        if(!tuneTarget(generation,P,F)){
+            ++observation_.modelFailures;
+            if(residualPhaseEnabled())breakSourcePhaseHistory();
+            return false;
+        }
+        if(residualPhaseEnabled())applySourceResidualPhase(generation);
+        if(settings_.stabilizeTargetPhase&&!residualPhaseEnabled()&&haveOldAudible){
+            const auto alignment=CyclePhasePolicy::align(oldAudible,generation.targetC1);
+            if(alignment.qualified()){
+                generation.targetPhaseOffset=alignment.targetOffset;++observation_.targetPhaseAlignments;
+            }else{
+                // Explicit experimental fallback; unqualified continuity is
+                // counted instead of silently certified.
+                ++observation_.targetPhaseUnqualified;
+            }
+        }
         generation.valid=true;generation.id=++nextGeneration_;
         previous_=current_;current_=next;blendPosition_=0;
         blendLength_=std::max(1,std::min(32,int(std::floor(period*.25))));
+        if(captureIntervalSamples_)blendLength_=std::min(blendLength_,int(captureIntervalSamples_));
         lastCapture_=clock_;lastRetune_=clock_;cycleValid_=true;
         ++observation_.templateUpdates;observation_.modelUpdates+=2;return true;
     }
@@ -196,7 +429,8 @@ class RealtimeEngine {
         const auto& model=generation.channel[std::size_t(channel)];
         const auto& table=target?model.target:model.source;
         double value=0;
-        if(!reader_.readPeriodic(table.data(),Size,wrapPhase(phase+generation.phaseOffset)*Size,value))
+        const double offset=target&&settings_.stabilizeTargetPhase?generation.targetPhaseOffset:generation.phaseOffset;
+        if(!reader_.readPeriodic(table.data(),std::size_t(generation.tableSize),wrapPhase(phase+offset)*generation.tableSize,value))
             ++observation_.filterFailures;
         return value;
     }
@@ -208,14 +442,47 @@ class RealtimeEngine {
         if(!tuneTarget(current,P,F))++observation_.modelFailures;
         if(previous_!=current_&&blendPosition_<blendLength_&&generations_[std::size_t(previous_)].valid)
             if(!tuneTarget(generations_[std::size_t(previous_)],P,F))++observation_.modelFailures;
+        if(residualPhaseEnabled()){
+            const auto target=CyclePhasePolicy::align(current.targetC1,current.targetC1);
+            observation_.sourcePhaseTargetQualified=target.qualified();
+            if(!target.qualified()){
+                ++observation_.sourcePhaseTargetFailures;breakSourcePhaseHistory();
+            }
+        }
         lastRetune_=clock_;
     }
 
   public:
     int latencySamples()const noexcept{return Delay;}
-    void prepare(float sampleRate){
+    void prepare(float sampleRate,const RealtimeSettings& settings={}){
+        if(!std::isfinite(sampleRate)||!std::isfinite(settings.maxCaptureIntervalMs)
+            ||settings.maxCaptureIntervalMs<0.||settings.maxCaptureIntervalMs>5.
+            ||!std::isfinite(settings.modelGainTimeSeconds)||settings.modelGainTimeSeconds<=0.
+            ||!std::isfinite(settings.minimumPitchWindowPeriods)||settings.minimumPitchWindowPeriods<0.||settings.minimumPitchWindowPeriods>2.
+            ||!std::isfinite(settings.maximumFormantSemitones)||settings.maximumFormantSemitones<12.||settings.maximumFormantSemitones>24.
+            ||(settings.envelopeProfile!=CycleEnvelopeProfile::r4SignificantLines
+                &&settings.envelopeProfile!=CycleEnvelopeProfile::vocal180Hz2F0
+                &&settings.envelopeProfile!=CycleEnvelopeProfile::vocal300Hz3F0)
+            ||(settings.cycleTransformMode!=CycleTransformMode::fixed2048
+                &&settings.cycleTransformMode!=CycleTransformMode::adaptiveSourceOversampled)
+            ||(settings.analysisReference!=VoiceAnalysisReferencePolicy::legacyMid
+                &&settings.analysisReference!=VoiceAnalysisReferencePolicy::stableEnergyChannel))
+            throw std::invalid_argument("Invalid RealtimeEngine setup settings");
+        settings_=settings;
+        if(settings_.cycleTransformMode==CycleTransformMode::adaptiveSourceOversampled
+            &&!adaptiveTransform_.prepare(settings_.cycleTransformMode))
+            throw std::invalid_argument("Invalid RealtimeEngine cycle transform");
         rate_=std::clamp(double(sampleRate),8000.,192000.);
+        sourcePhase_=CycleResidualPhasePolicy({std::uint64_t(std::max(1.,std::floor(rate_*ResidualMaximumGapSeconds))),
+            ResidualMaximumIncrementCycles});
+        // Round down so the configured deadline is never extended by sample
+        // quantization, except for the unavoidable one-sample minimum. This
+        // bounds model refresh cadence, not transformed-audio response time.
+        captureIntervalSamples_=settings_.maxCaptureIntervalMs>0.
+            ?std::uint64_t(std::max(1.,std::floor(rate_*settings_.maxCaptureIntervalMs*.001))):0;
         pitchWindow_=std::max(64,int(std::lround(rate_*512./48000.)));
+        if(settings_.minimumPitchWindowPeriods>0.)
+            pitchWindow_=std::max(pitchWindow_,int(std::ceil(rate_/65.*settings_.minimumPitchWindowPeriods/32.))*32);
         historyCapacity_=std::size_t(std::ceil(2.*rate_/65.))+2*Sinc::rightSupport+32;
         reader_.prepare(1.,dsp_lab::runtime::SincPhaseInterpolation::linear);
         dsp_lab::runtime::RollingYinConfig config;
@@ -223,14 +490,38 @@ class RealtimeEngine {
         config.threshold=.15;config.silenceRms=1.e-5;
         config.estimateCadence=std::size_t(std::max(1,int(std::lround(rate_/1500.))));
         pitchTracker_.prepare(config);
+        if(settings_.adaptivePitchAnalysis){
+            AdaptiveVoiceSettings adaptive;
+            adaptive.sampleRate=rate_;
+            // The adaptive path retains a complete 65..1000-Hz search and
+            // the helper's one-low-note-period window floor. The legacy
+            // minimumPitchWindowPeriods setting remains a legacy-only policy.
+            adaptivePitchTracker_.prepare(adaptive);
+            pitchWindow_=int(adaptivePitchTracker_.result().fullRangeWindowSamples);
+        }
         pitchHighpass_=section(rate_,80.,true);pitchLowpass_=section(rate_,std::min(10000.,rate_*.475),false);
+        for(std::size_t i=0;i<referenceHighpass_.size();++i){
+            referenceHighpass_[i]=section(rate_,80.,true);
+            referenceLowpass_[i]=section(rate_,std::min(10000.,rate_*.475),false);
+        }
+        VoiceAnalysisReferenceSettings reference;
+        reference.policy=settings_.analysisReference;reference.sampleRate=rate_;
+        // The raw-input clamp is8, but the independently filtered samples can
+        // overshoot it. This declared analysis domain neither clips nor scales
+        // the current filtered samples or the energy/silence thresholds.
+        reference.maximumInputMagnitude=64.;
+        if(!analysisReference_.prepare(reference))throw std::invalid_argument("Invalid RealtimeEngine analysis reference");
         controlCoefficient_=coefficient(.00025,rate_);pitchCoefficient_=1.-std::exp(-double(config.estimateCadence)/(.002*rate_));
-        voicingCoefficient_=coefficient(.001,rate_);gainCoefficient_=coefficient(.00015,rate_);dcPole_=std::exp(-2.*double(pi)*10./rate_);
+        voicingCoefficient_=coefficient(.001,rate_);gainCoefficient_=coefficient(settings_.modelGainTimeSeconds,rate_);dcPole_=std::exp(-2.*double(pi)*10./rate_);
         for(auto& channel:channels_)channel.raw.prepare(historyCapacity_);
         reset();
     }
     void reset(const Controls& controls=Controls{})noexcept{
-        pitchTracker_.reset();pitchHighpass_.reset();pitchLowpass_.reset();
+        pitchTracker_.reset();adaptivePitchTracker_.reset();analysisReference_.reset();
+        sourcePhase_.reset();sourcePhaseScaleSum_=0.;sourcePhaseScaleSamples_=0;sourcePhaseCappedInterval_=false;
+        pitchHighpass_.reset();pitchLowpass_.reset();
+        for(auto& filter:referenceHighpass_)filter.reset();
+        for(auto& filter:referenceLowpass_)filter.reset();
         for(auto& channel:channels_){
             channel.raw.reset();
             channel.correlation=channel.reference=channel.dcX=channel.dcY=0;channel.modelGain=1;
@@ -238,11 +529,14 @@ class RealtimeEngine {
         // Fixed storage; reset does not allocate. No FFT or sinc table rebuild.
         for(auto& generation:generations_)generation.valid=false;
         clock_=lastCapture_=lastRetune_=nextGeneration_=0;
+        adaptiveEvidenceSample_=lastAdaptivePitchUpdate_=0;
+        adaptiveEvidenceSource_=VoicePitchSource::none;adaptiveEvidenceAvailable_=false;
         current_=0;previous_=1;blendPosition_=0;blendLength_=1;
         hz_=220;confidence_=inputPhase_=outputPhase_=0;
         pitch_=controls.pitch;formant_=controls.formant+(controls.link?controls.pitch:0.);
         drive_=controls.drive;mix_=controls.mix;gain_=controls.gain;bypass_=controls.bypass?1.:0.;voicedWeight_=0;
-        pitchVoiced_=cycleValid_=false;stems_={};observation_={};observation_.pitchWindow=pitchWindow_;
+        pitchVoiced_=cycleValid_=pitchInitialized_=false;stems_={};observation_={};observation_.pitchWindow=pitchWindow_;
+        observation_.sourcePhaseEnabled=residualPhaseEnabled();
     }
     RealtimeStems stems()const noexcept{return stems_;}
     RealtimeObservation observation()const noexcept{return observation_;}
@@ -250,13 +544,82 @@ class RealtimeEngine {
         const double input[2]={std::isfinite(left)?std::clamp(double(left),-8.,8.):0.,
                                std::isfinite(right)?std::clamp(double(right),-8.,8.):0.};
         ++observation_.samples;
-        const auto estimate=pitchTracker_.push(pitchLowpass_.tick(pitchHighpass_.tick(.5*(input[0]+input[1]))));
+        dsp_lab::runtime::RollingYinResult estimate;
+        if(settings_.adaptivePitchAnalysis){
+            const double analysis=settings_.analysisReference==VoiceAnalysisReferencePolicy::legacyMid
+                ?pitchLowpass_.tick(pitchHighpass_.tick(.5*(input[0]+input[1])))
+                :stableFilteredAnalysis(input[0],input[1]);
+            const auto& adaptive=adaptivePitchTracker_.tick(analysis);
+            const AdaptivePitchEvidence unavailable{};
+            const auto& selected=adaptive.confirmed.available?adaptive.confirmed:
+                (settings_.allowProvisionalPitch&&adaptive.provisional.available?adaptive.provisional:unavailable);
+            // Apply a new pitch only at its own evidence publication clock.
+            // Withheld provisional evidence never becomes voiced eligibility.
+            estimate.updated=selected.available!=adaptiveEvidenceAvailable_
+                ||selected.source!=adaptiveEvidenceSource_||selected.evidenceSample!=adaptiveEvidenceSample_
+                ||(!selected.available&&adaptive.fullRange.updated);
+            estimate.ready=adaptive.fullRange.ready;estimate.voiced=selected.available;
+            estimate.frequencyHz=selected.frequencyHz;estimate.confidence=selected.yinConfidence;
+            adaptiveEvidenceAvailable_=selected.available;adaptiveEvidenceSource_=selected.source;
+            adaptiveEvidenceSample_=selected.evidenceSample;
+            observation_.pitchSource=selected.source;
+            observation_.pitchProvisional=selected.source==VoicePitchSource::crossingProvisional;
+            observation_.pitchIntegerMultipleAmbiguity=selected.integerMultipleAmbiguity;
+            observation_.pitchLowerFundamentalUnexcluded=selected.lowerFundamentalUnexcluded;
+            observation_.pitchEvidenceAgeSamples=selected.evidenceAgeSamples;
+            observation_.pitchEvidenceOldestAgeSamples=selected.supportOldestAgeSamples;
+            observation_.pitchEvidenceNewestAgeSamples=selected.supportNewestAgeSamples;
+            observation_.pitchYinConfidence=adaptive.fullRangeSelection.confidence;
+            observation_.pitchCrossingConsistency=adaptive.provisional.crossingConsistency;
+            observation_.pitchWaveformAgreement=adaptive.provisional.waveformAgreement;
+            observation_.pitchProvisionalAvailable=adaptive.provisional.available;
+            observation_.pitchConfirmedAvailable=adaptive.confirmed.available;
+            observation_.pitchCrossingYinConflict=adaptive.crossingYinConflict;
+        }else{
+            if(settings_.analysisReference==VoiceAnalysisReferencePolicy::legacyMid)
+                estimate=pitchTracker_.push(pitchLowpass_.tick(pitchHighpass_.tick(.5*(input[0]+input[1]))));
+            else estimate=pitchTracker_.push(stableFilteredAnalysis(input[0],input[1]));
+            observation_.pitchSource=estimate.voiced?VoicePitchSource::fullRangeYin:VoicePitchSource::none;
+            observation_.pitchYinConfidence=estimate.confidence;
+            observation_.pitchConfirmedAvailable=estimate.voiced;
+            observation_.pitchLowerFundamentalUnexcluded=estimate.voiced;
+            if(estimate.voiced){
+                observation_.pitchEvidenceAgeSamples=estimate.samplesSeen-estimate.estimateSample;
+                observation_.pitchEvidenceNewestAgeSamples=double(observation_.pitchEvidenceAgeSamples);
+                observation_.pitchEvidenceOldestAgeSamples=double(pitchTracker_.requiredHistorySamples()-1)
+                    +observation_.pitchEvidenceNewestAgeSamples;
+            }else{
+                observation_.pitchEvidenceAgeSamples=0;
+                observation_.pitchEvidenceOldestAgeSamples=observation_.pitchEvidenceNewestAgeSamples=0.;
+            }
+        }
         if(estimate.updated){
             ++observation_.pitchUpdates;confidence_=estimate.confidence;pitchVoiced_=estimate.voiced;
-            if(estimate.voiced&&estimate.frequencyHz>=65.&&estimate.frequencyHz<=1000.){
-                const double oldNote=69.+12.*std::log2(hz_/440.),newNote=69.+12.*std::log2(estimate.frequencyHz/440.);
-                hz_=440.*std::exp2((dsp_lab::runtime::smooth(oldNote,newNote,pitchCoefficient_)-69.)/12.);
+            if(residualPhaseEnabled()&&!estimate.voiced){
+                if(sourcePhase_.hasAnchor())++observation_.sourcePhaseUnvoicedBreaks;
+                breakSourcePhaseHistory();
             }
+            if(settings_.invalidateModelOnUnvoiced&&!estimate.voiced){
+                // Revoke eligibility for reuse, but keep the audible tables:
+                // voicedWeight_ releases their correction over its 1 ms law.
+                // The next voiced estimate must initialize pitch and capture
+                // a fresh cycle before the model can become eligible again.
+                cycleValid_=pitchInitialized_=false;
+            }
+            if(estimate.voiced&&estimate.frequencyHz>=65.&&estimate.frequencyHz<=1000.){
+                if(settings_.initializePitchFromFirstEstimate&&!pitchInitialized_)hz_=estimate.frequencyHz;
+                else{
+                    const double oldNote=69.+12.*std::log2(hz_/440.),newNote=69.+12.*std::log2(estimate.frequencyHz/440.);
+                    // Crossing evidence has a variable publication cadence.
+                    // Preserve the 2-ms pitch law in source-sample time rather
+                    // than treating every crossing as one fixed YIN cadence.
+                    const double pitchCoefficient=settings_.adaptivePitchAnalysis
+                        ?1.-std::exp(-double(clock_-lastAdaptivePitchUpdate_)/(.002*rate_)):pitchCoefficient_;
+                    hz_=440.*std::exp2((dsp_lab::runtime::smooth(oldNote,newNote,pitchCoefficient)-69.)/12.);
+                }
+                pitchInitialized_=true;
+            }
+            if(settings_.adaptivePitchAnalysis)lastAdaptivePitchUpdate_=clock_;
         }
         pitch_=dsp_lab::runtime::smooth(pitch_,double(controls.pitch),controlCoefficient_);
         formant_=dsp_lab::runtime::smooth(formant_,double(controls.formant+(controls.link?controls.pitch:0.f)),controlCoefficient_);
@@ -266,13 +629,30 @@ class RealtimeEngine {
         bypass_=dsp_lab::runtime::smooth(bypass_,controls.bypass?1.:0.,controlCoefficient_);
         double shift=pitch_;
         if(controls.mode&&pitchVoiced_){const double note=69.+12.*std::log2(hz_/440.);shift+=(controls.mode==1?std::round(note):60.)-note;}
-        const double P=std::exp2(std::clamp(shift,-36.,36.)/12.),F=std::exp2(std::clamp(formant_,-12.,12.)/12.);
+        const double P=std::exp2(std::clamp(shift,-36.,36.)/12.),F=std::exp2(std::clamp(formant_,-settings_.maximumFormantSemitones,settings_.maximumFormantSemitones)/12.);
         const bool identityPitch=std::abs(shift)<1.e-5,identityFormant=std::abs(formant_)<1.e-5;
+        if(residualPhaseEnabled()){
+            // Phases below advance BEFORE capture at clock n. An interval
+            // c0->c1 contains scales from ticks c0+1..c1, including this tick.
+            // Absolute Quantize/Robot deliberately transmit ZERO source phase
+            // residual. Time-mean S approximates integral(S*d beta); it cannot
+            // recover unknown within-interval S/beta-dot correlation.
+            sourcePhaseScaleSum_+=controls.mode?0.:P;++sourcePhaseScaleSamples_;
+            observation_.sourcePhaseClockUncapped=P*hz_/rate_<=.45;
+            if(!observation_.sourcePhaseClockUncapped){
+                ++observation_.sourcePhaseCappedSamples;sourcePhaseCappedInterval_=true;
+                breakSourcePhaseHistory();
+            }
+        }
         for(int channel=0;channel<2;++channel)channels_[std::size_t(channel)].raw.write(input[channel]);
         inputPhase_+=hz_/rate_;outputPhase_+=std::min(.45,P*hz_/rate_);
         const bool crossing=inputPhase_>=1.;inputPhase_=wrapPhase(inputPhase_);outputPhase_=wrapPhase(outputPhase_);
-        if(pitchVoiced_&&(!cycleValid_||crossing))captureCycle(P,F);
-        if(cycleValid_&&clock_-lastCapture_>std::uint64_t(rate_*.1))cycleValid_=false;
+        const bool captureDeadline=captureIntervalSamples_&&clock_-lastCapture_>=captureIntervalSamples_;
+        const bool canReplace=!captureIntervalSamples_||blendPosition_>=blendLength_;
+        if(pitchVoiced_&&(!cycleValid_||((crossing||captureDeadline)&&canReplace)))captureCycle(P,F);
+        if(cycleValid_&&clock_-lastCapture_>std::uint64_t(rate_*.1)){
+            cycleValid_=false;if(residualPhaseEnabled())breakSourcePhaseHistory();
+        }
         retuneChangedTables(P,F);
         const bool modelled=pitchVoiced_&&cycleValid_;
         voicedWeight_=dsp_lab::runtime::smooth(voicedWeight_,modelled?1.:0.,voicingCoefficient_);
@@ -301,7 +681,7 @@ class RealtimeEngine {
             const double periodicOut=float(periodic),innovationOut=float(innovation),dry=float(input[channel]);
             const double wet=periodicOut+innovationOut,driven=dsp_lab::runtime::rationalDrive(wet,drive_,.12,24.,2.);
             const double dc=dsp_lab::runtime::dcBlock(driven,state.dcX,state.dcY,dcPole_),wetDrive=wet+(dc-wet)*drive_;
-            const double effect=(dry+(wetDrive-dry)*mix_)*gain_,output=effect+(dry-effect)*bypass_;
+            const double effect=(dry+(wetDrive-dry)*mix_)*gain_,output=bypass_==1.?dry:effect+(dry-effect)*bypass_;
             if(channel==0){stems_.periodicL=float(periodicOut);stems_.innovationL=float(innovationOut);stems_.wetL=float(wet);stems_.dryL=float(dry);stems_.outputL=float(output);
                 observation_.periodicExcitationL=periodic;observation_.innovationExcitationL=innovation;observation_.modelGainL=state.modelGain;}
             else{stems_.periodicR=float(periodicOut);stems_.innovationR=float(innovationOut);stems_.wetR=float(wet);stems_.dryR=float(dry);stems_.outputR=float(output);
@@ -314,10 +694,11 @@ class RealtimeEngine {
         observation_.templateAgeSamples=cycleValid_?double(clock_)-current.start:0.;
         observation_.maximumTemplateAgeSamples=std::max(observation_.maximumTemplateAgeSamples,observation_.templateAgeSamples);
         observation_.tableGeneration=current.valid?current.id:0;observation_.tableBlendWeight=weight;
+        observation_.phaseTableSize=current.valid?current.tableSize:Size;
         if(current.valid){
             const bool blending=previous.valid&&previous_!=current_&&weight<1.;
             const double oldestStart=blending?std::min(current.start,previous.start):current.start;
-            const double newestEnd=current.start+current.period*(Size-1.)/Size;
+            const double newestEnd=current.start+current.period*(current.tableSize-1.)/current.tableSize;
             // Integer raw-support ages, rather than only nominal sinc centers.
             // DelayLine ages include the written-current convention's extra1.
             observation_.sourceSupportOldestAgeSamples=std::floor(double(clock_)-oldestStart+1.)+Sinc::rightSupport-1.;

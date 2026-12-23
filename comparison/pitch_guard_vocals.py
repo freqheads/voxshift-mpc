@@ -35,16 +35,22 @@ DEFAULTS = dict(Output=0, Pitch=0, Formant=0, Link=0, Mode=0,
                 Drive=0, Mix=100, Bypass=0)
 
 
-def identity(allow_development=False):
+def identity(allow_development=False, *, expected_pin=PIN):
+    """Require an immutable installed revision; preserve the historical pin.
+
+    A newer consumer must request its own full commit explicitly. The optional
+    development escape applies only to editable installs, never another frozen
+    published revision.
+    """
     result = toolchain()
-    if result.get('source_commit') != PIN:
+    if result.get('source_commit') != expected_pin or result.get('editable_install'):
         if not (allow_development and result.get('editable_install')):
             raise ValueError('Use this checkout\'s published DSP Lab pin')
         result['development_only'] = True
     return result
 
 
-def build(args):
+def build(args, *, expected_pin=PIN):
     """Freeze local source into a fresh SDK project and build one profile.
 
     Allocation/setup happens here, outside any CPU measurement. The original
@@ -52,7 +58,7 @@ def build(args):
     An explicit define selects guard0/1/2 and optional voice-band0/1. All shared
     headers come from the installed immutable DSP Lab package.
     """
-    runtime = identity(getattr(args, 'allow_development_runtime', False))
+    runtime = identity(getattr(args, 'allow_development_runtime', False), expected_pin=expected_pin)
     from dsp_lab.cpp import get_include
     shared_headers = {str(p.relative_to(get_include())): sha256(p)
                       for p in sorted(get_include().rglob('*.hpp'))}
