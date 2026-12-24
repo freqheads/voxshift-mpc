@@ -11,6 +11,38 @@ folder is not necessarily the source repository. Use the maintained
 [installation guide](docs/INSTALL.md); built plugins need no Python or DSP Lab
 on the audio device.
 
+## Clean up completed runs
+
+Disk cleanup is part of completing every test, measurement and experiment.
+Remove owned temporary artifacts as soon as the corresponding case or batch
+finishes, including failed or interrupted attempts after saving their useful
+failure evidence. Do not leave cleanup for another conversation or keep scratch
+indefinitely for possible future reuse.
+
+Before deleting scratch, save concise durable findings, including failures,
+small scalar metrics/raw timing pairs needed to support claims, commands,
+settings, seeds and source/input/artifact hashes. Preserve unique source changes
+as maintained code or reproducible patches; reusable changes belong in DSP Lab.
+Consolidate redundant logs and worker dumps instead of keeping entire scratch
+trees. Reports must distinguish retained evidence from deleted temporary paths.
+
+Use DSP Lab-owned workspaces and existing cleanup mechanisms; clean one case at
+a time and use context managers or finally blocks so failures also release
+files. Remove generated renders/audio, reference captures, sample arrays,
+intermediates, disposable test hosts/binaries, object files, build/compiler
+caches and experiment copies/worktrees once no active job needs them and unique
+changes are saved. Recreate disposable artifacts from the retained recipe when
+needed again. Do not add plugin-local generic cleanup infrastructure.
+
+Delete only verified, owned scratch. Preserve Git stores, maintained source and
+fixtures, user-provided originals, licensed/private source resources, active
+work and explicitly retained release/rollback packages. Keep generated bulk data
+only when the user requests retention or an established regression fixture
+requires it; identify that reason and path. Never sweep shared temporary roots,
+other agents' work, installed plugins or device files outside the existing
+authorized scope. Verify cleanup actually completed and report any leftovers
+and their reason instead of silently treating them as removed.
+
 ## Choose the relevant guide
 
 - For controls, presets, Link and monitoring limits, read
@@ -90,7 +122,8 @@ Private vocal inputs and renders in the current campaign stay on this Mac.
 Copy SD-card source recordings locally before reading them. Respect development
 and reserved-validation partitions; never transfer private audio to the MPC,
 network or Git. Use generated synthetic inputs for device checks. Keep scalar,
-privacy-filtered evidence in the repository and full audio locally.
+privacy-filtered evidence in the repository; generated full audio is local
+temporary scratch and is cleaned up after its run.
 
 ## Preserve product contracts
 
