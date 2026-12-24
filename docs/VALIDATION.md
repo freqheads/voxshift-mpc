@@ -57,6 +57,14 @@ delay is not zero total monitoring delay.
 
 ## Experimental rolling builds
 
+The current source adds an inclusive **110 Hz confirmed-fundamental eligibility
+gate** to explicit rolling builds. Startup, lower notes and uncertain estimates
+use full-band current-sample audio with smooth release of the previous
+correction and the existing downstream controls. This adds no output queue.
+The [routing API and source-bound checks](ROLLING_110HZ_ROUTING.md) record the
+boundary-estimation limitation and new Mac SDK results. Earlier results below
+remain tied to their original sources; they do not validate this new routing.
+
 Studio remains the default. Explicit `rolling` builds use one phase-safe pitch
 analysis feed for stereo recordings of the same voice; the audible channels
 remain stereo. `rolling-independent` adds guided local tracking for different

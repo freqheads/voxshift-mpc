@@ -92,6 +92,15 @@ innovation remain VoxShift policy. It does not use the shared LPC helpers added
 during the earlier source/filter study. The immutable package provides both
 those helpers and the sinc reader without requiring copied headers.
 
+Canonical rolling now requires confirmed selected fundamental evidence of at
+least 110 Hz before rendering; the tracker retains its 65–1,000 Hz search. The
+fallback uses current full-band samples and the existing downstream controls.
+Its correction release reuses shared `smooth<double, SmoothingForm::delta,
+Settle::absoluteTolerance>` with the existing per-sample 1 ms coefficient and
+`1e-9` tolerance, reaching an exact dry endpoint before table reads stop.
+The threshold/topology stay local; shared headers and the immutable pin are
+unchanged. See [routing and qualification](ROLLING_110HZ_ROUTING.md).
+
 Both selected rolling compositions physically omit output rings and report zero queued samples. This
 does not remove source/model age or prove universal sub-2 ms transformed output.
 Natural-vocal quality and unvoiced Formant processing are not qualified. Keep

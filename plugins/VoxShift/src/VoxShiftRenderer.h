@@ -72,6 +72,9 @@ inline vox::RealtimeSettings rollingSettings() noexcept {
     settings.envelopeProfile = vox::CycleEnvelopeProfile::sourceLineNaturalCubic;
     settings.cycleTransformMode = vox::CycleTransformMode::adaptiveSourceOversampled;
     settings.preferStableYinOnCrossingConflict = true;
+    // Analysis keeps 65..1000 Hz support. Rendering below this threshold, or
+    // before confirmation, releases to current-sample full-band audio.
+    settings.minimumRenderPitchHz = 110.;
     return settings;
 }
 inline void prepareSelectedEngine(SelectedEngine& engine, float sampleRate) {

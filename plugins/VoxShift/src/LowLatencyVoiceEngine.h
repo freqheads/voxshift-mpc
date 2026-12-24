@@ -60,6 +60,13 @@ struct RealtimeSettings {
     bool allowProvisionalPitch=false; // Explicit permission; not octave certainty.
     bool preferStableYinOnCrossingConflict=false; // Keep contrary evidence visible.
     VoiceAnalysisReferencePolicy analysisReference=VoiceAnalysisReferencePolicy::legacyMid;
+    // Zero retains the historical research renderer. Positive values gate
+    // rendering on confirmed full-range evidence, without narrowing analysis.
+    double minimumRenderPitchHz=0.;
+};
+struct RealtimeRenderRoute {
+    double minimumPitchHz=0.,evidenceHz=0.,wetWeight=0.;
+    bool confirmed=false,eligible=false,active=false;
 };
 struct RealtimeStems {
     // Current output time, with no output ring. Wet stems precede Drive, Mix,
@@ -282,6 +289,8 @@ class RealtimeEngine {
     bool adaptiveEvidenceAvailable_=false;
     int pitchWindow_=512,current_=0,previous_=1,blendPosition_=0,blendLength_=1;
     bool pitchVoiced_=false,cycleValid_=false,pitchInitialized_=false;
+    double renderEvidenceHz_=0.;
+    bool renderConfirmed_=false,renderEligible_=true;
     RealtimePitchGuidance lastGuidance_{};
     std::uint64_t guidanceAccepted_=0,guidanceRejected_=0,guidanceLocalDecisions_=0;
     std::uint64_t guidanceCloseDisagreementSamples_=0;
@@ -294,6 +303,10 @@ class RealtimeEngine {
     RealtimeCaptureAttempt canonicalCaptureAttempt(bool crossing)noexcept{
         RealtimeCaptureAttempt result;
         result.intervalSamples=captureIntervalSamples_;
+        if(!renderEligible_){
+            canonicalValid_=false;result.serial=canonicalSerial_;
+            result.blendSamples=unsigned(canonicalBlendLength_);return result;
+        }
         // Mirror eligibility and blend cadence only. No raw writes, FFT, model
         // construction, target retune, or render is performed by this clock.
         if(settings_.invalidateModelOnUnvoiced&&!pitchVoiced_)canonicalValid_=false;
@@ -872,7 +885,10 @@ class RealtimeEngine {
             ||(settings.cycleTransformMode!=CycleTransformMode::fixed2048
                 &&settings.cycleTransformMode!=CycleTransformMode::adaptiveSourceOversampled)
             ||(settings.analysisReference!=VoiceAnalysisReferencePolicy::legacyMid
-                &&settings.analysisReference!=VoiceAnalysisReferencePolicy::stableEnergyChannel))
+                &&settings.analysisReference!=VoiceAnalysisReferencePolicy::stableEnergyChannel)
+            ||!std::isfinite(settings.minimumRenderPitchHz)||settings.minimumRenderPitchHz<0.
+            ||settings.minimumRenderPitchHz>1000.
+            ||(settings.minimumRenderPitchHz>0.&&(!settings.adaptivePitchAnalysis||settings.minimumRenderPitchHz<65.)))
             throw std::invalid_argument("Invalid RealtimeEngine setup settings");
         settings_=settings;
         if(settings_.cycleTransformMode==CycleTransformMode::adaptiveSourceOversampled
@@ -971,6 +987,7 @@ class RealtimeEngine {
         adaptiveEvidenceSource_=VoicePitchSource::none;adaptiveEvidenceAvailable_=false;
         current_=0;previous_=1;blendPosition_=0;blendLength_=1;
         hz_=220;confidence_=inputPhase_=outputPhase_=0;
+        renderEvidenceHz_=0.;renderConfirmed_=false;renderEligible_=settings_.minimumRenderPitchHz==0.;
         pitch_=controls.pitch;formant_=controls.formant+(controls.link?controls.pitch:0.);
         drive_=controls.drive;mix_=controls.mix;gain_=controls.gain;bypass_=controls.bypass?1.:0.;voicedWeight_=0;
         pitchVoiced_=cycleValid_=pitchInitialized_=false;stems_={};observation_={};observation_.pitchWindow=pitchWindow_;
@@ -986,6 +1003,12 @@ class RealtimeEngine {
     RealtimeObservation observation()const noexcept{return observation_;}
     // Detached setup-policy snapshot; query only at a suspended boundary.
     RealtimeSettings settings()const noexcept{return settings_;}
+    // Detached source API; query at a suspended boundary, like observation().
+    // active includes the short release of an old table correction into dry.
+    RealtimeRenderRoute renderRoute()const noexcept{
+        return {settings_.minimumRenderPitchHz,renderEvidenceHz_,voicedWeight_,
+            renderConfirmed_,renderEligible_,voicedWeight_>0.};
+    }
     RealtimePitchGuidance pitchGuidance()const noexcept{return lastGuidance_;}
     AdaptiveVoiceResult lastLocalPitchEvidence()const noexcept{return adaptivePitchTracker_.result();}
     std::uint64_t guidanceAccepted()const noexcept{return guidanceAccepted_;}
@@ -1144,6 +1167,17 @@ class RealtimeEngine {
             if(settings_.adaptivePitchAnalysis)lastAdaptivePitchUpdate_=clock_;
         }
         if(useExternal){hz_=external->sourceHz;pitchVoiced_=external->observation.voiced;}
+        const bool gated=settings_.minimumRenderPitchHz>0.;
+        renderEvidenceHz_=estimate.frequencyHz;
+        renderConfirmed_=estimate.ready&&estimate.voiced&&observation_.pitchConfirmedAvailable
+            &&!observation_.pitchProvisional;
+        renderEligible_=!gated||(renderConfirmed_&&std::isfinite(renderEvidenceHz_)
+            &&renderEvidenceHz_>=settings_.minimumRenderPitchHz&&renderEvidenceHz_<=1000.);
+        if(!renderEligible_){
+            // Keep the last audible tables for the bounded release, but forbid
+            // fresh capture/retune. Re-entry initializes a new carrier/model.
+            cycleValid_=pitchInitialized_=canonicalValid_=false;
+        }
         pitch_=dsp_lab::runtime::smooth(pitch_,double(controls.pitch),controlCoefficient_);
         formant_=dsp_lab::runtime::smooth(formant_,double(controls.formant+(controls.link?controls.pitch:0.f)),controlCoefficient_);
         drive_=dsp_lab::runtime::smooth(drive_,double(controls.drive),controlCoefficient_);
@@ -1199,40 +1233,46 @@ class RealtimeEngine {
             // the inactive generation. It never invents a catch-up event or
             // shifts the canonical clock. At most one interval event is missed
             // with the qualified interval>=blend policy; the next joins both.
-            if(external->capture.due){
+            if(renderEligible_&&external->capture.due){
                 ++captureSchedule_.attempts;captureSchedule_.lastSerial=external->capture.serial;
                 if(blendPosition_<blendLength_)++captureSchedule_.missedBusy;
                 else if(captureCycle(P,F))++captureSchedule_.commits;
                 else ++captureSchedule_.failures;
             }
-        }else if(pitchVoiced_&&(!cycleValid_||((crossing||captureDeadline)&&canReplace)))captureCycle(P,F);
+        }else if(renderEligible_&&pitchVoiced_&&(!cycleValid_||((crossing||captureDeadline)&&canReplace)))captureCycle(P,F);
         if(cycleValid_&&clock_-lastCapture_>std::uint64_t(rate_*.1)){
             cycleValid_=false;if(residualPhaseEnabled())breakSourcePhaseHistory();
         }
-        retuneChangedTables(P,F);
-        const bool modelled=pitchVoiced_&&cycleValid_;
-        voicedWeight_=dsp_lab::runtime::smooth(voicedWeight_,modelled?1.:0.,voicingCoefficient_);
+        if(renderEligible_)retuneChangedTables(P,F);
+        const bool modelled=renderEligible_&&pitchVoiced_&&cycleValid_;
+        if(gated)voicedWeight_=dsp_lab::runtime::smooth<double,
+            dsp_lab::runtime::SmoothingForm::delta,dsp_lab::runtime::Settle::absoluteTolerance>(
+                voicedWeight_,modelled?1.:0.,voicingCoefficient_,1.e-9);
+        else voicedWeight_=dsp_lab::runtime::smooth(voicedWeight_,modelled?1.:0.,voicingCoefficient_);
+        const bool readTables=!gated||voicedWeight_>0.;
         if(modelled)++observation_.voicedSamples;else ++observation_.unmodelledSamples;
         const auto& current=generations_[std::size_t(current_)];const auto& previous=generations_[std::size_t(previous_)];
         const double weight=blendWeight();
 #if VOXSHIFT_RESEARCH_CERTIFIED_PERIODIC && VOXSHIFT_RUNTIME_PROFILE != 0
-        const auto newSources=stereoTableSample(current,inputPhase_,false);
-        const auto oldSources=stereoTableSample(previous,inputPhase_,false);
-        const auto newTargets=stereoTableSample(current,outputPhase_,true);
-        const auto oldTargets=stereoTableSample(previous,outputPhase_,true);
+        const auto newSources=readTables?stereoTableSample(current,inputPhase_,false):std::array<double,2>{};
+        const auto oldSources=readTables?stereoTableSample(previous,inputPhase_,false):std::array<double,2>{};
+        const auto newTargets=readTables?stereoTableSample(current,outputPhase_,true):std::array<double,2>{};
+        const auto oldTargets=readTables?stereoTableSample(previous,outputPhase_,true):std::array<double,2>{};
 #endif
         for(int channel=0;channel<2;++channel){
             auto& state=channels_[std::size_t(channel)];
 #if VOXSHIFT_RESEARCH_CERTIFIED_PERIODIC && VOXSHIFT_RUNTIME_PROFILE != 0
             const double newSource=newSources[std::size_t(channel)],oldSource=oldSources[std::size_t(channel)];
 #else
-            const double newSource=tableSample(current,channel,inputPhase_,false),oldSource=tableSample(previous,channel,inputPhase_,false);
+            const double newSource=readTables?tableSample(current,channel,inputPhase_,false):0.,
+                oldSource=readTables?tableSample(previous,channel,inputPhase_,false):0.;
 #endif
             const double inModel=oldSource+(newSource-oldSource)*weight;
 #if VOXSHIFT_RESEARCH_CERTIFIED_PERIODIC && VOXSHIFT_RUNTIME_PROFILE != 0
             const double newTarget=newTargets[std::size_t(channel)],oldTarget=oldTargets[std::size_t(channel)];
 #else
-            const double newTarget=tableSample(current,channel,outputPhase_,true),oldTarget=tableSample(previous,channel,outputPhase_,true);
+            const double newTarget=readTables?tableSample(current,channel,outputPhase_,true):0.,
+                oldTarget=readTables?tableSample(previous,channel,outputPhase_,true):0.;
 #endif
             const double outModel=oldTarget+(newTarget-oldTarget)*weight;
             // Raw audio/reference, NOT whitened LPC residual. One scalar fast

@@ -74,6 +74,21 @@ render as a VST3 result.
 
 ## Experimental streaming renderer
 
+For the current 110 Hz eligibility policy, `tests/rolling110_gate.py` compiles
+the actual engine with the installed DSP Lab pin and compares complete streams
+under 1/128 tick grouping. It accepts a fresh `--output` directory, optional
+`--runtime-profile {strict,paired-session}` (default `paired-session`),
+`--fp-contract {compiler-default,off,fast}` and `--sanitize`. Reports retain
+literal estimated-threshold, guided-lane, fallback, lifecycle and allocation
+checks. Grouping ticks is not native callback timing.
+`tests/rolling110_native.py` instead requires `--plugin`, `--probe` and a fresh
+`--output`; its explicit `--control-contract {fused,separate}` controls the
+source-derived SDK Output oracle. It uses DSP Lab float32 transport, YIN,
+scratch cleanup and provenance; the SDK probe uses shared benchmark clocks
+around every actual `processReplacing`. See [build commands, result scope and
+API](../ROLLING_110HZ_ROUTING.md). These checks do not install or launch an audio
+application, and they use no private recordings.
+
 The [selection API](renderers.md) covers canonical Studio/common/guided builds.
 The opt-in [renderer guide](../REALTIME_RENDERER.md) covers generated native/VST3 builds,
 source API, static/timing probes and lifecycle qualification. Normal builds
