@@ -1,8 +1,14 @@
 cmake_minimum_required(VERSION 3.22)
 project(VoxShiftDesktop VERSION 0.2.0 LANGUAGES C CXX)
 
+option(VOXSHIFT_STUDIO_RENDERER "Build the historical Studio renderer; OFF selects experimental rolling" ON)
+option(VOXSHIFT_GUIDED_STEREO_RENDERER "Use independent guided stereo instead of the common rolling tracker" OFF)
+if(VOXSHIFT_STUDIO_RENDERER AND VOXSHIFT_GUIDED_STEREO_RENDERER)
+    message(FATAL_ERROR "Guided stereo requires VOXSHIFT_STUDIO_RENDERER=OFF")
+endif()
+
 set(VOXSHIFT_PROCESSOR_SOURCE "" CACHE FILEPATH
-    "Optional experimental VoxShift processor .cpp; empty selects the canonical Studio processor")
+    "Optional experimental VoxShift processor .cpp; empty selects the canonical processor")
 if(NOT "${VOXSHIFT_PROCESSOR_SOURCE}" STREQUAL "")
     get_filename_component(_voxshift_processor_source "${VOXSHIFT_PROCESSOR_SOURCE}" ABSOLUTE
         BASE_DIR "${CMAKE_CURRENT_SOURCE_DIR}")
@@ -12,8 +18,17 @@ if(NOT "${VOXSHIFT_PROCESSOR_SOURCE}" STREQUAL "")
     set(_voxshift_default_processor 0)
     message(STATUS "VoxShift experimental processor: ${_voxshift_processor_source}")
 else()
-    set(_voxshift_default_processor 1)
-    message(STATUS "VoxShift canonical Studio processor")
+    if(VOXSHIFT_STUDIO_RENDERER)
+        set(_voxshift_default_processor 1)
+        message(STATUS "VoxShift explicit Studio processor")
+    else()
+        set(_voxshift_default_processor 0)
+        if(VOXSHIFT_GUIDED_STEREO_RENDERER)
+            message(STATUS "VoxShift independent guided rolling processor (zero output queue)")
+        else()
+            message(STATUS "VoxShift common-tracker rolling processor (zero output queue)")
+        endif()
+    endif()
 endif()
 
 set(JUCE_DIR "" CACHE PATH "JUCE 8.0.12 source checkout")
@@ -50,6 +65,7 @@ target_sources(VoxShift PRIVATE PluginProcessor.cpp)
 set(_voxshift_notices "${CMAKE_CURRENT_BINARY_DIR}/Content")
 file(MAKE_DIRECTORY "${_voxshift_notices}")
 configure_file("${CMAKE_CURRENT_SOURCE_DIR}/../LICENSE" "${_voxshift_notices}/VoxShift-MPC-SDK-LICENSE.txt" COPYONLY)
+configure_file("${CMAKE_CURRENT_SOURCE_DIR}/../plugins/VoxShift/LICENSE" "${_voxshift_notices}/VoxShift-LICENSE.txt" COPYONLY)
 configure_file("${CMAKE_CURRENT_SOURCE_DIR}/licenses/DSP-Lab-LICENSE.txt" "${_voxshift_notices}/DSP-Lab-LICENSE.txt" COPYONLY)
 configure_file("${JUCE_DIR}/LICENSE.md" "${_voxshift_notices}/JUCE-LICENSE.md" COPYONLY)
 configure_file("${CMAKE_CURRENT_SOURCE_DIR}/THIRD_PARTY_NOTICES.md" "${_voxshift_notices}/THIRD_PARTY_NOTICES.md" COPYONLY)
@@ -63,7 +79,9 @@ if(CMAKE_CXX_COMPILER_ID MATCHES "Clang|GNU")
 endif()
 target_compile_definitions(VoxShift PUBLIC
     JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0 JUCE_VST3_CAN_REPLACE_VST2=0)
-target_compile_definitions(VoxShift PRIVATE VOXSHIFT_DEFAULT_PROCESSOR=${_voxshift_default_processor})
+target_compile_definitions(VoxShift PRIVATE VOXSHIFT_DEFAULT_PROCESSOR=${_voxshift_default_processor}
+    VOXSHIFT_STUDIO_RENDERER=$<BOOL:${VOXSHIFT_STUDIO_RENDERER}>
+    VOXSHIFT_GUIDED_STEREO_RENDERER=$<BOOL:${VOXSHIFT_GUIDED_STEREO_RENDERER}>)
 if(NOT "${VOXSHIFT_PROCESSOR_SOURCE}" STREQUAL "")
     target_compile_definitions(VoxShift PRIVATE VOXSHIFT_PROCESSOR_SOURCE="${_voxshift_processor_source}")
 endif()
@@ -87,7 +105,9 @@ if(BUILD_TESTING)
     endif()
     target_compile_definitions(VoxShiftAdapterTests PRIVATE
         JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0 JUCE_VST3_CAN_REPLACE_VST2=0 JUCE_GLOBAL_MODULE_SETTINGS_INCLUDED=1
-        VOXSHIFT_DEFAULT_PROCESSOR=${_voxshift_default_processor})
+        VOXSHIFT_DEFAULT_PROCESSOR=${_voxshift_default_processor}
+        VOXSHIFT_STUDIO_RENDERER=$<BOOL:${VOXSHIFT_STUDIO_RENDERER}>
+        VOXSHIFT_GUIDED_STEREO_RENDERER=$<BOOL:${VOXSHIFT_GUIDED_STEREO_RENDERER}>)
     if(NOT "${VOXSHIFT_PROCESSOR_SOURCE}" STREQUAL "")
         target_compile_definitions(VoxShiftAdapterTests PRIVATE VOXSHIFT_PROCESSOR_SOURCE="${_voxshift_processor_source}")
     endif()

@@ -200,7 +200,7 @@ def prepare(output, latency_samples=0):
     return freeze
 
 
-def build(folder, development):
+def build(folder, development, *, extra_flags=()):
     include = get_include()
     package = toolchain()
     if package.get('editable_install') and not development:
@@ -215,7 +215,7 @@ def build(folder, development):
         flags += ['-isystem', str(sdk / 'usr/include/c++/v1')]
     compiler = os.environ.get('CXX', 'c++')
     binary = folder / 'realtime_voice_probe'
-    command = [compiler, *flags, '-I' + str(ENGINE), '-I' + str(include), str(PROBE), '-o', str(binary)]
+    command = [compiler, *flags, *extra_flags, '-I' + str(ENGINE), '-I' + str(include), str(PROBE), '-o', str(binary)]
     result = subprocess.run(command, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
     (folder / 'compile.log').write_text(result.stdout)
     result.check_returncode()

@@ -1,0 +1,1618 @@
+{
+  "schema": "voxshift-innovation-u1-report-v1",
+  "scope": "Standalone compiled InnovationFormantPolicy only, opt-in; no live engine, CPU, listening, device, MPC or production-default claim",
+  "dsp_lab": {
+    "package": "freqheads-dsp-lab",
+    "version": "1.2.0.dev8",
+    "source_commit": "e6f2cd33f65ef3605825783325dd7b4bb6aed670"
+  },
+  "policy": {
+    "schema": "voxshift-innovation-u1-policy-v1",
+    "scope": "Standalone compiled InnovationFormantPolicy only, opt-in; no live engine, CPU, listening, device, MPC or production-default claim",
+    "pin": "e6f2cd33f65ef3605825783325dd7b4bb6aed670",
+    "sample_rate": 48000,
+    "model": {
+      "window_samples": 128,
+      "window": "symmetric Hann",
+      "order": 16,
+      "hop_samples": 32,
+      "relative_diagonal_load": 0.001,
+      "reflection_limit": 0.98,
+      "minimum_windowed_energy": 1e-12,
+      "analysis_only_band": [
+        80,
+        10000
+      ]
+    },
+    "transition": {
+      "replay_samples": 512,
+      "replay": "bounded actual past, zero initialized; residual IIR tail error is not guaranteed absent",
+      "crossfade_samples": 32,
+      "publication": "whole accepted model after successful replay",
+      "ratio": "held per bank; latest valid request sampled on model hop"
+    },
+    "audible_input": "full-band raw innovation; no normalization, limiter, output bandpass or audio queue",
+    "ratio_map": "lambda=(1-F)/(1+F); exact warped center atan law, not uniform high-frequency scaling",
+    "ratios": [
+      0.5,
+      1,
+      2
+    ],
+    "fixtures": {
+      "seed": 15015,
+      "source_pole_centers_hz": [
+        800,
+        1600,
+        3200
+      ],
+      "source_bandwidths_hz": [
+        180,
+        220,
+        320
+      ],
+      "source_gain": 2e-05,
+      "noise_white_std": 0.2,
+      "voice_f0_hz": 110,
+      "voice_excitation": "sum h=1..64 of 0.02*sin(2*pi*h*110*t)/h",
+      "samples": 96000,
+      "tail_samples": 48000,
+      "spectral_region": [
+        24000,
+        96000
+      ],
+      "spectral_estimator": "Welch nperseg16384 then 50Hz sigma Gaussian smoothing of dB power; no gain/alignment fit; independent expected source freqz peaks with same smoothing",
+      "peak_selection": "maximum prominence local peak within +/-5 semitones of target, >=1dB prominence; missing peak fails",
+      "preflight_level_change": "Initial frozen draft source_gain0.002 produced peak17.6194 before any candidate render; final0.00002 sets fixed diagnostic level. Initial manifest retained. No candidate output normalization."
+    },
+    "gates": {
+      "literal_formant_center_max_semitones": 1,
+      "warp_law_center_max_semitones": 1,
+      "fixed_held_oracle_max_abs_error": 1e-06,
+      "neutral": "exact float bytes including startup/tail",
+      "no_allocation": "C++ new/delete hooks plus positive control; does not intercept C allocator/library internals",
+      "safety": "reject filter candidate abs>64; raw fallback counted as failed transform sample"
+    },
+    "not_gated": [
+      "bandwidth and fixed-gain error are descriptive",
+      "unknown-material acquisition/settling latency",
+      "all-rates voice quality",
+      "out-of-analysis-band spectral invariance"
+    ]
+  },
+  "sources": {
+    "/private/tmp/voxshift-rolling-renderer-100/plugins/VoxShift/src/InnovationFormantPolicy.h": "c5c0183c1f72a521b5ffeaa3974b747aa04b0b7928613933dfad2c31f5c0e086",
+    "/private/tmp/voxshift-rolling100-015/innovation_probe.cpp": "b9fbf46b7b7d27dbdb1ea59fdd5fc98b2d7b6d31bec1682c022604ceccaa3208",
+    "/private/tmp/voxshift-rolling100-015/run_innovation_checks.py": "e7a507e195e23b15cf02347cdd610eca447301f49bae0ff36be3b1ce019f8644",
+    "/private/tmp/voxshift-rolling100-015/policy.json": "d0e046db491ae647d8a81c322b65e99f7dd347d03e4b3bc287cb6c1dbff8a9fb"
+  },
+  "builds": [
+    {
+      "arithmetic": "production-default",
+      "command": [
+        "c++",
+        "-std=c++17",
+        "-O2",
+        "-fvisibility=hidden",
+        "-fvisibility-inlines-hidden",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-isystem",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+        "-I/private/tmp/voxshift-rolling-renderer-100/plugins/VoxShift/src",
+        "-I/private/tmp/voxshift-realtime-r3-pin-env/lib/python3.13/site-packages/dsp_lab/include",
+        "/private/tmp/voxshift-rolling100-015/innovation_probe.cpp",
+        "-o",
+        "/private/tmp/voxshift-rolling100-015/qualification-final/innovation-production-default"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "binary_sha256": "7b4c6a1706bbb3231a6f08bbb124738ff9dc481f4e4893106b50061f7349bb7c"
+    },
+    {
+      "arithmetic": "contract-off",
+      "command": [
+        "c++",
+        "-std=c++17",
+        "-O2",
+        "-fvisibility=hidden",
+        "-fvisibility-inlines-hidden",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-ffp-contract=off",
+        "-isystem",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+        "-I/private/tmp/voxshift-rolling-renderer-100/plugins/VoxShift/src",
+        "-I/private/tmp/voxshift-realtime-r3-pin-env/lib/python3.13/site-packages/dsp_lab/include",
+        "/private/tmp/voxshift-rolling100-015/innovation_probe.cpp",
+        "-o",
+        "/private/tmp/voxshift-rolling100-015/qualification-final/innovation-contract-off"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "binary_sha256": "2791def691ceee84e29b4d85d2a2afb8aafbb3868945ce774032dc49d8358054"
+    }
+  ],
+  "lifecycle": [
+    {
+      "arithmetic": "production-default",
+      "returncode": 0,
+      "stderr": "",
+      "result": {
+        "passed": true,
+        "allocation_positive_control": true,
+        "invalid_setup_preserves_state": true,
+        "neutral_float_exact": true,
+        "antisymmetry_exact": true,
+        "one_sided_zero_exact": true,
+        "finite_tails": true,
+        "quiet_rejection_holds_model": true,
+        "partition_exact": true,
+        "detached_snapshots": true,
+        "reset_exact": true,
+        "audio_fault_pair_recovery": true,
+        "nonfinite_reset": true,
+        "invalid_ratio_raw": true,
+        "no_processing_cpp_allocations": true,
+        "cpp_allocations": 0,
+        "cpp_deallocations": 0
+      }
+    },
+    {
+      "arithmetic": "contract-off",
+      "returncode": 0,
+      "stderr": "",
+      "result": {
+        "passed": true,
+        "allocation_positive_control": true,
+        "invalid_setup_preserves_state": true,
+        "neutral_float_exact": true,
+        "antisymmetry_exact": true,
+        "one_sided_zero_exact": true,
+        "finite_tails": true,
+        "quiet_rejection_holds_model": true,
+        "partition_exact": true,
+        "detached_snapshots": true,
+        "reset_exact": true,
+        "audio_fault_pair_recovery": true,
+        "nonfinite_reset": true,
+        "invalid_ratio_raw": true,
+        "no_processing_cpp_allocations": true,
+        "cpp_allocations": 0,
+        "cpp_deallocations": 0
+      }
+    }
+  ],
+  "spectral": [
+    {
+      "arithmetic": "production-default",
+      "ratio": 0.5,
+      "output_sha256": "cc7ce0198fadd664eefdd27318cdc1a9ca6ec96f64215a15fa56a9a2c6556431",
+      "raw_peak": [
+        0.15600821375846863,
+        0.016931604593992233
+      ],
+      "neutral_float_exact": null,
+      "stats": {
+        "left": {
+          "samples": 144000,
+          "accepted_models": 3029,
+          "rejected_models": 1468,
+          "quiet_models": 1468,
+          "replay_failures": 0,
+          "audio_failures": 0,
+          "raw_fallback_samples": 127,
+          "neutral_samples": 0,
+          "processed_model_samples": 143873,
+          "generation": 3029,
+          "model_age_samples": 46976,
+          "last_replay_samples": 512,
+          "model_valid": true,
+          "lambda": 0.3333333333333333,
+          "held_ratio": 0.5,
+          "analysis_energy": 1.03385408626e-313,
+          "prediction_error": 1.0448386966595168e-13,
+          "observed_residual_mse": 0,
+          "input_peak": 0.1761942356824875,
+          "output_peak": 0.15600822093160324,
+          "candidate_peak": 0.3732770277741825
+        },
+        "right": {
+          "samples": 144000,
+          "accepted_models": 3029,
+          "rejected_models": 1468,
+          "quiet_models": 1468,
+          "replay_failures": 0,
+          "audio_failures": 0,
+          "raw_fallback_samples": 127,
+          "neutral_samples": 0,
+          "processed_model_samples": 143873,
+          "generation": 3029,
+          "model_age_samples": 46976,
+          "last_replay_samples": 512,
+          "model_valid": true,
+          "lambda": 0.3333333333333333,
+          "held_ratio": 0.5,
+          "analysis_energy": 1.0333323767e-313,
+          "prediction_error": 8.575885821969588e-14,
+          "observed_residual_mse": 0,
+          "input_peak": 0.026888659223914146,
+          "output_peak": 0.016931604593992233,
+          "candidate_peak": 0.023284723539589346
+        }
+      },
+      "channels": [
+        {
+          "name": "noise",
+          "measured_peaks": [
+            null,
+            {
+              "hz": 758.7890625,
+              "db": -57.841346740722656,
+              "prominence_db": 14.639991760253906
+            },
+            null
+          ],
+          "literal_target_hz": [
+            402.6031494140625,
+            784.8358154296875,
+            1570.9075927734377
+          ],
+          "warp_prediction_hz": [
+            402.882886708882,
+            786.9121644036717,
+            1587.6906595771718
+          ],
+          "literal_error_semitones": [
+            null,
+            -0.5843039536373134,
+            null
+          ],
+          "warp_error_semitones": [
+            null,
+            -0.630044723515259,
+            null
+          ],
+          "literal_gate_passed": false,
+          "warp_gate_passed": false,
+          "raw_tail_peak_last_2048": 0.0
+        },
+        {
+          "name": "voice110Hz",
+          "measured_peaks": [
+            {
+              "hz": 442.3828125,
+              "db": -111.71742248535156,
+              "prominence_db": 1.6617965698242188
+            },
+            null,
+            {
+              "hz": 1333.0078125,
+              "db": -114.77864837646484,
+              "prominence_db": 1.4451141357421875
+            }
+          ],
+          "literal_target_hz": [
+            402.6031494140625,
+            784.8358154296875,
+            1570.9075927734377
+          ],
+          "warp_prediction_hz": [
+            402.882886708882,
+            786.9121644036717,
+            1587.6906595771718
+          ],
+          "literal_error_semitones": [
+            1.6312425235890655,
+            null,
+            -2.8429569849884286
+          ],
+          "warp_error_semitones": [
+            1.6192177155269314,
+            null,
+            -3.0269353691968695
+          ],
+          "literal_gate_passed": false,
+          "warp_gate_passed": false,
+          "raw_tail_peak_last_2048": 0.0
+        }
+      ]
+    },
+    {
+      "arithmetic": "production-default",
+      "ratio": 1.0,
+      "output_sha256": "1b8969e5292d418afe9e81fddd2d5080f1633365f22d5387d0acad529399b3ab",
+      "raw_peak": [
+        0.1761942356824875,
+        0.026888659223914146
+      ],
+      "neutral_float_exact": true,
+      "stats": {
+        "left": {
+          "samples": 144000,
+          "accepted_models": 3029,
+          "rejected_models": 1468,
+          "quiet_models": 1468,
+          "replay_failures": 0,
+          "audio_failures": 0,
+          "raw_fallback_samples": 0,
+          "neutral_samples": 144000,
+          "processed_model_samples": 0,
+          "generation": 3029,
+          "model_age_samples": 46976,
+          "last_replay_samples": 512,
+          "model_valid": true,
+          "lambda": 0,
+          "held_ratio": 1,
+          "analysis_energy": 1.03385408626e-313,
+          "prediction_error": 1.0448386966595168e-13,
+          "observed_residual_mse": 0,
+          "input_peak": 0.1761942356824875,
+          "output_peak": 0.1761942356824875,
+          "candidate_peak": 0.17619423568248765
+        },
+        "right": {
+          "samples": 144000,
+          "accepted_models": 3029,
+          "rejected_models": 1468,
+          "quiet_models": 1468,
+          "replay_failures": 0,
+          "audio_failures": 0,
+          "raw_fallback_samples": 0,
+          "neutral_samples": 144000,
+          "processed_model_samples": 0,
+          "generation": 3029,
+          "model_age_samples": 46976,
+          "last_replay_samples": 512,
+          "model_valid": true,
+          "lambda": 0,
+          "held_ratio": 1,
+          "analysis_energy": 1.0333323767e-313,
+          "prediction_error": 8.575885821969588e-14,
+          "observed_residual_mse": 0,
+          "input_peak": 0.026888659223914146,
+          "output_peak": 0.026888659223914146,
+          "candidate_peak": 0.02688865922391419
+        }
+      },
+      "channels": [
+        {
+          "name": "noise",
+          "measured_peaks": [
+            {
+              "hz": 805.6640625,
+              "db": -54.89982604980469,
+              "prominence_db": 18.590057373046875
+            },
+            {
+              "hz": 1567.3828125,
+              "db": -60.65964889526367,
+              "prominence_db": 3.345996856689453
+            },
+            {
+              "hz": 3102.5390625,
+              "db": -82.82564544677734,
+              "prominence_db": 2.3969650268554688
+            }
+          ],
+          "literal_target_hz": [
+            805.206298828125,
+            1569.671630859375,
+            3141.8151855468755
+          ],
+          "warp_prediction_hz": [
+            805.206298828125,
+            1569.671630859375,
+            3141.8151855468755
+          ],
+          "literal_error_semitones": [
+            0.009839352632381717,
+            -0.02526243041384878,
+            -0.21778731811309412
+          ],
+          "warp_error_semitones": [
+            0.009839352632381717,
+            -0.02526243041384878,
+            -0.21778731811309412
+          ],
+          "literal_gate_passed": true,
+          "warp_gate_passed": true,
+          "raw_tail_peak_last_2048": 0.0
+        },
+        {
+          "name": "voice110Hz",
+          "measured_peaks": [
+            {
+              "hz": 861.328125,
+              "db": -121.8465805053711,
+              "prominence_db": 6.248970031738281
+            },
+            {
+              "hz": 1546.875,
+              "db": -131.13177490234375,
+              "prominence_db": 12.998031616210938
+            },
+            {
+              "hz": 3073.2421875,
+              "db": -159.7362518310547,
+              "prominence_db": 7.4730987548828125
+            }
+          ],
+          "literal_target_hz": [
+            805.206298828125,
+            1569.671630859375,
+            3141.8151855468755
+          ],
+          "warp_prediction_hz": [
+            805.206298828125,
+            1569.671630859375,
+            3141.8151855468755
+          ],
+          "literal_error_semitones": [
+            1.1664537897244942,
+            -0.2532739735745206,
+            -0.3820422550939203
+          ],
+          "warp_error_semitones": [
+            1.1664537897244942,
+            -0.2532739735745206,
+            -0.3820422550939203
+          ],
+          "literal_gate_passed": false,
+          "warp_gate_passed": false,
+          "raw_tail_peak_last_2048": 0.0
+        }
+      ]
+    },
+    {
+      "arithmetic": "production-default",
+      "ratio": 2.0,
+      "output_sha256": "423a42e112ff773e4d09be9e000449fa0f015e31b6c955cf54583e398dbc206d",
+      "raw_peak": [
+        0.4126036465167999,
+        0.08114134520292282
+      ],
+      "neutral_float_exact": null,
+      "stats": {
+        "left": {
+          "samples": 144000,
+          "accepted_models": 3029,
+          "rejected_models": 1468,
+          "quiet_models": 1468,
+          "replay_failures": 0,
+          "audio_failures": 0,
+          "raw_fallback_samples": 127,
+          "neutral_samples": 0,
+          "processed_model_samples": 143873,
+          "generation": 3029,
+          "model_age_samples": 46976,
+          "last_replay_samples": 512,
+          "model_valid": true,
+          "lambda": -0.3333333333333333,
+          "held_ratio": 2,
+          "analysis_energy": 1.03385408626e-313,
+          "prediction_error": 1.0448386966595168e-13,
+          "observed_residual_mse": 0,
+          "input_peak": 0.1761942356824875,
+          "output_peak": 0.4126036507869739,
+          "candidate_peak": 0.9588062832727934
+        },
+        "right": {
+          "samples": 144000,
+          "accepted_models": 3029,
+          "rejected_models": 1468,
+          "quiet_models": 1468,
+          "replay_failures": 0,
+          "audio_failures": 0,
+          "raw_fallback_samples": 127,
+          "neutral_samples": 0,
+          "processed_model_samples": 143873,
+          "generation": 3029,
+          "model_age_samples": 46976,
+          "last_replay_samples": 512,
+          "model_valid": true,
+          "lambda": -0.3333333333333333,
+          "held_ratio": 2,
+          "analysis_energy": 1.0333323767e-313,
+          "prediction_error": 8.575885821969588e-14,
+          "observed_residual_mse": 0,
+          "input_peak": 0.026888659223914146,
+          "output_peak": 0.08114134773055744,
+          "candidate_peak": 0.08768176692137912
+        }
+      },
+      "channels": [
+        {
+          "name": "noise",
+          "measured_peaks": [
+            {
+              "hz": 1640.625,
+              "db": -53.93630599975586,
+              "prominence_db": 19.122913360595703
+            },
+            {
+              "hz": 3181.640625,
+              "db": -61.44926071166992,
+              "prominence_db": 3.782978057861328
+            },
+            {
+              "hz": 8384.765625,
+              "db": -110.3762435913086,
+              "prominence_db": 2.573455810546875
+            }
+          ],
+          "literal_target_hz": [
+            1610.41259765625,
+            3139.34326171875,
+            6283.630371093751
+          ],
+          "warp_prediction_hz": [
+            1605.9645904444433,
+            3106.8916872348627,
+            6038.372905514068
+          ],
+          "literal_error_semitones": [
+            0.3217818550277192,
+            0.23169724777637604,
+            4.994065674698882
+          ],
+          "warp_error_semitones": [
+            0.36966520946210407,
+            0.41158729879462497,
+            5.683327233938775
+          ],
+          "literal_gate_passed": false,
+          "warp_gate_passed": false,
+          "raw_tail_peak_last_2048": 0.0
+        },
+        {
+          "name": "voice110Hz",
+          "measured_peaks": [
+            {
+              "hz": 1318.359375,
+              "db": -97.85189819335938,
+              "prominence_db": 1.10235595703125
+            },
+            {
+              "hz": 4092.7734375,
+              "db": -128.77037048339844,
+              "prominence_db": 1.8312530517578125
+            },
+            {
+              "hz": 7347.65625,
+              "db": -140.49713134765625,
+              "prominence_db": 1.817138671875
+            }
+          ],
+          "literal_target_hz": [
+            1610.41259765625,
+            3139.34326171875,
+            6283.630371093751
+          ],
+          "warp_prediction_hz": [
+            1605.9645904444433,
+            3106.8916872348627,
+            6038.372905514068
+          ],
+          "literal_error_semitones": [
+            -3.464240053707435,
+            4.5913922590375975,
+            2.708229787603334
+          ],
+          "warp_error_semitones": [
+            -3.4163566992730474,
+            4.7712823100558435,
+            3.3974913468432297
+          ],
+          "literal_gate_passed": false,
+          "warp_gate_passed": false,
+          "raw_tail_peak_last_2048": 0.0
+        }
+      ]
+    },
+    {
+      "arithmetic": "contract-off",
+      "ratio": 0.5,
+      "output_sha256": "52ac73dc6ae5846c77cb53850c56ca7f2ab77a39969272e48a78c4aef08c41d1",
+      "raw_peak": [
+        0.15600821375846863,
+        0.016931604593992233
+      ],
+      "neutral_float_exact": null,
+      "stats": {
+        "left": {
+          "samples": 144000,
+          "accepted_models": 3029,
+          "rejected_models": 1468,
+          "quiet_models": 1468,
+          "replay_failures": 0,
+          "audio_failures": 0,
+          "raw_fallback_samples": 127,
+          "neutral_samples": 0,
+          "processed_model_samples": 143873,
+          "generation": 3029,
+          "model_age_samples": 46976,
+          "last_replay_samples": 512,
+          "model_valid": true,
+          "lambda": 0.3333333333333333,
+          "held_ratio": 0.5,
+          "analysis_energy": 1.03385408626e-313,
+          "prediction_error": 1.0448386966625058e-13,
+          "observed_residual_mse": 0,
+          "input_peak": 0.1761942356824875,
+          "output_peak": 0.15600822093159739,
+          "candidate_peak": 0.3732770277740668
+        },
+        "right": {
+          "samples": 144000,
+          "accepted_models": 3029,
+          "rejected_models": 1468,
+          "quiet_models": 1468,
+          "replay_failures": 0,
+          "audio_failures": 0,
+          "raw_fallback_samples": 127,
+          "neutral_samples": 0,
+          "processed_model_samples": 143873,
+          "generation": 3029,
+          "model_age_samples": 46976,
+          "last_replay_samples": 512,
+          "model_valid": true,
+          "lambda": 0.3333333333333333,
+          "held_ratio": 0.5,
+          "analysis_energy": 1.0333323767e-313,
+          "prediction_error": 8.575885821966184e-14,
+          "observed_residual_mse": 0,
+          "input_peak": 0.026888659223914146,
+          "output_peak": 0.016931604593992233,
+          "candidate_peak": 0.023284723539589373
+        }
+      },
+      "channels": [
+        {
+          "name": "noise",
+          "measured_peaks": [
+            null,
+            {
+              "hz": 758.7890625,
+              "db": -57.841346740722656,
+              "prominence_db": 14.639991760253906
+            },
+            null
+          ],
+          "literal_target_hz": [
+            402.6031494140625,
+            784.8358154296875,
+            1570.9075927734377
+          ],
+          "warp_prediction_hz": [
+            402.882886708882,
+            786.9121644036717,
+            1587.6906595771718
+          ],
+          "literal_error_semitones": [
+            null,
+            -0.5843039536373134,
+            null
+          ],
+          "warp_error_semitones": [
+            null,
+            -0.630044723515259,
+            null
+          ],
+          "literal_gate_passed": false,
+          "warp_gate_passed": false,
+          "raw_tail_peak_last_2048": 0.0
+        },
+        {
+          "name": "voice110Hz",
+          "measured_peaks": [
+            {
+              "hz": 442.3828125,
+              "db": -111.71742248535156,
+              "prominence_db": 1.6617965698242188
+            },
+            null,
+            {
+              "hz": 1333.0078125,
+              "db": -114.77864837646484,
+              "prominence_db": 1.4451141357421875
+            }
+          ],
+          "literal_target_hz": [
+            402.6031494140625,
+            784.8358154296875,
+            1570.9075927734377
+          ],
+          "warp_prediction_hz": [
+            402.882886708882,
+            786.9121644036717,
+            1587.6906595771718
+          ],
+          "literal_error_semitones": [
+            1.6312425235890655,
+            null,
+            -2.8429569849884286
+          ],
+          "warp_error_semitones": [
+            1.6192177155269314,
+            null,
+            -3.0269353691968695
+          ],
+          "literal_gate_passed": false,
+          "warp_gate_passed": false,
+          "raw_tail_peak_last_2048": 0.0
+        }
+      ]
+    },
+    {
+      "arithmetic": "contract-off",
+      "ratio": 1.0,
+      "output_sha256": "1b8969e5292d418afe9e81fddd2d5080f1633365f22d5387d0acad529399b3ab",
+      "raw_peak": [
+        0.1761942356824875,
+        0.026888659223914146
+      ],
+      "neutral_float_exact": true,
+      "stats": {
+        "left": {
+          "samples": 144000,
+          "accepted_models": 3029,
+          "rejected_models": 1468,
+          "quiet_models": 1468,
+          "replay_failures": 0,
+          "audio_failures": 0,
+          "raw_fallback_samples": 0,
+          "neutral_samples": 144000,
+          "processed_model_samples": 0,
+          "generation": 3029,
+          "model_age_samples": 46976,
+          "last_replay_samples": 512,
+          "model_valid": true,
+          "lambda": 0,
+          "held_ratio": 1,
+          "analysis_energy": 1.03385408626e-313,
+          "prediction_error": 1.0448386966625058e-13,
+          "observed_residual_mse": 0,
+          "input_peak": 0.1761942356824875,
+          "output_peak": 0.1761942356824875,
+          "candidate_peak": 0.1761942356824877
+        },
+        "right": {
+          "samples": 144000,
+          "accepted_models": 3029,
+          "rejected_models": 1468,
+          "quiet_models": 1468,
+          "replay_failures": 0,
+          "audio_failures": 0,
+          "raw_fallback_samples": 0,
+          "neutral_samples": 144000,
+          "processed_model_samples": 0,
+          "generation": 3029,
+          "model_age_samples": 46976,
+          "last_replay_samples": 512,
+          "model_valid": true,
+          "lambda": 0,
+          "held_ratio": 1,
+          "analysis_energy": 1.0333323767e-313,
+          "prediction_error": 8.575885821966184e-14,
+          "observed_residual_mse": 0,
+          "input_peak": 0.026888659223914146,
+          "output_peak": 0.026888659223914146,
+          "candidate_peak": 0.026888659223914174
+        }
+      },
+      "channels": [
+        {
+          "name": "noise",
+          "measured_peaks": [
+            {
+              "hz": 805.6640625,
+              "db": -54.89982604980469,
+              "prominence_db": 18.590057373046875
+            },
+            {
+              "hz": 1567.3828125,
+              "db": -60.65964889526367,
+              "prominence_db": 3.345996856689453
+            },
+            {
+              "hz": 3102.5390625,
+              "db": -82.82564544677734,
+              "prominence_db": 2.3969650268554688
+            }
+          ],
+          "literal_target_hz": [
+            805.206298828125,
+            1569.671630859375,
+            3141.8151855468755
+          ],
+          "warp_prediction_hz": [
+            805.206298828125,
+            1569.671630859375,
+            3141.8151855468755
+          ],
+          "literal_error_semitones": [
+            0.009839352632381717,
+            -0.02526243041384878,
+            -0.21778731811309412
+          ],
+          "warp_error_semitones": [
+            0.009839352632381717,
+            -0.02526243041384878,
+            -0.21778731811309412
+          ],
+          "literal_gate_passed": true,
+          "warp_gate_passed": true,
+          "raw_tail_peak_last_2048": 0.0
+        },
+        {
+          "name": "voice110Hz",
+          "measured_peaks": [
+            {
+              "hz": 861.328125,
+              "db": -121.8465805053711,
+              "prominence_db": 6.248970031738281
+            },
+            {
+              "hz": 1546.875,
+              "db": -131.13177490234375,
+              "prominence_db": 12.998031616210938
+            },
+            {
+              "hz": 3073.2421875,
+              "db": -159.7362518310547,
+              "prominence_db": 7.4730987548828125
+            }
+          ],
+          "literal_target_hz": [
+            805.206298828125,
+            1569.671630859375,
+            3141.8151855468755
+          ],
+          "warp_prediction_hz": [
+            805.206298828125,
+            1569.671630859375,
+            3141.8151855468755
+          ],
+          "literal_error_semitones": [
+            1.1664537897244942,
+            -0.2532739735745206,
+            -0.3820422550939203
+          ],
+          "warp_error_semitones": [
+            1.1664537897244942,
+            -0.2532739735745206,
+            -0.3820422550939203
+          ],
+          "literal_gate_passed": false,
+          "warp_gate_passed": false,
+          "raw_tail_peak_last_2048": 0.0
+        }
+      ]
+    },
+    {
+      "arithmetic": "contract-off",
+      "ratio": 2.0,
+      "output_sha256": "423a42e112ff773e4d09be9e000449fa0f015e31b6c955cf54583e398dbc206d",
+      "raw_peak": [
+        0.4126036465167999,
+        0.08114134520292282
+      ],
+      "neutral_float_exact": null,
+      "stats": {
+        "left": {
+          "samples": 144000,
+          "accepted_models": 3029,
+          "rejected_models": 1468,
+          "quiet_models": 1468,
+          "replay_failures": 0,
+          "audio_failures": 0,
+          "raw_fallback_samples": 127,
+          "neutral_samples": 0,
+          "processed_model_samples": 143873,
+          "generation": 3029,
+          "model_age_samples": 46976,
+          "last_replay_samples": 512,
+          "model_valid": true,
+          "lambda": -0.3333333333333333,
+          "held_ratio": 2,
+          "analysis_energy": 1.03385408626e-313,
+          "prediction_error": 1.0448386966625058e-13,
+          "observed_residual_mse": 0,
+          "input_peak": 0.1761942356824875,
+          "output_peak": 0.4126036507869721,
+          "candidate_peak": 0.9588062832728191
+        },
+        "right": {
+          "samples": 144000,
+          "accepted_models": 3029,
+          "rejected_models": 1468,
+          "quiet_models": 1468,
+          "replay_failures": 0,
+          "audio_failures": 0,
+          "raw_fallback_samples": 127,
+          "neutral_samples": 0,
+          "processed_model_samples": 143873,
+          "generation": 3029,
+          "model_age_samples": 46976,
+          "last_replay_samples": 512,
+          "model_valid": true,
+          "lambda": -0.3333333333333333,
+          "held_ratio": 2,
+          "analysis_energy": 1.0333323767e-313,
+          "prediction_error": 8.575885821966184e-14,
+          "observed_residual_mse": 0,
+          "input_peak": 0.026888659223914146,
+          "output_peak": 0.08114134773055871,
+          "candidate_peak": 0.0876817669213775
+        }
+      },
+      "channels": [
+        {
+          "name": "noise",
+          "measured_peaks": [
+            {
+              "hz": 1640.625,
+              "db": -53.93630599975586,
+              "prominence_db": 19.122913360595703
+            },
+            {
+              "hz": 3181.640625,
+              "db": -61.44926071166992,
+              "prominence_db": 3.782978057861328
+            },
+            {
+              "hz": 8384.765625,
+              "db": -110.3762435913086,
+              "prominence_db": 2.573455810546875
+            }
+          ],
+          "literal_target_hz": [
+            1610.41259765625,
+            3139.34326171875,
+            6283.630371093751
+          ],
+          "warp_prediction_hz": [
+            1605.9645904444433,
+            3106.8916872348627,
+            6038.372905514068
+          ],
+          "literal_error_semitones": [
+            0.3217818550277192,
+            0.23169724777637604,
+            4.994065674698882
+          ],
+          "warp_error_semitones": [
+            0.36966520946210407,
+            0.41158729879462497,
+            5.683327233938775
+          ],
+          "literal_gate_passed": false,
+          "warp_gate_passed": false,
+          "raw_tail_peak_last_2048": 0.0
+        },
+        {
+          "name": "voice110Hz",
+          "measured_peaks": [
+            {
+              "hz": 1318.359375,
+              "db": -97.85189819335938,
+              "prominence_db": 1.10235595703125
+            },
+            {
+              "hz": 4092.7734375,
+              "db": -128.77037048339844,
+              "prominence_db": 1.8312530517578125
+            },
+            {
+              "hz": 7347.65625,
+              "db": -140.49713134765625,
+              "prominence_db": 1.817138671875
+            }
+          ],
+          "literal_target_hz": [
+            1610.41259765625,
+            3139.34326171875,
+            6283.630371093751
+          ],
+          "warp_prediction_hz": [
+            1605.9645904444433,
+            3106.8916872348627,
+            6038.372905514068
+          ],
+          "literal_error_semitones": [
+            -3.464240053707435,
+            4.5913922590375975,
+            2.708229787603334
+          ],
+          "warp_error_semitones": [
+            -3.4163566992730474,
+            4.7712823100558435,
+            3.3974913468432297
+          ],
+          "literal_gate_passed": false,
+          "warp_gate_passed": false,
+          "raw_tail_peak_last_2048": 0.0
+        }
+      ]
+    }
+  ],
+  "held_oracle": [
+    {
+      "arithmetic": "production-default",
+      "ratio": 0.5,
+      "input_sha256": "92fb50b0cf67c81b7cb28de5aa0d3e1b9f5e4c9402adfe736ba4573300beaceb",
+      "output_sha256": "e4b8a53c0019b841f35ba52653711cd5859ef7227d41a8bee48538779aec146d",
+      "max_abs_error": [
+        7.18777058814242e-12,
+        8.919569076393241e-12
+      ],
+      "oracle_raw_peak": [
+        0.00029201851695935933,
+        0.0004037375871678806
+      ],
+      "candidate_raw_peak": [
+        0.00029201852157711983,
+        0.0004037375911138952
+      ],
+      "passed": true,
+      "stats": {
+        "left": {
+          "samples": 4096,
+          "accepted_models": 0,
+          "rejected_models": 125,
+          "quiet_models": 125,
+          "replay_failures": 0,
+          "audio_failures": 0,
+          "raw_fallback_samples": 0,
+          "neutral_samples": 0,
+          "processed_model_samples": 4096,
+          "generation": 1,
+          "model_age_samples": 4096,
+          "last_replay_samples": 0,
+          "model_valid": true,
+          "lambda": 0.3333333333333333,
+          "held_ratio": 0.5,
+          "analysis_energy": 1.273251119433061e-26,
+          "prediction_error": 1,
+          "observed_residual_mse": 4.004547256335306e-06,
+          "input_peak": 0.0008316503372043371,
+          "output_peak": 0.00029201851695935933,
+          "candidate_peak": 0.00029201851695935933
+        },
+        "right": {
+          "samples": 4096,
+          "accepted_models": 0,
+          "rejected_models": 125,
+          "quiet_models": 125,
+          "replay_failures": 0,
+          "audio_failures": 0,
+          "raw_fallback_samples": 0,
+          "neutral_samples": 0,
+          "processed_model_samples": 4096,
+          "generation": 1,
+          "model_age_samples": 4096,
+          "last_replay_samples": 0,
+          "model_valid": true,
+          "lambda": 0.3333333333333333,
+          "held_ratio": 0.5,
+          "analysis_energy": 1.1843035176159604e-25,
+          "prediction_error": 1,
+          "observed_residual_mse": 4.220555519745472e-06,
+          "input_peak": 0.0011666836217045784,
+          "output_peak": 0.0004037375871678807,
+          "candidate_peak": 0.0004037375871678807
+        }
+      }
+    },
+    {
+      "arithmetic": "production-default",
+      "ratio": 1.0,
+      "input_sha256": "92fb50b0cf67c81b7cb28de5aa0d3e1b9f5e4c9402adfe736ba4573300beaceb",
+      "output_sha256": "92fb50b0cf67c81b7cb28de5aa0d3e1b9f5e4c9402adfe736ba4573300beaceb",
+      "max_abs_error": [
+        0.0,
+        0.0
+      ],
+      "oracle_raw_peak": [
+        0.0008316503372043371,
+        0.0011666836217045784
+      ],
+      "candidate_raw_peak": [
+        0.0008316503372043371,
+        0.0011666836217045784
+      ],
+      "passed": true,
+      "stats": {
+        "left": {
+          "samples": 4096,
+          "accepted_models": 0,
+          "rejected_models": 125,
+          "quiet_models": 125,
+          "replay_failures": 0,
+          "audio_failures": 0,
+          "raw_fallback_samples": 0,
+          "neutral_samples": 4096,
+          "processed_model_samples": 0,
+          "generation": 1,
+          "model_age_samples": 4096,
+          "last_replay_samples": 0,
+          "model_valid": true,
+          "lambda": 0,
+          "held_ratio": 1,
+          "analysis_energy": 1.273251119433061e-26,
+          "prediction_error": 1,
+          "observed_residual_mse": 4.004547256335306e-06,
+          "input_peak": 0.0008316503372043371,
+          "output_peak": 0.0008316503372043371,
+          "candidate_peak": 0.0008316503372043371
+        },
+        "right": {
+          "samples": 4096,
+          "accepted_models": 0,
+          "rejected_models": 125,
+          "quiet_models": 125,
+          "replay_failures": 0,
+          "audio_failures": 0,
+          "raw_fallback_samples": 0,
+          "neutral_samples": 4096,
+          "processed_model_samples": 0,
+          "generation": 1,
+          "model_age_samples": 4096,
+          "last_replay_samples": 0,
+          "model_valid": true,
+          "lambda": 0,
+          "held_ratio": 1,
+          "analysis_energy": 1.1843035176159604e-25,
+          "prediction_error": 1,
+          "observed_residual_mse": 4.220555519745472e-06,
+          "input_peak": 0.0011666836217045784,
+          "output_peak": 0.0011666836217045784,
+          "candidate_peak": 0.0011666836217045784
+        }
+      }
+    },
+    {
+      "arithmetic": "production-default",
+      "ratio": 2.0,
+      "input_sha256": "92fb50b0cf67c81b7cb28de5aa0d3e1b9f5e4c9402adfe736ba4573300beaceb",
+      "output_sha256": "c4fe3c8c06a4a51ec141d8bcef66e10766dba284b186182712dea1fd7a4e95d2",
+      "max_abs_error": [
+        9.290639334247341e-10,
+        1.6435565616812475e-09
+      ],
+      "oracle_raw_peak": [
+        0.02586739966071622,
+        0.036903069292020474
+      ],
+      "candidate_raw_peak": [
+        0.02586739882826805,
+        0.03690306842327118
+      ],
+      "passed": true,
+      "stats": {
+        "left": {
+          "samples": 4096,
+          "accepted_models": 0,
+          "rejected_models": 125,
+          "quiet_models": 125,
+          "replay_failures": 0,
+          "audio_failures": 0,
+          "raw_fallback_samples": 0,
+          "neutral_samples": 0,
+          "processed_model_samples": 4096,
+          "generation": 1,
+          "model_age_samples": 4096,
+          "last_replay_samples": 0,
+          "model_valid": true,
+          "lambda": -0.3333333333333333,
+          "held_ratio": 2,
+          "analysis_energy": 1.273251119433061e-26,
+          "prediction_error": 1,
+          "observed_residual_mse": 4.004547256335306e-06,
+          "input_peak": 0.0008316503372043371,
+          "output_peak": 0.025867399660734768,
+          "candidate_peak": 0.025867399660734768
+        },
+        "right": {
+          "samples": 4096,
+          "accepted_models": 0,
+          "rejected_models": 125,
+          "quiet_models": 125,
+          "replay_failures": 0,
+          "audio_failures": 0,
+          "raw_fallback_samples": 0,
+          "neutral_samples": 0,
+          "processed_model_samples": 4096,
+          "generation": 1,
+          "model_age_samples": 4096,
+          "last_replay_samples": 0,
+          "model_valid": true,
+          "lambda": -0.3333333333333333,
+          "held_ratio": 2,
+          "analysis_energy": 1.1843035176159604e-25,
+          "prediction_error": 1,
+          "observed_residual_mse": 4.220555519745472e-06,
+          "input_peak": 0.0011666836217045784,
+          "output_peak": 0.03690306929204848,
+          "candidate_peak": 0.03690306929204848
+        }
+      }
+    },
+    {
+      "arithmetic": "contract-off",
+      "ratio": 0.5,
+      "input_sha256": "92fb50b0cf67c81b7cb28de5aa0d3e1b9f5e4c9402adfe736ba4573300beaceb",
+      "output_sha256": "7b9c391702a0257fe654471dcd7d233c5578b7d05496940b122178c16506ddf6",
+      "max_abs_error": [
+        7.18777058814242e-12,
+        8.919569076393241e-12
+      ],
+      "oracle_raw_peak": [
+        0.00029201851695935933,
+        0.0004037375871678806
+      ],
+      "candidate_raw_peak": [
+        0.00029201852157711983,
+        0.0004037375911138952
+      ],
+      "passed": true,
+      "stats": {
+        "left": {
+          "samples": 4096,
+          "accepted_models": 0,
+          "rejected_models": 125,
+          "quiet_models": 125,
+          "replay_failures": 0,
+          "audio_failures": 0,
+          "raw_fallback_samples": 0,
+          "neutral_samples": 0,
+          "processed_model_samples": 4096,
+          "generation": 1,
+          "model_age_samples": 4096,
+          "last_replay_samples": 0,
+          "model_valid": true,
+          "lambda": 0.3333333333333333,
+          "held_ratio": 0.5,
+          "analysis_energy": 1.2732511194506548e-26,
+          "prediction_error": 1,
+          "observed_residual_mse": 4.004547256335306e-06,
+          "input_peak": 0.0008316503372043371,
+          "output_peak": 0.00029201851695935933,
+          "candidate_peak": 0.00029201851695935933
+        },
+        "right": {
+          "samples": 4096,
+          "accepted_models": 0,
+          "rejected_models": 125,
+          "quiet_models": 125,
+          "replay_failures": 0,
+          "audio_failures": 0,
+          "raw_fallback_samples": 0,
+          "neutral_samples": 0,
+          "processed_model_samples": 4096,
+          "generation": 1,
+          "model_age_samples": 4096,
+          "last_replay_samples": 0,
+          "model_valid": true,
+          "lambda": 0.3333333333333333,
+          "held_ratio": 0.5,
+          "analysis_energy": 1.18430351761754e-25,
+          "prediction_error": 1,
+          "observed_residual_mse": 4.220555519745472e-06,
+          "input_peak": 0.0011666836217045784,
+          "output_peak": 0.0004037375871678806,
+          "candidate_peak": 0.0004037375871678806
+        }
+      }
+    },
+    {
+      "arithmetic": "contract-off",
+      "ratio": 1.0,
+      "input_sha256": "92fb50b0cf67c81b7cb28de5aa0d3e1b9f5e4c9402adfe736ba4573300beaceb",
+      "output_sha256": "92fb50b0cf67c81b7cb28de5aa0d3e1b9f5e4c9402adfe736ba4573300beaceb",
+      "max_abs_error": [
+        0.0,
+        0.0
+      ],
+      "oracle_raw_peak": [
+        0.0008316503372043371,
+        0.0011666836217045784
+      ],
+      "candidate_raw_peak": [
+        0.0008316503372043371,
+        0.0011666836217045784
+      ],
+      "passed": true,
+      "stats": {
+        "left": {
+          "samples": 4096,
+          "accepted_models": 0,
+          "rejected_models": 125,
+          "quiet_models": 125,
+          "replay_failures": 0,
+          "audio_failures": 0,
+          "raw_fallback_samples": 0,
+          "neutral_samples": 4096,
+          "processed_model_samples": 0,
+          "generation": 1,
+          "model_age_samples": 4096,
+          "last_replay_samples": 0,
+          "model_valid": true,
+          "lambda": 0,
+          "held_ratio": 1,
+          "analysis_energy": 1.2732511194506548e-26,
+          "prediction_error": 1,
+          "observed_residual_mse": 4.004547256335306e-06,
+          "input_peak": 0.0008316503372043371,
+          "output_peak": 0.0008316503372043371,
+          "candidate_peak": 0.0008316503372043371
+        },
+        "right": {
+          "samples": 4096,
+          "accepted_models": 0,
+          "rejected_models": 125,
+          "quiet_models": 125,
+          "replay_failures": 0,
+          "audio_failures": 0,
+          "raw_fallback_samples": 0,
+          "neutral_samples": 4096,
+          "processed_model_samples": 0,
+          "generation": 1,
+          "model_age_samples": 4096,
+          "last_replay_samples": 0,
+          "model_valid": true,
+          "lambda": 0,
+          "held_ratio": 1,
+          "analysis_energy": 1.18430351761754e-25,
+          "prediction_error": 1,
+          "observed_residual_mse": 4.220555519745472e-06,
+          "input_peak": 0.0011666836217045784,
+          "output_peak": 0.0011666836217045784,
+          "candidate_peak": 0.0011666836217045784
+        }
+      }
+    },
+    {
+      "arithmetic": "contract-off",
+      "ratio": 2.0,
+      "input_sha256": "92fb50b0cf67c81b7cb28de5aa0d3e1b9f5e4c9402adfe736ba4573300beaceb",
+      "output_sha256": "d6252ea311ea1f1200eb957d94c2c4a8724f4bcdc4e5807f11bf90bd409d26d6",
+      "max_abs_error": [
+        9.290639334247341e-10,
+        1.6435565616812475e-09
+      ],
+      "oracle_raw_peak": [
+        0.02586739966071622,
+        0.036903069292020474
+      ],
+      "candidate_raw_peak": [
+        0.02586739882826805,
+        0.03690306842327118
+      ],
+      "passed": true,
+      "stats": {
+        "left": {
+          "samples": 4096,
+          "accepted_models": 0,
+          "rejected_models": 125,
+          "quiet_models": 125,
+          "replay_failures": 0,
+          "audio_failures": 0,
+          "raw_fallback_samples": 0,
+          "neutral_samples": 0,
+          "processed_model_samples": 4096,
+          "generation": 1,
+          "model_age_samples": 4096,
+          "last_replay_samples": 0,
+          "model_valid": true,
+          "lambda": -0.3333333333333333,
+          "held_ratio": 2,
+          "analysis_energy": 1.2732511194506548e-26,
+          "prediction_error": 1,
+          "observed_residual_mse": 4.004547256335306e-06,
+          "input_peak": 0.0008316503372043371,
+          "output_peak": 0.02586739966072069,
+          "candidate_peak": 0.02586739966072069
+        },
+        "right": {
+          "samples": 4096,
+          "accepted_models": 0,
+          "rejected_models": 125,
+          "quiet_models": 125,
+          "replay_failures": 0,
+          "audio_failures": 0,
+          "raw_fallback_samples": 0,
+          "neutral_samples": 0,
+          "processed_model_samples": 4096,
+          "generation": 1,
+          "model_age_samples": 4096,
+          "last_replay_samples": 0,
+          "model_valid": true,
+          "lambda": -0.3333333333333333,
+          "held_ratio": 2,
+          "analysis_energy": 1.18430351761754e-25,
+          "prediction_error": 1,
+          "observed_residual_mse": 4.220555519745472e-06,
+          "input_peak": 0.0011666836217045784,
+          "output_peak": 0.03690306929194713,
+          "candidate_peak": 0.03690306929194713
+        }
+      }
+    }
+  ],
+  "fixture": {
+    "source_sha256": "1b8969e5292d418afe9e81fddd2d5080f1633365f22d5387d0acad529399b3ab",
+    "coefficient_sha256": "a7744c900486653762f8ba27e8e6c144775364759b65d5008fb98f6539b6f949",
+    "coefficients": [
+      1.0,
+      -5.683299169115682,
+      13.66528130243193,
+      -17.79593209632135,
+      13.239678751680916,
+      -5.335705460999555,
+      0.9100572406760248
+    ],
+    "frames": 144000,
+    "channels": [
+      "noise",
+      "voice110Hz"
+    ],
+    "raw_peak": [
+      0.1761942356824875,
+      0.026888659223914146
+    ],
+    "analytic_peaks": [
+      {
+        "hz": 805.206298828125,
+        "db": 3.015894206480086,
+        "prominence_db": 15.096898502783905
+      },
+      {
+        "hz": 1569.671630859375,
+        "db": -2.254764920806548,
+        "prominence_db": 3.67722070304191
+      },
+      {
+        "hz": 3141.8151855468755,
+        "db": -24.620564358780516,
+        "prominence_db": 2.403489491021311
+      }
+    ],
+    "source_measured_peaks": [
+      [
+        {
+          "hz": 805.6640625,
+          "db": -54.89982604980469,
+          "prominence_db": 18.590057373046875
+        },
+        {
+          "hz": 1567.3828125,
+          "db": -60.65964889526367,
+          "prominence_db": 3.345996856689453
+        },
+        {
+          "hz": 3102.5390625,
+          "db": -82.82564544677734,
+          "prominence_db": 2.3969650268554688
+        }
+      ],
+      [
+        {
+          "hz": 861.328125,
+          "db": -121.8465805053711,
+          "prominence_db": 6.248970031738281
+        },
+        {
+          "hz": 1546.875,
+          "db": -131.13177490234375,
+          "prominence_db": 12.998031616210938
+        },
+        {
+          "hz": 3073.2421875,
+          "db": -159.7362518310547,
+          "prominence_db": 7.4730987548828125
+        }
+      ]
+    ],
+    "source_qualified": false
+  },
+  "compiler_version": "Apple clang version 21.0.0 (clang-2100.3.34.2)\nTarget: arm64-apple-darwin25.6.0\nThread model: posix\nInstalledDir: /Library/Developer/CommandLineTools/usr/bin\n",
+  "analytic_map_audit": [
+    {
+      "source_hz": 80,
+      "ratio": 0.5,
+      "literal_hz": 40.0,
+      "warped_hz": 40.00027415755685,
+      "error_semitones": 0.00011865731767329556
+    },
+    {
+      "source_hz": 80,
+      "ratio": 2.0,
+      "literal_hz": 160.0,
+      "warped_hz": 159.99561374965575,
+      "error_semitones": -0.0004746081269797341
+    },
+    {
+      "source_hz": 800,
+      "ratio": 0.5,
+      "literal_hz": 400.0,
+      "warped_hz": 400.27434367560267,
+      "error_semitones": 0.011869757782650871
+    },
+    {
+      "source_hz": 800,
+      "ratio": 2.0,
+      "literal_hz": 1600.0,
+      "warped_hz": 1595.6374058217746,
+      "error_semitones": -0.04726866860305704
+    },
+    {
+      "source_hz": 1600,
+      "ratio": 0.5,
+      "literal_hz": 800.0,
+      "warped_hz": 802.1992704240043,
+      "error_semitones": 0.047527848785689164
+    },
+    {
+      "source_hz": 1600,
+      "ratio": 2.0,
+      "literal_hz": 3200.0,
+      "warped_hz": 3165.6582985830946,
+      "error_semitones": -0.1867963902595127
+    },
+    {
+      "source_hz": 3200,
+      "ratio": 0.5,
+      "literal_hz": 1600.0,
+      "warped_hz": 1617.7399266366524,
+      "error_semitones": 0.19089346491846848
+    },
+    {
+      "source_hz": 3200,
+      "ratio": 2.0,
+      "literal_hz": 6400.0,
+      "warped_hz": 6141.595110740838,
+      "error_semitones": -0.7135020049841952
+    },
+    {
+      "source_hz": 6000,
+      "ratio": 0.5,
+      "literal_hz": 3000.0,
+      "warped_hz": 3120.2452021743416,
+      "error_semitones": 0.6803628713998902
+    },
+    {
+      "source_hz": 6000,
+      "ratio": 2.0,
+      "literal_hz": 12000.0,
+      "warped_hz": 10570.47259673497,
+      "error_semitones": -2.195934312207172
+    },
+    {
+      "source_hz": 10000,
+      "ratio": 0.5,
+      "literal_hz": 5000.0,
+      "warped_hz": 5597.32928681242,
+      "error_semitones": 1.9537263365177846
+    },
+    {
+      "source_hz": 10000,
+      "ratio": 2.0,
+      "literal_hz": 20000.0,
+      "warped_hz": 15176.326440435501,
+      "error_semitones": -4.778128603883149
+    }
+  ],
+  "sources_unchanged": true,
+  "functional_passed": true,
+  "literal_formant_gate_passed": false,
+  "promotion": "unqualified opt-in feasibility only; no integration/default change"
+}

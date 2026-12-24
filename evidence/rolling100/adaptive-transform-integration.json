@@ -1,0 +1,85 @@
+{
+  "schema": "voxshift-rolling100-046-result-v1",
+  "status": "passed",
+  "summary": "/private/tmp/voxshift-rolling100-046/final/summary.json",
+  "before_header_sha256": "2572b014ca587a27fe6d7ff5796df55d19a661dbfa9b9eef570d5f8198af120f",
+  "header_sha256": "1ef014b253a57a70aea909fbbb4cb44fb7e4b9c946358e100396bf61f7e7b269",
+  "sources": {
+    "LowLatencyVoiceEngine.h": "1ef014b253a57a70aea909fbbb4cb44fb7e4b9c946358e100396bf61f7e7b269",
+    "CycleEnvelopePolicy.h": "4a2075675fab31f0c07c60dd75f97ac0312c58501f3f0e0ed202466ead8d0f6c",
+    "VoiceAnalysisReference.h": "d1b75a7060bb8aea00e400711b677968791e0133ed6bf6dca497135ab615eed4",
+    "PitchCorrectionGuard.h": "d5cf0c7c272bc4a8669cd634a5b02131d2daa555ad011c0126994732b667fcb1",
+    "VoiceEngine.h": "fb7d542cfa2fe3ea9c6cf437b2a0a2a2c02079d84c32db24006c5d0aa6c1b788",
+    "InnovationFormantPolicy.h": "7a70d9e547e1591ae7ddc49b33cc4c6e55e0f610fe5537d1ed10c24235a8fc94",
+    "CyclePhasePolicy.h": "5cfc1ec51d326f80acb1513ee095e704572b121ac467e24fb2a63569f35cd639",
+    "CycleTransformPolicy.h": "7a638f757639281cc87f5ff95af4bac7a416e74cc054987b6ad6d8195ae30a53",
+    "CycleResidualPhasePolicy.h": "824c85b1e440c78fb11121e10917734e864d3e6c1c7f6c42e45be9ab4bc29f77",
+    "AdaptiveVoiceTracker.h": "f7e7eae62ddf38a7ea0553a8e72aeef0ed97d9bb957ed9bae28cac1a81c40456"
+  },
+  "runs": {
+    "off": {
+      "legacy_bitwise_equal": true,
+      "actual": {
+        "passed": true,
+        "cases": 60,
+        "per_generation_sizes": true,
+        "stereo": true,
+        "finite": true,
+        "transactional_target_rejection": true,
+        "allocation_hook_positive_control": true,
+        "reset": true,
+        "invalid_mode": true,
+        "cpp_allocations": 0,
+        "cpp_deallocations": 0,
+        "source_alias_witness": {
+          "passed": true,
+          "fixed_h1200_mirror": 0.020003706745829946,
+          "fixed_h848_fold": 0.02000370674582995,
+          "adaptive_h1200": 0.02000370460899805,
+          "adaptive_h848": 6.004257966379707e-10
+        },
+        "engine_bytes": 2743032
+      },
+      "build_warnings": []
+    },
+    "fast": {
+      "legacy_bitwise_equal": true,
+      "actual": {
+        "passed": true,
+        "cases": 60,
+        "per_generation_sizes": true,
+        "stereo": true,
+        "finite": true,
+        "transactional_target_rejection": true,
+        "allocation_hook_positive_control": true,
+        "reset": true,
+        "invalid_mode": true,
+        "cpp_allocations": 0,
+        "cpp_deallocations": 0,
+        "source_alias_witness": {
+          "passed": true,
+          "fixed_h1200_mirror": 0.020003706745829946,
+          "fixed_h848_fold": 0.02000370674582995,
+          "adaptive_h1200": 0.02000370460899805,
+          "adaptive_h848": 6.004257968606417e-10
+        },
+        "engine_bytes": 2743032
+      },
+      "build_warnings": []
+    }
+  },
+  "sanitizers_passed": true,
+  "historical_envelope_suite": "4 tests passed using immutable e6f2cd pin; initial efad invocation correctly rejected before running tests",
+  "production_default_changed": false,
+  "device_install": false,
+  "scope_limits": [
+    "Synthetic actual-engine only; no native wrapper, device, listening, CPU timing, vocals or production promotion.",
+    "The 192k/65Hz witness holds tracker frequency at known truth; it cannot qualify F0 tracking.",
+    "No universal output Nyquist, changing-note alias or latency claim from source oversampling.",
+    "Wide bounded storage increases engine size; memory and CPU device qualification remain."
+  ],
+  "memory_bytes": {
+    "before": 1014472,
+    "after": 2743032
+  }
+}

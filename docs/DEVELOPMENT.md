@@ -4,13 +4,19 @@ Use the [build guide](BUILD.md) to set up compilers and produce a plugin. The
 [API guide](API.md) documents the engine and adapter contracts. For a first
 contribution, start with [CONTRIBUTING.md](../CONTRIBUTING.md).
 
+The maintained [VoxShift skill](../SKILL.md) routes agent-assisted usage,
+development, installation and qualification through these same guides. Keep it
+with the source; installing a skill is separate from installing the plugin.
+
 ## Source layout
 
 | Path | Responsibility |
 | --- | --- |
 | `plugins/VoxShift/src/VoiceEngine.h` | Shared vocal DSP, controls and tracking |
+| `plugins/VoxShift/src/VoxShiftRenderer.h` | Build-time Studio/common/guided selection and rolling setup policy |
 | `plugins/VoxShift/src/PitchCorrectionGuard.h` | Opt-in automatic-correction trust policy and analysis composition |
 | `plugins/VoxShift/src/LowLatencyVoiceEngine.h` | Opt-in streaming cycle-spectrum renderer; experimental and not sound-qualified |
+| `plugins/VoxShift/src/GuidedStereoRealtimeEngine.h` | Optional guided independent-note stereo composition |
 | `plugins/VoxShift/src/VoxShift.cpp` | MPC adapter, parameters, presets, state and meter publication |
 | `desktop/` | JUCE VST3 adapter, editor and desktop build |
 | `framework/`, `scripts/` | Bundled MPC SDK snapshot and documented local extensions |
@@ -76,13 +82,28 @@ quality/CPU experiment and does not disable mandatory downsampling protection.
 Do not describe faster control decisions as lower shifted-audio latency.
 
 The separate [streaming renderer](REALTIME_RENDERER.md) removes the fixed audio
-queue in an opt-in generated native/VST3 build. It changes the algorithm and
+queue in an explicitly selected native/VST3 build. `--renderer rolling` uses one
+phase-safe analysis feed for a stereo recording of the same voice;
+`rolling-independent` retains the guided independent-note composition. Studio
+remains the default. The [selection API](api/renderers.md) documents definitions
+and the common tracker's unsupported independent-note criterion. It changes the algorithm and
 requires its own qualification; it does not inherit Studio sound acceptance.
 Retain the failed candidates and natural-vocal pitch flags. Keep all vocal
 captures on the Mac. Cross-compilation is not device execution, and zero
 reported samples is not a universal sub-2 ms transformed-content result.
 
-## Preserve the latency policy
+Current common-tracker native/VST3 functional and output-preservation checks
+pass for their declared cohorts, but MPC callback measurements still miss their
+deadline. Cold/note feature confirmations, raw peaks and listening also retain
+unqualified cases. Do not promote either rolling build from a successful
+compile, zero queue field or a kernel microbenchmark alone. See
+[current validation scope](VALIDATION.md#experimental-rolling-builds).
+
+## Preserve the Studio latency policy
+
+This section applies to Studio builds. Rolling builds have their own zero-queue
+transport and omit the Studio latency-policy vendor extension and metadata
+worker; never force a 0/2,048-only selector onto another engine.
 
 Native MPC creation selects `AdaptiveNeutral`; VST3 and bare C++ wrapper
 instances default to `FixedStudio`. A genuinely neutral Transpose reset starts
@@ -149,7 +170,7 @@ Each engine is owned by one processing caller. Current DSP runs on the host's
 audio callback thread; neither VoxShift nor the shared kernels automatically
 start multicore audio workers. UI/parameter synchronization is a separate
 concern from parallel processing. Native MPC's latency worker publishes only
-metadata after audio has selected a route. It starts after the native host/effect
+metadata after Studio audio has selected a route. It starts after the native host/effect
 are established and stops before close; VST3 fixed processing does not use it.
 
 Do not allocate, lock, wait, log or perform file I/O in audio processing. Prepare

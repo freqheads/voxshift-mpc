@@ -1,0 +1,4280 @@
+{
+  "schema": "voxshift-rolling100-natural-envelope063-v1",
+  "status": "synthetic-gates-pass-not-production-qualified",
+  "dsp_lab": {
+    "package": "freqheads-dsp-lab",
+    "version": "1.2.0.dev12",
+    "source_commit": "c9708385e89e8054c9dfe0c6010d3214826f5036"
+  },
+  "source_sha256": {
+    "LowLatencyVoiceEngine.h": "39a30e2285d9ccdb1139c0a2e1738f6843b549a0cecd024c3895222e5a91f5a9",
+    "CycleEnvelopePolicy.h": "1b78840e9f33961cd7efe160d979eff67ab733d2f1593b7a948f92d2349e6e41",
+    "VoiceAnalysisReference.h": "d1b75a7060bb8aea00e400711b677968791e0133ed6bf6dca497135ab615eed4",
+    "PitchCorrectionGuard.h": "d5cf0c7c272bc4a8669cd634a5b02131d2daa555ad011c0126994732b667fcb1",
+    "VoiceEngine.h": "fb7d542cfa2fe3ea9c6cf437b2a0a2a2c02079d84c32db24006c5d0aa6c1b788",
+    "InnovationFormantPolicy.h": "6891a454742a6e1839c7f3703004a814237007cd0e44f7116f2c536edabda033",
+    "CyclePhasePolicy.h": "5cfc1ec51d326f80acb1513ee095e704572b121ac467e24fb2a63569f35cd639",
+    "CycleTransformPolicy.h": "7a638f757639281cc87f5ff95af4bac7a416e74cc054987b6ad6d8195ae30a53",
+    "CycleResidualPhasePolicy.h": "824c85b1e440c78fb11121e10917734e864d3e6c1c7f6c42e45be9ab4bc29f77",
+    "AdaptiveVoiceTracker.h": "05162c289977ced2fc538cf34b02fc6d8990fa2f5db00973515fc68679d4eade"
+  },
+  "prior_source_sha256": {
+    "LowLatencyVoiceEngine.h": "5d57821764a955d8ab00b2afc5ae16d9b5b96b9295cf60ca002f6a8e58e79c38",
+    "CycleEnvelopePolicy.h": "4a2075675fab31f0c07c60dd75f97ac0312c58501f3f0e0ed202466ead8d0f6c",
+    "VoiceAnalysisReference.h": "d1b75a7060bb8aea00e400711b677968791e0133ed6bf6dca497135ab615eed4",
+    "PitchCorrectionGuard.h": "d5cf0c7c272bc4a8669cd634a5b02131d2daa555ad011c0126994732b667fcb1",
+    "VoiceEngine.h": "fb7d542cfa2fe3ea9c6cf437b2a0a2a2c02079d84c32db24006c5d0aa6c1b788",
+    "InnovationFormantPolicy.h": "6891a454742a6e1839c7f3703004a814237007cd0e44f7116f2c536edabda033",
+    "CyclePhasePolicy.h": "5cfc1ec51d326f80acb1513ee095e704572b121ac467e24fb2a63569f35cd639",
+    "CycleTransformPolicy.h": "7a638f757639281cc87f5ff95af4bac7a416e74cc054987b6ad6d8195ae30a53",
+    "CycleResidualPhasePolicy.h": "824c85b1e440c78fb11121e10917734e864d3e6c1c7f6c42e45be9ab4bc29f77",
+    "AdaptiveVoiceTracker.h": "05162c289977ced2fc538cf34b02fc6d8990fa2f5db00973515fc68679d4eade"
+  },
+  "profile": {
+    "maxCaptureIntervalMs": 1,
+    "modelGainTimeSeconds": 0.00035,
+    "minimumPitchWindowPeriods": 1,
+    "maximumFormantSemitones": 24,
+    "initializePitchFromFirstEstimate": true,
+    "invalidateModelOnUnvoiced": true,
+    "adaptivePitchAnalysis": true,
+    "allowProvisionalPitch": true,
+    "analysisReference": "stableEnergyChannel",
+    "stabilizeTargetPhase": false,
+    "scaleSourcePhaseResiduals": false,
+    "envelopeProfile": "sourceLineNaturalCubic",
+    "cycleTransformMode": "adaptiveSourceOversampled",
+    "preferStableYinOnCrossingConflict": true
+  },
+  "engine_bytes": 3136288,
+  "prior_engine_bytes": 2743032,
+  "integration": {
+    "off": {
+      "passed": true,
+      "legacy_exact": true,
+      "before": {
+        "sha256": "70a4e365f4f176e772e144cff970cc091bc927bf9112d472876a4284b8b27b61",
+        "bytes": 234722880
+      },
+      "after": {
+        "sha256": "70a4e365f4f176e772e144cff970cc091bc927bf9112d472876a4284b8b27b61",
+        "bytes": 234722880
+      },
+      "capture": {
+        "returncode": 0,
+        "stderr": "",
+        "result": {
+          "passed": true,
+          "cases": 80,
+          "per_generation_sizes": true,
+          "stereo": true,
+          "finite": true,
+          "transactional_target_rejection": true,
+          "allocation_hook_positive_control": true,
+          "reset": true,
+          "invalid_mode": true,
+          "cpp_allocations": 0,
+          "cpp_deallocations": 0,
+          "source_alias_witness": {
+            "passed": true,
+            "fixed_h1200_mirror": 0.020003706745829946,
+            "fixed_h848_fold": 0.02000370674582995,
+            "adaptive_h1200": 0.02000370460899805,
+            "adaptive_h848": 6.004257966379707e-10
+          },
+          "engine_bytes": 3136288
+        }
+      },
+      "envelope_contracts": {
+        "passed": true,
+        "exact_source_knots": true,
+        "invalid_input_preserves": true,
+        "targets_finite_and_gate": true,
+        "silence_reset": true,
+        "allocation_positive_control": true,
+        "cpp_allocations": 0,
+        "cpp_deallocations": 0
+      },
+      "spline_scipy_max_log_error": 1.7763568394002505e-15,
+      "builds": [
+        {
+          "kind": "before",
+          "command": [
+            "c++",
+            "-std=c++17",
+            "-O2",
+            "-fvisibility=hidden",
+            "-fvisibility-inlines-hidden",
+            "-ffunction-sections",
+            "-fdata-sections",
+            "-Wall",
+            "-Wextra",
+            "-pedantic",
+            "-isystem",
+            "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+            "-ffp-contract=off",
+            "-I/private/tmp/voxshift-rolling100-spline-pin-env/lib/python3.13/site-packages/dsp_lab/include",
+            "-I/private/tmp/voxshift-rolling100-063/before",
+            "/private/tmp/voxshift-rolling100-063/integration001/rolling100_063_legacy_probe.cpp",
+            "-o",
+            "/private/tmp/voxshift-rolling100-063/integration001/before-off"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "",
+          "binary_sha256": "122184ba29ac37c84cfec40753c54517c84659bf9e1ee3822db73389da32038a"
+        },
+        {
+          "kind": "after",
+          "command": [
+            "c++",
+            "-std=c++17",
+            "-O2",
+            "-fvisibility=hidden",
+            "-fvisibility-inlines-hidden",
+            "-ffunction-sections",
+            "-fdata-sections",
+            "-Wall",
+            "-Wextra",
+            "-pedantic",
+            "-isystem",
+            "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+            "-ffp-contract=off",
+            "-I/private/tmp/voxshift-rolling100-spline-pin-env/lib/python3.13/site-packages/dsp_lab/include",
+            "-I/private/tmp/voxshift-rolling100-063/integration001/source",
+            "/private/tmp/voxshift-rolling100-063/integration001/rolling100_063_legacy_probe.cpp",
+            "-o",
+            "/private/tmp/voxshift-rolling100-063/integration001/after-off"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "",
+          "binary_sha256": "e2f98ba37b787b3aa9641f465c10536895586e5db16ce9e219294b41f0acb2de"
+        },
+        {
+          "kind": "capture",
+          "command": [
+            "c++",
+            "-std=c++17",
+            "-O2",
+            "-fvisibility=hidden",
+            "-fvisibility-inlines-hidden",
+            "-ffunction-sections",
+            "-fdata-sections",
+            "-Wall",
+            "-Wextra",
+            "-pedantic",
+            "-isystem",
+            "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+            "-ffp-contract=off",
+            "-I/private/tmp/voxshift-rolling100-spline-pin-env/lib/python3.13/site-packages/dsp_lab/include",
+            "-I/private/tmp/voxshift-rolling100-063/integration001/source",
+            "/private/tmp/voxshift-rolling100-063/integration001/rolling100_063_natural_capture_probe.cpp",
+            "-o",
+            "/private/tmp/voxshift-rolling100-063/integration001/capture-off"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "",
+          "binary_sha256": "2351de5dbb092a9e09d11ba4c5c58168ee7d19b826caa1ab8243319f72d0f3eb"
+        },
+        {
+          "kind": "envelope",
+          "command": [
+            "c++",
+            "-std=c++17",
+            "-O2",
+            "-fvisibility=hidden",
+            "-fvisibility-inlines-hidden",
+            "-ffunction-sections",
+            "-fdata-sections",
+            "-Wall",
+            "-Wextra",
+            "-pedantic",
+            "-isystem",
+            "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+            "-ffp-contract=off",
+            "-I/private/tmp/voxshift-rolling100-spline-pin-env/lib/python3.13/site-packages/dsp_lab/include",
+            "-I/private/tmp/voxshift-rolling100-063/integration001/source",
+            "/private/tmp/voxshift-rolling100-063/integration001/rolling100_063_envelope_probe.cpp",
+            "-o",
+            "/private/tmp/voxshift-rolling100-063/integration001/envelope-off"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "",
+          "binary_sha256": "e84b8de498b55bf13256026fb40d34c1d33e3df0b13dc9ddeb59020c4225b45a"
+        }
+      ]
+    },
+    "fast": {
+      "passed": true,
+      "legacy_exact": true,
+      "before": {
+        "sha256": "b5c12f0e3c2642d1a95576e3cfb85124cac1128f044b0928cfd884c037cf1918",
+        "bytes": 234722880
+      },
+      "after": {
+        "sha256": "b5c12f0e3c2642d1a95576e3cfb85124cac1128f044b0928cfd884c037cf1918",
+        "bytes": 234722880
+      },
+      "capture": {
+        "returncode": 0,
+        "stderr": "",
+        "result": {
+          "passed": true,
+          "cases": 80,
+          "per_generation_sizes": true,
+          "stereo": true,
+          "finite": true,
+          "transactional_target_rejection": true,
+          "allocation_hook_positive_control": true,
+          "reset": true,
+          "invalid_mode": true,
+          "cpp_allocations": 0,
+          "cpp_deallocations": 0,
+          "source_alias_witness": {
+            "passed": true,
+            "fixed_h1200_mirror": 0.020003706745829946,
+            "fixed_h848_fold": 0.02000370674582995,
+            "adaptive_h1200": 0.02000370460899805,
+            "adaptive_h848": 6.004257968606417e-10
+          },
+          "engine_bytes": 3136288
+        }
+      },
+      "envelope_contracts": {
+        "passed": true,
+        "exact_source_knots": true,
+        "invalid_input_preserves": true,
+        "targets_finite_and_gate": true,
+        "silence_reset": true,
+        "allocation_positive_control": true,
+        "cpp_allocations": 0,
+        "cpp_deallocations": 0
+      },
+      "spline_scipy_max_log_error": 1.7763568394002505e-15,
+      "builds": [
+        {
+          "kind": "before",
+          "command": [
+            "c++",
+            "-std=c++17",
+            "-O2",
+            "-fvisibility=hidden",
+            "-fvisibility-inlines-hidden",
+            "-ffunction-sections",
+            "-fdata-sections",
+            "-Wall",
+            "-Wextra",
+            "-pedantic",
+            "-isystem",
+            "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+            "-ffp-contract=fast",
+            "-I/private/tmp/voxshift-rolling100-spline-pin-env/lib/python3.13/site-packages/dsp_lab/include",
+            "-I/private/tmp/voxshift-rolling100-063/before",
+            "/private/tmp/voxshift-rolling100-063/integration001/rolling100_063_legacy_probe.cpp",
+            "-o",
+            "/private/tmp/voxshift-rolling100-063/integration001/before-fast"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "",
+          "binary_sha256": "a22fa7153549b4b2135ff824d106dd8aee1bd6c27bcf4e0d491ea52991ea4e2e"
+        },
+        {
+          "kind": "after",
+          "command": [
+            "c++",
+            "-std=c++17",
+            "-O2",
+            "-fvisibility=hidden",
+            "-fvisibility-inlines-hidden",
+            "-ffunction-sections",
+            "-fdata-sections",
+            "-Wall",
+            "-Wextra",
+            "-pedantic",
+            "-isystem",
+            "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+            "-ffp-contract=fast",
+            "-I/private/tmp/voxshift-rolling100-spline-pin-env/lib/python3.13/site-packages/dsp_lab/include",
+            "-I/private/tmp/voxshift-rolling100-063/integration001/source",
+            "/private/tmp/voxshift-rolling100-063/integration001/rolling100_063_legacy_probe.cpp",
+            "-o",
+            "/private/tmp/voxshift-rolling100-063/integration001/after-fast"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "",
+          "binary_sha256": "bceeb74cd0f3e8923eadcee28f91f5b8de83db4c0593eebee1539ba80dd30e85"
+        },
+        {
+          "kind": "capture",
+          "command": [
+            "c++",
+            "-std=c++17",
+            "-O2",
+            "-fvisibility=hidden",
+            "-fvisibility-inlines-hidden",
+            "-ffunction-sections",
+            "-fdata-sections",
+            "-Wall",
+            "-Wextra",
+            "-pedantic",
+            "-isystem",
+            "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+            "-ffp-contract=fast",
+            "-I/private/tmp/voxshift-rolling100-spline-pin-env/lib/python3.13/site-packages/dsp_lab/include",
+            "-I/private/tmp/voxshift-rolling100-063/integration001/source",
+            "/private/tmp/voxshift-rolling100-063/integration001/rolling100_063_natural_capture_probe.cpp",
+            "-o",
+            "/private/tmp/voxshift-rolling100-063/integration001/capture-fast"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "",
+          "binary_sha256": "fa5cf7a94d93ba4f27d13700b64b4e264e6ecd0dc67298bac93278a82030f51a"
+        },
+        {
+          "kind": "envelope",
+          "command": [
+            "c++",
+            "-std=c++17",
+            "-O2",
+            "-fvisibility=hidden",
+            "-fvisibility-inlines-hidden",
+            "-ffunction-sections",
+            "-fdata-sections",
+            "-Wall",
+            "-Wextra",
+            "-pedantic",
+            "-isystem",
+            "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+            "-ffp-contract=fast",
+            "-I/private/tmp/voxshift-rolling100-spline-pin-env/lib/python3.13/site-packages/dsp_lab/include",
+            "-I/private/tmp/voxshift-rolling100-063/integration001/source",
+            "/private/tmp/voxshift-rolling100-063/integration001/rolling100_063_envelope_probe.cpp",
+            "-o",
+            "/private/tmp/voxshift-rolling100-063/integration001/envelope-fast"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "",
+          "binary_sha256": "af29afbd5ea02d521fceb25825a21071dbfb8a10ba4f156d45fdb460539c7c53"
+        }
+      ]
+    }
+  },
+  "grid": {
+    "build": {
+      "argv": [
+        "c++",
+        "-std=c++17",
+        "-O2",
+        "-fvisibility=hidden",
+        "-fvisibility-inlines-hidden",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-isystem",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+        "-I/private/tmp/voxshift-rolling100-063/grid-freeze001/source",
+        "-I/private/tmp/voxshift-rolling100-spline-pin-env/lib/python3.13/site-packages/dsp_lab/include",
+        "/private/tmp/voxshift-rolling100-063/grid-freeze001/rolling100_050_candidate_probe.cpp",
+        "-o",
+        "/private/tmp/voxshift-rolling100-063/grid-run001/probe"
+      ],
+      "binary_sha256": "6efe125e5aab9c8b9558ff805101228493a7c7c043baaf4c3db96047ea84685d",
+      "compiler": "Apple clang version 21.0.0 (clang-2100.3.34.2)\nTarget: arm64-apple-darwin25.6.0\nThread model: posix\nInstalledDir: /Library/Developer/CommandLineTools/usr/bin\n",
+      "package": {
+        "package": "freqheads-dsp-lab",
+        "version": "1.2.0.dev12",
+        "source_commit": "c9708385e89e8054c9dfe0c6010d3214826f5036"
+      }
+    },
+    "runtime_all_pass": true,
+    "neutral_all_exact": true,
+    "pitch_counts": {
+      "pass": 90,
+      "fail": 0,
+      "inconclusive": 36
+    },
+    "formant_counts": {
+      "pass": 35,
+      "fail": 0,
+      "inconclusive": 1
+    },
+    "leakage_counts": {
+      "pass": 12,
+      "fail": 0
+    },
+    "scope": "Standalone actual .tick engine, one48000Hz/block128 productioncompilerrecipe, no native/VST3/MPC, natural vocals, listening, CPUtiming or sub5ms transformedresponse qualification. Zero audioqueue and model history remain separate."
+  },
+  "cases": [
+    {
+      "id": "steady65-p-12f-12",
+      "source": "steady65",
+      "pitch_st": -12,
+      "formant_st": -12,
+      "raw_peak": 1.247305154800415,
+      "tail_peak": 0.007580828387290239,
+      "leading_silence_peak": 0.0,
+      "neutral_exact": null,
+      "runtime_checks": {
+        "modelFailures": true,
+        "futureReadAttempts": true,
+        "staleReadAttempts": true,
+        "filterFailures": true
+      },
+      "runtime_pass": true,
+      "sha256": {
+        "audio_sha256": "bd9916af6003419ae4caf343b3a835bd576d8a3bf6d23f9c331c5ab2662ee838",
+        "stems_sha256": "7c6515874aef639780c1aef544dbf6c6840f3f03ad308e62f9f131ac52011152",
+        "observations_sha256": "9f94b584f505fe0fc41e260c7f6b9d9330b35976ef1bdc2a5f537c9ac843bc96"
+      },
+      "pitch_windows": [
+        {
+          "truth_mean_hz": 32.5,
+          "error_cents": -0.0028014352674782944,
+          "source_and_ideal_observer_qualified": true,
+          "pitch_gate": true,
+          "observed": {
+            "voiced": true,
+            "reason": "voiced",
+            "frequency_hz": 32.49994740943746,
+            "confidence": 0.9999558665315701
+          }
+        },
+        {
+          "truth_mean_hz": 32.5,
+          "error_cents": -0.0033535177109127404,
+          "source_and_ideal_observer_qualified": true,
+          "pitch_gate": true,
+          "observed": {
+            "voiced": true,
+            "reason": "voiced",
+            "frequency_hz": 32.499937045357846,
+            "confidence": 0.999961644525539
+          }
+        }
+      ],
+      "formants": {
+        "errors_st": [
+          0.027290684748436878,
+          -0.005386726794150032,
+          -0.004975424457597551
+        ],
+        "calibration_key": "steady65:-12,-12",
+        "source_calibrated_indices": [
+          0,
+          1,
+          2
+        ],
+        "gate": true,
+        "centers_hz": [
+          400.6310459571361,
+          799.7511190889444,
+          1599.5402392109186
+        ]
+      }
+    },
+    {
+      "id": "steady65-p-12f+0",
+      "source": "steady65",
+      "pitch_st": -12,
+      "formant_st": 0,
+      "raw_peak": 2.404974937438965,
+      "tail_peak": 0.007586765103042126,
+      "leading_silence_peak": 0.0,
+      "neutral_exact": null,
+      "runtime_checks": {
+        "modelFailures": true,
+        "futureReadAttempts": true,
+        "staleReadAttempts": true,
+        "filterFailures": true
+      },
+      "runtime_pass": true,
+      "sha256": {
+        "audio_sha256": "e7b12fd53f606ee8f144383bfa5ef01d8cf165d4bb6136dfb675daf0eb140c4c",
+        "stems_sha256": "24c20c6f48677cd454375034e1cc878c2c9391d582dbef879c3006701e8cbe00",
+        "observations_sha256": "9f0cd00cc019e728b32f38c9ca8db9e9f1b042ae57b0df0d607dcfdc9c45395a"
+      },
+      "pitch_windows": [
+        {
+          "truth_mean_hz": 32.5,
+          "error_cents": -0.0034666614126226247,
+          "source_and_ideal_observer_qualified": true,
+          "pitch_gate": true,
+          "observed": {
+            "voiced": true,
+            "reason": "voiced",
+            "frequency_hz": 32.49993492134517,
+            "confidence": 0.9998277851834272
+          }
+        },
+        {
+          "truth_mean_hz": 32.5,
+          "error_cents": -0.0035364639219659776,
+          "source_and_ideal_observer_qualified": true,
+          "pitch_gate": true,
+          "observed": {
+            "voiced": true,
+            "reason": "voiced",
+            "frequency_hz": 32.49993361096373,
+            "confidence": 0.9998522745318754
+          }
+        }
+      ],
+      "formants": {
+        "errors_st": [
+          0.0221523056078991,
+          -0.005561882369909094,
+          -0.010333036504489279
+        ],
+        "calibration_key": "steady65:-12,0",
+        "source_calibrated_indices": [
+          0,
+          1,
+          2
+        ],
+        "gate": true,
+        "centers_hz": [
+          801.0243090747998,
+          1599.4860554833328,
+          3198.0906191742256
+        ]
+      }
+    },
+    {
+      "id": "steady65-p-12f+12",
+      "source": "steady65",
+      "pitch_st": -12,
+      "formant_st": 12,
+      "raw_peak": 4.5979533195495605,
+      "tail_peak": 0.007572258822619915,
+      "leading_silence_peak": 0.0,
+      "neutral_exact": null,
+      "runtime_checks": {
+        "modelFailures": true,
+        "futureReadAttempts": true,
+        "staleReadAttempts": true,
+        "filterFailures": true
+      },
+      "runtime_pass": true,
+      "sha256": {
+        "audio_sha256": "b36a6232d5f2c367979dea986d899e5d308cbc4a0e3d165eec7c9b7809936086",
+        "stems_sha256": "24a663a864834676f4e239876da80f51d8f3c75d9e6ed79f5b7cac7a365ffc90",
+        "observations_sha256": "b7aaee87705af1059af626ca9931fc1a7af93dcde50c358e2f31db904e4a5ddd"
+      },
+      "pitch_windows": [
+        {
+          "truth_mean_hz": 32.5,
+          "error_cents": -0.006284541906462374,
+          "source_and_ideal_observer_qualified": true,
+          "pitch_gate": true,
+          "observed": {
+            "voiced": true,
+            "reason": "voiced",
+            "frequency_hz": 32.499882022167164,
+            "confidence": 0.9993232457163186
+          }
+        },
+        {
+          "truth_mean_hz": 32.5,
+          "error_cents": -0.006259625141672339,
+          "source_and_ideal_observer_qualified": true,
+          "pitch_gate": true,
+          "observed": {
+            "voiced": true,
+            "reason": "voiced",
+            "frequency_hz": 32.49988248992132,
+            "confidence": 0.999418533998267
+          }
+        }
+      ],
+      "formants": {
+        "errors_st": [
+          0.021159384459306395,
+          -0.0121503922954458,
+          -0.003097035956754132
+        ],
+        "calibration_key": "steady65:-12,12",
+        "source_calibrated_indices": [
+          0,
+          1,
+          2
+        ],
+        "gate": true,
+        "centers_hz": [
+          1601.9567378899937,
+          3197.7549185529942,
+          6398.855194805715
+        ]
+      }
+    },
+    {
+      "id": "steady65-p+0f-12",
+      "source": "steady65",
+      "pitch_st": 0,
+      "formant_st": -12,
+      "raw_peak": 1.2315820455551147,
+      "tail_peak": 0.0035525518469512463,
+      "leading_silence_peak": 0.0,
+      "neutral_exact": null,
+      "runtime_checks": {
+        "modelFailures": true,
+        "futureReadAttempts": true,
+        "staleReadAttempts": true,
+        "filterFailures": true
+      },
+      "runtime_pass": true,
+      "sha256": {
+        "audio_sha256": "5c2ce761439b56413a42d7c8ce4d1a799bee292cd6940e963671bdae2b3511fb",
+        "stems_sha256": "cf5af8b9ac0969ebdf4e384c1db3d8a52552b8d27c114f666ed126c3623f0199",
+        "observations_sha256": "7f3510d4f2f85ba5c9dae3af45f2471960dd77479d6da95ba574e02c42f0604a"
+      },
+      "pitch_windows": [
+        {
+          "truth_mean_hz": 65.0,
+          "error_cents": 0.0029125878818688842,
+          "source_and_ideal_observer_qualified": true,
+          "pitch_gate": true,
+          "observed": {
+            "voiced": true,
+            "reason": "voiced",
+            "frequency_hz": 65.00010935457956,
+            "confidence": 0.9982687939953951
+          }
+        },
+        {
+          "truth_mean_hz": 65.0,
+          "error_cents": 0.0040250814022925185,
+          "source_and_ideal_observer_qualified": true,
+          "pitch_gate": true,
+          "observed": {
+            "voiced": true,
+            "reason": "voiced",
+            "frequency_hz": 65.0001511237579,
+            "confidence": 0.9982173625998851
+          }
+        }
+      ],
+      "formants": {
+        "errors_st": [
+          0.03959703976334673,
+          -0.007481279174765647,
+          -0.0031861170916892678
+        ],
+        "calibration_key": "steady65:0,-12",
+        "source_calibrated_indices": [
+          0,
+          1,
+          2
+        ],
+        "gate": true,
+        "centers_hz": [
+          400.9159329507095,
+          799.6543661812581,
+          1599.70556735026
+        ]
+      }
+    },
+    {
+      "id": "steady65-p+0f+0",
+      "source": "steady65",
+      "pitch_st": 0,
+      "formant_st": 0,
+      "raw_peak": 1.2473057508468628,
+      "tail_peak": 0.0,
+      "leading_silence_peak": 0.0,
+      "neutral_exact": true,
+      "runtime_checks": {
+        "modelFailures": true,
+        "futureReadAttempts": true,
+        "staleReadAttempts": true,
+        "filterFailures": true
+      },
+      "runtime_pass": true,
+      "sha256": {
+        "audio_sha256": "e166cf184245c1d3145d091ace37b103044e33750f095b878de5eab2021e787e",
+        "stems_sha256": "d256b9fff83b990774a866dfb0455865dc5edf89bb6120bbcc0208fc162979cc",
+        "observations_sha256": "3bba9d94c4f18fc53547c1d0943313a3d3ce003e921d0aadd0469791a8e0458f"
+      },
+      "pitch_windows": [
+        {
+          "truth_mean_hz": 65.0,
+          "error_cents": 0.002908962718700469,
+          "source_and_ideal_observer_qualified": true,
+          "pitch_gate": true,
+          "observed": {
+            "voiced": true,
+            "reason": "voiced",
+            "frequency_hz": 65.00010921847088,
+            "confidence": 0.9934567190358379
+          }
+        },
+        {
+          "truth_mean_hz": 65.0,
+          "error_cents": 0.0036012308304477934,
+          "source_and_ideal_observer_qualified": true,
+          "pitch_gate": true,
+          "observed": {
+            "voiced": true,
+            "reason": "voiced",
+            "frequency_hz": 65.00013521005295,
+            "confidence": 0.9932739533180689
+          }
+        }
+      ],
+      "formants": {
+        "errors_st": [
+          0.02704084184503836,
+          -0.003487417329541064,
+          -0.0033114868116520045
+        ],
+        "calibration_key": "steady65:0,0",
+        "source_calibrated_indices": [
+          0,
+          1,
+          2
+        ],
+        "gate": true,
+        "centers_hz": [
+          801.2505285902362,
+          1599.6777266620538,
+          3199.387965803982
+        ]
+      }
+    },
+    {
+      "id": "steady65-p+0f+12",
+      "source": "steady65",
+      "pitch_st": 0,
+      "formant_st": 12,
+      "raw_peak": 2.404827117919922,
+      "tail_peak": 0.005079996772110462,
+      "leading_silence_peak": 0.0,
+      "neutral_exact": null,
+      "runtime_checks": {
+        "modelFailures": true,
+        "futureReadAttempts": true,
+        "staleReadAttempts": true,
+        "filterFailures": true
+      },
+      "runtime_pass": true,
+      "sha256": {
+        "audio_sha256": "89ccb628aa5baa50e06e164311ee5071d2f30641948d9b81df4d2a020c59f6a4",
+        "stems_sha256": "32a18eda0530d0c1e2e43bf559d2311dac14635de140b6476c72a8387b0368b1",
+        "observations_sha256": "df874da0d9bde5944896c7b7f686323e701ab370b6a0a76ade925e7edf20fcf3"
+      },
+      "pitch_windows": [
+        {
+          "truth_mean_hz": 65.0,
+          "error_cents": 0.0077390443871083025,
+          "source_and_ideal_observer_qualified": true,
+          "pitch_gate": true,
+          "observed": {
+            "voiced": true,
+            "reason": "voiced",
+            "frequency_hz": 65.00029056672597,
+            "confidence": 0.9745317642738215
+          }
+        },
+        {
+          "truth_mean_hz": 65.0,
+          "error_cents": 0.008972653646564238,
+          "source_and_ideal_observer_qualified": true,
+          "pitch_gate": true,
+          "observed": {
+            "voiced": true,
+            "reason": "voiced",
+            "frequency_hz": 65.00033688339177,
+            "confidence": 0.9739256007046811
+          }
+        }
+      ],
+      "formants": {
+        "errors_st": [
+          0.025075660936475654,
+          -0.0035346889435882763,
+          -0.0030383204124429016
+        ],
+        "calibration_key": "steady65:0,12",
+        "source_calibrated_indices": [
+          0,
+          1,
+          2
+        ],
+        "gate": true,
+        "centers_hz": [
+          1602.3191623203472,
+          3199.34671744638,
+          6398.876896833991
+        ]
+      }
+    },
+    {
+      "id": "steady65-p+12f-12",
+      "source": "steady65",
+      "pitch_st": 12,
+      "formant_st": -12,
+      "raw_peak": 1.2315820455551147,
+      "tail_peak": 0.00772522110491991,
+      "leading_silence_peak": 0.0,
+      "neutral_exact": null,
+      "runtime_checks": {
+        "modelFailures": true,
+        "futureReadAttempts": true,
+        "staleReadAttempts": true,
+        "filterFailures": true
+      },
+      "runtime_pass": true,
+      "sha256": {
+        "audio_sha256": "b6331729daaad780406028b8bc0877ffdfcfa1a5cf25baedf049253612ce82b7",
+        "stems_sha256": "be48263442602091fb1919fba2e2bad39707705b334ae57a6a1ed9d663a97b68",
+        "observations_sha256": "c76c270352906417c818ec7c3175d225947c6282585d4f24fdcf264157b2f2d4"
+      },
+      "pitch_windows": [
+        {
+          "truth_mean_hz": 130.0,
+          "error_cents": 0.03537674801522496,
+          "source_and_ideal_observer_qualified": true,
+          "pitch_gate": true,
+          "observed": {
+            "voiced": true,
+            "reason": "voiced",
+            "frequency_hz": 130.00265650056588,
+            "confidence": 0.9995482066741356
+          }
+        },
+        {
+          "truth_mean_hz": 130.0,
+          "error_cents": 0.03529857298513411,
+          "source_and_ideal_observer_qualified": true,
+          "pitch_gate": true,
+          "observed": {
+            "voiced": true,
+            "reason": "voiced",
+            "frequency_hz": 130.0026506302092,
+            "confidence": 0.999548142641634
+          }
+        }
+      ],
+      "formants": {
+        "errors_st": [
+          0.15149563550186174,
+          -0.063772384719839,
+          -0.004975339465493852
+        ],
+        "calibration_key": "steady65:12,-12",
+        "source_calibrated_indices": [
+          0,
+          1,
+          2
+        ],
+        "gate": true,
+        "centers_hz": [
+          403.51565224984915,
+          797.0585111042946,
+          1599.5402470635997
+        ]
+      },
+      "octave_up_source_odd_leakage": {
+        "db_relative_wet_rms": -69.12899083257935,
+        "gate": true
+      }
+    },
+    {
+      "id": "steady65-p+12f+0",
+      "source": "steady65",
+      "pitch_st": 12,
+      "formant_st": 0,
+      "raw_peak": 1.2315820455551147,
+      "tail_peak": 0.007568536326289177,
+      "leading_silence_peak": 0.0,
+      "neutral_exact": null,
+      "runtime_checks": {
+        "modelFailures": true,
+        "futureReadAttempts": true,
+        "staleReadAttempts": true,
+        "filterFailures": true
+      },
+      "runtime_pass": true,
+      "sha256": {
+        "audio_sha256": "057eb61ebaecfdb73f47f2ed1a32064b76c7c985d2adb52be5c24a17445fdbb7",
+        "stems_sha256": "09995af756a64a969add619f7a78ff64d29c7e2e232968ce128fa109c0ddc219",
+        "observations_sha256": "d363e0752f4da1b080b76c8b2a880edd6f2dd2ff636f3fe5502f1d442b5ade6d"
+      },
+      "pitch_windows": [
+        {
+          "truth_mean_hz": 130.0,
+          "error_cents": 0.024249450054335247,
+          "source_and_ideal_observer_qualified": true,
+          "pitch_gate": true,
+          "observed": {
+            "voiced": true,
+            "reason": "voiced",
+            "frequency_hz": 130.0018209268625,
+            "confidence": 0.9983180605803792
+          }
+        },
+        {
+          "truth_mean_hz": 130.0,
+          "error_cents": 0.02421467953413451,
+          "source_and_ideal_observer_qualified": true,
+          "pitch_gate": true,
+          "observed": {
+            "voiced": true,
+            "reason": "voiced",
+            "frequency_hz": 130.00181831587477,
+            "confidence": 0.9983179595988453
+          }
+        }
+      ],
+      "formants": {
+        "errors_st": [
+          0.04018476931708275,
+          -0.00666330623769671,
+          -0.0002304108783836692
+        ],
+        "calibration_key": "steady65:12,0",
+        "source_calibrated_indices": [
+          0,
+          1,
+          2
+        ],
+        "gate": true,
+        "centers_hz": [
+          801.8590874249544,
+          1599.384298238024,
+          3199.9574113098824
+        ]
+      },
+      "octave_up_source_odd_leakage": {
+        "db_relative_wet_rms": -72.00487882270379,
+        "gate": true
+      }
+    },
+    {
+      "id": "steady65-p+12f+12",
+      "source": "steady65",
+      "pitch_st": 12,
+      "formant_st": 12,
+      "raw_peak": 1.2315820455551147,
+      "tail_peak": 0.007582386489957571,
+      "leading_silence_peak": 0.0,
+      "neutral_exact": null,
+      "runtime_checks": {
+        "modelFailures": true,
+        "futureReadAttempts": true,
+        "staleReadAttempts": true,
+        "filterFailures": true
+      },
+      "runtime_pass": true,
+      "sha256": {
+        "audio_sha256": "9c21ab1ca1173d403870f8c41f0cef32a2dff0e999d32936393b9c58a5a4ffa4",
+        "stems_sha256": "c1420a6e6fbf39a4c0194ebde192b9dbd3e9bf0bcb02f84785e19f1b14f186c4",
+        "observations_sha256": "cbef0cfe7417765b2a57a24b77b37cd39c63eed91bcb048ca532cdb0d1884b08"
+      },
+      "pitch_windows": [
+        {
+          "truth_mean_hz": 130.0,
+          "error_cents": 0.052195102578857566,
+          "source_and_ideal_observer_qualified": true,
+          "pitch_gate": true,
+          "observed": {
+            "voiced": true,
+            "reason": "voiced",
+            "frequency_hz": 130.00391943863752,
+            "confidence": 0.993439838942682
+          }
+        },
+        {
+          "truth_mean_hz": 130.0,
+          "error_cents": 0.05218879822335963,
+          "source_and_ideal_observer_qualified": true,
+          "pitch_gate": true,
+          "observed": {
+            "voiced": true,
+            "reason": "voiced",
+            "frequency_hz": 130.00391896522322,
+            "confidence": 0.9934395134438943
+          }
+        }
+      ],
+      "formants": {
+        "errors_st": [
+          0.028081653139482046,
+          -0.0002521454632944191,
+          -0.004809792745401482
+        ],
+        "calibration_key": "steady65:12,12",
+        "source_calibrated_indices": [
+          0,
+          1,
+          2
+        ],
+        "gate": true,
+        "centers_hz": [
+          1602.5974018277122,
+          3199.953393961538,
+          6398.22217002419
+        ]
+      },
+      "octave_up_source_odd_leakage": {
+        "db_relative_wet_rms": -74.87745531664547,
+        "gate": true
+      }
+    },
+    {
+      "id": "steady110-p-12f-12",
+      "source": "steady110",
+      "pitch_st": -12,
+      "formant_st": -12,
+      "raw_peak": 0.9582148194313049,
+      "tail_peak": 0.005593578796833754,
+      "leading_silence_peak": 0.0,
+      "neutral_exact": null,
+      "runtime_checks": {
+        "modelFailures": true,
+        "futureReadAttempts": true,
+        "staleReadAttempts": true,
+        "filterFailures": true
+      },
+      "runtime_pass": true,
+      "sha256": {
+        "audio_sha256": "051c5c973d97de3440b28142403cfbc3d0b4bb60ce927797f524a2f3db495346",
+        "stems_sha256": "07ae5151684d41d8f73d3abb9516c88c14d37600a81b80f708eaeb3b2b0a0208",
+        "observations_sha256": "3e12956d75b28a475c81c5be99a980f0f0f40e2df9a8e4b62b2fe830a4902246"
+      },
+      "pitch_windows": [
+        {
+          "truth_mean_hz": 55.0,
+          "error_cents": -0.012780093104001283,
+          "source_and_ideal_observer_qualified": true,
+          "pitch_gate": true,
+          "observed": {
+            "voiced": true,
+            "reason": "voiced",
+            "frequency_hz": 54.99959398757975,
+            "confidence": 0.9994682538922335
+          }
+        },
+        {
+          "truth_mean_hz": 55.0,
+          "error_cents": -0.012365929049025266,
+          "source_and_ideal_observer_qualified": true,
+          "pitch_gate": true,
+          "observed": {
+            "voiced": true,
+            "reason": "voiced",
+            "frequency_hz": 54.99960714516385,
+            "confidence": 0.9994247879629147
+          }
+        }
+      ],
+      "formants": {
+        "errors_st": [
+          0.03139544864451874,
+          -0.006231881861101903,
+          -0.0047909349090348875
+        ],
+        "calibration_key": "steady110:-12,-12",
+        "source_calibrated_indices": [
+          0,
+          1,
+          2
+        ],
+        "gate": true,
+        "centers_hz": [
+          400.7260470244241,
+          799.7120777350137,
+          1599.5572848570096
+        ]
+      }
+    },
+    {
+      "id": "steady110-p-12f+0",
+      "source": "steady110",
+      "pitch_st": -12,
+      "formant_st": 0,
+      "raw_peak": 1.8478772640228271,
+      "tail_peak": 0.004434952046722174,
+      "leading_silence_peak": 0.0,
+      "neutral_exact": null,
+      "runtime_checks": {
+        "modelFailures": true,
+        "futureReadAttempts": true,
+        "staleReadAttempts": true,
+        "filterFailures": true
+      },
+      "runtime_pass": true,
+      "sha256": {
+        "audio_sha256": "c70a9af09aa5a72784ceab3ee73c4864bbd69756133e5988b97c46a6c4d8a774",
+        "stems_sha256": "773ae953de4a24edbe715ff675d64afb3259c3313733cf636c1a232df3d298b9",
+        "observations_sha256": "e5bd3bbc6b82fa7c5159f700d39638d342ab7987cb2c2941ea7fe7f5d428ec21"
+      },
+      "pitch_windows": [
+        {
+          "truth_mean_hz": 55.0,
+          "error_cents": -0.015753700326015026,
+          "source_and_ideal_observer_qualified": true,
+          "pitch_gate": true,
+          "observed": {
+            "voiced": true,
+            "reason": "voiced",
+            "frequency_hz": 54.99949951909958,
+            "confidence": 0.9979292980712925
+          }
+        },
+        {
+          "truth_mean_hz": 55.0,
+          "error_cents": -0.015201973636247023,
+          "source_and_ideal_observer_qualified": true,
+          "pitch_gate": true,
+          "observed": {
+            "voiced": true,
+            "reason": "voiced",
+            "frequency_hz": 54.99951704688368,
+            "confidence": 0.9977558656058335
+          }
+        }
+      ],
+      "formants": {
+        "errors_st": [
+          0.017499290283871115,
+          -0.0054795286928400935,
+          -0.006492645166351424
+        ],
+        "calibration_key": "steady110:-12,0",
+        "source_calibrated_indices": [
+          0,
+          1,
+          2
+        ],
+        "gate": true,
+        "centers_hz": [
+          800.8090477380979,
+          1599.493664152505,
+          3198.8001293566927
+        ]
+      }
+    },
+    {
+      "id": "steady110-p-12f+12",
+      "source": "steady110",
+      "pitch_st": -12,
+      "formant_st": 12,
+      "raw_peak": 3.5332372188568115,
+      "tail_peak": 0.006104649510234594,
+      "leading_silence_peak": 0.0,
+      "neutral_exact": null,
+      "runtime_checks": {
+        "modelFailures": true,
+        "futureReadAttempts": true,
+        "staleReadAttempts": true,
+        "filterFailures": true
+      },
+      "runtime_pass": true,
+      "sha256": {
+        "audio_sha256": "9bfd9dde9f8e162e8ca7939ffcbe9c7a2939f2e9732c037947295526c829329f",
+        "stems_sha256": "eadd73987f5ad3772399e3a8c8290746d02fccc55fe6e1ef96e92e46ffdf866d",
+        "observations_sha256": "292938d705c1955072b1a5da16310b6c2402434f3d6c29e172425ff49032e659"
+      },
+      "pitch_windows": [
+        {
+          "truth_mean_hz": 55.0,
+          "error_cents": -0.028376073908011026,
+          "source_and_ideal_observer_qualified": true,
+          "pitch_gate": true,
+          "observed": {
+            "voiced": true,
+            "reason": "voiced",
+            "frequency_hz": 54.999098520921805,
+            "confidence": 0.9918745173553896
+          }
+        },
+        {
+          "truth_mean_hz": 55.0,
+          "error_cents": -0.027794277343764533,
+          "source_and_ideal_observer_qualified": true,
+          "pitch_gate": true,
+          "observed": {
+            "voiced": true,
+            "reason": "voiced",
+            "frequency_hz": 54.99911700386001,
+            "confidence": 0.9911973253047502
+          }
+        }
+      ],
+      "formants": {
+        "errors_st": [
+          0.018459928125616747,
+          -0.007343276018107806,
+          -0.0027709281387203006
+        ],
+        "calibration_key": "steady110:-12,12",
+        "source_calibrated_indices": [
+          0,
+          1,
+          2
+        ],
+        "gate": true,
+        "centers_hz": [
+          1601.7069695160087,
+          3198.642962205669,
+          6398.97572942437
+        ]
+      }
+    },
+    {
+      "id": "steady110-p+0f-12",
+      "source": "steady110",
+      "pitch_st": 0,
+      "formant_st": -12,
+      "raw_peak": 0.9488731026649475,
+      "tail_peak": 0.0028294026851654053,
+      "leading_silence_peak": 0.0,
+      "neutral_exact": null,
+      "runtime_checks": {
+        "modelFailures": true,
+        "futureReadAttempts": true,
+        "staleReadAttempts": true,
+        "filterFailures": true
+      },
+      "runtime_pass": true,
+      "sha256": {
+        "audio_sha256": "b5350953b17ad7ed8ce5a6f99910acd581ae52073fce921c3a03aa11defac4d3",
+        "stems_sha256": "f46002077ed6f1951cc333d04125919ea32a2cdd03dcc99c4dc4460b45a64cc1",
+        "observations_sha256": "a2c56bd4b64d14596e35e963cd32e17bf77a84d3663e305b4e35f6c5e9ae80f8"
+      },
+      "pitch_windows": [
+        {
+          "truth_mean_hz": 110.0,
+          "error_cents": 0.016529233705709308,
+          "source_and_ideal_observer_qualified": true,
+          "pitch_gate": true,
+          "observed": {
+            "voiced": true,
+            "reason": "voiced",
+            "frequency_hz": 110.00105024758986,
+            "confidence": 0.998888631707026
+          }
+        },
+        {
+          "truth_mean_hz": 110.0,
+          "error_cents": 0.016483157986645434,
+          "source_and_ideal_observer_qualified": true,
+          "pitch_gate": true,
+          "observed": {
+            "voiced": true,
+            "reason": "voiced",
+            "frequency_hz": 110.00104731998024,
+            "confidence": 0.9988885449440834
+          }
+        }
+      ],
+      "formants": {
+        "errors_st": [
+          0.17595358819373552,
+          -0.036641614374802296,
+          -0.0030725871953065868
+        ],
+        "calibration_key": "steady110:0,-12",
+        "source_calibrated_indices": [
+          0,
+          1,
+          2
+        ],
+        "gate": true,
+        "centers_hz": [
+          404.0861205432111,
+          798.3085884568968,
+          1599.716057844188
+        ]
+      }
+    },
+    {
+      "id": "steady110-p+0f+0",
+      "source": "steady110",
+      "pitch_st": 0,
+      "formant_st": 0,
+      "raw_peak": 0.9584158062934875,
+      "tail_peak": 0.0,
+      "leading_silence_peak": 0.0,
+      "neutral_exact": true,
+      "runtime_checks": {
+        "modelFailures": true,
+        "futureReadAttempts": true,
+        "staleReadAttempts": true,
+        "filterFailures": true
+      },
+      "runtime_pass": true,
+      "sha256": {
+        "audio_sha256": "75b55f24ea3664fb934d43898125f25a54ed898f7a447eb0cf613d16ccf4d199",
+        "stems_sha256": "5de7624d2f29ae573395ff0599a4190d89e108f7c75ecb0456dc36760abc7549",
+        "observations_sha256": "3ef3ad64220db64128f613f9f5932b5e64e9b10c010b3fec2f0a572e6e6584bb"
+      },
+      "pitch_windows": [
+        {
+          "truth_mean_hz": 110.0,
+          "error_cents": 0.014804344750075736,
+          "source_and_ideal_observer_qualified": true,
+          "pitch_gate": true,
+          "observed": {
+            "voiced": true,
+            "reason": "voiced",
+            "frequency_hz": 110.00094064975572,
+            "confidence": 0.9958127237354222
+          }
+        },
+        {
+          "truth_mean_hz": 110.0,
+          "error_cents": 0.014804344749691329,
+          "source_and_ideal_observer_qualified": true,
+          "pitch_gate": true,
+          "observed": {
+            "voiced": true,
+            "reason": "voiced",
+            "frequency_hz": 110.00094064975569,
+            "confidence": 0.9958127237354013
+          }
+        }
+      ],
+      "formants": {
+        "errors_st": [
+          0.032067227666896035,
+          -0.0035464890256970963,
+          -0.0033719034629759803
+        ],
+        "calibration_key": "steady110:0,0",
+        "source_calibrated_indices": [
+          0,
+          1,
+          2
+        ],
+        "gate": true,
+        "centers_hz": [
+          801.4831937808871,
+          1599.6722683870476,
+          3199.3768005909365
+        ]
+      }
+    },
+    {
+      "id": "steady110-p+0f+12",
+      "source": "steady110",
+      "pitch_st": 0,
+      "formant_st": 12,
+      "raw_peak": 1.8479276895523071,
+      "tail_peak": 0.004062678199261427,
+      "leading_silence_peak": 0.0,
+      "neutral_exact": null,
+      "runtime_checks": {
+        "modelFailures": true,
+        "futureReadAttempts": true,
+        "staleReadAttempts": true,
+        "filterFailures": true
+      },
+      "runtime_pass": true,
+      "sha256": {
+        "audio_sha256": "20ffae94021792a801b6392eb2890d30a6e1a17d801fe1dac9459f46920a4f80",
+        "stems_sha256": "2d9d0470f72fe933e9fd73213129d1c4a8db5019141fed2596f778241ea45527",
+        "observations_sha256": "223292aca921b1da0d605d7f0d37ee3b266e01bcfd52c317bbf59bdb3b28a49f"
+      },
+      "pitch_windows": [
+        {
+          "truth_mean_hz": 110.0,
+          "error_cents": 0.036354784143962246,
+          "source_and_ideal_observer_qualified": true,
+          "pitch_gate": true,
+          "observed": {
+            "voiced": true,
+            "reason": "voiced",
+            "frequency_hz": 110.00230995239885,
+            "confidence": 0.9836913898463192
+          }
+        },
+        {
+          "truth_mean_hz": 110.0,
+          "error_cents": 0.03637313335715079,
+          "source_and_ideal_observer_qualified": true,
+          "pitch_gate": true,
+          "observed": {
+            "voiced": true,
+            "reason": "voiced",
+            "frequency_hz": 110.00231111830466,
+            "confidence": 0.983691760364974
+          }
+        }
+      ],
+      "formants": {
+        "errors_st": [
+          0.02137975377386896,
+          -0.004146924553311422,
+          -0.0042031297999704
+        ],
+        "calibration_key": "steady110:0,12",
+        "source_calibrated_indices": [
+          0,
+          1,
+          2
+        ],
+        "gate": true,
+        "centers_hz": [
+          1601.9771293763615,
+          3199.233577379909,
+          6398.446381898916
+        ]
+      }
+    },
+    {
+      "id": "steady110-p+12f-12",
+      "source": "steady110",
+      "pitch_st": 12,
+      "formant_st": -12,
+      "raw_peak": 0.9488731026649475,
+      "tail_peak": 0.006231911014765501,
+      "leading_silence_peak": 0.0,
+      "neutral_exact": null,
+      "runtime_checks": {
+        "modelFailures": true,
+        "futureReadAttempts": true,
+        "staleReadAttempts": true,
+        "filterFailures": true
+      },
+      "runtime_pass": true,
+      "sha256": {
+        "audio_sha256": "cd174a769e9e750970bd95f1cb6523a273007b8b34c3265c6fda9a167b35257c",
+        "stems_sha256": "859798afecb16273372a9b28b9f93406a28400ad8d42282b9926e6df2d74c8f7",
+        "observations_sha256": "99197177b0103a0159fc6b913f7dfca7542adebd36e99114176bba02e7452918"
+      },
+      "pitch_windows": [
+        {
+          "truth_mean_hz": 220.0,
+          "error_cents": 0.06235095264432148,
+          "source_and_ideal_observer_qualified": true,
+          "pitch_gate": true,
+          "observed": {
+            "voiced": true,
+            "reason": "voiced",
+            "frequency_hz": 220.00792351363873,
+            "confidence": 0.9997222924377958
+          }
+        },
+        {
+          "truth_mean_hz": 220.0,
+          "error_cents": 0.062372279457752686,
+          "source_and_ideal_observer_qualified": true,
+          "pitch_gate": true,
+          "observed": {
+            "voiced": true,
+            "reason": "voiced",
+            "frequency_hz": 220.00792622388346,
+            "confidence": 0.9997223019588081
+          }
+        }
+      ],
+      "formants": {
+        "errors_st": [
+          3.051216480567368,
+          0.06874113042184243,
+          -0.01666014829248565
+        ],
+        "calibration_key": "steady110:12,-12",
+        "source_calibrated_indices": [
+          1,
+          2
+        ],
+        "gate": true,
+        "centers_hz": [
+          477.09218022867043,
+          803.1828294747339,
+          1598.4610159801794
+        ]
+      },
+      "octave_up_source_odd_leakage": {
+        "db_relative_wet_rms": -59.67317164218728,
+        "gate": true
+      }
+    },
+    {
+      "id": "steady110-p+12f+0",
+      "source": "steady110",
+      "pitch_st": 12,
+      "formant_st": 0,
+      "raw_peak": 0.9488731026649475,
+      "tail_peak": 0.005958315450698137,
+      "leading_silence_peak": 0.0,
+      "neutral_exact": null,
+      "runtime_checks": {
+        "modelFailures": true,
+        "futureReadAttempts": true,
+        "staleReadAttempts": true,
+        "filterFailures": true
+      },
+      "runtime_pass": true,
+      "sha256": {
+        "audio_sha256": "46ce3ab8810b28b0c059b0c2a344e890db66802629ec8f91fde5dc1d8be5c67a",
+        "stems_sha256": "5a7564092af80adb67edf08436dbcc4944842ec63d12da40ff45d207bdbe1fda",
+        "observations_sha256": "8ecaeba4c135795dd18f91cd45ac37396ec43c1921d4e14e515ff6f9f9de86a5"
+      },
+      "pitch_windows": [
+        {
+          "truth_mean_hz": 220.0,
+          "error_cents": 0.047931893951137325,
+          "source_and_ideal_observer_qualified": true,
+          "pitch_gate": true,
+          "observed": {
+            "voiced": true,
+            "reason": "voiced",
+            "frequency_hz": 220.00609112479842,
+            "confidence": 0.9989569039483944
+          }
+        },
+        {
+          "truth_mean_hz": 220.0,
+          "error_cents": 0.04792761496541145,
+          "source_and_ideal_observer_qualified": true,
+          "pitch_gate": true,
+          "observed": {
+            "voiced": true,
+            "reason": "voiced",
+            "frequency_hz": 220.0060905810228,
+            "confidence": 0.9989569257571272
+          }
+        }
+      ],
+      "formants": {
+        "errors_st": [
+          0.17500943361948923,
+          -0.03509146297735998,
+          0.0001438973456748377
+        ],
+        "calibration_key": "steady110:12,0",
+        "source_calibrated_indices": [
+          0,
+          1,
+          2
+        ],
+        "gate": true,
+        "centers_hz": [
+          808.1281673973542,
+          1596.7601448249554,
+          3200.026597987724
+        ]
+      },
+      "octave_up_source_odd_leakage": {
+        "db_relative_wet_rms": -63.02079921937942,
+        "gate": true
+      }
+    },
+    {
+      "id": "steady110-p+12f+12",
+      "source": "steady110",
+      "pitch_st": 12,
+      "formant_st": 12,
+      "raw_peak": 0.9488731026649475,
+      "tail_peak": 0.00519878463819623,
+      "leading_silence_peak": 0.0,
+      "neutral_exact": null,
+      "runtime_checks": {
+        "modelFailures": true,
+        "futureReadAttempts": true,
+        "staleReadAttempts": true,
+        "filterFailures": true
+      },
+      "runtime_pass": true,
+      "sha256": {
+        "audio_sha256": "9221023e79500228dff62f5850997f2577132500bad6ba56147f1bc59fcb0765",
+        "stems_sha256": "cfc87a29a85e627a7edfa21b6ce0e40efc8c1ddd56b9b8896938091a73f70ff3",
+        "observations_sha256": "806e64477b64f0f9330c06ea2c68168e401d12a1a68dc2c589740948795b5524"
+      },
+      "pitch_windows": [
+        {
+          "truth_mean_hz": 220.0,
+          "error_cents": 0.08694181709085373,
+          "source_and_ideal_observer_qualified": true,
+          "pitch_gate": true,
+          "observed": {
+            "voiced": true,
+            "reason": "voiced",
+            "frequency_hz": 220.0110485812465,
+            "confidence": 0.9959362045352493
+          }
+        },
+        {
+          "truth_mean_hz": 220.0,
+          "error_cents": 0.08694168263980091,
+          "source_and_ideal_observer_qualified": true,
+          "pitch_gate": true,
+          "observed": {
+            "voiced": true,
+            "reason": "voiced",
+            "frequency_hz": 220.01104856416003,
+            "confidence": 0.9959361911502513
+          }
+        }
+      ],
+      "formants": {
+        "errors_st": [
+          0.033075326374193435,
+          -0.001283624319062801,
+          -0.008203251751581483
+        ],
+        "calibration_key": "steady110:12,12",
+        "source_calibrated_indices": [
+          0,
+          1,
+          2
+        ],
+        "gate": true,
+        "centers_hz": [
+          1603.059731115947,
+          3199.762744641722,
+          6396.968152587309
+        ]
+      },
+      "octave_up_source_odd_leakage": {
+        "db_relative_wet_rms": -65.84017756332922,
+        "gate": true
+      }
+    },
+    {
+      "id": "steady220-p-12f-12",
+      "source": "steady220",
+      "pitch_st": -12,
+      "formant_st": -12,
+      "raw_peak": 0.6777157783508301,
+      "tail_peak": 0.0021640281192958355,
+      "leading_silence_peak": 0.0,
+      "neutral_exact": null,
+      "runtime_checks": {
+        "modelFailures": true,
+        "futureReadAttempts": true,
+        "staleReadAttempts": true,
+        "filterFailures": true
+      },
+      "runtime_pass": true,
+      "sha256": {
+        "audio_sha256": "b2178e65483bc46f36121094aab3bb2422cdefbb2ea52e728562af28eef0d12f",
+        "stems_sha256": "e89673c740cb18f90c61f7efa04bafbddd5a30bcc005ea701860eb7fc5de2bb9",
+        "observations_sha256": "0e1aced6c4f677745718251b2a10278888e4beb66293dc816446abbe3a4f67d0"
+      },
+      "pitch_windows": [
+        {
+          "truth_mean_hz": 110.0,
+          "error_cents": -0.026416007524509,
+          "source_and_ideal_observer_qualified": true,
+          "pitch_gate": true,
+          "observed": {
+            "voiced": true,
+            "reason": "voiced",
+            "frequency_hz": 109.99832157953419,
+            "confidence": 0.9989040495183364
+          }
+        },
+        {
+          "truth_mean_hz": 110.0,
+          "error_cents": -0.026455072331719738,
+          "source_and_ideal_observer_qualified": true,
+          "pitch_gate": true,
+          "observed": {
+            "voiced": true,
+            "reason": "voiced",
+            "frequency_hz": 109.99831909745318,
+            "confidence": 0.9989046605844283
+          }
+        }
+      ],
+      "formants": {
+        "errors_st": [
+          0.17613788426037094,
+          -0.03585012531493874,
+          -0.004847198687911808
+        ],
+        "calibration_key": "steady220:-12,-12",
+        "source_calibrated_indices": [
+          0,
+          1,
+          2
+        ],
+        "gate": true,
+        "centers_hz": [
+          404.0904222076237,
+          798.3450865235967,
+          1599.5520864269542
+        ]
+      }
+    },
+    {
+      "id": "steady220-p-12f+0",
+      "source": "steady220",
+      "pitch_st": -12,
+      "formant_st": 0,
+      "raw_peak": 1.3066595792770386,
+      "tail_peak": 0.004839773755520582,
+      "leading_silence_peak": 0.0,
+      "neutral_exact": null,
+      "runtime_checks": {
+        "modelFailures": true,
+        "futureReadAttempts": true,
+        "staleReadAttempts": true,
+        "filterFailures": true
+      },
+      "runtime_pass": true,
+      "sha256": {
+        "audio_sha256": "0bb4b8647b8455c3733ec28954019ee4db7099bf31b8b34c35fb3a630de90500",
+        "stems_sha256": "82f040067f2b7a325f14d1d74520bcd6e026de62163b60b85db4a01439d080eb",
+        "observations_sha256": "8f9bc9c7f12dd183945a6751a10044343fcc99b8a7f9ccfa0c502a807e31fed4"
+      },
+      "pitch_windows": [
+        {
+          "truth_mean_hz": 110.0,
+          "error_cents": -0.02125705925846523,
+          "source_and_ideal_observer_qualified": true,
+          "pitch_gate": true,
+          "observed": {
+            "voiced": true,
+            "reason": "voiced",
+            "frequency_hz": 109.99864936681183,
+            "confidence": 0.9957378598023687
+          }
+        },
+        {
+          "truth_mean_hz": 110.0,
+          "error_cents": -0.02131359157761747,
+          "source_and_ideal_observer_qualified": true,
+          "pitch_gate": true,
+          "observed": {
+            "voiced": true,
+            "reason": "voiced",
+            "frequency_hz": 109.99864577487772,
+            "confidence": 0.9957428001655372
+          }
+        }
+      ],
+      "formants": {
+        "errors_st": [
+          -0.09186159424509913,
+          0.04445278335971806,
+          -0.002735315641783995
+        ],
+        "calibration_key": "steady220:-12,0",
+        "source_calibrated_indices": [
+          0,
+          1,
+          2
+        ],
+        "gate": true,
+        "centers_hz": [
+          795.7663351257826,
+          1604.1135884841992,
+          3199.4944462526205
+        ]
+      }
+    },
+    {
+      "id": "steady220-p-12f+12",
+      "source": "steady220",
+      "pitch_st": -12,
+      "formant_st": 12,
+      "raw_peak": 2.498791217803955,
+      "tail_peak": 0.012760665267705917,
+      "leading_silence_peak": 0.0,
+      "neutral_exact": null,
+      "runtime_checks": {
+        "modelFailures": true,
+        "futureReadAttempts": true,
+        "staleReadAttempts": true,
+        "filterFailures": true
+      },
+      "runtime_pass": true,
+      "sha256": {
+        "audio_sha256": "4ce74221634af91831b7209be1fb629851cc1906f3fb75e95221f26851ee48d0",
+        "stems_sha256": "8a7329ec8652ab0a7e0c439fd118abe77fb07daefbd4eac9ed43735e6892735b",
+        "observations_sha256": "aa4a43a7958be9e7b5b37ea4ab0c851b119b31dfbae572f479a4d0ceaadb5d0b"
+      },
+      "pitch_windows": [
+        {
+          "truth_mean_hz": 110.0,
+          "error_cents": 0.0010859576676351956,
+          "source_and_ideal_observer_qualified": true,
+          "pitch_gate": true,
+          "observed": {
+            "voiced": true,
+            "reason": "voiced",
+            "frequency_hz": 110.00006900013373,
+            "confidence": 0.9833122440264132
+          }
+        },
+        {
+          "truth_mean_hz": 110.0,
+          "error_cents": 0.0009910232173197496,
+          "source_and_ideal_observer_qualified": true,
+          "pitch_gate": true,
+          "observed": {
+            "voiced": true,
+            "reason": "voiced",
+            "frequency_hz": 110.00006296813834,
+            "confidence": 0.9833543223360105
+          }
+        }
+      ],
+      "formants": {
+        "errors_st": [
+          -0.07921714525470241,
+          0.03750138329517623,
+          -0.005309413290546375
+        ],
+        "calibration_key": "steady220:-12,12",
+        "source_calibrated_indices": [
+          0,
+          1,
+          2
+        ],
+        "gate": true,
+        "centers_hz": [
+          1592.6955057727762,
+          3206.939240548893,
+          6398.037525023485
+        ]
+      }
+    },
+    {
+      "id": "steady220-p+0f-12",
+      "source": "steady220",
+      "pitch_st": 0,
+      "formant_st": -12,
+      "raw_peak": 0.6705536246299744,
+      "tail_peak": 0.0020068581216037273,
+      "leading_silence_peak": 0.0,
+      "neutral_exact": null,
+      "runtime_checks": {
+        "modelFailures": true,
+        "futureReadAttempts": true,
+        "staleReadAttempts": true,
+        "filterFailures": true
+      },
+      "runtime_pass": true,
+      "sha256": {
+        "audio_sha256": "ab098b413693d1aff80820be1bc447d04d4c5a4e619179d954b5d4a28f03981e",
+        "stems_sha256": "05f93cbec35a604846b12df9d7bc2e66345967f08ab0b89b735af545d3eb8121",
+        "observations_sha256": "6c9e103495cebbfe1d1d0cc73354f2414e1f579b544e260e7e051dc837dbc0d8"
+      },
+      "pitch_windows": [
+        {
+          "truth_mean_hz": 220.0,
+          "error_cents": 0.042916433661642044,
+          "source_and_ideal_observer_qualified": true,
+          "pitch_gate": true,
+          "observed": {
+            "voiced": true,
+            "reason": "voiced",
+            "frequency_hz": 220.00545375851294,
+            "confidence": 0.9997308514756424
+          }
+        },
+        {
+          "truth_mean_hz": 220.0,
+          "error_cents": 0.04291745477158076,
+          "source_and_ideal_observer_qualified": true,
+          "pitch_gate": true,
+          "observed": {
+            "voiced": true,
+            "reason": "voiced",
+            "frequency_hz": 220.00545388827575,
+            "confidence": 0.9997308397064218
+          }
+        }
+      ],
+      "formants": {
+        "errors_st": [
+          3.0527883172659784,
+          0.07002262161396144,
+          -0.018251054199100697
+        ],
+        "calibration_key": "steady220:0,-12",
+        "source_calibrated_indices": [
+          1,
+          2
+        ],
+        "gate": true,
+        "centers_hz": [
+          477.1354987529459,
+          803.2422847411906,
+          1598.3141332272044
+        ]
+      }
+    },
+    {
+      "id": "steady220-p+0f+0",
+      "source": "steady220",
+      "pitch_st": 0,
+      "formant_st": 0,
+      "raw_peak": 0.6773223280906677,
+      "tail_peak": 0.0,
+      "leading_silence_peak": 0.0,
+      "neutral_exact": true,
+      "runtime_checks": {
+        "modelFailures": true,
+        "futureReadAttempts": true,
+        "staleReadAttempts": true,
+        "filterFailures": true
+      },
+      "runtime_pass": true,
+      "sha256": {
+        "audio_sha256": "2bf10fc1857b6ee36e828625eb08640d3e416fbb7078460565705cf0b37c2a70",
+        "stems_sha256": "5f1acb80ec406ebefc5e220c24f9494007cf84fcff03331278a38cc40126532b",
+        "observations_sha256": "832adeb98cd68b2c89ecddeb04127fba3c43238bea651c5d01641068aae41077"
+      },
+      "pitch_windows": [
+        {
+          "truth_mean_hz": 220.0,
+          "error_cents": 0.03878658225616532,
+          "source_and_ideal_observer_qualified": true,
+          "pitch_gate": true,
+          "observed": {
+            "voiced": true,
+            "reason": "voiced",
+            "frequency_hz": 220.00492893707175,
+            "confidence": 0.9989611784230477
+          }
+        },
+        {
+          "truth_mean_hz": 220.0,
+          "error_cents": 0.03878658225616532,
+          "source_and_ideal_observer_qualified": true,
+          "pitch_gate": true,
+          "observed": {
+            "voiced": true,
+            "reason": "voiced",
+            "frequency_hz": 220.00492893707175,
+            "confidence": 0.9989611784230378
+          }
+        }
+      ],
+      "formants": {
+        "errors_st": [
+          0.1761762949578617,
+          -0.036364837708740896,
+          -0.0030588334482956553
+        ],
+        "calibration_key": "steady220:0,0",
+        "source_calibrated_indices": [
+          0,
+          1,
+          2
+        ],
+        "gate": true,
+        "centers_hz": [
+          808.1826375190964,
+          1596.6427026312374,
+          3199.434657470488
+        ]
+      }
+    },
+    {
+      "id": "steady220-p+0f+12",
+      "source": "steady220",
+      "pitch_st": 0,
+      "formant_st": 12,
+      "raw_peak": 1.3061410188674927,
+      "tail_peak": 0.0028357459232211113,
+      "leading_silence_peak": 0.0,
+      "neutral_exact": null,
+      "runtime_checks": {
+        "modelFailures": true,
+        "futureReadAttempts": true,
+        "staleReadAttempts": true,
+        "filterFailures": true
+      },
+      "runtime_pass": true,
+      "sha256": {
+        "audio_sha256": "5832541db6e7e3aa6f3fbfabbf845030f7b6f676d8f6408782d892ae7e0211d4",
+        "stems_sha256": "97fda6727f02e458c86f28134639ce52d52725b80d85e3dc8f89a82dd9bbb2d5",
+        "observations_sha256": "92a8a5c14b9b6e3c6c8af8e3cc7d188a1eb8355eefcabd2b28f60be91e0328b4"
+      },
+      "pitch_windows": [
+        {
+          "truth_mean_hz": 220.0,
+          "error_cents": 0.0768670586676133,
+          "source_and_ideal_observer_qualified": true,
+          "pitch_gate": true,
+          "observed": {
+            "voiced": true,
+            "reason": "voiced",
+            "frequency_hz": 220.00976825076978,
+            "confidence": 0.9959568059889421
+          }
+        },
+        {
+          "truth_mean_hz": 220.0,
+          "error_cents": 0.07687996973508496,
+          "source_and_ideal_observer_qualified": true,
+          "pitch_gate": true,
+          "observed": {
+            "voiced": true,
+            "reason": "voiced",
+            "frequency_hz": 220.0097698915421,
+            "confidence": 0.9959568745971121
+          }
+        }
+      ],
+      "formants": {
+        "errors_st": [
+          -0.09332587964662523,
+          0.044887976127689536,
+          -0.007377975828474359
+        ],
+        "calibration_key": "steady220:0,12",
+        "source_calibrated_indices": [
+          0,
+          1,
+          2
+        ],
+        "gate": true,
+        "centers_hz": [
+          1591.3980634083396,
+          3208.307825498557,
+          6397.273102090399
+        ]
+      }
+    },
+    {
+      "id": "steady220-p+12f-12",
+      "source": "steady220",
+      "pitch_st": 12,
+      "formant_st": -12,
+      "raw_peak": 0.6705536246299744,
+      "tail_peak": 0.0029310681857168674,
+      "leading_silence_peak": 0.0,
+      "neutral_exact": null,
+      "runtime_checks": {
+        "modelFailures": true,
+        "futureReadAttempts": true,
+        "staleReadAttempts": true,
+        "filterFailures": true
+      },
+      "runtime_pass": true,
+      "sha256": {
+        "audio_sha256": "028c7cb35b9daf4e4cf3786c22565ef5ad08236d6c5bfff7526dccd830fe859d",
+        "stems_sha256": "f7320826196a737b7772610091ad275bee4c7a9aa5d4d054b2fbc45c171b3ca5",
+        "observations_sha256": "6f105eeddf18e5a12063b61c40a57b5b449cf31a502748bf6275380e53d57faa"
+      },
+      "pitch_windows": [
+        {
+          "truth_mean_hz": 440.0,
+          "error_cents": 0.12540874587376555,
+          "source_and_ideal_observer_qualified": true,
+          "pitch_gate": true,
+          "observed": {
+            "voiced": true,
+            "reason": "voiced",
+            "frequency_hz": 440.0318742846163,
+            "confidence": 0.999948364965738
+          }
+        },
+        {
+          "truth_mean_hz": 440.0,
+          "error_cents": 0.12371473996917244,
+          "source_and_ideal_observer_qualified": true,
+          "pitch_gate": true,
+          "observed": {
+            "voiced": true,
+            "reason": "voiced",
+            "frequency_hz": 440.03144371531863,
+            "confidence": 0.9999483031942905
+          }
+        }
+      ],
+      "formants": {
+        "errors_st": [
+          24.318647445159847
+        ],
+        "calibration_key": "steady220:12,-12",
+        "source_calibrated_indices": [],
+        "gate": null,
+        "centers_hz": [
+          1629.7219662708499
+        ]
+      },
+      "octave_up_source_odd_leakage": {
+        "db_relative_wet_rms": -59.423857488108105,
+        "gate": true
+      }
+    },
+    {
+      "id": "steady220-p+12f+0",
+      "source": "steady220",
+      "pitch_st": 12,
+      "formant_st": 0,
+      "raw_peak": 0.6705536246299744,
+      "tail_peak": 0.00231953919865191,
+      "leading_silence_peak": 0.0,
+      "neutral_exact": null,
+      "runtime_checks": {
+        "modelFailures": true,
+        "futureReadAttempts": true,
+        "staleReadAttempts": true,
+        "filterFailures": true
+      },
+      "runtime_pass": true,
+      "sha256": {
+        "audio_sha256": "ea7f0b8f55a5394e6d4726ff954af9b7a2e23e91b3015bd45f897747aa3ce730",
+        "stems_sha256": "1a4849291c22ce1127396bc57c65025d1ad50240fd0ddb763e7b0388c5309b86",
+        "observations_sha256": "521f571b5bf86480c382e2f70d3f5fd7b9e842e986496f874a070b22bddd5ffa"
+      },
+      "pitch_windows": [
+        {
+          "truth_mean_hz": 440.0,
+          "error_cents": 0.11218030110484592,
+          "source_and_ideal_observer_qualified": true,
+          "pitch_gate": true,
+          "observed": {
+            "voiced": true,
+            "reason": "voiced",
+            "frequency_hz": 440.0285119922043,
+            "confidence": 0.9997513510775452
+          }
+        },
+        {
+          "truth_mean_hz": 440.0,
+          "error_cents": 0.11156962791215601,
+          "source_and_ideal_observer_qualified": true,
+          "pitch_gate": true,
+          "observed": {
+            "voiced": true,
+            "reason": "voiced",
+            "frequency_hz": 440.0283567771604,
+            "confidence": 0.9997514381849687
+          }
+        }
+      ],
+      "formants": {
+        "errors_st": [
+          3.0516397422121635,
+          0.0696807302156596,
+          -0.01936753306035918
+        ],
+        "calibration_key": "steady220:12,0",
+        "source_calibrated_indices": [
+          1,
+          2
+        ],
+        "gate": true,
+        "centers_hz": [
+          954.2076891678129,
+          1606.4528442611268,
+          3196.422121432642
+        ]
+      },
+      "octave_up_source_odd_leakage": {
+        "db_relative_wet_rms": -61.98466211744855,
+        "gate": true
+      }
+    },
+    {
+      "id": "steady220-p+12f+12",
+      "source": "steady220",
+      "pitch_st": 12,
+      "formant_st": 12,
+      "raw_peak": 0.6705536246299744,
+      "tail_peak": 0.002314204815775156,
+      "leading_silence_peak": 0.0,
+      "neutral_exact": null,
+      "runtime_checks": {
+        "modelFailures": true,
+        "futureReadAttempts": true,
+        "staleReadAttempts": true,
+        "filterFailures": true
+      },
+      "runtime_pass": true,
+      "sha256": {
+        "audio_sha256": "89d339d4335d9014e11c6495a8192d4a66907395b449c6f0c210c413889e4d15",
+        "stems_sha256": "cafd3ae67734f924ac76c8fe9f5f44f8a4b231345380ef9f32e650a7a78bf898",
+        "observations_sha256": "5ad4d07a5555db41b463cb614b61ce2fd88efac8329b3fc5d500441fcdb763ad"
+      },
+      "pitch_windows": [
+        {
+          "truth_mean_hz": 440.0,
+          "error_cents": 0.15071399458297552,
+          "source_and_ideal_observer_qualified": true,
+          "pitch_gate": true,
+          "observed": {
+            "voiced": true,
+            "reason": "voiced",
+            "frequency_hz": 440.03830622685166,
+            "confidence": 0.9990097940289338
+          }
+        },
+        {
+          "truth_mean_hz": 440.0,
+          "error_cents": 0.14912686290205884,
+          "source_and_ideal_observer_qualified": true,
+          "pitch_gate": true,
+          "observed": {
+            "voiced": true,
+            "reason": "voiced",
+            "frequency_hz": 440.03790281610725,
+            "confidence": 0.9990098657631388
+          }
+        }
+      ],
+      "formants": {
+        "errors_st": [
+          0.1725625560052397,
+          -0.042737840580748906,
+          -0.017353737561446644
+        ],
+        "calibration_key": "steady220:12,12",
+        "source_calibrated_indices": [
+          0,
+          1,
+          2
+        ],
+        "gate": true,
+        "centers_hz": [
+          1616.027913803281,
+          3192.1101123107564,
+          6393.587910640959
+        ]
+      },
+      "octave_up_source_odd_leakage": {
+        "db_relative_wet_rms": -64.86792596406777,
+        "gate": true
+      }
+    },
+    {
+      "id": "am110-p-12f-12",
+      "source": "am110",
+      "pitch_st": -12,
+      "formant_st": -12,
+      "raw_peak": 0.9585297703742981,
+      "tail_peak": 0.0036650951951742172,
+      "leading_silence_peak": 0.0,
+      "neutral_exact": null,
+      "runtime_checks": {
+        "modelFailures": true,
+        "futureReadAttempts": true,
+        "staleReadAttempts": true,
+        "filterFailures": true
+      },
+      "runtime_pass": true,
+      "sha256": {
+        "audio_sha256": "b9ca0243ab2d20e9963aeb4b8c65781aa16a1d089d9943a9906ba17f83608229",
+        "stems_sha256": "9f708350c59b6a584134887168325e2db6bd2ec4173926faa0e68ad04d321003",
+        "observations_sha256": "345cb55e5e565efd5129702a9d051c6372804becab8f6540b32a8fc7fa886a72"
+      },
+      "pitch_windows": [
+        {
+          "truth_mean_hz": 55.0,
+          "error_cents": -0.006663559803857404,
+          "source_and_ideal_observer_qualified": true,
+          "pitch_gate": true,
+          "observed": {
+            "voiced": true,
+            "reason": "voiced",
+            "frequency_hz": 54.999788304138264,
+            "confidence": 0.9632333872046484
+          }
+        },
+        {
+          "truth_mean_hz": 55.0,
+          "error_cents": -0.006305453193040926,
+          "source_and_ideal_observer_qualified": true,
+          "pitch_gate": true,
+          "observed": {
+            "voiced": true,
+            "reason": "voiced",
+            "frequency_hz": 54.999799680872584,
+            "confidence": 0.9838058166782824
+          }
+        }
+      ],
+      "formants": {
+        "errors_st": [
+          0.031382698150159975,
+          -0.004262409244087936,
+          -0.005953406882321909
+        ],
+        "calibration_key": "am110:-12,-12",
+        "source_calibrated_indices": [
+          0,
+          1,
+          2
+        ],
+        "gate": true,
+        "centers_hz": [
+          400.7257518908271,
+          799.8030591150538,
+          1599.4498829671395
+        ]
+      }
+    },
+    {
+      "id": "am110-p-12f+0",
+      "source": "am110",
+      "pitch_st": -12,
+      "formant_st": 0,
+      "raw_peak": 1.8485023975372314,
+      "tail_peak": 0.002922268584370613,
+      "leading_silence_peak": 0.0,
+      "neutral_exact": null,
+      "runtime_checks": {
+        "modelFailures": true,
+        "futureReadAttempts": true,
+        "staleReadAttempts": true,
+        "filterFailures": true
+      },
+      "runtime_pass": true,
+      "sha256": {
+        "audio_sha256": "2f1052441a31e4cc4f3f0a906ab24a0ce06c11320ffc5d53ab45fb9241a7bf19",
+        "stems_sha256": "0193aef1a440cc3aca1ac52e1dd8260a98f3387d7e91d243e4a10a775d41f1c1",
+        "observations_sha256": "7506805ebf8b2f4cda8420228dc4774918266f73b4ae986f100e05e853c9fcc0"
+      },
+      "pitch_windows": [
+        {
+          "truth_mean_hz": 55.0,
+          "error_cents": -0.011939353654215121,
+          "source_and_ideal_observer_qualified": true,
+          "pitch_gate": true,
+          "observed": {
+            "voiced": true,
+            "reason": "voiced",
+            "frequency_hz": 54.99962069704728,
+            "confidence": 0.9617970559926585
+          }
+        },
+        {
+          "truth_mean_hz": 55.0,
+          "error_cents": -0.010944805576020504,
+          "source_and_ideal_observer_qualified": true,
+          "pitch_gate": true,
+          "observed": {
+            "voiced": true,
+            "reason": "voiced",
+            "frequency_hz": 54.99965229288079,
+            "confidence": 0.9821736080200083
+          }
+        }
+      ],
+      "formants": {
+        "errors_st": [
+          0.017260070284493934,
+          -0.009164716287923761,
+          -0.016783377097527547
+        ],
+        "calibration_key": "am110:-12,0",
+        "source_calibrated_indices": [
+          0,
+          1,
+          2
+        ],
+        "gate": true,
+        "centers_hz": [
+          800.7979823240097,
+          1599.153224516483,
+          3196.8992764305704
+        ]
+      }
+    },
+    {
+      "id": "am110-p-12f+12",
+      "source": "am110",
+      "pitch_st": -12,
+      "formant_st": 12,
+      "raw_peak": 3.5343847274780273,
+      "tail_peak": 0.004016710910946131,
+      "leading_silence_peak": 0.0,
+      "neutral_exact": null,
+      "runtime_checks": {
+        "modelFailures": true,
+        "futureReadAttempts": true,
+        "staleReadAttempts": true,
+        "filterFailures": true
+      },
+      "runtime_pass": true,
+      "sha256": {
+        "audio_sha256": "3611cd277275e5ccb5a009dcbd62ed7ef8e3721f9330b16c66ce38c632b7174d",
+        "stems_sha256": "28e8b27db182fc852bad992c812bb15fb6cec0a3a4cee817cdd006ffb249354b",
+        "observations_sha256": "e996dc32537dbc86b4a665e3ef84fb010e71fb7f537477f2f5ef3a18458cef80"
+      },
+      "pitch_windows": [
+        {
+          "truth_mean_hz": 55.0,
+          "error_cents": -0.02855240464779979,
+          "source_and_ideal_observer_qualified": true,
+          "pitch_gate": true,
+          "observed": {
+            "voiced": true,
+            "reason": "voiced",
+            "frequency_hz": 54.9990929191193,
+            "confidence": 0.9553962564905568
+          }
+        },
+        {
+          "truth_mean_hz": 55.0,
+          "error_cents": -0.02549128318496536,
+          "source_and_ideal_observer_qualified": true,
+          "pitch_gate": true,
+          "observed": {
+            "voiced": true,
+            "reason": "voiced",
+            "frequency_hz": 54.999190167121505,
+            "confidence": 0.97589967555625
+          }
+        }
+      ],
+      "formants": {
+        "errors_st": [
+          0.017648444124968073,
+          -0.02512827858582996,
+          -0.0013616820353897865
+        ],
+        "calibration_key": "am110:-12,12",
+        "source_calibrated_indices": [
+          0,
+          1,
+          2
+        ],
+        "gate": true,
+        "centers_hz": [
+          1601.6318942182033,
+          3195.358677055645,
+          6399.496635228766
+        ]
+      }
+    },
+    {
+      "id": "am110-p+0f-12",
+      "source": "am110",
+      "pitch_st": 0,
+      "formant_st": -12,
+      "raw_peak": 0.7961843013763428,
+      "tail_peak": 0.0018553866539150476,
+      "leading_silence_peak": 0.0,
+      "neutral_exact": null,
+      "runtime_checks": {
+        "modelFailures": true,
+        "futureReadAttempts": true,
+        "staleReadAttempts": true,
+        "filterFailures": true
+      },
+      "runtime_pass": true,
+      "sha256": {
+        "audio_sha256": "fff7feead9b841b0387605c7322557992bb3835c68f03c4852d7f8341575f9b7",
+        "stems_sha256": "7d9056715c45bf5cffd2f318654f4f542abbc049dbf1c8b9d3001f63e3680f31",
+        "observations_sha256": "01b909c5e9538ad8142a09b7d62007e9ae8d7c30aa598d55303d97ea1fd154f2"
+      },
+      "pitch_windows": [
+        {
+          "truth_mean_hz": 110.0,
+          "error_cents": 0.09069023934850844,
+          "source_and_ideal_observer_qualified": true,
+          "pitch_gate": true,
+          "observed": {
+            "voiced": true,
+            "reason": "voiced",
+            "frequency_hz": 110.00576247193811,
+            "confidence": 0.9876629481877361
+          }
+        },
+        {
+          "truth_mean_hz": 110.0,
+          "error_cents": -0.0762401725862994,
+          "source_and_ideal_observer_qualified": true,
+          "pitch_gate": true,
+          "observed": {
+            "voiced": true,
+            "reason": "voiced",
+            "frequency_hz": 109.99515592110093,
+            "confidence": 0.9946613452419555
+          }
+        }
+      ],
+      "formants": {
+        "errors_st": [
+          0.19680317786550905,
+          -0.031149416589836543,
+          -0.0030900179250842584
+        ],
+        "calibration_key": "am110:0,-12",
+        "source_calibrated_indices": [
+          0,
+          1,
+          2
+        ],
+        "gate": true,
+        "centers_hz": [
+          404.5730625058578,
+          798.5618854738707,
+          1599.7144471893894
+        ]
+      }
+    },
+    {
+      "id": "am110-p+0f+0",
+      "source": "am110",
+      "pitch_st": 0,
+      "formant_st": 0,
+      "raw_peak": 0.9507706165313721,
+      "tail_peak": 0.0,
+      "leading_silence_peak": 0.0,
+      "neutral_exact": true,
+      "runtime_checks": {
+        "modelFailures": true,
+        "futureReadAttempts": true,
+        "staleReadAttempts": true,
+        "filterFailures": true
+      },
+      "runtime_pass": true,
+      "sha256": {
+        "audio_sha256": "af1bf43a2db98473a9ef295a59c41f30f15ada2c7e1634620e594a1eba799322",
+        "stems_sha256": "b0d010ae69e053e9e1989fc0600aefb07db66f31a245736a690ec7b5d3117d34",
+        "observations_sha256": "ba7dc25f9b87c41b440249539629898ec8afa335978bb62624539d600c133d73"
+      },
+      "pitch_windows": [
+        {
+          "truth_mean_hz": 110.0,
+          "error_cents": 0.07302327266878382,
+          "source_and_ideal_observer_qualified": true,
+          "pitch_gate": true,
+          "observed": {
+            "voiced": true,
+            "reason": "voiced",
+            "frequency_hz": 110.00463988644779,
+            "confidence": 0.985864047573988
+          }
+        },
+        {
+          "truth_mean_hz": 110.0,
+          "error_cents": -0.014989061627681849,
+          "source_and_ideal_observer_qualified": true,
+          "pitch_gate": true,
+          "observed": {
+            "voiced": true,
+            "reason": "voiced",
+            "frequency_hz": 109.99904762175727,
+            "confidence": 0.9917475755827454
+          }
+        }
+      ],
+      "formants": {
+        "errors_st": [
+          0.032158352455379735,
+          -0.0034793435814103827,
+          -0.003373883034808556
+        ],
+        "calibration_key": "am110:0,0",
+        "source_calibrated_indices": [
+          0,
+          1,
+          2
+        ],
+        "gate": true,
+        "centers_hz": [
+          801.487412458238,
+          1599.6784726847002,
+          3199.3764347596475
+        ]
+      }
+    },
+    {
+      "id": "am110-p+0f+12",
+      "source": "am110",
+      "pitch_st": 0,
+      "formant_st": 12,
+      "raw_peak": 1.826343297958374,
+      "tail_peak": 0.002654723823070526,
+      "leading_silence_peak": 0.0,
+      "neutral_exact": null,
+      "runtime_checks": {
+        "modelFailures": true,
+        "futureReadAttempts": true,
+        "staleReadAttempts": true,
+        "filterFailures": true
+      },
+      "runtime_pass": true,
+      "sha256": {
+        "audio_sha256": "1d60a7aba5af958956a9f747a56ae6f48391ae48e572fd176a97705966636c2c",
+        "stems_sha256": "a286a56a029632b664b27887a3cf964f214fad7a1917f50e0d2ce6a9aee6befc",
+        "observations_sha256": "713a39258fc3cdb8032fe94b7a3e4969d64d2b8aaaf0f18a04b6bdfe53543be3"
+      },
+      "pitch_windows": [
+        {
+          "truth_mean_hz": 110.0,
+          "error_cents": 0.06585583281686265,
+          "source_and_ideal_observer_qualified": true,
+          "pitch_gate": true,
+          "observed": {
+            "voiced": true,
+            "reason": "voiced",
+            "frequency_hz": 110.00418445986458,
+            "confidence": 0.9729210833450691
+          }
+        },
+        {
+          "truth_mean_hz": 110.0,
+          "error_cents": 0.025669877121295655,
+          "source_and_ideal_observer_qualified": true,
+          "pitch_gate": true,
+          "observed": {
+            "voiced": true,
+            "reason": "voiced",
+            "frequency_hz": 110.00163103736267,
+            "confidence": 0.979750597006383
+          }
+        }
+      ],
+      "formants": {
+        "errors_st": [
+          0.016553523371573273,
+          -0.004867357266766039,
+          -0.004769558839526941
+        ],
+        "calibration_key": "am110:0,12",
+        "source_calibrated_indices": [
+          0,
+          1,
+          2
+        ],
+        "gate": true,
+        "centers_hz": [
+          1601.5306020476162,
+          3199.100447802624,
+          6398.237039519613
+        ]
+      }
+    },
+    {
+      "id": "am110-p+12f-12",
+      "source": "am110",
+      "pitch_st": 12,
+      "formant_st": -12,
+      "raw_peak": 0.7961843013763428,
+      "tail_peak": 0.004083216655999422,
+      "leading_silence_peak": 0.0,
+      "neutral_exact": null,
+      "runtime_checks": {
+        "modelFailures": true,
+        "futureReadAttempts": true,
+        "staleReadAttempts": true,
+        "filterFailures": true
+      },
+      "runtime_pass": true,
+      "sha256": {
+        "audio_sha256": "854736450b4862f00f24924e8dc88256bb2d9885ebec2a631247882f058f0c23",
+        "stems_sha256": "30956d4290dbc8a4d7c43cd37517ef8eb40b375269b132868e20edba23ee2f12",
+        "observations_sha256": "1ff94d385a5d7dc5aad35b1352fdc321f00695174491699917e91274d17d8a89"
+      },
+      "pitch_windows": [
+        {
+          "truth_mean_hz": 220.0,
+          "error_cents": -0.06704777586993897,
+          "source_and_ideal_observer_qualified": true,
+          "pitch_gate": true,
+          "observed": {
+            "voiced": true,
+            "reason": "voiced",
+            "frequency_hz": 219.99147993590364,
+            "confidence": 0.9552954652044938
+          }
+        },
+        {
+          "truth_mean_hz": 220.0,
+          "error_cents": -0.09478463485805219,
+          "source_and_ideal_observer_qualified": true,
+          "pitch_gate": true,
+          "observed": {
+            "voiced": true,
+            "reason": "voiced",
+            "frequency_hz": 219.9879553842806,
+            "confidence": 0.9923273654597647
+          }
+        }
+      ],
+      "formants": {
+        "errors_st": [
+          3.0668044710343345,
+          0.05729907959739465,
+          -0.01443442427620905
+        ],
+        "calibration_key": "am110:12,-12",
+        "source_calibrated_indices": [
+          1,
+          2
+        ],
+        "gate": true,
+        "centers_hz": [
+          477.5219463514966,
+          802.6521662470266,
+          1598.6665319114445
+        ]
+      },
+      "octave_up_source_odd_leakage": {
+        "db_relative_wet_rms": -33.16555449657835,
+        "gate": true
+      }
+    },
+    {
+      "id": "am110-p+12f+0",
+      "source": "am110",
+      "pitch_st": 12,
+      "formant_st": 0,
+      "raw_peak": 0.7961843013763428,
+      "tail_peak": 0.0039035461377352476,
+      "leading_silence_peak": 0.0,
+      "neutral_exact": null,
+      "runtime_checks": {
+        "modelFailures": true,
+        "futureReadAttempts": true,
+        "staleReadAttempts": true,
+        "filterFailures": true
+      },
+      "runtime_pass": true,
+      "sha256": {
+        "audio_sha256": "623b053a90aea403e211f7b87c93240b4f3eab647c8c883d90eae7056d7d7392",
+        "stems_sha256": "764e18c80a8c13e024f240bfebf0b0894c0c0aa2aad6b7dae8d41a83c889aac3",
+        "observations_sha256": "1aa7f173af2d178f46d9698b9abdfee40d50cff676176c97da5e59978d8ddf9d"
+      },
+      "pitch_windows": [
+        {
+          "truth_mean_hz": 220.0,
+          "error_cents": 0.031661719786718064,
+          "source_and_ideal_observer_qualified": true,
+          "pitch_gate": true,
+          "observed": {
+            "voiced": true,
+            "reason": "voiced",
+            "frequency_hz": 220.00402351262227,
+            "confidence": 0.9867421269181407
+          }
+        },
+        {
+          "truth_mean_hz": 220.0,
+          "error_cents": 0.03949638204328666,
+          "source_and_ideal_observer_qualified": true,
+          "pitch_gate": true,
+          "observed": {
+            "voiced": true,
+            "reason": "voiced",
+            "frequency_hz": 220.00501913832665,
+            "confidence": 0.9954553167486965
+          }
+        }
+      ],
+      "formants": {
+        "errors_st": [
+          0.17906282561976017,
+          -0.030838849606490505,
+          0.0003927903145077511
+        ],
+        "calibration_key": "am110:12,0",
+        "source_calibrated_indices": [
+          0,
+          1,
+          2
+        ],
+        "gate": true,
+        "centers_hz": [
+          808.3173991046942,
+          1597.152422091755,
+          3200.072603890046
+        ]
+      },
+      "octave_up_source_odd_leakage": {
+        "db_relative_wet_rms": -42.86459282265994,
+        "gate": true
+      }
+    },
+    {
+      "id": "am110-p+12f+12",
+      "source": "am110",
+      "pitch_st": 12,
+      "formant_st": 12,
+      "raw_peak": 0.942916989326477,
+      "tail_peak": 0.0034042797051370144,
+      "leading_silence_peak": 0.0,
+      "neutral_exact": null,
+      "runtime_checks": {
+        "modelFailures": true,
+        "futureReadAttempts": true,
+        "staleReadAttempts": true,
+        "filterFailures": true
+      },
+      "runtime_pass": true,
+      "sha256": {
+        "audio_sha256": "5b876f5b1945ad85d8bca41a2b5a6998967ed0b848d3529a20c3a7e55cb1bc90",
+        "stems_sha256": "d93c9949d75c31f1dcf9d3b528b03405e0c16449539b3204f1d9de6e824f4f49",
+        "observations_sha256": "d951a1dd90b40949d2a5858beba11bc0a984499f5501c6fd202e62d5669790d0"
+      },
+      "pitch_windows": [
+        {
+          "truth_mean_hz": 220.0,
+          "error_cents": 0.09019548567734235,
+          "source_and_ideal_observer_qualified": true,
+          "pitch_gate": true,
+          "observed": {
+            "voiced": true,
+            "reason": "voiced",
+            "frequency_hz": 220.01146206878767,
+            "confidence": 0.9900044196544523
+          }
+        },
+        {
+          "truth_mean_hz": 220.0,
+          "error_cents": 0.08835834576382187,
+          "source_and_ideal_observer_qualified": true,
+          "pitch_gate": true,
+          "observed": {
+            "voiced": true,
+            "reason": "voiced",
+            "frequency_hz": 220.01122859855053,
+            "confidence": 0.9938207180568673
+          }
+        }
+      ],
+      "formants": {
+        "errors_st": [
+          0.032597405675256055,
+          -0.0006345398008102384,
+          -0.008917637904503343
+        ],
+        "calibration_key": "am110:12,12",
+        "source_calibrated_indices": [
+          0,
+          1,
+          2
+        ],
+        "gate": true,
+        "centers_hz": [
+          1603.0154780091666,
+          3199.8827142897153,
+          6396.704189942566
+        ]
+      },
+      "octave_up_source_odd_leakage": {
+        "db_relative_wet_rms": -46.64945501636033,
+        "gate": true
+      }
+    },
+    {
+      "id": "vibrato110-p-12f-12",
+      "source": "vibrato110",
+      "pitch_st": -12,
+      "formant_st": -12,
+      "raw_peak": 1.0747790336608887,
+      "tail_peak": 0.00020441458036657423,
+      "leading_silence_peak": 0.0,
+      "neutral_exact": null,
+      "runtime_checks": {
+        "modelFailures": true,
+        "futureReadAttempts": true,
+        "staleReadAttempts": true,
+        "filterFailures": true
+      },
+      "runtime_pass": true,
+      "sha256": {
+        "audio_sha256": "10cc536d4aed694596928dc0d01c84a754fdc41ff8f5d61daeb66ae984852a81",
+        "stems_sha256": "df91c8acc8dcd543d288d33dc6cba6a78e9263a0a66297594b03f83ab0f07b84",
+        "observations_sha256": "5585c25b8adf8c163206eda9d3ce9a1c79c3966228752d299a3f452c2c157eb8"
+      },
+      "pitch_windows": [
+        {
+          "truth_mean_hz": 55.07588604641813,
+          "error_cents": null,
+          "source_and_ideal_observer_qualified": false,
+          "pitch_gate": null,
+          "observed": {
+            "voiced": false,
+            "reason": "no_threshold_minimum",
+            "frequency_hz": null,
+            "confidence": null
+          }
+        },
+        {
+          "truth_mean_hz": 55.04350326989311,
+          "error_cents": null,
+          "source_and_ideal_observer_qualified": false,
+          "pitch_gate": null,
+          "observed": {
+            "voiced": false,
+            "reason": "no_threshold_minimum",
+            "frequency_hz": null,
+            "confidence": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "vibrato110-p-12f+0",
+      "source": "vibrato110",
+      "pitch_st": -12,
+      "formant_st": 0,
+      "raw_peak": 2.0430190563201904,
+      "tail_peak": 0.000731548061594367,
+      "leading_silence_peak": 0.0,
+      "neutral_exact": null,
+      "runtime_checks": {
+        "modelFailures": true,
+        "futureReadAttempts": true,
+        "staleReadAttempts": true,
+        "filterFailures": true
+      },
+      "runtime_pass": true,
+      "sha256": {
+        "audio_sha256": "ac4cc8f9b77b93e51bf16aca35f1c388fa01043c4ac516661e01c67b79fa59ee",
+        "stems_sha256": "0e8ae925328ab44ec819e2b2c16de4c174398ad21bb5c217ca136932a1ee66a6",
+        "observations_sha256": "d07d35754736ab0875b211152f837a848a30175a6277a2bf8a38d59870074a14"
+      },
+      "pitch_windows": [
+        {
+          "truth_mean_hz": 55.07588604641813,
+          "error_cents": null,
+          "source_and_ideal_observer_qualified": false,
+          "pitch_gate": null,
+          "observed": {
+            "voiced": false,
+            "reason": "no_threshold_minimum",
+            "frequency_hz": null,
+            "confidence": null
+          }
+        },
+        {
+          "truth_mean_hz": 55.04350326989311,
+          "error_cents": null,
+          "source_and_ideal_observer_qualified": false,
+          "pitch_gate": null,
+          "observed": {
+            "voiced": false,
+            "reason": "no_threshold_minimum",
+            "frequency_hz": null,
+            "confidence": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "vibrato110-p-12f+12",
+      "source": "vibrato110",
+      "pitch_st": -12,
+      "formant_st": 12,
+      "raw_peak": 3.9024457931518555,
+      "tail_peak": 0.0013208332238718867,
+      "leading_silence_peak": 0.0,
+      "neutral_exact": null,
+      "runtime_checks": {
+        "modelFailures": true,
+        "futureReadAttempts": true,
+        "staleReadAttempts": true,
+        "filterFailures": true
+      },
+      "runtime_pass": true,
+      "sha256": {
+        "audio_sha256": "3ddcb93c19c3a30f9c042e378ca427fb84dbed7e432c87d5cfc5f25cf409a1d1",
+        "stems_sha256": "ab12669f0834a7f54506c43c6de0da0d2f1316544f376f4db0b0dcc7a5186dc4",
+        "observations_sha256": "053c232d70d56a5f9b15fd4a877782f5b57799f3bc538529a4b22302f6273b4c"
+      },
+      "pitch_windows": [
+        {
+          "truth_mean_hz": 55.07588604641813,
+          "error_cents": null,
+          "source_and_ideal_observer_qualified": false,
+          "pitch_gate": null,
+          "observed": {
+            "voiced": false,
+            "reason": "no_threshold_minimum",
+            "frequency_hz": null,
+            "confidence": null
+          }
+        },
+        {
+          "truth_mean_hz": 55.04350326989311,
+          "error_cents": null,
+          "source_and_ideal_observer_qualified": false,
+          "pitch_gate": null,
+          "observed": {
+            "voiced": false,
+            "reason": "no_threshold_minimum",
+            "frequency_hz": null,
+            "confidence": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "vibrato110-p+0f-12",
+      "source": "vibrato110",
+      "pitch_st": 0,
+      "formant_st": -12,
+      "raw_peak": 0.9842809438705444,
+      "tail_peak": 0.00111520872451365,
+      "leading_silence_peak": 0.0,
+      "neutral_exact": null,
+      "runtime_checks": {
+        "modelFailures": true,
+        "futureReadAttempts": true,
+        "staleReadAttempts": true,
+        "filterFailures": true
+      },
+      "runtime_pass": true,
+      "sha256": {
+        "audio_sha256": "3773adc22f342b5f824c51e8fe70d45a6837365ae83d6a89c80adb676b838318",
+        "stems_sha256": "77a7c18fdad6a1b8875ab90d8bd571668969680158011b4d62f37874c93d22fb",
+        "observations_sha256": "33cf13208b750fe9cc63be6850f7df0f7cc69a149e3146654418bf38ba3178e1"
+      },
+      "pitch_windows": [
+        {
+          "truth_mean_hz": 110.15177209283625,
+          "error_cents": null,
+          "source_and_ideal_observer_qualified": false,
+          "pitch_gate": null,
+          "observed": {
+            "voiced": false,
+            "reason": "no_threshold_minimum",
+            "frequency_hz": null,
+            "confidence": null
+          }
+        },
+        {
+          "truth_mean_hz": 110.08700653978622,
+          "error_cents": null,
+          "source_and_ideal_observer_qualified": false,
+          "pitch_gate": null,
+          "observed": {
+            "voiced": false,
+            "reason": "no_threshold_minimum",
+            "frequency_hz": null,
+            "confidence": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "vibrato110-p+0f+0",
+      "source": "vibrato110",
+      "pitch_st": 0,
+      "formant_st": 0,
+      "raw_peak": 0.9707109928131104,
+      "tail_peak": 0.0,
+      "leading_silence_peak": 0.0,
+      "neutral_exact": true,
+      "runtime_checks": {
+        "modelFailures": true,
+        "futureReadAttempts": true,
+        "staleReadAttempts": true,
+        "filterFailures": true
+      },
+      "runtime_pass": true,
+      "sha256": {
+        "audio_sha256": "c13adb77157be18c154e4145d8f8e06f2ef7ef523a6986fa3100ae3aa7d03876",
+        "stems_sha256": "0d03f844d94df887bcc185b20bb786932c6a136a65bc6b502e0b6aabff220b89",
+        "observations_sha256": "8e5e0c8d39794efb31427b1c7773aa20c16233a752ea4657c06ebe09f416933e"
+      },
+      "pitch_windows": [
+        {
+          "truth_mean_hz": 110.15177209283625,
+          "error_cents": null,
+          "source_and_ideal_observer_qualified": false,
+          "pitch_gate": null,
+          "observed": {
+            "voiced": false,
+            "reason": "no_threshold_minimum",
+            "frequency_hz": null,
+            "confidence": null
+          }
+        },
+        {
+          "truth_mean_hz": 110.08700653978622,
+          "error_cents": null,
+          "source_and_ideal_observer_qualified": false,
+          "pitch_gate": null,
+          "observed": {
+            "voiced": false,
+            "reason": "no_threshold_minimum",
+            "frequency_hz": null,
+            "confidence": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "vibrato110-p+0f+12",
+      "source": "vibrato110",
+      "pitch_st": 0,
+      "formant_st": 12,
+      "raw_peak": 1.8898998498916626,
+      "tail_peak": 0.0007276036194525659,
+      "leading_silence_peak": 0.0,
+      "neutral_exact": null,
+      "runtime_checks": {
+        "modelFailures": true,
+        "futureReadAttempts": true,
+        "staleReadAttempts": true,
+        "filterFailures": true
+      },
+      "runtime_pass": true,
+      "sha256": {
+        "audio_sha256": "a2d49cfca886f7f25f45c956511d100253d35c17b148e5721618f2ee7cd26a4e",
+        "stems_sha256": "f1d4c82cccaaa351c74be123fc5fb77b55372093d868e9ef7f898f9586b50335",
+        "observations_sha256": "478723887a490b8bd160335567613cfc858d8316630d5a554ef7a7e2c0955fe3"
+      },
+      "pitch_windows": [
+        {
+          "truth_mean_hz": 110.15177209283625,
+          "error_cents": null,
+          "source_and_ideal_observer_qualified": false,
+          "pitch_gate": null,
+          "observed": {
+            "voiced": false,
+            "reason": "no_threshold_minimum",
+            "frequency_hz": null,
+            "confidence": null
+          }
+        },
+        {
+          "truth_mean_hz": 110.08700653978622,
+          "error_cents": null,
+          "source_and_ideal_observer_qualified": false,
+          "pitch_gate": null,
+          "observed": {
+            "voiced": false,
+            "reason": "no_threshold_minimum",
+            "frequency_hz": null,
+            "confidence": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "vibrato110-p+12f-12",
+      "source": "vibrato110",
+      "pitch_st": 12,
+      "formant_st": -12,
+      "raw_peak": 0.9016602635383606,
+      "tail_peak": 0.0006533893174491823,
+      "leading_silence_peak": 0.0,
+      "neutral_exact": null,
+      "runtime_checks": {
+        "modelFailures": true,
+        "futureReadAttempts": true,
+        "staleReadAttempts": true,
+        "filterFailures": true
+      },
+      "runtime_pass": true,
+      "sha256": {
+        "audio_sha256": "fb49361ecf13d7cb63a6e791c3afb5829c5c029d4c055ca23855cee52e41dd0c",
+        "stems_sha256": "a2e0339dab28d6232a92930de001d0bc9ec7dbd583249240c43e2dc0d2600ed3",
+        "observations_sha256": "b8f5740b12caa21922fa3310117e76776dc48a93b0c9c780be30dc24ec3ea522"
+      },
+      "pitch_windows": [
+        {
+          "truth_mean_hz": 220.3035441856725,
+          "error_cents": null,
+          "source_and_ideal_observer_qualified": false,
+          "pitch_gate": null,
+          "observed": {
+            "voiced": false,
+            "reason": "no_threshold_minimum",
+            "frequency_hz": null,
+            "confidence": null
+          }
+        },
+        {
+          "truth_mean_hz": 220.17401307957243,
+          "error_cents": null,
+          "source_and_ideal_observer_qualified": false,
+          "pitch_gate": null,
+          "observed": {
+            "voiced": false,
+            "reason": "no_threshold_minimum",
+            "frequency_hz": null,
+            "confidence": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "vibrato110-p+12f+0",
+      "source": "vibrato110",
+      "pitch_st": 12,
+      "formant_st": 0,
+      "raw_peak": 0.9016602635383606,
+      "tail_peak": 0.0011191931553184986,
+      "leading_silence_peak": 0.0,
+      "neutral_exact": null,
+      "runtime_checks": {
+        "modelFailures": true,
+        "futureReadAttempts": true,
+        "staleReadAttempts": true,
+        "filterFailures": true
+      },
+      "runtime_pass": true,
+      "sha256": {
+        "audio_sha256": "8b06363667d769209a5e599ce75255bf0f5a802169dcb80d14d936f00cfaa5b2",
+        "stems_sha256": "3a0cf136308adaef4475b78e908a01edf3abe4b1a08f0b18915c735d05ec7440",
+        "observations_sha256": "7b759a490168ce67f010350c36828a19f2ffb31c7afb7730e3d4c2a9d65a15bd"
+      },
+      "pitch_windows": [
+        {
+          "truth_mean_hz": 220.3035441856725,
+          "error_cents": null,
+          "source_and_ideal_observer_qualified": false,
+          "pitch_gate": null,
+          "observed": {
+            "voiced": false,
+            "reason": "no_threshold_minimum",
+            "frequency_hz": null,
+            "confidence": null
+          }
+        },
+        {
+          "truth_mean_hz": 220.17401307957243,
+          "error_cents": null,
+          "source_and_ideal_observer_qualified": false,
+          "pitch_gate": null,
+          "observed": {
+            "voiced": false,
+            "reason": "no_threshold_minimum",
+            "frequency_hz": null,
+            "confidence": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "vibrato110-p+12f+12",
+      "source": "vibrato110",
+      "pitch_st": 12,
+      "formant_st": 12,
+      "raw_peak": 0.9418172836303711,
+      "tail_peak": 0.0002875834470614791,
+      "leading_silence_peak": 0.0,
+      "neutral_exact": null,
+      "runtime_checks": {
+        "modelFailures": true,
+        "futureReadAttempts": true,
+        "staleReadAttempts": true,
+        "filterFailures": true
+      },
+      "runtime_pass": true,
+      "sha256": {
+        "audio_sha256": "dd1fd84558e9c7e863052640aa8aa15db7f9c2e6879c5c641a09ef6a99bb4f33",
+        "stems_sha256": "bafc92935a615d40fb1fa32e86ef2048df953d9088d847a3ca62270af2ed829d",
+        "observations_sha256": "b0b8f2a385e30eb9772aa56af953044100f6d880d98726c741baee4321160253"
+      },
+      "pitch_windows": [
+        {
+          "truth_mean_hz": 220.3035441856725,
+          "error_cents": null,
+          "source_and_ideal_observer_qualified": false,
+          "pitch_gate": null,
+          "observed": {
+            "voiced": false,
+            "reason": "no_threshold_minimum",
+            "frequency_hz": null,
+            "confidence": null
+          }
+        },
+        {
+          "truth_mean_hz": 220.17401307957243,
+          "error_cents": null,
+          "source_and_ideal_observer_qualified": false,
+          "pitch_gate": null,
+          "observed": {
+            "voiced": false,
+            "reason": "no_threshold_minimum",
+            "frequency_hz": null,
+            "confidence": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "glide110to220-p-12f-12",
+      "source": "glide110to220",
+      "pitch_st": -12,
+      "formant_st": -12,
+      "raw_peak": 1.4838978052139282,
+      "tail_peak": 0.002622150583192706,
+      "leading_silence_peak": 0.0,
+      "neutral_exact": null,
+      "runtime_checks": {
+        "modelFailures": true,
+        "futureReadAttempts": true,
+        "staleReadAttempts": true,
+        "filterFailures": true
+      },
+      "runtime_pass": true,
+      "sha256": {
+        "audio_sha256": "03fa31cfb9351deb3f63620a4caf593dc9c47ebaf8102c8cdb9e93fdb464543b",
+        "stems_sha256": "b4eaf9b360530c02fa4dbbf900d4ea1bef86a1d2521ddff039ca4b9cd7121afa",
+        "observations_sha256": "a95ef1ffe42d3e34fd0b8b9486103a0a22b3da5fae244ef4d4d3cbe1054a9f38"
+      },
+      "pitch_windows": [
+        {
+          "truth_mean_hz": 73.74549590450243,
+          "error_cents": null,
+          "source_and_ideal_observer_qualified": false,
+          "pitch_gate": null,
+          "observed": {
+            "voiced": false,
+            "reason": "no_threshold_minimum",
+            "frequency_hz": null,
+            "confidence": null
+          }
+        },
+        {
+          "truth_mean_hz": 92.91350262501878,
+          "error_cents": null,
+          "source_and_ideal_observer_qualified": false,
+          "pitch_gate": null,
+          "observed": {
+            "voiced": false,
+            "reason": "no_threshold_minimum",
+            "frequency_hz": null,
+            "confidence": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "glide110to220-p-12f+0",
+      "source": "glide110to220",
+      "pitch_st": -12,
+      "formant_st": 0,
+      "raw_peak": 2.8207523822784424,
+      "tail_peak": 0.001961352536454797,
+      "leading_silence_peak": 0.0,
+      "neutral_exact": null,
+      "runtime_checks": {
+        "modelFailures": true,
+        "futureReadAttempts": true,
+        "staleReadAttempts": true,
+        "filterFailures": true
+      },
+      "runtime_pass": true,
+      "sha256": {
+        "audio_sha256": "c46279614684268f487d2834a44e2c98b26160d89f95eadab18a2325f4de4c52",
+        "stems_sha256": "710f54947967a5f5681ba750021a4353b9b9e285ef1b4f6b51a6d8ef3dd8ab65",
+        "observations_sha256": "bc5e428ca54bfa630d087a736b140d38d75ae1365796ac978427590a308c139f"
+      },
+      "pitch_windows": [
+        {
+          "truth_mean_hz": 73.74549590450243,
+          "error_cents": null,
+          "source_and_ideal_observer_qualified": false,
+          "pitch_gate": null,
+          "observed": {
+            "voiced": false,
+            "reason": "no_threshold_minimum",
+            "frequency_hz": null,
+            "confidence": null
+          }
+        },
+        {
+          "truth_mean_hz": 92.91350262501878,
+          "error_cents": null,
+          "source_and_ideal_observer_qualified": false,
+          "pitch_gate": null,
+          "observed": {
+            "voiced": false,
+            "reason": "no_threshold_minimum",
+            "frequency_hz": null,
+            "confidence": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "glide110to220-p-12f+12",
+      "source": "glide110to220",
+      "pitch_st": -12,
+      "formant_st": 12,
+      "raw_peak": 3.980246067047119,
+      "tail_peak": 0.0019876949954777956,
+      "leading_silence_peak": 0.0,
+      "neutral_exact": null,
+      "runtime_checks": {
+        "modelFailures": true,
+        "futureReadAttempts": true,
+        "staleReadAttempts": true,
+        "filterFailures": true
+      },
+      "runtime_pass": true,
+      "sha256": {
+        "audio_sha256": "c6afac1d681f0a425d819bedeb0eb9bc499af66b33d460d339e5bc6000ed3634",
+        "stems_sha256": "57122a25b9d4acd0ea9ca18a167c75aeca5d12770bb9f9b3ef3571668f46b126",
+        "observations_sha256": "cf6503a5c3f571de883b894be1edd6ccb4f500c1e525209ff12e6061e7190c01"
+      },
+      "pitch_windows": [
+        {
+          "truth_mean_hz": 73.74549590450243,
+          "error_cents": null,
+          "source_and_ideal_observer_qualified": false,
+          "pitch_gate": null,
+          "observed": {
+            "voiced": false,
+            "reason": "no_threshold_minimum",
+            "frequency_hz": null,
+            "confidence": null
+          }
+        },
+        {
+          "truth_mean_hz": 92.91350262501878,
+          "error_cents": null,
+          "source_and_ideal_observer_qualified": false,
+          "pitch_gate": null,
+          "observed": {
+            "voiced": false,
+            "reason": "no_threshold_minimum",
+            "frequency_hz": null,
+            "confidence": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "glide110to220-p+0f-12",
+      "source": "glide110to220",
+      "pitch_st": 0,
+      "formant_st": -12,
+      "raw_peak": 1.0168606042861938,
+      "tail_peak": 0.0006021787412464619,
+      "leading_silence_peak": 0.0,
+      "neutral_exact": null,
+      "runtime_checks": {
+        "modelFailures": true,
+        "futureReadAttempts": true,
+        "staleReadAttempts": true,
+        "filterFailures": true
+      },
+      "runtime_pass": true,
+      "sha256": {
+        "audio_sha256": "2a5a3c4aea0c303d3aedf206e9691c40104c3d886dee34fb3c4899ee9a4a94f2",
+        "stems_sha256": "44d4048bc4e9c5be2acbb08ce5be4ec43a1523bb0e2feecfb76a334323105ad8",
+        "observations_sha256": "cdd5d61936235e8ab1ea15a11ec578cf1f5513106020bf50c5423a4224e84993"
+      },
+      "pitch_windows": [
+        {
+          "truth_mean_hz": 147.49099180900487,
+          "error_cents": null,
+          "source_and_ideal_observer_qualified": false,
+          "pitch_gate": null,
+          "observed": {
+            "voiced": false,
+            "reason": "no_threshold_minimum",
+            "frequency_hz": null,
+            "confidence": null
+          }
+        },
+        {
+          "truth_mean_hz": 185.82700525003756,
+          "error_cents": null,
+          "source_and_ideal_observer_qualified": false,
+          "pitch_gate": null,
+          "observed": {
+            "voiced": false,
+            "reason": "no_threshold_minimum",
+            "frequency_hz": null,
+            "confidence": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "glide110to220-p+0f+0",
+      "source": "glide110to220",
+      "pitch_st": 0,
+      "formant_st": 0,
+      "raw_peak": 1.0168606042861938,
+      "tail_peak": 0.0,
+      "leading_silence_peak": 0.0,
+      "neutral_exact": true,
+      "runtime_checks": {
+        "modelFailures": true,
+        "futureReadAttempts": true,
+        "staleReadAttempts": true,
+        "filterFailures": true
+      },
+      "runtime_pass": true,
+      "sha256": {
+        "audio_sha256": "06d223f4cdcb589e94f3bd0c700bb739853f25b181a2ee9e672c54c114d636a9",
+        "stems_sha256": "d0aaf407656297e2abe2f8dbf7cf0b777007c45896eba8d111985213d82b7a6d",
+        "observations_sha256": "41c5fdaa14b6d9069a7b077fc545229580e9fdeb699dc6c40799415a0d00dd4e"
+      },
+      "pitch_windows": [
+        {
+          "truth_mean_hz": 147.49099180900487,
+          "error_cents": null,
+          "source_and_ideal_observer_qualified": false,
+          "pitch_gate": null,
+          "observed": {
+            "voiced": false,
+            "reason": "no_threshold_minimum",
+            "frequency_hz": null,
+            "confidence": null
+          }
+        },
+        {
+          "truth_mean_hz": 185.82700525003756,
+          "error_cents": null,
+          "source_and_ideal_observer_qualified": false,
+          "pitch_gate": null,
+          "observed": {
+            "voiced": false,
+            "reason": "no_threshold_minimum",
+            "frequency_hz": null,
+            "confidence": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "glide110to220-p+0f+12",
+      "source": "glide110to220",
+      "pitch_st": 0,
+      "formant_st": 12,
+      "raw_peak": 1.3223357200622559,
+      "tail_peak": 0.0015230255667120218,
+      "leading_silence_peak": 0.0,
+      "neutral_exact": null,
+      "runtime_checks": {
+        "modelFailures": true,
+        "futureReadAttempts": true,
+        "staleReadAttempts": true,
+        "filterFailures": true
+      },
+      "runtime_pass": true,
+      "sha256": {
+        "audio_sha256": "a58b6e4f9837b95a19814555642559993fce60f4c91092908a6b1c9f1eda83f6",
+        "stems_sha256": "7b35dbbceb7dbc44c805f8204eae7247a0a244b359acd433154a188430c9ddf1",
+        "observations_sha256": "01fbf1550d6a48e125f79f7c1cc40550d1fd191765c729f5b1e8ede6bd7aee85"
+      },
+      "pitch_windows": [
+        {
+          "truth_mean_hz": 147.49099180900487,
+          "error_cents": null,
+          "source_and_ideal_observer_qualified": false,
+          "pitch_gate": null,
+          "observed": {
+            "voiced": false,
+            "reason": "no_threshold_minimum",
+            "frequency_hz": null,
+            "confidence": null
+          }
+        },
+        {
+          "truth_mean_hz": 185.82700525003756,
+          "error_cents": null,
+          "source_and_ideal_observer_qualified": false,
+          "pitch_gate": null,
+          "observed": {
+            "voiced": false,
+            "reason": "no_threshold_minimum",
+            "frequency_hz": null,
+            "confidence": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "glide110to220-p+12f-12",
+      "source": "glide110to220",
+      "pitch_st": 12,
+      "formant_st": -12,
+      "raw_peak": 1.0168606042861938,
+      "tail_peak": 0.0034861029125750065,
+      "leading_silence_peak": 0.0,
+      "neutral_exact": null,
+      "runtime_checks": {
+        "modelFailures": true,
+        "futureReadAttempts": true,
+        "staleReadAttempts": true,
+        "filterFailures": true
+      },
+      "runtime_pass": true,
+      "sha256": {
+        "audio_sha256": "d5024abd34816a7098efbc2eee8e2731e8d4b7abeb03bd02e0791150ab58588f",
+        "stems_sha256": "2937899f4e2378e8f08c9ef1a2dede824b55535f8ad2e508ba1e48eb8b9eafad",
+        "observations_sha256": "63c7b39d53b6ecd651b231f794d6bbe1b027fa8467264493a75774831bb33a9b"
+      },
+      "pitch_windows": [
+        {
+          "truth_mean_hz": 294.98198361800974,
+          "error_cents": null,
+          "source_and_ideal_observer_qualified": false,
+          "pitch_gate": null,
+          "observed": {
+            "voiced": false,
+            "reason": "no_threshold_minimum",
+            "frequency_hz": null,
+            "confidence": null
+          }
+        },
+        {
+          "truth_mean_hz": 371.6540105000751,
+          "error_cents": null,
+          "source_and_ideal_observer_qualified": false,
+          "pitch_gate": null,
+          "observed": {
+            "voiced": false,
+            "reason": "no_threshold_minimum",
+            "frequency_hz": null,
+            "confidence": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "glide110to220-p+12f+0",
+      "source": "glide110to220",
+      "pitch_st": 12,
+      "formant_st": 0,
+      "raw_peak": 1.0168606042861938,
+      "tail_peak": 0.001865074154920876,
+      "leading_silence_peak": 0.0,
+      "neutral_exact": null,
+      "runtime_checks": {
+        "modelFailures": true,
+        "futureReadAttempts": true,
+        "staleReadAttempts": true,
+        "filterFailures": true
+      },
+      "runtime_pass": true,
+      "sha256": {
+        "audio_sha256": "6ea9939a86ef099e4d49da94f3a54c26ed136b364faba62684364419f74dedb9",
+        "stems_sha256": "071d4a2d13d38099fbc67a5393fe6188a8c97024c6ebbeb1df89d3ca022ec2c5",
+        "observations_sha256": "c2ac8595eadfefdbd5752800ab35bf5617150d36b057741a66aa6097f0c1cd7d"
+      },
+      "pitch_windows": [
+        {
+          "truth_mean_hz": 294.98198361800974,
+          "error_cents": null,
+          "source_and_ideal_observer_qualified": false,
+          "pitch_gate": null,
+          "observed": {
+            "voiced": false,
+            "reason": "no_threshold_minimum",
+            "frequency_hz": null,
+            "confidence": null
+          }
+        },
+        {
+          "truth_mean_hz": 371.6540105000751,
+          "error_cents": null,
+          "source_and_ideal_observer_qualified": false,
+          "pitch_gate": null,
+          "observed": {
+            "voiced": false,
+            "reason": "no_threshold_minimum",
+            "frequency_hz": null,
+            "confidence": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "glide110to220-p+12f+12",
+      "source": "glide110to220",
+      "pitch_st": 12,
+      "formant_st": 12,
+      "raw_peak": 1.2231335639953613,
+      "tail_peak": 0.0009986048098653555,
+      "leading_silence_peak": 0.0,
+      "neutral_exact": null,
+      "runtime_checks": {
+        "modelFailures": true,
+        "futureReadAttempts": true,
+        "staleReadAttempts": true,
+        "filterFailures": true
+      },
+      "runtime_pass": true,
+      "sha256": {
+        "audio_sha256": "f9622b5facd13102e6210d1b89fe2e90178c8b61f4adf5db93bfbfe35c1de09f",
+        "stems_sha256": "d4342e45d2dd7179876f64e978a1ee5ad212d63854ca0b52ee7283aba91c2aa4",
+        "observations_sha256": "f68b0b697b129c0c334116e4083d18e2ba48ec8beff7cf30fc7ab7f97dc21303"
+      },
+      "pitch_windows": [
+        {
+          "truth_mean_hz": 294.98198361800974,
+          "error_cents": null,
+          "source_and_ideal_observer_qualified": false,
+          "pitch_gate": null,
+          "observed": {
+            "voiced": false,
+            "reason": "no_threshold_minimum",
+            "frequency_hz": null,
+            "confidence": null
+          }
+        },
+        {
+          "truth_mean_hz": 371.6540105000751,
+          "error_cents": null,
+          "source_and_ideal_observer_qualified": false,
+          "pitch_gate": null,
+          "observed": {
+            "voiced": false,
+            "reason": "no_threshold_minimum",
+            "frequency_hz": null,
+            "confidence": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "material110-p-12f-12",
+      "source": "material110",
+      "pitch_st": -12,
+      "formant_st": -12,
+      "raw_peak": 1.003998875617981,
+      "tail_peak": 0.005707448814064264,
+      "leading_silence_peak": 0.0,
+      "neutral_exact": null,
+      "runtime_checks": {
+        "modelFailures": true,
+        "futureReadAttempts": true,
+        "staleReadAttempts": true,
+        "filterFailures": true
+      },
+      "runtime_pass": true,
+      "sha256": {
+        "audio_sha256": "9879d2bea6aa829eddbddf8786649de4bd724f87eb20b7245a5c6371f2568ddc",
+        "stems_sha256": "1ea78bd6f0a61bcf759b64fc99e94914fd0f8b7c1fa3690d198984ee1ab50048",
+        "observations_sha256": "b64ac5160378e0cc6053673e4031ae3ec58d8e17882bc3d9784ddf6400b75046"
+      },
+      "pitch_windows": [
+        {
+          "truth_mean_hz": 55.0,
+          "error_cents": -0.012780093104001283,
+          "source_and_ideal_observer_qualified": true,
+          "pitch_gate": true,
+          "observed": {
+            "voiced": true,
+            "reason": "voiced",
+            "frequency_hz": 54.99959398757975,
+            "confidence": 0.9994682538922335
+          }
+        },
+        {
+          "truth_mean_hz": 55.0,
+          "error_cents": -0.012367463964244088,
+          "source_and_ideal_observer_qualified": true,
+          "pitch_gate": true,
+          "observed": {
+            "voiced": true,
+            "reason": "voiced",
+            "frequency_hz": 54.9996070964011,
+            "confidence": 0.9994298096030477
+          }
+        }
+      ]
+    },
+    {
+      "id": "material110-p-12f+0",
+      "source": "material110",
+      "pitch_st": -12,
+      "formant_st": 0,
+      "raw_peak": 1.9249098300933838,
+      "tail_peak": 0.004483300726860762,
+      "leading_silence_peak": 0.0,
+      "neutral_exact": null,
+      "runtime_checks": {
+        "modelFailures": true,
+        "futureReadAttempts": true,
+        "staleReadAttempts": true,
+        "filterFailures": true
+      },
+      "runtime_pass": true,
+      "sha256": {
+        "audio_sha256": "ea5845834f0b86d0d2ee2207707218925695dba3277e5345f6088a6fdf522ddc",
+        "stems_sha256": "6ac374a3fc4095fc4ec6bfa53089a2f3880bb678696bbae9c30e4fc059a07f92",
+        "observations_sha256": "7c899cded882de2dc3d195416354df52f993c9efc22fe88710e926d965fe8e44"
+      },
+      "pitch_windows": [
+        {
+          "truth_mean_hz": 55.0,
+          "error_cents": -0.015753700326015026,
+          "source_and_ideal_observer_qualified": true,
+          "pitch_gate": true,
+          "observed": {
+            "voiced": true,
+            "reason": "voiced",
+            "frequency_hz": 54.99949951909958,
+            "confidence": 0.9979292980712925
+          }
+        },
+        {
+          "truth_mean_hz": 55.0,
+          "error_cents": -0.015142340521429109,
+          "source_and_ideal_observer_qualified": true,
+          "pitch_gate": true,
+          "observed": {
+            "voiced": true,
+            "reason": "voiced",
+            "frequency_hz": 54.99951894136616,
+            "confidence": 0.997771440239967
+          }
+        }
+      ]
+    },
+    {
+      "id": "material110-p-12f+12",
+      "source": "material110",
+      "pitch_st": -12,
+      "formant_st": 12,
+      "raw_peak": 3.6615407466888428,
+      "tail_peak": 0.006330958101898432,
+      "leading_silence_peak": 0.0,
+      "neutral_exact": null,
+      "runtime_checks": {
+        "modelFailures": true,
+        "futureReadAttempts": true,
+        "staleReadAttempts": true,
+        "filterFailures": true
+      },
+      "runtime_pass": true,
+      "sha256": {
+        "audio_sha256": "4dfd568bbbdec8f368ffdf91b80f49989c32d7aa07a4c7f203885094ff165d35",
+        "stems_sha256": "c4a04a1d9a2c21eaa31c4dfad07bf2f0a559ef682974289d728dcfdc011a0701",
+        "observations_sha256": "73354e9728d26ed9f98d2e55264428c72e1f7ef9f59371a2567162fea2e992e8"
+      },
+      "pitch_windows": [
+        {
+          "truth_mean_hz": 55.0,
+          "error_cents": -0.028376073908011026,
+          "source_and_ideal_observer_qualified": true,
+          "pitch_gate": true,
+          "observed": {
+            "voiced": true,
+            "reason": "voiced",
+            "frequency_hz": 54.999098520921805,
+            "confidence": 0.9918745173553896
+          }
+        },
+        {
+          "truth_mean_hz": 55.0,
+          "error_cents": -0.027795615700080236,
+          "source_and_ideal_observer_qualified": true,
+          "pitch_gate": true,
+          "observed": {
+            "voiced": true,
+            "reason": "voiced",
+            "frequency_hz": 54.99911696134212,
+            "confidence": 0.9912584393158415
+          }
+        }
+      ]
+    },
+    {
+      "id": "material110-p+0f-12",
+      "source": "material110",
+      "pitch_st": 0,
+      "formant_st": -12,
+      "raw_peak": 0.9488731026649475,
+      "tail_peak": 0.0029158592224121094,
+      "leading_silence_peak": 0.0,
+      "neutral_exact": null,
+      "runtime_checks": {
+        "modelFailures": true,
+        "futureReadAttempts": true,
+        "staleReadAttempts": true,
+        "filterFailures": true
+      },
+      "runtime_pass": true,
+      "sha256": {
+        "audio_sha256": "3057cef77c15aeecd1fdb8297249a2bb37ba69f08425bf59c5c239adac603db0",
+        "stems_sha256": "4fef6d519758d6e5ab9f48ab0966e0d2bb4fa95d5809d7ef3631fa23f79843b4",
+        "observations_sha256": "b39f8deb68c3a4ef2ff5c15f3ca0cb7db2fd6b6dcae42f17f697a8c6b974d094"
+      },
+      "pitch_windows": [
+        {
+          "truth_mean_hz": 110.0,
+          "error_cents": 0.016529233705709308,
+          "source_and_ideal_observer_qualified": true,
+          "pitch_gate": true,
+          "observed": {
+            "voiced": true,
+            "reason": "voiced",
+            "frequency_hz": 110.00105024758986,
+            "confidence": 0.998888631707026
+          }
+        },
+        {
+          "truth_mean_hz": 110.0,
+          "error_cents": 0.021400721029449867,
+          "source_and_ideal_observer_qualified": true,
+          "pitch_gate": true,
+          "observed": {
+            "voiced": true,
+            "reason": "voiced",
+            "frequency_hz": 110.00135977793677,
+            "confidence": 0.9987661849906424
+          }
+        }
+      ]
+    },
+    {
+      "id": "material110-p+0f+0",
+      "source": "material110",
+      "pitch_st": 0,
+      "formant_st": 0,
+      "raw_peak": 0.9747962355613708,
+      "tail_peak": 0.0,
+      "leading_silence_peak": 0.0,
+      "neutral_exact": true,
+      "runtime_checks": {
+        "modelFailures": true,
+        "futureReadAttempts": true,
+        "staleReadAttempts": true,
+        "filterFailures": true
+      },
+      "runtime_pass": true,
+      "sha256": {
+        "audio_sha256": "f4cbe2af6fe1ee1407edc18449f644279f53b94b138fabc3a4047830fa268c57",
+        "stems_sha256": "e481727205110f0e9ba886c2736a71ea6626ebb94fe3b19f12f00df4db0c62d5",
+        "observations_sha256": "7973539f9d744cb879b729fc1404463ef1a568e5d896301849a085111332b194"
+      },
+      "pitch_windows": [
+        {
+          "truth_mean_hz": 110.0,
+          "error_cents": 0.014804344750075736,
+          "source_and_ideal_observer_qualified": true,
+          "pitch_gate": true,
+          "observed": {
+            "voiced": true,
+            "reason": "voiced",
+            "frequency_hz": 110.00094064975572,
+            "confidence": 0.9958127237354222
+          }
+        },
+        {
+          "truth_mean_hz": 110.0,
+          "error_cents": 0.014827543278079735,
+          "source_and_ideal_observer_qualified": true,
+          "pitch_gate": true,
+          "observed": {
+            "voiced": true,
+            "reason": "voiced",
+            "frequency_hz": 110.0009421237678,
+            "confidence": 0.9958481927962741
+          }
+        }
+      ]
+    },
+    {
+      "id": "material110-p+0f+12",
+      "source": "material110",
+      "pitch_st": 0,
+      "formant_st": 12,
+      "raw_peak": 1.8763560056686401,
+      "tail_peak": 0.004119160585105419,
+      "leading_silence_peak": 0.0,
+      "neutral_exact": null,
+      "runtime_checks": {
+        "modelFailures": true,
+        "futureReadAttempts": true,
+        "staleReadAttempts": true,
+        "filterFailures": true
+      },
+      "runtime_pass": true,
+      "sha256": {
+        "audio_sha256": "79adfda7fc1857ffe9461cfe4fd5b54a21c00ca279a8a34c787d92e91c9b8d9e",
+        "stems_sha256": "b1cc3f9477d861d60660428640092f9fa2611b386d4ceca38dd7ac85352be404",
+        "observations_sha256": "3fc91c542ce65ad27f3307f0e02d9269853282bc3ed566dc5928a24682e8a3fa"
+      },
+      "pitch_windows": [
+        {
+          "truth_mean_hz": 110.0,
+          "error_cents": 0.036354784143962246,
+          "source_and_ideal_observer_qualified": true,
+          "pitch_gate": true,
+          "observed": {
+            "voiced": true,
+            "reason": "voiced",
+            "frequency_hz": 110.00230995239885,
+            "confidence": 0.9836913898463192
+          }
+        },
+        {
+          "truth_mean_hz": 110.0,
+          "error_cents": 0.03641346105596276,
+          "source_and_ideal_observer_qualified": true,
+          "pitch_gate": true,
+          "observed": {
+            "voiced": true,
+            "reason": "voiced",
+            "frequency_hz": 110.00231368071967,
+            "confidence": 0.9838061910575149
+          }
+        }
+      ]
+    },
+    {
+      "id": "material110-p+12f-12",
+      "source": "material110",
+      "pitch_st": 12,
+      "formant_st": -12,
+      "raw_peak": 0.9488731026649475,
+      "tail_peak": 0.006340998224914074,
+      "leading_silence_peak": 0.0,
+      "neutral_exact": null,
+      "runtime_checks": {
+        "modelFailures": true,
+        "futureReadAttempts": true,
+        "staleReadAttempts": true,
+        "filterFailures": true
+      },
+      "runtime_pass": true,
+      "sha256": {
+        "audio_sha256": "76029e38e9d0ebcd4c3c9643aade9dd097d1784fc7013495c0ad7a2983ea600f",
+        "stems_sha256": "2b2915e6b7bf581ab7a9f4c97e7ba3e8e385b56984967e6d063ff4099df0eb7f",
+        "observations_sha256": "d60cf461591ae2a760b7ec5a5521beebbe0afb83850b7ddddb20fbce78459955"
+      },
+      "pitch_windows": [
+        {
+          "truth_mean_hz": 220.0,
+          "error_cents": 0.06235095264432148,
+          "source_and_ideal_observer_qualified": true,
+          "pitch_gate": true,
+          "observed": {
+            "voiced": true,
+            "reason": "voiced",
+            "frequency_hz": 220.00792351363873,
+            "confidence": 0.9997222924377958
+          }
+        },
+        {
+          "truth_mean_hz": 220.0,
+          "error_cents": 0.07137517261432325,
+          "source_and_ideal_observer_qualified": true,
+          "pitch_gate": true,
+          "observed": {
+            "voiced": true,
+            "reason": "voiced",
+            "frequency_hz": 220.00907032857833,
+            "confidence": 0.9996771450879253
+          }
+        }
+      ]
+    },
+    {
+      "id": "material110-p+12f+0",
+      "source": "material110",
+      "pitch_st": 12,
+      "formant_st": 0,
+      "raw_peak": 0.9488731026649475,
+      "tail_peak": 0.006024062633514404,
+      "leading_silence_peak": 0.0,
+      "neutral_exact": null,
+      "runtime_checks": {
+        "modelFailures": true,
+        "futureReadAttempts": true,
+        "staleReadAttempts": true,
+        "filterFailures": true
+      },
+      "runtime_pass": true,
+      "sha256": {
+        "audio_sha256": "1de315c7964e5a56d7a4ee0aa0c83c08a784884dd16b5d47de99a8a2a604dc42",
+        "stems_sha256": "12dad42b75f74bc7e8d2e3773d9a4494e46a828e99e37c49a80f3746469f64e1",
+        "observations_sha256": "136748a9eaeb30ec7d2cd170a7ae8c398c5be36a07137ba9d3d33879e5b722d1"
+      },
+      "pitch_windows": [
+        {
+          "truth_mean_hz": 220.0,
+          "error_cents": 0.047931893951137325,
+          "source_and_ideal_observer_qualified": true,
+          "pitch_gate": true,
+          "observed": {
+            "voiced": true,
+            "reason": "voiced",
+            "frequency_hz": 220.00609112479842,
+            "confidence": 0.9989569039483944
+          }
+        },
+        {
+          "truth_mean_hz": 220.0,
+          "error_cents": 0.04871942273989887,
+          "source_and_ideal_observer_qualified": true,
+          "pitch_gate": true,
+          "observed": {
+            "voiced": true,
+            "reason": "voiced",
+            "frequency_hz": 220.00619120437457,
+            "confidence": 0.9988704872231586
+          }
+        }
+      ]
+    },
+    {
+      "id": "material110-p+12f+12",
+      "source": "material110",
+      "pitch_st": 12,
+      "formant_st": 12,
+      "raw_peak": 1.3529571294784546,
+      "tail_peak": 0.005291516426950693,
+      "leading_silence_peak": 0.0,
+      "neutral_exact": null,
+      "runtime_checks": {
+        "modelFailures": true,
+        "futureReadAttempts": true,
+        "staleReadAttempts": true,
+        "filterFailures": true
+      },
+      "runtime_pass": true,
+      "sha256": {
+        "audio_sha256": "51b3a39cde2f625567f38bfbf621bf30e00cc4e1c107bd7f88f117893f5135d8",
+        "stems_sha256": "ff32540fa04c953ca87ee30e0641ca90c56f720f964e63d11b9e7376930e76fa",
+        "observations_sha256": "acc9603172ff8433e27c0881537ca21b8521e06553a0507dd30ba0e5058c47af"
+      },
+      "pitch_windows": [
+        {
+          "truth_mean_hz": 220.0,
+          "error_cents": 0.08694181709085373,
+          "source_and_ideal_observer_qualified": true,
+          "pitch_gate": true,
+          "observed": {
+            "voiced": true,
+            "reason": "voiced",
+            "frequency_hz": 220.0110485812465,
+            "confidence": 0.9959362045352493
+          }
+        },
+        {
+          "truth_mean_hz": 220.0,
+          "error_cents": 0.08698053913547148,
+          "source_and_ideal_observer_qualified": true,
+          "pitch_gate": true,
+          "observed": {
+            "voiced": true,
+            "reason": "voiced",
+            "frequency_hz": 220.0110535021743,
+            "confidence": 0.9959700566501665
+          }
+        }
+      ]
+    }
+  ],
+  "input_fixtures": {
+    "steady65": {
+      "sha256": "f608b6385950303a7d25da757acbfb58fdababad38d5a4726a8922b71bbbd0db",
+      "frames": 57600,
+      "fixed_input_gain": 0.05170386932487655
+    },
+    "steady110": {
+      "sha256": "138345f0008b08b8e4a44b680f46dc9d2e14a89659b49c95c4eaf329e3fb7e51",
+      "frames": 57600,
+      "fixed_input_gain": 0.06726178747776447
+    },
+    "steady220": {
+      "sha256": "3797651a046d4663c11c8c611f787ca3e03a924794f0a974c2d8aa0793598de4",
+      "frames": 57600,
+      "fixed_input_gain": 0.09516008023032625
+    },
+    "am110": {
+      "sha256": "d2e96357d9ca121b76ae243320b386d70d7ad4350062e0bb258d580ea7e7e56b",
+      "frames": 57600,
+      "fixed_input_gain": 0.06726178747776447
+    },
+    "vibrato110": {
+      "sha256": "34351fa6c89b992c7e7c85cdfb975102a243a43c5365c31f008b3c3ecf8f4bc4",
+      "frames": 57600,
+      "fixed_input_gain": 0.06634473322214016
+    },
+    "glide110to220": {
+      "sha256": "e6929632a37774768fa216445ddca6733c4323f4aaef3d4d6135a3d6ef833b05",
+      "frames": 57600,
+      "fixed_input_gain": 0.07550735566756672
+    },
+    "material110": {
+      "sha256": "455032b4f8920d468e904e3b50fbe4291fad56dab452eaad083fdcdea665cee8",
+      "frames": 57600,
+      "fixed_input_gain": 0.06726178747776447
+    }
+  },
+  "tests": {
+    "native_settings_unit_tests": 20,
+    "vocal_adapter_boundary_tests": 17,
+    "asan_ubsan_capture": {
+      "passed": true,
+      "cases": 80,
+      "per_generation_sizes": true,
+      "stereo": true,
+      "finite": true,
+      "transactional_target_rejection": true,
+      "allocation_hook_positive_control": true,
+      "reset": true,
+      "invalid_mode": true,
+      "cpp_allocations": 0,
+      "cpp_deallocations": 0,
+      "source_alias_witness": {
+        "passed": true,
+        "fixed_h1200_mirror": 0.020003706745829946,
+        "fixed_h848_fold": 0.02000370674582995,
+        "adaptive_h1200": 0.02000370460899805,
+        "adaptive_h848": 6.004257965150081e-10
+      },
+      "engine_bytes": 3136288
+    },
+    "old_detached_envelope_modes": {
+      "old-envelope-contracts.json": {
+        "returncode": 0,
+        "report_sha256": "309e9d86de2dac5de2bb5e0edb047a491f8c6dc49ede12ef6f31c64b223cb695"
+      },
+      "old-envelope-full-controls.json": {
+        "returncode": 0,
+        "report_sha256": "416256699c9677bb7b32751286bef61012f29e88b8a7592263f58e2d2cddec80"
+      },
+      "old-envelope-fixtures.json": {
+        "returncode": 0,
+        "report_sha256": "dcec9c8ec7453edae901beaf1d24dee933c4bd88cc2e9e855e00f9b70dd47b58"
+      }
+    }
+  },
+  "limits": [
+    "No production default, install, native/VST3/hardware execution, CPU timing, real vocals or listening acceptance by063.",
+    "Grid dynamic observer windows remain36inconclusive and one ideal formant unqualified; not successes.",
+    "Original four grid runtime counters do not export all newer phase/tracker fields.",
+    "Rawpeak4.59795FS retained; no level-safety claim, limiter or normalization."
+  ],
+  "artifacts": {
+    "/private/tmp/voxshift-rolling100-063/integration001/summary.json": "8abc4dc012bd3ece9722dc4e6a906d605ab683c7a58997d3ae3636ed9dc3944d",
+    "/private/tmp/voxshift-rolling100-063/grid-freeze001/freeze.json": "f8d4b55f1aa309cea57016e44fd4e79e615f91446ef5905a326c2575041000a8",
+    "/private/tmp/voxshift-rolling100-063/grid-run001/summary.json": "24d885adb65b8a93ae32328e960814830793d0158e83aa0b969a3b627a55ac22",
+    "/private/tmp/voxshift-rolling100-063/sanitizer-capture.json": "6187ee35c25a8b5b82cca8e5c5a2a85ed19da03a0018b2002842c5bf4fa1eb66",
+    "/private/tmp/voxshift-rolling100-063/verification.json": "4adfa7fddcae8e78e0489cc59c2747671be98ebfe6587c68bc07d231ebea34df"
+  },
+  "notes": [
+    "One initial explicit clang++ path compile lacked SDK system setup and failed before formal freeze; c++ wrapper production recipe succeeds. No source algorithm change resulted.",
+    "An initial old-envelope probe invocation with no command returned its documented usage64; allthree declared modes then passed.",
+    "The sparse-gap and single-line independentSciPy contracts are part of formal prospective integration, not new threshold adjustments."
+  ],
+  "verification": {
+    "predicates": {
+      "actual_core_matches_frozen": true,
+      "actual_envelope_matches_frozen": true,
+      "both_fp_legacy_exact": true,
+      "both_fp_contracts_pass": true,
+      "zero_cpp_callback_allocations": true,
+      "new_shared_pin_required": true,
+      "native_default_prepare_exact": true,
+      "native_default_wrapper_known_exact": true,
+      "v1_observer_export_exact": true,
+      "original7fixture_hashes_exact": true,
+      "all63cases_retained": true,
+      "all90calibrated_pitch_pass": true,
+      "all35qualified_formants_pass": true,
+      "all12leakage_pass": true,
+      "four_runtime_counters_zero": true,
+      "all7neutral_exact": true,
+      "grid_synthetic_audio_not_retained": true,
+      "old_detached_contract_modes_pass": true,
+      "sanitizer_actual80_pass": true
+    },
+    "passed": true,
+    "default_native_wrapper_sha256": "401f06bc985b1bf0d68034454e0fa8adbe5daa1fbc0d29837f11b087da341fc3",
+    "native_settings_tests": 20,
+    "vocal_adapter_boundary_tests": 17
+  }
+}

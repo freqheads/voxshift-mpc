@@ -1,0 +1,3924 @@
+{
+  "schema": "voxshift-innovation-u5-evidence-v1",
+  "status": "complete; bounded standalone gates passed, not production qualified",
+  "conclusion": "Raw-window eligibility avoids witnessed ring-only fitting failures; earlier F2 cutoff peaks remain unchanged and voiced input qualification still fails.",
+  "scope": "Actual compiled standalone InnovationFormantPolicy sample outputs and lifecycle; no engine integration, CPU timing, listening, natural vocals, native/VST3 host, hardware or production-default claim",
+  "dsp_lab": {
+    "package": "freqheads-dsp-lab",
+    "version": "1.2.0.dev10",
+    "source_commit": "08e6f0a53e0aeff956e5cfc98a2dee27fa943d75"
+  },
+  "policy_file": "tests/fixtures/innovation-u5-policy.json",
+  "freeze_file": "evidence/rolling100/innovation-u5-freeze.json",
+  "freeze_sha256": "9d819e9b2ef54ba3fc73290aa36b539cfadc78b0fe52083bd86549c559e16e4b",
+  "full_raw_report": "/private/tmp/voxshift-rolling100-045/run-complete/summary.json",
+  "pre_edit_u4_archive": "/private/tmp/voxshift-rolling100-045/historical-u4",
+  "frozen_source_archive": "/private/tmp/voxshift-rolling100-045/frozen-u5-source",
+  "sources": {
+    "plugins/VoxShift/src/InnovationFormantPolicy.h": "7a70d9e547e1591ae7ddc49b33cc4c6e55e0f610fe5537d1ed10c24235a8fc94",
+    "tests/innovation_formant_policy_probe.cpp": "da705ca23ef165e6cc4429c186457426739ea1c0e454d7bc83b2bf5cdcd7be00",
+    "comparison/innovation_formant_study.py": "6e34d9ae63fdb2fa64f1e2358617d0a2b754d9813d4d2ef14e31422052d22539",
+    "tests/fixtures/innovation-u5-policy.json": "8d01360b192ee5b2a7ecc0a719560acd0b351643bd51d71d22a336abddc82133",
+    "tests/fixtures/innovation-u1-policy.json": "d0e046db491ae647d8a81c322b65e99f7dd347d03e4b3bc287cb6c1dbff8a9fb",
+    "evidence/rolling100/innovation-u1-reference.json": "bc56b4fc3c8fdf69bb2df2aa778bad3ba68462e9f64b91948e7dbb83b5bdfa99",
+    "tests/fixtures/innovation-u2-policy.json": "3d3c4f1237238b51cf170d2bf3bd9f101c95b619ce79b2f216ce9ce863554d03",
+    "evidence/rolling100/innovation-u2.json": "57791fa7846a492e5319ea41db6e6e86fb0bcd148b2d61fa5656090c5808c011",
+    "tests/fixtures/innovation-u3-policy.json": "353198ca27a2c92758b86c2f410e5fab961d7b1d13beed50da2b6e3142e1f7d7",
+    "evidence/rolling100/innovation-u3.json": "263f6df78ea7e8e23c329b401ed0ecdcea615493487408ea05fa94191844d3e9",
+    "tests/fixtures/innovation-u4-policy.json": "e3f2608514530b9728dc20304a1f83f78fe07a917791abd8803d990093e526fa",
+    "evidence/rolling100/innovation-u4.json": "7df48965adebfda742818739a367beebb4de628d4cb31cce42a81fb18097da52"
+  },
+  "fixture": {
+    "source_sha256": "1b8969e5292d418afe9e81fddd2d5080f1633365f22d5387d0acad529399b3ab",
+    "coefficients": [
+      1.0,
+      -5.683299169115682,
+      13.66528130243193,
+      -17.79593209632135,
+      13.239678751680916,
+      -5.335705460999555,
+      0.9100572406760248
+    ],
+    "frames": 144000,
+    "channels": [
+      "noise",
+      "voice110Hz"
+    ],
+    "raw_peak": [
+      0.1761942356824875,
+      0.026888659223914146
+    ],
+    "analytic_peaks": [
+      {
+        "hz": 805.206298828125,
+        "db": 3.015894206480086,
+        "prominence_db": 15.096898502783905
+      },
+      {
+        "hz": 1569.671630859375,
+        "db": -2.254764920806548,
+        "prominence_db": 3.67722070304191
+      },
+      {
+        "hz": 3141.8151855468755,
+        "db": -24.620564358780516,
+        "prominence_db": 2.403489491021311
+      }
+    ],
+    "source_measured_peaks": [
+      [
+        {
+          "hz": 805.6640625,
+          "db": -54.89982604980469,
+          "prominence_db": 18.590057373046875
+        },
+        {
+          "hz": 1567.3828125,
+          "db": -60.65964889526367,
+          "prominence_db": 3.345996856689453
+        },
+        {
+          "hz": 3102.5390625,
+          "db": -82.82564544677734,
+          "prominence_db": 2.3969650268554688
+        }
+      ],
+      [
+        {
+          "hz": 861.328125,
+          "db": -121.8465805053711,
+          "prominence_db": 6.248970031738281
+        },
+        {
+          "hz": 1546.875,
+          "db": -131.13177490234375,
+          "prominence_db": 12.998031616210938
+        },
+        {
+          "hz": 3073.2421875,
+          "db": -159.7362518310547,
+          "prominence_db": 7.4730987548828125
+        }
+      ]
+    ],
+    "source_qualified": false,
+    "channel_source_qualified": {
+      "noise": true,
+      "voice110Hz": false
+    },
+    "coefficient_sha256": "a7744c900486653762f8ba27e8e6c144775364759b65d5008fb98f6539b6f949"
+  },
+  "compiler_version": "Apple clang version 21.0.0 (clang-2100.3.34.2)\nTarget: arm64-apple-darwin25.6.0\nThread model: posix\nInstalledDir: /Library/Developer/CommandLineTools/usr/bin\n",
+  "builds": [
+    {
+      "arithmetic": "production-default",
+      "command": [
+        "c++",
+        "-std=c++17",
+        "-O2",
+        "-fvisibility=hidden",
+        "-fvisibility-inlines-hidden",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-isystem",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+        "-I/private/tmp/voxshift-rolling-renderer-100/plugins/VoxShift/src",
+        "-I/private/tmp/voxshift-rolling100-burg-pin-env/lib/python3.13/site-packages/dsp_lab/include",
+        "/private/tmp/voxshift-rolling-renderer-100/tests/innovation_formant_policy_probe.cpp",
+        "-o",
+        "/private/tmp/voxshift-rolling100-045/run-complete/innovation-production-default"
+      ],
+      "returncode": 0,
+      "compiler_defines": {
+        "VOXSHIFT_INNOVATION_BURG_ANALYSIS": 0,
+        "VOXSHIFT_INNOVATION_RAW_ACTIVITY_GATE": 0
+      },
+      "model_strategy": "autocorrelation-yule-walker",
+      "stdout": "",
+      "stderr": "",
+      "binary_sha256": "36daa5fbd619f6dfba0d5c2875e50c06ec4a38bd378629e5a8d2cb1f26336e1b"
+    },
+    {
+      "arithmetic": "production-default",
+      "command": [
+        "c++",
+        "-std=c++17",
+        "-O2",
+        "-fvisibility=hidden",
+        "-fvisibility-inlines-hidden",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-DVOXSHIFT_INNOVATION_BURG_ANALYSIS=1",
+        "-isystem",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+        "-I/private/tmp/voxshift-rolling-renderer-100/plugins/VoxShift/src",
+        "-I/private/tmp/voxshift-rolling100-burg-pin-env/lib/python3.13/site-packages/dsp_lab/include",
+        "/private/tmp/voxshift-rolling-renderer-100/tests/innovation_formant_policy_probe.cpp",
+        "-o",
+        "/private/tmp/voxshift-rolling100-045/run-complete/innovation-production-default-burg"
+      ],
+      "returncode": 0,
+      "compiler_defines": {
+        "VOXSHIFT_INNOVATION_BURG_ANALYSIS": 1,
+        "VOXSHIFT_INNOVATION_RAW_ACTIVITY_GATE": 0
+      },
+      "model_strategy": "burg",
+      "stdout": "",
+      "stderr": "",
+      "binary_sha256": "5059952fdd62052fb2addc883ff0d044205b42ef45034f434eca4a034d519c63"
+    },
+    {
+      "arithmetic": "production-default",
+      "command": [
+        "c++",
+        "-std=c++17",
+        "-O2",
+        "-fvisibility=hidden",
+        "-fvisibility-inlines-hidden",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-DVOXSHIFT_INNOVATION_BURG_ANALYSIS=1",
+        "-DVOXSHIFT_INNOVATION_RAW_ACTIVITY_GATE=1",
+        "-isystem",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+        "-I/private/tmp/voxshift-rolling-renderer-100/plugins/VoxShift/src",
+        "-I/private/tmp/voxshift-rolling100-burg-pin-env/lib/python3.13/site-packages/dsp_lab/include",
+        "/private/tmp/voxshift-rolling-renderer-100/tests/innovation_formant_policy_probe.cpp",
+        "-o",
+        "/private/tmp/voxshift-rolling100-045/run-complete/innovation-production-default-burg-raw"
+      ],
+      "returncode": 0,
+      "compiler_defines": {
+        "VOXSHIFT_INNOVATION_BURG_ANALYSIS": 1,
+        "VOXSHIFT_INNOVATION_RAW_ACTIVITY_GATE": 1
+      },
+      "model_strategy": "burg",
+      "stdout": "",
+      "stderr": "",
+      "binary_sha256": "fbab06195aaeb08a6484dcc6763f0fc0aa14760b64250a9a992c11375d1de3f1"
+    },
+    {
+      "arithmetic": "contract-off",
+      "command": [
+        "c++",
+        "-std=c++17",
+        "-O2",
+        "-fvisibility=hidden",
+        "-fvisibility-inlines-hidden",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-ffp-contract=off",
+        "-isystem",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+        "-I/private/tmp/voxshift-rolling-renderer-100/plugins/VoxShift/src",
+        "-I/private/tmp/voxshift-rolling100-burg-pin-env/lib/python3.13/site-packages/dsp_lab/include",
+        "/private/tmp/voxshift-rolling-renderer-100/tests/innovation_formant_policy_probe.cpp",
+        "-o",
+        "/private/tmp/voxshift-rolling100-045/run-complete/innovation-contract-off"
+      ],
+      "returncode": 0,
+      "compiler_defines": {
+        "VOXSHIFT_INNOVATION_BURG_ANALYSIS": 0,
+        "VOXSHIFT_INNOVATION_RAW_ACTIVITY_GATE": 0
+      },
+      "model_strategy": "autocorrelation-yule-walker",
+      "stdout": "",
+      "stderr": "",
+      "binary_sha256": "5416a876bc5d9e6b7df86222386672862d649c878c8bf757ebe886bd0cd87dce"
+    },
+    {
+      "arithmetic": "contract-off",
+      "command": [
+        "c++",
+        "-std=c++17",
+        "-O2",
+        "-fvisibility=hidden",
+        "-fvisibility-inlines-hidden",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-ffp-contract=off",
+        "-DVOXSHIFT_INNOVATION_BURG_ANALYSIS=1",
+        "-isystem",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+        "-I/private/tmp/voxshift-rolling-renderer-100/plugins/VoxShift/src",
+        "-I/private/tmp/voxshift-rolling100-burg-pin-env/lib/python3.13/site-packages/dsp_lab/include",
+        "/private/tmp/voxshift-rolling-renderer-100/tests/innovation_formant_policy_probe.cpp",
+        "-o",
+        "/private/tmp/voxshift-rolling100-045/run-complete/innovation-contract-off-burg"
+      ],
+      "returncode": 0,
+      "compiler_defines": {
+        "VOXSHIFT_INNOVATION_BURG_ANALYSIS": 1,
+        "VOXSHIFT_INNOVATION_RAW_ACTIVITY_GATE": 0
+      },
+      "model_strategy": "burg",
+      "stdout": "",
+      "stderr": "",
+      "binary_sha256": "660b62d7876fbe722b6907f9821c7d18eaf941ecb8e7a7ca4d6e41287622f0d2"
+    },
+    {
+      "arithmetic": "contract-off",
+      "command": [
+        "c++",
+        "-std=c++17",
+        "-O2",
+        "-fvisibility=hidden",
+        "-fvisibility-inlines-hidden",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-ffp-contract=off",
+        "-DVOXSHIFT_INNOVATION_BURG_ANALYSIS=1",
+        "-DVOXSHIFT_INNOVATION_RAW_ACTIVITY_GATE=1",
+        "-isystem",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+        "-I/private/tmp/voxshift-rolling-renderer-100/plugins/VoxShift/src",
+        "-I/private/tmp/voxshift-rolling100-burg-pin-env/lib/python3.13/site-packages/dsp_lab/include",
+        "/private/tmp/voxshift-rolling-renderer-100/tests/innovation_formant_policy_probe.cpp",
+        "-o",
+        "/private/tmp/voxshift-rolling100-045/run-complete/innovation-contract-off-burg-raw"
+      ],
+      "returncode": 0,
+      "compiler_defines": {
+        "VOXSHIFT_INNOVATION_BURG_ANALYSIS": 1,
+        "VOXSHIFT_INNOVATION_RAW_ACTIVITY_GATE": 1
+      },
+      "model_strategy": "burg",
+      "stdout": "",
+      "stderr": "",
+      "binary_sha256": "3e85c2911c3c9204197a1bfc1993f44a36853617bfcd5050eb768245e7abff59"
+    }
+  ],
+  "legacy_header_preservation": {
+    "benchmark.hpp": "9f558d88c2a3e1f22c59384fc3153ebf6aa7445162032bb25e2660f574441a4b",
+    "rt_resource.hpp": "0984265b44f13cb159108de3265187c963b202e6daa19ea5d48ecd7500b35663",
+    "runtime.hpp": "7b56b4e3b5d327ada182240f931f60cf5cf44b00a57b11927a067621409c54fb",
+    "runtime_blocks.hpp": "f66b5151a8d81854f0f4dca42549d4ef22c7d60ce61e8a4c6d1bfdeb3054f274",
+    "runtime_cmsis_fir.hpp": "2a820c5ec25655f8102e450615d0784613e13bf6a8616758f2b652151221c963",
+    "runtime_delay.hpp": "9b47dd4c97ddd1450793c0f3ee9efd68cc42d7ceb38e9699efec9f474010f12a",
+    "runtime_dynamics.hpp": "4a6236ea2270d8d3efb7a0e2ca9a3331b9d6ebc6808f059201d87b0d88783726",
+    "runtime_fft.hpp": "d5057c6d565673268d227895c7befe7b6dc361fcc87cab156c0ba432b86e81b3",
+    "runtime_filters.hpp": "8b2236875fa898af216e7ef222681804b16ab59a05d8b53aeb1ccb223df8dc26",
+    "runtime_fir.hpp": "14821c2e84503493efc91d9a1ab69892a466248d8299017ac0848a0ca549f0dc",
+    "runtime_float_quantize.hpp": "464b7bde65f2145dc54cf0c5f2a5e3f4a8b6d614ea79f7bd7a6a136fa0d7119a",
+    "runtime_fused_tdf2.hpp": "2f0e32e9470c75217ecbc3e51c07824e701b4ddf1f89550fc1502516179d069f",
+    "runtime_idle.hpp": "b7e38495dfb44093fe918714c305e856c16d9487237f4bd987ff3c79baac43c1",
+    "runtime_limiter.hpp": "3933995d31e9b3f1060db6bc4a16b49eb1e33f7223dad1a05dd4304784f2f9ae",
+    "runtime_lpc.hpp": "4dcf6d8052fb2a01ededbcb5873ffb4b562e52c29ac601551e8bd850e20a56d1",
+    "runtime_pair.hpp": "99797ef7ef311d19a2d92bdc593a3e729c95941444708c64ef1ae507af343394",
+    "runtime_pitch.hpp": "72b183a7a0b7377f57e9019f4d3ddbbe74d0164d951865ad5efc66e29bd19b0b",
+    "runtime_profile.hpp": "98930cba8b6442f8414cd3d3466c42e280b0ba014966de4dddaef2856ec5f658",
+    "runtime_reflected_mapped.hpp": "75ba25cbdb2ec10a8939faf844093a66666baaa330171ceabaac8acf4ec0103c",
+    "runtime_resampling.hpp": "c1dbc1116c405dd3e2eaa4823183d8a969db2e2bb7e25152b57cd9eaa0dfab5b",
+    "runtime_smoothing.hpp": "604a824ec3980adf16dd5854e87f898e5eea53d26c53f58ade0cafb61301ad13",
+    "runtime_tiny_state.hpp": "6679c7d17e44328104691cfbe6e850aa55148ad4eb8573fc4a84e0b26043bbee",
+    "runtime_vital.hpp": "343367d0afdc595ff68933e0d74556573bbeb655d11b56211d513fdb1aa9e81d",
+    "ui_plotter.hpp": "0f5d91aef37d0de8fdb4b956005f23647d61925b1553520ebfe5408d94f41ddf",
+    "ui_scalar_widgets.hpp": "ba9d4e97e658241d7fe669980f9e05c418f1203bad40dbe15ba9c49e1a1cf1c2",
+    "ui_spectrum.hpp": "bfc8a40f0672716e2b27c1b7914f7e9f96f11b352d934ecd91ebafbaaa6f2aa4",
+    "words.hpp": "ae1f633a277602cb2291b300171c0b476c5efa4f9b4a0ccf5cea8fb3b8663433"
+  },
+  "historical_file_preservation": {
+    "tests/test_innovation_formant_policy.py": {
+      "before": "c10227f9d23214b94f1b6d12ac1eed641c08839554043c7ce6db79ab46771f14",
+      "after": "c10227f9d23214b94f1b6d12ac1eed641c08839554043c7ce6db79ab46771f14",
+      "exact": true
+    },
+    "tests/fixtures/innovation-u1-policy.json": {
+      "before": "d0e046db491ae647d8a81c322b65e99f7dd347d03e4b3bc287cb6c1dbff8a9fb",
+      "after": "d0e046db491ae647d8a81c322b65e99f7dd347d03e4b3bc287cb6c1dbff8a9fb",
+      "exact": true
+    },
+    "tests/fixtures/innovation-u2-policy.json": {
+      "before": "3d3c4f1237238b51cf170d2bf3bd9f101c95b619ce79b2f216ce9ce863554d03",
+      "after": "3d3c4f1237238b51cf170d2bf3bd9f101c95b619ce79b2f216ce9ce863554d03",
+      "exact": true
+    },
+    "tests/fixtures/innovation-u3-policy.json": {
+      "before": "353198ca27a2c92758b86c2f410e5fab961d7b1d13beed50da2b6e3142e1f7d7",
+      "after": "353198ca27a2c92758b86c2f410e5fab961d7b1d13beed50da2b6e3142e1f7d7",
+      "exact": true
+    },
+    "tests/fixtures/innovation-u4-policy.json": {
+      "before": "e3f2608514530b9728dc20304a1f83f78fe07a917791abd8803d990093e526fa",
+      "after": "e3f2608514530b9728dc20304a1f83f78fe07a917791abd8803d990093e526fa",
+      "exact": true
+    },
+    "docs/INNOVATION_FORMANT_STUDY.md": {
+      "before": "dc5f158683496a6ee0f2bc5ef16c67851e065a0ba7472297f6e42bafa50ebfa6",
+      "after": "dc5f158683496a6ee0f2bc5ef16c67851e065a0ba7472297f6e42bafa50ebfa6",
+      "exact": true
+    },
+    "docs/INNOVATION_FORMANT_U3_STUDY.md": {
+      "before": "ce09f1867b79e65c5bddfddea4c51d5fcd1368ebf39eb4600d06bac5f5961f32",
+      "after": "ce09f1867b79e65c5bddfddea4c51d5fcd1368ebf39eb4600d06bac5f5961f32",
+      "exact": true
+    },
+    "docs/INNOVATION_FORMANT_U4_STUDY.md": {
+      "before": "99b9055bfb8bc4849879b8e096ff4d620f75cdcbf397ad0987b9a6d02864bb42",
+      "after": "99b9055bfb8bc4849879b8e096ff4d620f75cdcbf397ad0987b9a6d02864bb42",
+      "exact": true
+    },
+    "evidence/rolling100/innovation-u1-reference.json": {
+      "before": "bc56b4fc3c8fdf69bb2df2aa778bad3ba68462e9f64b91948e7dbb83b5bdfa99",
+      "after": "bc56b4fc3c8fdf69bb2df2aa778bad3ba68462e9f64b91948e7dbb83b5bdfa99",
+      "exact": true
+    },
+    "evidence/rolling100/innovation-u2-freeze.json": {
+      "before": "c4a96c82879983f9e32faeb220754096de970e45189693a950a41c312eac9638",
+      "after": "c4a96c82879983f9e32faeb220754096de970e45189693a950a41c312eac9638",
+      "exact": true
+    },
+    "evidence/rolling100/innovation-u2-preflight-build-failure.json": {
+      "before": "b6bbfdb7ad0c446153ca76681502ca5a1a7d8e9b90d33eecb76455b41ec2dd45",
+      "after": "b6bbfdb7ad0c446153ca76681502ca5a1a7d8e9b90d33eecb76455b41ec2dd45",
+      "exact": true
+    },
+    "evidence/rolling100/innovation-u2-preflight-freeze.json": {
+      "before": "c2461c9942549e24f14837e5496e5ba0c7ffcc7edea9ffaf2ebf9a81482ff21b",
+      "after": "c2461c9942549e24f14837e5496e5ba0c7ffcc7edea9ffaf2ebf9a81482ff21b",
+      "exact": true
+    },
+    "evidence/rolling100/innovation-u2.json": {
+      "before": "57791fa7846a492e5319ea41db6e6e86fb0bcd148b2d61fa5656090c5808c011",
+      "after": "57791fa7846a492e5319ea41db6e6e86fb0bcd148b2d61fa5656090c5808c011",
+      "exact": true
+    },
+    "evidence/rolling100/innovation-u3-freeze.json": {
+      "before": "433f9ace14edebae2ade8a31937c5ab7ebd249c672e831dfdf27aa764f027f63",
+      "after": "433f9ace14edebae2ade8a31937c5ab7ebd249c672e831dfdf27aa764f027f63",
+      "exact": true
+    },
+    "evidence/rolling100/innovation-u3.json": {
+      "before": "263f6df78ea7e8e23c329b401ed0ecdcea615493487408ea05fa94191844d3e9",
+      "after": "263f6df78ea7e8e23c329b401ed0ecdcea615493487408ea05fa94191844d3e9",
+      "exact": true
+    },
+    "evidence/rolling100/innovation-u4-freeze.json": {
+      "before": "2a88d2f3694ca9094682d196a61bc5f0002ef99c7ec009d97eaa2dca130ae65b",
+      "after": "2a88d2f3694ca9094682d196a61bc5f0002ef99c7ec009d97eaa2dca130ae65b",
+      "exact": true
+    },
+    "evidence/rolling100/innovation-u4.json": {
+      "before": "7df48965adebfda742818739a367beebb4de628d4cb31cce42a81fb18097da52",
+      "after": "7df48965adebfda742818739a367beebb4de628d4cb31cce42a81fb18097da52",
+      "exact": true
+    }
+  },
+  "u1_preserved": true,
+  "u2_preserved": true,
+  "u3_preserved": true,
+  "u4_preserved": true,
+  "sources_unchanged": true,
+  "settings_readback": [
+    {
+      "arithmetic": "production-default",
+      "profile": "u1",
+      "actual": {
+        "window_samples": 128,
+        "order": 16,
+        "hop_samples": 32,
+        "replay_samples": 512,
+        "crossfade_samples": 32
+      },
+      "matched": true,
+      "model_design": {
+        "relative_diagonal_load": 0.001,
+        "reflection_limit": 0.98,
+        "minimum_windowed_energy": 1e-12,
+        "maximum_filter_magnitude": 64
+      },
+      "analyzer": {
+        "strategy": "autocorrelation-yule-walker",
+        "VOXSHIFT_INNOVATION_BURG_ANALYSIS": 0
+      },
+      "eligibility": {
+        "VOXSHIFT_INNOVATION_RAW_ACTIVITY_GATE": 0,
+        "minimum_raw_window_energy": 1e-12
+      }
+    },
+    {
+      "arithmetic": "production-default",
+      "profile": "u2-w512",
+      "actual": {
+        "window_samples": 512,
+        "order": 24,
+        "hop_samples": 64,
+        "replay_samples": 1024,
+        "crossfade_samples": 64
+      },
+      "matched": true,
+      "model_design": {
+        "relative_diagonal_load": 0.001,
+        "reflection_limit": 0.98,
+        "minimum_windowed_energy": 1e-12,
+        "maximum_filter_magnitude": 64
+      },
+      "analyzer": {
+        "strategy": "autocorrelation-yule-walker",
+        "VOXSHIFT_INNOVATION_BURG_ANALYSIS": 0
+      },
+      "eligibility": {
+        "VOXSHIFT_INNOVATION_RAW_ACTIVITY_GATE": 0,
+        "minimum_raw_window_energy": 1e-12
+      }
+    },
+    {
+      "arithmetic": "production-default",
+      "profile": "u3-w512-d0-r9995",
+      "actual": {
+        "window_samples": 512,
+        "order": 24,
+        "hop_samples": 64,
+        "replay_samples": 1024,
+        "crossfade_samples": 64
+      },
+      "matched": true,
+      "model_design": {
+        "relative_diagonal_load": 0,
+        "reflection_limit": 0.9995,
+        "minimum_windowed_energy": 1e-12,
+        "maximum_filter_magnitude": 64
+      },
+      "analyzer": {
+        "strategy": "autocorrelation-yule-walker",
+        "VOXSHIFT_INNOVATION_BURG_ANALYSIS": 0
+      },
+      "eligibility": {
+        "VOXSHIFT_INNOVATION_RAW_ACTIVITY_GATE": 0,
+        "minimum_raw_window_energy": 1e-12
+      }
+    },
+    {
+      "arithmetic": "production-default",
+      "profile": "u4-burg-w512-d0-r9995",
+      "actual": {
+        "window_samples": 512,
+        "order": 24,
+        "hop_samples": 64,
+        "replay_samples": 1024,
+        "crossfade_samples": 64
+      },
+      "matched": true,
+      "model_design": {
+        "relative_diagonal_load": 0,
+        "reflection_limit": 0.9995,
+        "minimum_windowed_energy": 1e-12,
+        "maximum_filter_magnitude": 64
+      },
+      "analyzer": {
+        "strategy": "burg",
+        "VOXSHIFT_INNOVATION_BURG_ANALYSIS": 1,
+        "relative_diagonal_load_policy": "unused; zero declared",
+        "scratch_capacity": 512,
+        "long_double_digits": 53,
+        "long_double_bytes": 8
+      },
+      "eligibility": {
+        "VOXSHIFT_INNOVATION_RAW_ACTIVITY_GATE": 0,
+        "minimum_raw_window_energy": 1e-12
+      }
+    },
+    {
+      "arithmetic": "production-default",
+      "profile": "u5-burg-raw-activity",
+      "actual": {
+        "window_samples": 512,
+        "order": 24,
+        "hop_samples": 64,
+        "replay_samples": 1024,
+        "crossfade_samples": 64
+      },
+      "matched": true,
+      "model_design": {
+        "relative_diagonal_load": 0,
+        "reflection_limit": 0.9995,
+        "minimum_windowed_energy": 1e-12,
+        "maximum_filter_magnitude": 64
+      },
+      "analyzer": {
+        "strategy": "burg",
+        "VOXSHIFT_INNOVATION_BURG_ANALYSIS": 1,
+        "relative_diagonal_load_policy": "unused; zero declared",
+        "scratch_capacity": 512,
+        "long_double_digits": 53,
+        "long_double_bytes": 8
+      },
+      "eligibility": {
+        "VOXSHIFT_INNOVATION_RAW_ACTIVITY_GATE": 1,
+        "minimum_raw_window_energy": 1e-12
+      }
+    },
+    {
+      "arithmetic": "contract-off",
+      "profile": "u1",
+      "actual": {
+        "window_samples": 128,
+        "order": 16,
+        "hop_samples": 32,
+        "replay_samples": 512,
+        "crossfade_samples": 32
+      },
+      "matched": true,
+      "model_design": {
+        "relative_diagonal_load": 0.001,
+        "reflection_limit": 0.98,
+        "minimum_windowed_energy": 1e-12,
+        "maximum_filter_magnitude": 64
+      },
+      "analyzer": {
+        "strategy": "autocorrelation-yule-walker",
+        "VOXSHIFT_INNOVATION_BURG_ANALYSIS": 0
+      },
+      "eligibility": {
+        "VOXSHIFT_INNOVATION_RAW_ACTIVITY_GATE": 0,
+        "minimum_raw_window_energy": 1e-12
+      }
+    },
+    {
+      "arithmetic": "contract-off",
+      "profile": "u2-w512",
+      "actual": {
+        "window_samples": 512,
+        "order": 24,
+        "hop_samples": 64,
+        "replay_samples": 1024,
+        "crossfade_samples": 64
+      },
+      "matched": true,
+      "model_design": {
+        "relative_diagonal_load": 0.001,
+        "reflection_limit": 0.98,
+        "minimum_windowed_energy": 1e-12,
+        "maximum_filter_magnitude": 64
+      },
+      "analyzer": {
+        "strategy": "autocorrelation-yule-walker",
+        "VOXSHIFT_INNOVATION_BURG_ANALYSIS": 0
+      },
+      "eligibility": {
+        "VOXSHIFT_INNOVATION_RAW_ACTIVITY_GATE": 0,
+        "minimum_raw_window_energy": 1e-12
+      }
+    },
+    {
+      "arithmetic": "contract-off",
+      "profile": "u3-w512-d0-r9995",
+      "actual": {
+        "window_samples": 512,
+        "order": 24,
+        "hop_samples": 64,
+        "replay_samples": 1024,
+        "crossfade_samples": 64
+      },
+      "matched": true,
+      "model_design": {
+        "relative_diagonal_load": 0,
+        "reflection_limit": 0.9995,
+        "minimum_windowed_energy": 1e-12,
+        "maximum_filter_magnitude": 64
+      },
+      "analyzer": {
+        "strategy": "autocorrelation-yule-walker",
+        "VOXSHIFT_INNOVATION_BURG_ANALYSIS": 0
+      },
+      "eligibility": {
+        "VOXSHIFT_INNOVATION_RAW_ACTIVITY_GATE": 0,
+        "minimum_raw_window_energy": 1e-12
+      }
+    },
+    {
+      "arithmetic": "contract-off",
+      "profile": "u4-burg-w512-d0-r9995",
+      "actual": {
+        "window_samples": 512,
+        "order": 24,
+        "hop_samples": 64,
+        "replay_samples": 1024,
+        "crossfade_samples": 64
+      },
+      "matched": true,
+      "model_design": {
+        "relative_diagonal_load": 0,
+        "reflection_limit": 0.9995,
+        "minimum_windowed_energy": 1e-12,
+        "maximum_filter_magnitude": 64
+      },
+      "analyzer": {
+        "strategy": "burg",
+        "VOXSHIFT_INNOVATION_BURG_ANALYSIS": 1,
+        "relative_diagonal_load_policy": "unused; zero declared",
+        "scratch_capacity": 512,
+        "long_double_digits": 53,
+        "long_double_bytes": 8
+      },
+      "eligibility": {
+        "VOXSHIFT_INNOVATION_RAW_ACTIVITY_GATE": 0,
+        "minimum_raw_window_energy": 1e-12
+      }
+    },
+    {
+      "arithmetic": "contract-off",
+      "profile": "u5-burg-raw-activity",
+      "actual": {
+        "window_samples": 512,
+        "order": 24,
+        "hop_samples": 64,
+        "replay_samples": 1024,
+        "crossfade_samples": 64
+      },
+      "matched": true,
+      "model_design": {
+        "relative_diagonal_load": 0,
+        "reflection_limit": 0.9995,
+        "minimum_windowed_energy": 1e-12,
+        "maximum_filter_magnitude": 64
+      },
+      "analyzer": {
+        "strategy": "burg",
+        "VOXSHIFT_INNOVATION_BURG_ANALYSIS": 1,
+        "relative_diagonal_load_policy": "unused; zero declared",
+        "scratch_capacity": 512,
+        "long_double_digits": 53,
+        "long_double_bytes": 8
+      },
+      "eligibility": {
+        "VOXSHIFT_INNOVATION_RAW_ACTIVITY_GATE": 1,
+        "minimum_raw_window_energy": 1e-12
+      }
+    }
+  ],
+  "lifecycle": [
+    {
+      "arithmetic": "production-default",
+      "profile": "u5-burg-raw-activity",
+      "returncode": 0,
+      "stdout": "{\"passed\":true,\"allocation_positive_control\":true,\"invalid_setup_preserves_state\":true,\"neutral_float_exact\":true,\"antisymmetry_exact\":true,\"one_sided_zero_exact\":true,\"finite_tails\":true,\"quiet_rejection_holds_model\":true,\"partition_exact\":true,\"detached_snapshots\":true,\"reset_exact\":true,\"audio_fault_pair_recovery\":true,\"nonfinite_reset\":true,\"invalid_ratio_raw\":true,\"no_processing_cpp_allocations\":true,\"cpp_allocations\":0,\"cpp_deallocations\":0}\n",
+      "stderr": "",
+      "result": {
+        "passed": true,
+        "allocation_positive_control": true,
+        "invalid_setup_preserves_state": true,
+        "neutral_float_exact": true,
+        "antisymmetry_exact": true,
+        "one_sided_zero_exact": true,
+        "finite_tails": true,
+        "quiet_rejection_holds_model": true,
+        "partition_exact": true,
+        "detached_snapshots": true,
+        "reset_exact": true,
+        "audio_fault_pair_recovery": true,
+        "nonfinite_reset": true,
+        "invalid_ratio_raw": true,
+        "no_processing_cpp_allocations": true,
+        "cpp_allocations": 0,
+        "cpp_deallocations": 0
+      }
+    },
+    {
+      "arithmetic": "contract-off",
+      "profile": "u5-burg-raw-activity",
+      "returncode": 0,
+      "stdout": "{\"passed\":true,\"allocation_positive_control\":true,\"invalid_setup_preserves_state\":true,\"neutral_float_exact\":true,\"antisymmetry_exact\":true,\"one_sided_zero_exact\":true,\"finite_tails\":true,\"quiet_rejection_holds_model\":true,\"partition_exact\":true,\"detached_snapshots\":true,\"reset_exact\":true,\"audio_fault_pair_recovery\":true,\"nonfinite_reset\":true,\"invalid_ratio_raw\":true,\"no_processing_cpp_allocations\":true,\"cpp_allocations\":0,\"cpp_deallocations\":0}\n",
+      "stderr": "",
+      "result": {
+        "passed": true,
+        "allocation_positive_control": true,
+        "invalid_setup_preserves_state": true,
+        "neutral_float_exact": true,
+        "antisymmetry_exact": true,
+        "one_sided_zero_exact": true,
+        "finite_tails": true,
+        "quiet_rejection_holds_model": true,
+        "partition_exact": true,
+        "detached_snapshots": true,
+        "reset_exact": true,
+        "audio_fault_pair_recovery": true,
+        "nonfinite_reset": true,
+        "invalid_ratio_raw": true,
+        "no_processing_cpp_allocations": true,
+        "cpp_allocations": 0,
+        "cpp_deallocations": 0
+      }
+    }
+  ],
+  "sample_adapter_safety": [
+    {
+      "arithmetic": "production-default",
+      "profile": "u5-burg-raw-activity",
+      "returncode": 0,
+      "stdout": "{\"passed\":true,\"finite_automation_and_tails\":true,\"caller_partition_exact\":true,\"opposite_channel_zero_exact\":true,\"neutral_automation_exact\":true,\"zero_output_queue_readback\":true,\"reset_output_exact\":true,\"ordinary_audio_failures\":0,\"sanitized_inputs\":15,\"no_processing_cpp_allocations\":true,\"rates_hz\":[8000,44100,48000,96000,192000]}\n",
+      "stderr": "",
+      "result": {
+        "passed": true,
+        "finite_automation_and_tails": true,
+        "caller_partition_exact": true,
+        "opposite_channel_zero_exact": true,
+        "neutral_automation_exact": true,
+        "zero_output_queue_readback": true,
+        "reset_output_exact": true,
+        "ordinary_audio_failures": 0,
+        "sanitized_inputs": 15,
+        "no_processing_cpp_allocations": true,
+        "rates_hz": [
+          8000,
+          44100,
+          48000,
+          96000,
+          192000
+        ]
+      }
+    },
+    {
+      "arithmetic": "contract-off",
+      "profile": "u5-burg-raw-activity",
+      "returncode": 0,
+      "stdout": "{\"passed\":true,\"finite_automation_and_tails\":true,\"caller_partition_exact\":true,\"opposite_channel_zero_exact\":true,\"neutral_automation_exact\":true,\"zero_output_queue_readback\":true,\"reset_output_exact\":true,\"ordinary_audio_failures\":0,\"sanitized_inputs\":15,\"no_processing_cpp_allocations\":true,\"rates_hz\":[8000,44100,48000,96000,192000]}\n",
+      "stderr": "",
+      "result": {
+        "passed": true,
+        "finite_automation_and_tails": true,
+        "caller_partition_exact": true,
+        "opposite_channel_zero_exact": true,
+        "neutral_automation_exact": true,
+        "zero_output_queue_readback": true,
+        "reset_output_exact": true,
+        "ordinary_audio_failures": 0,
+        "sanitized_inputs": 15,
+        "no_processing_cpp_allocations": true,
+        "rates_hz": [
+          8000,
+          44100,
+          48000,
+          96000,
+          192000
+        ]
+      }
+    }
+  ],
+  "held_oracle": [
+    {
+      "arithmetic": "production-default",
+      "profile": "u5-burg-raw-activity",
+      "ratio": 0.5,
+      "input_sha256": "92fb50b0cf67c81b7cb28de5aa0d3e1b9f5e4c9402adfe736ba4573300beaceb",
+      "output_sha256": "e4b8a53c0019b841f35ba52653711cd5859ef7227d41a8bee48538779aec146d",
+      "max_abs_error": [
+        7.18777058814242e-12,
+        8.919569076393241e-12
+      ],
+      "oracle_raw_peak": [
+        0.00029201851695935933,
+        0.0004037375871678806
+      ],
+      "candidate_raw_peak": [
+        0.00029201852157711983,
+        0.0004037375911138952
+      ],
+      "passed": true,
+      "stats": {
+        "left": {
+          "samples": 4096,
+          "accepted_models": 0,
+          "rejected_models": 57,
+          "quiet_models": 57,
+          "replay_failures": 0,
+          "audio_failures": 0,
+          "raw_fallback_samples": 0,
+          "neutral_samples": 0,
+          "processed_model_samples": 4096,
+          "generation": 1,
+          "model_age_samples": 4096,
+          "last_replay_samples": 0,
+          "model_valid": true,
+          "lambda": 0.3333333333333333,
+          "held_ratio": 0.5,
+          "analysis_energy": 1.0170266164320584e-23,
+          "prediction_error": 1,
+          "observed_residual_mse": 4.004547256335306e-06,
+          "input_peak": 0.0008316503372043371,
+          "output_peak": 0.00029201851695935933,
+          "candidate_peak": 0.00029201851695935933,
+          "burg": {
+            "fits": 0,
+            "fit_failures": 0,
+            "clipped_stages": 0,
+            "last_clipped_stages": 0,
+            "maximum_absolute_raw_reflection": 0,
+            "last_initial_mean_square": 0,
+            "last_reflection": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "raw_window_energy": 0,
+          "raw_quiet_models": 57
+        },
+        "right": {
+          "samples": 4096,
+          "accepted_models": 0,
+          "rejected_models": 57,
+          "quiet_models": 57,
+          "replay_failures": 0,
+          "audio_failures": 0,
+          "raw_fallback_samples": 0,
+          "neutral_samples": 0,
+          "processed_model_samples": 4096,
+          "generation": 1,
+          "model_age_samples": 4096,
+          "last_replay_samples": 0,
+          "model_valid": true,
+          "lambda": 0.3333333333333333,
+          "held_ratio": 0.5,
+          "analysis_energy": 6.941835509517982e-23,
+          "prediction_error": 1,
+          "observed_residual_mse": 4.220555519745472e-06,
+          "input_peak": 0.0011666836217045784,
+          "output_peak": 0.0004037375871678807,
+          "candidate_peak": 0.0004037375871678807,
+          "burg": {
+            "fits": 0,
+            "fit_failures": 0,
+            "clipped_stages": 0,
+            "last_clipped_stages": 0,
+            "maximum_absolute_raw_reflection": 0,
+            "last_initial_mean_square": 0,
+            "last_reflection": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "raw_window_energy": 0,
+          "raw_quiet_models": 57
+        }
+      }
+    },
+    {
+      "arithmetic": "production-default",
+      "profile": "u5-burg-raw-activity",
+      "ratio": 1.0,
+      "input_sha256": "92fb50b0cf67c81b7cb28de5aa0d3e1b9f5e4c9402adfe736ba4573300beaceb",
+      "output_sha256": "92fb50b0cf67c81b7cb28de5aa0d3e1b9f5e4c9402adfe736ba4573300beaceb",
+      "max_abs_error": [
+        0.0,
+        0.0
+      ],
+      "oracle_raw_peak": [
+        0.0008316503372043371,
+        0.0011666836217045784
+      ],
+      "candidate_raw_peak": [
+        0.0008316503372043371,
+        0.0011666836217045784
+      ],
+      "passed": true,
+      "stats": {
+        "left": {
+          "samples": 4096,
+          "accepted_models": 0,
+          "rejected_models": 57,
+          "quiet_models": 57,
+          "replay_failures": 0,
+          "audio_failures": 0,
+          "raw_fallback_samples": 0,
+          "neutral_samples": 4096,
+          "processed_model_samples": 0,
+          "generation": 1,
+          "model_age_samples": 4096,
+          "last_replay_samples": 0,
+          "model_valid": true,
+          "lambda": 0,
+          "held_ratio": 1,
+          "analysis_energy": 1.0170266164320584e-23,
+          "prediction_error": 1,
+          "observed_residual_mse": 4.004547256335306e-06,
+          "input_peak": 0.0008316503372043371,
+          "output_peak": 0.0008316503372043371,
+          "candidate_peak": 0.0008316503372043371,
+          "burg": {
+            "fits": 0,
+            "fit_failures": 0,
+            "clipped_stages": 0,
+            "last_clipped_stages": 0,
+            "maximum_absolute_raw_reflection": 0,
+            "last_initial_mean_square": 0,
+            "last_reflection": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "raw_window_energy": 0,
+          "raw_quiet_models": 57
+        },
+        "right": {
+          "samples": 4096,
+          "accepted_models": 0,
+          "rejected_models": 57,
+          "quiet_models": 57,
+          "replay_failures": 0,
+          "audio_failures": 0,
+          "raw_fallback_samples": 0,
+          "neutral_samples": 4096,
+          "processed_model_samples": 0,
+          "generation": 1,
+          "model_age_samples": 4096,
+          "last_replay_samples": 0,
+          "model_valid": true,
+          "lambda": 0,
+          "held_ratio": 1,
+          "analysis_energy": 6.941835509517982e-23,
+          "prediction_error": 1,
+          "observed_residual_mse": 4.220555519745472e-06,
+          "input_peak": 0.0011666836217045784,
+          "output_peak": 0.0011666836217045784,
+          "candidate_peak": 0.0011666836217045784,
+          "burg": {
+            "fits": 0,
+            "fit_failures": 0,
+            "clipped_stages": 0,
+            "last_clipped_stages": 0,
+            "maximum_absolute_raw_reflection": 0,
+            "last_initial_mean_square": 0,
+            "last_reflection": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "raw_window_energy": 0,
+          "raw_quiet_models": 57
+        }
+      }
+    },
+    {
+      "arithmetic": "production-default",
+      "profile": "u5-burg-raw-activity",
+      "ratio": 2.0,
+      "input_sha256": "92fb50b0cf67c81b7cb28de5aa0d3e1b9f5e4c9402adfe736ba4573300beaceb",
+      "output_sha256": "c4fe3c8c06a4a51ec141d8bcef66e10766dba284b186182712dea1fd7a4e95d2",
+      "max_abs_error": [
+        9.290639334247341e-10,
+        1.6435565616812475e-09
+      ],
+      "oracle_raw_peak": [
+        0.02586739966071622,
+        0.036903069292020474
+      ],
+      "candidate_raw_peak": [
+        0.02586739882826805,
+        0.03690306842327118
+      ],
+      "passed": true,
+      "stats": {
+        "left": {
+          "samples": 4096,
+          "accepted_models": 0,
+          "rejected_models": 57,
+          "quiet_models": 57,
+          "replay_failures": 0,
+          "audio_failures": 0,
+          "raw_fallback_samples": 0,
+          "neutral_samples": 0,
+          "processed_model_samples": 4096,
+          "generation": 1,
+          "model_age_samples": 4096,
+          "last_replay_samples": 0,
+          "model_valid": true,
+          "lambda": -0.3333333333333333,
+          "held_ratio": 2,
+          "analysis_energy": 1.0170266164320584e-23,
+          "prediction_error": 1,
+          "observed_residual_mse": 4.004547256335306e-06,
+          "input_peak": 0.0008316503372043371,
+          "output_peak": 0.025867399660734768,
+          "candidate_peak": 0.025867399660734768,
+          "burg": {
+            "fits": 0,
+            "fit_failures": 0,
+            "clipped_stages": 0,
+            "last_clipped_stages": 0,
+            "maximum_absolute_raw_reflection": 0,
+            "last_initial_mean_square": 0,
+            "last_reflection": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "raw_window_energy": 0,
+          "raw_quiet_models": 57
+        },
+        "right": {
+          "samples": 4096,
+          "accepted_models": 0,
+          "rejected_models": 57,
+          "quiet_models": 57,
+          "replay_failures": 0,
+          "audio_failures": 0,
+          "raw_fallback_samples": 0,
+          "neutral_samples": 0,
+          "processed_model_samples": 4096,
+          "generation": 1,
+          "model_age_samples": 4096,
+          "last_replay_samples": 0,
+          "model_valid": true,
+          "lambda": -0.3333333333333333,
+          "held_ratio": 2,
+          "analysis_energy": 6.941835509517982e-23,
+          "prediction_error": 1,
+          "observed_residual_mse": 4.220555519745472e-06,
+          "input_peak": 0.0011666836217045784,
+          "output_peak": 0.03690306929204848,
+          "candidate_peak": 0.03690306929204848,
+          "burg": {
+            "fits": 0,
+            "fit_failures": 0,
+            "clipped_stages": 0,
+            "last_clipped_stages": 0,
+            "maximum_absolute_raw_reflection": 0,
+            "last_initial_mean_square": 0,
+            "last_reflection": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "raw_window_energy": 0,
+          "raw_quiet_models": 57
+        }
+      }
+    },
+    {
+      "arithmetic": "contract-off",
+      "profile": "u5-burg-raw-activity",
+      "ratio": 0.5,
+      "input_sha256": "92fb50b0cf67c81b7cb28de5aa0d3e1b9f5e4c9402adfe736ba4573300beaceb",
+      "output_sha256": "7b9c391702a0257fe654471dcd7d233c5578b7d05496940b122178c16506ddf6",
+      "max_abs_error": [
+        7.18777058814242e-12,
+        8.919569076393241e-12
+      ],
+      "oracle_raw_peak": [
+        0.00029201851695935933,
+        0.0004037375871678806
+      ],
+      "candidate_raw_peak": [
+        0.00029201852157711983,
+        0.0004037375911138952
+      ],
+      "passed": true,
+      "stats": {
+        "left": {
+          "samples": 4096,
+          "accepted_models": 0,
+          "rejected_models": 57,
+          "quiet_models": 57,
+          "replay_failures": 0,
+          "audio_failures": 0,
+          "raw_fallback_samples": 0,
+          "neutral_samples": 0,
+          "processed_model_samples": 4096,
+          "generation": 1,
+          "model_age_samples": 4096,
+          "last_replay_samples": 0,
+          "model_valid": true,
+          "lambda": 0.3333333333333333,
+          "held_ratio": 0.5,
+          "analysis_energy": 1.0170266164205919e-23,
+          "prediction_error": 1,
+          "observed_residual_mse": 4.004547256335306e-06,
+          "input_peak": 0.0008316503372043371,
+          "output_peak": 0.00029201851695935933,
+          "candidate_peak": 0.00029201851695935933,
+          "burg": {
+            "fits": 0,
+            "fit_failures": 0,
+            "clipped_stages": 0,
+            "last_clipped_stages": 0,
+            "maximum_absolute_raw_reflection": 0,
+            "last_initial_mean_square": 0,
+            "last_reflection": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "raw_window_energy": 0,
+          "raw_quiet_models": 57
+        },
+        "right": {
+          "samples": 4096,
+          "accepted_models": 0,
+          "rejected_models": 57,
+          "quiet_models": 57,
+          "replay_failures": 0,
+          "audio_failures": 0,
+          "raw_fallback_samples": 0,
+          "neutral_samples": 0,
+          "processed_model_samples": 4096,
+          "generation": 1,
+          "model_age_samples": 4096,
+          "last_replay_samples": 0,
+          "model_valid": true,
+          "lambda": 0.3333333333333333,
+          "held_ratio": 0.5,
+          "analysis_energy": 6.941835509539281e-23,
+          "prediction_error": 1,
+          "observed_residual_mse": 4.220555519745472e-06,
+          "input_peak": 0.0011666836217045784,
+          "output_peak": 0.0004037375871678806,
+          "candidate_peak": 0.0004037375871678806,
+          "burg": {
+            "fits": 0,
+            "fit_failures": 0,
+            "clipped_stages": 0,
+            "last_clipped_stages": 0,
+            "maximum_absolute_raw_reflection": 0,
+            "last_initial_mean_square": 0,
+            "last_reflection": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "raw_window_energy": 0,
+          "raw_quiet_models": 57
+        }
+      }
+    },
+    {
+      "arithmetic": "contract-off",
+      "profile": "u5-burg-raw-activity",
+      "ratio": 1.0,
+      "input_sha256": "92fb50b0cf67c81b7cb28de5aa0d3e1b9f5e4c9402adfe736ba4573300beaceb",
+      "output_sha256": "92fb50b0cf67c81b7cb28de5aa0d3e1b9f5e4c9402adfe736ba4573300beaceb",
+      "max_abs_error": [
+        0.0,
+        0.0
+      ],
+      "oracle_raw_peak": [
+        0.0008316503372043371,
+        0.0011666836217045784
+      ],
+      "candidate_raw_peak": [
+        0.0008316503372043371,
+        0.0011666836217045784
+      ],
+      "passed": true,
+      "stats": {
+        "left": {
+          "samples": 4096,
+          "accepted_models": 0,
+          "rejected_models": 57,
+          "quiet_models": 57,
+          "replay_failures": 0,
+          "audio_failures": 0,
+          "raw_fallback_samples": 0,
+          "neutral_samples": 4096,
+          "processed_model_samples": 0,
+          "generation": 1,
+          "model_age_samples": 4096,
+          "last_replay_samples": 0,
+          "model_valid": true,
+          "lambda": 0,
+          "held_ratio": 1,
+          "analysis_energy": 1.0170266164205919e-23,
+          "prediction_error": 1,
+          "observed_residual_mse": 4.004547256335306e-06,
+          "input_peak": 0.0008316503372043371,
+          "output_peak": 0.0008316503372043371,
+          "candidate_peak": 0.0008316503372043371,
+          "burg": {
+            "fits": 0,
+            "fit_failures": 0,
+            "clipped_stages": 0,
+            "last_clipped_stages": 0,
+            "maximum_absolute_raw_reflection": 0,
+            "last_initial_mean_square": 0,
+            "last_reflection": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "raw_window_energy": 0,
+          "raw_quiet_models": 57
+        },
+        "right": {
+          "samples": 4096,
+          "accepted_models": 0,
+          "rejected_models": 57,
+          "quiet_models": 57,
+          "replay_failures": 0,
+          "audio_failures": 0,
+          "raw_fallback_samples": 0,
+          "neutral_samples": 4096,
+          "processed_model_samples": 0,
+          "generation": 1,
+          "model_age_samples": 4096,
+          "last_replay_samples": 0,
+          "model_valid": true,
+          "lambda": 0,
+          "held_ratio": 1,
+          "analysis_energy": 6.941835509539281e-23,
+          "prediction_error": 1,
+          "observed_residual_mse": 4.220555519745472e-06,
+          "input_peak": 0.0011666836217045784,
+          "output_peak": 0.0011666836217045784,
+          "candidate_peak": 0.0011666836217045784,
+          "burg": {
+            "fits": 0,
+            "fit_failures": 0,
+            "clipped_stages": 0,
+            "last_clipped_stages": 0,
+            "maximum_absolute_raw_reflection": 0,
+            "last_initial_mean_square": 0,
+            "last_reflection": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "raw_window_energy": 0,
+          "raw_quiet_models": 57
+        }
+      }
+    },
+    {
+      "arithmetic": "contract-off",
+      "profile": "u5-burg-raw-activity",
+      "ratio": 2.0,
+      "input_sha256": "92fb50b0cf67c81b7cb28de5aa0d3e1b9f5e4c9402adfe736ba4573300beaceb",
+      "output_sha256": "d6252ea311ea1f1200eb957d94c2c4a8724f4bcdc4e5807f11bf90bd409d26d6",
+      "max_abs_error": [
+        9.290639334247341e-10,
+        1.6435565616812475e-09
+      ],
+      "oracle_raw_peak": [
+        0.02586739966071622,
+        0.036903069292020474
+      ],
+      "candidate_raw_peak": [
+        0.02586739882826805,
+        0.03690306842327118
+      ],
+      "passed": true,
+      "stats": {
+        "left": {
+          "samples": 4096,
+          "accepted_models": 0,
+          "rejected_models": 57,
+          "quiet_models": 57,
+          "replay_failures": 0,
+          "audio_failures": 0,
+          "raw_fallback_samples": 0,
+          "neutral_samples": 0,
+          "processed_model_samples": 4096,
+          "generation": 1,
+          "model_age_samples": 4096,
+          "last_replay_samples": 0,
+          "model_valid": true,
+          "lambda": -0.3333333333333333,
+          "held_ratio": 2,
+          "analysis_energy": 1.0170266164205919e-23,
+          "prediction_error": 1,
+          "observed_residual_mse": 4.004547256335306e-06,
+          "input_peak": 0.0008316503372043371,
+          "output_peak": 0.02586739966072069,
+          "candidate_peak": 0.02586739966072069,
+          "burg": {
+            "fits": 0,
+            "fit_failures": 0,
+            "clipped_stages": 0,
+            "last_clipped_stages": 0,
+            "maximum_absolute_raw_reflection": 0,
+            "last_initial_mean_square": 0,
+            "last_reflection": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "raw_window_energy": 0,
+          "raw_quiet_models": 57
+        },
+        "right": {
+          "samples": 4096,
+          "accepted_models": 0,
+          "rejected_models": 57,
+          "quiet_models": 57,
+          "replay_failures": 0,
+          "audio_failures": 0,
+          "raw_fallback_samples": 0,
+          "neutral_samples": 0,
+          "processed_model_samples": 4096,
+          "generation": 1,
+          "model_age_samples": 4096,
+          "last_replay_samples": 0,
+          "model_valid": true,
+          "lambda": -0.3333333333333333,
+          "held_ratio": 2,
+          "analysis_energy": 6.941835509539281e-23,
+          "prediction_error": 1,
+          "observed_residual_mse": 4.220555519745472e-06,
+          "input_peak": 0.0011666836217045784,
+          "output_peak": 0.03690306929194713,
+          "candidate_peak": 0.03690306929194713,
+          "burg": {
+            "fits": 0,
+            "fit_failures": 0,
+            "clipped_stages": 0,
+            "last_clipped_stages": 0,
+            "maximum_absolute_raw_reflection": 0,
+            "last_initial_mean_square": 0,
+            "last_reflection": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "raw_window_energy": 0,
+          "raw_quiet_models": 57
+        }
+      }
+    }
+  ],
+  "spectral": [
+    {
+      "arithmetic": "production-default",
+      "profile": "u5-burg-raw-activity",
+      "ratio": 0.5,
+      "output_sha256": "c9d61c39eb523878b84e129ce5b65e8c3ef5bf2d065ad2bfb08be00d54d7c262",
+      "raw_peak": [
+        0.16079409420490265,
+        0.02685597725212574
+      ],
+      "neutral_float_exact": null,
+      "stats": {
+        "left": {
+          "samples": 144000,
+          "accepted_models": 1500,
+          "rejected_models": 743,
+          "quiet_models": 743,
+          "replay_failures": 0,
+          "audio_failures": 0,
+          "raw_fallback_samples": 511,
+          "neutral_samples": 0,
+          "processed_model_samples": 143489,
+          "generation": 1500,
+          "model_age_samples": 47552,
+          "last_replay_samples": 1024,
+          "model_valid": true,
+          "lambda": 0.3333333333333333,
+          "held_ratio": 0.5,
+          "analysis_energy": 6.84366380307e-313,
+          "prediction_error": 3.7640181567011546e-09,
+          "observed_residual_mse": 0,
+          "input_peak": 0.1761942356824875,
+          "output_peak": 0.1607940886448634,
+          "candidate_peak": 0.16924743723892918,
+          "burg": {
+            "fits": 1500,
+            "fit_failures": 0,
+            "clipped_stages": 0,
+            "last_clipped_stages": 0,
+            "maximum_absolute_raw_reflection": 0.9974332384946222,
+            "last_initial_mean_square": 3.1299440049981244e-06,
+            "last_reflection": [
+              0,
+              -0.9886344898149754,
+              0.8883815432486957,
+              -0.480664351856201,
+              0.5613043565433699,
+              -0.37248306452546137,
+              0.3357457900883861,
+              -0.29948780316765083,
+              0.23554032915941706,
+              -0.2371663650890509,
+              0.19129025222365773,
+              -0.1872660682830191,
+              0.16467207841907586,
+              -0.15544375533682686,
+              0.1391900194905373,
+              -0.1393377762542875,
+              0.11451765035052838,
+              -0.12901021107459232,
+              0.09714021286876633,
+              -0.11595807577948267,
+              0.08982500869050217,
+              -0.0985147273416043,
+              0.08946101953304382,
+              -0.08082281246646082,
+              0.08937092182416641
+            ]
+          },
+          "raw_window_energy": 0,
+          "raw_quiet_models": 743
+        },
+        "right": {
+          "samples": 144000,
+          "accepted_models": 1500,
+          "rejected_models": 743,
+          "quiet_models": 743,
+          "replay_failures": 0,
+          "audio_failures": 0,
+          "raw_fallback_samples": 511,
+          "neutral_samples": 0,
+          "processed_model_samples": 143489,
+          "generation": 1500,
+          "model_age_samples": 47552,
+          "last_replay_samples": 1024,
+          "model_valid": true,
+          "lambda": 0.3333333333333333,
+          "held_ratio": 0.5,
+          "analysis_energy": 6.5213883185e-313,
+          "prediction_error": 1.5415081164780674e-10,
+          "observed_residual_mse": 0,
+          "input_peak": 0.026888659223914146,
+          "output_peak": 0.02685597725212574,
+          "candidate_peak": 0.014003017052734741,
+          "burg": {
+            "fits": 1500,
+            "fit_failures": 0,
+            "clipped_stages": 0,
+            "last_clipped_stages": 0,
+            "maximum_absolute_raw_reflection": 0.9989637218720012,
+            "last_initial_mean_square": 6.08469332779425e-07,
+            "last_reflection": [
+              0,
+              -0.9989637218720012,
+              0.7092329948719068,
+              -0.5571131274188502,
+              0.5139609307736707,
+              -0.3497309584912975,
+              0.36420027609382216,
+              -0.24505426054951576,
+              0.2816006078335074,
+              -0.18611559111910758,
+              0.22984827145309247,
+              -0.14893400076778174,
+              0.194314018927293,
+              -0.12355487806831802,
+              0.16829501383654458,
+              -0.10525898553926016,
+              0.1483279448140153,
+              -0.09151001939500658,
+              0.13247732688749492,
+              -0.08083189611485628,
+              0.1195490751741056,
+              -0.07233752154402488,
+              0.10876223684046758,
+              -0.06544368232172867,
+              0.09961005958404294
+            ]
+          },
+          "raw_window_energy": 0,
+          "raw_quiet_models": 743
+        }
+      },
+      "channels": [
+        {
+          "name": "noise",
+          "measured_peaks": [
+            {
+              "hz": 404.296875,
+              "db": -56.5464973449707,
+              "prominence_db": 16.704242706298828
+            },
+            {
+              "hz": 785.15625,
+              "db": -59.210166931152344,
+              "prominence_db": 1.8723831176757812
+            },
+            {
+              "hz": 1564.453125,
+              "db": -80.25064849853516,
+              "prominence_db": 2.675933837890625
+            }
+          ],
+          "literal_target_hz": [
+            402.6031494140625,
+            784.8358154296875,
+            1570.9075927734377
+          ],
+          "warp_prediction_hz": [
+            402.882886708882,
+            786.9121644036717,
+            1587.6906595771718
+          ],
+          "literal_error_semitones": [
+            0.07267913302614994,
+            0.007066879617307155,
+            -0.07127862577048406
+          ],
+          "warp_error_semitones": [
+            0.06065432496401176,
+            -0.03867389026063707,
+            -0.2552570099789259
+          ],
+          "literal_gate_passed": true,
+          "warp_gate_passed": true,
+          "raw_tail_peak_last_2048": 0.0,
+          "source_qualified": true,
+          "warp_selected_peaks": [
+            {
+              "hz": 404.296875,
+              "db": -56.5464973449707,
+              "prominence_db": 16.704242706298828
+            },
+            {
+              "hz": 785.15625,
+              "db": -59.210166931152344,
+              "prominence_db": 1.8723831176757812
+            },
+            {
+              "hz": 1564.453125,
+              "db": -80.25064849853516,
+              "prominence_db": 2.675933837890625
+            }
+          ],
+          "independent_warp_error_semitones": [
+            0.06065432496401176,
+            -0.03867389026063707,
+            -0.2552570099789259
+          ],
+          "independent_warp_gate_passed": true
+        },
+        {
+          "name": "voice110Hz",
+          "measured_peaks": [
+            {
+              "hz": 392.578125,
+              "db": -99.05293273925781,
+              "prominence_db": 6.8378448486328125
+            },
+            {
+              "hz": 785.15625,
+              "db": -105.12873840332031,
+              "prominence_db": 2.8097763061523438
+            },
+            {
+              "hz": 1333.0078125,
+              "db": -125.98223876953125,
+              "prominence_db": 1.3887710571289062
+            }
+          ],
+          "literal_target_hz": [
+            402.6031494140625,
+            784.8358154296875,
+            1570.9075927734377
+          ],
+          "warp_prediction_hz": [
+            402.882886708882,
+            786.9121644036717,
+            1587.6906595771718
+          ],
+          "literal_error_semitones": [
+            -0.43654406281861047,
+            0.007066879617307155,
+            -2.8429569849884286
+          ],
+          "warp_error_semitones": [
+            -0.44856887088074676,
+            -0.03867389026063707,
+            -3.0269353691968695
+          ],
+          "literal_gate_passed": false,
+          "warp_gate_passed": false,
+          "raw_tail_peak_last_2048": 0.0,
+          "source_qualified": false,
+          "warp_selected_peaks": [
+            {
+              "hz": 392.578125,
+              "db": -99.05293273925781,
+              "prominence_db": 6.8378448486328125
+            },
+            {
+              "hz": 785.15625,
+              "db": -105.12873840332031,
+              "prominence_db": 2.8097763061523438
+            },
+            {
+              "hz": 1333.0078125,
+              "db": -125.98223876953125,
+              "prominence_db": 1.3887710571289062
+            }
+          ],
+          "independent_warp_error_semitones": [
+            -0.44856887088074676,
+            -0.03867389026063707,
+            -3.0269353691968695
+          ],
+          "independent_warp_gate_passed": false
+        }
+      ]
+    },
+    {
+      "arithmetic": "production-default",
+      "profile": "u5-burg-raw-activity",
+      "ratio": 1.0,
+      "output_sha256": "1b8969e5292d418afe9e81fddd2d5080f1633365f22d5387d0acad529399b3ab",
+      "raw_peak": [
+        0.1761942356824875,
+        0.026888659223914146
+      ],
+      "neutral_float_exact": true,
+      "stats": {
+        "left": {
+          "samples": 144000,
+          "accepted_models": 1500,
+          "rejected_models": 743,
+          "quiet_models": 743,
+          "replay_failures": 0,
+          "audio_failures": 0,
+          "raw_fallback_samples": 0,
+          "neutral_samples": 144000,
+          "processed_model_samples": 0,
+          "generation": 1500,
+          "model_age_samples": 47552,
+          "last_replay_samples": 1024,
+          "model_valid": true,
+          "lambda": 0,
+          "held_ratio": 1,
+          "analysis_energy": 6.84366380307e-313,
+          "prediction_error": 3.7640181567011546e-09,
+          "observed_residual_mse": 0,
+          "input_peak": 0.1761942356824875,
+          "output_peak": 0.1761942356824875,
+          "candidate_peak": 0.17619423596950012,
+          "burg": {
+            "fits": 1500,
+            "fit_failures": 0,
+            "clipped_stages": 0,
+            "last_clipped_stages": 0,
+            "maximum_absolute_raw_reflection": 0.9974332384946222,
+            "last_initial_mean_square": 3.1299440049981244e-06,
+            "last_reflection": [
+              0,
+              -0.9886344898149754,
+              0.8883815432486957,
+              -0.480664351856201,
+              0.5613043565433699,
+              -0.37248306452546137,
+              0.3357457900883861,
+              -0.29948780316765083,
+              0.23554032915941706,
+              -0.2371663650890509,
+              0.19129025222365773,
+              -0.1872660682830191,
+              0.16467207841907586,
+              -0.15544375533682686,
+              0.1391900194905373,
+              -0.1393377762542875,
+              0.11451765035052838,
+              -0.12901021107459232,
+              0.09714021286876633,
+              -0.11595807577948267,
+              0.08982500869050217,
+              -0.0985147273416043,
+              0.08946101953304382,
+              -0.08082281246646082,
+              0.08937092182416641
+            ]
+          },
+          "raw_window_energy": 0,
+          "raw_quiet_models": 743
+        },
+        "right": {
+          "samples": 144000,
+          "accepted_models": 1500,
+          "rejected_models": 743,
+          "quiet_models": 743,
+          "replay_failures": 0,
+          "audio_failures": 0,
+          "raw_fallback_samples": 0,
+          "neutral_samples": 144000,
+          "processed_model_samples": 0,
+          "generation": 1500,
+          "model_age_samples": 47552,
+          "last_replay_samples": 1024,
+          "model_valid": true,
+          "lambda": 0,
+          "held_ratio": 1,
+          "analysis_energy": 6.5213883185e-313,
+          "prediction_error": 1.5415081164780674e-10,
+          "observed_residual_mse": 0,
+          "input_peak": 0.026888659223914146,
+          "output_peak": 0.026888659223914146,
+          "candidate_peak": 0.026888662828527393,
+          "burg": {
+            "fits": 1500,
+            "fit_failures": 0,
+            "clipped_stages": 0,
+            "last_clipped_stages": 0,
+            "maximum_absolute_raw_reflection": 0.9989637218720012,
+            "last_initial_mean_square": 6.08469332779425e-07,
+            "last_reflection": [
+              0,
+              -0.9989637218720012,
+              0.7092329948719068,
+              -0.5571131274188502,
+              0.5139609307736707,
+              -0.3497309584912975,
+              0.36420027609382216,
+              -0.24505426054951576,
+              0.2816006078335074,
+              -0.18611559111910758,
+              0.22984827145309247,
+              -0.14893400076778174,
+              0.194314018927293,
+              -0.12355487806831802,
+              0.16829501383654458,
+              -0.10525898553926016,
+              0.1483279448140153,
+              -0.09151001939500658,
+              0.13247732688749492,
+              -0.08083189611485628,
+              0.1195490751741056,
+              -0.07233752154402488,
+              0.10876223684046758,
+              -0.06544368232172867,
+              0.09961005958404294
+            ]
+          },
+          "raw_window_energy": 0,
+          "raw_quiet_models": 743
+        }
+      },
+      "channels": [
+        {
+          "name": "noise",
+          "measured_peaks": [
+            {
+              "hz": 805.6640625,
+              "db": -54.89982604980469,
+              "prominence_db": 18.590057373046875
+            },
+            {
+              "hz": 1567.3828125,
+              "db": -60.65964889526367,
+              "prominence_db": 3.345996856689453
+            },
+            {
+              "hz": 3102.5390625,
+              "db": -82.82564544677734,
+              "prominence_db": 2.3969650268554688
+            }
+          ],
+          "literal_target_hz": [
+            805.206298828125,
+            1569.671630859375,
+            3141.8151855468755
+          ],
+          "warp_prediction_hz": [
+            805.206298828125,
+            1569.671630859375,
+            3141.8151855468755
+          ],
+          "literal_error_semitones": [
+            0.009839352632381717,
+            -0.02526243041384878,
+            -0.21778731811309412
+          ],
+          "warp_error_semitones": [
+            0.009839352632381717,
+            -0.02526243041384878,
+            -0.21778731811309412
+          ],
+          "literal_gate_passed": true,
+          "warp_gate_passed": true,
+          "raw_tail_peak_last_2048": 0.0,
+          "source_qualified": true,
+          "warp_selected_peaks": [
+            {
+              "hz": 805.6640625,
+              "db": -54.89982604980469,
+              "prominence_db": 18.590057373046875
+            },
+            {
+              "hz": 1567.3828125,
+              "db": -60.65964889526367,
+              "prominence_db": 3.345996856689453
+            },
+            {
+              "hz": 3102.5390625,
+              "db": -82.82564544677734,
+              "prominence_db": 2.3969650268554688
+            }
+          ],
+          "independent_warp_error_semitones": [
+            0.009839352632381717,
+            -0.02526243041384878,
+            -0.21778731811309412
+          ],
+          "independent_warp_gate_passed": true
+        },
+        {
+          "name": "voice110Hz",
+          "measured_peaks": [
+            {
+              "hz": 861.328125,
+              "db": -121.8465805053711,
+              "prominence_db": 6.248970031738281
+            },
+            {
+              "hz": 1546.875,
+              "db": -131.13177490234375,
+              "prominence_db": 12.998031616210938
+            },
+            {
+              "hz": 3073.2421875,
+              "db": -159.7362518310547,
+              "prominence_db": 7.4730987548828125
+            }
+          ],
+          "literal_target_hz": [
+            805.206298828125,
+            1569.671630859375,
+            3141.8151855468755
+          ],
+          "warp_prediction_hz": [
+            805.206298828125,
+            1569.671630859375,
+            3141.8151855468755
+          ],
+          "literal_error_semitones": [
+            1.1664537897244942,
+            -0.2532739735745206,
+            -0.3820422550939203
+          ],
+          "warp_error_semitones": [
+            1.1664537897244942,
+            -0.2532739735745206,
+            -0.3820422550939203
+          ],
+          "literal_gate_passed": false,
+          "warp_gate_passed": false,
+          "raw_tail_peak_last_2048": 0.0,
+          "source_qualified": false,
+          "warp_selected_peaks": [
+            {
+              "hz": 861.328125,
+              "db": -121.8465805053711,
+              "prominence_db": 6.248970031738281
+            },
+            {
+              "hz": 1546.875,
+              "db": -131.13177490234375,
+              "prominence_db": 12.998031616210938
+            },
+            {
+              "hz": 3073.2421875,
+              "db": -159.7362518310547,
+              "prominence_db": 7.4730987548828125
+            }
+          ],
+          "independent_warp_error_semitones": [
+            1.1664537897244942,
+            -0.2532739735745206,
+            -0.3820422550939203
+          ],
+          "independent_warp_gate_passed": false
+        }
+      ]
+    },
+    {
+      "arithmetic": "production-default",
+      "profile": "u5-burg-raw-activity",
+      "ratio": 2.0,
+      "output_sha256": "abffd988314e26d34ab95b4697b406b28835d45e89e72006994eb97a1acc9236",
+      "raw_peak": [
+        1.0947941541671753,
+        4.123795509338379
+      ],
+      "neutral_float_exact": null,
+      "stats": {
+        "left": {
+          "samples": 144000,
+          "accepted_models": 1500,
+          "rejected_models": 743,
+          "quiet_models": 743,
+          "replay_failures": 0,
+          "audio_failures": 0,
+          "raw_fallback_samples": 511,
+          "neutral_samples": 0,
+          "processed_model_samples": 143489,
+          "generation": 1500,
+          "model_age_samples": 47552,
+          "last_replay_samples": 1024,
+          "model_valid": true,
+          "lambda": -0.3333333333333333,
+          "held_ratio": 2,
+          "analysis_energy": 6.84366380307e-313,
+          "prediction_error": 3.7640181567011546e-09,
+          "observed_residual_mse": 0,
+          "input_peak": 0.1761942356824875,
+          "output_peak": 1.0947941633865081,
+          "candidate_peak": 6.737787672366755,
+          "burg": {
+            "fits": 1500,
+            "fit_failures": 0,
+            "clipped_stages": 0,
+            "last_clipped_stages": 0,
+            "maximum_absolute_raw_reflection": 0.9974332384946222,
+            "last_initial_mean_square": 3.1299440049981244e-06,
+            "last_reflection": [
+              0,
+              -0.9886344898149754,
+              0.8883815432486957,
+              -0.480664351856201,
+              0.5613043565433699,
+              -0.37248306452546137,
+              0.3357457900883861,
+              -0.29948780316765083,
+              0.23554032915941706,
+              -0.2371663650890509,
+              0.19129025222365773,
+              -0.1872660682830191,
+              0.16467207841907586,
+              -0.15544375533682686,
+              0.1391900194905373,
+              -0.1393377762542875,
+              0.11451765035052838,
+              -0.12901021107459232,
+              0.09714021286876633,
+              -0.11595807577948267,
+              0.08982500869050217,
+              -0.0985147273416043,
+              0.08946101953304382,
+              -0.08082281246646082,
+              0.08937092182416641
+            ]
+          },
+          "raw_window_energy": 0,
+          "raw_quiet_models": 743
+        },
+        "right": {
+          "samples": 144000,
+          "accepted_models": 1500,
+          "rejected_models": 743,
+          "quiet_models": 743,
+          "replay_failures": 0,
+          "audio_failures": 0,
+          "raw_fallback_samples": 511,
+          "neutral_samples": 0,
+          "processed_model_samples": 143489,
+          "generation": 1500,
+          "model_age_samples": 47552,
+          "last_replay_samples": 1024,
+          "model_valid": true,
+          "lambda": -0.3333333333333333,
+          "held_ratio": 2,
+          "analysis_energy": 6.5213883185e-313,
+          "prediction_error": 1.5415081164780674e-10,
+          "observed_residual_mse": 0,
+          "input_peak": 0.026888659223914146,
+          "output_peak": 4.12379540927043,
+          "candidate_peak": 21.006005953426655,
+          "burg": {
+            "fits": 1500,
+            "fit_failures": 0,
+            "clipped_stages": 0,
+            "last_clipped_stages": 0,
+            "maximum_absolute_raw_reflection": 0.9989637218720012,
+            "last_initial_mean_square": 6.08469332779425e-07,
+            "last_reflection": [
+              0,
+              -0.9989637218720012,
+              0.7092329948719068,
+              -0.5571131274188502,
+              0.5139609307736707,
+              -0.3497309584912975,
+              0.36420027609382216,
+              -0.24505426054951576,
+              0.2816006078335074,
+              -0.18611559111910758,
+              0.22984827145309247,
+              -0.14893400076778174,
+              0.194314018927293,
+              -0.12355487806831802,
+              0.16829501383654458,
+              -0.10525898553926016,
+              0.1483279448140153,
+              -0.09151001939500658,
+              0.13247732688749492,
+              -0.08083189611485628,
+              0.1195490751741056,
+              -0.07233752154402488,
+              0.10876223684046758,
+              -0.06544368232172867,
+              0.09961005958404294
+            ]
+          },
+          "raw_window_energy": 0,
+          "raw_quiet_models": 743
+        }
+      },
+      "channels": [
+        {
+          "name": "noise",
+          "measured_peaks": [
+            {
+              "hz": 1584.9609375,
+              "db": -51.079689025878906,
+              "prominence_db": 22.33625030517578
+            },
+            {
+              "hz": 3058.59375,
+              "db": -58.670833587646484,
+              "prominence_db": 3.7295074462890625
+            },
+            {
+              "hz": 6046.875,
+              "db": -81.99288940429688,
+              "prominence_db": 2.2459030151367188
+            }
+          ],
+          "literal_target_hz": [
+            1610.41259765625,
+            3139.34326171875,
+            6283.630371093751
+          ],
+          "warp_prediction_hz": [
+            1605.9645904444433,
+            3106.8916872348627,
+            6038.372905514068
+          ],
+          "literal_error_semitones": [
+            -0.2757969423900967,
+            -0.4511314470373474,
+            -0.6649027409420819
+          ],
+          "warp_error_semitones": [
+            -0.2279135879557091,
+            -0.2712413960191014,
+            0.02435881829781131
+          ],
+          "literal_gate_passed": true,
+          "warp_gate_passed": true,
+          "raw_tail_peak_last_2048": 0.0,
+          "source_qualified": true,
+          "warp_selected_peaks": [
+            {
+              "hz": 1584.9609375,
+              "db": -51.079689025878906,
+              "prominence_db": 22.33625030517578
+            },
+            {
+              "hz": 3058.59375,
+              "db": -58.670833587646484,
+              "prominence_db": 3.7295074462890625
+            },
+            {
+              "hz": 6046.875,
+              "db": -81.99288940429688,
+              "prominence_db": 2.2459030151367188
+            }
+          ],
+          "independent_warp_error_semitones": [
+            -0.2279135879557091,
+            -0.2712413960191014,
+            0.02435881829781131
+          ],
+          "independent_warp_gate_passed": true
+        },
+        {
+          "name": "voice110Hz",
+          "measured_peaks": [
+            {
+              "hz": 1330.078125,
+              "db": -97.7336654663086,
+              "prominence_db": 6.56524658203125
+            },
+            {
+              "hz": 3058.59375,
+              "db": -105.3262710571289,
+              "prominence_db": 3.27130126953125
+            },
+            {
+              "hz": 6169.921875,
+              "db": -121.75679779052734,
+              "prominence_db": 13.535514831542969
+            }
+          ],
+          "literal_target_hz": [
+            1610.41259765625,
+            3139.34326171875,
+            6283.630371093751
+          ],
+          "warp_prediction_hz": [
+            1605.9645904444433,
+            3106.8916872348627,
+            6038.372905514068
+          ],
+          "literal_error_semitones": [
+            -3.3110325008208994,
+            -0.4511314470373474,
+            -0.31615315371253017
+          ],
+          "warp_error_semitones": [
+            -3.263149146386513,
+            -0.2712413960191014,
+            0.37310840552736674
+          ],
+          "literal_gate_passed": false,
+          "warp_gate_passed": false,
+          "raw_tail_peak_last_2048": 0.0,
+          "source_qualified": false,
+          "warp_selected_peaks": [
+            {
+              "hz": 1330.078125,
+              "db": -97.7336654663086,
+              "prominence_db": 6.56524658203125
+            },
+            {
+              "hz": 3058.59375,
+              "db": -105.3262710571289,
+              "prominence_db": 3.27130126953125
+            },
+            {
+              "hz": 6169.921875,
+              "db": -121.75679779052734,
+              "prominence_db": 13.535514831542969
+            }
+          ],
+          "independent_warp_error_semitones": [
+            -3.263149146386513,
+            -0.2712413960191014,
+            0.37310840552736674
+          ],
+          "independent_warp_gate_passed": false
+        }
+      ]
+    },
+    {
+      "arithmetic": "contract-off",
+      "profile": "u5-burg-raw-activity",
+      "ratio": 0.5,
+      "output_sha256": "0d5c29bd59e00c6a6c623a632d2ea21aaecc974fe33af0bebcf7e414df054b13",
+      "raw_peak": [
+        0.16079409420490265,
+        0.02685597725212574
+      ],
+      "neutral_float_exact": null,
+      "stats": {
+        "left": {
+          "samples": 144000,
+          "accepted_models": 1500,
+          "rejected_models": 743,
+          "quiet_models": 743,
+          "replay_failures": 0,
+          "audio_failures": 0,
+          "raw_fallback_samples": 511,
+          "neutral_samples": 0,
+          "processed_model_samples": 143489,
+          "generation": 1500,
+          "model_age_samples": 47552,
+          "last_replay_samples": 1024,
+          "model_valid": true,
+          "lambda": 0.3333333333333333,
+          "held_ratio": 0.5,
+          "analysis_energy": 6.84366380307e-313,
+          "prediction_error": 3.764018156701846e-09,
+          "observed_residual_mse": 0,
+          "input_peak": 0.1761942356824875,
+          "output_peak": 0.16079409114681592,
+          "candidate_peak": 0.16924744062942818,
+          "burg": {
+            "fits": 1500,
+            "fit_failures": 0,
+            "clipped_stages": 0,
+            "last_clipped_stages": 0,
+            "maximum_absolute_raw_reflection": 0.9974332384946217,
+            "last_initial_mean_square": 3.1299440049989037e-06,
+            "last_reflection": [
+              0,
+              -0.9886344898149759,
+              0.8883815432486941,
+              -0.48066435185621254,
+              0.5613043565433575,
+              -0.37248306452547775,
+              0.33574579008836797,
+              -0.2994878031676673,
+              0.23554032915939926,
+              -0.23716636508906722,
+              0.19129025222364326,
+              -0.18726606828303585,
+              0.16467207841906112,
+              -0.15544375533684485,
+              0.13919001949052548,
+              -0.13933777625430885,
+              0.11451765035052101,
+              -0.12901021107461624,
+              0.09714021286876479,
+              -0.11595807577950862,
+              0.08982500869050311,
+              -0.09851472734163023,
+              0.08946101953304562,
+              -0.08082281246648633,
+              0.0893709218241666
+            ]
+          },
+          "raw_window_energy": 0,
+          "raw_quiet_models": 743
+        },
+        "right": {
+          "samples": 144000,
+          "accepted_models": 1500,
+          "rejected_models": 743,
+          "quiet_models": 743,
+          "replay_failures": 0,
+          "audio_failures": 0,
+          "raw_fallback_samples": 511,
+          "neutral_samples": 0,
+          "processed_model_samples": 143489,
+          "generation": 1500,
+          "model_age_samples": 47552,
+          "last_replay_samples": 1024,
+          "model_valid": true,
+          "lambda": 0.3333333333333333,
+          "held_ratio": 0.5,
+          "analysis_energy": 6.5213883185e-313,
+          "prediction_error": 1.541508116479028e-10,
+          "observed_residual_mse": 0,
+          "input_peak": 0.026888659223914146,
+          "output_peak": 0.02685597725212574,
+          "candidate_peak": 0.014003019845860262,
+          "burg": {
+            "fits": 1500,
+            "fit_failures": 0,
+            "clipped_stages": 0,
+            "last_clipped_stages": 0,
+            "maximum_absolute_raw_reflection": 0.9989637218720004,
+            "last_initial_mean_square": 6.084693327793342e-07,
+            "last_reflection": [
+              0,
+              -0.9989637218720004,
+              0.7092329948719036,
+              -0.557113127418853,
+              0.5139609307736672,
+              -0.3497309584913004,
+              0.3642002760938196,
+              -0.24505426054951848,
+              0.2816006078335056,
+              -0.18611559111910844,
+              0.22984827145308798,
+              -0.14893400076777935,
+              0.19431401892728495,
+              -0.12355487806831165,
+              0.1682950138365328,
+              -0.10525898553925069,
+              0.14832794481400383,
+              -0.09151001939500118,
+              0.13247732688748898,
+              -0.08083189611485388,
+              0.11954907517410013,
+              -0.07233752154402097,
+              0.10876223684046107,
+              -0.06544368232172568,
+              0.09961005958403917
+            ]
+          },
+          "raw_window_energy": 0,
+          "raw_quiet_models": 743
+        }
+      },
+      "channels": [
+        {
+          "name": "noise",
+          "measured_peaks": [
+            {
+              "hz": 404.296875,
+              "db": -56.5464973449707,
+              "prominence_db": 16.704242706298828
+            },
+            {
+              "hz": 785.15625,
+              "db": -59.210166931152344,
+              "prominence_db": 1.8723831176757812
+            },
+            {
+              "hz": 1564.453125,
+              "db": -80.25064849853516,
+              "prominence_db": 2.675933837890625
+            }
+          ],
+          "literal_target_hz": [
+            402.6031494140625,
+            784.8358154296875,
+            1570.9075927734377
+          ],
+          "warp_prediction_hz": [
+            402.882886708882,
+            786.9121644036717,
+            1587.6906595771718
+          ],
+          "literal_error_semitones": [
+            0.07267913302614994,
+            0.007066879617307155,
+            -0.07127862577048406
+          ],
+          "warp_error_semitones": [
+            0.06065432496401176,
+            -0.03867389026063707,
+            -0.2552570099789259
+          ],
+          "literal_gate_passed": true,
+          "warp_gate_passed": true,
+          "raw_tail_peak_last_2048": 0.0,
+          "source_qualified": true,
+          "warp_selected_peaks": [
+            {
+              "hz": 404.296875,
+              "db": -56.5464973449707,
+              "prominence_db": 16.704242706298828
+            },
+            {
+              "hz": 785.15625,
+              "db": -59.210166931152344,
+              "prominence_db": 1.8723831176757812
+            },
+            {
+              "hz": 1564.453125,
+              "db": -80.25064849853516,
+              "prominence_db": 2.675933837890625
+            }
+          ],
+          "independent_warp_error_semitones": [
+            0.06065432496401176,
+            -0.03867389026063707,
+            -0.2552570099789259
+          ],
+          "independent_warp_gate_passed": true
+        },
+        {
+          "name": "voice110Hz",
+          "measured_peaks": [
+            {
+              "hz": 392.578125,
+              "db": -99.05292510986328,
+              "prominence_db": 6.837898254394531
+            },
+            {
+              "hz": 785.15625,
+              "db": -105.12873077392578,
+              "prominence_db": 2.8096237182617188
+            },
+            {
+              "hz": 1333.0078125,
+              "db": -125.98225402832031,
+              "prominence_db": 1.3888626098632812
+            }
+          ],
+          "literal_target_hz": [
+            402.6031494140625,
+            784.8358154296875,
+            1570.9075927734377
+          ],
+          "warp_prediction_hz": [
+            402.882886708882,
+            786.9121644036717,
+            1587.6906595771718
+          ],
+          "literal_error_semitones": [
+            -0.43654406281861047,
+            0.007066879617307155,
+            -2.8429569849884286
+          ],
+          "warp_error_semitones": [
+            -0.44856887088074676,
+            -0.03867389026063707,
+            -3.0269353691968695
+          ],
+          "literal_gate_passed": false,
+          "warp_gate_passed": false,
+          "raw_tail_peak_last_2048": 0.0,
+          "source_qualified": false,
+          "warp_selected_peaks": [
+            {
+              "hz": 392.578125,
+              "db": -99.05292510986328,
+              "prominence_db": 6.837898254394531
+            },
+            {
+              "hz": 785.15625,
+              "db": -105.12873077392578,
+              "prominence_db": 2.8096237182617188
+            },
+            {
+              "hz": 1333.0078125,
+              "db": -125.98225402832031,
+              "prominence_db": 1.3888626098632812
+            }
+          ],
+          "independent_warp_error_semitones": [
+            -0.44856887088074676,
+            -0.03867389026063707,
+            -3.0269353691968695
+          ],
+          "independent_warp_gate_passed": false
+        }
+      ]
+    },
+    {
+      "arithmetic": "contract-off",
+      "profile": "u5-burg-raw-activity",
+      "ratio": 1.0,
+      "output_sha256": "1b8969e5292d418afe9e81fddd2d5080f1633365f22d5387d0acad529399b3ab",
+      "raw_peak": [
+        0.1761942356824875,
+        0.026888659223914146
+      ],
+      "neutral_float_exact": true,
+      "stats": {
+        "left": {
+          "samples": 144000,
+          "accepted_models": 1500,
+          "rejected_models": 743,
+          "quiet_models": 743,
+          "replay_failures": 0,
+          "audio_failures": 0,
+          "raw_fallback_samples": 0,
+          "neutral_samples": 144000,
+          "processed_model_samples": 0,
+          "generation": 1500,
+          "model_age_samples": 47552,
+          "last_replay_samples": 1024,
+          "model_valid": true,
+          "lambda": 0,
+          "held_ratio": 1,
+          "analysis_energy": 6.84366380307e-313,
+          "prediction_error": 3.764018156701846e-09,
+          "observed_residual_mse": 0,
+          "input_peak": 0.1761942356824875,
+          "output_peak": 0.1761942356824875,
+          "candidate_peak": 0.17619423618361607,
+          "burg": {
+            "fits": 1500,
+            "fit_failures": 0,
+            "clipped_stages": 0,
+            "last_clipped_stages": 0,
+            "maximum_absolute_raw_reflection": 0.9974332384946217,
+            "last_initial_mean_square": 3.1299440049989037e-06,
+            "last_reflection": [
+              0,
+              -0.9886344898149759,
+              0.8883815432486941,
+              -0.48066435185621254,
+              0.5613043565433575,
+              -0.37248306452547775,
+              0.33574579008836797,
+              -0.2994878031676673,
+              0.23554032915939926,
+              -0.23716636508906722,
+              0.19129025222364326,
+              -0.18726606828303585,
+              0.16467207841906112,
+              -0.15544375533684485,
+              0.13919001949052548,
+              -0.13933777625430885,
+              0.11451765035052101,
+              -0.12901021107461624,
+              0.09714021286876479,
+              -0.11595807577950862,
+              0.08982500869050311,
+              -0.09851472734163023,
+              0.08946101953304562,
+              -0.08082281246648633,
+              0.0893709218241666
+            ]
+          },
+          "raw_window_energy": 0,
+          "raw_quiet_models": 743
+        },
+        "right": {
+          "samples": 144000,
+          "accepted_models": 1500,
+          "rejected_models": 743,
+          "quiet_models": 743,
+          "replay_failures": 0,
+          "audio_failures": 0,
+          "raw_fallback_samples": 0,
+          "neutral_samples": 144000,
+          "processed_model_samples": 0,
+          "generation": 1500,
+          "model_age_samples": 47552,
+          "last_replay_samples": 1024,
+          "model_valid": true,
+          "lambda": 0,
+          "held_ratio": 1,
+          "analysis_energy": 6.5213883185e-313,
+          "prediction_error": 1.541508116479028e-10,
+          "observed_residual_mse": 0,
+          "input_peak": 0.026888659223914146,
+          "output_peak": 0.026888659223914146,
+          "candidate_peak": 0.026888663460064247,
+          "burg": {
+            "fits": 1500,
+            "fit_failures": 0,
+            "clipped_stages": 0,
+            "last_clipped_stages": 0,
+            "maximum_absolute_raw_reflection": 0.9989637218720004,
+            "last_initial_mean_square": 6.084693327793342e-07,
+            "last_reflection": [
+              0,
+              -0.9989637218720004,
+              0.7092329948719036,
+              -0.557113127418853,
+              0.5139609307736672,
+              -0.3497309584913004,
+              0.3642002760938196,
+              -0.24505426054951848,
+              0.2816006078335056,
+              -0.18611559111910844,
+              0.22984827145308798,
+              -0.14893400076777935,
+              0.19431401892728495,
+              -0.12355487806831165,
+              0.1682950138365328,
+              -0.10525898553925069,
+              0.14832794481400383,
+              -0.09151001939500118,
+              0.13247732688748898,
+              -0.08083189611485388,
+              0.11954907517410013,
+              -0.07233752154402097,
+              0.10876223684046107,
+              -0.06544368232172568,
+              0.09961005958403917
+            ]
+          },
+          "raw_window_energy": 0,
+          "raw_quiet_models": 743
+        }
+      },
+      "channels": [
+        {
+          "name": "noise",
+          "measured_peaks": [
+            {
+              "hz": 805.6640625,
+              "db": -54.89982604980469,
+              "prominence_db": 18.590057373046875
+            },
+            {
+              "hz": 1567.3828125,
+              "db": -60.65964889526367,
+              "prominence_db": 3.345996856689453
+            },
+            {
+              "hz": 3102.5390625,
+              "db": -82.82564544677734,
+              "prominence_db": 2.3969650268554688
+            }
+          ],
+          "literal_target_hz": [
+            805.206298828125,
+            1569.671630859375,
+            3141.8151855468755
+          ],
+          "warp_prediction_hz": [
+            805.206298828125,
+            1569.671630859375,
+            3141.8151855468755
+          ],
+          "literal_error_semitones": [
+            0.009839352632381717,
+            -0.02526243041384878,
+            -0.21778731811309412
+          ],
+          "warp_error_semitones": [
+            0.009839352632381717,
+            -0.02526243041384878,
+            -0.21778731811309412
+          ],
+          "literal_gate_passed": true,
+          "warp_gate_passed": true,
+          "raw_tail_peak_last_2048": 0.0,
+          "source_qualified": true,
+          "warp_selected_peaks": [
+            {
+              "hz": 805.6640625,
+              "db": -54.89982604980469,
+              "prominence_db": 18.590057373046875
+            },
+            {
+              "hz": 1567.3828125,
+              "db": -60.65964889526367,
+              "prominence_db": 3.345996856689453
+            },
+            {
+              "hz": 3102.5390625,
+              "db": -82.82564544677734,
+              "prominence_db": 2.3969650268554688
+            }
+          ],
+          "independent_warp_error_semitones": [
+            0.009839352632381717,
+            -0.02526243041384878,
+            -0.21778731811309412
+          ],
+          "independent_warp_gate_passed": true
+        },
+        {
+          "name": "voice110Hz",
+          "measured_peaks": [
+            {
+              "hz": 861.328125,
+              "db": -121.8465805053711,
+              "prominence_db": 6.248970031738281
+            },
+            {
+              "hz": 1546.875,
+              "db": -131.13177490234375,
+              "prominence_db": 12.998031616210938
+            },
+            {
+              "hz": 3073.2421875,
+              "db": -159.7362518310547,
+              "prominence_db": 7.4730987548828125
+            }
+          ],
+          "literal_target_hz": [
+            805.206298828125,
+            1569.671630859375,
+            3141.8151855468755
+          ],
+          "warp_prediction_hz": [
+            805.206298828125,
+            1569.671630859375,
+            3141.8151855468755
+          ],
+          "literal_error_semitones": [
+            1.1664537897244942,
+            -0.2532739735745206,
+            -0.3820422550939203
+          ],
+          "warp_error_semitones": [
+            1.1664537897244942,
+            -0.2532739735745206,
+            -0.3820422550939203
+          ],
+          "literal_gate_passed": false,
+          "warp_gate_passed": false,
+          "raw_tail_peak_last_2048": 0.0,
+          "source_qualified": false,
+          "warp_selected_peaks": [
+            {
+              "hz": 861.328125,
+              "db": -121.8465805053711,
+              "prominence_db": 6.248970031738281
+            },
+            {
+              "hz": 1546.875,
+              "db": -131.13177490234375,
+              "prominence_db": 12.998031616210938
+            },
+            {
+              "hz": 3073.2421875,
+              "db": -159.7362518310547,
+              "prominence_db": 7.4730987548828125
+            }
+          ],
+          "independent_warp_error_semitones": [
+            1.1664537897244942,
+            -0.2532739735745206,
+            -0.3820422550939203
+          ],
+          "independent_warp_gate_passed": false
+        }
+      ]
+    },
+    {
+      "arithmetic": "contract-off",
+      "profile": "u5-burg-raw-activity",
+      "ratio": 2.0,
+      "output_sha256": "cb665e12890c9d05ee79195e7a5feaa0dcae81281663262f06b7de9c7b34b08c",
+      "raw_peak": [
+        1.0947941541671753,
+        4.123795509338379
+      ],
+      "neutral_float_exact": null,
+      "stats": {
+        "left": {
+          "samples": 144000,
+          "accepted_models": 1500,
+          "rejected_models": 743,
+          "quiet_models": 743,
+          "replay_failures": 0,
+          "audio_failures": 0,
+          "raw_fallback_samples": 511,
+          "neutral_samples": 0,
+          "processed_model_samples": 143489,
+          "generation": 1500,
+          "model_age_samples": 47552,
+          "last_replay_samples": 1024,
+          "model_valid": true,
+          "lambda": -0.3333333333333333,
+          "held_ratio": 2,
+          "analysis_energy": 6.84366380307e-313,
+          "prediction_error": 3.764018156701846e-09,
+          "observed_residual_mse": 0,
+          "input_peak": 0.1761942356824875,
+          "output_peak": 1.0947941640407428,
+          "candidate_peak": 6.737787666792728,
+          "burg": {
+            "fits": 1500,
+            "fit_failures": 0,
+            "clipped_stages": 0,
+            "last_clipped_stages": 0,
+            "maximum_absolute_raw_reflection": 0.9974332384946217,
+            "last_initial_mean_square": 3.1299440049989037e-06,
+            "last_reflection": [
+              0,
+              -0.9886344898149759,
+              0.8883815432486941,
+              -0.48066435185621254,
+              0.5613043565433575,
+              -0.37248306452547775,
+              0.33574579008836797,
+              -0.2994878031676673,
+              0.23554032915939926,
+              -0.23716636508906722,
+              0.19129025222364326,
+              -0.18726606828303585,
+              0.16467207841906112,
+              -0.15544375533684485,
+              0.13919001949052548,
+              -0.13933777625430885,
+              0.11451765035052101,
+              -0.12901021107461624,
+              0.09714021286876479,
+              -0.11595807577950862,
+              0.08982500869050311,
+              -0.09851472734163023,
+              0.08946101953304562,
+              -0.08082281246648633,
+              0.0893709218241666
+            ]
+          },
+          "raw_window_energy": 0,
+          "raw_quiet_models": 743
+        },
+        "right": {
+          "samples": 144000,
+          "accepted_models": 1500,
+          "rejected_models": 743,
+          "quiet_models": 743,
+          "replay_failures": 0,
+          "audio_failures": 0,
+          "raw_fallback_samples": 511,
+          "neutral_samples": 0,
+          "processed_model_samples": 143489,
+          "generation": 1500,
+          "model_age_samples": 47552,
+          "last_replay_samples": 1024,
+          "model_valid": true,
+          "lambda": -0.3333333333333333,
+          "held_ratio": 2,
+          "analysis_energy": 6.5213883185e-313,
+          "prediction_error": 1.541508116479028e-10,
+          "observed_residual_mse": 0,
+          "input_peak": 0.026888659223914146,
+          "output_peak": 4.123795417114616,
+          "candidate_peak": 21.00600606055591,
+          "burg": {
+            "fits": 1500,
+            "fit_failures": 0,
+            "clipped_stages": 0,
+            "last_clipped_stages": 0,
+            "maximum_absolute_raw_reflection": 0.9989637218720004,
+            "last_initial_mean_square": 6.084693327793342e-07,
+            "last_reflection": [
+              0,
+              -0.9989637218720004,
+              0.7092329948719036,
+              -0.557113127418853,
+              0.5139609307736672,
+              -0.3497309584913004,
+              0.3642002760938196,
+              -0.24505426054951848,
+              0.2816006078335056,
+              -0.18611559111910844,
+              0.22984827145308798,
+              -0.14893400076777935,
+              0.19431401892728495,
+              -0.12355487806831165,
+              0.1682950138365328,
+              -0.10525898553925069,
+              0.14832794481400383,
+              -0.09151001939500118,
+              0.13247732688748898,
+              -0.08083189611485388,
+              0.11954907517410013,
+              -0.07233752154402097,
+              0.10876223684046107,
+              -0.06544368232172568,
+              0.09961005958403917
+            ]
+          },
+          "raw_window_energy": 0,
+          "raw_quiet_models": 743
+        }
+      },
+      "channels": [
+        {
+          "name": "noise",
+          "measured_peaks": [
+            {
+              "hz": 1584.9609375,
+              "db": -51.079689025878906,
+              "prominence_db": 22.33625030517578
+            },
+            {
+              "hz": 3058.59375,
+              "db": -58.670833587646484,
+              "prominence_db": 3.7295074462890625
+            },
+            {
+              "hz": 6046.875,
+              "db": -81.99288940429688,
+              "prominence_db": 2.2459030151367188
+            }
+          ],
+          "literal_target_hz": [
+            1610.41259765625,
+            3139.34326171875,
+            6283.630371093751
+          ],
+          "warp_prediction_hz": [
+            1605.9645904444433,
+            3106.8916872348627,
+            6038.372905514068
+          ],
+          "literal_error_semitones": [
+            -0.2757969423900967,
+            -0.4511314470373474,
+            -0.6649027409420819
+          ],
+          "warp_error_semitones": [
+            -0.2279135879557091,
+            -0.2712413960191014,
+            0.02435881829781131
+          ],
+          "literal_gate_passed": true,
+          "warp_gate_passed": true,
+          "raw_tail_peak_last_2048": 0.0,
+          "source_qualified": true,
+          "warp_selected_peaks": [
+            {
+              "hz": 1584.9609375,
+              "db": -51.079689025878906,
+              "prominence_db": 22.33625030517578
+            },
+            {
+              "hz": 3058.59375,
+              "db": -58.670833587646484,
+              "prominence_db": 3.7295074462890625
+            },
+            {
+              "hz": 6046.875,
+              "db": -81.99288940429688,
+              "prominence_db": 2.2459030151367188
+            }
+          ],
+          "independent_warp_error_semitones": [
+            -0.2279135879557091,
+            -0.2712413960191014,
+            0.02435881829781131
+          ],
+          "independent_warp_gate_passed": true
+        },
+        {
+          "name": "voice110Hz",
+          "measured_peaks": [
+            {
+              "hz": 1330.078125,
+              "db": -97.733642578125,
+              "prominence_db": 6.565223693847656
+            },
+            {
+              "hz": 3058.59375,
+              "db": -105.32627868652344,
+              "prominence_db": 3.2712478637695312
+            },
+            {
+              "hz": 6169.921875,
+              "db": -121.75679779052734,
+              "prominence_db": 13.535484313964844
+            }
+          ],
+          "literal_target_hz": [
+            1610.41259765625,
+            3139.34326171875,
+            6283.630371093751
+          ],
+          "warp_prediction_hz": [
+            1605.9645904444433,
+            3106.8916872348627,
+            6038.372905514068
+          ],
+          "literal_error_semitones": [
+            -3.3110325008208994,
+            -0.4511314470373474,
+            -0.31615315371253017
+          ],
+          "warp_error_semitones": [
+            -3.263149146386513,
+            -0.2712413960191014,
+            0.37310840552736674
+          ],
+          "literal_gate_passed": false,
+          "warp_gate_passed": false,
+          "raw_tail_peak_last_2048": 0.0,
+          "source_qualified": false,
+          "warp_selected_peaks": [
+            {
+              "hz": 1330.078125,
+              "db": -97.733642578125,
+              "prominence_db": 6.565223693847656
+            },
+            {
+              "hz": 3058.59375,
+              "db": -105.32627868652344,
+              "prominence_db": 3.2712478637695312
+            },
+            {
+              "hz": 6169.921875,
+              "db": -121.75679779052734,
+              "prominence_db": 13.535484313964844
+            }
+          ],
+          "independent_warp_error_semitones": [
+            -3.263149146386513,
+            -0.2712413960191014,
+            0.37310840552736674
+          ],
+          "independent_warp_gate_passed": false
+        }
+      ]
+    }
+  ],
+  "functional_passed": false,
+  "candidate_qualification": {
+    "profile": "u5-burg-raw-activity",
+    "runtime_functional_passed": true,
+    "qualified_noise_literal_gate_passed": true,
+    "qualified_noise_warp_gate_passed": true,
+    "qualified_noise_passed": true,
+    "voiced_transform_qualification": "inconclusive: original voiced source failed qualification",
+    "aggregate_functional_meaning": "unchanged; all profiles including failed historical controls"
+  },
+  "profile_quality": [
+    {
+      "profile": "u1",
+      "all_sources_qualified": false,
+      "qualified_noise_literal_gate_passed": false,
+      "qualified_noise_warp_gate_passed": false,
+      "all_channel_literal_gate_passed": false,
+      "voiced_transform_qualification": "inconclusive: original voiced source failed qualification"
+    },
+    {
+      "profile": "u2-w512",
+      "all_sources_qualified": false,
+      "qualified_noise_literal_gate_passed": false,
+      "qualified_noise_warp_gate_passed": false,
+      "all_channel_literal_gate_passed": false,
+      "voiced_transform_qualification": "inconclusive: original voiced source failed qualification"
+    },
+    {
+      "profile": "u3-w512-d0-r9995",
+      "all_sources_qualified": false,
+      "qualified_noise_literal_gate_passed": false,
+      "qualified_noise_warp_gate_passed": false,
+      "all_channel_literal_gate_passed": false,
+      "voiced_transform_qualification": "inconclusive: original voiced source failed qualification"
+    },
+    {
+      "profile": "u4-burg-w512-d0-r9995",
+      "all_sources_qualified": false,
+      "qualified_noise_literal_gate_passed": true,
+      "qualified_noise_warp_gate_passed": true,
+      "all_channel_literal_gate_passed": false,
+      "voiced_transform_qualification": "inconclusive: original voiced source failed qualification"
+    },
+    {
+      "profile": "u5-burg-raw-activity",
+      "all_sources_qualified": false,
+      "qualified_noise_literal_gate_passed": true,
+      "qualified_noise_warp_gate_passed": true,
+      "all_channel_literal_gate_passed": false,
+      "voiced_transform_qualification": "inconclusive: original voiced source failed qualification"
+    }
+  ],
+  "independent_trace": {
+    "first_event_declaration_sha256": "ca533cf27daaaed76289092e2f802a75f10bf81c49526cc0e47a5fad7e3d8571",
+    "builds": [
+      {
+        "command": [
+          "c++",
+          "-std=c++17",
+          "-O2",
+          "-fvisibility=hidden",
+          "-fvisibility-inlines-hidden",
+          "-ffunction-sections",
+          "-fdata-sections",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-DVOXSHIFT_INNOVATION_BURG_ANALYSIS=1",
+          "-DVOXSHIFT_INNOVATION_RAW_ACTIVITY_GATE=1",
+          "-isystem",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+          "-I/private/tmp/voxshift-rolling-renderer-100/plugins/VoxShift/src",
+          "-I/private/tmp/voxshift-rolling100-burg-pin-env/lib/python3.13/site-packages/dsp_lab/include",
+          "/private/tmp/voxshift-rolling100-045/u5_first_event_probe.cpp",
+          "-o",
+          "/private/tmp/voxshift-rolling100-045/first-events-production-default"
+        ],
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "binary_sha256": "11c40ac20749a9cf83c2b641e0b5482b349a939ee38bc9e65cd87ecb068d8678"
+      },
+      {
+        "command": [
+          "c++",
+          "-std=c++17",
+          "-O2",
+          "-fvisibility=hidden",
+          "-fvisibility-inlines-hidden",
+          "-ffunction-sections",
+          "-fdata-sections",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-ffp-contract=off",
+          "-DVOXSHIFT_INNOVATION_BURG_ANALYSIS=1",
+          "-DVOXSHIFT_INNOVATION_RAW_ACTIVITY_GATE=1",
+          "-isystem",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+          "-I/private/tmp/voxshift-rolling-renderer-100/plugins/VoxShift/src",
+          "-I/private/tmp/voxshift-rolling100-burg-pin-env/lib/python3.13/site-packages/dsp_lab/include",
+          "/private/tmp/voxshift-rolling100-045/u5_first_event_probe.cpp",
+          "-o",
+          "/private/tmp/voxshift-rolling100-045/first-events-contract-off"
+        ],
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "binary_sha256": "6345f9ea268a5cad53f2924d4f461463700547e37cede786de5bd50373cbe828"
+      }
+    ],
+    "cases": [
+      {
+        "arithmetic": "production-default",
+        "ratio": 0.5,
+        "trace_output_sha256": "c9d61c39eb523878b84e129ce5b65e8c3ef5bf2d065ad2bfb08be00d54d7c262",
+        "plain_output_sha256": "c9d61c39eb523878b84e129ce5b65e8c3ef5bf2d065ad2bfb08be00d54d7c262",
+        "original_study_output_sha256": "c9d61c39eb523878b84e129ce5b65e8c3ef5bf2d065ad2bfb08be00d54d7c262",
+        "trace_plain_and_original_output_exact": true,
+        "trace_plain_stats_exact": true,
+        "active_96000_frames_exact_u4": true,
+        "first_u5_u4_difference_one_based": 96512,
+        "events": [
+          {
+            "channel": 0,
+            "sample_one_based": 96512,
+            "replay_failure": false,
+            "audio_failure": false,
+            "output_over_one": false,
+            "raw_quiet_rejection": true,
+            "emitted_float": -6.093627269443402e-10,
+            "raw_window_mse": 0,
+            "analysis_energy": 1.5882415855457416e-07,
+            "pre_model_capture_sample": 96448,
+            "post_model_capture_sample": 96448
+          },
+          {
+            "channel": 1,
+            "sample_one_based": 96512,
+            "replay_failure": false,
+            "audio_failure": false,
+            "output_over_one": false,
+            "raw_quiet_rejection": true,
+            "emitted_float": -1.3711119208892342e-05,
+            "raw_window_mse": 0,
+            "analysis_energy": 1.6481302983560494e-07,
+            "pre_model_capture_sample": 96448,
+            "post_model_capture_sample": 96448
+          }
+        ]
+      },
+      {
+        "arithmetic": "production-default",
+        "ratio": 1.0,
+        "trace_output_sha256": "1b8969e5292d418afe9e81fddd2d5080f1633365f22d5387d0acad529399b3ab",
+        "plain_output_sha256": "1b8969e5292d418afe9e81fddd2d5080f1633365f22d5387d0acad529399b3ab",
+        "original_study_output_sha256": "1b8969e5292d418afe9e81fddd2d5080f1633365f22d5387d0acad529399b3ab",
+        "trace_plain_and_original_output_exact": true,
+        "trace_plain_stats_exact": true,
+        "active_96000_frames_exact_u4": true,
+        "first_u5_u4_difference_one_based": null,
+        "events": [
+          {
+            "channel": 0,
+            "sample_one_based": 96512,
+            "replay_failure": false,
+            "audio_failure": false,
+            "output_over_one": false,
+            "raw_quiet_rejection": true,
+            "emitted_float": 0,
+            "raw_window_mse": 0,
+            "analysis_energy": 1.5882415855457416e-07,
+            "pre_model_capture_sample": 96448,
+            "post_model_capture_sample": 96448
+          },
+          {
+            "channel": 1,
+            "sample_one_based": 96512,
+            "replay_failure": false,
+            "audio_failure": false,
+            "output_over_one": false,
+            "raw_quiet_rejection": true,
+            "emitted_float": 0,
+            "raw_window_mse": 0,
+            "analysis_energy": 1.6481302983560494e-07,
+            "pre_model_capture_sample": 96448,
+            "post_model_capture_sample": 96448
+          }
+        ]
+      },
+      {
+        "arithmetic": "production-default",
+        "ratio": 2.0,
+        "trace_output_sha256": "abffd988314e26d34ab95b4697b406b28835d45e89e72006994eb97a1acc9236",
+        "plain_output_sha256": "abffd988314e26d34ab95b4697b406b28835d45e89e72006994eb97a1acc9236",
+        "original_study_output_sha256": "abffd988314e26d34ab95b4697b406b28835d45e89e72006994eb97a1acc9236",
+        "trace_plain_and_original_output_exact": true,
+        "trace_plain_stats_exact": true,
+        "active_96000_frames_exact_u4": true,
+        "first_u5_u4_difference_one_based": 96512,
+        "events": [
+          {
+            "channel": 0,
+            "sample_one_based": 96004,
+            "replay_failure": false,
+            "audio_failure": false,
+            "output_over_one": true,
+            "raw_quiet_rejection": false,
+            "emitted_float": -1.0294848680496216,
+            "raw_window_mse": 0.001225947459449901,
+            "analysis_energy": 0.0002792452987692557,
+            "pre_model_capture_sample": 96000,
+            "post_model_capture_sample": 96000
+          },
+          {
+            "channel": 1,
+            "sample_one_based": 96004,
+            "replay_failure": false,
+            "audio_failure": false,
+            "output_over_one": true,
+            "raw_quiet_rejection": false,
+            "emitted_float": -1.0201531648635864,
+            "raw_window_mse": 4.4295790673309115e-05,
+            "analysis_energy": 8.707309670904291e-06,
+            "pre_model_capture_sample": 96000,
+            "post_model_capture_sample": 96000
+          },
+          {
+            "channel": 0,
+            "sample_one_based": 96512,
+            "replay_failure": false,
+            "audio_failure": false,
+            "output_over_one": false,
+            "raw_quiet_rejection": true,
+            "emitted_float": -1.4499906483833591e-11,
+            "raw_window_mse": 0,
+            "analysis_energy": 1.5882415855457416e-07,
+            "pre_model_capture_sample": 96448,
+            "post_model_capture_sample": 96448
+          },
+          {
+            "channel": 1,
+            "sample_one_based": 96512,
+            "replay_failure": false,
+            "audio_failure": false,
+            "output_over_one": false,
+            "raw_quiet_rejection": true,
+            "emitted_float": -1.8551051320092604e-11,
+            "raw_window_mse": 0,
+            "analysis_energy": 1.6481302983560494e-07,
+            "pre_model_capture_sample": 96448,
+            "post_model_capture_sample": 96448
+          }
+        ]
+      },
+      {
+        "arithmetic": "contract-off",
+        "ratio": 0.5,
+        "trace_output_sha256": "0d5c29bd59e00c6a6c623a632d2ea21aaecc974fe33af0bebcf7e414df054b13",
+        "plain_output_sha256": "0d5c29bd59e00c6a6c623a632d2ea21aaecc974fe33af0bebcf7e414df054b13",
+        "original_study_output_sha256": "0d5c29bd59e00c6a6c623a632d2ea21aaecc974fe33af0bebcf7e414df054b13",
+        "trace_plain_and_original_output_exact": true,
+        "trace_plain_stats_exact": true,
+        "active_96000_frames_exact_u4": true,
+        "first_u5_u4_difference_one_based": 96512,
+        "events": [
+          {
+            "channel": 0,
+            "sample_one_based": 96512,
+            "replay_failure": false,
+            "audio_failure": false,
+            "output_over_one": false,
+            "raw_quiet_rejection": true,
+            "emitted_float": -6.093627269443402e-10,
+            "raw_window_mse": 0,
+            "analysis_energy": 1.5882415855456243e-07,
+            "pre_model_capture_sample": 96448,
+            "post_model_capture_sample": 96448
+          },
+          {
+            "channel": 1,
+            "sample_one_based": 96512,
+            "replay_failure": false,
+            "audio_failure": false,
+            "output_over_one": false,
+            "raw_quiet_rejection": true,
+            "emitted_float": -1.3711119208892342e-05,
+            "raw_window_mse": 0,
+            "analysis_energy": 1.6481302983560058e-07,
+            "pre_model_capture_sample": 96448,
+            "post_model_capture_sample": 96448
+          }
+        ]
+      },
+      {
+        "arithmetic": "contract-off",
+        "ratio": 1.0,
+        "trace_output_sha256": "1b8969e5292d418afe9e81fddd2d5080f1633365f22d5387d0acad529399b3ab",
+        "plain_output_sha256": "1b8969e5292d418afe9e81fddd2d5080f1633365f22d5387d0acad529399b3ab",
+        "original_study_output_sha256": "1b8969e5292d418afe9e81fddd2d5080f1633365f22d5387d0acad529399b3ab",
+        "trace_plain_and_original_output_exact": true,
+        "trace_plain_stats_exact": true,
+        "active_96000_frames_exact_u4": true,
+        "first_u5_u4_difference_one_based": null,
+        "events": [
+          {
+            "channel": 0,
+            "sample_one_based": 96512,
+            "replay_failure": false,
+            "audio_failure": false,
+            "output_over_one": false,
+            "raw_quiet_rejection": true,
+            "emitted_float": 0,
+            "raw_window_mse": 0,
+            "analysis_energy": 1.5882415855456243e-07,
+            "pre_model_capture_sample": 96448,
+            "post_model_capture_sample": 96448
+          },
+          {
+            "channel": 1,
+            "sample_one_based": 96512,
+            "replay_failure": false,
+            "audio_failure": false,
+            "output_over_one": false,
+            "raw_quiet_rejection": true,
+            "emitted_float": 0,
+            "raw_window_mse": 0,
+            "analysis_energy": 1.6481302983560058e-07,
+            "pre_model_capture_sample": 96448,
+            "post_model_capture_sample": 96448
+          }
+        ]
+      },
+      {
+        "arithmetic": "contract-off",
+        "ratio": 2.0,
+        "trace_output_sha256": "cb665e12890c9d05ee79195e7a5feaa0dcae81281663262f06b7de9c7b34b08c",
+        "plain_output_sha256": "cb665e12890c9d05ee79195e7a5feaa0dcae81281663262f06b7de9c7b34b08c",
+        "original_study_output_sha256": "cb665e12890c9d05ee79195e7a5feaa0dcae81281663262f06b7de9c7b34b08c",
+        "trace_plain_and_original_output_exact": true,
+        "trace_plain_stats_exact": true,
+        "active_96000_frames_exact_u4": true,
+        "first_u5_u4_difference_one_based": 96512,
+        "events": [
+          {
+            "channel": 0,
+            "sample_one_based": 96004,
+            "replay_failure": false,
+            "audio_failure": false,
+            "output_over_one": true,
+            "raw_quiet_rejection": false,
+            "emitted_float": -1.0294848680496216,
+            "raw_window_mse": 0.001225947459449901,
+            "analysis_energy": 0.0002792452987692616,
+            "pre_model_capture_sample": 96000,
+            "post_model_capture_sample": 96000
+          },
+          {
+            "channel": 1,
+            "sample_one_based": 96004,
+            "replay_failure": false,
+            "audio_failure": false,
+            "output_over_one": true,
+            "raw_quiet_rejection": false,
+            "emitted_float": -1.0201531648635864,
+            "raw_window_mse": 4.4295790673309115e-05,
+            "analysis_energy": 8.707309670904489e-06,
+            "pre_model_capture_sample": 96000,
+            "post_model_capture_sample": 96000
+          },
+          {
+            "channel": 0,
+            "sample_one_based": 96512,
+            "replay_failure": false,
+            "audio_failure": false,
+            "output_over_one": false,
+            "raw_quiet_rejection": true,
+            "emitted_float": -1.4499906483833591e-11,
+            "raw_window_mse": 0,
+            "analysis_energy": 1.5882415855456243e-07,
+            "pre_model_capture_sample": 96448,
+            "post_model_capture_sample": 96448
+          },
+          {
+            "channel": 1,
+            "sample_one_based": 96512,
+            "replay_failure": false,
+            "audio_failure": false,
+            "output_over_one": false,
+            "raw_quiet_rejection": true,
+            "emitted_float": -1.8551051320092604e-11,
+            "raw_window_mse": 0,
+            "analysis_energy": 1.6481302983560058e-07,
+            "pre_model_capture_sample": 96448,
+            "post_model_capture_sample": 96448
+          }
+        ]
+      }
+    ],
+    "focused_eligibility": [
+      {
+        "arithmetic": "production-default",
+        "command": [
+          "c++",
+          "-std=c++17",
+          "-O2",
+          "-fvisibility=hidden",
+          "-fvisibility-inlines-hidden",
+          "-ffunction-sections",
+          "-fdata-sections",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-DVOXSHIFT_INNOVATION_BURG_ANALYSIS=1",
+          "-DVOXSHIFT_INNOVATION_RAW_ACTIVITY_GATE=1",
+          "-isystem",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+          "-I/private/tmp/voxshift-rolling-renderer-100/plugins/VoxShift/src",
+          "-I/private/tmp/voxshift-rolling100-burg-pin-env/lib/python3.13/site-packages/dsp_lab/include",
+          "/private/tmp/voxshift-rolling-renderer-100/tests/innovation_u5_eligibility_probe.cpp",
+          "-o",
+          "/private/tmp/voxshift-rolling100-045/eligibility-production-default"
+        ],
+        "build_returncode": 0,
+        "build_stderr": "",
+        "binary_sha256": "13425fde4889a9bd6c215cdbcec6ba07b8b4da5948e6883fca2bc34542daf19a",
+        "returncode": 0,
+        "results": [
+          {
+            "raw": 0,
+            "passed": true,
+            "raw_window_energy": 0,
+            "raw_quiet_models": 1,
+            "burg_fits": 0
+          },
+          {
+            "raw": 0.0625,
+            "passed": true,
+            "raw_window_energy": 0.00390625,
+            "raw_quiet_models": 1,
+            "burg_fits": 0
+          },
+          {
+            "raw": 0.125,
+            "passed": true,
+            "raw_window_energy": 0.015625,
+            "raw_quiet_models": 0,
+            "burg_fits": 1
+          },
+          {
+            "raw": 0.25,
+            "passed": true,
+            "raw_window_energy": 0.0625,
+            "raw_quiet_models": 0,
+            "burg_fits": 1
+          },
+          {
+            "held_model_preserved_while_filtered_window_active": true
+          },
+          {
+            "reset_clears_eligibility_observations": true,
+            "passed": true
+          }
+        ],
+        "stderr": ""
+      },
+      {
+        "arithmetic": "contract-off",
+        "command": [
+          "c++",
+          "-std=c++17",
+          "-O2",
+          "-fvisibility=hidden",
+          "-fvisibility-inlines-hidden",
+          "-ffunction-sections",
+          "-fdata-sections",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-ffp-contract=off",
+          "-DVOXSHIFT_INNOVATION_BURG_ANALYSIS=1",
+          "-DVOXSHIFT_INNOVATION_RAW_ACTIVITY_GATE=1",
+          "-isystem",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+          "-I/private/tmp/voxshift-rolling-renderer-100/plugins/VoxShift/src",
+          "-I/private/tmp/voxshift-rolling100-burg-pin-env/lib/python3.13/site-packages/dsp_lab/include",
+          "/private/tmp/voxshift-rolling-renderer-100/tests/innovation_u5_eligibility_probe.cpp",
+          "-o",
+          "/private/tmp/voxshift-rolling100-045/eligibility-contract-off"
+        ],
+        "build_returncode": 0,
+        "build_stderr": "",
+        "binary_sha256": "ada080bac9097ff49491011e8df0049404ab8a7f0800c5b553ea8120a96d634d",
+        "returncode": 0,
+        "results": [
+          {
+            "raw": 0,
+            "passed": true,
+            "raw_window_energy": 0,
+            "raw_quiet_models": 1,
+            "burg_fits": 0
+          },
+          {
+            "raw": 0.0625,
+            "passed": true,
+            "raw_window_energy": 0.00390625,
+            "raw_quiet_models": 1,
+            "burg_fits": 0
+          },
+          {
+            "raw": 0.125,
+            "passed": true,
+            "raw_window_energy": 0.015625,
+            "raw_quiet_models": 0,
+            "burg_fits": 1
+          },
+          {
+            "raw": 0.25,
+            "passed": true,
+            "raw_window_energy": 0.0625,
+            "raw_quiet_models": 0,
+            "burg_fits": 1
+          },
+          {
+            "held_model_preserved_while_filtered_window_active": true
+          },
+          {
+            "reset_clears_eligibility_observations": true,
+            "passed": true
+          }
+        ],
+        "stderr": ""
+      }
+    ],
+    "sources": {
+      "/private/tmp/voxshift-rolling100-045/verify_u5.py": "dba3652808850595cb78e79ee91ed4b04dd1447fda5fab1b98b688918e8ba456",
+      "/private/tmp/voxshift-rolling-renderer-100/tests/innovation_u5_eligibility_probe.cpp": "a63425b86ac72f94c67619fb47692fd089eaefb3b5676a27e1985db8a5f7bfae"
+    },
+    "checks": {
+      "all_trace_bytes_exact": true,
+      "all_trace_counters_exact": true,
+      "all_active_source_prefixes_exact_u4": true,
+      "all_threshold_hold_reset_tests_passed": true,
+      "all_historical_bytes_and_counters_preserved": true,
+      "no_candidate_ordinary_failures": true,
+      "f2_cutoff_first_peak_timing_retained": true,
+      "source_freeze_unchanged": true
+    },
+    "passed": true
+  },
+  "legacy_e6_default_macro_check": {
+    "command": [
+      "c++",
+      "-std=c++17",
+      "-O2",
+      "-fvisibility=hidden",
+      "-fvisibility-inlines-hidden",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-isystem",
+      "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+      "-I/private/tmp/voxshift-rolling-renderer-100/plugins/VoxShift/src",
+      "-I/private/tmp/voxshift-realtime-r3-pin-env/lib/python3.13/site-packages/dsp_lab/include",
+      "/private/tmp/voxshift-rolling-renderer-100/tests/innovation_formant_policy_probe.cpp",
+      "-o",
+      "/private/tmp/voxshift-rolling100-045/legacy-e6-default"
+    ],
+    "build_returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "checks": [
+      {
+        "mode": "settings",
+        "returncode": 0,
+        "stdout": "{\"window_samples\":512,\"order\":24,\"hop_samples\":64,\"replay_samples\":1024,\"crossfade_samples\":64}\n",
+        "stderr": ""
+      },
+      {
+        "mode": "analyzer",
+        "returncode": 0,
+        "stdout": "{\"strategy\":\"autocorrelation-yule-walker\",\"VOXSHIFT_INNOVATION_BURG_ANALYSIS\":0}\n",
+        "stderr": ""
+      },
+      {
+        "mode": "eligibility",
+        "returncode": 0,
+        "stdout": "{\"VOXSHIFT_INNOVATION_RAW_ACTIVITY_GATE\":0,\"minimum_raw_window_energy\":9.9999999999999998e-13}\n",
+        "stderr": ""
+      },
+      {
+        "mode": "lifecycle",
+        "returncode": 0,
+        "stdout": "{\"passed\":true,\"allocation_positive_control\":true,\"invalid_setup_preserves_state\":true,\"neutral_float_exact\":true,\"antisymmetry_exact\":true,\"one_sided_zero_exact\":true,\"finite_tails\":true,\"quiet_rejection_holds_model\":true,\"partition_exact\":true,\"detached_snapshots\":true,\"reset_exact\":true,\"audio_fault_pair_recovery\":true,\"nonfinite_reset\":true,\"invalid_ratio_raw\":true,\"no_processing_cpp_allocations\":true,\"cpp_allocations\":0,\"cpp_deallocations\":0}\n",
+        "stderr": ""
+      }
+    ],
+    "binary_sha256": "b1eb3ba3201e1ab38e5cc146cb208ee0f0a6645e96afa04589ecb18e7b808902"
+  },
+  "tests": {
+    "u5_supplemental": {
+      "command": "python tests/test_innovation_u5.py --report /private/tmp/voxshift-rolling100-045/run-complete/summary.json --verification /private/tmp/voxshift-rolling100-045/verification.json -v",
+      "returncode": 0,
+      "tests_run": 5,
+      "log": "/private/tmp/voxshift-rolling100-045/u5-tests-fixed.log",
+      "stdout": "test_candidate_original_runtime_and_noise_gates (__main__.InnovationU5Evidence.test_candidate_original_runtime_and_noise_gates) ... ok\ntest_historical_results_and_failures_are_retained (__main__.InnovationU5Evidence.test_historical_results_and_failures_are_retained) ... ok\ntest_single_change_and_explicit_analyzer_gate_readback (__main__.InnovationU5Evidence.test_single_change_and_explicit_analyzer_gate_readback) ... ok\ntest_threshold_equality_hold_and_reset_contracts (__main__.InnovationU5Evidence.test_threshold_equality_hold_and_reset_contracts) ... ok\ntest_trace_observes_actual_study_output_and_cutoff_is_preserved (__main__.InnovationU5Evidence.test_trace_observes_actual_study_output_and_cutoff_is_preserved) ... ok\n\n----------------------------------------------------------------------\nRan 5 tests in 0.002s\n\nOK\n"
+    },
+    "original_strict_aggregate": {
+      "command": "python tests/test_innovation_formant_policy.py --report /private/tmp/voxshift-rolling100-045/run-complete/summary.json -v",
+      "returncode": 1,
+      "tests_run": 8,
+      "failure_records": 4,
+      "meaning": "Retained historical failed controls and aggregate gate remain failed; not suppressed.",
+      "log": "/private/tmp/voxshift-rolling100-045/original-strict-tests.log",
+      "stdout": "test_actual_component_builds_and_outputs (__main__.InnovationFormantStudy.test_actual_component_builds_and_outputs) ... FAIL\ntest_actual_held_transfer_and_neutral_sample_outputs (__main__.InnovationFormantStudy.test_actual_held_transfer_and_neutral_sample_outputs) ... ok\ntest_literal_and_warp_results_keep_failed_and_unqualified_rows (__main__.InnovationFormantStudy.test_literal_and_warp_results_keep_failed_and_unqualified_rows) ... ok\ntest_opt_in_u3_design_and_unchanged_u2_control (__main__.InnovationFormantStudy.test_opt_in_u3_design_and_unchanged_u2_control) ... ok\ntest_opt_in_u4_analyzer_only_and_historical_controls (__main__.InnovationFormantStudy.test_opt_in_u4_analyzer_only_and_historical_controls) ... ok\ntest_opt_in_u4_strict_candidate_qualification (__main__.InnovationFormantStudy.test_opt_in_u4_strict_candidate_qualification) ... ok\ntest_original_baseline_and_failed_source_are_preserved (__main__.InnovationFormantStudy.test_original_baseline_and_failed_source_are_preserved) ... ok\ntest_sample_adapter_safety_and_failure_recovery (__main__.InnovationFormantStudy.test_sample_adapter_safety_and_failure_recovery) ... \n  test_sample_adapter_safety_and_failure_recovery (__main__.InnovationFormantStudy.test_sample_adapter_safety_and_failure_recovery) (check='sample_adapter_safety', profile='u4-burg-w512-d0-r9995', arithmetic='production-default') ... FAIL\n  test_sample_adapter_safety_and_failure_recovery (__main__.InnovationFormantStudy.test_sample_adapter_safety_and_failure_recovery) (check='sample_adapter_safety', profile='u4-burg-w512-d0-r9995', arithmetic='contract-off') ... FAIL\ntest_sample_adapter_safety_and_failure_recovery (__main__.InnovationFormantStudy.test_sample_adapter_safety_and_failure_recovery) ... FAIL\n\n======================================================================\nFAIL: test_actual_component_builds_and_outputs (__main__.InnovationFormantStudy.test_actual_component_builds_and_outputs)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/private/tmp/voxshift-rolling-renderer-100/tests/test_innovation_formant_policy.py\", line 31, in test_actual_component_builds_and_outputs\n    self.assertTrue(report['functional_passed'])\n    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: False is not true\n\n======================================================================\nFAIL: test_sample_adapter_safety_and_failure_recovery (__main__.InnovationFormantStudy.test_sample_adapter_safety_and_failure_recovery) (check='sample_adapter_safety', profile='u4-burg-w512-d0-r9995', arithmetic='production-default')\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/private/tmp/voxshift-rolling-renderer-100/tests/test_innovation_formant_policy.py\", line 60, in test_sample_adapter_safety_and_failure_recovery\n    self.assertEqual(row['returncode'], 0)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 1 != 0\n\n======================================================================\nFAIL: test_sample_adapter_safety_and_failure_recovery (__main__.InnovationFormantStudy.test_sample_adapter_safety_and_failure_recovery) (check='sample_adapter_safety', profile='u4-burg-w512-d0-r9995', arithmetic='contract-off')\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/private/tmp/voxshift-rolling-renderer-100/tests/test_innovation_formant_policy.py\", line 60, in test_sample_adapter_safety_and_failure_recovery\n    self.assertEqual(row['returncode'], 0)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 1 != 0\n\n======================================================================\nFAIL: test_sample_adapter_safety_and_failure_recovery (__main__.InnovationFormantStudy.test_sample_adapter_safety_and_failure_recovery)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/private/tmp/voxshift-rolling-renderer-100/tests/test_innovation_formant_policy.py\", line 64, in test_sample_adapter_safety_and_failure_recovery\n    self.assertEqual(channel['audio_failures'], 0)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 1 != 0\n\n----------------------------------------------------------------------\nRan 8 tests in 0.003s\n\nFAILED (failures=4)\n"
+    },
+    "initial_supplemental_error": {
+      "log": "/private/tmp/voxshift-rolling100-045/u5-tests.log",
+      "reason": "Direct access to omitted optional toolchain editable_install key caused KeyError; fixed to adapter existing get default convention. No candidate code changed."
+    }
+  },
+  "first_tool_timeout": {
+    "command_timeout_seconds": 1,
+    "directory": "/private/tmp/voxshift-rolling100-045/run",
+    "contents": "empty; no report/build/capture produced",
+    "fresh_successful_directory": "/private/tmp/voxshift-rolling100-045/run-complete"
+  },
+  "promotion": "None. Finish this single raw-support eligibility standalone comparison regardless of outcome; preserve all U1-U4 results/gates. No engine/default/pin edits, private vocals, CPU timing, install or deployment.",
+  "audio_retained": false,
+  "limitations": [
+    "No complete-engine integration, actual native/VST3/device, natural voice, CPU or listening acceptance.",
+    "No transformed-response latency/acquisition claim; zero output queue is not instantaneous model acquisition.",
+    "F2 peaks1.094794/4.123796 at abrupt cutoff remain; >1 is descriptive and original64 bound unchanged.",
+    "511 nonneutral initial fallback samples remain untransformed.",
+    "Original synthetic voiced source failed qualification; no voiced formant-quality conclusion."
+  ]
+}

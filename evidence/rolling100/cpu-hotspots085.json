@@ -1,0 +1,154 @@
+{
+  "schema": "voxshift-rolling100-cpu-hotspots085-v1",
+  "objective": "Detached duplicated-mono and shared delay-index efficiency candidates, preserving exact unfitted signal and diagnostic behavior within declared synthetic cohort. No CPU timing or production acceptance.",
+  "status": "private_candidates_exact_in_declared_macos_standalone_cohort",
+  "dsp_lab_pin": "c9708385e89e8054c9dfe0c6010d3214826f5036",
+  "baseline_core_sha256": "0f98563c5576017191911d2df8e0501689dd05a86ff75c09b201d55f95d62207",
+  "baseline_guided_sha256": "f8930510c1b776ef73cfa6e2c1f47b15b9dee766832357b4d8a9a81fb9ff8dd5",
+  "source_freeze_sha256": "a41e6cc75c2ecdee62b3976cb203759f709cc5cbac7887ba3a7e661711ef2c24",
+  "cohort_freeze_sha256": "da826d3918f29293585c32b8ef8fbbab2e07b0b91c87f58c277fedcc3901ea8c",
+  "cohort_summary_sha256": "ba0af8bd94ff61f666b68f00ca1271830a761f8c38538a8a2cb02477160e536e",
+  "patches": {
+    "duplicated-mono-specialization.patch": {
+      "path": "/private/tmp/voxshift-rolling100-085/duplicated-mono-specialization.patch",
+      "sha256": "a0046f60f1afcfbb0e0f0589f95df31df63c10dc0f69716f83faa0978d1a2eb0",
+      "unified_diff": "--- a/plugins/VoxShift/src/LowLatencyVoiceEngine.h\n+++ b/plugins/VoxShift/src/LowLatencyVoiceEngine.h\n@@ -128,7 +128,10 @@\n // currently unshifted: unvoiced Formant still needs an independently qualified\n // causal policy before this renderer can be promoted. Innovation-only response\n // cannot demonstrate successfully transformed low-latency wet audio.\n-class RealtimeEngine {\n+template<unsigned RenderChannels=2>\n+class BasicRealtimeEngine {\n+    static_assert(RenderChannels==1||RenderChannels==2,\"One duplicated-mono or two independent channels required\");\n+    static constexpr int Channels=int(RenderChannels);\n #if defined(VOXSHIFT_REALTIME_TEST_ACCESS) && VOXSHIFT_REALTIME_TEST_ACCESS\n     // Test-only state access: no fault hook, branch or storage in normal builds.\n     friend struct RealtimeEngineTestAccess;\n@@ -156,7 +159,7 @@\n         ExtendedCycleEnvelopePolicy envelope;\n     };\n     struct Generation {\n-        std::array<ModelChannel,2> channel;\n+        std::array<ModelChannel,RenderChannels> channel;\n         double start=0,period=0,phaseOffset=0,sourceHz=0,pitchRatio=1,formantRatio=1;\n         double targetPhaseOffset=0;\n         CyclePhasePolicy::StereoC1 sourceC1{},targetC1{};\n@@ -168,11 +171,11 @@\n         dsp_lab::runtime::DelayLine<double> raw{0.};\n         double correlation=0,reference=0,modelGain=1,dcX=0,dcY=0;\n     };\n-    std::array<Channel,2> channels_;\n+    std::array<Channel,RenderChannels> channels_;\n     std::array<Generation,2> generations_;\n     Spectrum scratch_{};\n     WideSpectrum wideScratch_{};\n-    std::array<std::array<double,MaximumSize>,2> targetScratch_{};\n+    std::array<std::array<double,MaximumSize>,RenderChannels> targetScratch_{};\n     CycleTransformPolicy adaptiveTransform_;\n     dsp_lab::runtime::Radix2FFT<Size,double> fft_;\n     Sinc reader_;\n@@ -355,7 +358,7 @@\n         const int n=generation.tableSize;\n         const bool adaptive=settings_.cycleTransformMode==CycleTransformMode::adaptiveSourceOversampled;\n         Complex* transformed=adaptive?wideScratch_.data():scratch_.data();\n-        for(int channel=0;channel<2;++channel){\n+        for(int channel=0;channel<Channels;++channel){\n             auto& model=generation.channel[std::size_t(channel)];\n             if(adaptive)wideScratch_.fill(Complex{});else scratch_.fill(Complex{});\n             transformed[0]=model.spectrum[0];\n@@ -389,8 +392,12 @@\n                 targetScratch_[std::size_t(channel)][std::size_t(i)]=value;\n             }\n         }\n-        for(int channel=0;channel<2;++channel)\n+        for(int channel=0;channel<Channels;++channel)\n             for(int i=0;i<n;++i)generation.channel[std::size_t(channel)].target[std::size_t(i)]=targetScratch_[std::size_t(channel)][std::size_t(i)];\n+        if constexpr(RenderChannels==1){\n+            nextC1.coefficient[1]=nextC1.coefficient[0];\n+            nextC1.peakMagnitude[1]=nextC1.peakMagnitude[0];\n+        }\n         observation_.targetTableUpdates+=2;\n         generation.targetC1=nextC1;\n         generation.pitchRatio=P;generation.formantRatio=F;generation.targetSample=clock_;return true;\n@@ -423,7 +430,7 @@\n         generation.tableSize=n;\n         generation.maximumHarmonic=std::min(n/2-1,int(std::floor(rate_*.5/hz_)));\n         while(generation.maximumHarmonic>0&&generation.maximumHarmonic*hz_>=rate_*.5)--generation.maximumHarmonic;\n-        for(int channel=0;channel<2;++channel){\n+        for(int channel=0;channel<Channels;++channel){\n             auto& model=generation.channel[std::size_t(channel)];\n             for(int i=0;i<n;++i){\n                 const double value=historySample(channel,generation.start+period*i/n);\n@@ -466,6 +473,10 @@\n                     return false;\n                 }\n             }\n+        }\n+        if constexpr(RenderChannels==1){\n+            generation.sourceC1.coefficient[1]=generation.sourceC1.coefficient[0];\n+            generation.sourceC1.peakMagnitude[1]=generation.sourceC1.peakMagnitude[0];\n         }\n         if(!tuneTarget(generation,P,F)){\n             ++observation_.modelFailures;\n@@ -794,7 +805,7 @@\n                 breakSourcePhaseHistory();\n             }\n         }\n-        if(!analysisOnly)for(int channel=0;channel<2;++channel)channels_[std::size_t(channel)].raw.write(input[channel]);\n+        if(!analysisOnly)for(int channel=0;channel<Channels;++channel)channels_[std::size_t(channel)].raw.write(input[channel]);\n         inputPhase_+=hz_/rate_;outputPhase_+=std::min(.45,P*hz_/rate_);\n         bool crossing=inputPhase_>=1.;inputPhase_=wrapPhase(inputPhase_);outputPhase_=wrapPhase(outputPhase_);\n         if(useExternal){inputPhase_=external->inputPhase;outputPhase_=external->outputPhase;crossing=external->crossing;}\n@@ -832,7 +843,7 @@\n         if(modelled)++observation_.voicedSamples;else ++observation_.unmodelledSamples;\n         const auto& current=generations_[std::size_t(current_)];const auto& previous=generations_[std::size_t(previous_)];\n         const double weight=blendWeight();\n-        for(int channel=0;channel<2;++channel){\n+        for(int channel=0;channel<Channels;++channel){\n             auto& state=channels_[std::size_t(channel)];\n             const double newSource=tableSample(current,channel,inputPhase_,false),oldSource=tableSample(previous,channel,inputPhase_,false);\n             const double inModel=oldSource+(newSource-oldSource)*weight;\n@@ -846,7 +857,7 @@\n             const double predicted=voicedWeight_*state.modelGain*inModel;\n             double periodic=voicedWeight_*state.modelGain*outModel,innovation=input[channel]-predicted;\n             if(!std::isfinite(periodic+innovation)||std::abs(periodic+innovation)>64.){\n-                ++observation_.filterFailures;periodic=0.;innovation=input[channel];\n+                observation_.filterFailures+=RenderChannels==1?2:1;periodic=0.;innovation=input[channel];\n             }\n             if(identityPitch&&identityFormant){periodic=0.;innovation=input[channel];}\n             // Preserve the R3 transport's Float narrowing, but physically omit\n@@ -859,6 +870,13 @@\n                 observation_.periodicExcitationL=periodic;observation_.innovationExcitationL=innovation;observation_.modelGainL=state.modelGain;}\n             else{stems_.periodicR=float(periodicOut);stems_.innovationR=float(innovationOut);stems_.wetR=float(wet);stems_.dryR=float(dry);stems_.outputR=float(output);\n                 observation_.periodicExcitationR=periodic;observation_.innovationExcitationR=innovation;observation_.modelGainR=state.modelGain;}\n+        }\n+        if constexpr(RenderChannels==1){\n+            stems_.periodicR=stems_.periodicL;stems_.innovationR=stems_.innovationL;\n+            stems_.wetR=stems_.wetL;stems_.dryR=stems_.dryL;stems_.outputR=stems_.outputL;\n+            observation_.periodicExcitationR=observation_.periodicExcitationL;\n+            observation_.innovationExcitationR=observation_.innovationExcitationL;\n+            observation_.modelGainR=observation_.modelGainL;\n         }\n         if(blendPosition_<blendLength_)++blendPosition_;\n         observation_.sourceHz=hz_;observation_.confidence=confidence_;observation_.pitchRatio=P;observation_.formantRatio=F;\n@@ -885,4 +903,9 @@\n         outLeft=stems_.outputL;outRight=stems_.outputR;++clock_;\n     }\n };\n+using RealtimeEngine=BasicRealtimeEngine<2>;\n+// Callers must supply the same mono sample to both tick inputs throughout a\n+// prepared lifetime. The guided composition enforces that contract. One model\n+// and output realization is sufficient; stereo diagnostics remain duplicated.\n+using DuplicatedMonoRealtimeEngine=BasicRealtimeEngine<1>;\n }\n--- a/plugins/VoxShift/src/GuidedStereoRealtimeEngine.h\n+++ b/plugins/VoxShift/src/GuidedStereoRealtimeEngine.h\n@@ -9,7 +9,7 @@\n // prepare/reset/settings must remain synchronized. No audio is queued here.\n class GuidedStereoRealtimeEngine {\n     RealtimeEngine common_;\n-    std::array<RealtimeEngine,2> lanes_;\n+    std::array<DuplicatedMonoRealtimeEngine,2> lanes_;\n public:\n     void prepare(float rate,const RealtimeSettings& settings={}) {\n         common_.prepare(rate,settings);for(auto& lane:lanes_)lane.prepare(rate,settings);\n@@ -24,7 +24,7 @@\n     }\n     int latencySamples()const noexcept{return 0;}\n     RealtimeSettings settings()const noexcept{return common_.settings();}\n-    const RealtimeEngine& lane(std::size_t channel)const noexcept{return lanes_[channel];}\n+    const DuplicatedMonoRealtimeEngine& lane(std::size_t channel)const noexcept{return lanes_[channel];}\n     const RealtimeEngine& common()const noexcept{return common_;}\n     RealtimeStems stems()const noexcept{\n         const auto a=lanes_[0].stems(),b=lanes_[1].stems();\n"
+    },
+    "delay-wrap-only.patch": {
+      "path": "/private/tmp/voxshift-rolling100-085/delay-wrap-only.patch",
+      "sha256": "75296be01a9bc4a05cad1f1430f7dc85542bd7375a4dc10c6d764733399a0050",
+      "unified_diff": "--- a/src/dsp_lab/include/dsp_lab/runtime_delay.hpp\n+++ b/src/dsp_lab/include/dsp_lab/runtime_delay.hpp\n@@ -35,8 +35,9 @@\n             position += static_cast<T>(samples_.size());\n         if (position >= static_cast<T>(samples_.size()))\n             position = T(0);\n-        const auto first = static_cast<std::size_t>(position),\n-                   second = (first + 1) % samples_.size();\n+        const auto first = static_cast<std::size_t>(position);\n+        const auto next = first + 1;\n+        const auto second = next == samples_.size() ? std::size_t(0) : next;\n         return samples_[first] +\n                (position - static_cast<T>(first)) * (samples_[second] - samples_[first]);\n     }\n"
+    }
+  },
+  "cases_per_variant": 70,
+  "compiler_policies": [
+    "Apple Clang SDK -O2 production",
+    "same with -ffp-contract=off"
+  ],
+  "rates": [
+    8000,
+    44100,
+    48000,
+    96000,
+    192000
+  ],
+  "per_variant_exact_gates": {
+    "mono1": {
+      "complete_outputs_exact": 70,
+      "ten_stems_exact": 70,
+      "all_snapshots_exact": 70
+    },
+    "delay1": {
+      "complete_outputs_exact": 70,
+      "ten_stems_exact": 70,
+      "all_snapshots_exact": 70
+    },
+    "mono-delay1": {
+      "complete_outputs_exact": 70,
+      "ten_stems_exact": 70,
+      "all_snapshots_exact": 70
+    }
+  },
+  "controls_and_material": [
+    "independent220/330 P+12F+12",
+    "antiphase800 P+12F-12",
+    "quarter-cyclephase220 P-12F+12",
+    "left-only1000 P-12F-12",
+    "right-only110Robot P+7F-3",
+    "settledBypass",
+    "65/110 stereo automation across P/F/Drive/Link/Mix/Quantize/Robot/Bypass, reset and silenttail"
+  ],
+  "engine_size_bytes": {
+    "baseline_guided": 9411672,
+    "mono_guided": 7314008,
+    "reduction": 2097664,
+    "reduction_percent": 22.28789953581043
+  },
+  "generic_shared_delay_wrap_exact": {
+    "schema": "voxshift085-private-delay-wrap-generic-v1",
+    "source_sha256": "02fdbd4a6983aeddf02654f47281920574ce700fe4c13cb355809cacbdd982f0",
+    "original_header_sha256": "9b47dd4c97ddd1450793c0f3ee9efd68cc42d7ceb38e9699efec9f474010f12a",
+    "candidate_header_sha256": "5bd484790de6af74a02fd29da63dd1df85013fff09c211cc3520377afc0e819c",
+    "runs": [
+      {
+        "fp": "production",
+        "argv": [
+          "c++",
+          "-std=c++17",
+          "-O2",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-isystem",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+          "/private/tmp/voxshift-rolling100-085/delay-wrap-exact.cpp",
+          "-o",
+          "/private/tmp/voxshift-rolling100-085/delay-wrap-exact-production"
+        ],
+        "binary_sha256": "302aa9b13605407b6ca93c9c45cda50bdc4786fec9d67c1e275b99fdf8508239",
+        "returncode": 0,
+        "stdout": "{\"passed\":true,\"float_passed\":true,\"double_passed\":true,\"bit_exact_reads\":1675344}\n",
+        "stderr": ""
+      },
+      {
+        "fp": "off",
+        "argv": [
+          "c++",
+          "-std=c++17",
+          "-O2",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-isystem",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+          "-ffp-contract=off",
+          "/private/tmp/voxshift-rolling100-085/delay-wrap-exact.cpp",
+          "-o",
+          "/private/tmp/voxshift-rolling100-085/delay-wrap-exact-off"
+        ],
+        "binary_sha256": "8a7b93a86d5e40024305872dfaf668275ce9d9718522e532170fb450dbef5765",
+        "returncode": 0,
+        "stdout": "{\"passed\":true,\"float_passed\":true,\"double_passed\":true,\"bit_exact_reads\":1675344}\n",
+        "stderr": ""
+      }
+    ]
+  },
+  "assembly": {
+    "baseline_sha256": "e8fafc07e79bacfd0238b3cd5a67bdc84ce7f3fbb51282aa571135a2a6b27a73",
+    "candidate_sha256": "5ba6342df54c38a4f34e1795e70c30e1ef7d4d5c90f280cb2d24c2ffff363203",
+    "removed_site": "udiv inside WindowedSincReader<double,64,1024>::readHistory tap loop",
+    "other_udiv_sites_unchanged": [
+      "CrossingPeriodHints::acceptCrossing",
+      "WindowedSincReader::readPeriodic setup"
+    ],
+    "not_a_speed_measurement": true
+  },
+  "preserved": [
+    "sample arithmetic/precision and compiler settings",
+    "all interpolation support and source-bandwidth",
+    "capture/control/pitch/model cadence",
+    "zero fixed output queue",
+    "settings whitelist and profile",
+    "full stereo model diagnostics using duplicated realizations for mono lanes",
+    "phase-safe common reference and two independent lane trackers"
+  ],
+  "not_qualified": [
+    "Actual MPC CPU or callback deadline for these candidates",
+    "Actual native SDK/VST3 wrappers with mono specialization",
+    "legacy default2 render profiles and optional residual-phase profiles after class templating",
+    "GCC/ARM32/ARM64 arithmetic preservation for mono specialization",
+    "universal quality/latency/listening acceptance"
+  ],
+  "single_tracker_steering": "Existing phase-safe stableEnergyChannel RealtimeEngine already supplies one common tracker and stereo rendering. Prefer testing that existing core with the new shared wrap mechanism for common-voice use; preserve independent-note limitation rather than invent another parallel common-only composition.",
+  "local_artifact_root": "/private/tmp/voxshift-rolling100-085",
+  "private_audio_used": false,
+  "device_access": false,
+  "timing_executed": false,
+  "no_gain_delay_phase_polarity_fitting": true,
+  "live_runtime_source_or_pin_or_default_or_install_changed": false,
+  "known_mono_integration_edits_required": [
+    "Observer-v3 node helper must accept BasicRealtimeEngine<1>, not only historical RealtimeEngine alias",
+    "Existing test fault hooks and pointer initializer lists need type-generic handling",
+    "Verify historical two-channel renderer and optional residual-phase profiles after class-template extraction"
+  ]
+}

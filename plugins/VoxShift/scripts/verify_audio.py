@@ -11,6 +11,7 @@ import subprocess
 import wave
 import numpy as np
 from dsp_lab.signals import generate
+from dsp_lab.metrics import harmonic_components
 
 ROOT = Path(__file__).resolve().parents[3]
 PROJECT = Path(__file__).resolve().parents[1]
@@ -19,12 +20,15 @@ OUT.mkdir(parents=True, exist_ok=True)
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--host', type=Path, default=ROOT / '.sdk-tools' / 'host_sim')
 parser.add_argument('--plugin', type=Path, default=PROJECT / 'build' / 'native' / 'voxshift.so')
+parser.add_argument('--renderer', choices=('studio', 'rolling', 'rolling-independent'), default='studio',
+                    help='Studio delay2048; rolling common-source stereo or rolling-independent guided stereo delay0')
 parser.add_argument('--expected-neutral-latency', type=int, default=0,
                     help='Declared neutral delay in samples; current MPC builds use 0, legacy fixed builds use 2048')
 args = parser.parse_args()
 if args.expected_neutral_latency < 0:
     parser.error('--expected-neutral-latency must be nonnegative')
 HOST, PLUGIN = args.host.resolve(), args.plugin.resolve()
+SHIFTED_LATENCY = 2048 if args.renderer == 'studio' else 0
 
 def write(name, data, sr):
     path = OUT / (name + '.wav')
@@ -61,7 +65,7 @@ def dominant(y, sr):
     delta = .5 * (a-c) / (a-2*b+c)
     return (k + delta) * sr / size
 
-checks = []
+checks, observations = [], []
 def check(name, ok, **metrics):
     checks.append(dict(name=name, passed=bool(ok), **metrics))
     print(('PASS ' if ok else 'FAIL ') + name + ' ' + json.dumps(metrics))
@@ -98,8 +102,8 @@ for sr in (44100, 48000, 96000):
         cents = 1200 * np.log2(freq / target)
         check(f'{name} frequency {sr}', abs(cents) < 15, measured_hz=float(freq), target_hz=target, cents=float(cents))
     dry = render(f'dry-{sr}', source, sr, Mix=0, Pitch=12)
-    error = np.max(np.abs(dry[4096:] - original[2048:len(dry)-2048]))
-    check(f'dry path {sr}', error < 1e-4, max_error=float(error))
+    error = np.max(np.abs(dry[4096:] - original[4096-SHIFTED_LATENCY:len(dry)-SHIFTED_LATENCY]))
+    check(f'dry path {sr}', error < 1e-4, max_error=float(error), latency_samples=SHIFTED_LATENCY)
 
 sr = 44100
 t = np.arange(3*sr)/sr
@@ -136,7 +140,49 @@ check('block size independent audio',error < 1e-4,max_error=error)
 stereo=write('stereo-input',np.column_stack([.15*np.sin(2*np.pi*220*t),.15*np.sin(2*np.pi*330*t)]),sr)
 ys=render('stereo-shift',stereo,sr,Pitch=12,Link='On')
 left,right=dominant(ys,sr),dominant(ys[:,::-1],sr)
-check('stereo pitch independence',abs(left-440)<1 and abs(right-660)<1,left_hz=float(left),right_hz=float(right))
+independent_ok=abs(left-440)<1 and abs(right-660)<1
+if args.renderer == 'rolling':
+    # Preserve the original independent-note measurement and threshold. A
+    # single common tracker does not advertise this separate capability.
+    # Its failure is not a pass of the new common-source stereo contract.
+    observation=dict(name='stereo pitch independence',passed=bool(independent_ok),
+        required=False,applicability='outside single-common-source stereo contract',
+        threshold='abs(left_hz-440)<1 and abs(right_hz-660)<1',
+        left_hz=float(left),right_hz=float(right))
+    observations.append(observation)
+    print('OBSERVATION '+json.dumps(observation))
+    # New prospective common-source fixture policy: coherent220Hz channels
+    # must shift to440Hz while preserving channel phase/level relationships.
+    # Exact-frequency projections are shared, unfitted DSP Lab measurements.
+    # These gates were declared before capture; no output correction is used.
+    for name,phase,left_gain,right_gain in (
+        ('same',0.,1.,1.),('phase',.7,1.,.7),('antiphase',np.pi,1.,1.),
+        ('left-only',0.,1.,0.),('right-only',0.,0.,1.)):
+        data=np.column_stack([.15*left_gain*np.sin(2*np.pi*220*t),
+                              .15*right_gain*np.sin(2*np.pi*220*t+phase)])
+        source=write('common-stereo-'+name+'-input',data,sr)
+        output=render('common-stereo-'+name,source,sr,Pitch=12,Link='On')
+        active=[c for c,gain in enumerate((left_gain,right_gain)) if gain]
+        frequencies=[dominant(output[:,[c,1-c]],sr) for c in active]
+        ok=all(abs(value-440)<1 for value in frequencies)
+        metrics=dict(active_frequency_hz=list(map(float,frequencies)))
+        if len(active)==2:
+            components=[harmonic_components(output,440,sr,start_frame=sr,
+                stop_frame=2*sr,max_harmonics=1,channel=c)[0] for c in (0,1)]
+            ratio=components[1]/components[0]
+            phase_error=float(abs(np.angle(ratio*np.exp(-1j*phase)))*180/np.pi)
+            level_relative_error=float(abs(abs(ratio)/(right_gain/left_gain)-1))
+            ok=ok and phase_error<1 and level_relative_error<.02
+            metrics.update(phase_error_degrees=phase_error,
+                           level_ratio_relative_error=level_relative_error)
+        else:
+            inactive=1-active[0]
+            peak=float(np.max(np.abs(output[:,inactive])))
+            ok=ok and peak<1e-4
+            metrics.update(inactive_peak=peak)
+        check('common-source stereo '+name,ok,**metrics)
+else:
+    check('stereo pitch independence',independent_ok,left_hz=float(left),right_hz=float(right))
 
 tone=OUT/'tone-44100.wav'
 clean=render('drive-clean',tone,sr)
@@ -150,12 +196,15 @@ check('drive adds harmonics',thd1>thd0+.01,clean_harmonic_ratio=thd0,driven_harm
 
 bypass=render('bypass',tone,sr,Pitch=12,Output=-12,Bypass='On')
 original=read(tone)
-error=float(np.max(np.abs(bypass[4096:]-original[2048:len(bypass)-2048])))
-check('bypass preserves aligned dry',error<1e-4,max_error=error)
+error=float(np.max(np.abs(bypass[4096:]-original[4096-SHIFTED_LATENCY:len(bypass)-SHIFTED_LATENCY])))
+check('bypass preserves aligned dry',error<1e-4,max_error=error,latency_samples=SHIFTED_LATENCY)
 silence=write('silence',np.zeros(3*sr),sr)
 silent=render('silence-driven',silence,sr,Drive=100,Mode='Robot')
 check('no self-generated output',np.max(np.abs(silent))==0,peak=float(np.max(np.abs(silent))))
 
-report={'kind':'functional signal verification of the native MPC adapter','checks':checks}
+report={'kind':'functional signal verification of the native MPC adapter',
+        'renderer':args.renderer,'expected_shifted_latency_samples':SHIFTED_LATENCY,
+        'stereo_policy':'common-source-stereo-v1' if args.renderer=='rolling' else 'independent-stereo',
+        'observations':observations,'checks':checks}
 (OUT/'report.json').write_text(json.dumps(report,indent=2)+'\n')
 raise SystemExit(0 if all(c['passed'] for c in checks) else 1)

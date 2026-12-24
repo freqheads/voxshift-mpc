@@ -12,6 +12,44 @@ adaptation can take longer. Natural-vocal pitch estimates also have substantial
 coverage and stability flags at extreme settings. These results do not support
 a universal sub-2 ms claim.
 
+## Current rolling development
+
+The ongoing rolling campaign extends this experiment; the R4 results below
+remain historical evidence for their exact source and settings. Newer settings
+are not qualified by those earlier results. The production default and installed
+plugin remain unchanged.
+
+Optional adaptive pitch analysis publishes provisional crossing evidence
+separately from confirmed estimates, with a stable stereo reference that avoids
+midpoint cancellation. Optional adaptive cycle sizes address a reproduced
+high-rate source-aliasing case. Neither proves correct transformed response or
+octave certainty. Adaptive tables also increase the engine's bounded storage to
+about 2.74 MB, including the fixed-size mode.
+
+The combined 63-case development grid passes steady-note pitch checks but
+retains amplitude-modulation, envelope and level failures. Paired input-feature
+tests have not confirmed sustained transformed-band recognition under 5 ms.
+This recognition policy has calibration and interpretation limits; it is not an
+exact measurement of audible latency. A later controlled phase-policy trial
+fixes its amplitude-modulation pitch/leakage cases by retaining source origins.
+The full source-origin grid has 90 passing calibrated pitch windows, no failures
+and 36 dynamic-observer inconclusive windows. Its R4 envelope passes 34 formant
+cases, fails one and leaves one ideal-unqualified; all 12 leakage cases pass.
+Raw output peaks reach 4.58 FS. These results support further development, not
+production or a universal zero-latency quality claim.
+
+| Development task | API and evidence |
+| --- | --- |
+| Configure a native research build and inspect actual settings | [Native setup and observer versions](ROLLING100_NATIVE_SETTINGS.md) |
+| Understand provisional estimates and stereo reference | [Adaptive analysis](ROLLING100_ADAPTIVE_ANALYSIS.md) |
+| Select fixed or adaptive source-cycle transforms | [Cycle transform API](ROLLING100_ADAPTIVE_CYCLE_TRANSFORMS.md) |
+| Review phase experiments and retained failures | [Source-phase policy](ROLLING100_SOURCE_PHASE.md) |
+| Assess actual combined-candidate output | [Pitch/formant grid](ROLLING100_CANDIDATE_GRID.md) and [independent output pitch](ROLLING100_OUTPUT_PITCH.md) |
+| Inspect the simpler source-origin candidate and remaining envelope error | [Phase-policy diagnosis](ROLLING100_AM_ENVELOPE_DIAGNOSIS.md) and [source-origin grid](ROLLING100_SOURCE_ORIGINS_GRID.md) |
+| Distinguish transport from transformed feature response | [Paired feature study](ROLLING100_FEATURE_RESPONSE.md) |
+| Review unvoiced processing and cutoff transients | [U5 study](INNOVATION_FORMANT_U5_STUDY.md) and [F2 cutoff diagnosis](ROLLING100_F2_CUTOFF.md) |
+| Prepare local vocal development and reserved validation | [Vocal partitions](ROLLING100_VOCAL_PARTITIONS.md) |
+
 ## Processing model
 
 `vox::RealtimeEngine` in
@@ -74,11 +112,12 @@ same finite control units and linked-offset semantics as the
 
 | API | Contract |
 | --- | --- |
-| `void prepare(float sampleRate)` | Setup only; prepares histories, tracker and scratch. Supply a finite rate matching the audio, 8,000–192,000 Hz. Allocates and resets. |
+| `void prepare(float sampleRate, const RealtimeSettings& settings = {})` | Setup only; validates and copies experimental policy, prepares histories, tracker and scratch. Supply a finite rate matching the audio, 8,000–192,000 Hz. Allocates and resets. See the linked settings guides for units and bounds. |
 | `void reset(const Controls& = Controls{}) noexcept` | Clear histories/model/clocks and initialize controls; retain storage. Serialize with processing. |
 | `void tick(float, float, float&, float&, const Controls&) noexcept` | Consume/write one chronological stereo frame. Inputs sanitize nonfinite values to zero and bound finite audio to ±8. Output references must be writable. |
 | `int latencySamples() const noexcept` | Returns zero, the explicit audio-output queue length. Does not measure transformed-feature response. |
 | `RealtimeObservation observation() const noexcept` | Value snapshot of model ages, counters, pitch/confidence and table generations; serialize with processing. Ages use input sample clocks, frequencies Hz, ratios unitless. |
+| `RealtimeSettings settings() const noexcept` | Value copy of the actual prepared setup policy. Query while processing is suspended; editing the copy does not change the engine. |
 | `RealtimeStems stems() const noexcept` | Last frame's periodic, innovation, wet, dry and final stereo samples. Wet precedes Drive/Mix/Output/Bypass; periodic plus innovation reconstructs wet to the recorded Float arithmetic. |
 
 All controls must be finite and valid. The source API is experimental and has
@@ -92,6 +131,11 @@ Generated candidates expose private `voxshift_realtime_observer` JSON-v1.
 scalar snapshot only at the existing suspended observation boundary. No JSON
 formatting runs in audio processing. Model/filter/history counters describe the
 implemented checks, not a general proof of sonic correctness.
+An explicit version-2 native observer additionally exposes newer diagnostics
+and copied runtime settings. Version 1 remains the default for compatibility;
+its original scalar fields do not cover every newer failure counter. See the
+[native observer API](ROLLING100_NATIVE_SETTINGS.md) before interpreting a
+zero-counter result.
 
 ## Validation commands
 

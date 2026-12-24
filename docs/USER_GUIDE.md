@@ -4,6 +4,10 @@ VoxShift changes the pitch, character and texture of a vocal. Use it on a dry,
 single-note vocal before spacious effects. A clear vocal gives Transpose,
 Quantize and Robot the best chance of following the intended note.
 
+This guide describes the default Studio build. Experimental rolling builds
+are separate developer choices with remaining CPU and sound-quality limits;
+see [build options](BUILD.md#experimental-rolling-builds).
+
 [Install VoxShift](INSTALL.md) · [Documentation](README.md)
 
 ## Start clean
@@ -11,7 +15,7 @@ Quantize and Robot the best chance of following the intended note.
 Select **Neutral**. Pitch and Formant start at 0 st, Drive at 0%, Mix at 100%,
 and Output at 0 dB. Link and Bypass are off. Start with this preset before
 playing for direct, unshifted monitoring on MPC, with no added plugin delay.
-The VST3 version keeps its fixed processing delay described below.
+The Studio VST3 version keeps its fixed processing delay described below.
 
 Play a representative phrase, then change one control at a time. Match the
 output level when comparing a processed sound with Bypass.
@@ -135,7 +139,7 @@ delayed path active. Selecting Neutral gives a fresh start. Changing into a
 shift during sound uses a 5 ms transition between the two timings and may
 briefly color an attack.
 
-VST3 keeps 2,048 samples in every mode, including dry Mix and Bypass. The
+The default Studio VST3 keeps 2,048 samples in every mode, including dry Mix and Bypass. The
 2,048-sample path has these delays:
 
 | Sample rate | Delay |

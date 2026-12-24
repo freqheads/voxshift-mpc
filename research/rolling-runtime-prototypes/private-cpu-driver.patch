@@ -1,0 +1,41 @@
+--- a/comparison/rolling100_cpu_deadline.py
++++ b/comparison/rolling100_cpu_deadline.py
+@@ -30,7 +30,7 @@
+ from dsp_lab.provenance import bundle_hashes, sha256, toolchain, write_json
+ from dsp_lab.workspace import audio_workspace
+ 
+-ROOT = Path(__file__).resolve().parents[1]
++ROOT = Path('/private/tmp/voxshift-rolling100-prototype-cpu001/adapter-root')
+ PIN = '9f0ef1e3e25f8ff4f285fbb8b0792a1737a77644'
+ CASES = ('harmonic65', 'harmonic110', 'harmonic220', 'harmonic800', 'silence',
+          'drive110', 'am110', 'note-transition', 'control-transition', 'independent-stereo')
+@@ -210,6 +210,9 @@
+                    'Research exports add suspended observer visibility; all processing arithmetic uses unchanged SDK-O2 release flags.']}
+     if any(v.get('channel_policy') == 'guided' for v in variants.values()):
+         protocol['guided_observer'] = ('Explicit observer3 preserves the full aggregate, FFT-free reference and both render-lane snapshots/settings/guidance/capture clocks. No left-only projection substitutes for the composition. Full snapshots remain in every raw run and exact own-preflight comparison.')
++    prototype = json.loads((ROOT/'prototype-study.json').read_text())
++    shutil.copyfile(ROOT/'prototype-study.json', output/'prototype-study.json')
++    protocol['prototype_study'] = prototype
+     write_json(output/'protocol.json', protocol)
+     shutil.copyfile(__file__, output/'driver.py')
+     preflight = sdk_import_preflight(output)
+@@ -222,7 +225,7 @@
+         'driver_sha256': sha256(__file__), 'driver_archive': 'driver.py',
+         'sdk_python_dependencies': functional.sdk_python_dependencies(output),
+         'sdk_import_preflight_sha256': sha256(output/'sdk-import-preflight.json'),
+-        'root_revision': subprocess.check_output(['git', '-C', str(ROOT), 'rev-parse', 'HEAD'], text=True).strip()}
++        'root_revision': '65a382dd621c067efa52accdf8f41b83267f270b', 'root_revision_policy': 'Read-only parent HEAD; copied SDK/driver and overlays are explicit private study deltas, source hashes authoritative'}
+     write_json(output/'freeze.json', frozen); print(output/'freeze.json')
+ 
+ 
+@@ -595,6 +598,10 @@
+                     report['preflight'][case['id']][variant] = {k: sample[k] for k in ('files', 'observer', 'audio_parameters_normalized', 'reported_latency_samples', 'peak', 'energy')}; save()
+                 inputs = [s['files']['input'] for s in report['preflight'][case['id']].values()]
+                 if any(s != inputs[0] for s in inputs): raise ValueError('Compared variants saw different synthetic input')
++                expected = value['protocol']['prototype_study']['expected_9f_preflight'].get(case['id'])
++                if not expected or report['preflight'][case['id']] != expected:
++                    raise ValueError('Private prototype differs from bound9f untimed preflight; STOP before timing')
++                report.setdefault('bound_9f_preflight_matches', {})[case['id']] = True; save()
+                 for comparison, labels in value['comparisons'].items():
+                     pairs = []; key = case['id']+'-'+comparison
+                     for index, order in enumerate(value['orders']):

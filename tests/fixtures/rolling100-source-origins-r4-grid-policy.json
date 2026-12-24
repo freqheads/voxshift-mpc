@@ -1,0 +1,110 @@
+{
+  "schema": "voxshift-rolling100-candidate-grid-policy-v2",
+  "objective": "Prospective agent056 full63case source-origin phase-policy comparison; preserve050 input bytes, full grid, observers and gates. No production promotion.",
+  "profile": {
+    "maxCaptureIntervalMs": 1,
+    "modelGainTimeSeconds": 0.00035,
+    "minimumPitchWindowPeriods": 1,
+    "maximumFormantSemitones": 24,
+    "initializePitchFromFirstEstimate": true,
+    "invalidateModelOnUnvoiced": true,
+    "adaptivePitchAnalysis": true,
+    "allowProvisionalPitch": true,
+    "analysisReference": "stableEnergyChannel",
+    "stabilizeTargetPhase": false,
+    "scaleSourcePhaseResiduals": false,
+    "envelopeProfile": "r4SignificantLines",
+    "cycleTransformMode": "adaptiveSourceOversampled"
+  },
+  "grid": [
+    [
+      -12,
+      -12
+    ],
+    [
+      -12,
+      0
+    ],
+    [
+      -12,
+      12
+    ],
+    [
+      0,
+      -12
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      12
+    ],
+    [
+      12,
+      -12
+    ],
+    [
+      12,
+      0
+    ],
+    [
+      12,
+      12
+    ]
+  ],
+  "controls": {
+    "pitch_st": "grid",
+    "formant_st": "grid",
+    "mode": 0,
+    "drive": 0,
+    "mix": 1,
+    "gain": 1,
+    "bypass": false,
+    "link": false
+  },
+  "sample_rate": 48000,
+  "block": 128,
+  "source_fixtures": "Exact comparison/rolling100_development.py fixtures(): steady65,steady110,steady220,am110,vibrato110,glide110to220,material110. All57600frames, initial silence/fade/body/tail preserved byteforbyte.",
+  "yin": {
+    "fmin": 25.0,
+    "fmax": 2200.0,
+    "threshold": 0.15,
+    "rms_floor": 1e-06,
+    "channel": 0
+  },
+  "analysis_windows_frames": [
+    [
+      19200,
+      26880
+    ],
+    [
+      33600,
+      41280
+    ]
+  ],
+  "pitch_calibration": "Before captures, raw source and0.2sin target at phase integrated from fixturefrequency use same independentYIN settings. Input and ideal must both be voiced andwithin25c of their same-support meanfrequency to qualify output verdict. Retain every output unvoiced and unqualified case; do not modify stationary observer for dynamics.",
+  "formant_sources": [
+    "steady65",
+    "steady110",
+    "steady220",
+    "am110"
+  ],
+  "formant_window_frames": [
+    19200,
+    40800
+  ],
+  "formant_observer": "Reuse realtime_validation.resonances: top3>3dB prominent independent harmonic-amplitude peaks, local3point log interpolation, OUTPUT observedYIN F0 only. Source-only ideal envelopes calibrate identifiable indices; require3peak observation and>=2 idealidentifiableindices. Literal centers800,1600,3200 timesF, unchanged1stgate. No fitted shape/gain.",
+  "thresholds": {
+    "pitch_max_absolute_cents": 25,
+    "identifiable_formant_max_error_st": 1,
+    "octave_up_source_odd_power_relative_wet_rms_max_dBr": -30,
+    "ordinary_runtime_failure_counters": 0,
+    "neutral": "ExactFloat source bytes, controlsP0F0,Drive0,Mix1,Gain1,Bypassoff"
+  },
+  "scope": "Standalone actual .tick engine, one48000Hz/block128 productioncompilerrecipe, no native/VST3/MPC, natural vocals, listening, CPUtiming or sub5ms transformedresponse qualification. Zero audioqueue and model history remain separate.",
+  "profile_id": "source-origins-r4",
+  "engine_source_sha256": "35b1834148c4a2e87a3d44b5e06a2a6619b1d2f12fd301c99280a4bfab34e76d",
+  "comparison": "056 prospectively compares source-origin narrow and R4 envelopes. Both drop C1 alignment/residual phase; no additional history, normalization, gain/phase/delay fitting or limiter."
+}

@@ -1,0 +1,14 @@
+{
+  "schema": "voxshift-innovation-u1-policy-v1",
+  "scope": "Standalone compiled InnovationFormantPolicy only, opt-in; no live engine, CPU, listening, device, MPC or production-default claim",
+  "pin": "e6f2cd33f65ef3605825783325dd7b4bb6aed670",
+  "sample_rate": 48000,
+  "model": {"window_samples": 128, "window": "symmetric Hann", "order": 16, "hop_samples": 32, "relative_diagonal_load": 0.001, "reflection_limit": 0.98, "minimum_windowed_energy": 1e-12, "analysis_only_band": [80,10000]},
+  "transition": {"replay_samples": 512, "replay": "bounded actual past, zero initialized; residual IIR tail error is not guaranteed absent", "crossfade_samples": 32, "publication": "whole accepted model after successful replay", "ratio": "held per bank; latest valid request sampled on model hop"},
+  "audible_input": "full-band raw innovation; no normalization, limiter, output bandpass or audio queue",
+  "ratio_map": "lambda=(1-F)/(1+F); exact warped center atan law, not uniform high-frequency scaling",
+  "ratios": [0.5,1,2],
+  "fixtures": {"seed": 15015, "source_pole_centers_hz": [800,1600,3200], "source_bandwidths_hz": [180,220,320], "source_gain": 0.00002, "noise_white_std": 0.2, "voice_f0_hz": 110, "voice_excitation": "sum h=1..64 of 0.02*sin(2*pi*h*110*t)/h", "samples": 96000, "tail_samples": 48000, "spectral_region": [24000,96000], "spectral_estimator": "Welch nperseg16384 then 50Hz sigma Gaussian smoothing of dB power; no gain/alignment fit; independent expected source freqz peaks with same smoothing", "peak_selection": "maximum prominence local peak within +/-5 semitones of target, >=1dB prominence; missing peak fails", "preflight_level_change": "Initial frozen draft source_gain0.002 produced peak17.6194 before any candidate render; final0.00002 sets fixed diagnostic level. Initial manifest retained. No candidate output normalization."},
+  "gates": {"literal_formant_center_max_semitones": 1, "warp_law_center_max_semitones": 1, "fixed_held_oracle_max_abs_error": 1e-6, "neutral": "exact float bytes including startup/tail", "no_allocation": "C++ new/delete hooks plus positive control; does not intercept C allocator/library internals", "safety": "reject filter candidate abs>64; raw fallback counted as failed transform sample"},
+  "not_gated": ["bandwidth and fixed-gain error are descriptive", "unknown-material acquisition/settling latency", "all-rates voice quality", "out-of-analysis-band spectral invariance"]
+}

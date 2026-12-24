@@ -282,17 +282,38 @@ def render(plugin, source, rate, block, controls, *, program=0, telemetry=False,
             dispatch(1)
 
 
+def observer_from_configuration(config):
+    """Select an own-plugin suspended observer; legacy configuration stays v1.
+
+    An explicit version is accepted only with the observation flag enabled.
+    Version selection changes neither process transport nor audio processing.
+    """
+    if not isinstance(config, dict):
+        raise ValueError('Native worker configuration must be a JSON object')
+    enabled = config.get('realtime_observation', False)
+    if 'realtime_observer_version' in config:
+        version = config['realtime_observer_version']
+        if type(version) is not int or version not in (1, 2, 3) or enabled is not True:
+            raise ValueError('Explicit realtime observer requires enabled flag and integer version1,2 or3')
+    else:
+        version = 1
+    if not enabled:
+        return None
+    from realtime_native import observe
+    if version == 1:
+        return observe
+    from functools import partial
+    return partial(observe, observer_version=version)
+
+
 def main():
     # Private worker protocol: config JSON path, manifest path, float32 stdin/stdout.
     config = json.loads(Path(sys.argv[1]).read_text())
+    observer = observer_from_configuration(config)
     raw = sys.stdin.buffer.read()
     if len(raw) % 8:
         raise ValueError('Truncated interleaved stereo float32 input')
     source = np.frombuffer(raw, dtype='<f4').reshape(-1, 2)
-    observer = None
-    if config.get('realtime_observation', False):
-        from realtime_native import observe
-        observer = observe
     try:
         output, manifest = render(config['plugin'], source, config['rate'], config['block'],
                                   config['controls'], program=config.get('program', 0),

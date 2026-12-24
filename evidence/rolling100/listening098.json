@@ -1,0 +1,133 @@
+{
+  "schema": "voxshift-listening098-public-v1",
+  "status": "local_packet_ready_for_listener_review",
+  "source_study": "common-vocals092",
+  "source_renderer": "Canonical native common tracker; Transpose mode",
+  "source_native_library_sha256": "449333a0812d272ed5560248bd14dc9ab6379b313263b3b6c92a6af6415d7df2",
+  "source_core_sha256": "0f98563c5576017191911d2df8e0501689dd05a86ff75c09b201d55f95d62207",
+  "source_shared_pin": "4a96611a72a6c5970996d374b3ceb47dae5c351d",
+  "clip_count": 8,
+  "case_count": 24,
+  "development_clip_ids": [
+    "splice-01",
+    "splice-02",
+    "splice-03",
+    "splice-04",
+    "splice-05",
+    "splice-06",
+    "existing-vocal-0",
+    "existing-vocal-1"
+  ],
+  "conditions": [
+    {
+      "id": "neutral",
+      "Pitch_semitones": 0,
+      "Formant_semitones": 0
+    },
+    {
+      "id": "pitch-down",
+      "Pitch_semitones": -12,
+      "Formant_semitones": 12
+    },
+    {
+      "id": "pitch-up",
+      "Pitch_semitones": 12,
+      "Formant_semitones": -12
+    }
+  ],
+  "other_requested_controls": {
+    "Mode": "Transpose",
+    "Output_dB": 0,
+    "Drive_percent": 0,
+    "Mix_percent": 100,
+    "Link": false,
+    "Bypass": false
+  },
+  "capture_transport": {
+    "block_frames": 128,
+    "sample_rates_Hz": [
+      44100,
+      48000
+    ],
+    "channels": 2,
+    "preroll_ms": 100,
+    "tail_ms": 1000,
+    "crop": false,
+    "resample": false,
+    "alignment": false
+  },
+  "audition": {
+    "gain_dB": -24.0,
+    "gain_linear": 0.06309573444801933,
+    "operation": "(source_float32.astype(float64) * common_gain_float64).astype(float32)",
+    "format": "Stereo IEEE float32 WAV at each original sample rate",
+    "same_gain_all_cases": true,
+    "per_file_normalization": false,
+    "limiter": false,
+    "raw_files_unchanged_and_linked": true,
+    "maximum_raw_peak_FS": 2.811229944229126,
+    "maximum_audition_peak_FS": 0.1773766130208969
+  },
+  "checks": {
+    "freeze_before_audio_processing": true,
+    "fixed_transform_exact_float32_readbacks": 24,
+    "original_rate_stereo_and_frame_count_preserved": 24,
+    "raw_source_hashes_unchanged_after_browser": 24,
+    "audition_hashes_unchanged_after_browser": 24,
+    "standard_audio_players": 24,
+    "raw_download_links": 24,
+    "external_page_urls": 0,
+    "page_scripts": 0,
+    "autoplay": false,
+    "static_group_shape_check": "passed in browser002; page unchanged afterward",
+    "browser003_connected_checks": 25,
+    "browser003_checks_passed": 25,
+    "browser003_errors": 0,
+    "media_files_metadata_and_muted_playback_passed": 24,
+    "complete_duration_tolerance_frames": 2,
+    "saved_page_unmuted_on_fresh_manual_open": true,
+    "browser": "Chrome/159.0.8154.113",
+    "node": "v26.14.0"
+  },
+  "preserved_attempts": [
+    {
+      "id": "browser001",
+      "stage": "before readiness",
+      "outcome": "browser exited; no connected media checks"
+    },
+    {
+      "id": "browser002",
+      "stage": "first playback",
+      "outcome": "static shape and first metadata loaded; Chrome required document interaction before play"
+    },
+    {
+      "id": "browser003",
+      "stage": "trusted shared-driver click and all24 muted plays",
+      "outcome": "passed with unchanged page/audio; no autoplay-policy or browser-sandbox flags disabled"
+    }
+  ],
+  "infrastructure": {
+    "audio_validation": "dsp_lab.audio.read_float32_stereo",
+    "wav_encoding": "scipy.io.wavfile.write, as used by DSP Lab capture",
+    "provenance": "dsp_lab.provenance",
+    "browser": "dsp_lab.browser.browser_check",
+    "page": "one-off static HTML audio index with plugin-owned labels; no player JavaScript",
+    "ABX": "shared prepare_abx inspected; not used because intentionally different controls are for quality review"
+  },
+  "privacy": {
+    "all_media_stays_on_this_Mac": true,
+    "per_media_hashes_and_original_names_kept_private": true,
+    "public_projection_contains_no_media_hashes_or_source_recording_paths": true,
+    "reserved_clips_opened": 0,
+    "new_captures": 0,
+    "audio_transfers": 0
+  },
+  "listening_responses_collected": 0,
+  "acceptance": {
+    "audible_quality": "not yet reviewed",
+    "natural_pitch_ground_truth": "not claimed",
+    "live_monitoring_latency": "not measured by offline playback",
+    "production_promotion": "not qualified by this packet"
+  },
+  "prior_exposure": "All eight clips appeared in prior R4 and development studies; not unseen validation."
+}

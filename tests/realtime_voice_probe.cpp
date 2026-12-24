@@ -56,7 +56,34 @@ int main(int argc,char** argv){
     std::vector<float> output(input.size());
     std::vector<StemRow> stems(std::size_t(frames),StemRow{});
     std::vector<ObservationRow> observations;observations.reserve(std::size_t(frames/16+2));
-    vox::RealtimeEngine engine;engine.prepare(float(rate));engine.reset(controls);
+    vox::RealtimeEngine engine;
+#if defined(VOXSHIFT_ROLLING100_CAPTURE_MS) || defined(VOXSHIFT_ROLLING100_GAIN_SECONDS) || defined(VOXSHIFT_ROLLING100_WINDOW_PERIODS) || defined(VOXSHIFT_ROLLING100_STABLE_PHASE) || defined(VOXSHIFT_ROLLING100_ENVELOPE_NARROW)
+    // Explicit development configuration only. Normal builds keep their
+    // existing setup. Compiler argv and source hashes identify each candidate.
+    vox::RealtimeSettings settings;
+#ifdef VOXSHIFT_ROLLING100_CAPTURE_MS
+    settings.maxCaptureIntervalMs=VOXSHIFT_ROLLING100_CAPTURE_MS;
+#endif
+#ifdef VOXSHIFT_ROLLING100_GAIN_SECONDS
+    settings.modelGainTimeSeconds=VOXSHIFT_ROLLING100_GAIN_SECONDS;
+#endif
+#ifdef VOXSHIFT_ROLLING100_WINDOW_PERIODS
+    settings.minimumPitchWindowPeriods=VOXSHIFT_ROLLING100_WINDOW_PERIODS;
+#endif
+#ifdef VOXSHIFT_ROLLING100_STABLE_PHASE
+    settings.stabilizeTargetPhase=true;
+#endif
+#ifdef VOXSHIFT_ROLLING100_ENVELOPE_NARROW
+    settings.envelopeProfile=vox::CycleEnvelopeProfile::vocal180Hz2F0;
+#endif
+    settings.maximumFormantSemitones=24.;
+    settings.initializePitchFromFirstEstimate=true;
+    settings.invalidateModelOnUnvoiced=true;
+    engine.prepare(float(rate),settings);
+#else
+    engine.prepare(float(rate));
+#endif
+    engine.reset(controls);
     ObservationRow previous{};double reconstructionError=0,outputStemError=0;
     for(int start=0;start<frames;start+=block)for(int i=start;i<std::min(frames,start+block);++i){
         const float left=input[2*i],right=input[2*i+1];
@@ -78,14 +105,18 @@ int main(int argc,char** argv){
         if(changed){observations.push_back(row);previous=row;}
     }
     if(!save(argv[6],stems)||!save(argv[7],observations))return 8;
+    const auto finalObservation=engine.observation();
     const std::string path=std::string(argv[6])+".json";
     file=std::fopen(path.c_str(),"w");if(!file)return 9;
     std::fprintf(file,"{\"schema\":\"voxshift-realtime-probe-v1\",\"frames\":%d,\"rate\":%d,"
         "\"block\":%d,\"in_place\":%s,\"pitch_st\":%.9g,\"formant_st\":%.9g,"
         "\"latency_samples\":%d,\"accepted_gain_override\":%s,\"accepted_linear_gain\":%.9g,"
-        "\"wet_reconstruction_max_absolute_error\":%.17g,\"output_stem_max_absolute_error\":%.17g}\n",
+        "\"wet_reconstruction_max_absolute_error\":%.17g,\"output_stem_max_absolute_error\":%.17g,"
+        "\"target_phase_alignments\":%llu,\"target_phase_unqualified\":%llu}\n",
         frames,rate,block,inPlace?"true":"false",double(controls.pitch),double(controls.formant),
-        engine.latencySamples(),argc==10?"true":"false",double(controls.gain),reconstructionError,outputStemError);
+        engine.latencySamples(),argc==10?"true":"false",double(controls.gain),reconstructionError,outputStemError,
+        static_cast<unsigned long long>(finalObservation.targetPhaseAlignments),
+        static_cast<unsigned long long>(finalObservation.targetPhaseUnqualified));
     if(std::fclose(file))return 10;
     // Frozen numerical stem contracts: raw final output is exact; wet addition
     // permits only four float epsilons at unit magnitude, never signal fitting.

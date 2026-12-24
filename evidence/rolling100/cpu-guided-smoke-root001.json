@@ -1,0 +1,282 @@
+{
+  "schema": "voxshift-rolling100-guided-mpc-cpu-root001-v1",
+  "status": "completed_descriptive_callback_measurement",
+  "objective": "Descriptive actual SDK native processReplacing wall/process-CPU cost and callback budget observations; no quality/physical latency/installed MPC audio-host claim.",
+  "renderer": "guided077, frozen current stereo reference plus two duplicated-mono render lanes",
+  "dsp_lab_pin": "c9708385e89e8054c9dfe0c6010d3214826f5036",
+  "source_core_sha256": "0f98563c5576017191911d2df8e0501689dd05a86ff75c09b201d55f95d62207",
+  "guided_header_sha256": "f8930510c1b776ef73cfa6e2c1f47b15b9dee766832357b4d8a9a81fb9ff8dd5",
+  "raw_summary_local": "/private/tmp/voxshift-rolling100-mpc-guided-cpu-smoke001/summary.json",
+  "raw_summary_sha256": "2a6eb07c7ef02014161ba9de4011d25e1b32fa98e2535872dc6b709de4e787d5",
+  "plan_sha256": "c829a232f6119be78e212a498bc9d00ab38584835eae057c84d03010bf39580e",
+  "build_sha256": "8b93b9caa3951458ca750586dc7270299d0dca30930c3c8303a165d95289e1b7",
+  "driver_sha256": "024bcc1b6fe6ed397b9417233010b0049a4cb6636ba7041616ec95d1b8369e65",
+  "rate": 48000,
+  "block": 128,
+  "deadline_ms": 2.6666666666666665,
+  "timed_callbacks_per_variant": 2048,
+  "pairs": 2,
+  "comparisons": {
+    "48000-128-harmonic110-guided077": {
+      "schema": "dsp-lab-paired-timing-v1",
+      "pair_count": 2,
+      "normalization": "raw batch totals divided only by explicit iterations",
+      "filtering": "none",
+      "statistics": {
+        "wall": {
+          "reference_seconds_per_iteration": {
+            "count": 2,
+            "undefined_count": 0,
+            "minimum": 0.0002871968642578125,
+            "median": 0.0002872042626953125,
+            "maximum": 0.0002872116611328125,
+            "mad": 7.398437500008917e-09
+          },
+          "candidate_seconds_per_iteration": {
+            "count": 2,
+            "undefined_count": 0,
+            "minimum": 0.01468524987109375,
+            "median": 0.014687569399414062,
+            "maximum": 0.014689888927734375,
+            "mad": 2.319528320312604e-06
+          },
+          "speedup": {
+            "count": 2,
+            "undefined_count": 0,
+            "minimum": 0.019551656417943333,
+            "median": 0.019554240792305607,
+            "maximum": 0.01955682516666788,
+            "mad": 2.584374362273739e-06
+          },
+          "reduction_percent": {
+            "count": 2,
+            "undefined_count": 0,
+            "minimum": -5014.656163261237,
+            "median": -5013.9802771627765,
+            "maximum": -5013.304391064316,
+            "mad": 0.6758860984605235
+          }
+        },
+        "cpu": {
+          "reference_seconds_per_iteration": {
+            "count": 2,
+            "undefined_count": 0,
+            "minimum": 0.0002808918144531254,
+            "median": 0.0002809258549804688,
+            "maximum": 0.0002809598955078123,
+            "mad": 3.40405273434373e-08
+          },
+          "candidate_seconds_per_iteration": {
+            "count": 2,
+            "undefined_count": 0,
+            "minimum": 0.014252401580078147,
+            "median": 0.014258431421875009,
+            "maximum": 0.01426446126367187,
+            "mad": 6.029841796861661e-06
+          },
+          "speedup": {
+            "count": 2,
+            "undefined_count": 0,
+            "minimum": 0.019696495389093252,
+            "median": 0.019702440087137955,
+            "maximum": 0.019708384785182657,
+            "mad": 5.944698044702684e-06
+          },
+          "reduction_percent": {
+            "count": 2,
+            "undefined_count": 0,
+            "minimum": -4977.045333423836,
+            "median": -4975.5139293135835,
+            "maximum": -4973.982525203331,
+            "mad": 1.531404110252879
+          }
+        }
+      },
+      "pairs": [
+        {
+          "pair_index": 0,
+          "reference": {
+            "wall_seconds": 0.294089589,
+            "cpu_seconds": 0.2876332180000004,
+            "iterations": 1024,
+            "warmup_iterations": 263,
+            "raw_record": "48000-128-harmonic110-guided077-pair0-reference.json",
+            "output_sha256": "79577dfdf5fd7e7d9f1ab265427aefb966d01304b79f3d19596930e681fb4557"
+          },
+          "candidate": {
+            "wall_seconds": 15.037695868,
+            "cpu_seconds": 14.594459218000022,
+            "iterations": 1024,
+            "warmup_iterations": 263,
+            "raw_record": "48000-128-harmonic110-guided077-pair0-candidate.json",
+            "output_sha256": "b8cbdc8380faeb924d554ff9a2cf176309195d8a97440f90000b5e280da9f1c1"
+          },
+          "metadata": {
+            "order": [
+              "reference",
+              "candidate"
+            ],
+            "callback_summary": {
+              "reference": {
+                "deadline_seconds": 0.0026666666666666666,
+                "observed_wall_deadline_exceedances": 0,
+                "maximum_wall_deadline_fraction": 0.268305,
+                "cpu_migrations": 0,
+                "cpu_ids": [
+                  4
+                ],
+                "filtering": "none",
+                "wall_seconds": {
+                  "p50": 0.000280446,
+                  "p95": 0.000632935,
+                  "p99": 0.00070702077,
+                  "max": 0.00071548
+                },
+                "cpu_seconds": {
+                  "p50": 0.0002455835000000073,
+                  "p95": 0.0006322893499999871,
+                  "p99": 0.000637897820000039,
+                  "max": 0.0006428340000000365
+                }
+              },
+              "candidate": {
+                "deadline_seconds": 0.0026666666666666666,
+                "observed_wall_deadline_exceedances": 1024,
+                "maximum_wall_deadline_fraction": 7.5808912500000005,
+                "cpu_migrations": 0,
+                "cpu_ids": [
+                  4
+                ],
+                "filtering": "none",
+                "wall_seconds": {
+                  "p50": 0.0156282435,
+                  "p95": 0.0198000872,
+                  "p99": 0.02001504268,
+                  "max": 0.02021571
+                },
+                "cpu_seconds": {
+                  "p50": 0.015157624500000022,
+                  "p95": 0.019219885900000167,
+                  "p99": 0.019432190479999258,
+                  "max": 0.019563250000000032
+                }
+              }
+            }
+          },
+          "derived": {
+            "wall": {
+              "reference_seconds_per_iteration": 0.0002871968642578125,
+              "candidate_seconds_per_iteration": 0.01468524987109375,
+              "speedup": 0.01955682516666788,
+              "reduction_percent": -5013.304391064316
+            },
+            "cpu": {
+              "reference_seconds_per_iteration": 0.0002808918144531254,
+              "candidate_seconds_per_iteration": 0.014252401580078147,
+              "speedup": 0.019708384785182657,
+              "reduction_percent": -4973.982525203331
+            }
+          }
+        },
+        {
+          "pair_index": 1,
+          "reference": {
+            "wall_seconds": 0.294104741,
+            "cpu_seconds": 0.28770293299999977,
+            "iterations": 1024,
+            "warmup_iterations": 263,
+            "raw_record": "48000-128-harmonic110-guided077-pair1-reference.json",
+            "output_sha256": "79577dfdf5fd7e7d9f1ab265427aefb966d01304b79f3d19596930e681fb4557"
+          },
+          "candidate": {
+            "wall_seconds": 15.042446262,
+            "cpu_seconds": 14.606808333999995,
+            "iterations": 1024,
+            "warmup_iterations": 263,
+            "raw_record": "48000-128-harmonic110-guided077-pair1-candidate.json",
+            "output_sha256": "b8cbdc8380faeb924d554ff9a2cf176309195d8a97440f90000b5e280da9f1c1"
+          },
+          "metadata": {
+            "order": [
+              "candidate",
+              "reference"
+            ],
+            "callback_summary": {
+              "candidate": {
+                "deadline_seconds": 0.0026666666666666666,
+                "observed_wall_deadline_exceedances": 1024,
+                "maximum_wall_deadline_fraction": 7.580015625,
+                "cpu_migrations": 0,
+                "cpu_ids": [
+                  4
+                ],
+                "filtering": "none",
+                "wall_seconds": {
+                  "p50": 0.0156302845,
+                  "p95": 0.0198152246,
+                  "p99": 0.020059058249999998,
+                  "max": 0.020213375
+                },
+                "cpu_seconds": {
+                  "p50": 0.015170020000001117,
+                  "p95": 0.01922083384999862,
+                  "p99": 0.019424530569999997,
+                  "max": 0.019564126999999765
+                }
+              },
+              "reference": {
+                "deadline_seconds": 0.0026666666666666666,
+                "observed_wall_deadline_exceedances": 0,
+                "maximum_wall_deadline_fraction": 0.26611724999999997,
+                "cpu_migrations": 0,
+                "cpu_ids": [
+                  4
+                ],
+                "filtering": "none",
+                "wall_seconds": {
+                  "p50": 0.000279425,
+                  "p95": 0.0006331823499999999,
+                  "p99": 0.00070578607,
+                  "max": 0.000709646
+                },
+                "cpu_seconds": {
+                  "p50": 0.0002438334999999986,
+                  "p95": 0.0006326250000000214,
+                  "p99": 0.0006375158400000069,
+                  "max": 0.0006477919999999804
+                }
+              }
+            }
+          },
+          "derived": {
+            "wall": {
+              "reference_seconds_per_iteration": 0.0002872116611328125,
+              "candidate_seconds_per_iteration": 0.014689888927734375,
+              "speedup": 0.019551656417943333,
+              "reduction_percent": -5014.656163261237
+            },
+            "cpu": {
+              "reference_seconds_per_iteration": 0.0002809598955078123,
+              "candidate_seconds_per_iteration": 0.01426446126367187,
+              "speedup": 0.019696495389093252,
+              "reduction_percent": -4977.045333423836
+            }
+          }
+        }
+      ]
+    }
+  },
+  "temporary_cleanup": "owned test binaries and synthetic payloads removed",
+  "all_timed_outputs_exact_to_own_untimed_preflight": true,
+  "full_observer_contract": "v3 aggregate,reference,both render lanes with complete settings/sample-rate/reset/frame clocks",
+  "all_audio_stays_on_execution_machine": true,
+  "private_vocals_read_or_transferred": false,
+  "installed_plugin_or_app_scheduler_changed": false,
+  "acceptance": {
+    "deadline_ready": false,
+    "quality_qualified": false,
+    "physical_latency_measured": false,
+    "production_default_promoted": false
+  },
+  "user_steering": "Investigate one phase-safe common pitch-analysis feed for same-voice stereo; preserve audible stereo and disclose independent-note limitation. Existing shared063 result6.286ms vsguided07714.688ms is earlier separate smoke, not new matched performance attribution."
+}

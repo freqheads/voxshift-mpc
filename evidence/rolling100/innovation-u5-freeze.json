@@ -1,0 +1,370 @@
+{
+  "schema": "voxshift-innovation-u5-freeze-v1",
+  "policy": {
+    "schema": "voxshift-innovation-u5-policy-v1",
+    "status": "prospective bounded U5 comparison; one raw-support eligibility change, no tuning after results",
+    "scope": "Actual compiled standalone InnovationFormantPolicy sample outputs and lifecycle; no engine integration, CPU timing, listening, natural vocals, native/VST3 host, hardware or production-default claim",
+    "pin": "08e6f0a53e0aeff956e5cfc98a2dee27fa943d75",
+    "sample_rate": 48000,
+    "profiles": [
+      {
+        "id": "u1",
+        "role": "unchanged failed U1 preservation control",
+        "window_samples": 128,
+        "order": 16,
+        "hop_samples": 32,
+        "replay_samples": 512,
+        "crossfade_samples": 32
+      },
+      {
+        "id": "u2-w512",
+        "role": "only prospectively declared U2 candidate",
+        "window_samples": 512,
+        "order": 24,
+        "hop_samples": 64,
+        "replay_samples": 1024,
+        "crossfade_samples": 64
+      },
+      {
+        "id": "u3-w512-d0-r9995",
+        "role": "only prospectively declared U3 candidate",
+        "window_samples": 512,
+        "order": 24,
+        "hop_samples": 64,
+        "replay_samples": 1024,
+        "crossfade_samples": 64,
+        "relative_diagonal_load": 0.0,
+        "reflection_limit": 0.9995
+      },
+      {
+        "id": "u4-burg-w512-d0-r9995",
+        "role": "only prospectively declared U4 candidate",
+        "window_samples": 512,
+        "order": 24,
+        "hop_samples": 64,
+        "replay_samples": 1024,
+        "crossfade_samples": 64,
+        "relative_diagonal_load": 0.0,
+        "reflection_limit": 0.9995,
+        "analyzer": "burg",
+        "relative_diagonal_load_usage": "unused; zero declared"
+      },
+      {
+        "id": "u5-burg-raw-activity",
+        "role": "only prospectively declared U5 candidate",
+        "window_samples": 512,
+        "order": 24,
+        "hop_samples": 64,
+        "replay_samples": 1024,
+        "crossfade_samples": 64,
+        "relative_diagonal_load": 0.0,
+        "reflection_limit": 0.9995,
+        "analyzer": "burg",
+        "relative_diagonal_load_usage": "unused; zero declared",
+        "raw_activity_gate": true
+      }
+    ],
+    "common_model": {
+      "window": "symmetric Hann",
+      "relative_diagonal_load": 0.001,
+      "reflection_limit": 0.98,
+      "minimum_windowed_energy": 1e-12,
+      "analysis_only_band_hz": [
+        80,
+        10000
+      ],
+      "maximum_filter_magnitude": 64
+    },
+    "transition": {
+      "replay": "bounded actual past, zero initialized; no implicit exact settling guarantee",
+      "publication": "whole accepted model after successful replay",
+      "ratio": "held per bank; latest valid request sampled on model hop",
+      "crossfade": "linear output blend, explicit per-profile sample count"
+    },
+    "audible_input": "unchanged full-band raw innovation; no normalization, limiter, audio output bandpass or output queue",
+    "history_policy": "Window is past analysis support, not output queue latency. Larger support increases model evidence age and adaptation time. Hop/fade/replay counts are separate policies; no measured transformed-response latency claim.",
+    "ratio_map": "lambda=(1-F)/(1+F); target=rate/pi*atan(F*tan(pi*source/rate)); literal uniform formant law and declared warp law are tested separately",
+    "ratios": [
+      0.5,
+      1,
+      2
+    ],
+    "fixture_policy": "innovation-u1-policy.json; all fixture bytes, source gain, RNG order, spectral estimator, baseline and source qualification retained",
+    "quality": {
+      "literal_formant_center_max_semitones": 1,
+      "warp_law_center_max_semitones": 1,
+      "peak_search_max_semitones": 5,
+      "minimum_prominence_db": 1,
+      "welch_nperseg": 16384,
+      "gaussian_sigma_hz": 50,
+      "spectral_region_frames": [
+        24000,
+        96000
+      ],
+      "missing_peak": "fail",
+      "warp_peak_selection": "retain original literal-selected peaks and old warp errors verbatim; additionally select peaks against the declared warped targets with the same search/prominence rule",
+      "bandwidth_and_gain": "descriptive, no pass threshold",
+      "qualified_channels": "only source-qualified channels can support a transformation claim; all unqualified voice rows retained"
+    },
+    "functional": {
+      "fixed_held_oracle_max_abs_error": 1e-06,
+      "neutral": "exact Float bytes including startup and tail",
+      "allocations": "C++ new/delete hooks plus positive control; does not intercept C allocator/library internals",
+      "safety": "finite output and zero ordinary audio/replay failures; rejected or raw fallback transformation samples remain counted",
+      "sample_safety_rates_hz": [
+        8000,
+        44100,
+        48000,
+        96000,
+        192000
+      ],
+      "caller_partition_samples": [
+        1,
+        37,
+        128,
+        511
+      ]
+    },
+    "arithmetic": [
+      "production-default",
+      "contract-off"
+    ],
+    "historical": {
+      "reference": "evidence/rolling100/innovation-u1-reference.json",
+      "header_sha256": "c5c0183c1f72a521b5ffeaa3974b747aa04b0b7928613933dfad2c31f5c0e086",
+      "old_u1_failure": "unchanged; functional passes but noise literal formant quality fails and voiced source qualification fails",
+      "u2_reference": "evidence/rolling100/innovation-u2.json",
+      "u2_reference_sha256": "57791fa7846a492e5319ea41db6e6e86fb0bcd148b2d61fa5656090c5808c011",
+      "u3_reference": "evidence/rolling100/innovation-u3.json",
+      "u3_reference_sha256": "263f6df78ea7e8e23c329b401ed0ecdcea615493487408ea05fa94191844d3e9",
+      "u4_reference": "evidence/rolling100/innovation-u4.json",
+      "u4_reference_sha256": "7df48965adebfda742818739a367beebb4de628d4cb31cce42a81fb18097da52"
+    },
+    "promotion": "None. Finish this single raw-support eligibility standalone comparison regardless of outcome; preserve all U1-U4 results/gates. No engine/default/pin edits, private vocals, CPU timing, install or deployment.",
+    "analyzer_runtime": {
+      "candidate_pin": "08e6f0a53e0aeff956e5cfc98a2dee27fa943d75",
+      "control_pin": "e6f2cd33f65ef3605825783325dd7b4bb6aed670",
+      "default_macro": 0,
+      "candidate_macro": 1,
+      "macro": "VOXSHIFT_INNOVATION_BURG_ANALYSIS",
+      "control_analyzer": "autocorrelation-yule-walker",
+      "candidate_analyzer": "burg",
+      "burg_scratch_capacity": 512,
+      "burg_precision": "platform actual long double; no fast-math/reassociation; production and contract-off retained",
+      "diagonal_load": "Burg has no load argument; candidate declares unused zero",
+      "legacy_header_sha256": {
+        "benchmark.hpp": "9f558d88c2a3e1f22c59384fc3153ebf6aa7445162032bb25e2660f574441a4b",
+        "rt_resource.hpp": "0984265b44f13cb159108de3265187c963b202e6daa19ea5d48ecd7500b35663",
+        "runtime.hpp": "7b56b4e3b5d327ada182240f931f60cf5cf44b00a57b11927a067621409c54fb",
+        "runtime_blocks.hpp": "f66b5151a8d81854f0f4dca42549d4ef22c7d60ce61e8a4c6d1bfdeb3054f274",
+        "runtime_cmsis_fir.hpp": "2a820c5ec25655f8102e450615d0784613e13bf6a8616758f2b652151221c963",
+        "runtime_delay.hpp": "9b47dd4c97ddd1450793c0f3ee9efd68cc42d7ceb38e9699efec9f474010f12a",
+        "runtime_dynamics.hpp": "4a6236ea2270d8d3efb7a0e2ca9a3331b9d6ebc6808f059201d87b0d88783726",
+        "runtime_fft.hpp": "d5057c6d565673268d227895c7befe7b6dc361fcc87cab156c0ba432b86e81b3",
+        "runtime_filters.hpp": "8b2236875fa898af216e7ef222681804b16ab59a05d8b53aeb1ccb223df8dc26",
+        "runtime_fir.hpp": "14821c2e84503493efc91d9a1ab69892a466248d8299017ac0848a0ca549f0dc",
+        "runtime_float_quantize.hpp": "464b7bde65f2145dc54cf0c5f2a5e3f4a8b6d614ea79f7bd7a6a136fa0d7119a",
+        "runtime_fused_tdf2.hpp": "2f0e32e9470c75217ecbc3e51c07824e701b4ddf1f89550fc1502516179d069f",
+        "runtime_idle.hpp": "b7e38495dfb44093fe918714c305e856c16d9487237f4bd987ff3c79baac43c1",
+        "runtime_limiter.hpp": "3933995d31e9b3f1060db6bc4a16b49eb1e33f7223dad1a05dd4304784f2f9ae",
+        "runtime_lpc.hpp": "4dcf6d8052fb2a01ededbcb5873ffb4b562e52c29ac601551e8bd850e20a56d1",
+        "runtime_pair.hpp": "99797ef7ef311d19a2d92bdc593a3e729c95941444708c64ef1ae507af343394",
+        "runtime_pitch.hpp": "72b183a7a0b7377f57e9019f4d3ddbbe74d0164d951865ad5efc66e29bd19b0b",
+        "runtime_profile.hpp": "98930cba8b6442f8414cd3d3466c42e280b0ba014966de4dddaef2856ec5f658",
+        "runtime_reflected_mapped.hpp": "75ba25cbdb2ec10a8939faf844093a66666baaa330171ceabaac8acf4ec0103c",
+        "runtime_resampling.hpp": "c1dbc1116c405dd3e2eaa4823183d8a969db2e2bb7e25152b57cd9eaa0dfab5b",
+        "runtime_smoothing.hpp": "604a824ec3980adf16dd5854e87f898e5eea53d26c53f58ade0cafb61301ad13",
+        "runtime_tiny_state.hpp": "6679c7d17e44328104691cfbe6e850aa55148ad4eb8573fc4a84e0b26043bbee",
+        "runtime_vital.hpp": "343367d0afdc595ff68933e0d74556573bbeb655d11b56211d513fdb1aa9e81d",
+        "ui_plotter.hpp": "0f5d91aef37d0de8fdb4b956005f23647d61925b1553520ebfe5408d94f41ddf",
+        "ui_scalar_widgets.hpp": "ba9d4e97e658241d7fe669980f9e05c418f1203bad40dbe15ba9c49e1a1cf1c2",
+        "ui_spectrum.hpp": "bfc8a40f0672716e2b27c1b7914f7e9f96f11b352d934ecd91ebafbaaa6f2aa4",
+        "words.hpp": "ae1f633a277602cb2291b300171c0b476c5efa4f9b4a0ccf5cea8fb3b8663433"
+      }
+    },
+    "raw_activity_eligibility": {
+      "macro": "VOXSHIFT_INNOVATION_RAW_ACTIVITY_GATE",
+      "default_macro": 0,
+      "candidate_macro": 1,
+      "support": "same unwindowed raw W512 ending at the current sample",
+      "minimum_mean_square": 1e-12,
+      "comparison": "reject if nonfinite or strictly below existing minimumAnalysisEnergy",
+      "action": "increment rejected/quiet/rawQuiet; retain held model and audible tail; no fitter/replay attempt",
+      "scope": "eligibility before fitting only; no output noise gate, limiter, reset or gain/delay fitting",
+      "expected_boundary": "ring-only fits avoided; active-window cutoff overshoot remains an independent outcome"
+    }
+  },
+  "policy_path": "tests/fixtures/innovation-u5-policy.json",
+  "u1_policy": {
+    "schema": "voxshift-innovation-u1-policy-v1",
+    "scope": "Standalone compiled InnovationFormantPolicy only, opt-in; no live engine, CPU, listening, device, MPC or production-default claim",
+    "pin": "e6f2cd33f65ef3605825783325dd7b4bb6aed670",
+    "sample_rate": 48000,
+    "model": {
+      "window_samples": 128,
+      "window": "symmetric Hann",
+      "order": 16,
+      "hop_samples": 32,
+      "relative_diagonal_load": 0.001,
+      "reflection_limit": 0.98,
+      "minimum_windowed_energy": 1e-12,
+      "analysis_only_band": [
+        80,
+        10000
+      ]
+    },
+    "transition": {
+      "replay_samples": 512,
+      "replay": "bounded actual past, zero initialized; residual IIR tail error is not guaranteed absent",
+      "crossfade_samples": 32,
+      "publication": "whole accepted model after successful replay",
+      "ratio": "held per bank; latest valid request sampled on model hop"
+    },
+    "audible_input": "full-band raw innovation; no normalization, limiter, output bandpass or audio queue",
+    "ratio_map": "lambda=(1-F)/(1+F); exact warped center atan law, not uniform high-frequency scaling",
+    "ratios": [
+      0.5,
+      1,
+      2
+    ],
+    "fixtures": {
+      "seed": 15015,
+      "source_pole_centers_hz": [
+        800,
+        1600,
+        3200
+      ],
+      "source_bandwidths_hz": [
+        180,
+        220,
+        320
+      ],
+      "source_gain": 2e-05,
+      "noise_white_std": 0.2,
+      "voice_f0_hz": 110,
+      "voice_excitation": "sum h=1..64 of 0.02*sin(2*pi*h*110*t)/h",
+      "samples": 96000,
+      "tail_samples": 48000,
+      "spectral_region": [
+        24000,
+        96000
+      ],
+      "spectral_estimator": "Welch nperseg16384 then 50Hz sigma Gaussian smoothing of dB power; no gain/alignment fit; independent expected source freqz peaks with same smoothing",
+      "peak_selection": "maximum prominence local peak within +/-5 semitones of target, >=1dB prominence; missing peak fails",
+      "preflight_level_change": "Initial frozen draft source_gain0.002 produced peak17.6194 before any candidate render; final0.00002 sets fixed diagnostic level. Initial manifest retained. No candidate output normalization."
+    },
+    "gates": {
+      "literal_formant_center_max_semitones": 1,
+      "warp_law_center_max_semitones": 1,
+      "fixed_held_oracle_max_abs_error": 1e-06,
+      "neutral": "exact float bytes including startup/tail",
+      "no_allocation": "C++ new/delete hooks plus positive control; does not intercept C allocator/library internals",
+      "safety": "reject filter candidate abs>64; raw fallback counted as failed transform sample"
+    },
+    "not_gated": [
+      "bandwidth and fixed-gain error are descriptive",
+      "unknown-material acquisition/settling latency",
+      "all-rates voice quality",
+      "out-of-analysis-band spectral invariance"
+    ]
+  },
+  "sources": {
+    "plugins/VoxShift/src/InnovationFormantPolicy.h": "7a70d9e547e1591ae7ddc49b33cc4c6e55e0f610fe5537d1ed10c24235a8fc94",
+    "tests/innovation_formant_policy_probe.cpp": "da705ca23ef165e6cc4429c186457426739ea1c0e454d7bc83b2bf5cdcd7be00",
+    "comparison/innovation_formant_study.py": "6e34d9ae63fdb2fa64f1e2358617d0a2b754d9813d4d2ef14e31422052d22539",
+    "tests/fixtures/innovation-u5-policy.json": "8d01360b192ee5b2a7ecc0a719560acd0b351643bd51d71d22a336abddc82133",
+    "tests/fixtures/innovation-u1-policy.json": "d0e046db491ae647d8a81c322b65e99f7dd347d03e4b3bc287cb6c1dbff8a9fb",
+    "evidence/rolling100/innovation-u1-reference.json": "bc56b4fc3c8fdf69bb2df2aa778bad3ba68462e9f64b91948e7dbb83b5bdfa99",
+    "tests/fixtures/innovation-u2-policy.json": "3d3c4f1237238b51cf170d2bf3bd9f101c95b619ce79b2f216ce9ce863554d03",
+    "evidence/rolling100/innovation-u2.json": "57791fa7846a492e5319ea41db6e6e86fb0bcd148b2d61fa5656090c5808c011",
+    "tests/fixtures/innovation-u3-policy.json": "353198ca27a2c92758b86c2f410e5fab961d7b1d13beed50da2b6e3142e1f7d7",
+    "evidence/rolling100/innovation-u3.json": "263f6df78ea7e8e23c329b401ed0ecdcea615493487408ea05fa94191844d3e9",
+    "tests/fixtures/innovation-u4-policy.json": "e3f2608514530b9728dc20304a1f83f78fe07a917791abd8803d990093e526fa",
+    "evidence/rolling100/innovation-u4.json": "7df48965adebfda742818739a367beebb4de628d4cb31cce42a81fb18097da52"
+  },
+  "fixture": {
+    "source_sha256": "1b8969e5292d418afe9e81fddd2d5080f1633365f22d5387d0acad529399b3ab",
+    "coefficients": [
+      1.0,
+      -5.683299169115682,
+      13.66528130243193,
+      -17.79593209632135,
+      13.239678751680916,
+      -5.335705460999555,
+      0.9100572406760248
+    ],
+    "frames": 144000,
+    "channels": [
+      "noise",
+      "voice110Hz"
+    ],
+    "raw_peak": [
+      0.1761942356824875,
+      0.026888659223914146
+    ],
+    "analytic_peaks": [
+      {
+        "hz": 805.206298828125,
+        "db": 3.015894206480086,
+        "prominence_db": 15.096898502783905
+      },
+      {
+        "hz": 1569.671630859375,
+        "db": -2.254764920806548,
+        "prominence_db": 3.67722070304191
+      },
+      {
+        "hz": 3141.8151855468755,
+        "db": -24.620564358780516,
+        "prominence_db": 2.403489491021311
+      }
+    ],
+    "source_measured_peaks": [
+      [
+        {
+          "hz": 805.6640625,
+          "db": -54.89982604980469,
+          "prominence_db": 18.590057373046875
+        },
+        {
+          "hz": 1567.3828125,
+          "db": -60.65964889526367,
+          "prominence_db": 3.345996856689453
+        },
+        {
+          "hz": 3102.5390625,
+          "db": -82.82564544677734,
+          "prominence_db": 2.3969650268554688
+        }
+      ],
+      [
+        {
+          "hz": 861.328125,
+          "db": -121.8465805053711,
+          "prominence_db": 6.248970031738281
+        },
+        {
+          "hz": 1546.875,
+          "db": -131.13177490234375,
+          "prominence_db": 12.998031616210938
+        },
+        {
+          "hz": 3073.2421875,
+          "db": -159.7362518310547,
+          "prominence_db": 7.4730987548828125
+        }
+      ]
+    ],
+    "source_qualified": false,
+    "channel_source_qualified": {
+      "noise": true,
+      "voice110Hz": false
+    }
+  },
+  "source_matches_original_u1": true,
+  "candidate_ids": [
+    "u5-burg-raw-activity"
+  ],
+  "cpu_timing_requested": false,
+  "candidate_outputs_exist_at_declaration": false
+}

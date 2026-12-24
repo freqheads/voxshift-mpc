@@ -104,7 +104,7 @@ folder. Rescan or restart the host. This does not remove your audio or projects.
 | Knobs work but artwork or buttons look stale | Check that the matching binary and complete `Plugin Skins` folder were updated together, then reload after saving your project. |
 | Link does not match the knobs | Enabling Link keeps Pitch in place and snaps Formant to it. Moving either knob then sets both to the same value. Disable Link to adjust them independently. Check that the current binary and skin were installed together and reloaded. |
 | Quantize or Robot follows poorly | Use a clean monophonic vocal and put reverb/delay after VoxShift. |
-| Live monitoring feels late | On MPC, choose Neutral in Transpose for no added plugin delay. Shifting and tuning still use 2,048 samples; returning to the immediate path requires quiet audio and tails. VST3 always uses 2,048 samples. See the [user guide](USER_GUIDE.md#latency-and-input-limits). |
+| Live monitoring feels late | With the default Studio build on MPC, choose Neutral in Transpose for no added plugin delay. Studio shifting and tuning use 2,048 samples; returning to the immediate path requires quiet audio and tails. Default Studio VST3 uses 2,048 samples. Experimental rolling builds have no fixed output queue and remain unqualified for production; see the [renderer guide](api/renderers.md) and [monitoring limits](USER_GUIDE.md#latency-and-input-limits). |
 | Output clips | Lower Output, Drive or the input level; VoxShift has no output limiter. |
 | Audio glitches under load | Increase the host buffer where available, reduce other processing or use fewer instances. CPU headroom depends on the whole project. |
 

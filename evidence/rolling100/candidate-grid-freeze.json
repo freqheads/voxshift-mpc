@@ -1,0 +1,4410 @@
+{
+  "schema": "voxshift-rolling100-candidate-grid-freeze-v1",
+  "policy": {
+    "schema": "voxshift-rolling100-candidate-grid-policy-v1",
+    "objective": "Actual latest combined rolling-engine synthetic full9grid diagnosis with independently selected final-output F0, source-calibrated formant centers and octave-up residual-source leakage. No production promotion.",
+    "profile": {
+      "maxCaptureIntervalMs": 1,
+      "modelGainTimeSeconds": 0.00035,
+      "minimumPitchWindowPeriods": 1,
+      "maximumFormantSemitones": 24,
+      "initializePitchFromFirstEstimate": true,
+      "invalidateModelOnUnvoiced": true,
+      "adaptivePitchAnalysis": true,
+      "allowProvisionalPitch": true,
+      "analysisReference": "stableEnergyChannel",
+      "stabilizeTargetPhase": true,
+      "scaleSourcePhaseResiduals": true,
+      "envelopeProfile": "vocal180Hz2F0",
+      "cycleTransformMode": "adaptiveSourceOversampled"
+    },
+    "grid": [
+      [
+        -12,
+        -12
+      ],
+      [
+        -12,
+        0
+      ],
+      [
+        -12,
+        12
+      ],
+      [
+        0,
+        -12
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        12
+      ],
+      [
+        12,
+        -12
+      ],
+      [
+        12,
+        0
+      ],
+      [
+        12,
+        12
+      ]
+    ],
+    "controls": {
+      "pitch_st": "grid",
+      "formant_st": "grid",
+      "mode": 0,
+      "drive": 0,
+      "mix": 1,
+      "gain": 1,
+      "bypass": false,
+      "link": false
+    },
+    "sample_rate": 48000,
+    "block": 128,
+    "source_fixtures": "Exact comparison/rolling100_development.py fixtures(): steady65,steady110,steady220,am110,vibrato110,glide110to220,material110. All57600frames, initial silence/fade/body/tail preserved byteforbyte.",
+    "yin": {
+      "fmin": 25.0,
+      "fmax": 2200.0,
+      "threshold": 0.15,
+      "rms_floor": 1e-06,
+      "channel": 0
+    },
+    "analysis_windows_frames": [
+      [
+        19200,
+        26880
+      ],
+      [
+        33600,
+        41280
+      ]
+    ],
+    "pitch_calibration": "Before captures, raw source and0.2sin target at phase integrated from fixturefrequency use same independentYIN settings. Input and ideal must both be voiced andwithin25c of their same-support meanfrequency to qualify output verdict. Retain every output unvoiced and unqualified case; do not modify stationary observer for dynamics.",
+    "formant_sources": [
+      "steady65",
+      "steady110",
+      "steady220",
+      "am110"
+    ],
+    "formant_window_frames": [
+      19200,
+      40800
+    ],
+    "formant_observer": "Reuse realtime_validation.resonances: top3>3dB prominent independent harmonic-amplitude peaks, local3point log interpolation, OUTPUT observedYIN F0 only. Source-only ideal envelopes calibrate identifiable indices; require3peak observation and>=2 idealidentifiableindices. Literal centers800,1600,3200 timesF, unchanged1stgate. No fitted shape/gain.",
+    "thresholds": {
+      "pitch_max_absolute_cents": 25,
+      "identifiable_formant_max_error_st": 1,
+      "octave_up_source_odd_power_relative_wet_rms_max_dBr": -30,
+      "ordinary_runtime_failure_counters": 0,
+      "neutral": "ExactFloat source bytes, controlsP0F0,Drive0,Mix1,Gain1,Bypassoff"
+    },
+    "scope": "Standalone actual .tick engine, one48000Hz/block128 productioncompilerrecipe, no native/VST3/MPC, natural vocals, listening, CPUtiming or sub5ms transformedresponse qualification. Zero audioqueue and model history remain separate."
+  },
+  "package": {
+    "package": "freqheads-dsp-lab",
+    "version": "1.2.0.dev9",
+    "source_commit": "efad9cf9ab572b5a75f5a61f5e653a7e1c720c61"
+  },
+  "dependencies": {
+    "comparison/rolling100_candidate_grid.py": "aa36c8b01edc7ecff77849bf10770dd99b4eff49592a9af7f2c8fd880f410b17",
+    "tests/rolling100_050_candidate_probe.cpp": "9b690256ab4500dc422576865b825ad5de7954cc8b98315cbc7ce823a653d04f",
+    "tests/fixtures/rolling100-candidate-grid-policy.json": "f07683bb137ef82c3e823232616b01e64cef24c7830174391b9b4103f171e424",
+    "plugins/VoxShift/src/AdaptiveVoiceTracker.h": "f7e7eae62ddf38a7ea0553a8e72aeef0ed97d9bb957ed9bae28cac1a81c40456",
+    "plugins/VoxShift/src/CycleEnvelopePolicy.h": "4a2075675fab31f0c07c60dd75f97ac0312c58501f3f0e0ed202466ead8d0f6c",
+    "plugins/VoxShift/src/CyclePhasePolicy.h": "5cfc1ec51d326f80acb1513ee095e704572b121ac467e24fb2a63569f35cd639",
+    "plugins/VoxShift/src/CycleResidualPhasePolicy.h": "824c85b1e440c78fb11121e10917734e864d3e6c1c7f6c42e45be9ab4bc29f77",
+    "plugins/VoxShift/src/CycleTransformPolicy.h": "7a638f757639281cc87f5ff95af4bac7a416e74cc054987b6ad6d8195ae30a53",
+    "plugins/VoxShift/src/InnovationFormantPolicy.h": "7a70d9e547e1591ae7ddc49b33cc4c6e55e0f610fe5537d1ed10c24235a8fc94",
+    "plugins/VoxShift/src/LowLatencyVoiceEngine.h": "1ef014b253a57a70aea909fbbb4cb44fb7e4b9c946358e100396bf61f7e7b269",
+    "plugins/VoxShift/src/PitchCorrectionGuard.h": "d5cf0c7c272bc4a8669cd634a5b02131d2daa555ad011c0126994732b667fcb1",
+    "plugins/VoxShift/src/VoiceAnalysisReference.h": "d1b75a7060bb8aea00e400711b677968791e0133ed6bf6dca497135ab615eed4",
+    "plugins/VoxShift/src/VoiceEngine.h": "fb7d542cfa2fe3ea9c6cf437b2a0a2a2c02079d84c32db24006c5d0aa6c1b788",
+    "comparison/rolling100_development.py": "e85281f97f1fe8bf5f3d14fc0aea4d9783a0f16ca5e9bfb033cc60bd6dcd621c",
+    "comparison/realtime_validation.py": "adf0e489663dda9eb98e08b9782c67cca3f4240e752974427678de182799d754",
+    "comparison/parameter100_features.py": "969d9b4bc098935ec2a469f82072301cfec03d158b3c71ec93f8f6c22d1d0f08"
+  },
+  "frozen_headers": {
+    "LowLatencyVoiceEngine.h": "1ef014b253a57a70aea909fbbb4cb44fb7e4b9c946358e100396bf61f7e7b269",
+    "CycleEnvelopePolicy.h": "4a2075675fab31f0c07c60dd75f97ac0312c58501f3f0e0ed202466ead8d0f6c",
+    "VoiceAnalysisReference.h": "d1b75a7060bb8aea00e400711b677968791e0133ed6bf6dca497135ab615eed4",
+    "PitchCorrectionGuard.h": "d5cf0c7c272bc4a8669cd634a5b02131d2daa555ad011c0126994732b667fcb1",
+    "VoiceEngine.h": "fb7d542cfa2fe3ea9c6cf437b2a0a2a2c02079d84c32db24006c5d0aa6c1b788",
+    "InnovationFormantPolicy.h": "7a70d9e547e1591ae7ddc49b33cc4c6e55e0f610fe5537d1ed10c24235a8fc94",
+    "CyclePhasePolicy.h": "5cfc1ec51d326f80acb1513ee095e704572b121ac467e24fb2a63569f35cd639",
+    "CycleTransformPolicy.h": "7a638f757639281cc87f5ff95af4bac7a416e74cc054987b6ad6d8195ae30a53",
+    "CycleResidualPhasePolicy.h": "824c85b1e440c78fb11121e10917734e864d3e6c1c7f6c42e45be9ab4bc29f77",
+    "AdaptiveVoiceTracker.h": "f7e7eae62ddf38a7ea0553a8e72aeef0ed97d9bb957ed9bae28cac1a81c40456"
+  },
+  "fixtures": {
+    "steady65": {
+      "sha256": "f608b6385950303a7d25da757acbfb58fdababad38d5a4726a8922b71bbbd0db",
+      "frames": 57600,
+      "fixed_input_gain": 0.05170386932487655
+    },
+    "steady110": {
+      "sha256": "138345f0008b08b8e4a44b680f46dc9d2e14a89659b49c95c4eaf329e3fb7e51",
+      "frames": 57600,
+      "fixed_input_gain": 0.06726178747776447
+    },
+    "steady220": {
+      "sha256": "3797651a046d4663c11c8c611f787ca3e03a924794f0a974c2d8aa0793598de4",
+      "frames": 57600,
+      "fixed_input_gain": 0.09516008023032625
+    },
+    "am110": {
+      "sha256": "d2e96357d9ca121b76ae243320b386d70d7ad4350062e0bb258d580ea7e7e56b",
+      "frames": 57600,
+      "fixed_input_gain": 0.06726178747776447
+    },
+    "vibrato110": {
+      "sha256": "34351fa6c89b992c7e7c85cdfb975102a243a43c5365c31f008b3c3ecf8f4bc4",
+      "frames": 57600,
+      "fixed_input_gain": 0.06634473322214016
+    },
+    "glide110to220": {
+      "sha256": "e6929632a37774768fa216445ddca6733c4323f4aaef3d4d6135a3d6ef833b05",
+      "frames": 57600,
+      "fixed_input_gain": 0.07550735566756672
+    },
+    "material110": {
+      "sha256": "455032b4f8920d468e904e3b50fbe4291fad56dab452eaad083fdcdea665cee8",
+      "frames": 57600,
+      "fixed_input_gain": 0.06726178747776447
+    }
+  },
+  "pitch_calibration": {
+    "steady65": [
+      {
+        "support_frames": [
+          19200,
+          26880
+        ],
+        "truth_mean_hz": 65.0,
+        "raw": {
+          "voiced": true,
+          "reason": "voiced",
+          "frequency_hz": 65.00010921847088,
+          "confidence": 0.9934567190358379,
+          "rms": 0.12609533112326926,
+          "candidates": [
+            {
+              "lag_samples": 738,
+              "period_samples": 738.460297638392,
+              "frequency_hz": 65.00010921847088,
+              "normalized_difference": 0.006543280964162137,
+              "confidence": 0.9934567190358379
+            },
+            {
+              "lag_samples": 1477,
+              "period_samples": 1476.9250950866206,
+              "frequency_hz": 32.499955589951455,
+              "normalized_difference": 0.0001825546561140137,
+              "confidence": 0.999817445343886
+            }
+          ],
+          "analysis": {
+            "sample_rate": 48000.0,
+            "fmin": 25.0,
+            "fmax": 2200.0,
+            "threshold": 0.15,
+            "rms_floor": 1e-06,
+            "channel": 0,
+            "start_frame": 19200,
+            "stop_frame": 26880,
+            "min_lag_samples": 22,
+            "max_lag_samples": 1920,
+            "comparison_frames": 5759,
+            "interpolation_max_samples": 0.5,
+            "difference_policy": "fixed comparison length; full-rate FFT correlation",
+            "difference_conditioning": "subtract first selected sample for constant-offset-invariant arithmetic; raw RMS/input unchanged",
+            "normalization": "cumulative mean squared difference; no audio normalization"
+          },
+          "error_cents": 0.002908962718700469
+        },
+        "ideal_sine_targets": {
+          "-12": {
+            "voiced": true,
+            "reason": "voiced",
+            "frequency_hz": 32.50000664863641,
+            "confidence": 0.9999999480044179,
+            "rms": 0.1407922398335952,
+            "candidates": [
+              {
+                "lag_samples": 1477,
+                "period_samples": 1476.9227747839223,
+                "frequency_hz": 32.50000664863641,
+                "normalized_difference": 5.199558211730732e-08,
+                "confidence": 0.9999999480044179
+              }
+            ],
+            "analysis": {
+              "sample_rate": 48000.0,
+              "fmin": 25.0,
+              "fmax": 2200.0,
+              "threshold": 0.15,
+              "rms_floor": 1e-06,
+              "channel": 0,
+              "start_frame": 19200,
+              "stop_frame": 26880,
+              "min_lag_samples": 22,
+              "max_lag_samples": 1920,
+              "comparison_frames": 5759,
+              "interpolation_max_samples": 0.5,
+              "difference_policy": "fixed comparison length; full-rate FFT correlation",
+              "difference_conditioning": "subtract first selected sample for constant-offset-invariant arithmetic; raw RMS/input unchanged",
+              "normalization": "cumulative mean squared difference; no audio normalization"
+            },
+            "error_cents": 0.00035416444781903394
+          },
+          "0": {
+            "voiced": true,
+            "reason": "voiced",
+            "frequency_hz": 65.00001906185817,
+            "confidence": 0.9999923629495798,
+            "rms": 0.1419381549319694,
+            "candidates": [
+              {
+                "lag_samples": 738,
+                "period_samples": 738.4613219008464,
+                "frequency_hz": 65.00001906185817,
+                "normalized_difference": 7.637050420145864e-06,
+                "confidence": 0.9999923629495798
+              },
+              {
+                "lag_samples": 1477,
+                "period_samples": 1476.9228226855967,
+                "frequency_hz": 32.500005594549684,
+                "normalized_difference": 2.1226617337613308e-07,
+                "confidence": 0.9999997877338266
+              }
+            ],
+            "analysis": {
+              "sample_rate": 48000.0,
+              "fmin": 25.0,
+              "fmax": 2200.0,
+              "threshold": 0.15,
+              "rms_floor": 1e-06,
+              "channel": 0,
+              "start_frame": 19200,
+              "stop_frame": 26880,
+              "min_lag_samples": 22,
+              "max_lag_samples": 1920,
+              "comparison_frames": 5759,
+              "interpolation_max_samples": 0.5,
+              "difference_policy": "fixed comparison length; full-rate FFT correlation",
+              "difference_conditioning": "subtract first selected sample for constant-offset-invariant arithmetic; raw RMS/input unchanged",
+              "normalization": "cumulative mean squared difference; no audio normalization"
+            },
+            "error_cents": 0.0005077005084839543
+          },
+          "12": {
+            "voiced": true,
+            "reason": "voiced",
+            "frequency_hz": 130.00039429026089,
+            "confidence": 0.9999922391996618,
+            "rms": 0.14158858223524767,
+            "candidates": [
+              {
+                "lag_samples": 369,
+                "period_samples": 369.22964935650174,
+                "frequency_hz": 130.00039429026089,
+                "normalized_difference": 7.760800338145153e-06,
+                "confidence": 0.9999922391996618
+              },
+              {
+                "lag_samples": 738,
+                "period_samples": 738.4613024620099,
+                "frequency_hz": 65.00002077288181,
+                "normalized_difference": 3.104349641915002e-05,
+                "confidence": 0.9999689565035809
+              },
+              {
+                "lag_samples": 1108,
+                "period_samples": 1107.692010393743,
+                "frequency_hz": 43.333344963766415,
+                "normalized_difference": 1.3808995323606382e-05,
+                "confidence": 0.9999861910046763
+              },
+              {
+                "lag_samples": 1477,
+                "period_samples": 1476.9227749456118,
+                "frequency_hz": 32.50000664507839,
+                "normalized_difference": 8.628813269910966e-07,
+                "confidence": 0.999999137118673
+              },
+              {
+                "lag_samples": 1846,
+                "period_samples": 1846.1536181251981,
+                "frequency_hz": 26.000003211403858,
+                "normalized_difference": 3.451100970602845e-06,
+                "confidence": 0.9999965488990294
+              }
+            ],
+            "analysis": {
+              "sample_rate": 48000.0,
+              "fmin": 25.0,
+              "fmax": 2200.0,
+              "threshold": 0.15,
+              "rms_floor": 1e-06,
+              "channel": 0,
+              "start_frame": 19200,
+              "stop_frame": 26880,
+              "min_lag_samples": 22,
+              "max_lag_samples": 1920,
+              "comparison_frames": 5759,
+              "interpolation_max_samples": 0.5,
+              "difference_policy": "fixed comparison length; full-rate FFT correlation",
+              "difference_conditioning": "subtract first selected sample for constant-offset-invariant arithmetic; raw RMS/input unchanged",
+              "normalization": "cumulative mean squared difference; no audio normalization"
+            },
+            "error_cents": 0.0052508283823164605
+          }
+        }
+      },
+      {
+        "support_frames": [
+          33600,
+          41280
+        ],
+        "truth_mean_hz": 65.0,
+        "raw": {
+          "voiced": true,
+          "reason": "voiced",
+          "frequency_hz": 65.00013521005295,
+          "confidence": 0.9932739533180689,
+          "rms": 0.12346179620467293,
+          "candidates": [
+            {
+              "lag_samples": 738,
+              "period_samples": 738.4600023505228,
+              "frequency_hz": 65.00013521005295,
+              "normalized_difference": 0.006726046681931063,
+              "confidence": 0.9932739533180689
+            },
+            {
+              "lag_samples": 1477,
+              "period_samples": 1476.9241806836897,
+              "frequency_hz": 32.49997571153592,
+              "normalized_difference": 0.00018777912649312078,
+              "confidence": 0.9998122208735069
+            }
+          ],
+          "analysis": {
+            "sample_rate": 48000.0,
+            "fmin": 25.0,
+            "fmax": 2200.0,
+            "threshold": 0.15,
+            "rms_floor": 1e-06,
+            "channel": 0,
+            "start_frame": 33600,
+            "stop_frame": 41280,
+            "min_lag_samples": 22,
+            "max_lag_samples": 1920,
+            "comparison_frames": 5759,
+            "interpolation_max_samples": 0.5,
+            "difference_policy": "fixed comparison length; full-rate FFT correlation",
+            "difference_conditioning": "subtract first selected sample for constant-offset-invariant arithmetic; raw RMS/input unchanged",
+            "normalization": "cumulative mean squared difference; no audio normalization"
+          },
+          "error_cents": 0.0036012308304477934
+        },
+        "ideal_sine_targets": {
+          "-12": {
+            "voiced": true,
+            "reason": "voiced",
+            "frequency_hz": 32.500007953300184,
+            "confidence": 0.9999999448672836,
+            "rms": 0.1420476864475312,
+            "candidates": [
+              {
+                "lag_samples": 1477,
+                "period_samples": 1476.922715495086,
+                "frequency_hz": 32.500007953300184,
+                "normalized_difference": 5.513271634938251e-08,
+                "confidence": 0.9999999448672836
+              }
+            ],
+            "analysis": {
+              "sample_rate": 48000.0,
+              "fmin": 25.0,
+              "fmax": 2200.0,
+              "threshold": 0.15,
+              "rms_floor": 1e-06,
+              "channel": 0,
+              "start_frame": 33600,
+              "stop_frame": 41280,
+              "min_lag_samples": 22,
+              "max_lag_samples": 1920,
+              "comparison_frames": 5759,
+              "interpolation_max_samples": 0.5,
+              "difference_policy": "fixed comparison length; full-rate FFT correlation",
+              "difference_conditioning": "subtract first selected sample for constant-offset-invariant arithmetic; raw RMS/input unchanged",
+              "normalization": "cumulative mean squared difference; no audio normalization"
+            },
+            "error_cents": 0.0004236622275465077
+          },
+          "0": {
+            "voiced": true,
+            "reason": "voiced",
+            "frequency_hz": 65.00001906185804,
+            "confidence": 0.9999923629495797,
+            "rms": 0.1419381549319694,
+            "candidates": [
+              {
+                "lag_samples": 738,
+                "period_samples": 738.4613219008479,
+                "frequency_hz": 65.00001906185804,
+                "normalized_difference": 7.637050420268795e-06,
+                "confidence": 0.9999923629495797
+              },
+              {
+                "lag_samples": 1477,
+                "period_samples": 1476.9228226855967,
+                "frequency_hz": 32.500005594549684,
+                "normalized_difference": 2.1226617337613308e-07,
+                "confidence": 0.9999997877338266
+              }
+            ],
+            "analysis": {
+              "sample_rate": 48000.0,
+              "fmin": 25.0,
+              "fmax": 2200.0,
+              "threshold": 0.15,
+              "rms_floor": 1e-06,
+              "channel": 0,
+              "start_frame": 33600,
+              "stop_frame": 41280,
+              "min_lag_samples": 22,
+              "max_lag_samples": 1920,
+              "comparison_frames": 5759,
+              "interpolation_max_samples": 0.5,
+              "difference_policy": "fixed comparison length; full-rate FFT correlation",
+              "difference_conditioning": "subtract first selected sample for constant-offset-invariant arithmetic; raw RMS/input unchanged",
+              "normalization": "cumulative mean squared difference; no audio normalization"
+            },
+            "error_cents": 0.0005077005054086658
+          },
+          "12": {
+            "voiced": true,
+            "reason": "voiced",
+            "frequency_hz": 130.0003942902609,
+            "confidence": 0.9999922391996621,
+            "rms": 0.14158858223524767,
+            "candidates": [
+              {
+                "lag_samples": 369,
+                "period_samples": 369.2296493565017,
+                "frequency_hz": 130.0003942902609,
+                "normalized_difference": 7.760800337897962e-06,
+                "confidence": 0.9999922391996621
+              },
+              {
+                "lag_samples": 738,
+                "period_samples": 738.4613024620104,
+                "frequency_hz": 65.00002077288177,
+                "normalized_difference": 3.104349641915002e-05,
+                "confidence": 0.9999689565035809
+              },
+              {
+                "lag_samples": 1108,
+                "period_samples": 1107.6920103937432,
+                "frequency_hz": 43.33334496376641,
+                "normalized_difference": 1.3808995323482676e-05,
+                "confidence": 0.9999861910046766
+              },
+              {
+                "lag_samples": 1477,
+                "period_samples": 1476.9227749456118,
+                "frequency_hz": 32.50000664507839,
+                "normalized_difference": 8.628813269910966e-07,
+                "confidence": 0.999999137118673
+              },
+              {
+                "lag_samples": 1846,
+                "period_samples": 1846.1536181251981,
+                "frequency_hz": 26.000003211403858,
+                "normalized_difference": 3.4511009704791824e-06,
+                "confidence": 0.9999965488990296
+              }
+            ],
+            "analysis": {
+              "sample_rate": 48000.0,
+              "fmin": 25.0,
+              "fmax": 2200.0,
+              "threshold": 0.15,
+              "rms_floor": 1e-06,
+              "channel": 0,
+              "start_frame": 33600,
+              "stop_frame": 41280,
+              "min_lag_samples": 22,
+              "max_lag_samples": 1920,
+              "comparison_frames": 5759,
+              "interpolation_max_samples": 0.5,
+              "difference_policy": "fixed comparison length; full-rate FFT correlation",
+              "difference_conditioning": "subtract first selected sample for constant-offset-invariant arithmetic; raw RMS/input unchanged",
+              "normalization": "cumulative mean squared difference; no audio normalization"
+            },
+            "error_cents": 0.00525082838270087
+          }
+        }
+      }
+    ],
+    "steady110": [
+      {
+        "support_frames": [
+          19200,
+          26880
+        ],
+        "truth_mean_hz": 110.0,
+        "raw": {
+          "voiced": true,
+          "reason": "voiced",
+          "frequency_hz": 110.00094064975572,
+          "confidence": 0.9958127237354222,
+          "rms": 0.12529598872446882,
+          "candidates": [
+            {
+              "lag_samples": 436,
+              "period_samples": 436.35990489238236,
+              "frequency_hz": 110.00094064975572,
+              "normalized_difference": 0.004187276264577847,
+              "confidence": 0.9958127237354222
+            },
+            {
+              "lag_samples": 873,
+              "period_samples": 872.7309382568022,
+              "frequency_hz": 54.999768996244676,
+              "normalized_difference": 0.0023592470188665985,
+              "confidence": 0.9976407529811334
+            },
+            {
+              "lag_samples": 1309,
+              "period_samples": 1309.0892795879577,
+              "frequency_hz": 36.66671230789411,
+              "normalized_difference": 0.00026255197535717006,
+              "confidence": 0.9997374480246428
+            },
+            {
+              "lag_samples": 1745,
+              "period_samples": 1745.4531151124613,
+              "frequency_hz": 27.500022535355992,
+              "normalized_difference": 0.006536203576539869,
+              "confidence": 0.9934637964234602
+            }
+          ],
+          "analysis": {
+            "sample_rate": 48000.0,
+            "fmin": 25.0,
+            "fmax": 2200.0,
+            "threshold": 0.15,
+            "rms_floor": 1e-06,
+            "channel": 0,
+            "start_frame": 19200,
+            "stop_frame": 26880,
+            "min_lag_samples": 22,
+            "max_lag_samples": 1920,
+            "comparison_frames": 5759,
+            "interpolation_max_samples": 0.5,
+            "difference_policy": "fixed comparison length; full-rate FFT correlation",
+            "difference_conditioning": "subtract first selected sample for constant-offset-invariant arithmetic; raw RMS/input unchanged",
+            "normalization": "cumulative mean squared difference; no audio normalization"
+          },
+          "error_cents": 0.014804344750075736
+        },
+        "ideal_sine_targets": {
+          "-12": {
+            "voiced": true,
+            "reason": "voiced",
+            "frequency_hz": 55.00002653112959,
+            "confidence": 0.9999980387412762,
+            "rms": 0.14180500440304028,
+            "candidates": [
+              {
+                "lag_samples": 873,
+                "period_samples": 872.7268517376509,
+                "frequency_hz": 55.00002653112959,
+                "normalized_difference": 1.9612587237943658e-06,
+                "confidence": 0.9999980387412762
+              },
+              {
+                "lag_samples": 1745,
+                "period_samples": 1745.4544472685216,
+                "frequency_hz": 27.50000154694135,
+                "normalized_difference": 5.445049414213353e-06,
+                "confidence": 0.9999945549505858
+              }
+            ],
+            "analysis": {
+              "sample_rate": 48000.0,
+              "fmin": 25.0,
+              "fmax": 2200.0,
+              "threshold": 0.15,
+              "rms_floor": 1e-06,
+              "channel": 0,
+              "start_frame": 19200,
+              "stop_frame": 26880,
+              "min_lag_samples": 22,
+              "max_lag_samples": 1920,
+              "comparison_frames": 5759,
+              "interpolation_max_samples": 0.5,
+              "difference_policy": "fixed comparison length; full-rate FFT correlation",
+              "difference_conditioning": "subtract first selected sample for constant-offset-invariant arithmetic; raw RMS/input unchanged",
+              "normalization": "cumulative mean squared difference; no audio normalization"
+            },
+            "error_cents": 0.0008351197059982861
+          },
+          "0": {
+            "voiced": true,
+            "reason": "voiced",
+            "frequency_hz": 110.00016357332483,
+            "confidence": 0.9999862302965491,
+            "rms": 0.14112017097542148,
+            "candidates": [
+              {
+                "lag_samples": 436,
+                "period_samples": 436.3629874786846,
+                "frequency_hz": 110.00016357332483,
+                "normalized_difference": 1.3769703450918751e-05,
+                "confidence": 0.9999862302965491
+              },
+              {
+                "lag_samples": 873,
+                "period_samples": 872.7268919049066,
+                "frequency_hz": 55.00002399975334,
+                "normalized_difference": 7.753580199185759e-06,
+                "confidence": 0.9999922464198008
+              },
+              {
+                "lag_samples": 1309,
+                "period_samples": 1309.0906109634948,
+                "frequency_hz": 36.66667501699661,
+                "normalized_difference": 8.612295870530828e-07,
+                "confidence": 0.9999991387704129
+              },
+              {
+                "lag_samples": 1745,
+                "period_samples": 1745.454464713324,
+                "frequency_hz": 27.500001272094824,
+                "normalized_difference": 2.152777463541378e-05,
+                "confidence": 0.9999784722253646
+              }
+            ],
+            "analysis": {
+              "sample_rate": 48000.0,
+              "fmin": 25.0,
+              "fmax": 2200.0,
+              "threshold": 0.15,
+              "rms_floor": 1e-06,
+              "channel": 0,
+              "start_frame": 19200,
+              "stop_frame": 26880,
+              "min_lag_samples": 22,
+              "max_lag_samples": 1920,
+              "comparison_frames": 5759,
+              "interpolation_max_samples": 0.5,
+              "difference_policy": "fixed comparison length; full-rate FFT correlation",
+              "difference_conditioning": "subtract first selected sample for constant-offset-invariant arithmetic; raw RMS/input unchanged",
+              "normalization": "cumulative mean squared difference; no audio normalization"
+            },
+            "error_cents": 0.002574395444486819
+          },
+          "12": {
+            "voiced": true,
+            "reason": "voiced",
+            "frequency_hz": 220.00206887413157,
+            "confidence": 0.9999863646488149,
+            "rms": 0.14133572264928562,
+            "candidates": [
+              {
+                "lag_samples": 218,
+                "period_samples": 218.1797664251146,
+                "frequency_hz": 220.00206887413157,
+                "normalized_difference": 1.3635351185159733e-05,
+                "confidence": 0.9999863646488149
+              },
+              {
+                "lag_samples": 436,
+                "period_samples": 436.3629506728541,
+                "frequency_hz": 110.00017285148965,
+                "normalized_difference": 5.454165688045819e-05,
+                "confidence": 0.9999454583431195
+              },
+              {
+                "lag_samples": 655,
+                "period_samples": 654.5451819912337,
+                "frequency_hz": 73.33336386951339,
+                "normalized_difference": 8.534683816573145e-05,
+                "confidence": 0.9999146531618343
+              },
+              {
+                "lag_samples": 873,
+                "period_samples": 872.7268654592607,
+                "frequency_hz": 55.00002566638148,
+                "normalized_difference": 3.071376201616077e-05,
+                "confidence": 0.9999692862379839
+              },
+              {
+                "lag_samples": 1091,
+                "period_samples": 1090.9086806075475,
+                "frequency_hz": 44.00001654883514,
+                "normalized_difference": 3.4119125339390092e-06,
+                "confidence": 0.999996588087466
+              },
+              {
+                "lag_samples": 1309,
+                "period_samples": 1309.0905611319674,
+                "frequency_hz": 36.66667641274147,
+                "normalized_difference": 3.411430186182278e-06,
+                "confidence": 0.9999965885698138
+              },
+              {
+                "lag_samples": 1527,
+                "period_samples": 1527.2724841280922,
+                "frequency_hz": 31.428576432058765,
+                "normalized_difference": 3.069973217986497e-05,
+                "confidence": 0.9999693002678202
+              },
+              {
+                "lag_samples": 1745,
+                "period_samples": 1745.4544430125125,
+                "frequency_hz": 27.500001613995668,
+                "normalized_difference": 8.527025846447397e-05,
+                "confidence": 0.9999147297415355
+              }
+            ],
+            "analysis": {
+              "sample_rate": 48000.0,
+              "fmin": 25.0,
+              "fmax": 2200.0,
+              "threshold": 0.15,
+              "rms_floor": 1e-06,
+              "channel": 0,
+              "start_frame": 19200,
+              "stop_frame": 26880,
+              "min_lag_samples": 22,
+              "max_lag_samples": 1920,
+              "comparison_frames": 5759,
+              "interpolation_max_samples": 0.5,
+              "difference_policy": "fixed comparison length; full-rate FFT correlation",
+              "difference_conditioning": "subtract first selected sample for constant-offset-invariant arithmetic; raw RMS/input unchanged",
+              "normalization": "cumulative mean squared difference; no audio normalization"
+            },
+            "error_cents": 0.0162804022673054
+          }
+        }
+      },
+      {
+        "support_frames": [
+          33600,
+          41280
+        ],
+        "truth_mean_hz": 110.0,
+        "raw": {
+          "voiced": true,
+          "reason": "voiced",
+          "frequency_hz": 110.00094064975569,
+          "confidence": 0.9958127237354013,
+          "rms": 0.12529598872445571,
+          "candidates": [
+            {
+              "lag_samples": 436,
+              "period_samples": 436.3599048923825,
+              "frequency_hz": 110.00094064975569,
+              "normalized_difference": 0.004187276264598704,
+              "confidence": 0.9958127237354013
+            },
+            {
+              "lag_samples": 873,
+              "period_samples": 872.7309382568023,
+              "frequency_hz": 54.99976899624467,
+              "normalized_difference": 0.002359247018867232,
+              "confidence": 0.9976407529811328
+            },
+            {
+              "lag_samples": 1309,
+              "period_samples": 1309.0892795879577,
+              "frequency_hz": 36.66671230789411,
+              "normalized_difference": 0.0002625519753671163,
+              "confidence": 0.9997374480246329
+            },
+            {
+              "lag_samples": 1745,
+              "period_samples": 1745.4531151124615,
+              "frequency_hz": 27.50002253535599,
+              "normalized_difference": 0.006536203576561353,
+              "confidence": 0.9934637964234386
+            }
+          ],
+          "analysis": {
+            "sample_rate": 48000.0,
+            "fmin": 25.0,
+            "fmax": 2200.0,
+            "threshold": 0.15,
+            "rms_floor": 1e-06,
+            "channel": 0,
+            "start_frame": 33600,
+            "stop_frame": 41280,
+            "min_lag_samples": 22,
+            "max_lag_samples": 1920,
+            "comparison_frames": 5759,
+            "interpolation_max_samples": 0.5,
+            "difference_policy": "fixed comparison length; full-rate FFT correlation",
+            "difference_conditioning": "subtract first selected sample for constant-offset-invariant arithmetic; raw RMS/input unchanged",
+            "normalization": "cumulative mean squared difference; no audio normalization"
+          },
+          "error_cents": 0.014804344749691329
+        },
+        "ideal_sine_targets": {
+          "-12": {
+            "voiced": true,
+            "reason": "voiced",
+            "frequency_hz": 55.000026531129556,
+            "confidence": 0.9999980387412762,
+            "rms": 0.14180500440304028,
+            "candidates": [
+              {
+                "lag_samples": 873,
+                "period_samples": 872.7268517376515,
+                "frequency_hz": 55.000026531129556,
+                "normalized_difference": 1.9612587237943658e-06,
+                "confidence": 0.9999980387412762
+              },
+              {
+                "lag_samples": 1745,
+                "period_samples": 1745.4544472685238,
+                "frequency_hz": 27.500001546941313,
+                "normalized_difference": 5.445049414213353e-06,
+                "confidence": 0.9999945549505858
+              }
+            ],
+            "analysis": {
+              "sample_rate": 48000.0,
+              "fmin": 25.0,
+              "fmax": 2200.0,
+              "threshold": 0.15,
+              "rms_floor": 1e-06,
+              "channel": 0,
+              "start_frame": 33600,
+              "stop_frame": 41280,
+              "min_lag_samples": 22,
+              "max_lag_samples": 1920,
+              "comparison_frames": 5759,
+              "interpolation_max_samples": 0.5,
+              "difference_policy": "fixed comparison length; full-rate FFT correlation",
+              "difference_conditioning": "subtract first selected sample for constant-offset-invariant arithmetic; raw RMS/input unchanged",
+              "normalization": "cumulative mean squared difference; no audio normalization"
+            },
+            "error_cents": 0.0008351197048450531
+          },
+          "0": {
+            "voiced": true,
+            "reason": "voiced",
+            "frequency_hz": 110.00016357332484,
+            "confidence": 0.9999862302965491,
+            "rms": 0.14112017097542148,
+            "candidates": [
+              {
+                "lag_samples": 436,
+                "period_samples": 436.36298747868454,
+                "frequency_hz": 110.00016357332484,
+                "normalized_difference": 1.3769703450918751e-05,
+                "confidence": 0.9999862302965491
+              },
+              {
+                "lag_samples": 873,
+                "period_samples": 872.7268919049073,
+                "frequency_hz": 55.00002399975329,
+                "normalized_difference": 7.753580198938486e-06,
+                "confidence": 0.9999922464198011
+              },
+              {
+                "lag_samples": 1309,
+                "period_samples": 1309.090610963495,
+                "frequency_hz": 36.6666750169966,
+                "normalized_difference": 8.612295869294938e-07,
+                "confidence": 0.999999138770413
+              },
+              {
+                "lag_samples": 1745,
+                "period_samples": 1745.4544647133234,
+                "frequency_hz": 27.50000127209483,
+                "normalized_difference": 2.1527774635290214e-05,
+                "confidence": 0.9999784722253647
+              }
+            ],
+            "analysis": {
+              "sample_rate": 48000.0,
+              "fmin": 25.0,
+              "fmax": 2200.0,
+              "threshold": 0.15,
+              "rms_floor": 1e-06,
+              "channel": 0,
+              "start_frame": 33600,
+              "stop_frame": 41280,
+              "min_lag_samples": 22,
+              "max_lag_samples": 1920,
+              "comparison_frames": 5759,
+              "interpolation_max_samples": 0.5,
+              "difference_policy": "fixed comparison length; full-rate FFT correlation",
+              "difference_conditioning": "subtract first selected sample for constant-offset-invariant arithmetic; raw RMS/input unchanged",
+              "normalization": "cumulative mean squared difference; no audio normalization"
+            },
+            "error_cents": 0.0025743954448712294
+          },
+          "12": {
+            "voiced": true,
+            "reason": "voiced",
+            "frequency_hz": 220.00206887413157,
+            "confidence": 0.999986364648815,
+            "rms": 0.14133572264928562,
+            "candidates": [
+              {
+                "lag_samples": 218,
+                "period_samples": 218.1797664251146,
+                "frequency_hz": 220.00206887413157,
+                "normalized_difference": 1.3635351185036639e-05,
+                "confidence": 0.999986364648815
+              },
+              {
+                "lag_samples": 436,
+                "period_samples": 436.3629506728541,
+                "frequency_hz": 110.00017285148965,
+                "normalized_difference": 5.454165688045819e-05,
+                "confidence": 0.9999454583431195
+              },
+              {
+                "lag_samples": 655,
+                "period_samples": 654.5451819912337,
+                "frequency_hz": 73.33336386951339,
+                "normalized_difference": 8.534683816573145e-05,
+                "confidence": 0.9999146531618343
+              },
+              {
+                "lag_samples": 873,
+                "period_samples": 872.7268654592608,
+                "frequency_hz": 55.000025666381475,
+                "normalized_difference": 3.071376201603754e-05,
+                "confidence": 0.999969286237984
+              },
+              {
+                "lag_samples": 1091,
+                "period_samples": 1090.9086806075475,
+                "frequency_hz": 44.00001654883514,
+                "normalized_difference": 3.4119125339390092e-06,
+                "confidence": 0.999996588087466
+              },
+              {
+                "lag_samples": 1309,
+                "period_samples": 1309.0905611319674,
+                "frequency_hz": 36.66667641274147,
+                "normalized_difference": 3.411430186182278e-06,
+                "confidence": 0.9999965885698138
+              },
+              {
+                "lag_samples": 1527,
+                "period_samples": 1527.2724841280922,
+                "frequency_hz": 31.428576432058765,
+                "normalized_difference": 3.069973217986497e-05,
+                "confidence": 0.9999693002678202
+              },
+              {
+                "lag_samples": 1745,
+                "period_samples": 1745.4544430125122,
+                "frequency_hz": 27.50000161399567,
+                "normalized_difference": 8.527025846435081e-05,
+                "confidence": 0.9999147297415356
+              }
+            ],
+            "analysis": {
+              "sample_rate": 48000.0,
+              "fmin": 25.0,
+              "fmax": 2200.0,
+              "threshold": 0.15,
+              "rms_floor": 1e-06,
+              "channel": 0,
+              "start_frame": 33600,
+              "stop_frame": 41280,
+              "min_lag_samples": 22,
+              "max_lag_samples": 1920,
+              "comparison_frames": 5759,
+              "interpolation_max_samples": 0.5,
+              "difference_policy": "fixed comparison length; full-rate FFT correlation",
+              "difference_conditioning": "subtract first selected sample for constant-offset-invariant arithmetic; raw RMS/input unchanged",
+              "normalization": "cumulative mean squared difference; no audio normalization"
+            },
+            "error_cents": 0.0162804022673054
+          }
+        }
+      }
+    ],
+    "steady220": [
+      {
+        "support_frames": [
+          19200,
+          26880
+        ],
+        "truth_mean_hz": 220.0,
+        "raw": {
+          "voiced": true,
+          "reason": "voiced",
+          "frequency_hz": 220.00492893707175,
+          "confidence": 0.9989611784230477,
+          "rms": 0.12624343470765145,
+          "candidates": [
+            {
+              "lag_samples": 218,
+              "period_samples": 218.17693008927765,
+              "frequency_hz": 220.00492893707175,
+              "normalized_difference": 0.001038821576952316,
+              "confidence": 0.9989611784230477
+            },
+            {
+              "lag_samples": 436,
+              "period_samples": 436.3597989049007,
+              "frequency_hz": 110.00096736789682,
+              "normalized_difference": 0.004146725283580465,
+              "confidence": 0.9958532747164195
+            },
+            {
+              "lag_samples": 655,
+              "period_samples": 654.5467692815184,
+              "frequency_hz": 73.33318603449612,
+              "normalized_difference": 0.006475409207312953,
+              "confidence": 0.9935245907926871
+            },
+            {
+              "lag_samples": 873,
+              "period_samples": 872.7307123601341,
+              "frequency_hz": 54.99978323232505,
+              "normalized_difference": 0.002337208333951162,
+              "confidence": 0.9976627916660489
+            },
+            {
+              "lag_samples": 1091,
+              "period_samples": 1090.9105891078877,
+              "frequency_hz": 43.99993957273151,
+              "normalized_difference": 0.0002600390255500006,
+              "confidence": 0.99973996097445
+            },
+            {
+              "lag_samples": 1309,
+              "period_samples": 1309.0890755054202,
+              "frequency_hz": 36.66671802410993,
+              "normalized_difference": 0.0002600305648415374,
+              "confidence": 0.9997399694351584
+            },
+            {
+              "lag_samples": 1527,
+              "period_samples": 1527.2689707307009,
+              "frequency_hz": 31.428648731752247,
+              "normalized_difference": 0.00233688411919738,
+              "confidence": 0.9976631158808026
+            },
+            {
+              "lag_samples": 1745,
+              "period_samples": 1745.4530323129277,
+              "frequency_hz": 27.500023839882093,
+              "normalized_difference": 0.00647287607180676,
+              "confidence": 0.9935271239281932
+            }
+          ],
+          "analysis": {
+            "sample_rate": 48000.0,
+            "fmin": 25.0,
+            "fmax": 2200.0,
+            "threshold": 0.15,
+            "rms_floor": 1e-06,
+            "channel": 0,
+            "start_frame": 19200,
+            "stop_frame": 26880,
+            "min_lag_samples": 22,
+            "max_lag_samples": 1920,
+            "comparison_frames": 5759,
+            "interpolation_max_samples": 0.5,
+            "difference_policy": "fixed comparison length; full-rate FFT correlation",
+            "difference_conditioning": "subtract first selected sample for constant-offset-invariant arithmetic; raw RMS/input unchanged",
+            "normalization": "cumulative mean squared difference; no audio normalization"
+          },
+          "error_cents": 0.03878658225616532
+        },
+        "ideal_sine_targets": {
+          "-12": {
+            "voiced": true,
+            "reason": "voiced",
+            "frequency_hz": 110.00016357332483,
+            "confidence": 0.9999862302965491,
+            "rms": 0.14112017097542148,
+            "candidates": [
+              {
+                "lag_samples": 436,
+                "period_samples": 436.3629874786846,
+                "frequency_hz": 110.00016357332483,
+                "normalized_difference": 1.3769703450918751e-05,
+                "confidence": 0.9999862302965491
+              },
+              {
+                "lag_samples": 873,
+                "period_samples": 872.7268919049066,
+                "frequency_hz": 55.00002399975334,
+                "normalized_difference": 7.753580199185759e-06,
+                "confidence": 0.9999922464198008
+              },
+              {
+                "lag_samples": 1309,
+                "period_samples": 1309.0906109634948,
+                "frequency_hz": 36.66667501699661,
+                "normalized_difference": 8.612295870530828e-07,
+                "confidence": 0.9999991387704129
+              },
+              {
+                "lag_samples": 1745,
+                "period_samples": 1745.454464713324,
+                "frequency_hz": 27.500001272094824,
+                "normalized_difference": 2.152777463541378e-05,
+                "confidence": 0.9999784722253646
+              }
+            ],
+            "analysis": {
+              "sample_rate": 48000.0,
+              "fmin": 25.0,
+              "fmax": 2200.0,
+              "threshold": 0.15,
+              "rms_floor": 1e-06,
+              "channel": 0,
+              "start_frame": 19200,
+              "stop_frame": 26880,
+              "min_lag_samples": 22,
+              "max_lag_samples": 1920,
+              "comparison_frames": 5759,
+              "interpolation_max_samples": 0.5,
+              "difference_policy": "fixed comparison length; full-rate FFT correlation",
+              "difference_conditioning": "subtract first selected sample for constant-offset-invariant arithmetic; raw RMS/input unchanged",
+              "normalization": "cumulative mean squared difference; no audio normalization"
+            },
+            "error_cents": 0.002574395444486819
+          },
+          "0": {
+            "voiced": true,
+            "reason": "voiced",
+            "frequency_hz": 220.00206887413157,
+            "confidence": 0.9999863646488149,
+            "rms": 0.14133572264928562,
+            "candidates": [
+              {
+                "lag_samples": 218,
+                "period_samples": 218.1797664251146,
+                "frequency_hz": 220.00206887413157,
+                "normalized_difference": 1.3635351185159733e-05,
+                "confidence": 0.9999863646488149
+              },
+              {
+                "lag_samples": 436,
+                "period_samples": 436.3629506728541,
+                "frequency_hz": 110.00017285148965,
+                "normalized_difference": 5.454165688045819e-05,
+                "confidence": 0.9999454583431195
+              },
+              {
+                "lag_samples": 655,
+                "period_samples": 654.5451819912337,
+                "frequency_hz": 73.33336386951339,
+                "normalized_difference": 8.534683816573145e-05,
+                "confidence": 0.9999146531618343
+              },
+              {
+                "lag_samples": 873,
+                "period_samples": 872.7268654592607,
+                "frequency_hz": 55.00002566638148,
+                "normalized_difference": 3.071376201616077e-05,
+                "confidence": 0.9999692862379839
+              },
+              {
+                "lag_samples": 1091,
+                "period_samples": 1090.9086806075475,
+                "frequency_hz": 44.00001654883514,
+                "normalized_difference": 3.4119125339390092e-06,
+                "confidence": 0.999996588087466
+              },
+              {
+                "lag_samples": 1309,
+                "period_samples": 1309.0905611319674,
+                "frequency_hz": 36.66667641274147,
+                "normalized_difference": 3.411430186182278e-06,
+                "confidence": 0.9999965885698138
+              },
+              {
+                "lag_samples": 1527,
+                "period_samples": 1527.2724841280922,
+                "frequency_hz": 31.428576432058765,
+                "normalized_difference": 3.069973217986497e-05,
+                "confidence": 0.9999693002678202
+              },
+              {
+                "lag_samples": 1745,
+                "period_samples": 1745.4544430125125,
+                "frequency_hz": 27.500001613995668,
+                "normalized_difference": 8.527025846447397e-05,
+                "confidence": 0.9999147297415355
+              }
+            ],
+            "analysis": {
+              "sample_rate": 48000.0,
+              "fmin": 25.0,
+              "fmax": 2200.0,
+              "threshold": 0.15,
+              "rms_floor": 1e-06,
+              "channel": 0,
+              "start_frame": 19200,
+              "stop_frame": 26880,
+              "min_lag_samples": 22,
+              "max_lag_samples": 1920,
+              "comparison_frames": 5759,
+              "interpolation_max_samples": 0.5,
+              "difference_policy": "fixed comparison length; full-rate FFT correlation",
+              "difference_conditioning": "subtract first selected sample for constant-offset-invariant arithmetic; raw RMS/input unchanged",
+              "normalization": "cumulative mean squared difference; no audio normalization"
+            },
+            "error_cents": 0.0162804022673054
+          },
+          "12": {
+            "voiced": true,
+            "reason": "voiced",
+            "frequency_hz": 440.0178435724942,
+            "confidence": 0.99998632198498,
+            "rms": 0.141500448116713,
+            "candidates": [
+              {
+                "lag_samples": 109,
+                "period_samples": 109.08648524407366,
+                "frequency_hz": 440.0178435724942,
+                "normalized_difference": 1.3678015019968119e-05,
+                "confidence": 0.99998632198498
+              },
+              {
+                "lag_samples": 218,
+                "period_samples": 218.17977852855725,
+                "frequency_hz": 220.00205666959803,
+                "normalized_difference": 5.471247962940017e-05,
+                "confidence": 0.9999452875203706
+              },
+              {
+                "lag_samples": 327,
+                "period_samples": 327.2715474581161,
+                "frequency_hz": 146.6671954003059,
+                "normalized_difference": 0.00012310346714828683,
+                "confidence": 0.9998768965328517
+              },
+              {
+                "lag_samples": 436,
+                "period_samples": 436.3629447481356,
+                "frequency_hz": 110.00017434501714,
+                "normalized_difference": 0.00021885030574542844,
+                "confidence": 0.9997811496942546
+              },
+              {
+                "lag_samples": 545,
+                "period_samples": 545.4542049095205,
+                "frequency_hz": 88.00005494129833,
+                "normalized_difference": 0.00034195157478293295,
+                "confidence": 0.9996580484252171
+              },
+              {
+                "lag_samples": 655,
+                "period_samples": 654.5452169300529,
+                "frequency_hz": 73.33335995506856,
+                "normalized_difference": 0.00034242445484386995,
+                "confidence": 0.9996575755451561
+              },
+              {
+                "lag_samples": 764,
+                "period_samples": 763.6360648592077,
+                "frequency_hz": 62.857167450374156,
+                "normalized_difference": 0.00021911157319097678,
+                "confidence": 0.999780888426809
+              },
+              {
+                "lag_samples": 873,
+                "period_samples": 872.7269432937111,
+                "frequency_hz": 55.00002076118542,
+                "normalized_difference": 0.00012323386547557575,
+                "confidence": 0.9998767661345245
+              },
+              {
+                "lag_samples": 982,
+                "period_samples": 981.8178391645278,
+                "frequency_hz": 48.88890595107268,
+                "normalized_difference": 5.476505924088715e-05,
+                "confidence": 0.9999452349407592
+              },
+              {
+                "lag_samples": 1091,
+                "period_samples": 1090.9087465904868,
+                "frequency_hz": 44.00001388752142,
+                "normalized_difference": 1.3690163475076748e-05,
+                "confidence": 0.9999863098365249
+              },
+              {
+                "lag_samples": 1200,
+                "period_samples": 1199.9996636187332,
+                "frequency_hz": 40.00001121271204,
+                "normalized_difference": 0.0,
+                "confidence": 1.0
+              },
+              {
+                "lag_samples": 1309,
+                "period_samples": 1309.090590594081,
+                "frequency_hz": 36.66667558752907,
+                "normalized_difference": 1.3688470067958384e-05,
+                "confidence": 0.999986311529932
+              },
+              {
+                "lag_samples": 1418,
+                "period_samples": 1418.1815292795357,
+                "frequency_hz": 33.846160741061794,
+                "normalized_difference": 5.4751085560857984e-05,
+                "confidence": 0.9999452489144391
+              },
+              {
+                "lag_samples": 1527,
+                "period_samples": 1527.2724823513129,
+                "frequency_hz": 31.428576468621753,
+                "normalized_difference": 0.00012318413046291047,
+                "confidence": 0.9998768158695371
+              },
+              {
+                "lag_samples": 1636,
+                "period_samples": 1636.3634530925601,
+                "frequency_hz": 29.33333661863744,
+                "normalized_difference": 0.00021898415272366933,
+                "confidence": 0.9997810158472763
+              },
+              {
+                "lag_samples": 1745,
+                "period_samples": 1745.4544452056687,
+                "frequency_hz": 27.50000157944203,
+                "normalized_difference": 0.0003421476452456668,
+                "confidence": 0.9996578523547544
+              },
+              {
+                "lag_samples": 1855,
+                "period_samples": 1854.5454042621432,
+                "frequency_hz": 25.882353642938966,
+                "normalized_difference": 0.00034227081230620596,
+                "confidence": 0.9996577291876938
+              }
+            ],
+            "analysis": {
+              "sample_rate": 48000.0,
+              "fmin": 25.0,
+              "fmax": 2200.0,
+              "threshold": 0.15,
+              "rms_floor": 1e-06,
+              "channel": 0,
+              "start_frame": 19200,
+              "stop_frame": 26880,
+              "min_lag_samples": 22,
+              "max_lag_samples": 1920,
+              "comparison_frames": 5759,
+              "interpolation_max_samples": 0.5,
+              "difference_policy": "fixed comparison length; full-rate FFT correlation",
+              "difference_conditioning": "subtract first selected sample for constant-offset-invariant arithmetic; raw RMS/input unchanged",
+              "normalization": "cumulative mean squared difference; no audio normalization"
+            },
+            "error_cents": 0.07020630431242574
+          }
+        }
+      },
+      {
+        "support_frames": [
+          33600,
+          41280
+        ],
+        "truth_mean_hz": 220.0,
+        "raw": {
+          "voiced": true,
+          "reason": "voiced",
+          "frequency_hz": 220.00492893707175,
+          "confidence": 0.9989611784230378,
+          "rms": 0.1262434347076503,
+          "candidates": [
+            {
+              "lag_samples": 218,
+              "period_samples": 218.17693008927765,
+              "frequency_hz": 220.00492893707175,
+              "normalized_difference": 0.0010388215769622695,
+              "confidence": 0.9989611784230378
+            },
+            {
+              "lag_samples": 436,
+              "period_samples": 436.3597989049007,
+              "frequency_hz": 110.00096736789682,
+              "normalized_difference": 0.004146725283590432,
+              "confidence": 0.9958532747164096
+            },
+            {
+              "lag_samples": 655,
+              "period_samples": 654.5467692815184,
+              "frequency_hz": 73.33318603449612,
+              "normalized_difference": 0.006475409207317963,
+              "confidence": 0.9935245907926821
+            },
+            {
+              "lag_samples": 873,
+              "period_samples": 872.7307123601342,
+              "frequency_hz": 54.99978323232504,
+              "normalized_difference": 0.002337208333951178,
+              "confidence": 0.9976627916660489
+            },
+            {
+              "lag_samples": 1091,
+              "period_samples": 1090.9105891078877,
+              "frequency_hz": 43.99993957273151,
+              "normalized_difference": 0.00026003902555996034,
+              "confidence": 0.9997399609744401
+            },
+            {
+              "lag_samples": 1309,
+              "period_samples": 1309.0890755054204,
+              "frequency_hz": 36.666718024109926,
+              "normalized_difference": 0.00026003056485647373,
+              "confidence": 0.9997399694351435
+            },
+            {
+              "lag_samples": 1527,
+              "period_samples": 1527.2689707307013,
+              "frequency_hz": 31.428648731752237,
+              "normalized_difference": 0.0023368841192073484,
+              "confidence": 0.9976631158807927
+            },
+            {
+              "lag_samples": 1745,
+              "period_samples": 1745.453032312928,
+              "frequency_hz": 27.50002383988209,
+              "normalized_difference": 0.0064728760718267084,
+              "confidence": 0.9935271239281733
+            }
+          ],
+          "analysis": {
+            "sample_rate": 48000.0,
+            "fmin": 25.0,
+            "fmax": 2200.0,
+            "threshold": 0.15,
+            "rms_floor": 1e-06,
+            "channel": 0,
+            "start_frame": 33600,
+            "stop_frame": 41280,
+            "min_lag_samples": 22,
+            "max_lag_samples": 1920,
+            "comparison_frames": 5759,
+            "interpolation_max_samples": 0.5,
+            "difference_policy": "fixed comparison length; full-rate FFT correlation",
+            "difference_conditioning": "subtract first selected sample for constant-offset-invariant arithmetic; raw RMS/input unchanged",
+            "normalization": "cumulative mean squared difference; no audio normalization"
+          },
+          "error_cents": 0.03878658225616532
+        },
+        "ideal_sine_targets": {
+          "-12": {
+            "voiced": true,
+            "reason": "voiced",
+            "frequency_hz": 110.00016357332484,
+            "confidence": 0.9999862302965491,
+            "rms": 0.14112017097542148,
+            "candidates": [
+              {
+                "lag_samples": 436,
+                "period_samples": 436.36298747868454,
+                "frequency_hz": 110.00016357332484,
+                "normalized_difference": 1.3769703450918751e-05,
+                "confidence": 0.9999862302965491
+              },
+              {
+                "lag_samples": 873,
+                "period_samples": 872.7268919049073,
+                "frequency_hz": 55.00002399975329,
+                "normalized_difference": 7.753580198938486e-06,
+                "confidence": 0.9999922464198011
+              },
+              {
+                "lag_samples": 1309,
+                "period_samples": 1309.090610963495,
+                "frequency_hz": 36.6666750169966,
+                "normalized_difference": 8.612295869294938e-07,
+                "confidence": 0.999999138770413
+              },
+              {
+                "lag_samples": 1745,
+                "period_samples": 1745.4544647133234,
+                "frequency_hz": 27.50000127209483,
+                "normalized_difference": 2.1527774635290214e-05,
+                "confidence": 0.9999784722253647
+              }
+            ],
+            "analysis": {
+              "sample_rate": 48000.0,
+              "fmin": 25.0,
+              "fmax": 2200.0,
+              "threshold": 0.15,
+              "rms_floor": 1e-06,
+              "channel": 0,
+              "start_frame": 33600,
+              "stop_frame": 41280,
+              "min_lag_samples": 22,
+              "max_lag_samples": 1920,
+              "comparison_frames": 5759,
+              "interpolation_max_samples": 0.5,
+              "difference_policy": "fixed comparison length; full-rate FFT correlation",
+              "difference_conditioning": "subtract first selected sample for constant-offset-invariant arithmetic; raw RMS/input unchanged",
+              "normalization": "cumulative mean squared difference; no audio normalization"
+            },
+            "error_cents": 0.0025743954448712294
+          },
+          "0": {
+            "voiced": true,
+            "reason": "voiced",
+            "frequency_hz": 220.00206887413157,
+            "confidence": 0.999986364648815,
+            "rms": 0.14133572264928562,
+            "candidates": [
+              {
+                "lag_samples": 218,
+                "period_samples": 218.1797664251146,
+                "frequency_hz": 220.00206887413157,
+                "normalized_difference": 1.3635351185036639e-05,
+                "confidence": 0.999986364648815
+              },
+              {
+                "lag_samples": 436,
+                "period_samples": 436.3629506728541,
+                "frequency_hz": 110.00017285148965,
+                "normalized_difference": 5.454165688045819e-05,
+                "confidence": 0.9999454583431195
+              },
+              {
+                "lag_samples": 655,
+                "period_samples": 654.5451819912337,
+                "frequency_hz": 73.33336386951339,
+                "normalized_difference": 8.534683816573145e-05,
+                "confidence": 0.9999146531618343
+              },
+              {
+                "lag_samples": 873,
+                "period_samples": 872.7268654592608,
+                "frequency_hz": 55.000025666381475,
+                "normalized_difference": 3.071376201603754e-05,
+                "confidence": 0.999969286237984
+              },
+              {
+                "lag_samples": 1091,
+                "period_samples": 1090.9086806075475,
+                "frequency_hz": 44.00001654883514,
+                "normalized_difference": 3.4119125339390092e-06,
+                "confidence": 0.999996588087466
+              },
+              {
+                "lag_samples": 1309,
+                "period_samples": 1309.0905611319674,
+                "frequency_hz": 36.66667641274147,
+                "normalized_difference": 3.411430186182278e-06,
+                "confidence": 0.9999965885698138
+              },
+              {
+                "lag_samples": 1527,
+                "period_samples": 1527.2724841280922,
+                "frequency_hz": 31.428576432058765,
+                "normalized_difference": 3.069973217986497e-05,
+                "confidence": 0.9999693002678202
+              },
+              {
+                "lag_samples": 1745,
+                "period_samples": 1745.4544430125122,
+                "frequency_hz": 27.50000161399567,
+                "normalized_difference": 8.527025846435081e-05,
+                "confidence": 0.9999147297415356
+              }
+            ],
+            "analysis": {
+              "sample_rate": 48000.0,
+              "fmin": 25.0,
+              "fmax": 2200.0,
+              "threshold": 0.15,
+              "rms_floor": 1e-06,
+              "channel": 0,
+              "start_frame": 33600,
+              "stop_frame": 41280,
+              "min_lag_samples": 22,
+              "max_lag_samples": 1920,
+              "comparison_frames": 5759,
+              "interpolation_max_samples": 0.5,
+              "difference_policy": "fixed comparison length; full-rate FFT correlation",
+              "difference_conditioning": "subtract first selected sample for constant-offset-invariant arithmetic; raw RMS/input unchanged",
+              "normalization": "cumulative mean squared difference; no audio normalization"
+            },
+            "error_cents": 0.0162804022673054
+          },
+          "12": {
+            "voiced": true,
+            "reason": "voiced",
+            "frequency_hz": 440.01784357249437,
+            "confidence": 0.99998632198498,
+            "rms": 0.141500448116713,
+            "candidates": [
+              {
+                "lag_samples": 109,
+                "period_samples": 109.08648524407361,
+                "frequency_hz": 440.01784357249437,
+                "normalized_difference": 1.3678015019968119e-05,
+                "confidence": 0.99998632198498
+              },
+              {
+                "lag_samples": 218,
+                "period_samples": 218.1797785285572,
+                "frequency_hz": 220.0020566695981,
+                "normalized_difference": 5.471247962927694e-05,
+                "confidence": 0.9999452875203707
+              },
+              {
+                "lag_samples": 327,
+                "period_samples": 327.2715474581161,
+                "frequency_hz": 146.6671954003059,
+                "normalized_difference": 0.00012310346714816358,
+                "confidence": 0.9998768965328518
+              },
+              {
+                "lag_samples": 436,
+                "period_samples": 436.36294474813553,
+                "frequency_hz": 110.00017434501716,
+                "normalized_difference": 0.00021885030574518197,
+                "confidence": 0.9997811496942548
+              },
+              {
+                "lag_samples": 545,
+                "period_samples": 545.4542049095204,
+                "frequency_hz": 88.00005494129834,
+                "normalized_difference": 0.0003419515747828097,
+                "confidence": 0.9996580484252172
+              },
+              {
+                "lag_samples": 655,
+                "period_samples": 654.5452169300529,
+                "frequency_hz": 73.33335995506856,
+                "normalized_difference": 0.00034242445484374657,
+                "confidence": 0.9996575755451562
+              },
+              {
+                "lag_samples": 764,
+                "period_samples": 763.6360648592077,
+                "frequency_hz": 62.857167450374156,
+                "normalized_difference": 0.0002191115731908534,
+                "confidence": 0.9997808884268091
+              },
+              {
+                "lag_samples": 873,
+                "period_samples": 872.7269432937111,
+                "frequency_hz": 55.00002076118542,
+                "normalized_difference": 0.0001232338654754524,
+                "confidence": 0.9998767661345246
+              },
+              {
+                "lag_samples": 982,
+                "period_samples": 981.8178391645278,
+                "frequency_hz": 48.88890595107268,
+                "normalized_difference": 5.476505924088715e-05,
+                "confidence": 0.9999452349407592
+              },
+              {
+                "lag_samples": 1091,
+                "period_samples": 1090.908746590487,
+                "frequency_hz": 44.000013887521405,
+                "normalized_difference": 1.3690163474953414e-05,
+                "confidence": 0.999986309836525
+              },
+              {
+                "lag_samples": 1200,
+                "period_samples": 1199.9996636187332,
+                "frequency_hz": 40.00001121271204,
+                "normalized_difference": 0.0,
+                "confidence": 1.0
+              },
+              {
+                "lag_samples": 1309,
+                "period_samples": 1309.0905905940808,
+                "frequency_hz": 36.66667558752907,
+                "normalized_difference": 1.3688470067835068e-05,
+                "confidence": 0.9999863115299321
+              },
+              {
+                "lag_samples": 1418,
+                "period_samples": 1418.1815292795357,
+                "frequency_hz": 33.846160741061794,
+                "normalized_difference": 5.4751085560857984e-05,
+                "confidence": 0.9999452489144391
+              },
+              {
+                "lag_samples": 1527,
+                "period_samples": 1527.2724823513129,
+                "frequency_hz": 31.428576468621753,
+                "normalized_difference": 0.00012318413046291047,
+                "confidence": 0.9998768158695371
+              },
+              {
+                "lag_samples": 1636,
+                "period_samples": 1636.36345309256,
+                "frequency_hz": 29.333336618637443,
+                "normalized_difference": 0.00021898415272329942,
+                "confidence": 0.9997810158472767
+              },
+              {
+                "lag_samples": 1745,
+                "period_samples": 1745.4544452056687,
+                "frequency_hz": 27.50000157944203,
+                "normalized_difference": 0.0003421476452456668,
+                "confidence": 0.9996578523547544
+              },
+              {
+                "lag_samples": 1855,
+                "period_samples": 1854.5454042621432,
+                "frequency_hz": 25.882353642938966,
+                "normalized_difference": 0.00034227081230645267,
+                "confidence": 0.9996577291876936
+              }
+            ],
+            "analysis": {
+              "sample_rate": 48000.0,
+              "fmin": 25.0,
+              "fmax": 2200.0,
+              "threshold": 0.15,
+              "rms_floor": 1e-06,
+              "channel": 0,
+              "start_frame": 33600,
+              "stop_frame": 41280,
+              "min_lag_samples": 22,
+              "max_lag_samples": 1920,
+              "comparison_frames": 5759,
+              "interpolation_max_samples": 0.5,
+              "difference_policy": "fixed comparison length; full-rate FFT correlation",
+              "difference_conditioning": "subtract first selected sample for constant-offset-invariant arithmetic; raw RMS/input unchanged",
+              "normalization": "cumulative mean squared difference; no audio normalization"
+            },
+            "error_cents": 0.07020630431319452
+          }
+        }
+      }
+    ],
+    "am110": [
+      {
+        "support_frames": [
+          19200,
+          26880
+        ],
+        "truth_mean_hz": 110.0,
+        "raw": {
+          "voiced": true,
+          "reason": "voiced",
+          "frequency_hz": 110.00463988644779,
+          "confidence": 0.985864047573988,
+          "rms": 0.08141832085386327,
+          "candidates": [
+            {
+              "lag_samples": 436,
+              "period_samples": 436.3452309788748,
+              "frequency_hz": 110.00463988644779,
+              "normalized_difference": 0.014135952426011938,
+              "confidence": 0.985864047573988
+            },
+            {
+              "lag_samples": 873,
+              "period_samples": 872.7084218068302,
+              "frequency_hz": 55.001188026376774,
+              "normalized_difference": 0.03958674585783637,
+              "confidence": 0.9604132541421636
+            },
+            {
+              "lag_samples": 1309,
+              "period_samples": 1309.065056870381,
+              "frequency_hz": 36.66739078251386,
+              "normalized_difference": 0.07295812582349216,
+              "confidence": 0.9270418741765079
+            },
+            {
+              "lag_samples": 1745,
+              "period_samples": 1745.4279115834045,
+              "frequency_hz": 27.500419628591658,
+              "normalized_difference": 0.11852801387233224,
+              "confidence": 0.8814719861276678
+            }
+          ],
+          "analysis": {
+            "sample_rate": 48000.0,
+            "fmin": 25.0,
+            "fmax": 2200.0,
+            "threshold": 0.15,
+            "rms_floor": 1e-06,
+            "channel": 0,
+            "start_frame": 19200,
+            "stop_frame": 26880,
+            "min_lag_samples": 22,
+            "max_lag_samples": 1920,
+            "comparison_frames": 5759,
+            "interpolation_max_samples": 0.5,
+            "difference_policy": "fixed comparison length; full-rate FFT correlation",
+            "difference_conditioning": "subtract first selected sample for constant-offset-invariant arithmetic; raw RMS/input unchanged",
+            "normalization": "cumulative mean squared difference; no audio normalization"
+          },
+          "error_cents": 0.07302327266878382
+        },
+        "ideal_sine_targets": {
+          "-12": {
+            "voiced": true,
+            "reason": "voiced",
+            "frequency_hz": 55.00002653112959,
+            "confidence": 0.9999980387412762,
+            "rms": 0.14180500440304028,
+            "candidates": [
+              {
+                "lag_samples": 873,
+                "period_samples": 872.7268517376509,
+                "frequency_hz": 55.00002653112959,
+                "normalized_difference": 1.9612587237943658e-06,
+                "confidence": 0.9999980387412762
+              },
+              {
+                "lag_samples": 1745,
+                "period_samples": 1745.4544472685216,
+                "frequency_hz": 27.50000154694135,
+                "normalized_difference": 5.445049414213353e-06,
+                "confidence": 0.9999945549505858
+              }
+            ],
+            "analysis": {
+              "sample_rate": 48000.0,
+              "fmin": 25.0,
+              "fmax": 2200.0,
+              "threshold": 0.15,
+              "rms_floor": 1e-06,
+              "channel": 0,
+              "start_frame": 19200,
+              "stop_frame": 26880,
+              "min_lag_samples": 22,
+              "max_lag_samples": 1920,
+              "comparison_frames": 5759,
+              "interpolation_max_samples": 0.5,
+              "difference_policy": "fixed comparison length; full-rate FFT correlation",
+              "difference_conditioning": "subtract first selected sample for constant-offset-invariant arithmetic; raw RMS/input unchanged",
+              "normalization": "cumulative mean squared difference; no audio normalization"
+            },
+            "error_cents": 0.0008351197059982861
+          },
+          "0": {
+            "voiced": true,
+            "reason": "voiced",
+            "frequency_hz": 110.00016357332483,
+            "confidence": 0.9999862302965491,
+            "rms": 0.14112017097542148,
+            "candidates": [
+              {
+                "lag_samples": 436,
+                "period_samples": 436.3629874786846,
+                "frequency_hz": 110.00016357332483,
+                "normalized_difference": 1.3769703450918751e-05,
+                "confidence": 0.9999862302965491
+              },
+              {
+                "lag_samples": 873,
+                "period_samples": 872.7268919049066,
+                "frequency_hz": 55.00002399975334,
+                "normalized_difference": 7.753580199185759e-06,
+                "confidence": 0.9999922464198008
+              },
+              {
+                "lag_samples": 1309,
+                "period_samples": 1309.0906109634948,
+                "frequency_hz": 36.66667501699661,
+                "normalized_difference": 8.612295870530828e-07,
+                "confidence": 0.9999991387704129
+              },
+              {
+                "lag_samples": 1745,
+                "period_samples": 1745.454464713324,
+                "frequency_hz": 27.500001272094824,
+                "normalized_difference": 2.152777463541378e-05,
+                "confidence": 0.9999784722253646
+              }
+            ],
+            "analysis": {
+              "sample_rate": 48000.0,
+              "fmin": 25.0,
+              "fmax": 2200.0,
+              "threshold": 0.15,
+              "rms_floor": 1e-06,
+              "channel": 0,
+              "start_frame": 19200,
+              "stop_frame": 26880,
+              "min_lag_samples": 22,
+              "max_lag_samples": 1920,
+              "comparison_frames": 5759,
+              "interpolation_max_samples": 0.5,
+              "difference_policy": "fixed comparison length; full-rate FFT correlation",
+              "difference_conditioning": "subtract first selected sample for constant-offset-invariant arithmetic; raw RMS/input unchanged",
+              "normalization": "cumulative mean squared difference; no audio normalization"
+            },
+            "error_cents": 0.002574395444486819
+          },
+          "12": {
+            "voiced": true,
+            "reason": "voiced",
+            "frequency_hz": 220.00206887413157,
+            "confidence": 0.9999863646488149,
+            "rms": 0.14133572264928562,
+            "candidates": [
+              {
+                "lag_samples": 218,
+                "period_samples": 218.1797664251146,
+                "frequency_hz": 220.00206887413157,
+                "normalized_difference": 1.3635351185159733e-05,
+                "confidence": 0.9999863646488149
+              },
+              {
+                "lag_samples": 436,
+                "period_samples": 436.3629506728541,
+                "frequency_hz": 110.00017285148965,
+                "normalized_difference": 5.454165688045819e-05,
+                "confidence": 0.9999454583431195
+              },
+              {
+                "lag_samples": 655,
+                "period_samples": 654.5451819912337,
+                "frequency_hz": 73.33336386951339,
+                "normalized_difference": 8.534683816573145e-05,
+                "confidence": 0.9999146531618343
+              },
+              {
+                "lag_samples": 873,
+                "period_samples": 872.7268654592607,
+                "frequency_hz": 55.00002566638148,
+                "normalized_difference": 3.071376201616077e-05,
+                "confidence": 0.9999692862379839
+              },
+              {
+                "lag_samples": 1091,
+                "period_samples": 1090.9086806075475,
+                "frequency_hz": 44.00001654883514,
+                "normalized_difference": 3.4119125339390092e-06,
+                "confidence": 0.999996588087466
+              },
+              {
+                "lag_samples": 1309,
+                "period_samples": 1309.0905611319674,
+                "frequency_hz": 36.66667641274147,
+                "normalized_difference": 3.411430186182278e-06,
+                "confidence": 0.9999965885698138
+              },
+              {
+                "lag_samples": 1527,
+                "period_samples": 1527.2724841280922,
+                "frequency_hz": 31.428576432058765,
+                "normalized_difference": 3.069973217986497e-05,
+                "confidence": 0.9999693002678202
+              },
+              {
+                "lag_samples": 1745,
+                "period_samples": 1745.4544430125125,
+                "frequency_hz": 27.500001613995668,
+                "normalized_difference": 8.527025846447397e-05,
+                "confidence": 0.9999147297415355
+              }
+            ],
+            "analysis": {
+              "sample_rate": 48000.0,
+              "fmin": 25.0,
+              "fmax": 2200.0,
+              "threshold": 0.15,
+              "rms_floor": 1e-06,
+              "channel": 0,
+              "start_frame": 19200,
+              "stop_frame": 26880,
+              "min_lag_samples": 22,
+              "max_lag_samples": 1920,
+              "comparison_frames": 5759,
+              "interpolation_max_samples": 0.5,
+              "difference_policy": "fixed comparison length; full-rate FFT correlation",
+              "difference_conditioning": "subtract first selected sample for constant-offset-invariant arithmetic; raw RMS/input unchanged",
+              "normalization": "cumulative mean squared difference; no audio normalization"
+            },
+            "error_cents": 0.0162804022673054
+          }
+        }
+      },
+      {
+        "support_frames": [
+          33600,
+          41280
+        ],
+        "truth_mean_hz": 110.0,
+        "raw": {
+          "voiced": true,
+          "reason": "voiced",
+          "frequency_hz": 109.99904762175727,
+          "confidence": 0.9917475755827454,
+          "rms": 0.0931267172039768,
+          "candidates": [
+            {
+              "lag_samples": 436,
+              "period_samples": 436.3674144257394,
+              "frequency_hz": 109.99904762175727,
+              "normalized_difference": 0.008252424417254564,
+              "confidence": 0.9917475755827454
+            },
+            {
+              "lag_samples": 873,
+              "period_samples": 872.747953320751,
+              "frequency_hz": 54.998696722648305,
+              "normalized_difference": 0.01715583211616421,
+              "confidence": 0.9828441678838358
+            },
+            {
+              "lag_samples": 1309,
+              "period_samples": 1309.1161023205834,
+              "frequency_hz": 36.66596103654487,
+              "normalized_difference": 0.03242199073930274,
+              "confidence": 0.9675780092606973
+            },
+            {
+              "lag_samples": 1745,
+              "period_samples": 1745.4925297668578,
+              "frequency_hz": 27.49940156226923,
+              "normalized_difference": 0.05929719043720733,
+              "confidence": 0.9407028095627926
+            }
+          ],
+          "analysis": {
+            "sample_rate": 48000.0,
+            "fmin": 25.0,
+            "fmax": 2200.0,
+            "threshold": 0.15,
+            "rms_floor": 1e-06,
+            "channel": 0,
+            "start_frame": 33600,
+            "stop_frame": 41280,
+            "min_lag_samples": 22,
+            "max_lag_samples": 1920,
+            "comparison_frames": 5759,
+            "interpolation_max_samples": 0.5,
+            "difference_policy": "fixed comparison length; full-rate FFT correlation",
+            "difference_conditioning": "subtract first selected sample for constant-offset-invariant arithmetic; raw RMS/input unchanged",
+            "normalization": "cumulative mean squared difference; no audio normalization"
+          },
+          "error_cents": -0.014989061627681849
+        },
+        "ideal_sine_targets": {
+          "-12": {
+            "voiced": true,
+            "reason": "voiced",
+            "frequency_hz": 55.000026531129556,
+            "confidence": 0.9999980387412762,
+            "rms": 0.14180500440304028,
+            "candidates": [
+              {
+                "lag_samples": 873,
+                "period_samples": 872.7268517376515,
+                "frequency_hz": 55.000026531129556,
+                "normalized_difference": 1.9612587237943658e-06,
+                "confidence": 0.9999980387412762
+              },
+              {
+                "lag_samples": 1745,
+                "period_samples": 1745.4544472685238,
+                "frequency_hz": 27.500001546941313,
+                "normalized_difference": 5.445049414213353e-06,
+                "confidence": 0.9999945549505858
+              }
+            ],
+            "analysis": {
+              "sample_rate": 48000.0,
+              "fmin": 25.0,
+              "fmax": 2200.0,
+              "threshold": 0.15,
+              "rms_floor": 1e-06,
+              "channel": 0,
+              "start_frame": 33600,
+              "stop_frame": 41280,
+              "min_lag_samples": 22,
+              "max_lag_samples": 1920,
+              "comparison_frames": 5759,
+              "interpolation_max_samples": 0.5,
+              "difference_policy": "fixed comparison length; full-rate FFT correlation",
+              "difference_conditioning": "subtract first selected sample for constant-offset-invariant arithmetic; raw RMS/input unchanged",
+              "normalization": "cumulative mean squared difference; no audio normalization"
+            },
+            "error_cents": 0.0008351197048450531
+          },
+          "0": {
+            "voiced": true,
+            "reason": "voiced",
+            "frequency_hz": 110.00016357332484,
+            "confidence": 0.9999862302965491,
+            "rms": 0.14112017097542148,
+            "candidates": [
+              {
+                "lag_samples": 436,
+                "period_samples": 436.36298747868454,
+                "frequency_hz": 110.00016357332484,
+                "normalized_difference": 1.3769703450918751e-05,
+                "confidence": 0.9999862302965491
+              },
+              {
+                "lag_samples": 873,
+                "period_samples": 872.7268919049073,
+                "frequency_hz": 55.00002399975329,
+                "normalized_difference": 7.753580198938486e-06,
+                "confidence": 0.9999922464198011
+              },
+              {
+                "lag_samples": 1309,
+                "period_samples": 1309.090610963495,
+                "frequency_hz": 36.6666750169966,
+                "normalized_difference": 8.612295869294938e-07,
+                "confidence": 0.999999138770413
+              },
+              {
+                "lag_samples": 1745,
+                "period_samples": 1745.4544647133234,
+                "frequency_hz": 27.50000127209483,
+                "normalized_difference": 2.1527774635290214e-05,
+                "confidence": 0.9999784722253647
+              }
+            ],
+            "analysis": {
+              "sample_rate": 48000.0,
+              "fmin": 25.0,
+              "fmax": 2200.0,
+              "threshold": 0.15,
+              "rms_floor": 1e-06,
+              "channel": 0,
+              "start_frame": 33600,
+              "stop_frame": 41280,
+              "min_lag_samples": 22,
+              "max_lag_samples": 1920,
+              "comparison_frames": 5759,
+              "interpolation_max_samples": 0.5,
+              "difference_policy": "fixed comparison length; full-rate FFT correlation",
+              "difference_conditioning": "subtract first selected sample for constant-offset-invariant arithmetic; raw RMS/input unchanged",
+              "normalization": "cumulative mean squared difference; no audio normalization"
+            },
+            "error_cents": 0.0025743954448712294
+          },
+          "12": {
+            "voiced": true,
+            "reason": "voiced",
+            "frequency_hz": 220.00206887413157,
+            "confidence": 0.999986364648815,
+            "rms": 0.14133572264928562,
+            "candidates": [
+              {
+                "lag_samples": 218,
+                "period_samples": 218.1797664251146,
+                "frequency_hz": 220.00206887413157,
+                "normalized_difference": 1.3635351185036639e-05,
+                "confidence": 0.999986364648815
+              },
+              {
+                "lag_samples": 436,
+                "period_samples": 436.3629506728541,
+                "frequency_hz": 110.00017285148965,
+                "normalized_difference": 5.454165688045819e-05,
+                "confidence": 0.9999454583431195
+              },
+              {
+                "lag_samples": 655,
+                "period_samples": 654.5451819912337,
+                "frequency_hz": 73.33336386951339,
+                "normalized_difference": 8.534683816573145e-05,
+                "confidence": 0.9999146531618343
+              },
+              {
+                "lag_samples": 873,
+                "period_samples": 872.7268654592608,
+                "frequency_hz": 55.000025666381475,
+                "normalized_difference": 3.071376201603754e-05,
+                "confidence": 0.999969286237984
+              },
+              {
+                "lag_samples": 1091,
+                "period_samples": 1090.9086806075475,
+                "frequency_hz": 44.00001654883514,
+                "normalized_difference": 3.4119125339390092e-06,
+                "confidence": 0.999996588087466
+              },
+              {
+                "lag_samples": 1309,
+                "period_samples": 1309.0905611319674,
+                "frequency_hz": 36.66667641274147,
+                "normalized_difference": 3.411430186182278e-06,
+                "confidence": 0.9999965885698138
+              },
+              {
+                "lag_samples": 1527,
+                "period_samples": 1527.2724841280922,
+                "frequency_hz": 31.428576432058765,
+                "normalized_difference": 3.069973217986497e-05,
+                "confidence": 0.9999693002678202
+              },
+              {
+                "lag_samples": 1745,
+                "period_samples": 1745.4544430125122,
+                "frequency_hz": 27.50000161399567,
+                "normalized_difference": 8.527025846435081e-05,
+                "confidence": 0.9999147297415356
+              }
+            ],
+            "analysis": {
+              "sample_rate": 48000.0,
+              "fmin": 25.0,
+              "fmax": 2200.0,
+              "threshold": 0.15,
+              "rms_floor": 1e-06,
+              "channel": 0,
+              "start_frame": 33600,
+              "stop_frame": 41280,
+              "min_lag_samples": 22,
+              "max_lag_samples": 1920,
+              "comparison_frames": 5759,
+              "interpolation_max_samples": 0.5,
+              "difference_policy": "fixed comparison length; full-rate FFT correlation",
+              "difference_conditioning": "subtract first selected sample for constant-offset-invariant arithmetic; raw RMS/input unchanged",
+              "normalization": "cumulative mean squared difference; no audio normalization"
+            },
+            "error_cents": 0.0162804022673054
+          }
+        }
+      }
+    ],
+    "vibrato110": [
+      {
+        "support_frames": [
+          19200,
+          26880
+        ],
+        "truth_mean_hz": 110.15177209283625,
+        "raw": {
+          "voiced": false,
+          "reason": "no_threshold_minimum",
+          "frequency_hz": null,
+          "confidence": null,
+          "rms": 0.12204594533602962,
+          "candidates": [],
+          "analysis": {
+            "sample_rate": 48000.0,
+            "fmin": 25.0,
+            "fmax": 2200.0,
+            "threshold": 0.15,
+            "rms_floor": 1e-06,
+            "channel": 0,
+            "start_frame": 19200,
+            "stop_frame": 26880,
+            "min_lag_samples": 22,
+            "max_lag_samples": 1920,
+            "comparison_frames": 5759,
+            "interpolation_max_samples": 0.5,
+            "difference_policy": "fixed comparison length; full-rate FFT correlation",
+            "difference_conditioning": "subtract first selected sample for constant-offset-invariant arithmetic; raw RMS/input unchanged",
+            "normalization": "cumulative mean squared difference; no audio normalization"
+          },
+          "error_cents": null
+        },
+        "ideal_sine_targets": {
+          "-12": {
+            "voiced": true,
+            "reason": "voiced",
+            "frequency_hz": 55.535521185916096,
+            "confidence": 0.9953569692532542,
+            "rms": 0.1422978732450835,
+            "candidates": [
+              {
+                "lag_samples": 864,
+                "period_samples": 864.3116869167491,
+                "frequency_hz": 55.535521185916096,
+                "normalized_difference": 0.004643030746745764,
+                "confidence": 0.9953569692532542
+              },
+              {
+                "lag_samples": 1730,
+                "period_samples": 1729.555451717434,
+                "frequency_hz": 27.752796218436597,
+                "normalized_difference": 0.0162438139936495,
+                "confidence": 0.9837561860063505
+              }
+            ],
+            "analysis": {
+              "sample_rate": 48000.0,
+              "fmin": 25.0,
+              "fmax": 2200.0,
+              "threshold": 0.15,
+              "rms_floor": 1e-06,
+              "channel": 0,
+              "start_frame": 19200,
+              "stop_frame": 26880,
+              "min_lag_samples": 22,
+              "max_lag_samples": 1920,
+              "comparison_frames": 5759,
+              "interpolation_max_samples": 0.5,
+              "difference_policy": "fixed comparison length; full-rate FFT correlation",
+              "difference_conditioning": "subtract first selected sample for constant-offset-invariant arithmetic; raw RMS/input unchanged",
+              "normalization": "cumulative mean squared difference; no audio normalization"
+            },
+            "error_cents": 14.388038335254176
+          },
+          "0": {
+            "voiced": true,
+            "reason": "voiced",
+            "frequency_hz": 111.08036208244197,
+            "confidence": 0.994906411401069,
+            "rms": 0.14144179929576706,
+            "candidates": [
+              {
+                "lag_samples": 432,
+                "period_samples": 432.1195853176569,
+                "frequency_hz": 111.08036208244197,
+                "normalized_difference": 0.005093588598931104,
+                "confidence": 0.994906411401069
+              },
+              {
+                "lag_samples": 864,
+                "period_samples": 863.9919303040818,
+                "frequency_hz": 55.556074445170346,
+                "normalized_difference": 0.017739687608998807,
+                "confidence": 0.9822603123910012
+              },
+              {
+                "lag_samples": 1296,
+                "period_samples": 1296.0553196847245,
+                "frequency_hz": 37.03545618074109,
+                "normalized_difference": 0.035803473467087114,
+                "confidence": 0.9641965265329129
+              },
+              {
+                "lag_samples": 1729,
+                "period_samples": 1728.7006345038526,
+                "frequency_hz": 27.76651957079676,
+                "normalized_difference": 0.05965916746289463,
+                "confidence": 0.9403408325371053
+              }
+            ],
+            "analysis": {
+              "sample_rate": 48000.0,
+              "fmin": 25.0,
+              "fmax": 2200.0,
+              "threshold": 0.15,
+              "rms_floor": 1e-06,
+              "channel": 0,
+              "start_frame": 19200,
+              "stop_frame": 26880,
+              "min_lag_samples": 22,
+              "max_lag_samples": 1920,
+              "comparison_frames": 5759,
+              "interpolation_max_samples": 0.5,
+              "difference_policy": "fixed comparison length; full-rate FFT correlation",
+              "difference_conditioning": "subtract first selected sample for constant-offset-invariant arithmetic; raw RMS/input unchanged",
+              "normalization": "cumulative mean squared difference; no audio normalization"
+            },
+            "error_cents": 14.533296029070309
+          },
+          "12": {
+            "voiced": true,
+            "reason": "voiced",
+            "frequency_hz": 222.07831711057025,
+            "confidence": 0.9944521915869288,
+            "rms": 0.14174852157824835,
+            "candidates": [
+              {
+                "lag_samples": 216,
+                "period_samples": 216.13996640699213,
+                "frequency_hz": 222.07831711057025,
+                "normalized_difference": 0.005547808413071193,
+                "confidence": 0.9944521915869288
+              },
+              {
+                "lag_samples": 432,
+                "period_samples": 432.15754549145703,
+                "frequency_hz": 111.07060492352059,
+                "normalized_difference": 0.020563213362739183,
+                "confidence": 0.9794367866372609
+              },
+              {
+                "lag_samples": 648,
+                "period_samples": 648.1038719636103,
+                "frequency_hz": 74.06220218152792,
+                "normalized_difference": 0.04293715715213382,
+                "confidence": 0.9570628428478661
+              },
+              {
+                "lag_samples": 864,
+                "period_samples": 864.0380211577758,
+                "frequency_hz": 55.553110887044014,
+                "normalized_difference": 0.07119137988113777,
+                "confidence": 0.9288086201188622
+              },
+              {
+                "lag_samples": 1080,
+                "period_samples": 1080.0107796526722,
+                "frequency_hz": 44.44400084176626,
+                "normalized_difference": 0.1045317751056212,
+                "confidence": 0.8954682248943788
+              },
+              {
+                "lag_samples": 1296,
+                "period_samples": 1296.0545169919078,
+                "frequency_hz": 37.03547911812085,
+                "normalized_difference": 0.14269866651985577,
+                "confidence": 0.8573013334801443
+              }
+            ],
+            "analysis": {
+              "sample_rate": 48000.0,
+              "fmin": 25.0,
+              "fmax": 2200.0,
+              "threshold": 0.15,
+              "rms_floor": 1e-06,
+              "channel": 0,
+              "start_frame": 19200,
+              "stop_frame": 26880,
+              "min_lag_samples": 22,
+              "max_lag_samples": 1920,
+              "comparison_frames": 5759,
+              "interpolation_max_samples": 0.5,
+              "difference_policy": "fixed comparison length; full-rate FFT correlation",
+              "difference_conditioning": "subtract first selected sample for constant-offset-invariant arithmetic; raw RMS/input unchanged",
+              "normalization": "cumulative mean squared difference; no audio normalization"
+            },
+            "error_cents": 13.891002638836428
+          }
+        }
+      },
+      {
+        "support_frames": [
+          33600,
+          41280
+        ],
+        "truth_mean_hz": 110.08700653978622,
+        "raw": {
+          "voiced": false,
+          "reason": "no_threshold_minimum",
+          "frequency_hz": null,
+          "confidence": null,
+          "rms": 0.1219128293271281,
+          "candidates": [],
+          "analysis": {
+            "sample_rate": 48000.0,
+            "fmin": 25.0,
+            "fmax": 2200.0,
+            "threshold": 0.15,
+            "rms_floor": 1e-06,
+            "channel": 0,
+            "start_frame": 33600,
+            "stop_frame": 41280,
+            "min_lag_samples": 22,
+            "max_lag_samples": 1920,
+            "comparison_frames": 5759,
+            "interpolation_max_samples": 0.5,
+            "difference_policy": "fixed comparison length; full-rate FFT correlation",
+            "difference_conditioning": "subtract first selected sample for constant-offset-invariant arithmetic; raw RMS/input unchanged",
+            "normalization": "cumulative mean squared difference; no audio normalization"
+          },
+          "error_cents": null
+        },
+        "ideal_sine_targets": {
+          "-12": {
+            "voiced": true,
+            "reason": "voiced",
+            "frequency_hz": 55.122623634959496,
+            "confidence": 0.9905246304722785,
+            "rms": 0.14261473682733336,
+            "candidates": [
+              {
+                "lag_samples": 871,
+                "period_samples": 870.7858377328355,
+                "frequency_hz": 55.122623634959496,
+                "normalized_difference": 0.009475369527721562,
+                "confidence": 0.9905246304722785
+              },
+              {
+                "lag_samples": 1737,
+                "period_samples": 1737.096576691078,
+                "frequency_hz": 27.632315119423684,
+                "normalized_difference": 0.02993324793470757,
+                "confidence": 0.9700667520652925
+              }
+            ],
+            "analysis": {
+              "sample_rate": 48000.0,
+              "fmin": 25.0,
+              "fmax": 2200.0,
+              "threshold": 0.15,
+              "rms_floor": 1e-06,
+              "channel": 0,
+              "start_frame": 33600,
+              "stop_frame": 41280,
+              "min_lag_samples": 22,
+              "max_lag_samples": 1920,
+              "comparison_frames": 5759,
+              "interpolation_max_samples": 0.5,
+              "difference_policy": "fixed comparison length; full-rate FFT correlation",
+              "difference_conditioning": "subtract first selected sample for constant-offset-invariant arithmetic; raw RMS/input unchanged",
+              "normalization": "cumulative mean squared difference; no audio normalization"
+            },
+            "error_cents": 2.4867152431800483
+          },
+          "0": {
+            "voiced": true,
+            "reason": "voiced",
+            "frequency_hz": 110.02094157632598,
+            "confidence": 0.9902861698367607,
+            "rms": 0.14182444098774993,
+            "candidates": [
+              {
+                "lag_samples": 436,
+                "period_samples": 436.2805781543004,
+                "frequency_hz": 110.02094157632598,
+                "normalized_difference": 0.009713830163239396,
+                "confidence": 0.9902861698367607
+              },
+              {
+                "lag_samples": 871,
+                "period_samples": 871.0833752511244,
+                "frequency_hz": 55.10379530106644,
+                "normalized_difference": 0.03727354443098631,
+                "confidence": 0.9627264555690137
+              },
+              {
+                "lag_samples": 1305,
+                "period_samples": 1304.5315441181945,
+                "frequency_hz": 36.7948174319126,
+                "normalized_difference": 0.07620089163409301,
+                "confidence": 0.923799108365907
+              },
+              {
+                "lag_samples": 1737,
+                "period_samples": 1736.8978577452583,
+                "frequency_hz": 27.635476539945106,
+                "normalized_difference": 0.1166257106736489,
+                "confidence": 0.8833742893263511
+              }
+            ],
+            "analysis": {
+              "sample_rate": 48000.0,
+              "fmin": 25.0,
+              "fmax": 2200.0,
+              "threshold": 0.15,
+              "rms_floor": 1e-06,
+              "channel": 0,
+              "start_frame": 33600,
+              "stop_frame": 41280,
+              "min_lag_samples": 22,
+              "max_lag_samples": 1920,
+              "comparison_frames": 5759,
+              "interpolation_max_samples": 0.5,
+              "difference_policy": "fixed comparison length; full-rate FFT correlation",
+              "difference_conditioning": "subtract first selected sample for constant-offset-invariant arithmetic; raw RMS/input unchanged",
+              "normalization": "cumulative mean squared difference; no audio normalization"
+            },
+            "error_cents": -1.039252953891259
+          },
+          "12": {
+            "voiced": true,
+            "reason": "voiced",
+            "frequency_hz": 219.86534143433585,
+            "confidence": 0.990050123377605,
+            "rms": 0.14116581540865178,
+            "candidates": [
+              {
+                "lag_samples": 218,
+                "period_samples": 218.31544565806658,
+                "frequency_hz": 219.86534143433585,
+                "normalized_difference": 0.009949876622395043,
+                "confidence": 0.990050123377605
+              },
+              {
+                "lag_samples": 436,
+                "period_samples": 436.27603111374805,
+                "frequency_hz": 110.02208825789286,
+                "normalized_difference": 0.03948420116225289,
+                "confidence": 0.9605157988377471
+              },
+              {
+                "lag_samples": 654,
+                "period_samples": 653.8605919476279,
+                "frequency_hz": 73.4101436776062,
+                "normalized_difference": 0.08688055097094967,
+                "confidence": 0.9131194490290503
+              },
+              {
+                "lag_samples": 871,
+                "period_samples": 871.0273830881678,
+                "frequency_hz": 55.10733753262647,
+                "normalized_difference": 0.14859526862763642,
+                "confidence": 0.8514047313723636
+              }
+            ],
+            "analysis": {
+              "sample_rate": 48000.0,
+              "fmin": 25.0,
+              "fmax": 2200.0,
+              "threshold": 0.15,
+              "rms_floor": 1e-06,
+              "channel": 0,
+              "start_frame": 33600,
+              "stop_frame": 41280,
+              "min_lag_samples": 22,
+              "max_lag_samples": 1920,
+              "comparison_frames": 5759,
+              "interpolation_max_samples": 0.5,
+              "difference_policy": "fixed comparison length; full-rate FFT correlation",
+              "difference_conditioning": "subtract first selected sample for constant-offset-invariant arithmetic; raw RMS/input unchanged",
+              "normalization": "cumulative mean squared difference; no audio normalization"
+            },
+            "error_cents": -2.428796171893774
+          }
+        }
+      }
+    ],
+    "glide110to220": [
+      {
+        "support_frames": [
+          19200,
+          26880
+        ],
+        "truth_mean_hz": 147.49099180900487,
+        "raw": {
+          "voiced": false,
+          "reason": "no_threshold_minimum",
+          "frequency_hz": null,
+          "confidence": null,
+          "rms": 0.12061418659839811,
+          "candidates": [],
+          "analysis": {
+            "sample_rate": 48000.0,
+            "fmin": 25.0,
+            "fmax": 2200.0,
+            "threshold": 0.15,
+            "rms_floor": 1e-06,
+            "channel": 0,
+            "start_frame": 19200,
+            "stop_frame": 26880,
+            "min_lag_samples": 22,
+            "max_lag_samples": 1920,
+            "comparison_frames": 5759,
+            "interpolation_max_samples": 0.5,
+            "difference_policy": "fixed comparison length; full-rate FFT correlation",
+            "difference_conditioning": "subtract first selected sample for constant-offset-invariant arithmetic; raw RMS/input unchanged",
+            "normalization": "cumulative mean squared difference; no audio normalization"
+          },
+          "error_cents": null
+        },
+        "ideal_sine_targets": {
+          "-12": {
+            "voiced": true,
+            "reason": "voiced",
+            "frequency_hz": 73.04865908145455,
+            "confidence": 0.9864919637857824,
+            "rms": 0.14221975669716408,
+            "candidates": [
+              {
+                "lag_samples": 657,
+                "period_samples": 657.0962506851292,
+                "frequency_hz": 73.04865908145455,
+                "normalized_difference": 0.013508036214217568,
+                "confidence": 0.9864919637857824
+              },
+              {
+                "lag_samples": 1308,
+                "period_samples": 1307.73143789961,
+                "frequency_hz": 36.70478403202905,
+                "normalized_difference": 0.05350792905056843,
+                "confidence": 0.9464920709494316
+              }
+            ],
+            "analysis": {
+              "sample_rate": 48000.0,
+              "fmin": 25.0,
+              "fmax": 2200.0,
+              "threshold": 0.15,
+              "rms_floor": 1e-06,
+              "channel": 0,
+              "start_frame": 19200,
+              "stop_frame": 26880,
+              "min_lag_samples": 22,
+              "max_lag_samples": 1920,
+              "comparison_frames": 5759,
+              "interpolation_max_samples": 0.5,
+              "difference_policy": "fixed comparison length; full-rate FFT correlation",
+              "difference_conditioning": "subtract first selected sample for constant-offset-invariant arithmetic; raw RMS/input unchanged",
+              "normalization": "cumulative mean squared difference; no audio normalization"
+            },
+            "error_cents": -16.436576737737965
+          },
+          "0": {
+            "voiced": true,
+            "reason": "voiced",
+            "frequency_hz": 145.79000885444043,
+            "confidence": 0.9861145040371831,
+            "rms": 0.14160182489051598,
+            "candidates": [
+              {
+                "lag_samples": 329,
+                "period_samples": 329.24066866560196,
+                "frequency_hz": 145.79000885444043,
+                "normalized_difference": 0.013885495962816893,
+                "confidence": 0.9861145040371831
+              },
+              {
+                "lag_samples": 657,
+                "period_samples": 656.7678658986664,
+                "frequency_hz": 73.08518350592686,
+                "normalized_difference": 0.05502369441212179,
+                "confidence": 0.9449763055878782
+              },
+              {
+                "lag_samples": 983,
+                "period_samples": 982.6599043615045,
+                "frequency_hz": 48.84701185725961,
+                "normalized_difference": 0.12168635473806445,
+                "confidence": 0.8783136452619356
+              }
+            ],
+            "analysis": {
+              "sample_rate": 48000.0,
+              "fmin": 25.0,
+              "fmax": 2200.0,
+              "threshold": 0.15,
+              "rms_floor": 1e-06,
+              "channel": 0,
+              "start_frame": 19200,
+              "stop_frame": 26880,
+              "min_lag_samples": 22,
+              "max_lag_samples": 1920,
+              "comparison_frames": 5759,
+              "interpolation_max_samples": 0.5,
+              "difference_policy": "fixed comparison length; full-rate FFT correlation",
+              "difference_conditioning": "subtract first selected sample for constant-offset-invariant arithmetic; raw RMS/input unchanged",
+              "normalization": "cumulative mean squared difference; no audio normalization"
+            },
+            "error_cents": -20.081987043345016
+          },
+          "12": {
+            "voiced": true,
+            "reason": "voiced",
+            "frequency_hz": 291.13663004302595,
+            "confidence": 0.9859661263308326,
+            "rms": 0.1414910235944075,
+            "candidates": [
+              {
+                "lag_samples": 165,
+                "period_samples": 164.8710435128217,
+                "frequency_hz": 291.13663004302595,
+                "normalized_difference": 0.014033873669167373,
+                "confidence": 0.9859661263308326
+              },
+              {
+                "lag_samples": 329,
+                "period_samples": 329.30286670266975,
+                "frequency_hz": 145.76247234233642,
+                "normalized_difference": 0.05534195182660486,
+                "confidence": 0.9446580481733952
+              },
+              {
+                "lag_samples": 493,
+                "period_samples": 493.3075810030095,
+                "frequency_hz": 97.3023765465043,
+                "normalized_difference": 0.12159670689001796,
+                "confidence": 0.878403293109982
+              }
+            ],
+            "analysis": {
+              "sample_rate": 48000.0,
+              "fmin": 25.0,
+              "fmax": 2200.0,
+              "threshold": 0.15,
+              "rms_floor": 1e-06,
+              "channel": 0,
+              "start_frame": 19200,
+              "stop_frame": 26880,
+              "min_lag_samples": 22,
+              "max_lag_samples": 1920,
+              "comparison_frames": 5759,
+              "interpolation_max_samples": 0.5,
+              "difference_policy": "fixed comparison length; full-rate FFT correlation",
+              "difference_conditioning": "subtract first selected sample for constant-offset-invariant arithmetic; raw RMS/input unchanged",
+              "normalization": "cumulative mean squared difference; no audio normalization"
+            },
+            "error_cents": -22.716571022248313
+          }
+        }
+      },
+      {
+        "support_frames": [
+          33600,
+          41280
+        ],
+        "truth_mean_hz": 185.82700525003756,
+        "raw": {
+          "voiced": false,
+          "reason": "no_threshold_minimum",
+          "frequency_hz": null,
+          "confidence": null,
+          "rms": 0.10925689569119663,
+          "candidates": [],
+          "analysis": {
+            "sample_rate": 48000.0,
+            "fmin": 25.0,
+            "fmax": 2200.0,
+            "threshold": 0.15,
+            "rms_floor": 1e-06,
+            "channel": 0,
+            "start_frame": 33600,
+            "stop_frame": 41280,
+            "min_lag_samples": 22,
+            "max_lag_samples": 1920,
+            "comparison_frames": 5759,
+            "interpolation_max_samples": 0.5,
+            "difference_policy": "fixed comparison length; full-rate FFT correlation",
+            "difference_conditioning": "subtract first selected sample for constant-offset-invariant arithmetic; raw RMS/input unchanged",
+            "normalization": "cumulative mean squared difference; no audio normalization"
+          },
+          "error_cents": null
+        },
+        "ideal_sine_targets": {
+          "-12": {
+            "voiced": true,
+            "reason": "voiced",
+            "frequency_hz": 91.90774694051426,
+            "confidence": 0.9859600542039768,
+            "rms": 0.14143974583074567,
+            "candidates": [
+              {
+                "lag_samples": 522,
+                "period_samples": 522.2628298250766,
+                "frequency_hz": 91.90774694051426,
+                "normalized_difference": 0.014039945796023214,
+                "confidence": 0.9859600542039768
+              },
+              {
+                "lag_samples": 1040,
+                "period_samples": 1040.0960531984279,
+                "frequency_hz": 46.14958383160275,
+                "normalized_difference": 0.05587737923499032,
+                "confidence": 0.9441226207650096
+              },
+              {
+                "lag_samples": 1553,
+                "period_samples": 1553.4715700571423,
+                "frequency_hz": 30.89853778156647,
+                "normalized_difference": 0.12390839742896857,
+                "confidence": 0.8760916025710315
+              }
+            ],
+            "analysis": {
+              "sample_rate": 48000.0,
+              "fmin": 25.0,
+              "fmax": 2200.0,
+              "threshold": 0.15,
+              "rms_floor": 1e-06,
+              "channel": 0,
+              "start_frame": 33600,
+              "stop_frame": 41280,
+              "min_lag_samples": 22,
+              "max_lag_samples": 1920,
+              "comparison_frames": 5759,
+              "interpolation_max_samples": 0.5,
+              "difference_policy": "fixed comparison length; full-rate FFT correlation",
+              "difference_conditioning": "subtract first selected sample for constant-offset-invariant arithmetic; raw RMS/input unchanged",
+              "normalization": "cumulative mean squared difference; no audio normalization"
+            },
+            "error_cents": -18.84215887271845
+          },
+          "0": {
+            "voiced": true,
+            "reason": "voiced",
+            "frequency_hz": 183.45521240618115,
+            "confidence": 0.9859906521327241,
+            "rms": 0.14104992632593807,
+            "candidates": [
+              {
+                "lag_samples": 262,
+                "period_samples": 261.6442420492531,
+                "frequency_hz": 183.45521240618115,
+                "normalized_difference": 0.014009347867275932,
+                "confidence": 0.9859906521327241
+              },
+              {
+                "lag_samples": 522,
+                "period_samples": 522.178286799573,
+                "frequency_hz": 91.92262722027692,
+                "normalized_difference": 0.055187145913551255,
+                "confidence": 0.9448128540864488
+              },
+              {
+                "lag_samples": 782,
+                "period_samples": 781.5700069560169,
+                "frequency_hz": 61.41484393310556,
+                "normalized_difference": 0.12157376746337469,
+                "confidence": 0.8784262325366253
+              }
+            ],
+            "analysis": {
+              "sample_rate": 48000.0,
+              "fmin": 25.0,
+              "fmax": 2200.0,
+              "threshold": 0.15,
+              "rms_floor": 1e-06,
+              "channel": 0,
+              "start_frame": 33600,
+              "stop_frame": 41280,
+              "min_lag_samples": 22,
+              "max_lag_samples": 1920,
+              "comparison_frames": 5759,
+              "interpolation_max_samples": 0.5,
+              "difference_policy": "fixed comparison length; full-rate FFT correlation",
+              "difference_conditioning": "subtract first selected sample for constant-offset-invariant arithmetic; raw RMS/input unchanged",
+              "normalization": "cumulative mean squared difference; no audio normalization"
+            },
+            "error_cents": -22.238736633476584
+          },
+          "12": {
+            "voiced": true,
+            "reason": "voiced",
+            "frequency_hz": 366.6619383558802,
+            "confidence": 0.9859740496338213,
+            "rms": 0.14137869023303049,
+            "candidates": [
+              {
+                "lag_samples": 131,
+                "period_samples": 130.91077905504184,
+                "frequency_hz": 366.6619383558802,
+                "normalized_difference": 0.01402595036617872,
+                "confidence": 0.9859740496338213
+              },
+              {
+                "lag_samples": 262,
+                "period_samples": 261.5548194339112,
+                "frequency_hz": 183.5179336549311,
+                "normalized_difference": 0.05541239093220597,
+                "confidence": 0.944587609067794
+              },
+              {
+                "lag_samples": 392,
+                "period_samples": 391.925632048741,
+                "frequency_hz": 122.4722143052654,
+                "normalized_difference": 0.1212429955845122,
+                "confidence": 0.8787570044154878
+              }
+            ],
+            "analysis": {
+              "sample_rate": 48000.0,
+              "fmin": 25.0,
+              "fmax": 2200.0,
+              "threshold": 0.15,
+              "rms_floor": 1e-06,
+              "channel": 0,
+              "start_frame": 33600,
+              "stop_frame": 41280,
+              "min_lag_samples": 22,
+              "max_lag_samples": 1920,
+              "comparison_frames": 5759,
+              "interpolation_max_samples": 0.5,
+              "difference_policy": "fixed comparison length; full-rate FFT correlation",
+              "difference_conditioning": "subtract first selected sample for constant-offset-invariant arithmetic; raw RMS/input unchanged",
+              "normalization": "cumulative mean squared difference; no audio normalization"
+            },
+            "error_cents": -23.411594969603822
+          }
+        }
+      }
+    ],
+    "material110": [
+      {
+        "support_frames": [
+          19200,
+          26880
+        ],
+        "truth_mean_hz": 110.0,
+        "raw": {
+          "voiced": true,
+          "reason": "voiced",
+          "frequency_hz": 110.00094064975572,
+          "confidence": 0.9958127237354222,
+          "rms": 0.12529598872446882,
+          "candidates": [
+            {
+              "lag_samples": 436,
+              "period_samples": 436.35990489238236,
+              "frequency_hz": 110.00094064975572,
+              "normalized_difference": 0.004187276264577847,
+              "confidence": 0.9958127237354222
+            },
+            {
+              "lag_samples": 873,
+              "period_samples": 872.7309382568022,
+              "frequency_hz": 54.999768996244676,
+              "normalized_difference": 0.0023592470188665985,
+              "confidence": 0.9976407529811334
+            },
+            {
+              "lag_samples": 1309,
+              "period_samples": 1309.0892795879577,
+              "frequency_hz": 36.66671230789411,
+              "normalized_difference": 0.00026255197535717006,
+              "confidence": 0.9997374480246428
+            },
+            {
+              "lag_samples": 1745,
+              "period_samples": 1745.4531151124613,
+              "frequency_hz": 27.500022535355992,
+              "normalized_difference": 0.006536203576539869,
+              "confidence": 0.9934637964234602
+            }
+          ],
+          "analysis": {
+            "sample_rate": 48000.0,
+            "fmin": 25.0,
+            "fmax": 2200.0,
+            "threshold": 0.15,
+            "rms_floor": 1e-06,
+            "channel": 0,
+            "start_frame": 19200,
+            "stop_frame": 26880,
+            "min_lag_samples": 22,
+            "max_lag_samples": 1920,
+            "comparison_frames": 5759,
+            "interpolation_max_samples": 0.5,
+            "difference_policy": "fixed comparison length; full-rate FFT correlation",
+            "difference_conditioning": "subtract first selected sample for constant-offset-invariant arithmetic; raw RMS/input unchanged",
+            "normalization": "cumulative mean squared difference; no audio normalization"
+          },
+          "error_cents": 0.014804344750075736
+        },
+        "ideal_sine_targets": {
+          "-12": {
+            "voiced": true,
+            "reason": "voiced",
+            "frequency_hz": 55.00002653112959,
+            "confidence": 0.9999980387412762,
+            "rms": 0.14180500440304028,
+            "candidates": [
+              {
+                "lag_samples": 873,
+                "period_samples": 872.7268517376509,
+                "frequency_hz": 55.00002653112959,
+                "normalized_difference": 1.9612587237943658e-06,
+                "confidence": 0.9999980387412762
+              },
+              {
+                "lag_samples": 1745,
+                "period_samples": 1745.4544472685216,
+                "frequency_hz": 27.50000154694135,
+                "normalized_difference": 5.445049414213353e-06,
+                "confidence": 0.9999945549505858
+              }
+            ],
+            "analysis": {
+              "sample_rate": 48000.0,
+              "fmin": 25.0,
+              "fmax": 2200.0,
+              "threshold": 0.15,
+              "rms_floor": 1e-06,
+              "channel": 0,
+              "start_frame": 19200,
+              "stop_frame": 26880,
+              "min_lag_samples": 22,
+              "max_lag_samples": 1920,
+              "comparison_frames": 5759,
+              "interpolation_max_samples": 0.5,
+              "difference_policy": "fixed comparison length; full-rate FFT correlation",
+              "difference_conditioning": "subtract first selected sample for constant-offset-invariant arithmetic; raw RMS/input unchanged",
+              "normalization": "cumulative mean squared difference; no audio normalization"
+            },
+            "error_cents": 0.0008351197059982861
+          },
+          "0": {
+            "voiced": true,
+            "reason": "voiced",
+            "frequency_hz": 110.00016357332483,
+            "confidence": 0.9999862302965491,
+            "rms": 0.14112017097542148,
+            "candidates": [
+              {
+                "lag_samples": 436,
+                "period_samples": 436.3629874786846,
+                "frequency_hz": 110.00016357332483,
+                "normalized_difference": 1.3769703450918751e-05,
+                "confidence": 0.9999862302965491
+              },
+              {
+                "lag_samples": 873,
+                "period_samples": 872.7268919049066,
+                "frequency_hz": 55.00002399975334,
+                "normalized_difference": 7.753580199185759e-06,
+                "confidence": 0.9999922464198008
+              },
+              {
+                "lag_samples": 1309,
+                "period_samples": 1309.0906109634948,
+                "frequency_hz": 36.66667501699661,
+                "normalized_difference": 8.612295870530828e-07,
+                "confidence": 0.9999991387704129
+              },
+              {
+                "lag_samples": 1745,
+                "period_samples": 1745.454464713324,
+                "frequency_hz": 27.500001272094824,
+                "normalized_difference": 2.152777463541378e-05,
+                "confidence": 0.9999784722253646
+              }
+            ],
+            "analysis": {
+              "sample_rate": 48000.0,
+              "fmin": 25.0,
+              "fmax": 2200.0,
+              "threshold": 0.15,
+              "rms_floor": 1e-06,
+              "channel": 0,
+              "start_frame": 19200,
+              "stop_frame": 26880,
+              "min_lag_samples": 22,
+              "max_lag_samples": 1920,
+              "comparison_frames": 5759,
+              "interpolation_max_samples": 0.5,
+              "difference_policy": "fixed comparison length; full-rate FFT correlation",
+              "difference_conditioning": "subtract first selected sample for constant-offset-invariant arithmetic; raw RMS/input unchanged",
+              "normalization": "cumulative mean squared difference; no audio normalization"
+            },
+            "error_cents": 0.002574395444486819
+          },
+          "12": {
+            "voiced": true,
+            "reason": "voiced",
+            "frequency_hz": 220.00206887413157,
+            "confidence": 0.9999863646488149,
+            "rms": 0.14133572264928562,
+            "candidates": [
+              {
+                "lag_samples": 218,
+                "period_samples": 218.1797664251146,
+                "frequency_hz": 220.00206887413157,
+                "normalized_difference": 1.3635351185159733e-05,
+                "confidence": 0.9999863646488149
+              },
+              {
+                "lag_samples": 436,
+                "period_samples": 436.3629506728541,
+                "frequency_hz": 110.00017285148965,
+                "normalized_difference": 5.454165688045819e-05,
+                "confidence": 0.9999454583431195
+              },
+              {
+                "lag_samples": 655,
+                "period_samples": 654.5451819912337,
+                "frequency_hz": 73.33336386951339,
+                "normalized_difference": 8.534683816573145e-05,
+                "confidence": 0.9999146531618343
+              },
+              {
+                "lag_samples": 873,
+                "period_samples": 872.7268654592607,
+                "frequency_hz": 55.00002566638148,
+                "normalized_difference": 3.071376201616077e-05,
+                "confidence": 0.9999692862379839
+              },
+              {
+                "lag_samples": 1091,
+                "period_samples": 1090.9086806075475,
+                "frequency_hz": 44.00001654883514,
+                "normalized_difference": 3.4119125339390092e-06,
+                "confidence": 0.999996588087466
+              },
+              {
+                "lag_samples": 1309,
+                "period_samples": 1309.0905611319674,
+                "frequency_hz": 36.66667641274147,
+                "normalized_difference": 3.411430186182278e-06,
+                "confidence": 0.9999965885698138
+              },
+              {
+                "lag_samples": 1527,
+                "period_samples": 1527.2724841280922,
+                "frequency_hz": 31.428576432058765,
+                "normalized_difference": 3.069973217986497e-05,
+                "confidence": 0.9999693002678202
+              },
+              {
+                "lag_samples": 1745,
+                "period_samples": 1745.4544430125125,
+                "frequency_hz": 27.500001613995668,
+                "normalized_difference": 8.527025846447397e-05,
+                "confidence": 0.9999147297415355
+              }
+            ],
+            "analysis": {
+              "sample_rate": 48000.0,
+              "fmin": 25.0,
+              "fmax": 2200.0,
+              "threshold": 0.15,
+              "rms_floor": 1e-06,
+              "channel": 0,
+              "start_frame": 19200,
+              "stop_frame": 26880,
+              "min_lag_samples": 22,
+              "max_lag_samples": 1920,
+              "comparison_frames": 5759,
+              "interpolation_max_samples": 0.5,
+              "difference_policy": "fixed comparison length; full-rate FFT correlation",
+              "difference_conditioning": "subtract first selected sample for constant-offset-invariant arithmetic; raw RMS/input unchanged",
+              "normalization": "cumulative mean squared difference; no audio normalization"
+            },
+            "error_cents": 0.0162804022673054
+          }
+        }
+      },
+      {
+        "support_frames": [
+          33600,
+          41280
+        ],
+        "truth_mean_hz": 110.0,
+        "raw": {
+          "voiced": true,
+          "reason": "voiced",
+          "frequency_hz": 110.0009421237678,
+          "confidence": 0.9958481927962741,
+          "rms": 0.1295987669953286,
+          "candidates": [
+            {
+              "lag_samples": 436,
+              "period_samples": 436.3598990451618,
+              "frequency_hz": 110.0009421237678,
+              "normalized_difference": 0.004151807203725855,
+              "confidence": 0.9958481927962741
+            },
+            {
+              "lag_samples": 873,
+              "period_samples": 872.7309275950406,
+              "frequency_hz": 54.99976966815215,
+              "normalized_difference": 0.002339302814038611,
+              "confidence": 0.9976606971859614
+            },
+            {
+              "lag_samples": 1309,
+              "period_samples": 1309.089269040484,
+              "frequency_hz": 36.66671260332177,
+              "normalized_difference": 0.00026032933349776755,
+              "confidence": 0.9997396706665023
+            },
+            {
+              "lag_samples": 1745,
+              "period_samples": 1745.4531108420422,
+              "frequency_hz": 27.500022602637443,
+              "normalized_difference": 0.006480831275678663,
+              "confidence": 0.9935191687243213
+            }
+          ],
+          "analysis": {
+            "sample_rate": 48000.0,
+            "fmin": 25.0,
+            "fmax": 2200.0,
+            "threshold": 0.15,
+            "rms_floor": 1e-06,
+            "channel": 0,
+            "start_frame": 33600,
+            "stop_frame": 41280,
+            "min_lag_samples": 22,
+            "max_lag_samples": 1920,
+            "comparison_frames": 5759,
+            "interpolation_max_samples": 0.5,
+            "difference_policy": "fixed comparison length; full-rate FFT correlation",
+            "difference_conditioning": "subtract first selected sample for constant-offset-invariant arithmetic; raw RMS/input unchanged",
+            "normalization": "cumulative mean squared difference; no audio normalization"
+          },
+          "error_cents": 0.014827543278079735
+        },
+        "ideal_sine_targets": {
+          "-12": {
+            "voiced": true,
+            "reason": "voiced",
+            "frequency_hz": 55.000026531129556,
+            "confidence": 0.9999980387412762,
+            "rms": 0.14180500440304028,
+            "candidates": [
+              {
+                "lag_samples": 873,
+                "period_samples": 872.7268517376515,
+                "frequency_hz": 55.000026531129556,
+                "normalized_difference": 1.9612587237943658e-06,
+                "confidence": 0.9999980387412762
+              },
+              {
+                "lag_samples": 1745,
+                "period_samples": 1745.4544472685238,
+                "frequency_hz": 27.500001546941313,
+                "normalized_difference": 5.445049414213353e-06,
+                "confidence": 0.9999945549505858
+              }
+            ],
+            "analysis": {
+              "sample_rate": 48000.0,
+              "fmin": 25.0,
+              "fmax": 2200.0,
+              "threshold": 0.15,
+              "rms_floor": 1e-06,
+              "channel": 0,
+              "start_frame": 33600,
+              "stop_frame": 41280,
+              "min_lag_samples": 22,
+              "max_lag_samples": 1920,
+              "comparison_frames": 5759,
+              "interpolation_max_samples": 0.5,
+              "difference_policy": "fixed comparison length; full-rate FFT correlation",
+              "difference_conditioning": "subtract first selected sample for constant-offset-invariant arithmetic; raw RMS/input unchanged",
+              "normalization": "cumulative mean squared difference; no audio normalization"
+            },
+            "error_cents": 0.0008351197048450531
+          },
+          "0": {
+            "voiced": true,
+            "reason": "voiced",
+            "frequency_hz": 110.00016357332484,
+            "confidence": 0.9999862302965491,
+            "rms": 0.14112017097542148,
+            "candidates": [
+              {
+                "lag_samples": 436,
+                "period_samples": 436.36298747868454,
+                "frequency_hz": 110.00016357332484,
+                "normalized_difference": 1.3769703450918751e-05,
+                "confidence": 0.9999862302965491
+              },
+              {
+                "lag_samples": 873,
+                "period_samples": 872.7268919049073,
+                "frequency_hz": 55.00002399975329,
+                "normalized_difference": 7.753580198938486e-06,
+                "confidence": 0.9999922464198011
+              },
+              {
+                "lag_samples": 1309,
+                "period_samples": 1309.090610963495,
+                "frequency_hz": 36.6666750169966,
+                "normalized_difference": 8.612295869294938e-07,
+                "confidence": 0.999999138770413
+              },
+              {
+                "lag_samples": 1745,
+                "period_samples": 1745.4544647133234,
+                "frequency_hz": 27.50000127209483,
+                "normalized_difference": 2.1527774635290214e-05,
+                "confidence": 0.9999784722253647
+              }
+            ],
+            "analysis": {
+              "sample_rate": 48000.0,
+              "fmin": 25.0,
+              "fmax": 2200.0,
+              "threshold": 0.15,
+              "rms_floor": 1e-06,
+              "channel": 0,
+              "start_frame": 33600,
+              "stop_frame": 41280,
+              "min_lag_samples": 22,
+              "max_lag_samples": 1920,
+              "comparison_frames": 5759,
+              "interpolation_max_samples": 0.5,
+              "difference_policy": "fixed comparison length; full-rate FFT correlation",
+              "difference_conditioning": "subtract first selected sample for constant-offset-invariant arithmetic; raw RMS/input unchanged",
+              "normalization": "cumulative mean squared difference; no audio normalization"
+            },
+            "error_cents": 0.0025743954448712294
+          },
+          "12": {
+            "voiced": true,
+            "reason": "voiced",
+            "frequency_hz": 220.00206887413157,
+            "confidence": 0.999986364648815,
+            "rms": 0.14133572264928562,
+            "candidates": [
+              {
+                "lag_samples": 218,
+                "period_samples": 218.1797664251146,
+                "frequency_hz": 220.00206887413157,
+                "normalized_difference": 1.3635351185036639e-05,
+                "confidence": 0.999986364648815
+              },
+              {
+                "lag_samples": 436,
+                "period_samples": 436.3629506728541,
+                "frequency_hz": 110.00017285148965,
+                "normalized_difference": 5.454165688045819e-05,
+                "confidence": 0.9999454583431195
+              },
+              {
+                "lag_samples": 655,
+                "period_samples": 654.5451819912337,
+                "frequency_hz": 73.33336386951339,
+                "normalized_difference": 8.534683816573145e-05,
+                "confidence": 0.9999146531618343
+              },
+              {
+                "lag_samples": 873,
+                "period_samples": 872.7268654592608,
+                "frequency_hz": 55.000025666381475,
+                "normalized_difference": 3.071376201603754e-05,
+                "confidence": 0.999969286237984
+              },
+              {
+                "lag_samples": 1091,
+                "period_samples": 1090.9086806075475,
+                "frequency_hz": 44.00001654883514,
+                "normalized_difference": 3.4119125339390092e-06,
+                "confidence": 0.999996588087466
+              },
+              {
+                "lag_samples": 1309,
+                "period_samples": 1309.0905611319674,
+                "frequency_hz": 36.66667641274147,
+                "normalized_difference": 3.411430186182278e-06,
+                "confidence": 0.9999965885698138
+              },
+              {
+                "lag_samples": 1527,
+                "period_samples": 1527.2724841280922,
+                "frequency_hz": 31.428576432058765,
+                "normalized_difference": 3.069973217986497e-05,
+                "confidence": 0.9999693002678202
+              },
+              {
+                "lag_samples": 1745,
+                "period_samples": 1745.4544430125122,
+                "frequency_hz": 27.50000161399567,
+                "normalized_difference": 8.527025846435081e-05,
+                "confidence": 0.9999147297415356
+              }
+            ],
+            "analysis": {
+              "sample_rate": 48000.0,
+              "fmin": 25.0,
+              "fmax": 2200.0,
+              "threshold": 0.15,
+              "rms_floor": 1e-06,
+              "channel": 0,
+              "start_frame": 33600,
+              "stop_frame": 41280,
+              "min_lag_samples": 22,
+              "max_lag_samples": 1920,
+              "comparison_frames": 5759,
+              "interpolation_max_samples": 0.5,
+              "difference_policy": "fixed comparison length; full-rate FFT correlation",
+              "difference_conditioning": "subtract first selected sample for constant-offset-invariant arithmetic; raw RMS/input unchanged",
+              "normalization": "cumulative mean squared difference; no audio normalization"
+            },
+            "error_cents": 0.0162804022673054
+          }
+        }
+      }
+    ]
+  },
+  "ideal_formant_calibration": {
+    "steady65:-12,-12": {
+      "ideal_audio_sha256": "aa78ee993274a1918b1e096c03e70c26d6f8c8c1f092d23ee417813eb31b93f0",
+      "fixed_input_gain": 0.05170276369887514,
+      "ideal_centers_hz": [
+        400.6245068033812,
+        799.8373366565277,
+        1599.6910582800529
+      ],
+      "true_centers_hz": [
+        400.0,
+        800.0,
+        1600.0
+      ],
+      "errors_st": [
+        0.02700810809498698,
+        -0.00352046190287395,
+        -0.0033431379259419554
+      ],
+      "identifiable_indices": [
+        0,
+        1,
+        2
+      ],
+      "qualified": true
+    },
+    "steady65:-12,0": {
+      "ideal_audio_sha256": "3c2d274285d0c854a4e4949a26fde700d449bcedd11ce029053f819d81fe94f4",
+      "fixed_input_gain": 0.036559812206365776,
+      "ideal_centers_hz": [
+        801.1726145941542,
+        1599.6791907500492,
+        3199.393205523687
+      ],
+      "true_centers_hz": [
+        800.0,
+        1600.0,
+        3200.0
+      ],
+      "errors_st": [
+        0.025357299472401822,
+        -0.0034715724016142965,
+        -0.0032831339709538587
+      ],
+      "identifiable_indices": [
+        0,
+        1,
+        2
+      ],
+      "qualified": true
+    },
+    "steady65:-12,12": {
+      "ideal_audio_sha256": "b4f88c9852b4f06b73c3ddb4fddcca9dfe79d9d764851dfcc45a2746cd298af4",
+      "fixed_input_gain": 0.025857174794869965,
+      "ideal_centers_hz": [
+        1602.2903990569469,
+        3199.3798295990637,
+        6398.78784528886
+      ],
+      "true_centers_hz": [
+        1600.0,
+        3200.0,
+        6400.0
+      ],
+      "errors_st": [
+        0.024764883975919555,
+        -0.003355513022432536,
+        -0.0032792535360429667
+      ],
+      "identifiable_indices": [
+        0,
+        1,
+        2
+      ],
+      "qualified": true
+    },
+    "steady65:0,-12": {
+      "ideal_audio_sha256": "00a0c49826f676ada0904bae912729b95856c99bef7a534da3d3101c7c24b241",
+      "fixed_input_gain": 0.07312013484834538,
+      "ideal_centers_hz": [
+        400.91532871270783,
+        799.6546903189824,
+        1599.699888806075
+      ],
+      "true_centers_hz": [
+        400.0,
+        800.0,
+        1600.0
+      ],
+      "errors_st": [
+        0.03957094755536583,
+        -0.007474261666015549,
+        -0.003247571566135198
+      ],
+      "identifiable_indices": [
+        0,
+        1,
+        2
+      ],
+      "qualified": true
+    },
+    "steady65:0,0": {
+      "ideal_audio_sha256": "ce935ff85eee9cc3168b0fcb5750376dc94d25cb506c8b362c896350ec0162aa",
+      "fixed_input_gain": 0.05170386932487655,
+      "ideal_centers_hz": [
+        801.2489812230752,
+        1599.6746815282863,
+        3199.3821184783606
+      ],
+      "true_centers_hz": [
+        800.0,
+        1600.0,
+        3200.0
+      ],
+      "errors_st": [
+        0.02700740839062425,
+        -0.003520372994248954,
+        -0.0033431275459756124
+      ],
+      "identifiable_indices": [
+        0,
+        1,
+        2
+      ],
+      "qualified": true
+    },
+    "steady65:0,12": {
+      "ideal_audio_sha256": "cb11000daae321353c9aafc3dc22366a2c9ec23ec92fb16c3db9fab94a5d4358",
+      "fixed_input_gain": 0.03656772547390761,
+      "ideal_centers_hz": [
+        1602.345213738131,
+        3199.358383349251,
+        6398.7864065560325
+      ],
+      "true_centers_hz": [
+        1600.0,
+        3200.0,
+        6400.0
+      ],
+      "errors_st": [
+        0.025357132542870725,
+        -0.0034715623954954047,
+        -0.003283146122575374
+      ],
+      "identifiable_indices": [
+        0,
+        1,
+        2
+      ],
+      "qualified": true
+    },
+    "steady65:12,-12": {
+      "ideal_audio_sha256": "bb14979ff5d39da5c653c94b806b4245d6214dab67808b5f6d440166fb5a2e9c",
+      "fixed_input_gain": 0.10307300742224858,
+      "ideal_centers_hz": [
+        403.5099238507694,
+        797.0255667040554,
+        1599.470666577894
+      ],
+      "true_centers_hz": [
+        400.0,
+        800.0,
+        1600.0
+      ],
+      "errors_st": [
+        0.15124986387262748,
+        -0.06448796137256568,
+        -0.0057284479060419335
+      ],
+      "identifiable_indices": [
+        0,
+        1,
+        2
+      ],
+      "qualified": true
+    },
+    "steady65:12,0": {
+      "ideal_audio_sha256": "404548845282c92fa9bac544551183f936bcbdd1d9946907385876bb4e1669c4",
+      "fixed_input_gain": 0.07312168723509155,
+      "ideal_centers_hz": [
+        801.8306904851727,
+        1599.3093640858237,
+        3199.3997746593673
+      ],
+      "true_centers_hz": [
+        800.0,
+        1600.0,
+        3200.0
+      ],
+      "errors_st": [
+        0.03957166134917473,
+        -0.007474440841042995,
+        -0.0032475875439999568
+      ],
+      "identifiable_indices": [
+        0,
+        1,
+        2
+      ],
+      "qualified": true
+    },
+    "steady65:12,12": {
+      "ideal_audio_sha256": "07f72b52949e12ff8c0209edb85eda88fa9ef642db888e2e6ac3a3c2edfd816c",
+      "fixed_input_gain": 0.051715020265332284,
+      "ideal_centers_hz": [
+        1602.4979753371272,
+        3199.349358357437,
+        6398.764234099782
+      ],
+      "true_centers_hz": [
+        1600.0,
+        3200.0,
+        6400.0
+      ],
+      "errors_st": [
+        0.027007547656310877,
+        -0.0035203984222449327,
+        -0.0033431352756416602
+      ],
+      "identifiable_indices": [
+        0,
+        1,
+        2
+      ],
+      "qualified": true
+    },
+    "steady110:-12,-12": {
+      "ideal_audio_sha256": "c3cd44d21e0621685dca807574642d24776ba33350dfe2090dfc86ef8b879c3f",
+      "fixed_input_gain": 0.06726035000189168,
+      "ideal_centers_hz": [
+        400.73832888957213,
+        799.8300043797158,
+        1599.6786406947379
+      ],
+      "true_centers_hz": [
+        400.0,
+        800.0,
+        1600.0
+      ],
+      "errors_st": [
+        0.031926046978545855,
+        -0.003679168490780752,
+        -0.003477525311754629
+      ],
+      "identifiable_indices": [
+        0,
+        1,
+        2
+      ],
+      "qualified": true
+    },
+    "steady110:-12,0": {
+      "ideal_audio_sha256": "783eeed15239ced428a979cb1404a1c2c3f926d3ddf89b6bbc9400760398ae01",
+      "fixed_input_gain": 0.04756050916176418,
+      "ideal_centers_hz": [
+        801.21380284964,
+        1599.6517482935483,
+        3199.386010632409
+      ],
+      "true_centers_hz": [
+        800.0,
+        1600.0,
+        3200.0
+      ],
+      "errors_st": [
+        0.026247303401017517,
+        -0.0037685677171406034,
+        -0.0033220665246124735
+      ],
+      "identifiable_indices": [
+        0,
+        1,
+        2
+      ],
+      "qualified": true
+    },
+    "steady110:-12,12": {
+      "ideal_audio_sha256": "60922f7d172d9ca928e74d039331f8a2c9301a840e269615071c09da1952cce0",
+      "fixed_input_gain": 0.03363738814220271,
+      "ideal_centers_hz": [
+        1602.3383636407234,
+        3199.3650303996983,
+        6398.786060155469
+      ],
+      "true_centers_hz": [
+        1600.0,
+        3200.0,
+        6400.0
+      ],
+      "errors_st": [
+        0.025283121355277917,
+        -0.00343559397080866,
+        -0.0032840833322701395
+      ],
+      "identifiable_indices": [
+        0,
+        1,
+        2
+      ],
+      "qualified": true
+    },
+    "steady110:0,-12": {
+      "ideal_audio_sha256": "834b045fe7ac43766a027ebce44d0eca9cdb62ee959b8b838cf2ee1fb68d36dd",
+      "fixed_input_gain": 0.09515806979812445,
+      "ideal_centers_hz": [
+        404.08432534931677,
+        798.3100164642602,
+        1599.7106203514593
+      ],
+      "true_centers_hz": [
+        400.0,
+        800.0,
+        1600.0
+      ],
+      "errors_st": [
+        0.17587667618067301,
+        -0.03661064624049418,
+        -0.0031314325666838665
+      ],
+      "identifiable_indices": [
+        0,
+        1,
+        2
+      ],
+      "qualified": true
+    },
+    "steady110:0,0": {
+      "ideal_audio_sha256": "72c3ec1b776be2ccaba9fcd36b9c9cddee32ed66ba462f33c0c9abe868885984",
+      "fixed_input_gain": 0.06726178747776447,
+      "ideal_centers_hz": [
+        801.4766239070094,
+        1599.6600208054435,
+        3199.3572825263923
+      ],
+      "true_centers_hz": [
+        800.0,
+        1600.0,
+        3200.0
+      ],
+      "errors_st": [
+        0.03192531532162193,
+        -0.003679038122665311,
+        -0.003477519159680624
+      ],
+      "identifiable_indices": [
+        0,
+        1,
+        2
+      ],
+      "qualified": true
+    },
+    "steady110:0,12": {
+      "ideal_audio_sha256": "e13f27b996e69421d571dc331860a3d3ba546522895a24e6b45054ae5978e54e",
+      "fixed_input_gain": 0.04757079844284898,
+      "ideal_centers_hz": [
+        1602.427590123731,
+        3199.303500155437,
+        6398.772019450211
+      ],
+      "true_centers_hz": [
+        1600.0,
+        3200.0,
+        6400.0
+      ],
+      "errors_st": [
+        0.026247135125578143,
+        -0.0037685484078352287,
+        -0.003322071434164269
+      ],
+      "identifiable_indices": [
+        0,
+        1,
+        2
+      ],
+      "qualified": true
+    },
+    "steady110:12,-12": {
+      "ideal_audio_sha256": "e7829c7555fe53887dbda267c94f057e4d4227cfd2a7f3c7ca4d9bf56df2fd21",
+      "fixed_input_gain": 0.13175330743317568,
+      "ideal_centers_hz": [
+        477.098198399908,
+        803.220042967725,
+        1598.3009778125079
+      ],
+      "true_centers_hz": [
+        400.0,
+        800.0,
+        1600.0
+      ],
+      "errors_st": [
+        3.0514348617875733,
+        0.06954323638501861,
+        -0.018393549313847884
+      ],
+      "identifiable_indices": [
+        1,
+        2
+      ],
+      "qualified": true
+    },
+    "steady110:12,0": {
+      "ideal_audio_sha256": "b7b30004bea0d449e190f0b734919e06d55728fb37c1cc988d82a81a268600af",
+      "fixed_input_gain": 0.09516008023032625,
+      "ideal_centers_hz": [
+        808.1686514910001,
+        1596.620031497813,
+        3199.4212395954214
+      ],
+      "true_centers_hz": [
+        800.0,
+        1600.0,
+        3200.0
+      ],
+      "errors_st": [
+        0.1758766931545053,
+        -0.036610661753825,
+        -0.003131438559444491
+      ],
+      "identifiable_indices": [
+        0,
+        1,
+        2
+      ],
+      "qualified": true
+    },
+    "steady110:12,12": {
+      "ideal_audio_sha256": "e248cab6a620827f06b10818f49a80356774fbfc7182a8b1d3101b0370bcb89a",
+      "fixed_input_gain": 0.0672762504574153,
+      "ideal_centers_hz": [
+        1602.9532479541601,
+        3199.3200395236795,
+        6398.714559380435
+      ],
+      "true_centers_hz": [
+        1600.0,
+        3200.0,
+        6400.0
+      ],
+      "errors_st": [
+        0.031925316835188094,
+        -0.003679049417080229,
+        -0.0034775345067698405
+      ],
+      "identifiable_indices": [
+        0,
+        1,
+        2
+      ],
+      "qualified": true
+    },
+    "steady220:-12,-12": {
+      "ideal_audio_sha256": "834b045fe7ac43766a027ebce44d0eca9cdb62ee959b8b838cf2ee1fb68d36dd",
+      "fixed_input_gain": 0.09515806979812445,
+      "ideal_centers_hz": [
+        404.08432534931677,
+        798.3100164642602,
+        1599.7106203514593
+      ],
+      "true_centers_hz": [
+        400.0,
+        800.0,
+        1600.0
+      ],
+      "errors_st": [
+        0.17587667618067301,
+        -0.03661064624049418,
+        -0.0031314325666838665
+      ],
+      "identifiable_indices": [
+        0,
+        1,
+        2
+      ],
+      "qualified": true
+    },
+    "steady220:-12,0": {
+      "ideal_audio_sha256": "72c3ec1b776be2ccaba9fcd36b9c9cddee32ed66ba462f33c0c9abe868885984",
+      "fixed_input_gain": 0.06726178747776447,
+      "ideal_centers_hz": [
+        801.4766239070094,
+        1599.6600208054435,
+        3199.3572825263923
+      ],
+      "true_centers_hz": [
+        800.0,
+        1600.0,
+        3200.0
+      ],
+      "errors_st": [
+        0.03192531532162193,
+        -0.003679038122665311,
+        -0.003477519159680624
+      ],
+      "identifiable_indices": [
+        0,
+        1,
+        2
+      ],
+      "qualified": true
+    },
+    "steady220:-12,12": {
+      "ideal_audio_sha256": "e13f27b996e69421d571dc331860a3d3ba546522895a24e6b45054ae5978e54e",
+      "fixed_input_gain": 0.04757079844284898,
+      "ideal_centers_hz": [
+        1602.427590123731,
+        3199.303500155437,
+        6398.772019450211
+      ],
+      "true_centers_hz": [
+        1600.0,
+        3200.0,
+        6400.0
+      ],
+      "errors_st": [
+        0.026247135125578143,
+        -0.0037685484078352287,
+        -0.003322071434164269
+      ],
+      "identifiable_indices": [
+        0,
+        1,
+        2
+      ],
+      "qualified": true
+    },
+    "steady220:0,-12": {
+      "ideal_audio_sha256": "e7829c7555fe53887dbda267c94f057e4d4227cfd2a7f3c7ca4d9bf56df2fd21",
+      "fixed_input_gain": 0.13175330743317568,
+      "ideal_centers_hz": [
+        477.098198399908,
+        803.220042967725,
+        1598.3009778125079
+      ],
+      "true_centers_hz": [
+        400.0,
+        800.0,
+        1600.0
+      ],
+      "errors_st": [
+        3.0514348617875733,
+        0.06954323638501861,
+        -0.018393549313847884
+      ],
+      "identifiable_indices": [
+        1,
+        2
+      ],
+      "qualified": true
+    },
+    "steady220:0,0": {
+      "ideal_audio_sha256": "b7b30004bea0d449e190f0b734919e06d55728fb37c1cc988d82a81a268600af",
+      "fixed_input_gain": 0.09516008023032625,
+      "ideal_centers_hz": [
+        808.1686514910001,
+        1596.620031497813,
+        3199.4212395954214
+      ],
+      "true_centers_hz": [
+        800.0,
+        1600.0,
+        3200.0
+      ],
+      "errors_st": [
+        0.1758766931545053,
+        -0.036610661753825,
+        -0.003131438559444491
+      ],
+      "identifiable_indices": [
+        0,
+        1,
+        2
+      ],
+      "qualified": true
+    },
+    "steady220:0,12": {
+      "ideal_audio_sha256": "e248cab6a620827f06b10818f49a80356774fbfc7182a8b1d3101b0370bcb89a",
+      "fixed_input_gain": 0.0672762504574153,
+      "ideal_centers_hz": [
+        1602.9532479541601,
+        3199.3200395236795,
+        6398.714559380435
+      ],
+      "true_centers_hz": [
+        1600.0,
+        3200.0,
+        6400.0
+      ],
+      "errors_st": [
+        0.031925316835188094,
+        -0.003679049417080229,
+        -0.0034775345067698405
+      ],
+      "identifiable_indices": [
+        0,
+        1,
+        2
+      ],
+      "qualified": true
+    },
+    "steady220:12,-12": {
+      "ideal_audio_sha256": "bd50f992ea2995f31f32f7307c986f442b551ac5d7757eacca90319bb81246f7",
+      "fixed_input_gain": 0.15117716056083258,
+      "ideal_centers_hz": [
+        1629.6346045311936
+      ],
+      "true_centers_hz": [
+        400.0,
+        800.0,
+        1600.0
+      ],
+      "errors_st": [
+        24.31771938702917
+      ],
+      "identifiable_indices": [],
+      "qualified": false
+    },
+    "steady220:12,0": {
+      "ideal_audio_sha256": "a41642ee08b9074515d5914cebc6eff7a9951c6c7c64d1826670adf23d743441",
+      "fixed_input_gain": 0.13175591035079098,
+      "ideal_centers_hz": [
+        954.1963972380537,
+        1606.4400851799455,
+        3196.6019562686483
+      ],
+      "true_centers_hz": [
+        800.0,
+        1600.0,
+        3200.0
+      ],
+      "errors_st": [
+        3.0514348697386833,
+        0.06954322824307135,
+        -0.01839354582802492
+      ],
+      "identifiable_indices": [
+        1,
+        2
+      ],
+      "qualified": true
+    },
+    "steady220:12,12": {
+      "ideal_audio_sha256": "30cf274153ce719f859b75233f55676c0dc65054c608e4150f7cedb3cb8ad9d1",
+      "fixed_input_gain": 0.09518030785473257,
+      "ideal_centers_hz": [
+        1616.3373026442343,
+        3193.2400634238043,
+        6398.842479468679
+      ],
+      "true_centers_hz": [
+        1600.0,
+        3200.0,
+        6400.0
+      ],
+      "errors_st": [
+        0.1758766895367485,
+        -0.0366106594324305,
+        -0.003131437807748161
+      ],
+      "identifiable_indices": [
+        0,
+        1,
+        2
+      ],
+      "qualified": true
+    },
+    "am110:-12,-12": {
+      "ideal_audio_sha256": "c3cd44d21e0621685dca807574642d24776ba33350dfe2090dfc86ef8b879c3f",
+      "fixed_input_gain": 0.06726035000189168,
+      "ideal_centers_hz": [
+        400.73832888957213,
+        799.8300043797158,
+        1599.6786406947379
+      ],
+      "true_centers_hz": [
+        400.0,
+        800.0,
+        1600.0
+      ],
+      "errors_st": [
+        0.031926046978545855,
+        -0.003679168490780752,
+        -0.003477525311754629
+      ],
+      "identifiable_indices": [
+        0,
+        1,
+        2
+      ],
+      "qualified": true
+    },
+    "am110:-12,0": {
+      "ideal_audio_sha256": "783eeed15239ced428a979cb1404a1c2c3f926d3ddf89b6bbc9400760398ae01",
+      "fixed_input_gain": 0.04756050916176418,
+      "ideal_centers_hz": [
+        801.21380284964,
+        1599.6517482935483,
+        3199.386010632409
+      ],
+      "true_centers_hz": [
+        800.0,
+        1600.0,
+        3200.0
+      ],
+      "errors_st": [
+        0.026247303401017517,
+        -0.0037685677171406034,
+        -0.0033220665246124735
+      ],
+      "identifiable_indices": [
+        0,
+        1,
+        2
+      ],
+      "qualified": true
+    },
+    "am110:-12,12": {
+      "ideal_audio_sha256": "60922f7d172d9ca928e74d039331f8a2c9301a840e269615071c09da1952cce0",
+      "fixed_input_gain": 0.03363738814220271,
+      "ideal_centers_hz": [
+        1602.3383636407234,
+        3199.3650303996983,
+        6398.786060155469
+      ],
+      "true_centers_hz": [
+        1600.0,
+        3200.0,
+        6400.0
+      ],
+      "errors_st": [
+        0.025283121355277917,
+        -0.00343559397080866,
+        -0.0032840833322701395
+      ],
+      "identifiable_indices": [
+        0,
+        1,
+        2
+      ],
+      "qualified": true
+    },
+    "am110:0,-12": {
+      "ideal_audio_sha256": "834b045fe7ac43766a027ebce44d0eca9cdb62ee959b8b838cf2ee1fb68d36dd",
+      "fixed_input_gain": 0.09515806979812445,
+      "ideal_centers_hz": [
+        404.08432534931677,
+        798.3100164642602,
+        1599.7106203514593
+      ],
+      "true_centers_hz": [
+        400.0,
+        800.0,
+        1600.0
+      ],
+      "errors_st": [
+        0.17587667618067301,
+        -0.03661064624049418,
+        -0.0031314325666838665
+      ],
+      "identifiable_indices": [
+        0,
+        1,
+        2
+      ],
+      "qualified": true
+    },
+    "am110:0,0": {
+      "ideal_audio_sha256": "72c3ec1b776be2ccaba9fcd36b9c9cddee32ed66ba462f33c0c9abe868885984",
+      "fixed_input_gain": 0.06726178747776447,
+      "ideal_centers_hz": [
+        801.4766239070094,
+        1599.6600208054435,
+        3199.3572825263923
+      ],
+      "true_centers_hz": [
+        800.0,
+        1600.0,
+        3200.0
+      ],
+      "errors_st": [
+        0.03192531532162193,
+        -0.003679038122665311,
+        -0.003477519159680624
+      ],
+      "identifiable_indices": [
+        0,
+        1,
+        2
+      ],
+      "qualified": true
+    },
+    "am110:0,12": {
+      "ideal_audio_sha256": "e13f27b996e69421d571dc331860a3d3ba546522895a24e6b45054ae5978e54e",
+      "fixed_input_gain": 0.04757079844284898,
+      "ideal_centers_hz": [
+        1602.427590123731,
+        3199.303500155437,
+        6398.772019450211
+      ],
+      "true_centers_hz": [
+        1600.0,
+        3200.0,
+        6400.0
+      ],
+      "errors_st": [
+        0.026247135125578143,
+        -0.0037685484078352287,
+        -0.003322071434164269
+      ],
+      "identifiable_indices": [
+        0,
+        1,
+        2
+      ],
+      "qualified": true
+    },
+    "am110:12,-12": {
+      "ideal_audio_sha256": "e7829c7555fe53887dbda267c94f057e4d4227cfd2a7f3c7ca4d9bf56df2fd21",
+      "fixed_input_gain": 0.13175330743317568,
+      "ideal_centers_hz": [
+        477.098198399908,
+        803.220042967725,
+        1598.3009778125079
+      ],
+      "true_centers_hz": [
+        400.0,
+        800.0,
+        1600.0
+      ],
+      "errors_st": [
+        3.0514348617875733,
+        0.06954323638501861,
+        -0.018393549313847884
+      ],
+      "identifiable_indices": [
+        1,
+        2
+      ],
+      "qualified": true
+    },
+    "am110:12,0": {
+      "ideal_audio_sha256": "b7b30004bea0d449e190f0b734919e06d55728fb37c1cc988d82a81a268600af",
+      "fixed_input_gain": 0.09516008023032625,
+      "ideal_centers_hz": [
+        808.1686514910001,
+        1596.620031497813,
+        3199.4212395954214
+      ],
+      "true_centers_hz": [
+        800.0,
+        1600.0,
+        3200.0
+      ],
+      "errors_st": [
+        0.1758766931545053,
+        -0.036610661753825,
+        -0.003131438559444491
+      ],
+      "identifiable_indices": [
+        0,
+        1,
+        2
+      ],
+      "qualified": true
+    },
+    "am110:12,12": {
+      "ideal_audio_sha256": "e248cab6a620827f06b10818f49a80356774fbfc7182a8b1d3101b0370bcb89a",
+      "fixed_input_gain": 0.0672762504574153,
+      "ideal_centers_hz": [
+        1602.9532479541601,
+        3199.3200395236795,
+        6398.714559380435
+      ],
+      "true_centers_hz": [
+        1600.0,
+        3200.0,
+        6400.0
+      ],
+      "errors_st": [
+        0.031925316835188094,
+        -0.003679049417080229,
+        -0.0034775345067698405
+      ],
+      "identifiable_indices": [
+        0,
+        1,
+        2
+      ],
+      "qualified": true
+    }
+  },
+  "git_head": "47d966ec72782c5ecdc89e75e3304880c39236c6"
+}

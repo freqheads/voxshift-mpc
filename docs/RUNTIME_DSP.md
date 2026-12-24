@@ -1,6 +1,6 @@
 # Shared runtime DSP
 
-Production VoxShift uses one processing engine for MPC and VST3. Plugin composition and
+Normal Studio builds use one processing engine for MPC and VST3. Plugin composition and
 sound controls live in `plugins/VoxShift/src/VoiceEngine.h`; low-level reusable
 blocks come from the pinned [FreqHeads DSP Lab](DSP_LAB.md) headers.
 
@@ -13,10 +13,10 @@ blocks come from the pinned [FreqHeads DSP Lab](DSP_LAB.md) headers.
 | Saturation | `rationalDrive` | Local asymmetric transfer settings and input sanitation. |
 | DC rejection | `dcBlock` | Local 10 Hz pole and channel history. |
 | Dry alignment | `exchangeDelay` | Separate channel rings and 2,048-sample alignment. |
-| Optional rolling pitch analysis | `RollingYin`, `FirF64`, `biquadTransposed`, `DelayLine<double>` | Opt-in guard profiles only: local analysis coefficients, cadence, trust/novelty policy and STFT-aligned decision history. |
+| Optional rolling pitch analysis | `RollingYin`, `FirF64`, `biquadTransposed`, `DelayLine<double>` | Guard and rolling profiles own their analysis coefficients, cadence, trust/novelty policy and evidence clocks. |
 
 The [engine API](api/engine.md) documents controls, lifecycle and buffer rules.
-The [DSP Lab runtime reference](https://github.com/freqheads/dsp-lab/blob/e6f2cd33f65ef3605825783325dd7b4bb6aed670/docs/RUNTIME_DSP.md)
+The [DSP Lab runtime reference](https://github.com/freqheads/dsp-lab/blob/9f0ef1e3e25f8ff4f285fbb8b0792a1737a77644/docs/RUNTIME_DSP.md)
 describes each shared block's arithmetic, ownership and preconditions.
 
 ## Build dependency
@@ -31,12 +31,27 @@ Rebuild after changing the pin. Keep production floating-point flags, precision,
 contraction, denormal behavior and normalization unchanged. A mathematically
 equivalent rewrite can change rounding in a complete plugin.
 
+## Renderer selection
+
+[`VoxShiftRenderer.h`](../plugins/VoxShift/src/VoxShiftRenderer.h) selects the
+same source-level engine for both plugin formats. Normal builds select Studio.
+The explicit `rolling` build uses `RealtimeEngine`: one phase-safe mono
+analysis reference with separate audible stereo models and output.
+`rolling-independent` selects `GuidedStereoRealtimeEngine`, which adds local
+trackers for independent left/right notes. It costs more compute and storage.
+The selector adds no parameter, saved-state field or runtime quality menu.
+
+See the [renderer API](api/renderers.md) for compile definitions, preparation,
+metadata and unsupported common-source inputs. Common-source and independent
+stereo checks are different declared objectives; an independent-note failure
+must remain visible rather than becoming a common-source pass.
+
 ## Real-time behavior
 
 Each instance processes on the host's audio thread. Its left/right spectral
 work is sequential. Thread-safe parameter access does not create DSP workers;
 shared runtime blocks execute on their calling thread. Keep allocation, file
-I/O, locks and logging outside audio processing. The original shifted engine
+I/O, locks and logging outside audio processing. The Studio shifted engine
 retains 2,048 samples through Mix and Bypass. Native MPC can select the separate
 immediate path only for genuinely neutral Transpose; VST3 remains fixed.
 The [adapter latency policy](api/parameters.md#latency-policies) describes route
@@ -57,9 +72,9 @@ allocation. Their optional 80 Hz high-pass and 10 kHz low-pass affect analysis
 only; disabling those two biquads leaves required anti-alias filtering intact.
 None of these choices reduces the shifted audio path's 2,048-sample delay.
 
-## Experimental streaming composition
+## Experimental rolling composition
 
-The opt-in [R4 renderer](REALTIME_RENDERER.md) is a separate research engine,
+The opt-in [rolling renderer](REALTIME_RENDERER.md) is a separate research engine,
 not a smaller-window setting of Studio. It uses these shared mechanisms:
 
 | Mechanism | Shared block | VoxShift policy |
@@ -68,19 +83,24 @@ not a smaller-window setting of Studio. It uses these shared mechanisms:
 | Analysis shaping | `biquadTransposed` | 80 Hz high-pass and 10 kHz low-pass on mono analysis only; audible input stays full-band. |
 | Past samples | `DelayLine<double>` | Prepared history bounds cover completed waveform cycles and all sinc taps. |
 | Interpolation | `WindowedSincReader<double,64,1024>` | Prepared cutoff 1, linear phase-table interpolation; checked real past support and cyclic phase-table reads. |
-| Cycle spectrum | `Radix2FFT<2048,double>` | One cycle represented in phase coordinates, unnormalized forward/scaled inverse; no STFT audio queue. |
+| Cycle spectrum | `Radix2FFT<2048,double>`, `PreparedRadix2FFT<8192,double>` | Historical R4 fixed phase tables or the selected natural profile's source-adaptive phase tables; common spectral scale and no STFT audio queue. |
+| Optional source-line envelope | `UniformNaturalCubicSpline<Capacity,double>` | Log amplitudes at significant source lines, R4 log-linear fill for missing integer positions, exact retained knots and constant endpoint tails. See the [profile and actual-engine results](ROLLING100_NATURAL_ENVELOPE.md). |
 | Controls/output | `smooth`, `rationalDrive`, `dcBlock` | Local double precision, cadence, coefficients and current-frame Drive/Mix/Gain/Bypass composition. |
 
-R4's envelope/carrier mapping, generation transitions and full-band unshifted
+The envelope/carrier mapping, generation transitions and full-band unshifted
 innovation remain VoxShift policy. It does not use the shared LPC helpers added
 during the earlier source/filter study. The immutable package provides both
 those helpers and the sinc reader without requiring copied headers.
 
-R4 physically removes its output rings and reports zero queued samples. This
+Both selected rolling compositions physically omit output rings and report zero queued samples. This
 does not remove source/model age or prove universal sub-2 ms transformed output.
 Natural-vocal quality and unvoiced Formant processing are not qualified. Keep
 Studio's preservation oracle and the experimental qualification reports
 separate; do not apply Studio equality claims to this behavior-changing path.
+Current MPC callback measurements still fail their deadline. Native/VST3
+compatibility and exact preservation of earlier rolling vocal output do not
+qualify CPU headroom, cold transformed response or listening. See
+[validation status](VALIDATION.md#experimental-rolling-builds).
 
 ## Validate a change
 

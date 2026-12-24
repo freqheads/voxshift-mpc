@@ -1,0 +1,4089 @@
+{
+  "schema": "voxshift-rolling100-independent-output-pitch-v1",
+  "status": "diagnostic-complete-no-quality-qualification",
+  "policy": {
+    "schema": "voxshift-rolling100-output-pitch-policy-v1",
+    "objective": "Independently select F0 from complete final output, with raw/ideal calibration and unchanged 25-cent pitch criterion; diagnostic cohort only.",
+    "observer": {
+      "api": "dsp_lab.pitch.yin_f0",
+      "fmin": 25.0,
+      "fmax": 2200.0,
+      "threshold": 0.15,
+      "rms_floor": 1e-06,
+      "channel": 0,
+      "window_frames": 4800,
+      "hop_frames": 240,
+      "first_window_frame": 0,
+      "evaluation_start_frame": 4800
+    },
+    "truth": "Mean forward phase increment over the exact window support, (phase[b-1]-phase[a])*Fs/(b-a-1), times declared P. No fitted offset. Window-average diagnostic, not instantaneous pitch or latency.",
+    "acceptance_cents": 25.0,
+    "error_controls_cents": [
+      -1200.0,
+      -50.0,
+      -20.0,
+      20.0,
+      50.0,
+      1200.0
+    ],
+    "phase_modulation_control": {
+      "amplitude_cycles": 0.012,
+      "frequency_hz": 100.0
+    },
+    "static_calibration_hz": [
+      32.5,
+      55.0,
+      65.0,
+      110.0,
+      200.0,
+      440.0,
+      1000.0,
+      2000.0
+    ],
+    "calibration": "Raw source and ideal 0.2*sin(2*pi*P*phase) use exactly the same observer. A window is qualified for the output 25-cent verdict only if both raw and ideal are voiced and within 25 cents of their own declared support truth. All unqualified/output-unvoiced/error windows remain in the report.",
+    "ambiguity": "Retain all shared-YIN local-minimum candidates. Multiple lag minima are not automatically independent fundamentals or octave uncertainty. First descending minimum remains the fixed selected estimate.",
+    "limits": [
+      "A 100-ms offline observation window cannot establish sub-5-ms response, instantaneous pitch, transient duration finer than its support, listening or production qualification.",
+      "Overlapping 5-ms hops are correlated observations; interval unions describe affected analysis supports, not exact audible failure durations.",
+      "Sine sources do not qualify vocal formants. No private audio, hardware, native wrapper or CPU qualification."
+    ]
+  },
+  "dsp_lab": {
+    "package": "freqheads-dsp-lab",
+    "version": "1.2.0.dev9",
+    "source_commit": "efad9cf9ab572b5a75f5a61f5e653a7e1c720c61"
+  },
+  "trace_profile": {
+    "original040": "All eight use Formant+5st, capture deadline5ms, gain150us, one-period minimum YIN window, initializePitchFromFirstEstimate false, invalidateModelOnUnvoiced true, old R4 significant-line envelope, source residual phase enabled except named old-lock control.037 adaptive analysis/reference disabled. P varies. See original frozen probe for complete setup.",
+    "factorial": "Same original040 setup; only two-past-cycle cosine overlap and/or350us gain differ as declared by root frozen factorial. Not current adaptive production candidate."
+  },
+  "counts": {
+    "traces": 40,
+    "all_windows": 2440,
+    "post100ms_windows": 1640
+  },
+  "artifacts": {
+    "freeze_path": "/private/tmp/voxshift-rolling100-048/freeze001/freeze.json",
+    "freeze_sha256": "5d82993644acc62444c77c5bf7fd651dfa5dc789d4a329a8e5c84392614026ac",
+    "summary_path": "/private/tmp/voxshift-rolling100-048/run001/summary.json",
+    "summary_sha256": "352ac592f705b6dd20d777d09287d1e967e500bf79a2649920550f7116ead7e6",
+    "adapter_sha256": "3955ad02835660abe9be836d4bf302f71f63b7c159604b425bb1de30654b8c1d",
+    "original_provenance": {
+      "/private/tmp/voxshift-rolling100-044/provenance.json": "0c616913aa02ad443feda6159cf33fbd9a186223699347c2feb921d9a3989004",
+      "/private/tmp/voxshift-root-overlap-001/summary.json": "36f974b7df29287616fd9ba23465dafbeff04718548cd1538d4cc770bd0beb80"
+    }
+  },
+  "static_calibration": [
+    {
+      "source_hz": 32.5,
+      "observed": {
+        "voiced": true,
+        "frequency_hz": 32.50000693231098,
+        "confidence": 0.9999999483751353,
+        "rms": 0.1414066240786949,
+        "reason": "voiced",
+        "candidates": [
+          {
+            "lag_samples": 1477,
+            "period_samples": 1476.9227618926807,
+            "frequency_hz": 32.50000693231098,
+            "normalized_difference": 5.1624864709354336e-08,
+            "confidence": 0.9999999483751353
+          }
+        ]
+      },
+      "error_cents": 0.00036927543174208156,
+      "passed": true
+    },
+    {
+      "source_hz": 55.0,
+      "observed": {
+        "voiced": true,
+        "frequency_hz": 55.00002013225434,
+        "confidence": 0.9999981109219428,
+        "rms": 0.1414213562373095,
+        "reason": "voiced",
+        "candidates": [
+          {
+            "lag_samples": 873,
+            "period_samples": 872.7269532734365,
+            "frequency_hz": 55.00002013225434,
+            "normalized_difference": 1.8890780571792986e-06,
+            "confidence": 0.9999981109219428
+          },
+          {
+            "lag_samples": 1745,
+            "period_samples": 1745.4544971687958,
+            "frequency_hz": 27.500000760752066,
+            "normalized_difference": 5.245654200364134e-06,
+            "confidence": 0.9999947543457997
+          }
+        ]
+      },
+      "error_cents": 0.0006337025057379267,
+      "passed": true
+    },
+    {
+      "source_hz": 65.0,
+      "observed": {
+        "voiced": true,
+        "frequency_hz": 65.00001956520089,
+        "confidence": 0.999992515775891,
+        "rms": 0.14142135623730953,
+        "reason": "voiced",
+        "candidates": [
+          {
+            "lag_samples": 738,
+            "period_samples": 738.4613161824,
+            "frequency_hz": 65.00001956520089,
+            "normalized_difference": 7.484224108990409e-06,
+            "confidence": 0.999992515775891
+          },
+          {
+            "lag_samples": 1477,
+            "period_samples": 1476.9228070571912,
+            "frequency_hz": 32.50000593845612,
+            "normalized_difference": 2.0802200426055763e-07,
+            "confidence": 0.9999997919779957
+          }
+        ]
+      },
+      "error_cents": 0.0005211067210230265,
+      "passed": true
+    },
+    {
+      "source_hz": 110.0,
+      "observed": {
+        "voiced": true,
+        "frequency_hz": 110.00016697597921,
+        "confidence": 0.9999860660305602,
+        "rms": 0.1414213562373095,
+        "reason": "voiced",
+        "candidates": [
+          {
+            "lag_samples": 436,
+            "period_samples": 436.3629739805921,
+            "frequency_hz": 110.00016697597921,
+            "normalized_difference": 1.3933969439801977e-05,
+            "confidence": 0.9999860660305602
+          },
+          {
+            "lag_samples": 873,
+            "period_samples": 872.7268749412036,
+            "frequency_hz": 55.00002506882099,
+            "normalized_difference": 7.846297073918866e-06,
+            "confidence": 0.999992153702926
+          },
+          {
+            "lag_samples": 1309,
+            "period_samples": 1309.0905893735141,
+            "frequency_hz": 36.66667562171626,
+            "normalized_difference": 8.715143540678833e-07,
+            "confidence": 0.999999128485646
+          },
+          {
+            "lag_samples": 1745,
+            "period_samples": 1745.4544562547403,
+            "frequency_hz": 27.500001405361584,
+            "normalized_difference": 2.1784502197315292e-05,
+            "confidence": 0.9999782154978026
+          }
+        ]
+      },
+      "error_cents": 0.0026279480107856907,
+      "passed": true
+    },
+    {
+      "source_hz": 200.0,
+      "observed": {
+        "voiced": true,
+        "frequency_hz": 200.0017356305327,
+        "confidence": 0.999999999999996,
+        "rms": 0.1414213562373095,
+        "reason": "voiced",
+        "candidates": [
+          {
+            "lag_samples": 240,
+            "period_samples": 239.99791726143508,
+            "frequency_hz": 200.0017356305327,
+            "normalized_difference": 3.948146024504257e-15,
+            "confidence": 0.999999999999996
+          },
+          {
+            "lag_samples": 480,
+            "period_samples": 479.9989587497268,
+            "frequency_hz": 100.00021692761082,
+            "normalized_difference": 5.305321220427596e-15,
+            "confidence": 0.9999999999999947
+          },
+          {
+            "lag_samples": 720,
+            "period_samples": 719.999305912489,
+            "frequency_hz": 66.66673093409075,
+            "normalized_difference": 6.785875979616692e-15,
+            "confidence": 0.9999999999999932
+          },
+          {
+            "lag_samples": 960,
+            "period_samples": 959.9994794938699,
+            "frequency_hz": 50.000027109708974,
+            "normalized_difference": 7.896292049008512e-15,
+            "confidence": 0.9999999999999921
+          },
+          {
+            "lag_samples": 1200,
+            "period_samples": 1199.9995836426983,
+            "frequency_hz": 40.00001387858154,
+            "normalized_difference": 9.623605934729117e-15,
+            "confidence": 0.9999999999999903
+          },
+          {
+            "lag_samples": 1440,
+            "period_samples": 1439.9996530752505,
+            "frequency_hz": 33.333341364000766,
+            "normalized_difference": 1.0610642440855172e-14,
+            "confidence": 0.9999999999999893
+          },
+          {
+            "lag_samples": 1680,
+            "period_samples": 1679.9997026699307,
+            "frequency_hz": 28.5714336280633,
+            "normalized_difference": 1.1721058510246983e-14,
+            "confidence": 0.9999999999999882
+          },
+          {
+            "lag_samples": 1920,
+            "period_samples": 1919.9997398659414,
+            "frequency_hz": 25.000003387162682,
+            "normalized_difference": 1.2214576763310005e-14,
+            "confidence": 0.9999999999999878
+          }
+        ]
+      },
+      "error_cents": 0.015023848184289026,
+      "passed": true
+    },
+    {
+      "source_hz": 440.0,
+      "observed": {
+        "voiced": true,
+        "frequency_hz": 440.0178632827349,
+        "confidence": 0.99998636119791,
+        "rms": 0.1414213562373095,
+        "reason": "voiced",
+        "candidates": [
+          {
+            "lag_samples": 109,
+            "period_samples": 109.08648035763368,
+            "frequency_hz": 440.0178632827349,
+            "normalized_difference": 1.3638802090061728e-05,
+            "confidence": 0.99998636119791
+          },
+          {
+            "lag_samples": 218,
+            "period_samples": 218.17977426632004,
+            "frequency_hz": 220.00206096743432,
+            "normalized_difference": 5.455557898180187e-05,
+            "confidence": 0.9999454444210182
+          },
+          {
+            "lag_samples": 327,
+            "period_samples": 327.2715439612704,
+            "frequency_hz": 146.66719696742214,
+            "normalized_difference": 0.0001227503360359786,
+            "confidence": 0.9998772496639641
+          },
+          {
+            "lag_samples": 436,
+            "period_samples": 436.36294210300997,
+            "frequency_hz": 110.00017501181135,
+            "normalized_difference": 0.00021822234442612774,
+            "confidence": 0.9997817776555739
+          },
+          {
+            "lag_samples": 545,
+            "period_samples": 545.4542031479145,
+            "frequency_hz": 88.00005522550444,
+            "normalized_difference": 0.0003409701410352871,
+            "confidence": 0.9996590298589647
+          },
+          {
+            "lag_samples": 655,
+            "period_samples": 654.5452146800232,
+            "frequency_hz": 73.33336020715541,
+            "normalized_difference": 0.0003414449398807112,
+            "confidence": 0.9996585550601192
+          },
+          {
+            "lag_samples": 764,
+            "period_samples": 763.6360611406079,
+            "frequency_hz": 62.85716775646323,
+            "normalized_difference": 0.0002184845326004878,
+            "confidence": 0.9997815154673995
+          },
+          {
+            "lag_samples": 873,
+            "period_samples": 872.7269385944115,
+            "frequency_hz": 55.00002105733942,
+            "normalized_difference": 0.00012288105992665961,
+            "confidence": 0.9998771189400734
+          },
+          {
+            "lag_samples": 982,
+            "period_samples": 981.817833915798,
+            "frequency_hz": 48.88890621242936,
+            "normalized_difference": 5.460821313090205e-05,
+            "confidence": 0.9999453917868691
+          },
+          {
+            "lag_samples": 1091,
+            "period_samples": 1090.9087411680225,
+            "frequency_hz": 44.00001410622762,
+            "normalized_difference": 1.3650941167658902e-05,
+            "confidence": 0.9999863490588323
+          },
+          {
+            "lag_samples": 1200,
+            "period_samples": 1199.9996583434047,
+            "frequency_hz": 40.000011388556416,
+            "normalized_difference": 0.0,
+            "confidence": 1.0
+          },
+          {
+            "lag_samples": 1309,
+            "period_samples": 1309.0905857302112,
+            "frequency_hz": 36.66667572376252,
+            "normalized_difference": 1.3649227173024594e-05,
+            "confidence": 0.9999863507728269
+          },
+          {
+            "lag_samples": 1418,
+            "period_samples": 1418.1815250321797,
+            "frequency_hz": 33.846160842428716,
+            "normalized_difference": 5.459407422387945e-05,
+            "confidence": 0.9999454059257761
+          },
+          {
+            "lag_samples": 1527,
+            "period_samples": 1527.2724788651053,
+            "frequency_hz": 31.42857654036176,
+            "normalized_difference": 0.00012283076799140491,
+            "confidence": 0.9998771692320086
+          },
+          {
+            "lag_samples": 1636,
+            "period_samples": 1636.3634504548515,
+            "frequency_hz": 29.333336665920818,
+            "normalized_difference": 0.00021835580737193807,
+            "confidence": 0.999781644192628
+          },
+          {
+            "lag_samples": 1745,
+            "period_samples": 1745.4544434488128,
+            "frequency_hz": 27.500001607121664,
+            "normalized_difference": 0.00034116564876611536,
+            "confidence": 0.9996588343512339
+          },
+          {
+            "lag_samples": 1855,
+            "period_samples": 1854.545402007046,
+            "frequency_hz": 25.88235367441149,
+            "normalized_difference": 0.00034129173650804734,
+            "confidence": 0.9996587082634919
+          }
+        ]
+      },
+      "error_cents": 0.07028385352897927,
+      "passed": true
+    },
+    {
+      "source_hz": 1000.0,
+      "observed": {
+        "voiced": true,
+        "frequency_hz": 1000.216010987521,
+        "confidence": 1.0,
+        "rms": 0.14142135623730953,
+        "reason": "voiced",
+        "candidates": [
+          {
+            "lag_samples": 48,
+            "period_samples": 47.98963371183113,
+            "frequency_hz": 1000.216010987521,
+            "normalized_difference": 0.0,
+            "confidence": 1.0
+          },
+          {
+            "lag_samples": 96,
+            "period_samples": 95.99481979927306,
+            "frequency_hz": 500.02698166806175,
+            "normalized_difference": 0.0,
+            "confidence": 1.0
+          },
+          {
+            "lag_samples": 144,
+            "period_samples": 143.99654849044552,
+            "frequency_hz": 333.3413231302895,
+            "normalized_difference": 0.0,
+            "confidence": 1.0
+          },
+          {
+            "lag_samples": 192,
+            "period_samples": 191.99741283546211,
+            "frequency_hz": 250.00336874921865,
+            "normalized_difference": 0.0,
+            "confidence": 1.0
+          },
+          {
+            "lag_samples": 240,
+            "period_samples": 239.9979314423283,
+            "frequency_hz": 200.00172381291728,
+            "normalized_difference": 0.0,
+            "confidence": 1.0
+          },
+          {
+            "lag_samples": 288,
+            "period_samples": 287.9982771801881,
+            "frequency_hz": 166.66766367483675,
+            "normalized_difference": 0.0,
+            "confidence": 1.0
+          },
+          {
+            "lag_samples": 336,
+            "period_samples": 335.9985241357801,
+            "frequency_hz": 142.8577703531899,
+            "normalized_difference": 0.0,
+            "confidence": 1.0
+          },
+          {
+            "lag_samples": 384,
+            "period_samples": 383.998709352463,
+            "frequency_hz": 125.00042013407389,
+            "normalized_difference": 0.0,
+            "confidence": 1.0
+          },
+          {
+            "lag_samples": 432,
+            "period_samples": 431.998853409877,
+            "frequency_hz": 111.11140601676087,
+            "normalized_difference": 0.0,
+            "confidence": 1.0
+          },
+          {
+            "lag_samples": 480,
+            "period_samples": 479.9989686558045,
+            "frequency_hz": 100.00021486383572,
+            "normalized_difference": 0.0,
+            "confidence": 1.0
+          },
+          {
+            "lag_samples": 528,
+            "period_samples": 527.9990629479248,
+            "frequency_hz": 90.90925224754446,
+            "normalized_difference": 0.0,
+            "confidence": 1.0
+          },
+          {
+            "lag_samples": 576,
+            "period_samples": 575.9991415246902,
+            "frequency_hz": 83.33345753422877,
+            "normalized_difference": 0.0,
+            "confidence": 1.0
+          },
+          {
+            "lag_samples": 624,
+            "period_samples": 623.9992080127215,
+            "frequency_hz": 76.92317455476869,
+            "normalized_difference": 0.0,
+            "confidence": 1.0
+          },
+          {
+            "lag_samples": 672,
+            "period_samples": 671.9992650024619,
+            "frequency_hz": 71.42864955339519,
+            "normalized_difference": 0.0,
+            "confidence": 1.0
+          },
+          {
+            "lag_samples": 720,
+            "period_samples": 719.9993143935698,
+            "frequency_hz": 66.66673014880399,
+            "normalized_difference": 0.0,
+            "confidence": 1.0
+          },
+          {
+            "lag_samples": 768,
+            "period_samples": 767.9993576107887,
+            "frequency_hz": 62.50005227781158,
+            "normalized_difference": 0.0,
+            "confidence": 1.0
+          },
+          {
+            "lag_samples": 816,
+            "period_samples": 815.9993957436286,
+            "frequency_hz": 58.82357297122397,
+            "normalized_difference": 0.0,
+            "confidence": 1.0
+          },
+          {
+            "lag_samples": 864,
+            "period_samples": 863.9994296394862,
+            "frequency_hz": 55.555592229995526,
+            "normalized_difference": 2.4676052781408107e-16,
+            "confidence": 0.9999999999999998
+          },
+          {
+            "lag_samples": 912,
+            "period_samples": 911.9994599673585,
+            "frequency_hz": 52.63161011270552,
+            "normalized_difference": 9.87042111256324e-16,
+            "confidence": 0.999999999999999
+          },
+          {
+            "lag_samples": 960,
+            "period_samples": 959.9994872624435,
+            "frequency_hz": 50.00002670509533,
+            "normalized_difference": 1.850703958605607e-15,
+            "confidence": 0.9999999999999981
+          },
+          {
+            "lag_samples": 1008,
+            "period_samples": 1007.9995119579964,
+            "frequency_hz": 47.619070674708986,
+            "normalized_difference": 2.8377460698619303e-15,
+            "confidence": 0.9999999999999971
+          },
+          {
+            "lag_samples": 1056,
+            "period_samples": 1055.999534408499,
+            "frequency_hz": 45.45456549551078,
+            "normalized_difference": 3.4546473893971315e-15,
+            "confidence": 0.9999999999999966
+          },
+          {
+            "lag_samples": 1104,
+            "period_samples": 1103.999554906784,
+            "frequency_hz": 43.478278398448154,
+            "normalized_difference": 3.824788181118252e-15,
+            "confidence": 0.9999999999999962
+          },
+          {
+            "lag_samples": 1152,
+            "period_samples": 1151.9995736968783,
+            "frequency_hz": 41.666682085622085,
+            "normalized_difference": 3.701407917211211e-15,
+            "confidence": 0.9999999999999963
+          },
+          {
+            "lag_samples": 1200,
+            "period_samples": 1199.999590983765,
+            "frequency_hz": 40.00001363387914,
+            "normalized_difference": 4.071548708932332e-15,
+            "confidence": 0.9999999999999959
+          },
+          {
+            "lag_samples": 1248,
+            "period_samples": 1247.9996069408915,
+            "frequency_hz": 38.4615505750503,
+            "normalized_difference": 4.688450028467533e-15,
+            "confidence": 0.9999999999999953
+          },
+          {
+            "lag_samples": 1296,
+            "period_samples": 1295.9996217160083,
+            "frequency_hz": 37.03704784762523,
+            "normalized_difference": 5.4287316119097745e-15,
+            "confidence": 0.9999999999999946
+          },
+          {
+            "lag_samples": 1344,
+            "period_samples": 1343.9996354357597,
+            "frequency_hz": 35.71429540190102,
+            "normalized_difference": 5.922252667537935e-15,
+            "confidence": 0.9999999999999941
+          },
+          {
+            "lag_samples": 1392,
+            "period_samples": 1391.9996482093213,
+            "frequency_hz": 34.48276733528457,
+            "normalized_difference": 6.0456329314449745e-15,
+            "confidence": 0.999999999999994
+          },
+          {
+            "lag_samples": 1440,
+            "period_samples": 1439.999660131312,
+            "frequency_hz": 33.33334120066593,
+            "normalized_difference": 6.662534250980175e-15,
+            "confidence": 0.9999999999999933
+          },
+          {
+            "lag_samples": 1488,
+            "period_samples": 1487.999671284142,
+            "frequency_hz": 32.258071642298184,
+            "normalized_difference": 7.032675042701296e-15,
+            "confidence": 0.999999999999993
+          },
+          {
+            "lag_samples": 1536,
+            "period_samples": 1535.9996817399203,
+            "frequency_hz": 31.250006475019237,
+            "normalized_difference": 7.896336890050577e-15,
+            "confidence": 0.9999999999999921
+          },
+          {
+            "lag_samples": 1584,
+            "period_samples": 1583.999691562015,
+            "frequency_hz": 30.303036203666306,
+            "normalized_difference": 8.636618473492817e-15,
+            "confidence": 0.9999999999999913
+          },
+          {
+            "lag_samples": 1632,
+            "period_samples": 1631.9997008063392,
+            "frequency_hz": 29.41177009792596,
+            "normalized_difference": 9.006759265213937e-15,
+            "confidence": 0.999999999999991
+          },
+          {
+            "lag_samples": 1680,
+            "period_samples": 1679.9997095224164,
+            "frequency_hz": 28.571433511524383,
+            "normalized_difference": 9.500280320842097e-15,
+            "confidence": 0.9999999999999905
+          },
+          {
+            "lag_samples": 1728,
+            "period_samples": 1727.999717754267,
+            "frequency_hz": 27.777782314907714,
+            "normalized_difference": 1.0610702696005457e-14,
+            "confidence": 0.9999999999999893
+          },
+          {
+            "lag_samples": 1776,
+            "period_samples": 1775.9997255411529,
+            "frequency_hz": 27.02703120372062,
+            "normalized_difference": 1.1597744807261777e-14,
+            "confidence": 0.9999999999999885
+          },
+          {
+            "lag_samples": 1824,
+            "period_samples": 1823.9997329182027,
+            "frequency_hz": 26.315793327011722,
+            "normalized_difference": 1.2338026390704015e-14,
+            "confidence": 0.9999999999999877
+          },
+          {
+            "lag_samples": 1872,
+            "period_samples": 1871.999739916942,
+            "frequency_hz": 25.641029203417354,
+            "normalized_difference": 1.2584786918518093e-14,
+            "confidence": 0.9999999999999875
+          },
+          {
+            "lag_samples": 1920,
+            "period_samples": 1919.9997465657445,
+            "frequency_hz": 25.000003299925638,
+            "normalized_difference": 1.283154744633217e-14,
+            "confidence": 0.9999999999999871
+          }
+        ]
+      },
+      "error_cents": 0.3739251920478937,
+      "passed": true
+    },
+    {
+      "source_hz": 2000.0,
+      "observed": {
+        "voiced": true,
+        "frequency_hz": 2001.7062026094002,
+        "confidence": 1.0,
+        "rms": 0.14142135623730953,
+        "reason": "voiced",
+        "candidates": [
+          {
+            "lag_samples": 24,
+            "period_samples": 23.979543020563046,
+            "frequency_hz": 2001.7062026094002,
+            "normalized_difference": 0.0,
+            "confidence": 1.0
+          },
+          {
+            "lag_samples": 48,
+            "period_samples": 47.98978305006588,
+            "frequency_hz": 1000.2128984397253,
+            "normalized_difference": 0.0,
+            "confidence": 1.0
+          },
+          {
+            "lag_samples": 72,
+            "period_samples": 71.99319623788782,
+            "frequency_hz": 666.729670417648,
+            "normalized_difference": 0.0,
+            "confidence": 1.0
+          },
+          {
+            "lag_samples": 96,
+            "period_samples": 95.99490281211564,
+            "frequency_hz": 500.0265492632163,
+            "normalized_difference": 0.0,
+            "confidence": 1.0
+          },
+          {
+            "lag_samples": 120,
+            "period_samples": 119.99592675156318,
+            "frequency_hz": 400.013577955676,
+            "normalized_difference": 0.0,
+            "confidence": 1.0
+          },
+          {
+            "lag_samples": 144,
+            "period_samples": 143.9966093760211,
+            "frequency_hz": 333.3411821847602,
+            "normalized_difference": 0.0,
+            "confidence": 1.0
+          },
+          {
+            "lag_samples": 168,
+            "period_samples": 167.99709696410633,
+            "frequency_hz": 285.71922293547436,
+            "normalized_difference": 0.0,
+            "confidence": 1.0
+          },
+          {
+            "lag_samples": 192,
+            "period_samples": 191.9974626547593,
+            "frequency_hz": 250.00330387861072,
+            "normalized_difference": 0.0,
+            "confidence": 1.0
+          },
+          {
+            "lag_samples": 216,
+            "period_samples": 215.99774708059394,
+            "frequency_hz": 222.22454006471673,
+            "normalized_difference": 0.0,
+            "confidence": 1.0
+          },
+          {
+            "lag_samples": 240,
+            "period_samples": 239.9979746211248,
+            "frequency_hz": 200.00168782997306,
+            "normalized_difference": 0.0,
+            "confidence": 1.0
+          },
+          {
+            "lag_samples": 264,
+            "period_samples": 263.9981607905633,
+            "frequency_hz": 181.81944850017217,
+            "normalized_difference": 0.0,
+            "confidence": 1.0
+          },
+          {
+            "lag_samples": 288,
+            "period_samples": 287.99831593170455,
+            "frequency_hz": 166.66764124892535,
+            "normalized_difference": 0.0,
+            "confidence": 1.0
+          },
+          {
+            "lag_samples": 312,
+            "period_samples": 311.9984472049384,
+            "frequency_hz": 153.84691952800284,
+            "normalized_difference": 0.0,
+            "confidence": 1.0
+          },
+          {
+            "lag_samples": 336,
+            "period_samples": 335.99855972482493,
+            "frequency_hz": 142.85775522166193,
+            "normalized_difference": 0.0,
+            "confidence": 1.0
+          },
+          {
+            "lag_samples": 360,
+            "period_samples": 359.9986572420395,
+            "frequency_hz": 133.33383065295143,
+            "normalized_difference": 0.0,
+            "confidence": 1.0
+          },
+          {
+            "lag_samples": 384,
+            "period_samples": 383.9987425695869,
+            "frequency_hz": 125.00040932113627,
+            "normalized_difference": 0.0,
+            "confidence": 1.0
+          },
+          {
+            "lag_samples": 408,
+            "period_samples": 407.99881785858776,
+            "frequency_hz": 117.64739969574319,
+            "normalized_difference": 0.0,
+            "confidence": 1.0
+          },
+          {
+            "lag_samples": 432,
+            "period_samples": 431.99888478213506,
+            "frequency_hz": 111.1113979477222,
+            "normalized_difference": 0.0,
+            "confidence": 1.0
+          },
+          {
+            "lag_samples": 456,
+            "period_samples": 455.99894466109134,
+            "frequency_hz": 105.26340151000717,
+            "normalized_difference": 0.0,
+            "confidence": 1.0
+          },
+          {
+            "lag_samples": 480,
+            "period_samples": 479.99899855214636,
+            "frequency_hz": 100.00020863540479,
+            "normalized_difference": 0.0,
+            "confidence": 1.0
+          },
+          {
+            "lag_samples": 504,
+            "period_samples": 503.99904731071547,
+            "frequency_hz": 95.23827526286571,
+            "normalized_difference": 0.0,
+            "confidence": 1.0
+          },
+          {
+            "lag_samples": 528,
+            "period_samples": 527.9990916366836,
+            "frequency_hz": 90.9092473080026,
+            "normalized_difference": 0.0,
+            "confidence": 1.0
+          },
+          {
+            "lag_samples": 552,
+            "period_samples": 551.9991321082167,
+            "frequency_hz": 86.95665845827786,
+            "normalized_difference": 0.0,
+            "confidence": 1.0
+          },
+          {
+            "lag_samples": 576,
+            "period_samples": 575.9991692071196,
+            "frequency_hz": 83.33345352923592,
+            "normalized_difference": 0.0,
+            "confidence": 1.0
+          },
+          {
+            "lag_samples": 600,
+            "period_samples": 599.999203338108,
+            "frequency_hz": 80.00010622172664,
+            "normalized_difference": 0.0,
+            "confidence": 1.0
+          },
+          {
+            "lag_samples": 624,
+            "period_samples": 623.9992348436341,
+            "frequency_hz": 76.92317124720219,
+            "normalized_difference": 0.0,
+            "confidence": 1.0
+          },
+          {
+            "lag_samples": 648,
+            "period_samples": 647.999264015416,
+            "frequency_hz": 74.07415820592364,
+            "normalized_difference": 0.0,
+            "confidence": 1.0
+          },
+          {
+            "lag_samples": 672,
+            "period_samples": 671.9992911034979,
+            "frequency_hz": 71.42864677904443,
+            "normalized_difference": 0.0,
+            "confidence": 1.0
+          },
+          {
+            "lag_samples": 696,
+            "period_samples": 695.999316323435,
+            "frequency_hz": 68.96558498585381,
+            "normalized_difference": 0.0,
+            "confidence": 1.0
+          },
+          {
+            "lag_samples": 720,
+            "period_samples": 719.999339862042,
+            "frequency_hz": 66.66672779060771,
+            "normalized_difference": 0.0,
+            "confidence": 1.0
+          },
+          {
+            "lag_samples": 744,
+            "period_samples": 743.9993618820284,
+            "frequency_hz": 64.51618436685041,
+            "normalized_difference": 0.0,
+            "confidence": 1.0
+          },
+          {
+            "lag_samples": 768,
+            "period_samples": 767.999382525765,
+            "frequency_hz": 62.50005025022229,
+            "normalized_difference": 0.0,
+            "confidence": 1.0
+          },
+          {
+            "lag_samples": 792,
+            "period_samples": 791.9994019183654,
+            "frequency_hz": 60.60610637297874,
+            "normalized_difference": 0.0,
+            "confidence": 1.0
+          },
+          {
+            "lag_samples": 816,
+            "period_samples": 815.999420170224,
+            "frequency_hz": 58.823571210365344,
+            "normalized_difference": 0.0,
+            "confidence": 1.0
+          },
+          {
+            "lag_samples": 840,
+            "period_samples": 839.9994373791187,
+            "frequency_hz": 57.14289541641212,
+            "normalized_difference": 0.0,
+            "confidence": 1.0
+          },
+          {
+            "lag_samples": 864,
+            "period_samples": 863.9994536319632,
+            "frequency_hz": 55.55559068726738,
+            "normalized_difference": 0.0,
+            "confidence": 1.0
+          },
+          {
+            "lag_samples": 888,
+            "period_samples": 887.9994690062753,
+            "frequency_hz": 54.0540863765548,
+            "normalized_difference": 0.0,
+            "confidence": 1.0
+          },
+          {
+            "lag_samples": 912,
+            "period_samples": 911.9994835714127,
+            "frequency_hz": 52.63160875051245,
+            "normalized_difference": 0.0,
+            "confidence": 1.0
+          },
+          {
+            "lag_samples": 936,
+            "period_samples": 935.9994973896196,
+            "frequency_hz": 51.2820788193431,
+            "normalized_difference": 0.0,
+            "confidence": 1.0
+          },
+          {
+            "lag_samples": 960,
+            "period_samples": 959.999510516916,
+            "frequency_hz": 50.00002549392362,
+            "normalized_difference": 0.0,
+            "confidence": 1.0
+          },
+          {
+            "lag_samples": 984,
+            "period_samples": 983.9995230038561,
+            "frequency_hz": 48.780511451337254,
+            "normalized_difference": 2.4676480842781305e-16,
+            "confidence": 0.9999999999999998
+          },
+          {
+            "lag_samples": 1008,
+            "period_samples": 1007.9995348961799,
+            "frequency_hz": 47.61906959108252,
+            "normalized_difference": 4.935296168556262e-16,
+            "confidence": 0.9999999999999996
+          },
+          {
+            "lag_samples": 1032,
+            "period_samples": 1031.999546235372,
+            "frequency_hz": 46.51164835788838,
+            "normalized_difference": 6.169120210695327e-16,
+            "confidence": 0.9999999999999993
+          },
+          {
+            "lag_samples": 1056,
+            "period_samples": 1055.9995570591461,
+            "frequency_hz": 45.45456452053373,
+            "normalized_difference": 6.169120210695327e-16,
+            "confidence": 0.9999999999999993
+          },
+          {
+            "lag_samples": 1080,
+            "period_samples": 1079.9995674018635,
+            "frequency_hz": 44.444462246844026,
+            "normalized_difference": 9.870592337112524e-16,
+            "confidence": 0.999999999999999
+          },
+          {
+            "lag_samples": 1104,
+            "period_samples": 1103.9995772948973,
+            "frequency_hz": 43.47827751674797,
+            "normalized_difference": 1.3572064463529719e-15,
+            "confidence": 0.9999999999999987
+          },
+          {
+            "lag_samples": 1128,
+            "period_samples": 1127.9995867669509,
+            "frequency_hz": 42.55320707836127,
+            "normalized_difference": 1.603971254780785e-15,
+            "confidence": 0.9999999999999984
+          },
+          {
+            "lag_samples": 1152,
+            "period_samples": 1151.9995958443353,
+            "frequency_hz": 41.666681284570544,
+            "normalized_difference": 1.7273536589946917e-15,
+            "confidence": 0.9999999999999982
+          },
+          {
+            "lag_samples": 1176,
+            "period_samples": 1175.9996045512141,
+            "frequency_hz": 40.816340255758675,
+            "normalized_difference": 1.6039712547807855e-15,
+            "confidence": 0.9999999999999984
+          },
+          {
+            "lag_samples": 1200,
+            "period_samples": 1199.9996129098179,
+            "frequency_hz": 40.00001290301023,
+            "normalized_difference": 1.7273536589946923e-15,
+            "confidence": 0.9999999999999982
+          },
+          {
+            "lag_samples": 1224,
+            "period_samples": 1223.999620940633,
+            "frequency_hz": 39.21569841918123,
+            "normalized_difference": 1.7273536589946927e-15,
+            "confidence": 0.9999999999999982
+          },
+          {
+            "lag_samples": 1248,
+            "period_samples": 1247.9996286625706,
+            "frequency_hz": 38.46154990561945,
+            "normalized_difference": 2.0975008716364128e-15,
+            "confidence": 0.9999999999999979
+          },
+          {
+            "lag_samples": 1272,
+            "period_samples": 1271.999636093114,
+            "frequency_hz": 37.73585985246796,
+            "normalized_difference": 1.9741184674225067e-15,
+            "confidence": 0.999999999999998
+          },
+          {
+            "lag_samples": 1296,
+            "period_samples": 1295.9996432484522,
+            "frequency_hz": 37.03704723227155,
+            "normalized_difference": 2.0975008716364136e-15,
+            "confidence": 0.9999999999999979
+          },
+          {
+            "lag_samples": 1320,
+            "period_samples": 1319.9996501435962,
+            "frequency_hz": 36.363646001556376,
+            "normalized_difference": 2.097500871636414e-15,
+            "confidence": 0.9999999999999979
+          },
+          {
+            "lag_samples": 1344,
+            "period_samples": 1343.999656792485,
+            "frequency_hz": 35.7142948343857,
+            "normalized_difference": 2.4676480842781344e-15,
+            "confidence": 0.9999999999999976
+          },
+          {
+            "lag_samples": 1368,
+            "period_samples": 1367.9996632080795,
+            "frequency_hz": 35.08772793659596,
+            "normalized_difference": 2.220883275850321e-15,
+            "confidence": 0.9999999999999978
+          },
+          {
+            "lag_samples": 1392,
+            "period_samples": 1391.9996694024464,
+            "frequency_hz": 34.48276681028617,
+            "normalized_difference": 2.7144128927059484e-15,
+            "confidence": 0.9999999999999973
+          },
+          {
+            "lag_samples": 1416,
+            "period_samples": 1415.9996753868347,
+            "frequency_hz": 33.89831285581825,
+            "normalized_difference": 2.714412892705949e-15,
+            "confidence": 0.9999999999999973
+          },
+          {
+            "lag_samples": 1440,
+            "period_samples": 1439.9996811717433,
+            "frequency_hz": 33.33334071361869,
+            "normalized_difference": 2.7144128927059492e-15,
+            "confidence": 0.9999999999999973
+          },
+          {
+            "lag_samples": 1464,
+            "period_samples": 1463.999686766983,
+            "frequency_hz": 32.786892260886056,
+            "normalized_difference": 2.9611777011337633e-15,
+            "confidence": 0.999999999999997
+          },
+          {
+            "lag_samples": 1488,
+            "period_samples": 1487.9996921817308,
+            "frequency_hz": 32.2580711892632,
+            "normalized_difference": 3.3313249137754837e-15,
+            "confidence": 0.9999999999999967
+          },
+          {
+            "lag_samples": 1512,
+            "period_samples": 1511.9996974245817,
+            "frequency_hz": 31.746038098922458,
+            "normalized_difference": 3.454707317989391e-15,
+            "confidence": 0.9999999999999966
+          },
+          {
+            "lag_samples": 1536,
+            "period_samples": 1535.9997025035937,
+            "frequency_hz": 31.250006052581053,
+            "normalized_difference": 3.5780897222032985e-15,
+            "confidence": 0.9999999999999964
+          },
+          {
+            "lag_samples": 1560,
+            "period_samples": 1559.9997074263283,
+            "frequency_hz": 30.76923653991571,
+            "normalized_difference": 3.824854530631112e-15,
+            "confidence": 0.9999999999999962
+          },
+          {
+            "lag_samples": 1584,
+            "period_samples": 1583.999712199889,
+            "frequency_hz": 30.30303580884916,
+            "normalized_difference": 3.94823693484502e-15,
+            "confidence": 0.999999999999996
+          },
+          {
+            "lag_samples": 1608,
+            "period_samples": 1607.9997168309553,
+            "frequency_hz": 29.8507515253786,
+            "normalized_difference": 4.071619339058927e-15,
+            "confidence": 0.9999999999999959
+          },
+          {
+            "lag_samples": 1632,
+            "period_samples": 1631.9997213258139,
+            "frequency_hz": 29.41176972812561,
+            "normalized_difference": 4.195001743272834e-15,
+            "confidence": 0.9999999999999958
+          },
+          {
+            "lag_samples": 1656,
+            "period_samples": 1655.9997256903866,
+            "frequency_hz": 28.985512047708095,
+            "normalized_difference": 4.688531360128462e-15,
+            "confidence": 0.9999999999999953
+          },
+          {
+            "lag_samples": 1680,
+            "period_samples": 1679.9997299302572,
+            "frequency_hz": 28.571433164452145,
+            "normalized_difference": 4.688531360128462e-15,
+            "confidence": 0.9999999999999953
+          },
+          {
+            "lag_samples": 1704,
+            "period_samples": 1703.9997340506948,
+            "frequency_hz": 28.16901848094536,
+            "normalized_difference": 4.935296168556277e-15,
+            "confidence": 0.9999999999999951
+          },
+          {
+            "lag_samples": 1728,
+            "period_samples": 1727.9997380566758,
+            "frequency_hz": 27.7777819885443,
+            "normalized_difference": 5.6755905938397184e-15,
+            "confidence": 0.9999999999999943
+          },
+          {
+            "lag_samples": 1752,
+            "period_samples": 1751.999741952904,
+            "frequency_hz": 27.397264309237723,
+            "normalized_difference": 6.045737806481439e-15,
+            "confidence": 0.999999999999994
+          },
+          {
+            "lag_samples": 1776,
+            "period_samples": 1775.9997457438285,
+            "frequency_hz": 27.027030896277818,
+            "normalized_difference": 6.045737806481438e-15,
+            "confidence": 0.999999999999994
+          },
+          {
+            "lag_samples": 1800,
+            "period_samples": 1799.9997494336617,
+            "frequency_hz": 26.666670378761083,
+            "normalized_difference": 6.292502614909252e-15,
+            "confidence": 0.9999999999999937
+          },
+          {
+            "lag_samples": 1824,
+            "period_samples": 1823.999753026394,
+            "frequency_hz": 26.315793036900384,
+            "normalized_difference": 6.292502614909251e-15,
+            "confidence": 0.9999999999999937
+          },
+          {
+            "lag_samples": 1848,
+            "period_samples": 1847.9997565258088,
+            "frequency_hz": 25.974029396107035,
+            "normalized_difference": 6.415885019123157e-15,
+            "confidence": 0.9999999999999936
+          },
+          {
+            "lag_samples": 1872,
+            "period_samples": 1871.9997599354947,
+            "frequency_hz": 25.641028929220578,
+            "normalized_difference": 6.786032231764877e-15,
+            "confidence": 0.9999999999999932
+          },
+          {
+            "lag_samples": 1896,
+            "period_samples": 1895.9997632588595,
+            "frequency_hz": 25.316458857303452,
+            "normalized_difference": 6.909414635978782e-15,
+            "confidence": 0.9999999999999931
+          },
+          {
+            "lag_samples": 1920,
+            "period_samples": 1919.9997664991404,
+            "frequency_hz": 25.000003040376146,
+            "normalized_difference": 7.156179444406594e-15,
+            "confidence": 0.9999999999999929
+          }
+        ]
+      },
+      "error_cents": 1.4762884037150446,
+      "passed": true
+    }
+  ],
+  "interpretation": [
+    "Expected pitch was never provided to independent shared YIN selection. All raw/ideal trace windows pass the declared preliminary25c calibration condition; this condition is NOT a calibrated uncertainty bound.",
+    "Same-support ideal vibrato YIN bias reaches about17c, causing known\u00b120c controls to exceed25c in some windows. Near-threshold failures/passes cannot independently establish the strict25c objective.",
+    "Every\u00b150c and octave control is detected as over25c in all post100ms windows. Controlled100Hz phase modulation is not detected as over25c by this100ms estimator, despite known instantaneous deviations above25c. Dynamic/jitter qualification therefore fails.",
+    "Output-unvoiced means no below-threshold stationary YIN minimum; it is a diagnostic output property, not proof of absent audible pitch. Octave-low selections indicate a waveform periodicity alternative, not an isolated leakage mechanism.",
+    "No cause attribution from final F0 alone: residual source material, gain/envelope changes, other sidebands and nonstationarity require separate stem/spectral diagnosis.",
+    "100ms analysis windows cannot prove sub5ms latency or determine precise audible duration. Unions below cover entire failing observation supports, not exact failure intervals.",
+    "Original phase/step failures remain unchanged. No natural vocal, formant, listening, production, native wrapper or hardware qualification."
+  ],
+  "cases": [
+    {
+      "profile": "original040",
+      "name": "controlled-vibrato-P1",
+      "P": 1,
+      "trace_sha256": "9c896778eaec1ae59ece99738fc1e3e21642a9bd3aea1aa834b066b4d0f0d1e5",
+      "counts": {
+        "all_windows": 61,
+        "evaluation_windows": 41,
+        "calibrated_evaluation_windows": 41,
+        "calibration_inconclusive_windows": 0,
+        "qualified_output_unvoiced": 0,
+        "qualified_output_over25c": 0
+      },
+      "max_abs_output_error_cents_in_qualified_windows": 16.020007285874943,
+      "qualified_failed_analysis_support_unions": [],
+      "output_unvoiced_analysis_support_unions": [],
+      "status": "diagnostic-calibrated-windows-pass",
+      "curve_sha256": "68bcf56dda8cae8c0ed91a3fa2070b6eb9be810bd710e329df3d9fb7d46868e0",
+      "controls": {
+        "-1200.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": -1213.5521563224547,
+          "error_cents_max": -1186.1648891780262
+        },
+        "-50.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": -65.7175006110619,
+          "error_cents_max": -34.1860447016437
+        },
+        "-20.0": {
+          "unvoiced": 0,
+          "over25c": 16,
+          "error_cents_min": -35.67748280387655,
+          "error_cents_max": -4.230570679492115
+        },
+        "20.0": {
+          "unvoiced": 0,
+          "over25c": 16,
+          "error_cents_min": 4.463270118958868,
+          "error_cents_max": 35.868463032117816
+        },
+        "50.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": 34.10045840812131,
+          "error_cents_max": 65.85869901889149
+        },
+        "1200.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": 1183.3086941574127,
+          "error_cents_max": 1216.844683070407
+        },
+        "phase-modulation": {
+          "unvoiced": 0,
+          "over25c": 0,
+          "error_cents_min": -15.486987618109865,
+          "error_cents_max": 16.567512115821124
+        }
+      },
+      "qualified_term_limit": "qualified means preliminary raw/ideal voiced+within25 condition only, not certified25c observer uncertainty or production quality."
+    },
+    {
+      "profile": "original040",
+      "name": "controlled-vibrato-P2",
+      "P": 2,
+      "trace_sha256": "84c9b404d76e3867d10eeab1232d1fda99b51299aecd214d2b1c6328a67c33ee",
+      "counts": {
+        "all_windows": 61,
+        "evaluation_windows": 41,
+        "calibrated_evaluation_windows": 41,
+        "calibration_inconclusive_windows": 0,
+        "qualified_output_unvoiced": 28,
+        "qualified_output_over25c": 13
+      },
+      "max_abs_output_error_cents_in_qualified_windows": 1204.78425392815,
+      "qualified_failed_analysis_support_unions": [
+        [
+          4800,
+          19200
+        ]
+      ],
+      "output_unvoiced_analysis_support_unions": [
+        [
+          4800,
+          19200
+        ]
+      ],
+      "status": "diagnostic-failures-or-inconclusive",
+      "curve_sha256": "0875a57c92db9bd627155868734da9a1e399f0d30d20f7028f72c8067971aec9",
+      "controls": {
+        "-1200.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": -1215.6810236588822,
+          "error_cents_max": -1183.8652800904483
+        },
+        "-50.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": -66.63139979714907,
+          "error_cents_max": -33.11800930773233
+        },
+        "-20.0": {
+          "unvoiced": 0,
+          "over25c": 16,
+          "error_cents_min": -36.74186024065435,
+          "error_cents_max": -3.0590087794119256
+        },
+        "20.0": {
+          "unvoiced": 0,
+          "over25c": 17,
+          "error_cents_min": 3.2806850511210026,
+          "error_cents_max": 36.810872991063086
+        },
+        "50.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": 33.300752475185945,
+          "error_cents_max": 66.95347002422422
+        },
+        "1200.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": 1183.0763704038673,
+          "error_cents_max": 1217.3153963752425
+        },
+        "phase-modulation": {
+          "unvoiced": 0,
+          "over25c": 0,
+          "error_cents_min": -16.34329525760143,
+          "error_cents_max": 17.290183660166136
+        }
+      },
+      "qualified_term_limit": "qualified means preliminary raw/ideal voiced+within25 condition only, not certified25c observer uncertainty or production quality."
+    },
+    {
+      "profile": "original040",
+      "name": "real-vibrato-P1",
+      "P": 1,
+      "trace_sha256": "dfd233d3384e02c280126d990da400088d4bea12e6ad16021e86e72e55c30c03",
+      "counts": {
+        "all_windows": 61,
+        "evaluation_windows": 41,
+        "calibrated_evaluation_windows": 41,
+        "calibration_inconclusive_windows": 0,
+        "qualified_output_unvoiced": 0,
+        "qualified_output_over25c": 0
+      },
+      "max_abs_output_error_cents_in_qualified_windows": 16.10775759165179,
+      "qualified_failed_analysis_support_unions": [],
+      "output_unvoiced_analysis_support_unions": [],
+      "status": "diagnostic-calibrated-windows-pass",
+      "curve_sha256": "64b4cca810c663adc96e714408519e6d6501270fdd11f9d34ebd456d0b90a9d3",
+      "controls": {
+        "-1200.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": -1213.5521563224547,
+          "error_cents_max": -1186.1648891780262
+        },
+        "-50.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": -65.7175006110619,
+          "error_cents_max": -34.1860447016437
+        },
+        "-20.0": {
+          "unvoiced": 0,
+          "over25c": 16,
+          "error_cents_min": -35.67748280387655,
+          "error_cents_max": -4.230570679492115
+        },
+        "20.0": {
+          "unvoiced": 0,
+          "over25c": 16,
+          "error_cents_min": 4.463270118958868,
+          "error_cents_max": 35.868463032117816
+        },
+        "50.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": 34.10045840812131,
+          "error_cents_max": 65.85869901889149
+        },
+        "1200.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": 1183.3086941574127,
+          "error_cents_max": 1216.844683070407
+        },
+        "phase-modulation": {
+          "unvoiced": 0,
+          "over25c": 0,
+          "error_cents_min": -15.486987618109865,
+          "error_cents_max": 16.567512115821124
+        }
+      },
+      "qualified_term_limit": "qualified means preliminary raw/ideal voiced+within25 condition only, not certified25c observer uncertainty or production quality."
+    },
+    {
+      "profile": "original040",
+      "name": "real-vibrato-P2",
+      "P": 2,
+      "trace_sha256": "196253d1aa600404e2e8f6712d85a69663041ffd4b274ed83d3a9be237091438",
+      "counts": {
+        "all_windows": 61,
+        "evaluation_windows": 41,
+        "calibrated_evaluation_windows": 41,
+        "calibration_inconclusive_windows": 0,
+        "qualified_output_unvoiced": 30,
+        "qualified_output_over25c": 10
+      },
+      "max_abs_output_error_cents_in_qualified_windows": 1206.6553754229387,
+      "qualified_failed_analysis_support_unions": [
+        [
+          4800,
+          19200
+        ]
+      ],
+      "output_unvoiced_analysis_support_unions": [
+        [
+          4800,
+          19200
+        ]
+      ],
+      "status": "diagnostic-failures-or-inconclusive",
+      "curve_sha256": "09156fcf1a4054b77230853442519d3da47e4da7c7385c6afbfb9994e624ce9f",
+      "controls": {
+        "-1200.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": -1215.6810236588822,
+          "error_cents_max": -1183.8652800904483
+        },
+        "-50.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": -66.63139979714907,
+          "error_cents_max": -33.11800930773233
+        },
+        "-20.0": {
+          "unvoiced": 0,
+          "over25c": 16,
+          "error_cents_min": -36.74186024065435,
+          "error_cents_max": -3.0590087794119256
+        },
+        "20.0": {
+          "unvoiced": 0,
+          "over25c": 17,
+          "error_cents_min": 3.2806850511210026,
+          "error_cents_max": 36.810872991063086
+        },
+        "50.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": 33.300752475185945,
+          "error_cents_max": 66.95347002422422
+        },
+        "1200.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": 1183.0763704038673,
+          "error_cents_max": 1217.3153963752425
+        },
+        "phase-modulation": {
+          "unvoiced": 0,
+          "over25c": 0,
+          "error_cents_min": -16.34329525760143,
+          "error_cents_max": 17.290183660166136
+        }
+      },
+      "qualified_term_limit": "qualified means preliminary raw/ideal voiced+within25 condition only, not certified25c observer uncertainty or production quality."
+    },
+    {
+      "profile": "original040",
+      "name": "old-lock-controlled-vibrato-P2",
+      "P": 2,
+      "trace_sha256": "956977586ac152113996dded1fc2a1c2ae35ee4219c90fd000c0162250528230",
+      "counts": {
+        "all_windows": 61,
+        "evaluation_windows": 41,
+        "calibrated_evaluation_windows": 41,
+        "calibration_inconclusive_windows": 0,
+        "qualified_output_unvoiced": 28,
+        "qualified_output_over25c": 13
+      },
+      "max_abs_output_error_cents_in_qualified_windows": 1214.699430465739,
+      "qualified_failed_analysis_support_unions": [
+        [
+          4800,
+          19200
+        ]
+      ],
+      "output_unvoiced_analysis_support_unions": [
+        [
+          4800,
+          19200
+        ]
+      ],
+      "status": "diagnostic-failures-or-inconclusive",
+      "curve_sha256": "327242e1c36cdc608f1a2fbc4c90b259180f18a42f2108b69454a7da48998c8d",
+      "controls": {
+        "-1200.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": -1215.6810236588822,
+          "error_cents_max": -1183.8652800904483
+        },
+        "-50.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": -66.63139979714907,
+          "error_cents_max": -33.11800930773233
+        },
+        "-20.0": {
+          "unvoiced": 0,
+          "over25c": 16,
+          "error_cents_min": -36.74186024065435,
+          "error_cents_max": -3.0590087794119256
+        },
+        "20.0": {
+          "unvoiced": 0,
+          "over25c": 17,
+          "error_cents_min": 3.2806850511210026,
+          "error_cents_max": 36.810872991063086
+        },
+        "50.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": 33.300752475185945,
+          "error_cents_max": 66.95347002422422
+        },
+        "1200.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": 1183.0763704038673,
+          "error_cents_max": 1217.3153963752425
+        },
+        "phase-modulation": {
+          "unvoiced": 0,
+          "over25c": 0,
+          "error_cents_min": -16.34329525760143,
+          "error_cents_max": 17.290183660166136
+        }
+      },
+      "qualified_term_limit": "qualified means preliminary raw/ideal voiced+within25 condition only, not certified25c observer uncertainty or production quality."
+    },
+    {
+      "profile": "original040",
+      "name": "tracker-excursion-P05",
+      "P": 0.5,
+      "trace_sha256": "5a90a1c7b6d9aca9e238bda99064c679891b3eec10d5e67b23f01990f80a967a",
+      "counts": {
+        "all_windows": 61,
+        "evaluation_windows": 41,
+        "calibrated_evaluation_windows": 41,
+        "calibration_inconclusive_windows": 0,
+        "qualified_output_unvoiced": 0,
+        "qualified_output_over25c": 0
+      },
+      "max_abs_output_error_cents_in_qualified_windows": 23.155033989232766,
+      "qualified_failed_analysis_support_unions": [],
+      "output_unvoiced_analysis_support_unions": [],
+      "status": "diagnostic-calibrated-windows-pass",
+      "curve_sha256": "03a608491c2c57112c0c29db6a38c90df0606c69cf990d27743f1b86bb1130f5",
+      "controls": {
+        "-1200.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": -1199.9990617754752,
+          "error_cents_max": -1199.9990597338947
+        },
+        "-50.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": -49.99702503179629,
+          "error_cents_max": -49.995962735893116
+        },
+        "-20.0": {
+          "unvoiced": 0,
+          "over25c": 0,
+          "error_cents_min": -19.998430324024437,
+          "error_cents_max": -19.998239054642905
+        },
+        "20.0": {
+          "unvoiced": 0,
+          "over25c": 0,
+          "error_cents_min": 20.001102500296366,
+          "error_cents_max": 20.001193054491356
+        },
+        "50.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": 50.00227345103703,
+          "error_cents_max": 50.00303383552734
+        },
+        "1200.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": 1200.015054127837,
+          "error_cents_max": 1200.0150541293972
+        },
+        "phase-modulation": {
+          "unvoiced": 0,
+          "over25c": 0,
+          "error_cents_min": 0.0037624622964530304,
+          "error_cents_max": 0.0037656256349348377
+        }
+      },
+      "qualified_term_limit": "qualified means preliminary raw/ideal voiced+within25 condition only, not certified25c observer uncertainty or production quality."
+    },
+    {
+      "profile": "original040",
+      "name": "true-excursion-P05",
+      "P": 0.5,
+      "trace_sha256": "85e60ffd321be942a0e388513d43556f945e1dea82a2c66c16d024ec23e012de",
+      "counts": {
+        "all_windows": 61,
+        "evaluation_windows": 41,
+        "calibrated_evaluation_windows": 41,
+        "calibration_inconclusive_windows": 0,
+        "qualified_output_unvoiced": 4,
+        "qualified_output_over25c": 7
+      },
+      "max_abs_output_error_cents_in_qualified_windows": 2401.009768761209,
+      "qualified_failed_analysis_support_unions": [
+        [
+          5760,
+          13200
+        ]
+      ],
+      "output_unvoiced_analysis_support_unions": [
+        [
+          6240,
+          11760
+        ]
+      ],
+      "status": "diagnostic-failures-or-inconclusive",
+      "curve_sha256": "ae3731f3cf1b471174f9f1e85a8bd07e8b4fe402279b9549d8aeccb8218c57c3",
+      "controls": {
+        "-1200.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": -1204.3226433741775,
+          "error_cents_max": -1197.0473688117715
+        },
+        "-50.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": -54.31982968503377,
+          "error_cents_max": -46.86217899200111
+        },
+        "-20.0": {
+          "unvoiced": 0,
+          "over25c": 0,
+          "error_cents_min": -24.321989057183025,
+          "error_cents_max": -16.94423973877653
+        },
+        "20.0": {
+          "unvoiced": 0,
+          "over25c": 0,
+          "error_cents_min": 15.677518861068188,
+          "error_cents_max": 23.087854456951565
+        },
+        "50.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": 45.679092093955276,
+          "error_cents_max": 53.083052546267716
+        },
+        "1200.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": 1195.691470488606,
+          "error_cents_max": 1203.0533166191674
+        },
+        "phase-modulation": {
+          "unvoiced": 0,
+          "over25c": 0,
+          "error_cents_min": -4.319821176929163,
+          "error_cents_max": 2.951359636935759
+        }
+      },
+      "qualified_term_limit": "qualified means preliminary raw/ideal voiced+within25 condition only, not certified25c observer uncertainty or production quality."
+    },
+    {
+      "profile": "original040",
+      "name": "controlled-vibrato-P05",
+      "P": 0.5,
+      "trace_sha256": "c63aec2ba7779373e8b1566e979a711d2ae7ad48e1165989d2b46137c00617be",
+      "counts": {
+        "all_windows": 61,
+        "evaluation_windows": 41,
+        "calibrated_evaluation_windows": 41,
+        "calibration_inconclusive_windows": 0,
+        "qualified_output_unvoiced": 11,
+        "qualified_output_over25c": 14
+      },
+      "max_abs_output_error_cents_in_qualified_windows": 42.32614748054483,
+      "qualified_failed_analysis_support_unions": [
+        [
+          4800,
+          19200
+        ]
+      ],
+      "output_unvoiced_analysis_support_unions": [
+        [
+          5280,
+          12480
+        ]
+      ],
+      "status": "diagnostic-failures-or-inconclusive",
+      "curve_sha256": "066c75a1ef948cc62e92dddc23d50f710cb14cc0f1c34b1384fdc02808d52fd7",
+      "controls": {
+        "-1200.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": -1211.3034733576258,
+          "error_cents_max": -1188.2950389737596
+        },
+        "-50.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": -63.85023119401315,
+          "error_cents_max": -35.46562995332447
+        },
+        "-20.0": {
+          "unvoiced": 0,
+          "over25c": 15,
+          "error_cents_min": -34.37192854686215,
+          "error_cents_max": -5.336856019310932
+        },
+        "20.0": {
+          "unvoiced": 0,
+          "over25c": 15,
+          "error_cents_min": 5.46798020251315,
+          "error_cents_max": 34.186750246111174
+        },
+        "50.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": 36.25113918895845,
+          "error_cents_max": 64.15916154222424
+        },
+        "1200.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": 1184.318976341118,
+          "error_cents_max": 1216.134719909552
+        },
+        "phase-modulation": {
+          "unvoiced": 0,
+          "over25c": 0,
+          "error_cents_min": -13.491749775860857,
+          "error_cents_max": 13.769643427119668
+        }
+      },
+      "qualified_term_limit": "qualified means preliminary raw/ideal voiced+within25 condition only, not certified25c observer uncertainty or production quality."
+    },
+    {
+      "profile": "factorial-baseline",
+      "name": "controlled-vibrato-P1",
+      "P": 1,
+      "trace_sha256": "9c896778eaec1ae59ece99738fc1e3e21642a9bd3aea1aa834b066b4d0f0d1e5",
+      "counts": {
+        "all_windows": 61,
+        "evaluation_windows": 41,
+        "calibrated_evaluation_windows": 41,
+        "calibration_inconclusive_windows": 0,
+        "qualified_output_unvoiced": 0,
+        "qualified_output_over25c": 0
+      },
+      "max_abs_output_error_cents_in_qualified_windows": 16.020007285874943,
+      "qualified_failed_analysis_support_unions": [],
+      "output_unvoiced_analysis_support_unions": [],
+      "status": "diagnostic-calibrated-windows-pass",
+      "curve_sha256": "68bcf56dda8cae8c0ed91a3fa2070b6eb9be810bd710e329df3d9fb7d46868e0",
+      "controls": {
+        "-1200.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": -1213.5521563224547,
+          "error_cents_max": -1186.1648891780262
+        },
+        "-50.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": -65.7175006110619,
+          "error_cents_max": -34.1860447016437
+        },
+        "-20.0": {
+          "unvoiced": 0,
+          "over25c": 16,
+          "error_cents_min": -35.67748280387655,
+          "error_cents_max": -4.230570679492115
+        },
+        "20.0": {
+          "unvoiced": 0,
+          "over25c": 16,
+          "error_cents_min": 4.463270118958868,
+          "error_cents_max": 35.868463032117816
+        },
+        "50.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": 34.10045840812131,
+          "error_cents_max": 65.85869901889149
+        },
+        "1200.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": 1183.3086941574127,
+          "error_cents_max": 1216.844683070407
+        },
+        "phase-modulation": {
+          "unvoiced": 0,
+          "over25c": 0,
+          "error_cents_min": -15.486987618109865,
+          "error_cents_max": 16.567512115821124
+        }
+      },
+      "qualified_term_limit": "qualified means preliminary raw/ideal voiced+within25 condition only, not certified25c observer uncertainty or production quality."
+    },
+    {
+      "profile": "factorial-baseline",
+      "name": "controlled-vibrato-P2",
+      "P": 2,
+      "trace_sha256": "84c9b404d76e3867d10eeab1232d1fda99b51299aecd214d2b1c6328a67c33ee",
+      "counts": {
+        "all_windows": 61,
+        "evaluation_windows": 41,
+        "calibrated_evaluation_windows": 41,
+        "calibration_inconclusive_windows": 0,
+        "qualified_output_unvoiced": 28,
+        "qualified_output_over25c": 13
+      },
+      "max_abs_output_error_cents_in_qualified_windows": 1204.78425392815,
+      "qualified_failed_analysis_support_unions": [
+        [
+          4800,
+          19200
+        ]
+      ],
+      "output_unvoiced_analysis_support_unions": [
+        [
+          4800,
+          19200
+        ]
+      ],
+      "status": "diagnostic-failures-or-inconclusive",
+      "curve_sha256": "0875a57c92db9bd627155868734da9a1e399f0d30d20f7028f72c8067971aec9",
+      "controls": {
+        "-1200.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": -1215.6810236588822,
+          "error_cents_max": -1183.8652800904483
+        },
+        "-50.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": -66.63139979714907,
+          "error_cents_max": -33.11800930773233
+        },
+        "-20.0": {
+          "unvoiced": 0,
+          "over25c": 16,
+          "error_cents_min": -36.74186024065435,
+          "error_cents_max": -3.0590087794119256
+        },
+        "20.0": {
+          "unvoiced": 0,
+          "over25c": 17,
+          "error_cents_min": 3.2806850511210026,
+          "error_cents_max": 36.810872991063086
+        },
+        "50.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": 33.300752475185945,
+          "error_cents_max": 66.95347002422422
+        },
+        "1200.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": 1183.0763704038673,
+          "error_cents_max": 1217.3153963752425
+        },
+        "phase-modulation": {
+          "unvoiced": 0,
+          "over25c": 0,
+          "error_cents_min": -16.34329525760143,
+          "error_cents_max": 17.290183660166136
+        }
+      },
+      "qualified_term_limit": "qualified means preliminary raw/ideal voiced+within25 condition only, not certified25c observer uncertainty or production quality."
+    },
+    {
+      "profile": "factorial-baseline",
+      "name": "real-vibrato-P1",
+      "P": 1,
+      "trace_sha256": "dfd233d3384e02c280126d990da400088d4bea12e6ad16021e86e72e55c30c03",
+      "counts": {
+        "all_windows": 61,
+        "evaluation_windows": 41,
+        "calibrated_evaluation_windows": 41,
+        "calibration_inconclusive_windows": 0,
+        "qualified_output_unvoiced": 0,
+        "qualified_output_over25c": 0
+      },
+      "max_abs_output_error_cents_in_qualified_windows": 16.10775759165179,
+      "qualified_failed_analysis_support_unions": [],
+      "output_unvoiced_analysis_support_unions": [],
+      "status": "diagnostic-calibrated-windows-pass",
+      "curve_sha256": "64b4cca810c663adc96e714408519e6d6501270fdd11f9d34ebd456d0b90a9d3",
+      "controls": {
+        "-1200.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": -1213.5521563224547,
+          "error_cents_max": -1186.1648891780262
+        },
+        "-50.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": -65.7175006110619,
+          "error_cents_max": -34.1860447016437
+        },
+        "-20.0": {
+          "unvoiced": 0,
+          "over25c": 16,
+          "error_cents_min": -35.67748280387655,
+          "error_cents_max": -4.230570679492115
+        },
+        "20.0": {
+          "unvoiced": 0,
+          "over25c": 16,
+          "error_cents_min": 4.463270118958868,
+          "error_cents_max": 35.868463032117816
+        },
+        "50.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": 34.10045840812131,
+          "error_cents_max": 65.85869901889149
+        },
+        "1200.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": 1183.3086941574127,
+          "error_cents_max": 1216.844683070407
+        },
+        "phase-modulation": {
+          "unvoiced": 0,
+          "over25c": 0,
+          "error_cents_min": -15.486987618109865,
+          "error_cents_max": 16.567512115821124
+        }
+      },
+      "qualified_term_limit": "qualified means preliminary raw/ideal voiced+within25 condition only, not certified25c observer uncertainty or production quality."
+    },
+    {
+      "profile": "factorial-baseline",
+      "name": "real-vibrato-P2",
+      "P": 2,
+      "trace_sha256": "196253d1aa600404e2e8f6712d85a69663041ffd4b274ed83d3a9be237091438",
+      "counts": {
+        "all_windows": 61,
+        "evaluation_windows": 41,
+        "calibrated_evaluation_windows": 41,
+        "calibration_inconclusive_windows": 0,
+        "qualified_output_unvoiced": 30,
+        "qualified_output_over25c": 10
+      },
+      "max_abs_output_error_cents_in_qualified_windows": 1206.6553754229387,
+      "qualified_failed_analysis_support_unions": [
+        [
+          4800,
+          19200
+        ]
+      ],
+      "output_unvoiced_analysis_support_unions": [
+        [
+          4800,
+          19200
+        ]
+      ],
+      "status": "diagnostic-failures-or-inconclusive",
+      "curve_sha256": "09156fcf1a4054b77230853442519d3da47e4da7c7385c6afbfb9994e624ce9f",
+      "controls": {
+        "-1200.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": -1215.6810236588822,
+          "error_cents_max": -1183.8652800904483
+        },
+        "-50.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": -66.63139979714907,
+          "error_cents_max": -33.11800930773233
+        },
+        "-20.0": {
+          "unvoiced": 0,
+          "over25c": 16,
+          "error_cents_min": -36.74186024065435,
+          "error_cents_max": -3.0590087794119256
+        },
+        "20.0": {
+          "unvoiced": 0,
+          "over25c": 17,
+          "error_cents_min": 3.2806850511210026,
+          "error_cents_max": 36.810872991063086
+        },
+        "50.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": 33.300752475185945,
+          "error_cents_max": 66.95347002422422
+        },
+        "1200.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": 1183.0763704038673,
+          "error_cents_max": 1217.3153963752425
+        },
+        "phase-modulation": {
+          "unvoiced": 0,
+          "over25c": 0,
+          "error_cents_min": -16.34329525760143,
+          "error_cents_max": 17.290183660166136
+        }
+      },
+      "qualified_term_limit": "qualified means preliminary raw/ideal voiced+within25 condition only, not certified25c observer uncertainty or production quality."
+    },
+    {
+      "profile": "factorial-baseline",
+      "name": "old-lock-controlled-vibrato-P2",
+      "P": 2,
+      "trace_sha256": "956977586ac152113996dded1fc2a1c2ae35ee4219c90fd000c0162250528230",
+      "counts": {
+        "all_windows": 61,
+        "evaluation_windows": 41,
+        "calibrated_evaluation_windows": 41,
+        "calibration_inconclusive_windows": 0,
+        "qualified_output_unvoiced": 28,
+        "qualified_output_over25c": 13
+      },
+      "max_abs_output_error_cents_in_qualified_windows": 1214.699430465739,
+      "qualified_failed_analysis_support_unions": [
+        [
+          4800,
+          19200
+        ]
+      ],
+      "output_unvoiced_analysis_support_unions": [
+        [
+          4800,
+          19200
+        ]
+      ],
+      "status": "diagnostic-failures-or-inconclusive",
+      "curve_sha256": "327242e1c36cdc608f1a2fbc4c90b259180f18a42f2108b69454a7da48998c8d",
+      "controls": {
+        "-1200.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": -1215.6810236588822,
+          "error_cents_max": -1183.8652800904483
+        },
+        "-50.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": -66.63139979714907,
+          "error_cents_max": -33.11800930773233
+        },
+        "-20.0": {
+          "unvoiced": 0,
+          "over25c": 16,
+          "error_cents_min": -36.74186024065435,
+          "error_cents_max": -3.0590087794119256
+        },
+        "20.0": {
+          "unvoiced": 0,
+          "over25c": 17,
+          "error_cents_min": 3.2806850511210026,
+          "error_cents_max": 36.810872991063086
+        },
+        "50.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": 33.300752475185945,
+          "error_cents_max": 66.95347002422422
+        },
+        "1200.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": 1183.0763704038673,
+          "error_cents_max": 1217.3153963752425
+        },
+        "phase-modulation": {
+          "unvoiced": 0,
+          "over25c": 0,
+          "error_cents_min": -16.34329525760143,
+          "error_cents_max": 17.290183660166136
+        }
+      },
+      "qualified_term_limit": "qualified means preliminary raw/ideal voiced+within25 condition only, not certified25c observer uncertainty or production quality."
+    },
+    {
+      "profile": "factorial-baseline",
+      "name": "tracker-excursion-P05",
+      "P": 0.5,
+      "trace_sha256": "5a90a1c7b6d9aca9e238bda99064c679891b3eec10d5e67b23f01990f80a967a",
+      "counts": {
+        "all_windows": 61,
+        "evaluation_windows": 41,
+        "calibrated_evaluation_windows": 41,
+        "calibration_inconclusive_windows": 0,
+        "qualified_output_unvoiced": 0,
+        "qualified_output_over25c": 0
+      },
+      "max_abs_output_error_cents_in_qualified_windows": 23.155033989232766,
+      "qualified_failed_analysis_support_unions": [],
+      "output_unvoiced_analysis_support_unions": [],
+      "status": "diagnostic-calibrated-windows-pass",
+      "curve_sha256": "03a608491c2c57112c0c29db6a38c90df0606c69cf990d27743f1b86bb1130f5",
+      "controls": {
+        "-1200.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": -1199.9990617754752,
+          "error_cents_max": -1199.9990597338947
+        },
+        "-50.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": -49.99702503179629,
+          "error_cents_max": -49.995962735893116
+        },
+        "-20.0": {
+          "unvoiced": 0,
+          "over25c": 0,
+          "error_cents_min": -19.998430324024437,
+          "error_cents_max": -19.998239054642905
+        },
+        "20.0": {
+          "unvoiced": 0,
+          "over25c": 0,
+          "error_cents_min": 20.001102500296366,
+          "error_cents_max": 20.001193054491356
+        },
+        "50.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": 50.00227345103703,
+          "error_cents_max": 50.00303383552734
+        },
+        "1200.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": 1200.015054127837,
+          "error_cents_max": 1200.0150541293972
+        },
+        "phase-modulation": {
+          "unvoiced": 0,
+          "over25c": 0,
+          "error_cents_min": 0.0037624622964530304,
+          "error_cents_max": 0.0037656256349348377
+        }
+      },
+      "qualified_term_limit": "qualified means preliminary raw/ideal voiced+within25 condition only, not certified25c observer uncertainty or production quality."
+    },
+    {
+      "profile": "factorial-baseline",
+      "name": "true-excursion-P05",
+      "P": 0.5,
+      "trace_sha256": "85e60ffd321be942a0e388513d43556f945e1dea82a2c66c16d024ec23e012de",
+      "counts": {
+        "all_windows": 61,
+        "evaluation_windows": 41,
+        "calibrated_evaluation_windows": 41,
+        "calibration_inconclusive_windows": 0,
+        "qualified_output_unvoiced": 4,
+        "qualified_output_over25c": 7
+      },
+      "max_abs_output_error_cents_in_qualified_windows": 2401.009768761209,
+      "qualified_failed_analysis_support_unions": [
+        [
+          5760,
+          13200
+        ]
+      ],
+      "output_unvoiced_analysis_support_unions": [
+        [
+          6240,
+          11760
+        ]
+      ],
+      "status": "diagnostic-failures-or-inconclusive",
+      "curve_sha256": "ae3731f3cf1b471174f9f1e85a8bd07e8b4fe402279b9549d8aeccb8218c57c3",
+      "controls": {
+        "-1200.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": -1204.3226433741775,
+          "error_cents_max": -1197.0473688117715
+        },
+        "-50.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": -54.31982968503377,
+          "error_cents_max": -46.86217899200111
+        },
+        "-20.0": {
+          "unvoiced": 0,
+          "over25c": 0,
+          "error_cents_min": -24.321989057183025,
+          "error_cents_max": -16.94423973877653
+        },
+        "20.0": {
+          "unvoiced": 0,
+          "over25c": 0,
+          "error_cents_min": 15.677518861068188,
+          "error_cents_max": 23.087854456951565
+        },
+        "50.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": 45.679092093955276,
+          "error_cents_max": 53.083052546267716
+        },
+        "1200.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": 1195.691470488606,
+          "error_cents_max": 1203.0533166191674
+        },
+        "phase-modulation": {
+          "unvoiced": 0,
+          "over25c": 0,
+          "error_cents_min": -4.319821176929163,
+          "error_cents_max": 2.951359636935759
+        }
+      },
+      "qualified_term_limit": "qualified means preliminary raw/ideal voiced+within25 condition only, not certified25c observer uncertainty or production quality."
+    },
+    {
+      "profile": "factorial-baseline",
+      "name": "controlled-vibrato-P05",
+      "P": 0.5,
+      "trace_sha256": "c63aec2ba7779373e8b1566e979a711d2ae7ad48e1165989d2b46137c00617be",
+      "counts": {
+        "all_windows": 61,
+        "evaluation_windows": 41,
+        "calibrated_evaluation_windows": 41,
+        "calibration_inconclusive_windows": 0,
+        "qualified_output_unvoiced": 11,
+        "qualified_output_over25c": 14
+      },
+      "max_abs_output_error_cents_in_qualified_windows": 42.32614748054483,
+      "qualified_failed_analysis_support_unions": [
+        [
+          4800,
+          19200
+        ]
+      ],
+      "output_unvoiced_analysis_support_unions": [
+        [
+          5280,
+          12480
+        ]
+      ],
+      "status": "diagnostic-failures-or-inconclusive",
+      "curve_sha256": "066c75a1ef948cc62e92dddc23d50f710cb14cc0f1c34b1384fdc02808d52fd7",
+      "controls": {
+        "-1200.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": -1211.3034733576258,
+          "error_cents_max": -1188.2950389737596
+        },
+        "-50.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": -63.85023119401315,
+          "error_cents_max": -35.46562995332447
+        },
+        "-20.0": {
+          "unvoiced": 0,
+          "over25c": 15,
+          "error_cents_min": -34.37192854686215,
+          "error_cents_max": -5.336856019310932
+        },
+        "20.0": {
+          "unvoiced": 0,
+          "over25c": 15,
+          "error_cents_min": 5.46798020251315,
+          "error_cents_max": 34.186750246111174
+        },
+        "50.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": 36.25113918895845,
+          "error_cents_max": 64.15916154222424
+        },
+        "1200.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": 1184.318976341118,
+          "error_cents_max": 1216.134719909552
+        },
+        "phase-modulation": {
+          "unvoiced": 0,
+          "over25c": 0,
+          "error_cents_min": -13.491749775860857,
+          "error_cents_max": 13.769643427119668
+        }
+      },
+      "qualified_term_limit": "qualified means preliminary raw/ideal voiced+within25 condition only, not certified25c observer uncertainty or production quality."
+    },
+    {
+      "profile": "factorial-overlap",
+      "name": "controlled-vibrato-P1",
+      "P": 1,
+      "trace_sha256": "afc0ee6817bf027d7b0344d451a2863fa5f13d1f9dda77ee5e13db91e4755458",
+      "counts": {
+        "all_windows": 61,
+        "evaluation_windows": 41,
+        "calibrated_evaluation_windows": 41,
+        "calibration_inconclusive_windows": 0,
+        "qualified_output_unvoiced": 0,
+        "qualified_output_over25c": 0
+      },
+      "max_abs_output_error_cents_in_qualified_windows": 16.230606208827837,
+      "qualified_failed_analysis_support_unions": [],
+      "output_unvoiced_analysis_support_unions": [],
+      "status": "diagnostic-calibrated-windows-pass",
+      "curve_sha256": "7382a3e13e87856979d6f2d9ea91bfde775cef6e7b825cebc45a138da6bfa5e7",
+      "controls": {
+        "-1200.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": -1213.5521563224547,
+          "error_cents_max": -1186.1648891780262
+        },
+        "-50.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": -65.7175006110619,
+          "error_cents_max": -34.1860447016437
+        },
+        "-20.0": {
+          "unvoiced": 0,
+          "over25c": 16,
+          "error_cents_min": -35.67748280387655,
+          "error_cents_max": -4.230570679492115
+        },
+        "20.0": {
+          "unvoiced": 0,
+          "over25c": 16,
+          "error_cents_min": 4.463270118958868,
+          "error_cents_max": 35.868463032117816
+        },
+        "50.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": 34.10045840812131,
+          "error_cents_max": 65.85869901889149
+        },
+        "1200.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": 1183.3086941574127,
+          "error_cents_max": 1216.844683070407
+        },
+        "phase-modulation": {
+          "unvoiced": 0,
+          "over25c": 0,
+          "error_cents_min": -15.486987618109865,
+          "error_cents_max": 16.567512115821124
+        }
+      },
+      "qualified_term_limit": "qualified means preliminary raw/ideal voiced+within25 condition only, not certified25c observer uncertainty or production quality."
+    },
+    {
+      "profile": "factorial-overlap",
+      "name": "controlled-vibrato-P2",
+      "P": 2,
+      "trace_sha256": "1df2420dc387ea18069f0fcd866e15eae0f7d5d5cbeb8135f73185ab8d0c39f5",
+      "counts": {
+        "all_windows": 61,
+        "evaluation_windows": 41,
+        "calibrated_evaluation_windows": 41,
+        "calibration_inconclusive_windows": 0,
+        "qualified_output_unvoiced": 30,
+        "qualified_output_over25c": 11
+      },
+      "max_abs_output_error_cents_in_qualified_windows": 1203.6839354111128,
+      "qualified_failed_analysis_support_unions": [
+        [
+          4800,
+          19200
+        ]
+      ],
+      "output_unvoiced_analysis_support_unions": [
+        [
+          4800,
+          19200
+        ]
+      ],
+      "status": "diagnostic-failures-or-inconclusive",
+      "curve_sha256": "e12aaeb0291c6c8ca667d5fb7f2b2a298402d7a78260f5254ad6eaf4e4ee5335",
+      "controls": {
+        "-1200.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": -1215.6810236588822,
+          "error_cents_max": -1183.8652800904483
+        },
+        "-50.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": -66.63139979714907,
+          "error_cents_max": -33.11800930773233
+        },
+        "-20.0": {
+          "unvoiced": 0,
+          "over25c": 16,
+          "error_cents_min": -36.74186024065435,
+          "error_cents_max": -3.0590087794119256
+        },
+        "20.0": {
+          "unvoiced": 0,
+          "over25c": 17,
+          "error_cents_min": 3.2806850511210026,
+          "error_cents_max": 36.810872991063086
+        },
+        "50.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": 33.300752475185945,
+          "error_cents_max": 66.95347002422422
+        },
+        "1200.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": 1183.0763704038673,
+          "error_cents_max": 1217.3153963752425
+        },
+        "phase-modulation": {
+          "unvoiced": 0,
+          "over25c": 0,
+          "error_cents_min": -16.34329525760143,
+          "error_cents_max": 17.290183660166136
+        }
+      },
+      "qualified_term_limit": "qualified means preliminary raw/ideal voiced+within25 condition only, not certified25c observer uncertainty or production quality."
+    },
+    {
+      "profile": "factorial-overlap",
+      "name": "real-vibrato-P1",
+      "P": 1,
+      "trace_sha256": "391e8236dcccbf4e38fe6680f9a3ab6ea2abd7dfc9f92abe3225ebfb65f189b2",
+      "counts": {
+        "all_windows": 61,
+        "evaluation_windows": 41,
+        "calibrated_evaluation_windows": 41,
+        "calibration_inconclusive_windows": 0,
+        "qualified_output_unvoiced": 0,
+        "qualified_output_over25c": 0
+      },
+      "max_abs_output_error_cents_in_qualified_windows": 16.09816477876507,
+      "qualified_failed_analysis_support_unions": [],
+      "output_unvoiced_analysis_support_unions": [],
+      "status": "diagnostic-calibrated-windows-pass",
+      "curve_sha256": "47660b9d83a8ede2613e91534e9185f365040d5718ea703e4354e7144791f71c",
+      "controls": {
+        "-1200.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": -1213.5521563224547,
+          "error_cents_max": -1186.1648891780262
+        },
+        "-50.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": -65.7175006110619,
+          "error_cents_max": -34.1860447016437
+        },
+        "-20.0": {
+          "unvoiced": 0,
+          "over25c": 16,
+          "error_cents_min": -35.67748280387655,
+          "error_cents_max": -4.230570679492115
+        },
+        "20.0": {
+          "unvoiced": 0,
+          "over25c": 16,
+          "error_cents_min": 4.463270118958868,
+          "error_cents_max": 35.868463032117816
+        },
+        "50.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": 34.10045840812131,
+          "error_cents_max": 65.85869901889149
+        },
+        "1200.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": 1183.3086941574127,
+          "error_cents_max": 1216.844683070407
+        },
+        "phase-modulation": {
+          "unvoiced": 0,
+          "over25c": 0,
+          "error_cents_min": -15.486987618109865,
+          "error_cents_max": 16.567512115821124
+        }
+      },
+      "qualified_term_limit": "qualified means preliminary raw/ideal voiced+within25 condition only, not certified25c observer uncertainty or production quality."
+    },
+    {
+      "profile": "factorial-overlap",
+      "name": "real-vibrato-P2",
+      "P": 2,
+      "trace_sha256": "33aee6953c90adfc7c22c1ecc2cca34615e4961d6145b634294473debaa28d23",
+      "counts": {
+        "all_windows": 61,
+        "evaluation_windows": 41,
+        "calibrated_evaluation_windows": 41,
+        "calibration_inconclusive_windows": 0,
+        "qualified_output_unvoiced": 5,
+        "qualified_output_over25c": 15
+      },
+      "max_abs_output_error_cents_in_qualified_windows": 51.366322285728465,
+      "qualified_failed_analysis_support_unions": [
+        [
+          6960,
+          18480
+        ]
+      ],
+      "output_unvoiced_analysis_support_unions": [
+        [
+          8400,
+          18480
+        ]
+      ],
+      "status": "diagnostic-failures-or-inconclusive",
+      "curve_sha256": "999b51416a51f76724856fdd9dc8c3ac0bea991d06c93f60adfdb0c4e7a03d04",
+      "controls": {
+        "-1200.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": -1215.6810236588822,
+          "error_cents_max": -1183.8652800904483
+        },
+        "-50.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": -66.63139979714907,
+          "error_cents_max": -33.11800930773233
+        },
+        "-20.0": {
+          "unvoiced": 0,
+          "over25c": 16,
+          "error_cents_min": -36.74186024065435,
+          "error_cents_max": -3.0590087794119256
+        },
+        "20.0": {
+          "unvoiced": 0,
+          "over25c": 17,
+          "error_cents_min": 3.2806850511210026,
+          "error_cents_max": 36.810872991063086
+        },
+        "50.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": 33.300752475185945,
+          "error_cents_max": 66.95347002422422
+        },
+        "1200.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": 1183.0763704038673,
+          "error_cents_max": 1217.3153963752425
+        },
+        "phase-modulation": {
+          "unvoiced": 0,
+          "over25c": 0,
+          "error_cents_min": -16.34329525760143,
+          "error_cents_max": 17.290183660166136
+        }
+      },
+      "qualified_term_limit": "qualified means preliminary raw/ideal voiced+within25 condition only, not certified25c observer uncertainty or production quality."
+    },
+    {
+      "profile": "factorial-overlap",
+      "name": "old-lock-controlled-vibrato-P2",
+      "P": 2,
+      "trace_sha256": "fcfce15997b0e3fd7c06dfdf1843d1b420bd32ef0718f3046f0757bae71aa55f",
+      "counts": {
+        "all_windows": 61,
+        "evaluation_windows": 41,
+        "calibrated_evaluation_windows": 41,
+        "calibration_inconclusive_windows": 0,
+        "qualified_output_unvoiced": 29,
+        "qualified_output_over25c": 12
+      },
+      "max_abs_output_error_cents_in_qualified_windows": 1206.0445292307143,
+      "qualified_failed_analysis_support_unions": [
+        [
+          4800,
+          19200
+        ]
+      ],
+      "output_unvoiced_analysis_support_unions": [
+        [
+          4800,
+          19200
+        ]
+      ],
+      "status": "diagnostic-failures-or-inconclusive",
+      "curve_sha256": "e7c9345fb77ed7d7e283a4c8955a3213a3c21cf1ae9961d2f5744896ee8e33e3",
+      "controls": {
+        "-1200.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": -1215.6810236588822,
+          "error_cents_max": -1183.8652800904483
+        },
+        "-50.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": -66.63139979714907,
+          "error_cents_max": -33.11800930773233
+        },
+        "-20.0": {
+          "unvoiced": 0,
+          "over25c": 16,
+          "error_cents_min": -36.74186024065435,
+          "error_cents_max": -3.0590087794119256
+        },
+        "20.0": {
+          "unvoiced": 0,
+          "over25c": 17,
+          "error_cents_min": 3.2806850511210026,
+          "error_cents_max": 36.810872991063086
+        },
+        "50.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": 33.300752475185945,
+          "error_cents_max": 66.95347002422422
+        },
+        "1200.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": 1183.0763704038673,
+          "error_cents_max": 1217.3153963752425
+        },
+        "phase-modulation": {
+          "unvoiced": 0,
+          "over25c": 0,
+          "error_cents_min": -16.34329525760143,
+          "error_cents_max": 17.290183660166136
+        }
+      },
+      "qualified_term_limit": "qualified means preliminary raw/ideal voiced+within25 condition only, not certified25c observer uncertainty or production quality."
+    },
+    {
+      "profile": "factorial-overlap",
+      "name": "tracker-excursion-P05",
+      "P": 0.5,
+      "trace_sha256": "50a12a54776ea0871860316f52b5b3ce15c231ba56a8e69cf083c97f7e8efd95",
+      "counts": {
+        "all_windows": 61,
+        "evaluation_windows": 41,
+        "calibrated_evaluation_windows": 41,
+        "calibration_inconclusive_windows": 0,
+        "qualified_output_unvoiced": 10,
+        "qualified_output_over25c": 1
+      },
+      "max_abs_output_error_cents_in_qualified_windows": 35.81770416361562,
+      "qualified_failed_analysis_support_unions": [
+        [
+          6000,
+          13200
+        ]
+      ],
+      "output_unvoiced_analysis_support_unions": [
+        [
+          6000,
+          12960
+        ]
+      ],
+      "status": "diagnostic-failures-or-inconclusive",
+      "curve_sha256": "32e50d88195da7012b5d3b5e70504dcb914a69c92b54af7a9125731e2052ec2b",
+      "controls": {
+        "-1200.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": -1199.9990617754752,
+          "error_cents_max": -1199.9990597338947
+        },
+        "-50.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": -49.99702503179629,
+          "error_cents_max": -49.995962735893116
+        },
+        "-20.0": {
+          "unvoiced": 0,
+          "over25c": 0,
+          "error_cents_min": -19.998430324024437,
+          "error_cents_max": -19.998239054642905
+        },
+        "20.0": {
+          "unvoiced": 0,
+          "over25c": 0,
+          "error_cents_min": 20.001102500296366,
+          "error_cents_max": 20.001193054491356
+        },
+        "50.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": 50.00227345103703,
+          "error_cents_max": 50.00303383552734
+        },
+        "1200.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": 1200.015054127837,
+          "error_cents_max": 1200.0150541293972
+        },
+        "phase-modulation": {
+          "unvoiced": 0,
+          "over25c": 0,
+          "error_cents_min": 0.0037624622964530304,
+          "error_cents_max": 0.0037656256349348377
+        }
+      },
+      "qualified_term_limit": "qualified means preliminary raw/ideal voiced+within25 condition only, not certified25c observer uncertainty or production quality."
+    },
+    {
+      "profile": "factorial-overlap",
+      "name": "true-excursion-P05",
+      "P": 0.5,
+      "trace_sha256": "d1e5202003e4e5b7e3830d8313b408c19c3d709a702f8c9ef078794344ce3520",
+      "counts": {
+        "all_windows": 61,
+        "evaluation_windows": 41,
+        "calibrated_evaluation_windows": 41,
+        "calibration_inconclusive_windows": 0,
+        "qualified_output_unvoiced": 0,
+        "qualified_output_over25c": 11
+      },
+      "max_abs_output_error_cents_in_qualified_windows": 34.006037533489085,
+      "qualified_failed_analysis_support_unions": [
+        [
+          6240,
+          13440
+        ]
+      ],
+      "output_unvoiced_analysis_support_unions": [],
+      "status": "diagnostic-failures-or-inconclusive",
+      "curve_sha256": "7a9da05844056c3a7fbf303918849faeb54164d94b7c9ac138b6404791defa7e",
+      "controls": {
+        "-1200.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": -1204.3226433741775,
+          "error_cents_max": -1197.0473688117715
+        },
+        "-50.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": -54.31982968503377,
+          "error_cents_max": -46.86217899200111
+        },
+        "-20.0": {
+          "unvoiced": 0,
+          "over25c": 0,
+          "error_cents_min": -24.321989057183025,
+          "error_cents_max": -16.94423973877653
+        },
+        "20.0": {
+          "unvoiced": 0,
+          "over25c": 0,
+          "error_cents_min": 15.677518861068188,
+          "error_cents_max": 23.087854456951565
+        },
+        "50.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": 45.679092093955276,
+          "error_cents_max": 53.083052546267716
+        },
+        "1200.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": 1195.691470488606,
+          "error_cents_max": 1203.0533166191674
+        },
+        "phase-modulation": {
+          "unvoiced": 0,
+          "over25c": 0,
+          "error_cents_min": -4.319821176929163,
+          "error_cents_max": 2.951359636935759
+        }
+      },
+      "qualified_term_limit": "qualified means preliminary raw/ideal voiced+within25 condition only, not certified25c observer uncertainty or production quality."
+    },
+    {
+      "profile": "factorial-overlap",
+      "name": "controlled-vibrato-P05",
+      "P": 0.5,
+      "trace_sha256": "5716e0f5e94e8639db7e987f245866e3f89a49584a33af161af1e9a01c9c9d10",
+      "counts": {
+        "all_windows": 61,
+        "evaluation_windows": 41,
+        "calibrated_evaluation_windows": 41,
+        "calibration_inconclusive_windows": 0,
+        "qualified_output_unvoiced": 0,
+        "qualified_output_over25c": 0
+      },
+      "max_abs_output_error_cents_in_qualified_windows": 21.231899668918714,
+      "qualified_failed_analysis_support_unions": [],
+      "output_unvoiced_analysis_support_unions": [],
+      "status": "diagnostic-calibrated-windows-pass",
+      "curve_sha256": "c35b864cfda9095e7efa1ab14123584634800b2feaf3f83df7b82c384a51a682",
+      "controls": {
+        "-1200.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": -1211.3034733576258,
+          "error_cents_max": -1188.2950389737596
+        },
+        "-50.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": -63.85023119401315,
+          "error_cents_max": -35.46562995332447
+        },
+        "-20.0": {
+          "unvoiced": 0,
+          "over25c": 15,
+          "error_cents_min": -34.37192854686215,
+          "error_cents_max": -5.336856019310932
+        },
+        "20.0": {
+          "unvoiced": 0,
+          "over25c": 15,
+          "error_cents_min": 5.46798020251315,
+          "error_cents_max": 34.186750246111174
+        },
+        "50.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": 36.25113918895845,
+          "error_cents_max": 64.15916154222424
+        },
+        "1200.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": 1184.318976341118,
+          "error_cents_max": 1216.134719909552
+        },
+        "phase-modulation": {
+          "unvoiced": 0,
+          "over25c": 0,
+          "error_cents_min": -13.491749775860857,
+          "error_cents_max": 13.769643427119668
+        }
+      },
+      "qualified_term_limit": "qualified means preliminary raw/ideal voiced+within25 condition only, not certified25c observer uncertainty or production quality."
+    },
+    {
+      "profile": "factorial-gain350us",
+      "name": "controlled-vibrato-P1",
+      "P": 1,
+      "trace_sha256": "f33ca1b4c0438e3aec40fbb979f878ee527f4705e742856c34003f218d07b5ca",
+      "counts": {
+        "all_windows": 61,
+        "evaluation_windows": 41,
+        "calibrated_evaluation_windows": 41,
+        "calibration_inconclusive_windows": 0,
+        "qualified_output_unvoiced": 0,
+        "qualified_output_over25c": 0
+      },
+      "max_abs_output_error_cents_in_qualified_windows": 16.048141651820806,
+      "qualified_failed_analysis_support_unions": [],
+      "output_unvoiced_analysis_support_unions": [],
+      "status": "diagnostic-calibrated-windows-pass",
+      "curve_sha256": "3b794eba7b3905c099d64a23c145bd7b1fa11f26c2bb0c352b3df2e8adca5f1d",
+      "controls": {
+        "-1200.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": -1213.5521563224547,
+          "error_cents_max": -1186.1648891780262
+        },
+        "-50.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": -65.7175006110619,
+          "error_cents_max": -34.1860447016437
+        },
+        "-20.0": {
+          "unvoiced": 0,
+          "over25c": 16,
+          "error_cents_min": -35.67748280387655,
+          "error_cents_max": -4.230570679492115
+        },
+        "20.0": {
+          "unvoiced": 0,
+          "over25c": 16,
+          "error_cents_min": 4.463270118958868,
+          "error_cents_max": 35.868463032117816
+        },
+        "50.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": 34.10045840812131,
+          "error_cents_max": 65.85869901889149
+        },
+        "1200.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": 1183.3086941574127,
+          "error_cents_max": 1216.844683070407
+        },
+        "phase-modulation": {
+          "unvoiced": 0,
+          "over25c": 0,
+          "error_cents_min": -15.486987618109865,
+          "error_cents_max": 16.567512115821124
+        }
+      },
+      "qualified_term_limit": "qualified means preliminary raw/ideal voiced+within25 condition only, not certified25c observer uncertainty or production quality."
+    },
+    {
+      "profile": "factorial-gain350us",
+      "name": "controlled-vibrato-P2",
+      "P": 2,
+      "trace_sha256": "da79af0b5393c31cc04e1f8e7a6ba4f184c81be0801ac26c0e99746aad2b366c",
+      "counts": {
+        "all_windows": 61,
+        "evaluation_windows": 41,
+        "calibrated_evaluation_windows": 41,
+        "calibration_inconclusive_windows": 0,
+        "qualified_output_unvoiced": 28,
+        "qualified_output_over25c": 13
+      },
+      "max_abs_output_error_cents_in_qualified_windows": 1206.9926360503607,
+      "qualified_failed_analysis_support_unions": [
+        [
+          4800,
+          19200
+        ]
+      ],
+      "output_unvoiced_analysis_support_unions": [
+        [
+          4800,
+          19200
+        ]
+      ],
+      "status": "diagnostic-failures-or-inconclusive",
+      "curve_sha256": "c419b872339ca128bcaa868570f69b337a5aaa1d3d327724f4c8a2ebe57171a1",
+      "controls": {
+        "-1200.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": -1215.6810236588822,
+          "error_cents_max": -1183.8652800904483
+        },
+        "-50.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": -66.63139979714907,
+          "error_cents_max": -33.11800930773233
+        },
+        "-20.0": {
+          "unvoiced": 0,
+          "over25c": 16,
+          "error_cents_min": -36.74186024065435,
+          "error_cents_max": -3.0590087794119256
+        },
+        "20.0": {
+          "unvoiced": 0,
+          "over25c": 17,
+          "error_cents_min": 3.2806850511210026,
+          "error_cents_max": 36.810872991063086
+        },
+        "50.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": 33.300752475185945,
+          "error_cents_max": 66.95347002422422
+        },
+        "1200.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": 1183.0763704038673,
+          "error_cents_max": 1217.3153963752425
+        },
+        "phase-modulation": {
+          "unvoiced": 0,
+          "over25c": 0,
+          "error_cents_min": -16.34329525760143,
+          "error_cents_max": 17.290183660166136
+        }
+      },
+      "qualified_term_limit": "qualified means preliminary raw/ideal voiced+within25 condition only, not certified25c observer uncertainty or production quality."
+    },
+    {
+      "profile": "factorial-gain350us",
+      "name": "real-vibrato-P1",
+      "P": 1,
+      "trace_sha256": "9d23e6c7c620c39a3cdcfaffe8f32b03dfa8cebe393dd6a27004717e847dbd2c",
+      "counts": {
+        "all_windows": 61,
+        "evaluation_windows": 41,
+        "calibrated_evaluation_windows": 41,
+        "calibration_inconclusive_windows": 0,
+        "qualified_output_unvoiced": 0,
+        "qualified_output_over25c": 0
+      },
+      "max_abs_output_error_cents_in_qualified_windows": 16.11886675459841,
+      "qualified_failed_analysis_support_unions": [],
+      "output_unvoiced_analysis_support_unions": [],
+      "status": "diagnostic-calibrated-windows-pass",
+      "curve_sha256": "7a415c5a77eae3bc3a869e6547ce96e8f56e4262e2731fa72c67e7db4032a306",
+      "controls": {
+        "-1200.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": -1213.5521563224547,
+          "error_cents_max": -1186.1648891780262
+        },
+        "-50.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": -65.7175006110619,
+          "error_cents_max": -34.1860447016437
+        },
+        "-20.0": {
+          "unvoiced": 0,
+          "over25c": 16,
+          "error_cents_min": -35.67748280387655,
+          "error_cents_max": -4.230570679492115
+        },
+        "20.0": {
+          "unvoiced": 0,
+          "over25c": 16,
+          "error_cents_min": 4.463270118958868,
+          "error_cents_max": 35.868463032117816
+        },
+        "50.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": 34.10045840812131,
+          "error_cents_max": 65.85869901889149
+        },
+        "1200.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": 1183.3086941574127,
+          "error_cents_max": 1216.844683070407
+        },
+        "phase-modulation": {
+          "unvoiced": 0,
+          "over25c": 0,
+          "error_cents_min": -15.486987618109865,
+          "error_cents_max": 16.567512115821124
+        }
+      },
+      "qualified_term_limit": "qualified means preliminary raw/ideal voiced+within25 condition only, not certified25c observer uncertainty or production quality."
+    },
+    {
+      "profile": "factorial-gain350us",
+      "name": "real-vibrato-P2",
+      "P": 2,
+      "trace_sha256": "9935c2228e3e5f195417881aed41ea5f8355205d7457d93bdc55820ebc669c57",
+      "counts": {
+        "all_windows": 61,
+        "evaluation_windows": 41,
+        "calibrated_evaluation_windows": 41,
+        "calibration_inconclusive_windows": 0,
+        "qualified_output_unvoiced": 30,
+        "qualified_output_over25c": 10
+      },
+      "max_abs_output_error_cents_in_qualified_windows": 1206.678081646009,
+      "qualified_failed_analysis_support_unions": [
+        [
+          4800,
+          19200
+        ]
+      ],
+      "output_unvoiced_analysis_support_unions": [
+        [
+          4800,
+          19200
+        ]
+      ],
+      "status": "diagnostic-failures-or-inconclusive",
+      "curve_sha256": "d5ce0ea6526d4543ec9c4e751f73547965e06c7f383c1697116d5c650460c5a4",
+      "controls": {
+        "-1200.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": -1215.6810236588822,
+          "error_cents_max": -1183.8652800904483
+        },
+        "-50.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": -66.63139979714907,
+          "error_cents_max": -33.11800930773233
+        },
+        "-20.0": {
+          "unvoiced": 0,
+          "over25c": 16,
+          "error_cents_min": -36.74186024065435,
+          "error_cents_max": -3.0590087794119256
+        },
+        "20.0": {
+          "unvoiced": 0,
+          "over25c": 17,
+          "error_cents_min": 3.2806850511210026,
+          "error_cents_max": 36.810872991063086
+        },
+        "50.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": 33.300752475185945,
+          "error_cents_max": 66.95347002422422
+        },
+        "1200.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": 1183.0763704038673,
+          "error_cents_max": 1217.3153963752425
+        },
+        "phase-modulation": {
+          "unvoiced": 0,
+          "over25c": 0,
+          "error_cents_min": -16.34329525760143,
+          "error_cents_max": 17.290183660166136
+        }
+      },
+      "qualified_term_limit": "qualified means preliminary raw/ideal voiced+within25 condition only, not certified25c observer uncertainty or production quality."
+    },
+    {
+      "profile": "factorial-gain350us",
+      "name": "old-lock-controlled-vibrato-P2",
+      "P": 2,
+      "trace_sha256": "7928dab498a8030db3cf0c675905c340ea72bc93a12c9e5a63abc52c9827d72d",
+      "counts": {
+        "all_windows": 61,
+        "evaluation_windows": 41,
+        "calibrated_evaluation_windows": 41,
+        "calibration_inconclusive_windows": 0,
+        "qualified_output_unvoiced": 28,
+        "qualified_output_over25c": 13
+      },
+      "max_abs_output_error_cents_in_qualified_windows": 1220.856966332338,
+      "qualified_failed_analysis_support_unions": [
+        [
+          4800,
+          19200
+        ]
+      ],
+      "output_unvoiced_analysis_support_unions": [
+        [
+          4800,
+          19200
+        ]
+      ],
+      "status": "diagnostic-failures-or-inconclusive",
+      "curve_sha256": "8a8f6d8476abefb1838c78b5fef7e49006a9b749ff09f35d89ee825efac170a1",
+      "controls": {
+        "-1200.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": -1215.6810236588822,
+          "error_cents_max": -1183.8652800904483
+        },
+        "-50.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": -66.63139979714907,
+          "error_cents_max": -33.11800930773233
+        },
+        "-20.0": {
+          "unvoiced": 0,
+          "over25c": 16,
+          "error_cents_min": -36.74186024065435,
+          "error_cents_max": -3.0590087794119256
+        },
+        "20.0": {
+          "unvoiced": 0,
+          "over25c": 17,
+          "error_cents_min": 3.2806850511210026,
+          "error_cents_max": 36.810872991063086
+        },
+        "50.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": 33.300752475185945,
+          "error_cents_max": 66.95347002422422
+        },
+        "1200.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": 1183.0763704038673,
+          "error_cents_max": 1217.3153963752425
+        },
+        "phase-modulation": {
+          "unvoiced": 0,
+          "over25c": 0,
+          "error_cents_min": -16.34329525760143,
+          "error_cents_max": 17.290183660166136
+        }
+      },
+      "qualified_term_limit": "qualified means preliminary raw/ideal voiced+within25 condition only, not certified25c observer uncertainty or production quality."
+    },
+    {
+      "profile": "factorial-gain350us",
+      "name": "tracker-excursion-P05",
+      "P": 0.5,
+      "trace_sha256": "a8429d1aba0cd31a206853a61ecdd5acd1a926a5e2e61e86568af9dc90fc34f4",
+      "counts": {
+        "all_windows": 61,
+        "evaluation_windows": 41,
+        "calibrated_evaluation_windows": 41,
+        "calibration_inconclusive_windows": 0,
+        "qualified_output_unvoiced": 0,
+        "qualified_output_over25c": 1
+      },
+      "max_abs_output_error_cents_in_qualified_windows": 26.673862922319742,
+      "qualified_failed_analysis_support_unions": [
+        [
+          5520,
+          10320
+        ]
+      ],
+      "output_unvoiced_analysis_support_unions": [],
+      "status": "diagnostic-failures-or-inconclusive",
+      "curve_sha256": "b1f4811ac737a511a47010df3d8e70144b2670f2c3a27d353b9a6cf7dec46712",
+      "controls": {
+        "-1200.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": -1199.9990617754752,
+          "error_cents_max": -1199.9990597338947
+        },
+        "-50.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": -49.99702503179629,
+          "error_cents_max": -49.995962735893116
+        },
+        "-20.0": {
+          "unvoiced": 0,
+          "over25c": 0,
+          "error_cents_min": -19.998430324024437,
+          "error_cents_max": -19.998239054642905
+        },
+        "20.0": {
+          "unvoiced": 0,
+          "over25c": 0,
+          "error_cents_min": 20.001102500296366,
+          "error_cents_max": 20.001193054491356
+        },
+        "50.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": 50.00227345103703,
+          "error_cents_max": 50.00303383552734
+        },
+        "1200.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": 1200.015054127837,
+          "error_cents_max": 1200.0150541293972
+        },
+        "phase-modulation": {
+          "unvoiced": 0,
+          "over25c": 0,
+          "error_cents_min": 0.0037624622964530304,
+          "error_cents_max": 0.0037656256349348377
+        }
+      },
+      "qualified_term_limit": "qualified means preliminary raw/ideal voiced+within25 condition only, not certified25c observer uncertainty or production quality."
+    },
+    {
+      "profile": "factorial-gain350us",
+      "name": "true-excursion-P05",
+      "P": 0.5,
+      "trace_sha256": "34ebbc6c46b9e3d4860367947383f12e7052ee2598de29810b2db71e6e0a79bf",
+      "counts": {
+        "all_windows": 61,
+        "evaluation_windows": 41,
+        "calibrated_evaluation_windows": 41,
+        "calibration_inconclusive_windows": 0,
+        "qualified_output_unvoiced": 4,
+        "qualified_output_over25c": 7
+      },
+      "max_abs_output_error_cents_in_qualified_windows": 2401.2345373129824,
+      "qualified_failed_analysis_support_unions": [
+        [
+          5760,
+          13200
+        ]
+      ],
+      "output_unvoiced_analysis_support_unions": [
+        [
+          6240,
+          11760
+        ]
+      ],
+      "status": "diagnostic-failures-or-inconclusive",
+      "curve_sha256": "b332c55c23c728c0fec7eaa980e914fc2e52c34b4696b96d15987027f8f044df",
+      "controls": {
+        "-1200.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": -1204.3226433741775,
+          "error_cents_max": -1197.0473688117715
+        },
+        "-50.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": -54.31982968503377,
+          "error_cents_max": -46.86217899200111
+        },
+        "-20.0": {
+          "unvoiced": 0,
+          "over25c": 0,
+          "error_cents_min": -24.321989057183025,
+          "error_cents_max": -16.94423973877653
+        },
+        "20.0": {
+          "unvoiced": 0,
+          "over25c": 0,
+          "error_cents_min": 15.677518861068188,
+          "error_cents_max": 23.087854456951565
+        },
+        "50.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": 45.679092093955276,
+          "error_cents_max": 53.083052546267716
+        },
+        "1200.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": 1195.691470488606,
+          "error_cents_max": 1203.0533166191674
+        },
+        "phase-modulation": {
+          "unvoiced": 0,
+          "over25c": 0,
+          "error_cents_min": -4.319821176929163,
+          "error_cents_max": 2.951359636935759
+        }
+      },
+      "qualified_term_limit": "qualified means preliminary raw/ideal voiced+within25 condition only, not certified25c observer uncertainty or production quality."
+    },
+    {
+      "profile": "factorial-gain350us",
+      "name": "controlled-vibrato-P05",
+      "P": 0.5,
+      "trace_sha256": "aa9327fc53fce6cbcaaaaaebe8a36f2e819729890d8bf3910c24c2684110317b",
+      "counts": {
+        "all_windows": 61,
+        "evaluation_windows": 41,
+        "calibrated_evaluation_windows": 41,
+        "calibration_inconclusive_windows": 0,
+        "qualified_output_unvoiced": 9,
+        "qualified_output_over25c": 20
+      },
+      "max_abs_output_error_cents_in_qualified_windows": 1215.527990883066,
+      "qualified_failed_analysis_support_unions": [
+        [
+          4800,
+          19200
+        ]
+      ],
+      "output_unvoiced_analysis_support_unions": [
+        [
+          5520,
+          12240
+        ]
+      ],
+      "status": "diagnostic-failures-or-inconclusive",
+      "curve_sha256": "1f137aa347dd607aa164695c89668f0a9e1ab4227720fe1d1b143dce8cf8e5cf",
+      "controls": {
+        "-1200.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": -1211.3034733576258,
+          "error_cents_max": -1188.2950389737596
+        },
+        "-50.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": -63.85023119401315,
+          "error_cents_max": -35.46562995332447
+        },
+        "-20.0": {
+          "unvoiced": 0,
+          "over25c": 15,
+          "error_cents_min": -34.37192854686215,
+          "error_cents_max": -5.336856019310932
+        },
+        "20.0": {
+          "unvoiced": 0,
+          "over25c": 15,
+          "error_cents_min": 5.46798020251315,
+          "error_cents_max": 34.186750246111174
+        },
+        "50.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": 36.25113918895845,
+          "error_cents_max": 64.15916154222424
+        },
+        "1200.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": 1184.318976341118,
+          "error_cents_max": 1216.134719909552
+        },
+        "phase-modulation": {
+          "unvoiced": 0,
+          "over25c": 0,
+          "error_cents_min": -13.491749775860857,
+          "error_cents_max": 13.769643427119668
+        }
+      },
+      "qualified_term_limit": "qualified means preliminary raw/ideal voiced+within25 condition only, not certified25c observer uncertainty or production quality."
+    },
+    {
+      "profile": "factorial-overlap-gain350us",
+      "name": "controlled-vibrato-P1",
+      "P": 1,
+      "trace_sha256": "9ca6fb03f6df5db1cf4522e79114de4ff38d128c842cb84990e994cd6e9dbd20",
+      "counts": {
+        "all_windows": 61,
+        "evaluation_windows": 41,
+        "calibrated_evaluation_windows": 41,
+        "calibration_inconclusive_windows": 0,
+        "qualified_output_unvoiced": 0,
+        "qualified_output_over25c": 0
+      },
+      "max_abs_output_error_cents_in_qualified_windows": 16.231277790801176,
+      "qualified_failed_analysis_support_unions": [],
+      "output_unvoiced_analysis_support_unions": [],
+      "status": "diagnostic-calibrated-windows-pass",
+      "curve_sha256": "c2f65db1192fc45c91d29c8554353540156bb0279a045053de12031c572be334",
+      "controls": {
+        "-1200.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": -1213.5521563224547,
+          "error_cents_max": -1186.1648891780262
+        },
+        "-50.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": -65.7175006110619,
+          "error_cents_max": -34.1860447016437
+        },
+        "-20.0": {
+          "unvoiced": 0,
+          "over25c": 16,
+          "error_cents_min": -35.67748280387655,
+          "error_cents_max": -4.230570679492115
+        },
+        "20.0": {
+          "unvoiced": 0,
+          "over25c": 16,
+          "error_cents_min": 4.463270118958868,
+          "error_cents_max": 35.868463032117816
+        },
+        "50.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": 34.10045840812131,
+          "error_cents_max": 65.85869901889149
+        },
+        "1200.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": 1183.3086941574127,
+          "error_cents_max": 1216.844683070407
+        },
+        "phase-modulation": {
+          "unvoiced": 0,
+          "over25c": 0,
+          "error_cents_min": -15.486987618109865,
+          "error_cents_max": 16.567512115821124
+        }
+      },
+      "qualified_term_limit": "qualified means preliminary raw/ideal voiced+within25 condition only, not certified25c observer uncertainty or production quality."
+    },
+    {
+      "profile": "factorial-overlap-gain350us",
+      "name": "controlled-vibrato-P2",
+      "P": 2,
+      "trace_sha256": "49f8780582539169845879402263f8c871fc0588749ecc2fd460178a3f131e9c",
+      "counts": {
+        "all_windows": 61,
+        "evaluation_windows": 41,
+        "calibrated_evaluation_windows": 41,
+        "calibration_inconclusive_windows": 0,
+        "qualified_output_unvoiced": 30,
+        "qualified_output_over25c": 11
+      },
+      "max_abs_output_error_cents_in_qualified_windows": 1204.8540857569626,
+      "qualified_failed_analysis_support_unions": [
+        [
+          4800,
+          19200
+        ]
+      ],
+      "output_unvoiced_analysis_support_unions": [
+        [
+          4800,
+          19200
+        ]
+      ],
+      "status": "diagnostic-failures-or-inconclusive",
+      "curve_sha256": "5c4769b163070b9a6c6ff773c010ecabbd2eb6da494b1f26c633d8ef2999d49d",
+      "controls": {
+        "-1200.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": -1215.6810236588822,
+          "error_cents_max": -1183.8652800904483
+        },
+        "-50.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": -66.63139979714907,
+          "error_cents_max": -33.11800930773233
+        },
+        "-20.0": {
+          "unvoiced": 0,
+          "over25c": 16,
+          "error_cents_min": -36.74186024065435,
+          "error_cents_max": -3.0590087794119256
+        },
+        "20.0": {
+          "unvoiced": 0,
+          "over25c": 17,
+          "error_cents_min": 3.2806850511210026,
+          "error_cents_max": 36.810872991063086
+        },
+        "50.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": 33.300752475185945,
+          "error_cents_max": 66.95347002422422
+        },
+        "1200.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": 1183.0763704038673,
+          "error_cents_max": 1217.3153963752425
+        },
+        "phase-modulation": {
+          "unvoiced": 0,
+          "over25c": 0,
+          "error_cents_min": -16.34329525760143,
+          "error_cents_max": 17.290183660166136
+        }
+      },
+      "qualified_term_limit": "qualified means preliminary raw/ideal voiced+within25 condition only, not certified25c observer uncertainty or production quality."
+    },
+    {
+      "profile": "factorial-overlap-gain350us",
+      "name": "real-vibrato-P1",
+      "P": 1,
+      "trace_sha256": "360464b063ad877f61218da253950457b78c8c9685a6a1449dccf019a73cdb1f",
+      "counts": {
+        "all_windows": 61,
+        "evaluation_windows": 41,
+        "calibrated_evaluation_windows": 41,
+        "calibration_inconclusive_windows": 0,
+        "qualified_output_unvoiced": 0,
+        "qualified_output_over25c": 0
+      },
+      "max_abs_output_error_cents_in_qualified_windows": 16.093750926180995,
+      "qualified_failed_analysis_support_unions": [],
+      "output_unvoiced_analysis_support_unions": [],
+      "status": "diagnostic-calibrated-windows-pass",
+      "curve_sha256": "4a98ba1b3327c7d5434c414138e5b95d38690b9ee5a9a5449e0bb16a1b0604c3",
+      "controls": {
+        "-1200.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": -1213.5521563224547,
+          "error_cents_max": -1186.1648891780262
+        },
+        "-50.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": -65.7175006110619,
+          "error_cents_max": -34.1860447016437
+        },
+        "-20.0": {
+          "unvoiced": 0,
+          "over25c": 16,
+          "error_cents_min": -35.67748280387655,
+          "error_cents_max": -4.230570679492115
+        },
+        "20.0": {
+          "unvoiced": 0,
+          "over25c": 16,
+          "error_cents_min": 4.463270118958868,
+          "error_cents_max": 35.868463032117816
+        },
+        "50.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": 34.10045840812131,
+          "error_cents_max": 65.85869901889149
+        },
+        "1200.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": 1183.3086941574127,
+          "error_cents_max": 1216.844683070407
+        },
+        "phase-modulation": {
+          "unvoiced": 0,
+          "over25c": 0,
+          "error_cents_min": -15.486987618109865,
+          "error_cents_max": 16.567512115821124
+        }
+      },
+      "qualified_term_limit": "qualified means preliminary raw/ideal voiced+within25 condition only, not certified25c observer uncertainty or production quality."
+    },
+    {
+      "profile": "factorial-overlap-gain350us",
+      "name": "real-vibrato-P2",
+      "P": 2,
+      "trace_sha256": "00b730e1fb0a064becfb0efa3cba19def432d18108bd644120848984794b06dc",
+      "counts": {
+        "all_windows": 61,
+        "evaluation_windows": 41,
+        "calibrated_evaluation_windows": 41,
+        "calibration_inconclusive_windows": 0,
+        "qualified_output_unvoiced": 6,
+        "qualified_output_over25c": 15
+      },
+      "max_abs_output_error_cents_in_qualified_windows": 52.16651639668786,
+      "qualified_failed_analysis_support_unions": [
+        [
+          6960,
+          18480
+        ]
+      ],
+      "output_unvoiced_analysis_support_unions": [
+        [
+          8400,
+          18480
+        ]
+      ],
+      "status": "diagnostic-failures-or-inconclusive",
+      "curve_sha256": "9f9ed36df0eca815214d8921a3e672c120f1b2973b49cac3b6e16bbb4f4214b8",
+      "controls": {
+        "-1200.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": -1215.6810236588822,
+          "error_cents_max": -1183.8652800904483
+        },
+        "-50.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": -66.63139979714907,
+          "error_cents_max": -33.11800930773233
+        },
+        "-20.0": {
+          "unvoiced": 0,
+          "over25c": 16,
+          "error_cents_min": -36.74186024065435,
+          "error_cents_max": -3.0590087794119256
+        },
+        "20.0": {
+          "unvoiced": 0,
+          "over25c": 17,
+          "error_cents_min": 3.2806850511210026,
+          "error_cents_max": 36.810872991063086
+        },
+        "50.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": 33.300752475185945,
+          "error_cents_max": 66.95347002422422
+        },
+        "1200.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": 1183.0763704038673,
+          "error_cents_max": 1217.3153963752425
+        },
+        "phase-modulation": {
+          "unvoiced": 0,
+          "over25c": 0,
+          "error_cents_min": -16.34329525760143,
+          "error_cents_max": 17.290183660166136
+        }
+      },
+      "qualified_term_limit": "qualified means preliminary raw/ideal voiced+within25 condition only, not certified25c observer uncertainty or production quality."
+    },
+    {
+      "profile": "factorial-overlap-gain350us",
+      "name": "old-lock-controlled-vibrato-P2",
+      "P": 2,
+      "trace_sha256": "7884fb02d03914db152aa28daa8866fb60c6fdca4c1a9560f1114bcb77515bb6",
+      "counts": {
+        "all_windows": 61,
+        "evaluation_windows": 41,
+        "calibrated_evaluation_windows": 41,
+        "calibration_inconclusive_windows": 0,
+        "qualified_output_unvoiced": 30,
+        "qualified_output_over25c": 11
+      },
+      "max_abs_output_error_cents_in_qualified_windows": 1209.7812950606972,
+      "qualified_failed_analysis_support_unions": [
+        [
+          4800,
+          19200
+        ]
+      ],
+      "output_unvoiced_analysis_support_unions": [
+        [
+          4800,
+          19200
+        ]
+      ],
+      "status": "diagnostic-failures-or-inconclusive",
+      "curve_sha256": "c50591c0194aea2b6899221ff528cf6bbd8379cc81c18598efb3a4f6048866a2",
+      "controls": {
+        "-1200.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": -1215.6810236588822,
+          "error_cents_max": -1183.8652800904483
+        },
+        "-50.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": -66.63139979714907,
+          "error_cents_max": -33.11800930773233
+        },
+        "-20.0": {
+          "unvoiced": 0,
+          "over25c": 16,
+          "error_cents_min": -36.74186024065435,
+          "error_cents_max": -3.0590087794119256
+        },
+        "20.0": {
+          "unvoiced": 0,
+          "over25c": 17,
+          "error_cents_min": 3.2806850511210026,
+          "error_cents_max": 36.810872991063086
+        },
+        "50.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": 33.300752475185945,
+          "error_cents_max": 66.95347002422422
+        },
+        "1200.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": 1183.0763704038673,
+          "error_cents_max": 1217.3153963752425
+        },
+        "phase-modulation": {
+          "unvoiced": 0,
+          "over25c": 0,
+          "error_cents_min": -16.34329525760143,
+          "error_cents_max": 17.290183660166136
+        }
+      },
+      "qualified_term_limit": "qualified means preliminary raw/ideal voiced+within25 condition only, not certified25c observer uncertainty or production quality."
+    },
+    {
+      "profile": "factorial-overlap-gain350us",
+      "name": "tracker-excursion-P05",
+      "P": 0.5,
+      "trace_sha256": "26bc6ed7178e347dcc7f0a1e937747b6d1a58c9a8c3e49de145c5485ed6fcb0f",
+      "counts": {
+        "all_windows": 61,
+        "evaluation_windows": 41,
+        "calibrated_evaluation_windows": 41,
+        "calibration_inconclusive_windows": 0,
+        "qualified_output_unvoiced": 10,
+        "qualified_output_over25c": 1
+      },
+      "max_abs_output_error_cents_in_qualified_windows": 34.385004620799585,
+      "qualified_failed_analysis_support_unions": [
+        [
+          6000,
+          13200
+        ]
+      ],
+      "output_unvoiced_analysis_support_unions": [
+        [
+          6000,
+          12960
+        ]
+      ],
+      "status": "diagnostic-failures-or-inconclusive",
+      "curve_sha256": "95de67ef18f01173561df55d0a33a59c8a5e0ab9483477a4c23d7d5ec5bba794",
+      "controls": {
+        "-1200.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": -1199.9990617754752,
+          "error_cents_max": -1199.9990597338947
+        },
+        "-50.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": -49.99702503179629,
+          "error_cents_max": -49.995962735893116
+        },
+        "-20.0": {
+          "unvoiced": 0,
+          "over25c": 0,
+          "error_cents_min": -19.998430324024437,
+          "error_cents_max": -19.998239054642905
+        },
+        "20.0": {
+          "unvoiced": 0,
+          "over25c": 0,
+          "error_cents_min": 20.001102500296366,
+          "error_cents_max": 20.001193054491356
+        },
+        "50.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": 50.00227345103703,
+          "error_cents_max": 50.00303383552734
+        },
+        "1200.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": 1200.015054127837,
+          "error_cents_max": 1200.0150541293972
+        },
+        "phase-modulation": {
+          "unvoiced": 0,
+          "over25c": 0,
+          "error_cents_min": 0.0037624622964530304,
+          "error_cents_max": 0.0037656256349348377
+        }
+      },
+      "qualified_term_limit": "qualified means preliminary raw/ideal voiced+within25 condition only, not certified25c observer uncertainty or production quality."
+    },
+    {
+      "profile": "factorial-overlap-gain350us",
+      "name": "true-excursion-P05",
+      "P": 0.5,
+      "trace_sha256": "09a9b81117197d4c97a4134e2c0ab3804c63d5eb154f2d62dcb0aa1222114441",
+      "counts": {
+        "all_windows": 61,
+        "evaluation_windows": 41,
+        "calibrated_evaluation_windows": 41,
+        "calibration_inconclusive_windows": 0,
+        "qualified_output_unvoiced": 0,
+        "qualified_output_over25c": 1
+      },
+      "max_abs_output_error_cents_in_qualified_windows": 31.95080751679074,
+      "qualified_failed_analysis_support_unions": [
+        [
+          8640,
+          13440
+        ]
+      ],
+      "output_unvoiced_analysis_support_unions": [],
+      "status": "diagnostic-failures-or-inconclusive",
+      "curve_sha256": "79862588346442c5059aca3e47e17336bf98e929dd92f692f06a8ac0eb646bc9",
+      "controls": {
+        "-1200.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": -1204.3226433741775,
+          "error_cents_max": -1197.0473688117715
+        },
+        "-50.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": -54.31982968503377,
+          "error_cents_max": -46.86217899200111
+        },
+        "-20.0": {
+          "unvoiced": 0,
+          "over25c": 0,
+          "error_cents_min": -24.321989057183025,
+          "error_cents_max": -16.94423973877653
+        },
+        "20.0": {
+          "unvoiced": 0,
+          "over25c": 0,
+          "error_cents_min": 15.677518861068188,
+          "error_cents_max": 23.087854456951565
+        },
+        "50.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": 45.679092093955276,
+          "error_cents_max": 53.083052546267716
+        },
+        "1200.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": 1195.691470488606,
+          "error_cents_max": 1203.0533166191674
+        },
+        "phase-modulation": {
+          "unvoiced": 0,
+          "over25c": 0,
+          "error_cents_min": -4.319821176929163,
+          "error_cents_max": 2.951359636935759
+        }
+      },
+      "qualified_term_limit": "qualified means preliminary raw/ideal voiced+within25 condition only, not certified25c observer uncertainty or production quality."
+    },
+    {
+      "profile": "factorial-overlap-gain350us",
+      "name": "controlled-vibrato-P05",
+      "P": 0.5,
+      "trace_sha256": "9e37d5e433a3320571a0cbebe0ac8c0ca6fb3c8d7bc7a986de15db1c2a37a673",
+      "counts": {
+        "all_windows": 61,
+        "evaluation_windows": 41,
+        "calibrated_evaluation_windows": 41,
+        "calibration_inconclusive_windows": 0,
+        "qualified_output_unvoiced": 0,
+        "qualified_output_over25c": 5
+      },
+      "max_abs_output_error_cents_in_qualified_windows": 30.523699107942846,
+      "qualified_failed_analysis_support_unions": [
+        [
+          11760,
+          17520
+        ]
+      ],
+      "output_unvoiced_analysis_support_unions": [],
+      "status": "diagnostic-failures-or-inconclusive",
+      "curve_sha256": "afaab0e36f780be99154431253d93d4436593ca0f19af05b6ca816814c8be260",
+      "controls": {
+        "-1200.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": -1211.3034733576258,
+          "error_cents_max": -1188.2950389737596
+        },
+        "-50.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": -63.85023119401315,
+          "error_cents_max": -35.46562995332447
+        },
+        "-20.0": {
+          "unvoiced": 0,
+          "over25c": 15,
+          "error_cents_min": -34.37192854686215,
+          "error_cents_max": -5.336856019310932
+        },
+        "20.0": {
+          "unvoiced": 0,
+          "over25c": 15,
+          "error_cents_min": 5.46798020251315,
+          "error_cents_max": 34.186750246111174
+        },
+        "50.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": 36.25113918895845,
+          "error_cents_max": 64.15916154222424
+        },
+        "1200.0": {
+          "unvoiced": 0,
+          "over25c": 41,
+          "error_cents_min": 1184.318976341118,
+          "error_cents_max": 1216.134719909552
+        },
+        "phase-modulation": {
+          "unvoiced": 0,
+          "over25c": 0,
+          "error_cents_min": -13.491749775860857,
+          "error_cents_max": 13.769643427119668
+        }
+      },
+      "qualified_term_limit": "qualified means preliminary raw/ideal voiced+within25 condition only, not certified25c observer uncertainty or production quality."
+    }
+  ]
+}

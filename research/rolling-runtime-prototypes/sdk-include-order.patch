@@ -1,0 +1,17 @@
+--- a/scripts/build.py
++++ b/scripts/build.py
+@@ -417,12 +417,13 @@
+     # --- flag assembly ------------------------------------------------------
+     def common_flags(self):
+         from dsp_lab.cpp import include_flags
+-        flags = list(COMMON_FLAGS) + include_flags()
++        flags = list(COMMON_FLAGS)
+         flags.append("-O0" if self.args.debug else "-O2")
+         if self.args.debug:
+             flags.append("-g")
+         flags.append("-I" + FRAMEWORK_DIR)
+         flags.append("-I" + os.path.join(self.project, "src"))
++        flags += include_flags()  # PRIVATE prototype overlay order; all variants identical.
+         for d in self.args.define or []:
+             flags.append("-D" + d)
+         return flags

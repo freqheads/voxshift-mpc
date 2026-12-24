@@ -9,7 +9,11 @@ They do not alter an installed plugin. Set up the pinned environment with the
 [`comparison/candidate_host.py`](../../comparison/candidate_host.py) owns the
 VoxShift native ABI and physical control mapping. Its `render` function loads
 the native MPC-format library, follows the SDK lifecycle and returns float32
-audio plus a manifest:
+audio plus a manifest.
+
+This example assumes the default Studio library and its fixed comparison
+policy. Read the returned latency for a selected rolling library rather than
+reusing the Studio assertion.
 
 ```python
 import sys
@@ -70,13 +74,19 @@ render as a VST3 result.
 
 ## Experimental streaming renderer
 
-The opt-in [renderer guide](../REALTIME_RENDERER.md) covers native/VST3 builds,
+The [selection API](renderers.md) covers canonical Studio/common/guided builds.
+The opt-in [renderer guide](../REALTIME_RENDERER.md) covers generated native/VST3 builds,
 source API, static/timing probes and lifecycle qualification. Normal builds
 retain Studio. The generated native wrapper uses the same parameter/state/host
 adapter and exposes its actual zero-sample queue through standard readback.
-Its suspended scalar observer is requested by `realtime_observation: true` in
-the existing worker JSON. This option never reads/formats observer data in the
-audio callback.
+Canonical plugin builds do not export the research observer. Generated research
+libraries expose their suspended scalar observer through
+`realtime_observation: true` in the existing worker JSON. Version 1 is the
+historical default; request `realtime_observer_version: 2` for complete shared
+settings/diagnostics, or `3` for the explicitly guided composition's aggregate,
+reference and both lanes. The explicit version requires the enabled flag and
+matching generated ABI. These options never read or format observer data in
+the audio callback; missing native symbols are errors, not fallback data.
 
 `comparison/realtime_validation.py prepare` freezes generated inputs and the
 selected source before a compiled-engine run. `--latency-samples 0` is the R4
@@ -242,6 +252,12 @@ neutral delay, pitch shifts, formant direction, modes, dry/bypass alignment,
 stereo independence, block-size behavior and finite output. It writes reports
 under `plugins/VoxShift/build/verification/`.
 
+`--renderer studio`, `rolling` or `rolling-independent` selects the declared
+functional contract. Common rolling retains the original independent-note
+measurement as a non-required false observation when it fails and adds the
+named common-source phase/antiphase/one-sided checks. It does not convert that
+old failure into a pass. See [the stereo policy](../ROLLING100_COMMON_TRACKER089.md#stereo-acceptance-policy).
+
 Use `.sdk-tools/host_sim --help` for the built host's native test/render commands.
 The library is `.dylib` on macOS, `.so` on Linux and `.dll` on Windows. State,
 preset and automation behavior should be tested through each actual adapter,
@@ -313,7 +329,7 @@ The current probe repeats two seconds rounded down to whole callbacks. It does
 not create a chronological silent tail. Batch average wall/process-CPU cost,
 worst-case callback deadlines, multi-instance scheduling and whole-app CPU are
 separate quantities. Shared units/order/statistics are documented in the
-[DSP Lab benchmark API](https://github.com/freqheads/dsp-lab/blob/e6f2cd33f65ef3605825783325dd7b4bb6aed670/docs/api/benchmark.md).
+[DSP Lab benchmark API](https://github.com/freqheads/dsp-lab/blob/9f0ef1e3e25f8ff4f285fbb8b0792a1737a77644/docs/api/benchmark.md).
 Historical campaign measurements belong to their own archived source versions.
 
 ## UI checks
