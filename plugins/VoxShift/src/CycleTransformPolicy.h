@@ -7,6 +7,13 @@
 #include <complex>
 #include <cstddef>
 
+#ifndef VOXSHIFT_RESEARCH_PAIRED_REAL_FFT
+#define VOXSHIFT_RESEARCH_PAIRED_REAL_FFT 0
+#endif
+#if VOXSHIFT_RESEARCH_PAIRED_REAL_FFT
+#include <dsp_lab/runtime_paired_real_fft.hpp>
+#endif
+
 namespace vox {
 
 enum class CycleTransformMode { fixed2048, adaptiveSourceOversampled };
@@ -102,6 +109,29 @@ public:
     bool inverseCommon(const MaxArray& input, MaxArray& output, std::size_t activeSize) noexcept {
         return inverseCommon(input.data(), input.size(), output.data(), output.size(), activeSize);
     }
+
+#if VOXSHIFT_RESEARCH_PAIRED_REAL_FFT
+    // Optional two-real route. All N/history/cadence/common-scale choices are
+    // unchanged. A rejected range/shape uses the literal old route in caller.
+    bool forwardRealPair(MaxArray& left,MaxArray& right,std::size_t n) noexcept {
+        if(mode_!=CycleTransformMode::adaptiveSourceOversampled||
+           !validRun(left.data(),left.size(),right.data(),right.size(),n))return false;
+        if(!dsp_lab::runtime::PairedRealFFT<maximumSize,double>::forward(
+            adaptive_,left.data(),right.data(),maximumSize,left.data(),right.data(),
+            adaptiveScratch_.data(),maximumSize,n,16777216.))return false;
+        if(n!=commonSize){const double scale=double(commonSize)/double(n);
+            for(std::size_t i=0;i<n;++i){left[i]*=scale;right[i]*=scale;}}
+        return true;
+    }
+    bool inverseRealPair(MaxArray& left,MaxArray& right,std::size_t n) noexcept {
+        if(mode_!=CycleTransformMode::adaptiveSourceOversampled||
+           !validRun(left.data(),left.size(),right.data(),right.size(),n))return false;
+        return dsp_lab::runtime::PairedRealFFT<maximumSize,double>::inverse(
+            adaptive_,left.data(),right.data(),maximumSize,left.data(),right.data(),
+            adaptiveScratch_.data(),maximumSize,n,16777216.,
+            n==commonSize?1.:double(n)/double(commonSize));
+    }
+#endif
 
 private:
     static bool validMode(CycleTransformMode mode) noexcept {

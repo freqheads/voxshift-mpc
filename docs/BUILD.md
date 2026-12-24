@@ -100,6 +100,52 @@ The [renderer API](api/renderers.md) documents definitions, lifecycle and
 qualification; the [desktop guide](../desktop/README.md) covers exported-host
 checks. Studio-only formant research models require `--renderer studio`.
 
+### Explicit rolling runtime profiles
+
+The native/MPC script accepts `--runtime-profile` for these development
+compositions. Non-strict choices require the explicit common `--renderer rolling`.
+They add no audio parameter, preset or runtime quality menu.
+
+| Choice | Numeric profile | Additional composition |
+| --- | ---: | --- |
+| `strict` | 0 | Original selected-renderer arithmetic |
+| `eager` | 1 | Public eager Neumaier tracker and certified float history |
+| `deferred8` | 2 | Public deferred8 tracker and certified float history |
+| `cached-double` | 3 | Double FIR basis cache |
+| `cached-float` | 4 | Float FIR basis cache; a memory tradeoff with measured CPU regression |
+| `paired-double` | 3 | Double cache plus paired double FFT |
+| `paired-session` | 3 | Paired double FFT plus transactional cache read session |
+| `paired-periodic` | 3 | Certified stereo periodic reads; measured CPU regression |
+
+```sh
+python BUILD_VOXSHIFT.py --native --renderer rolling --runtime-profile paired-session
+python BUILD_VOXSHIFT.py --native --renderer rolling --runtime-profile paired-session --print-build-policy
+```
+
+`--print-build-policy` only prints the request; it performs no skin generation,
+build or audio processing. Actual explicit-profile builds first require the
+same installed full DSP Lab pin in both requirements files and the required
+public headers/API. An older pin without ReadSession fails before generation
+or compilation. There is no source-checkout or older-policy fallback.
+
+Explicit native/MPC builds write `plugins/VoxShift/build/runtime-build-policy.json`
+with requested definitions, the always-built native verification artifact hash and installed shared-header/pin
+provenance. Pre-existing ARM/MPC desktop files are not included. It is labeled **requested settings, not compiled-policy verification**.
+Use actual compiler macro, dependency and class/IR receipts when verifying the
+compiled backend or floating-point recipe. The selector adds no contraction or
+fast-math override. Ordinary builds without this option retain Studio/profile0
+and the original compiler definitions. All these rolling profiles remain opt-in:
+current 65Hz device workloads still fail the fixed44100Hz/128-frame deadline,
+and queue length does not establish acquisition, transformed-response or
+physical monitoring latency.
+
+For VST3 the corresponding cache string is `-DVOXSHIFT_RUNTIME_POLICY=paired-session`,
+together with `-DVOXSHIFT_STUDIO_RENDERER=OFF` in a fresh build directory. Both
+the plugin and adapter test receive the same definitions. CMake writes
+`runtime-build-policy-<configuration>.json` as a requested-settings receipt
+outside the bundle. Non-strict policies reject an explicit replacement processor,
+guided stereo or Studio, rather than compiling an ineffective combination.
+
 ## Build for MPC desktop
 
 ```sh

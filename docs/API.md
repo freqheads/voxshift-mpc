@@ -39,7 +39,7 @@ MPC and VST3 state containers are format-specific and are not interchangeable.
 
 Generic signals, hosting support, file I/O, metrics, browser transport, temporary
 storage, provenance and CPU statistics belong in the pinned DSP Lab package.
-The [shared API reference](https://github.com/freqheads/dsp-lab/blob/9f0ef1e3e25f8ff4f285fbb8b0792a1737a77644/docs/API.md)
+The [shared API reference](https://github.com/freqheads/dsp-lab/blob/fe68bea7b9c898eaf11de59b1262a1dde1ade7dc/docs/API.md)
 documents those mechanisms; VoxShift owns its control mappings, composition,
 fixtures and acceptance criteria.
 

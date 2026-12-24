@@ -1,0 +1,370 @@
+{
+  "schema": "voxshift-throughput100-small-approximation-policy-v1",
+  "worker": "001",
+  "status": "root_frozen_before_any_whole_engine_candidate_evaluation",
+  "objective": "Allow bounded numerical approximations in the existing rolling common-tracker renderer while preserving its controls, common-source stereo behavior, state, dry routes and zero output queue. Numerical similarity, functional quality, listening and observed real-time admission are separate verdicts.",
+  "scope": {
+    "plugin_commit": "3f1bb75c4aff503e3c2e737e67a128c7c979ad07",
+    "shared_checkout_commit": "eecbea60645eb01302e7d2fce59eaab21d8df800",
+    "production_runtime_pin": "9f0ef1e3e25f8ff4f285fbb8b0792a1737a77644",
+    "renderer": "rolling / vox::RealtimeEngine / one phase-safe stable-energy analysis reference, separate stereo waveform models",
+    "unchanged": [
+      "Studio default",
+      "rolling-independent contract",
+      "13 parameter IDs",
+      "seven programs",
+      "same-value Link",
+      "state schema",
+      "native/VST3 identities",
+      "UI/cache",
+      "production contraction and nonfinite contract unless a separately assessed explicit optional policy is declared"
+    ],
+    "historical_exactness_cohorts": "Remain unchanged. This policy is a separately named new campaign and cannot relabel historical exact comparisons.",
+    "this_worker_executed": "Text/source/metadata inspection only. No audio reads, renders, timing, builds, network, device access or maintained-source edits."
+  },
+  "freeze_and_comparison": {
+    "must_freeze_before_candidate_outputs": [
+      "this policy and implementation hash",
+      "complete baseline plugin/shared source and binaries",
+      "compiler/target/flags/contraction/denormal policies",
+      "input recipes, RNG order/seeds and hashes",
+      "case list and controls/readback",
+      "input-only activity windows and source pitch qualifications",
+      "baseline-valid pitch windows and all baseline failures",
+      "rates/blocks/reset/preroll/tails",
+      "metric versions and calibration outcomes"
+    ],
+    "reference": "Fresh common-tracker baseline compiled from merged VoxShift main 3f1bb75c4aff503e3c2e737e67a128c7c979ad07 and DSP Lab runtime9f. Every candidate uses same compiler/flags/transport. Old archives are not substituted.",
+    "comparison_offset_samples": 0,
+    "arithmetic": "Convert both float32 outputs separately to float64 before subtraction and accumulate all error/energy in float64. Evaluate independently per channel and per case; never pool away a failed case/channel/window.",
+    "forbidden_fits": [
+      "delay",
+      "gain",
+      "phase",
+      "polarity",
+      "normalization",
+      "limiting",
+      "resampling",
+      "discarding startup/tails",
+      "candidate-selected windows or exclusions"
+    ],
+    "report": "Retain every attempt, raw scalar maximum/RMS/quantiles, first worst sample/window, all failure/inconclusive counts, exact source/build/input hashes and complete settings/readback. Private audio/hashes/dense traces remain Mac-local. No threshold, fixture, observer or exclusion changes to pass a candidate.",
+    "calibration": "Before candidate output access, run metric identity/zero controls and predetermined violations: 0.2 dB gain, one-sample delay, 0.02 FS isolated sample error, stereo phase/level error beyond the existing limits, plus existing rich +/-50 cent and +/-1200 cent controls. Retain controls that fail to discriminate. Invalid calibration blocks that claim; it is not permission to drop fixtures or relax thresholds after viewing candidates."
+  },
+  "unfitted_arithmetic_gate": {
+    "meaning": "Conservative prospective engineering bounds for small numerical change, not an audibility threshold or a sonic-equivalence claim. All applicable inequalities must pass.",
+    "definitions": "For each case and channel let r be exact-base output, c candidate output, e=c-r, R=rms(r), E=rms(e), A=max(abs(e)). RMS includes complete transport, startup, preroll and tail. Activity masks never depend on c.",
+    "whole_case_if_reference_rms_at_least": 1e-05,
+    "whole_case_max_nrms_E_over_R": 0.0031622776601683794,
+    "whole_case_min_snr_db": 50.0,
+    "whole_case_max_residual_rms_fs": 0.00031622776601683794,
+    "whole_case_max_absolute_sample_error_fs": 0.005,
+    "whole_case_max_absolute_level_delta_db": 0.05,
+    "quiet_case_if_reference_rms_below": 1e-05,
+    "quiet_case_max_residual_rms_fs": 1e-06,
+    "quiet_case_max_absolute_sample_error_fs": 1e-05,
+    "local_windows": {
+      "duration_ms": 10,
+      "hop_ms": 10,
+      "rounding": "round(Fs*0.010), start at frame zero; include final partial window with its actual support",
+      "active": "Input-channel RMS >= 10^(-50/20), OR reference-output-channel RMS >= 10^(-60/20). Freeze from input/reference only.",
+      "max_nrms": 0.01,
+      "nrms_denominator": "max(rms(reference window), 0.0001)",
+      "max_absolute_envelope_delta_db_when_reference_rms_at_least_0_001": 0.1,
+      "quiet_or_inactive": "Do not drop them: enforce whole-case peak and quiet-state/tail rules and record residual RMS/peak for every window."
+    },
+    "levels": "Record raw candidate/reference per-channel RMS, DC, peaks, samples beyond 1 FS and near-full-scale counts. Existing wet peaks above 1 FS are not automatically failures: dev14 vocals already peak up to 2.81123 FS. Require peak increase <=0.005 FS and absolute mean-DC difference <=1e-5 FS. Never add a limiter or normalize to satisfy this gate.",
+    "existing_apis": [
+      "dsp_lab.metrics.rms(audio, dtype=numpy.float64)",
+      "dsp_lab.metrics.db(value, floor=...)",
+      "dsp_lab.waveform.compare(reference_float64, candidate_float64, rate, offset=0)",
+      "dsp_lab.waveform.stats(audio)"
+    ],
+    "api_limits": "waveform.compare requires >=1024 frames; report its unfitted scalar witnesses on eligible arrays. It does not return per-channel/local NRMS or peak error and cannot itself implement this complete gate. Small exact-route witnesses require direct exact numeric comparison."
+  },
+  "active_window_spectral_gate": {
+    "reason": "Whole-file waveform/spectral averages can hide short brightness, aliasing or envelope damage. Evaluate fixed time supports and each channel separately.",
+    "existing_api": "dsp_lab.metrics.band_energy_db(audio_float64, sample_rate, edges, nperseg=N, noverlap=N-hop, power_floor=1e-14)",
+    "window_ms": 64,
+    "hop_ms": 16,
+    "nperseg": "N=2*round(Fs*0.032), hop=round(Fs*0.016)",
+    "boundary_policy": "Current API uses scipy.signal.stft defaults: Hann, zero boundary extension and padding. Admit only centers whose entire N-sample support is inside the recorded transport. Determine supports from the documented STFT center sequence; record them. Do not score padded windows as complete windows.",
+    "band_edges_hz": "[0,80,160,315,630,1250,2500,5000,10000,20000], remove edges at/above Nyquist then append nextafter(Fs/2,+infinity), so DC through Nyquist is retained at every rate.",
+    "active_window": "Input OR reference RMS activity as above over the exact support, per channel.",
+    "active_band": "Reference band energy dB >= max(-80 dB in the API's squared-sample convention, maximum reference band energy for that window/channel -60 dB). Freeze without candidate data.",
+    "active_band_delta_db": {
+      "rms_over_all_active_cells_max": 0.1,
+      "p99_absolute_max": 0.3,
+      "absolute_max_every_cell": 0.5,
+      "percentile_method": "linear; retain every raw cell"
+    },
+    "inactive_band": "For every inactive band in an active window require candidate energy <= max(reference energy*10^(0.5/10),1e-8). This absolute -80 dB energy floor bounds newly introduced content rather than hiding it behind a reference-only mask.",
+    "steady_harmonic_checks": "Use dsp_lab.metrics.harmonic_levels on frozen steady known-harmonic regions, identical channels/support/harmonic count. For each input/ideal-predeclared identifiable harmonic above -60 dB relative to the strongest reference harmonic require |candidate-reference| <=0.25 dB; inactive-harmonic added energy uses the same explicit floor. Preserve full-band diagnostic energy and the established octave-up source-grid power requirement <=-30 dBr where independently identifiable.",
+    "global_witness": "waveform.compare(...).spectral_magnitude_rmse_db is retained descriptively. Its spectra are averaged over time and its active mask is fixed internally at peak*1e-4; it is not a substitute for these local gates.",
+    "fine_bin_limit": "There is no existing public time-resolved active-bin comparison API. Do not claim a fine-bin gate from band sums. A parameterized shared extension is recommended before claiming narrowband-spur qualification."
+  },
+  "pitch_mode_and_formant_gate": {
+    "existing_apis": [
+      "dsp_lab.pitch.yin_f0",
+      "dsp_lab.metrics.harmonic_levels",
+      "dsp_lab.metrics.harmonic_components",
+      "dsp_lab.metrics.harmonic_trajectory_projection"
+    ],
+    "synthetic_absolute": "Retain actual ARM/native functional adapter's source-only/ideal calibration and independent broad YIN. On every calibrated known-F0 steady fixture require output voiced and absolute error <=25 cents, zero gross errors >=600 cents, and zero octave-family errors. Candidate-vs-baseline independent selected pitch change must also be <=5 cents on each frozen baseline-valid observation. No expected pitch is supplied to YIN or renderer.",
+    "octave_family_definition": "Flag any selected-output deviation within 100 cents of any nonzero integer multiple of 1200 cents, against known synthetic truth; record all other >=600-cent errors as gross failures. No alternate YIN minimum may replace its selected first minimum to pass.",
+    "modes": "Transpose expected f0*2^(Pitch/12); Quantize expected nearest-note mapping then Pitch as in existing adapter; Robot expected its existing fixed-note mapping. All three modes retain their original mapping and smoothing. Add transitions between all modes to arithmetic/transient coverage.",
+    "formant": "Retain comparison.rolling100_arm_functional.analyze with comparison.realtime_validation.resonances and source/ideal-only identifiable indices. Expected centers are [800,1600,3200]*2^(Formant/12); require <=1 semitone absolute error at each identifiable index and <=0.1 semitone candidate-vs-reference drift. Fewer than two identifiable centers remains inconclusive, not a passed formant case. Do not gain-fit or use a candidate F0 to select which centers are scored.",
+    "natural_diagnostic_frozen_policy": {
+      "policy": "tests/fixtures/rolling100-vocal-features-policy.json; do not edit or reinterpret historical results",
+      "windows_ms": 120,
+      "hop_ms": 60,
+      "channels": [
+        0,
+        1
+      ],
+      "source_yin": {
+        "fmin": 65,
+        "fmax": 1000,
+        "threshold": 0.15,
+        "rms_floor": 1e-06
+      },
+      "output_yin": {
+        "fmin": 32,
+        "fmax": 2200,
+        "threshold": 0.15,
+        "rms_floor": 1e-06
+      },
+      "confidence": 0.98,
+      "source_qualification": "Full window and both equal halves voiced/confident, pairwise spread <=25 cents; no competitive noninteger alternative within 0.02 confidence and >25 cents from an integer period multiple. Freeze source qualifications before any candidate output.",
+      "new_reference_regression_gate": "On every fixed source-qualified window where exact-base output is confident, unambiguous and within its relative 25-cent criterion: candidate must retain that status at the same support, remain within 25 cents of observed-source*P, and differ from base selected frequency by <=5 cents. A new unvoiced/low-confidence/ambiguous result is a failed preservation gate, even though the original natural diagnostic labels it inconclusive. This new requirement never rewrites the old diagnostic outcome.",
+      "all_other_windows": "Retain every source/output inconclusive and confidence/alternative curve. Newly confident outside-25-cent or octave-family observations are flags requiring investigation. Source-inconclusive windows cannot establish natural F0 failures or passes.",
+      "known_limit": "Old splice01: only 26/598 source windows qualified; only 50/234 source-qualified comparisons were comparable, 184 inconclusive. Rich 1000 Hz source controls selected about 500 Hz and failed qualification. Therefore zero newly measured octave flags or baseline-relative pitch preservation cannot establish natural no-octave quality or whole-corpus acceptance. No minimum successful-coverage threshold is invented from this candidate; unresolved coverage/calibration remains an explicit qualification gap."
+    },
+    "not_pitch_truth": "Internal sourceHz/confidence/diagnostics, expected-band harmonic projections and matched baseline waveforms are supporting evidence, not independent proof of correct output pitch."
+  },
+  "coherent_stereo_gate": {
+    "preserve_existing_policy": "common-source-stereo-v1 in plugins/VoxShift/scripts/verify_audio.py",
+    "existing_cases": [
+      "equal channels",
+      "0.7-radian phase offset with R/L=0.7",
+      "opposite phase",
+      "left-only",
+      "right-only"
+    ],
+    "existing_fixture": "44.1 kHz 220 Hz input, Pitch +12 and Link On, active output 440 Hz; fixed 1-2 second projection region; no fit",
+    "active_frequency_absolute_error_hz_strictly_below": 1,
+    "phase_error_degrees_strictly_below": 1,
+    "level_ratio_relative_error_strictly_below": 0.02,
+    "one_sided_inactive_output_peak_fs_strictly_below": 0.0001,
+    "additional_reference_regression_limits": {
+      "ratio_phase_change_degrees_max": 0.25,
+      "relative_level_ratio_change_max": 0.005
+    },
+    "extension": "Repeat the same five relations at 48 kHz and the nine P/F grid settings on same-F0 rich harmonic material; reuse harmonic_components at independently observed/known output fundamentals and score each supported harmonic above -60 dBr. Apply waveform error separately to L and R; never mono-sum for acceptance. Keep full-band stereo null/mid/side diagnostics descriptive until a shared explicit API is implemented.",
+    "independent_notes": "Retain the original 220/330 ->440/660 Hz criterion and its failed observation with required=false for common-source rolling. Never count it as a pass or claim independent-note tracking. rolling-independent remains outside this campaign."
+  },
+  "exact_contract_and_robustness_gate": {
+    "exact_routes": "Numeric Float equality, either signed zero permitted: sanitized dry*accepted Float gain at settled neutral(P=F=0,mode0,Drive0) and Mix0; settled Bypass=true returns sanitized dry independent of Gain/Drive/Mode/Mix/Link. Use accepted Output mapping, not nominal 0 dB=exact unity; historical native nominal-neutral discrepancy can be 1.1920929e-7 FS.",
+    "sanitation": "Preserve existing finite input clamp +/-8, nonfinite sanitation, tiny/subnormal handling and failure recovery contract. Include loud/filter/model state followed by two-frame quiet/subnormal witnesses from tests/rolling100_036_exact_bypass.py. Approximation tolerance does not apply to bypass/dry semantics.",
+    "state_and_controls": "Existing native/VST3 tests must preserve exact accepted Float Link and same-value no-op behavior, all 13 IDs and seven programs, serialization/legacy restoration/round trips, setter/program/readback identity and fresh meter notifications. Exact schema/control values and same-candidate reset/reprepare reproducibility are required; internal approximate wet states are not required to equal baseline bit-for-bit.",
+    "relations": "Retain existing ULP-derived Mix/Gain relation checks within each candidate using fresh identical instances and accepted Float controls; do not replace their bounds with the much looser campaign approximation floor.",
+    "rates_hz": [
+      8000,
+      44100,
+      48000,
+      96000,
+      192000
+    ],
+    "callback_frames": [
+      1,
+      37,
+      128,
+      511
+    ],
+    "coverage": [
+      "in-place and separate buffers",
+      "fresh and reused instances",
+      "reset/reprepare at every rate",
+      "instance isolation",
+      "all-zero cold input",
+      "silence after voiced material",
+      "full tails",
+      "control automation",
+      "mode/preset/Link/bypass transitions",
+      "finite extremes and injected failures"
+    ],
+    "lifecycle": "Retain common renderer actual SDK native hardening probes, zero scalar/array/aligned C++ new/delete in processing/reset with ordinary/aligned positive controls. This is not proof of direct C allocator, lock or OS behavior. Same-candidate output must be callback-partition invariant under existing exact or declared original bound; cross-baseline wet comparison uses this new numeric policy.",
+    "diagnostics": "On ordinary qualification require finite outputs/telemetry and zero model/filter/history/future/stale read failure counters. Preserve separately named benign provisional/ambiguity/fallback counters and injected-failure outcomes; never conflate them with sound quality. Canonical native ABI currently lacks the research observer, so use a source-bound actual-engine diagnostic adapter as well as canonical native output; do not report unavailable counters as zero.",
+    "silence": "Cold silence after reset remains exact zero. After one second zero input require last20ms output peak <=1e-6 FS; retain existing Drive1 DC body/tail <=1e-6 FS and full bounded stress result. No new tail growth relative to baseline beyond the numeric envelope.",
+    "latency": "Exact zero new output-queue samples and unchanged truthful reported latency, engine queue/readback, and native/VST3 transport. Delay0 does not imply instantaneous acquisition or physical monitoring."
+  },
+  "transient_and_feature_response_gate": {
+    "adjacent_residual": "Let e=c-r per channel. Require max(abs(diff(e))) <=0.005 FS and active10ms rms(diff(e)) <=0.0005 FS. Do not differentiate float32 arrays before conversion to float64.",
+    "raw_jump_witnesses": "Retain all raw adjacent changes >0.5 FS and max change. Fail any candidate >0.5 FS jump where reference at the identical edge is <=0.49 FS. Existing vocals already have many >0.5 FS changes, so zero total raw witnesses is not a meaningful prospective threshold and none may be suppressed by limiting.",
+    "dropouts": "Preserve every existing active10ms input window (RMS >=-50dBFS) whose zero-offset output RMS is <0.001*input RMS. No new flagged windows relative to exact base; any baseline flag remains a quality limitation rather than being waived or silently removed.",
+    "events": [
+      "cold onset",
+      "silence-resume same/different note",
+      "octave and non-octave note changes",
+      "up/down glides and vibrato",
+      "AM",
+      "input-only harmonic phase/envelope/amplitude tags",
+      "broadband burst/impulse",
+      "all control/mode/bypass transitions"
+    ],
+    "reuse": "comparison.rolling100_feature_response with tests/fixtures/rolling100-source-origins-response-policy.json and dsp_lab.metrics.harmonic_trajectory_projection; maintain the original 15 cases, tagged controls and input-only event seed 51051. No expected frequency/event truth reaches the renderer.",
+    "existing_recognizer": "48/96/240/480/960-frame rectangular windows, hop12 at48k, full rank, Gram leakage<=0.25, condition<=10, target amplitude>=0.001 and >=2*source, sustain96frames. Correct, wrong-unshifted, zero and exactly480-frame-delayed controls must retain their outcomes.",
+    "new_regression_bound": "For every baseline-recognized and independently calibrated event, candidate earliest recognized endpoint and sustained-confirmation endpoint may be at most one existing12-frame hop (0.25 ms at48k) later. Both traces and all unrecognized cases remain visible. Do not backdate confirmation or claim that expected-band recognition proves full F0/formant response.",
+    "broader_latency": "Keep the existing <5ms transformed-feature objective separate. Baseline failures/ambiguous events cannot be converted into latency passes by this approximation policy. Cold low-F0 information limits and full changing-note acquisition/settling remain separately reported; no universal <5ms promise follows from queue0 or matched tags."
+  },
+  "fixture_coverage": {
+    "synthetic_first": "No new private reads are authorized by this proposal. Root must freeze and specifically assign natural rendering/analysis later.",
+    "known_F0_hz": [
+      65,
+      82.4069,
+      110,
+      174.6141,
+      220,
+      329.6276,
+      440,
+      659.2551,
+      880,
+      1000
+    ],
+    "families": [
+      "existing ARM064 rich harmonic source with analytic -18dB RMS input-only scale",
+      "pure sines for independently identifiable upper-range pitch",
+      "existing rich 12-harmonic nontrivial-phase observer controls",
+      "fixed-seed noise/asymmetric/DC/nonlinear/full-versus-half-scale stress fixtures",
+      "near-Nyquist/full-band probes",
+      "existing common-source stereo five relations",
+      "existing paired tagged source-origin response cases"
+    ],
+    "known_F0_limits": "All frequencies remain in the case manifest. Rich upper-frequency observer failures remain inconclusive and block that quality claim; pure-sine success is not permission to relabel rich-source failure. Do not thin the grid after candidate inspection.",
+    "controls": "All nine Pitch/Formant pairs in {-12,0,+12}^2, representative interior +7/-5, Drive0/0.65/1, Mix0/0.37/1, accepted Output gains from existing tests, all modes and Link states; supported endpoint/clamp checks use authoritative existing parameter ranges. Avoid multiplying every robustness dimension blindly: freeze a named full48k/128 quality grid, rate/block functional matrix and complete automation event list before capture.",
+    "natural_future_development": [
+      "splice-01",
+      "splice-02",
+      "splice-03",
+      "splice-04",
+      "splice-05",
+      "splice-06",
+      "existing-vocal-0",
+      "existing-vocal-1"
+    ],
+    "natural_future_controls": "At minimum repeat frozen092's24 actual-native cases (-12,+12),(+12,-12),(0,0) over all8 development clips; for finalist quality use the original all9 P/F grid with unchanged full clips/levels/native rates, block128,100ms preroll,1s zero tail, no crop/resample/mixing/normalization, fresh process per case, all8 controls explicit and read back.",
+    "reserved": "splice-07/08 must not be read/resolved by workers. Only root may later assign the frozen finalist validation after tuning ends. Their prior R4 exposure remains disclosed; they are prospectively reserved, not an unseen corpus.",
+    "natural_privacy": "All originals/output audio, private filenames/paths, raw levels/dense traces and recording hashes stay local. Use dsp_lab.workspace.audio_workspace for disposable future audio and retain scalar outcome/provenance according to existing policy."
+  },
+  "realtime_CPU_admission": {
+    "owner": "Root only, serial quiet-window actual ARM64 SDK-host whole-callback processReplacing. This worker performed no timings. No candidate qualifies from a kernel/Mac speedup or exact-baseline preservation alone.",
+    "reuse": [
+      "comparison.rolling100_cpu_deadline workload/prepare/plan/describe and source-bound observer/readback checks",
+      "dsp_lab::benchmark::measure_batch",
+      "dsp_lab.benchmark.paired_order",
+      "dsp_lab.benchmark.validate_sample",
+      "dsp_lab.benchmark.summarize_pairs"
+    ],
+    "primary": {
+      "sample_rate_hz": 48000,
+      "callback_frames": 128,
+      "hard_deadline_seconds": "128/48000 exactly",
+      "required_zero_observed_wall_overruns": true,
+      "required_every_callback_wall_strictly_less_than_deadline": true,
+      "headroom_goal_mean_ms_at_most": 2.0,
+      "headroom_goal_p99_ms_at_most": 2.4
+    },
+    "admission_wording": "Observed deadline pass requires max wall <128/48000 in every required candidate run/case and zero overruns. Mean<=2.0ms/p99<=2.4ms are separately reported preferred headroom targets; missing them is not a successful headroom claim. This finite observation is not a worst-case real-time guarantee or physical monitoring qualification.",
+    "protocol": "Six alternating AB/BA pairs, fresh process per sample, existing0.7s cycle warmup rounded to callbacks, at least2048 measured callbacks per run at48k/128. Preserve startup/cold-callback latency separately; do not hide it in warmup. Include timer/call/fence overhead without subtraction. Inputs, callback storage and outputs preallocated; setup/IO/hash/teardown outside clocks; processing/control smoothing inside clocks. Same candidate timed output/readback/observer must match its own untimed preflight, not baseline audio bitwise.",
+    "workloads": [
+      "65/110/220/800Hz harmonic sources",
+      "5Hz AM110",
+      "110->220 note transition",
+      "Drive100%110",
+      "control/mode/Mix/bypass transition",
+      "silence",
+      "phase-offset/opposite-phase/one-sided same-source stereo"
+    ],
+    "scope_limit": "Retain independent-stereo as an explicit stress workload if desired, but never label its known common-carrier musical failure a stereo acceptance pass.",
+    "statistics": "Retain every wall/process-CPU callback row, core/migration/load/thermal/clock metadata, p50/p95/p99/max (NumPy method=linear), per-run arithmetic mean, overruns and full raw pairs. No outlier filtering, hidden retry, correction, normalization or faster-run selection. Any protocol rerun retains the failed attempt and records the changed environmental condition.",
+    "secondary": "Retain full rate/block robustness functional checks. Other buffer/rate timing claims require their own actual block/Fs deadline; smaller variable callbacks do not imply MPC offers those hardware buffers."
+  },
+  "verdicts": {
+    "small_approximation_preservation_pass": "All reference-integrity, declared arithmetic, local spectrum, existing semantic/functional, stereo, exact-route/state and transient regression gates pass for their complete declared cohort. Every unqualified formant/pitch/latency row remains visible; preservation cannot establish correct baseline sound.",
+    "observed_CPU_deadline_pass": "The root's actual ARM64 candidate passes every required primary callback run/case, separately from headroom goals and sound gates.",
+    "measured_quality_status": "Report measured known-truth synthetic pitch/formant/stereo results, natural coverage/inconclusive limits and response limits separately. A candidate inherits no whole-renderer quality acceptance from matching an imperfect baseline.",
+    "listening": "Required separate, explicitly recorded human acceptance on frozen source-bound local material at declared fixed playback gains and without normalization/limiting. No automated metric pass may be called listening acceptance. Source-only and blind/reference comparisons can support review; do not infer a user verdict.",
+    "promotion": "No automatic default change, merge, installation or restart is authorized by this worker proposal. A candidate with unresolved natural/pitch/formant/transformed-response quality remains a prototype even after numerical/CPU gates."
+  },
+  "missing_shared_metrics_APIs": [
+    {
+      "capability": "Sliding per-channel unfitted residual, NRMS, peak/first-worst sample and active-window envelope comparisons with explicit masks/floors/supports",
+      "proposed_not_existing_api": "dsp_lab.metrics.windowed_residual_metrics(reference,candidate,*,supports,channels,normalization_floor)",
+      "reason": "rms/db suffice for primitive arithmetic; waveform.compare averages globally and does not expose this output. Generic implementation belongs in DSP Lab, thresholds/masks in VoxShift."
+    },
+    {
+      "capability": "Time-resolved magnitude/complex-bin comparison returning explicit STFT supports, active masks, inactive-bin additions and raw quantiles",
+      "proposed_not_existing_api": "dsp_lab.metrics.windowed_spectral_comparison(reference,candidate,sample_rate,*,window_frames,hop_frames,window,boundary,power_floor,active_mask)",
+      "reason": "band_energy_db supports local broad-band gates but hides time/frequency/support metadata and uses fixed SciPy boundary defaults; waveform.compare averages spectra over time."
+    },
+    {
+      "capability": "Parameterized stereo ratio/null/mid-side and residual-slope/transient/event comparisons",
+      "proposed_not_existing_api": "Shared explicit-support stereo/adjacent-difference helpers, API design TBD",
+      "reason": "harmonic_components supplies exact-frequency complex values; no maintained public generic stereo/coherence or residual-transient comparison wrapper exists. Keep phase/ratio/error thresholds in VoxShift."
+    },
+    {
+      "capability": "Independent calibrated dynamic/missing-fundamental pitch and formant coverage sufficient for natural acceptance",
+      "proposed_not_existing_api": "No existing generic F0 oracle is claimed; separate observer research required",
+      "reason": "yin_f0 is stationary YIN with preserved alternatives and documented octave ambiguity. Existing natural observer controls and coverage are inadequate for a universal no-octave or natural formant verdict; harmonic trajectory projection is not independent F0 selection."
+    }
+  ],
+  "adaptive_interpolation_gate": {
+    "status": "Additional prospective considerations requested by root; no interpolation experiment or implementation performed.",
+    "shared_existing_API": "dsp_lab::runtime::WindowedSincReader<T,Taps,Phases>, prepare(cutoff,SincPhaseInterpolation), readHistory and readPeriodic; interpolation/anti-alias/source-bandwidth policies remain explicit consumer inputs.",
+    "predeclare": "Freeze each optional kernel/support/phase-bank policy, qualified source bandwidth, source/read-rate ratio range, anti-alias cutoff, hysteresis, hold/update cadence and fallback before candidate outputs. Measure a static frequency/phase/coordinate grid against the full reader, then run complete consumer gates; no assumption that low F0 means low bandwidth.",
+    "spectral_freshness": "Bind bandwidth evidence to its exact source/table generation, sample-rate and read-rate trajectory, complete support, acquisition endpoint and validity deadline. Proposed maximum metadata age is one existing1ms capture interval; this timeout alone is not proof of current bandwidth. Source/table replacement, rate changes, nonfinite/ambiguous observations, cold/silence resume or missing evidence invalidate the cheap path before its next read.",
+    "history_vs_periodic": "A current periodic-table spectrum can describe that immutable table generation. A delayed model spectrum does not certify all newer history-ring support or innovation/transient samples. The history cheap path needs a conservative current-support bound/guard; otherwise use the existing full reader. No inference about unseen future samples or declaration of anti-alias safety from an old pitch/model FFT.",
+    "causal_fallback": "Fallback immediately to the established full reader when any declared input/support/bandwidth/rate/freshness guard fails; zero cheap reads after invalidation is the proposed contract. Return to the cheap path only after fresh qualifying evidence and the predeclared hold/hysteresis. No queue, coordinate shift, clamp, hidden output gain or state reset is introduced. If a current-support guard cannot establish safe eligibility causally, label the fast path heuristic and require its measured failures/limits rather than a universal bound.",
+    "switch_artifacts": "Switch or blend kernels at the same source coordinate, phase, source generation and output sample. Freeze the switch/blend rule; include its real cost and exact reset. Measure forced fast<->full switches at every fractional phase and sign, at threshold crossings, near-Nyquist bursts, cold/resume, one-sided/antiphase stereo, AM and source-generation changes. Apply all ordinary residual, local spectral, phase/ratio and residual-slope bounds across every switch support; no masking transition samples.",
+    "stale_spectrum_negative_controls": "Inject a full-band/broadband burst or new high harmonic immediately after the last qualifying low-band estimate; separately age/freeze the spectrum, change read ratio, replace the table and resume after silence. Verify invalidation/fallback timing with literal selection/generation/age counters and causal support logs. Keep high-band energy and aliases, not only the fundamental.",
+    "CPU": "Measure all-low-band, all-full-band, permanently stale/unknown spectrum and rapid-threshold-switch workloads in the actual whole callback. The final deadline gate must include expensive fallback/dual-read blend plus analysis/guard overhead. A cheap steady-tone average cannot qualify worst observed ordinary callback cost.",
+    "limits": "Finite-support sinc itself has passband/rejection error. A bandwidth-selected lower-order reader needs consumer evidence for each qualified range and time-varying switch schedule. Static interpolation frequency error, matched pitch and zero queue do not establish alias rejection, transient quality or listening."
+  },
+  "research_citations": [
+    {
+      "kind": "inspected local primary API documentation",
+      "path": "/private/tmp/dsp-lab-throughput-100/docs/api/resampling.md",
+      "supports": "WindowedSincReader finite-support Lanczos equation, phase interpolation, explicit cutoff, complete past support, failure-preserves-output, fixed bank ownership; local measured high-band limits are not consumer guarantees."
+    },
+    {
+      "kind": "inspected local primary API documentation",
+      "path": "/private/tmp/dsp-lab-throughput-100/src/dsp_lab/metrics.py",
+      "supports": "Exact current signatures and limitations of RMS, band-energy, harmonic and trajectory measurements."
+    },
+    {
+      "kind": "inspected local primary consumer implementation",
+      "path": "/private/tmp/voxshift-throughput-100/plugins/VoxShift/scripts/verify_audio.py",
+      "supports": "Actual common-source-stereo-v1 thresholds and independent-note non-required observation."
+    },
+    {
+      "kind": "inspected local primary study and policy",
+      "path": "/private/tmp/voxshift-throughput-100/docs/ROLLING100_VOCAL_FEATURES.md",
+      "supports": "Frozen natural YIN settings, known1000Hz calibration failure,26/598 source qualification and50/234 comparable outcomes."
+    },
+    {
+      "kind": "external research lead; not fetched or validated by worker",
+      "citation": "Laakso, Valimaki, Karjalainen and Laine (1996), Splitting the unit delay: tools for fractional delay filter design, IEEE Signal Processing Magazine13(1),30-60.",
+      "url": "https://doi.org/10.1109/79.482137",
+      "use": "Root may verify primary reference for fractional-delay design tradeoffs; no numerical acceptance bound in this proposal is attributed to it."
+    },
+    {
+      "kind": "external research lead; not fetched or validated by worker",
+      "citation": "Julius O. Smith III, Physical Audio Signal Processing, Delay-Line and Signal Interpolation.",
+      "url": "https://ccrma.stanford.edu/~jos/pasp/Delay_Line_Signal_Interpolation.html",
+      "use": "Root may verify interpolation frequency-response and modulation context; no claimed transparent bandwidth or candidate speedup is sourced from this uninspected page."
+    }
+  ],
+  "frozen_utc": "2026-12-24T01:24:17.699307+00:00",
+  "proposal_sha256": "f9913e9061e77ca7ea1a2efc4d99c0aa07330091701c19982d926011f3853b93",
+  "implementation_scope": "Policy frozen now; individual reports must state which gates actually ran. Missing metrics/ground truth or listening remain unqualified. Never infer all gates from waveform similarity."
+}

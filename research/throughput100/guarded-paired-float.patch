@@ -1,0 +1,127 @@
+--- a/plugins/VoxShift/src/CycleTransformPolicy.h
++++ b/plugins/VoxShift/src/CycleTransformPolicy.h
+@@ -12,6 +12,16 @@
+ #endif
+ #if VOXSHIFT_RESEARCH_PAIRED_REAL_FFT
+ #include <dsp_lab/runtime_paired_real_fft.hpp>
++#endif
++
++#ifndef VOXSHIFT_RESEARCH_PAIRED_FFT_FLOAT
++#define VOXSHIFT_RESEARCH_PAIRED_FFT_FLOAT 0
++#endif
++#if VOXSHIFT_RESEARCH_PAIRED_FFT_FLOAT < 0 || VOXSHIFT_RESEARCH_PAIRED_FFT_FLOAT > 2
++#error unsupported_paired_fft_precision_mode
++#endif
++#if VOXSHIFT_RESEARCH_PAIRED_FFT_FLOAT
++#include <limits>
+ #endif
+ 
+ namespace vox {
+@@ -65,6 +75,10 @@
+         if (!validMode(mode)) return false;
+         if (mode == CycleTransformMode::adaptiveSourceOversampled &&
+             !adaptive_.prepare(maximumSize)) return false;
++#if VOXSHIFT_RESEARCH_PAIRED_FFT_FLOAT
++        if(mode==CycleTransformMode::adaptiveSourceOversampled &&
++           !floatAdaptive_.prepare(maximumSize))return false;
++#endif
+         mode_ = mode;
+         prepared_ = true;
+         return true;
+@@ -116,6 +130,13 @@
+     bool forwardRealPair(MaxArray& left,MaxArray& right,std::size_t n) noexcept {
+         if(mode_!=CycleTransformMode::adaptiveSourceOversampled||
+            !validRun(left.data(),left.size(),right.data(),right.size(),n))return false;
++#if VOXSHIFT_RESEARCH_PAIRED_FFT_FLOAT == 1
++        const bool floatAccepted=floatRealPair(left,right,n,false);
++#ifdef VOXSHIFT_RESEARCH_FLOAT_PAIR_OBSERVER
++        VOXSHIFT_RESEARCH_FLOAT_PAIR_OBSERVER(false,floatAccepted);
++#endif
++        if(floatAccepted)return true;
++#endif
+         if(!dsp_lab::runtime::PairedRealFFT<maximumSize,double>::forward(
+             adaptive_,left.data(),right.data(),maximumSize,left.data(),right.data(),
+             adaptiveScratch_.data(),maximumSize,n,16777216.))return false;
+@@ -126,6 +147,13 @@
+     bool inverseRealPair(MaxArray& left,MaxArray& right,std::size_t n) noexcept {
+         if(mode_!=CycleTransformMode::adaptiveSourceOversampled||
+            !validRun(left.data(),left.size(),right.data(),right.size(),n))return false;
++#if VOXSHIFT_RESEARCH_PAIRED_FFT_FLOAT
++        const bool floatAccepted=floatRealPair(left,right,n,true);
++#ifdef VOXSHIFT_RESEARCH_FLOAT_PAIR_OBSERVER
++        VOXSHIFT_RESEARCH_FLOAT_PAIR_OBSERVER(true,floatAccepted);
++#endif
++        if(floatAccepted)return true;
++#endif
+         return dsp_lab::runtime::PairedRealFFT<maximumSize,double>::inverse(
+             adaptive_,left.data(),right.data(),maximumSize,left.data(),right.data(),
+             adaptiveScratch_.data(),maximumSize,n,16777216.,
+@@ -134,6 +162,57 @@
+ #endif
+ 
+ private:
++#if VOXSHIFT_RESEARCH_PAIRED_FFT_FLOAT
++    // Plugin-local precision admission. No caller/model write occurs until
++    // both float outputs have passed. Rejection resumes the literal DOUBLE
++    // paired route. Nonzero tiny/unequal channels therefore retain that route.
++    bool floatRealPair(MaxArray& left,MaxArray& right,std::size_t n,bool inverse)noexcept{
++        double peaks[2]={0.,0.},least[2]={std::numeric_limits<double>::max(),std::numeric_limits<double>::max()};
++        const double scale=inverse&&n!=commonSize?double(n)/double(commonSize):1.;
++        const double bound=double(std::numeric_limits<float>::max())/(32.*double(n)*std::max(1.,scale));
++        const MaxArray* channels[2]={&left,&right};
++        for(int c=0;c<2;++c)for(std::size_t i=0;i<n;++i){
++            const Complex v=(*channels[c])[i];
++            if(!std::isfinite(v.real())||!std::isfinite(v.imag())||
++               std::abs(v.real())>bound||std::abs(v.imag())>bound)return false;
++            if(!inverse&&v.imag()!=0.)return false;
++            if(inverse&&v!=std::conj((*channels[c])[(n-i)%n]))return false;
++            const double components[2]={v.real(),v.imag()};
++            for(double x:components){
++                const float converted=float(x);
++                if(x!=0.&&(!std::isnormal(converted)))return false;
++            }
++            const double magnitude=std::max(std::abs(v.real()),std::abs(v.imag()));
++            peaks[c]=std::max(peaks[c],magnitude);
++            if(magnitude>0.)least[c]=std::min(least[c],magnitude);
++        }
++        if(peaks[0]<0x1p-20||peaks[1]<0x1p-20||
++           std::min(peaks[0],peaks[1])<std::max(peaks[0],peaks[1])/4.)return false;
++        if(inverse&&(least[0]<peaks[0]*0x1p-16||least[1]<peaks[1]*0x1p-16))return false;
++        for(std::size_t i=0;i<n;++i){
++            floatLeft_[i]={float(left[i].real()),float(left[i].imag())};
++            floatRight_[i]={float(right[i].real()),float(right[i].imag())};
++        }
++        const bool ok=inverse?
++            dsp_lab::runtime::PairedRealFFT<maximumSize,float>::inverse(floatAdaptive_,
++                floatLeft_.data(),floatRight_.data(),maximumSize,floatLeft_.data(),floatRight_.data(),
++                floatWork_.data(),maximumSize,n,4.f,float(scale)):
++            dsp_lab::runtime::PairedRealFFT<maximumSize,float>::forward(floatAdaptive_,
++                floatLeft_.data(),floatRight_.data(),maximumSize,floatLeft_.data(),floatRight_.data(),
++                floatWork_.data(),maximumSize,n,4.f);
++        if(!ok)return false;
++        for(std::size_t i=0;i<n;++i)if(!std::isfinite(floatLeft_[i].real())||
++            !std::isfinite(floatLeft_[i].imag())||!std::isfinite(floatRight_[i].real())||
++            !std::isfinite(floatRight_[i].imag()))return false;
++        for(std::size_t i=0;i<n;++i){
++            left[i]={double(floatLeft_[i].real()),double(floatLeft_[i].imag())};
++            right[i]={double(floatRight_[i].real()),double(floatRight_[i].imag())};
++            if(!inverse&&n!=commonSize){const double commonScale=double(commonSize)/double(n);
++                left[i]*=commonScale;right[i]*=commonScale;}
++        }
++        return true;
++    }
++#endif
+     static bool validMode(CycleTransformMode mode) noexcept {
+         return mode == CycleTransformMode::fixed2048 || mode == CycleTransformMode::adaptiveSourceOversampled;
+     }
+@@ -180,6 +259,10 @@
+     dsp_lab::runtime::PreparedRadix2FFT<maximumSize, double> adaptive_;
+     std::array<Complex, commonSize> fixedScratch_{};
+     MaxArray adaptiveScratch_{};
++#if VOXSHIFT_RESEARCH_PAIRED_FFT_FLOAT
++    dsp_lab::runtime::PreparedRadix2FFT<maximumSize,float> floatAdaptive_;
++    std::array<std::complex<float>,maximumSize> floatLeft_{},floatRight_{},floatWork_{};
++#endif
+     CycleTransformMode mode_ = CycleTransformMode::fixed2048;
+     bool prepared_ = false;
+ };

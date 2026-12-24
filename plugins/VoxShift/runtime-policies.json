@@ -1,0 +1,14 @@
+{
+  "schema": "voxshift-runtime-build-policies-v1",
+  "default": "strict",
+  "policies": [
+    {"name": "strict", "profile": 0, "paired_real_fft": 0, "cached_read_session": 0, "renderer": "any", "description": "Original arithmetic; ordinary Studio default unchanged"},
+    {"name": "eager", "profile": 1, "paired_real_fft": 0, "cached_read_session": 0, "renderer": "rolling", "description": "Public eager tracker and certified float history"},
+    {"name": "deferred8", "profile": 2, "paired_real_fft": 0, "cached_read_session": 0, "renderer": "rolling", "description": "Public deferred8 tracker and certified float history"},
+    {"name": "cached-double", "profile": 3, "paired_real_fft": 0, "cached_read_session": 0, "renderer": "rolling", "description": "Double FIR basis cache"},
+    {"name": "cached-float", "profile": 4, "paired_real_fft": 0, "cached_read_session": 0, "renderer": "rolling", "description": "Float FIR basis cache; memory tradeoff, measured CPU regression"},
+    {"name": "paired-double", "profile": 3, "paired_real_fft": 1, "cached_read_session": 0, "renderer": "rolling", "description": "Double cache and paired double FFT"},
+    {"name": "paired-session", "profile": 3, "paired_real_fft": 1, "cached_read_session": 1, "renderer": "rolling", "description": "Paired double FFT and transactional cache read session"},
+    {"name": "paired-periodic", "profile": 3, "paired_real_fft": 1, "cached_read_session": 1, "certified_periodic": 1, "renderer": "rolling", "description": "Paired double FFT, cache read session and certified stereo periodic reads; measured CPU regression"}
+  ]
+}
