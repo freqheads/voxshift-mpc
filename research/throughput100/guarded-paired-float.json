@@ -1,0 +1,174 @@
+{
+  "schema": "voxshift-guarded-paired-f32-research-v1",
+  "decision": "REJECTED_CPU_REGRESSION",
+  "shipping_runtime_adopted": false,
+  "source": {
+    "path": "plugins/VoxShift/src/CycleTransformPolicy.h",
+    "base_sha256": "5452d5101db49e69e18d62133232a2b377e8747b62b95c02572aafbfb7cf245a",
+    "patched_sha256": "6b1be2367c7ac4b167dd996149da745e6d0db291efb81ac6d1c22ec5c1510983",
+    "unapplied_patch": "guarded-paired-float.patch",
+    "patch_sha256": "24b9658e11137a55b34ad766b99e04db67e8db3b6ac3aab1cc68d2aed4007417",
+    "public_cpp_manifest": "cpp-headers-72.json",
+    "public_cpp_manifest_sha256": "af5c0cd01f8bd78d46348aa8cecfc60a67fc19a73e9fbe6f83bb7b5ef4b7c71a"
+  },
+  "precision_mode": 1,
+  "mode2": "Built and frozen, but no signal captures or performance execution; unqualified.",
+  "policy": {
+    "profile": 3,
+    "paired_real_fft": true,
+    "read_session": true,
+    "binary_source_product": false,
+    "certified_periodic": false,
+    "history_phase_rolling_energy": "double",
+    "float_scope": "Prepared FFT plan and caller-owned staging/work buffers",
+    "nonzero_channel_peak_minimum": 9.5367431640625e-07,
+    "maximum_stereo_peak_ratio": 4,
+    "inverse_nonzero_bin_minimum_fraction": 1.52587890625e-05,
+    "transaction": "No caller output commit until both staged float results pass; otherwise original DOUBLE route",
+    "N_history_capture_cadence_common2048_scale": "unchanged",
+    "added_audio_queue_samples": 0,
+    "engine_extra_bytes": 294928
+  },
+  "quality": {
+    "scope": "Frozen synthetic differential quality; no fitted alignment/gain/normalization. Counts overlap.",
+    "original_production_and_off_pass": true,
+    "uncounted_exact_A76_production_and_off_pass": true,
+    "strict_cases": 10,
+    "scalar_cases": 190,
+    "HF_cases": 60,
+    "spectral_cases": 250,
+    "harmonic_cases": 170,
+    "calibration_controls": 20,
+    "tails_FTZ_cases": 28,
+    "tails_FTZ_pass": true,
+    "all250_dry_stems_exact": true,
+    "source_Hz_exact_snapshots": 2000,
+    "maximum_peak_error_FS": 2.21841037273407e-06,
+    "maximum_active10ms_NRMS": 8.466540682256657e-06,
+    "maximum_active_band_error_dB": 0.00021257491923165617,
+    "maximum_harmonic_error_dB": 0.0003741436024000677,
+    "primary_actual_F32_calls": 952,
+    "primary_per_FP_mode": {
+      "65": {
+        "forward_used": 210,
+        "forward_total": 210,
+        "inverse_used": 10,
+        "inverse_total": 210
+      },
+      "110": {
+        "forward_used": 210,
+        "forward_total": 210,
+        "inverse_used": 46,
+        "inverse_total": 210
+      }
+    },
+    "guard_kernel_modes": 4,
+    "guard_checks_per_mode": 1408,
+    "exact_DOUBLE_fallbacks_per_mode": 1184,
+    "actual_F32_kernel_calls_per_mode": 224,
+    "tracked_Cpp_processing_allocations": 0,
+    "quality_receipt_sha256": "77ad06933718c7c7bb44c80a27d6200aa9028f6bac709c5d23d8905a9fc93d67",
+    "tails_FTZ_receipt_sha256": "8427abc448fa4d6752b21148582d28cae42f73afdb6dcd9783196b6f4352b40a"
+  },
+  "compiled_context": {
+    "optimization": "O2",
+    "ARM_base_cpu": "cortex_a55",
+    "both_variants_additional_tokens": [
+      "-Xclang",
+      "-tune-cpu",
+      "-Xclang",
+      "cortex-a76"
+    ],
+    "FP_contraction_approximation_denormal_settings": "unchanged production; alternate contraction-off quality cohort also passed",
+    "native_uninstrumented_wholeconsumer": "pass",
+    "actual_SDK_source_class_comparisons": 32,
+    "actual_SDK_targets": [
+      "native arm64 macOS",
+      "AArch64 Linux MPC"
+    ],
+    "native_full_primary_OWN_plugin_runs": 12,
+    "native_source_only_fixtures": 2,
+    "historical_tuned_DOUBLE_reference_full_native_identity": "exact",
+    "actual_ARM_bounded_cross_before_timing": "pass",
+    "every_timed_full_OWN_identity": "exact"
+  },
+  "callback_study": {
+    "window": 15,
+    "sample_rate_Hz": 44100,
+    "frames": 128,
+    "deadline_ms": 2.9024943310657596,
+    "pairs": 6,
+    "order": "alternating AB/BA",
+    "callbacks_per_label_per_note": 12288,
+    "filtering": "none",
+    "CPU_formula": "Median of six values100*(1-candidate processCPU total/reference processCPU total).",
+    "source_run_summary_sha256": "8d80c1a8197848784730f8a6fdef7c6afce922146a1a8120c0b516cbe55f9a13",
+    "root_scalar_summary_sha256": "169b09d39c7ff4f1dbb0a7c33ce1f3dc3a230f258aa8c9c344b0e6684fdc3016",
+    "cohorts": {
+      "44100-128-harmonic65-f32-mode1-vs-double-a76": {
+        "process_cpu_paired_median_reduction_percent": -9.147880359892735,
+        "filtering": "none",
+        "labels": {
+          "reference": {
+            "callbacks": 12288,
+            "wall_mean_ms": 1.8342968959960935,
+            "wall_p99_ms": 2.777326,
+            "wall_max_ms": 3.286006,
+            "wall_at_or_above_deadline": 51,
+            "cpu_mean_ms": 1.797747285481769,
+            "cpu_p99_ms": 2.4488339999999553,
+            "cpu_max_ms": 2.966249999999948,
+            "cpu_at_or_above_deadline": 29
+          },
+          "candidate": {
+            "callbacks": 12288,
+            "wall_mean_ms": 1.962195923828125,
+            "wall_p99_ms": 2.732991,
+            "wall_max_ms": 3.349008,
+            "wall_at_or_above_deadline": 72,
+            "cpu_mean_ms": 1.9622394003906227,
+            "cpu_p99_ms": 2.7312049599998907,
+            "cpu_max_ms": 3.344541000000145,
+            "cpu_at_or_above_deadline": 72
+          }
+        }
+      },
+      "44100-128-harmonic110-f32-mode1-vs-double-a76": {
+        "process_cpu_paired_median_reduction_percent": -6.112948631024928,
+        "filtering": "none",
+        "labels": {
+          "reference": {
+            "callbacks": 12288,
+            "wall_mean_ms": 1.340541328125,
+            "wall_p99_ms": 1.8183378299999997,
+            "wall_max_ms": 2.061556,
+            "wall_at_or_above_deadline": 0,
+            "cpu_mean_ms": 1.319737182210287,
+            "cpu_p99_ms": 1.7404128300002073,
+            "cpu_max_ms": 1.9637919999999642,
+            "cpu_at_or_above_deadline": 0
+          },
+          "candidate": {
+            "callbacks": 12288,
+            "wall_mean_ms": 1.4112201700846358,
+            "wall_p99_ms": 1.9332569599999996,
+            "wall_max_ms": 2.235102,
+            "wall_at_or_above_deadline": 0,
+            "cpu_mean_ms": 1.4002534697265605,
+            "cpu_p99_ms": 1.861707999999851,
+            "cpu_max_ms": 2.122750000000062,
+            "cpu_at_or_above_deadline": 0
+          }
+        }
+      }
+    }
+  },
+  "limits": [
+    "Quality passed the declared finite cohorts; performance regressed on actual MPC callbacks, so the runtime patch and alias were not adopted.",
+    "Mode2 is unqualified and no further variant was attempted.",
+    "The original DOUBLE candidate still misses the65Hz callback deadline.",
+    "Material48k transformed-response regression and incomplete44.1k late recognition remain separate blockers.",
+    "No current-F32 private-vocal, full61-workload actualARM, listening, installed-host scheduler or physical-monitoring qualification.",
+    "No universal floating-point-status, real-time worst-case guarantee or production admission."
+  ]
+}

@@ -149,6 +149,19 @@ See [validation APIs](validation.md#experimental-streaming-renderer) and the
 
 ## Production gates
 
+The optional build-runtime mappings are in
+[`plugins/VoxShift/runtime-policies.json`](../../plugins/VoxShift/runtime-policies.json).
+`--runtime-profile` and CMake's `VOXSHIFT_RUNTIME_POLICY` use those same names.
+Profiles0–4 retain their existing meanings; `paired-double` is profile3 with
+`VOXSHIFT_RESEARCH_PAIRED_REAL_FFT=1`, and `paired-session` also sets
+`VOXSHIFT_RESEARCH_CACHED_READ_SESSION=1`. These are explicit common-rolling
+compositions. `paired-periodic` adds `VOXSHIFT_RESEARCH_CERTIFIED_PERIODIC=1`;
+its measured MPC CPU regression is retained in the validation report. These are
+build compositions, not audio controls or a new profile5. Unsupported renderer
+or replacement-source combinations fail before building. Ordinary Studio/strict
+build definitions stay unchanged. Requested-setting receipts are explicitly
+separate from actual compiler macro/dependency/class/backend verification.
+
 Zero fixed output buffering, pitch acquisition, past model support,
 transformed-feature response, callback deadline and physical monitoring latency
 are separate claims. The rolling native/VST3 functional and preservation

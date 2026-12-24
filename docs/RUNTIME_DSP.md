@@ -16,7 +16,7 @@ blocks come from the pinned [FreqHeads DSP Lab](DSP_LAB.md) headers.
 | Optional rolling pitch analysis | `RollingYin`, `FirF64`, `biquadTransposed`, `DelayLine<double>` | Guard and rolling profiles own their analysis coefficients, cadence, trust/novelty policy and evidence clocks. |
 
 The [engine API](api/engine.md) documents controls, lifecycle and buffer rules.
-The [DSP Lab runtime reference](https://github.com/freqheads/dsp-lab/blob/9f0ef1e3e25f8ff4f285fbb8b0792a1737a77644/docs/RUNTIME_DSP.md)
+The [DSP Lab runtime reference](https://github.com/freqheads/dsp-lab/blob/a9406cb434876ba8ab3d977e418b573e49b562d4/docs/RUNTIME_DSP.md)
 describes each shared block's arithmetic, ownership and preconditions.
 
 ## Build dependency
@@ -102,6 +102,54 @@ compatibility and exact preservation of earlier rolling vocal output do not
 qualify CPU headroom, cold transformed response or listening. See
 [validation status](VALIDATION.md#experimental-rolling-builds).
 
+## Optional common-rolling runtime profiles
+
+The explicit mappings in
+[`runtime-policies.json`](../plugins/VoxShift/runtime-policies.json) compose
+maintained shared blocks. They add no audio control, parameter ID or state field.
+See [`VoxShiftRuntimePolicy.h`](../plugins/VoxShift/src/VoxShiftRuntimePolicy.h)
+for the exact template arguments and [build selection](api/renderers.md).
+
+| Runtime profile | Shared mechanisms and precision |
+| --- | --- |
+| `strict` /0 | Original rolling tracker, double history and original interpolation arithmetic. |
+| `eager` /1 | `NeumaierRollingYin` with eager updates; certified float32 raw history and float-stored sinc tables with explicit mixed arithmetic. |
+| `deferred8` /2 | The same history/reader composition, carrying at most seven chronological lag updates before a flush at eight or the next original estimate. |
+| `cached-double` /3 | Deferred tracker plus degree-nine `CachedChebyshevHistory` using double FMA basis/evaluation policy. |
+| `cached-float` /4 | The same cache composition with float32 FMA basis storage/arithmetic; a measured memory tradeoff, with retained CPU regression. |
+
+Raw history remains the sole sample owner. Cached FIR bases are derived data,
+prepared and updated under the shared owner/epoch contract. A missing, invalid,
+stale or unsupported cache read uses the complete original reader; it does not
+change coordinates, capture interval, source-table size or model geometry.
+Rolling differences, energies, model and phase state retain their declared
+double precision. ARM backends are selected through the explicit shared policies;
+portable semantic fallbacks still need their own complete-consumer qualification.
+
+`paired-double` adds `PairedRealFFT<8192,double>` with caller-owned workspace and
+prepared plans. Two real channels share a complex transform; the source-adaptive
+N and original common2048 coefficient scale stay unchanged. The local magnitude
+ratio limit is2^24, exact zero channels have explicit handling, and rejected
+inputs use the full original transform route. `paired-session` also borrows one
+cache read session per capture and validates its complete owner/mutation epoch
+before any FFT or model publication; failure falls back for the whole prefill.
+These choices are bounded numerical optimizations, not universal bit-exact
+kernel identities.
+
+The optional prepared binary-coordinate and certified-periodic mechanisms keep
+explicit arithmetic/range/ownership guards and complete fallbacks. Their measured
+CPU regressions are retained; binary coordinates and periodic certification are
+disabled in the preferred measured composition. The named `paired-periodic`
+build exists for reproducibility and adds no numeric profile5.
+
+Prepare tables, caches and history capacity outside processing. Serialize
+prepare/reset/processing and retain each large owner outside the callback stack;
+borrowed sessions cannot outlive or race their owners. Processing adds no new
+audio queue or allocation. Fixed queue, capture refresh, pitch acquisition,
+transformed response and callback compute remain distinct. The
+[qualification report](THROUGHPUT100_STATUS.md) records source-bound numerical,
+format, callback and response outcomes; no profile promotes itself to default.
+
 ## Validate a change
 
 Run the [build and developer checks](BUILD.md), then the existing frozen source
@@ -112,6 +160,12 @@ python tests/runtime_reuse.py --component fft --output measurements/runtime-fft.
 python tests/runtime_reuse.py --output measurements/runtime-audio.json
 python tests/runtime_reuse.py --fp-contract off --output measurements/runtime-audio-off.json
 ```
+
+The [public current-source runtime matrix](THROUGHPUT_RUNTIME_CHECK.md) also
+runs from a clean checkout and the installed full pin, without campaign files or
+private recordings. It checks default selection and explicit rolling runtime
+compositions, including reset/automation/tails/stereo, with actual binary and
+compiler dependency provenance. It complements the frozen extraction oracle.
 
 Keep the frozen reference commit available in a shallow checkout; the adapter's
 `--help` lists its compiler and reference options. Exact comparisons retain the

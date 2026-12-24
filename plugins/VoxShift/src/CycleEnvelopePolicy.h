@@ -1,5 +1,6 @@
 // VoxShift cycle-envelope research policy. SPDX-License-Identifier: MIT
 #pragma once
+#include "VoxShiftRuntimePolicy.h"
 #include <dsp_lab/runtime_smoothing.hpp>
 #include <dsp_lab/runtime_spline.hpp>
 #include <algorithm>
@@ -40,7 +41,14 @@ public:
         return true;
     }
     void reset() noexcept {
+#if VOXSHIFT_RUNTIME_PROFILE != 0
+        // Extended engine metadata gates every read; analyse overwrites live entries.
+        if constexpr (Capacity != 4095) {
+            logMagnitude_.fill(0.); scratchLog_.fill(0.); significant_.fill(0);
+        }
+#else
         logMagnitude_.fill(0.); scratchLog_.fill(0.); significant_.fill(0);
+#endif
         count_ = maximum_ = 0;
         sourceHz_ = radiusHz_ = floor_ = logFloor_ = 0.;
         valid_ = false;
@@ -83,7 +91,12 @@ public:
         // All possible failures were checked above. Commit with bounded arrays.
         count_ = 0;
         if (r4) {
+#if VOXSHIFT_RUNTIME_PROFILE != 0
+            // Only fresh significant indices are queried in the extended engine.
+            if constexpr (Capacity != 4095) logMagnitude_.fill(0.);
+#else
             logMagnitude_.fill(0.);
+#endif
             for (int h = 1; h <= maximum; ++h) if (std::abs(spectrum[std::size_t(h)]) >= floor) {
                 logMagnitude_[std::size_t(h)] = scratchLog_[std::size_t(h)];
                 significant_[std::size_t(count_++)] = h;

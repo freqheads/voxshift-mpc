@@ -1,5 +1,6 @@
 // VoxShift adaptive analysis policy experiment. SPDX-License-Identifier: MIT
 #pragma once
+#include "VoxShiftRuntimePolicy.h"
 #include <dsp_lab/runtime_period_hints.hpp>
 #include <dsp_lab/runtime_pitch.hpp>
 #include <algorithm>
@@ -304,7 +305,11 @@ private:
 
     AdaptiveVoiceSettings settings_{};
     dsp_lab::runtime::CrossingPeriodHints crossings_;
+#if VOXSHIFT_RUNTIME_PROFILE != 0
+    runtime_policy::PitchTracker fullRange_;
+#else
     dsp_lab::runtime::RollingYin fullRange_;
+#endif
     AdaptiveVoiceResult result_{};
     std::size_t window_ = 0, stable_ = 0;
     std::uint64_t crossingEvidenceSample_ = 0;

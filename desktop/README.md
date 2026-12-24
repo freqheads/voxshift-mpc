@@ -84,6 +84,24 @@ not support a production-default promotion. See
 [renderer contracts](../docs/api/renderers.md) and
 [current validation](../docs/VALIDATION.md#experimental-rolling-builds).
 
+`VOXSHIFT_RUNTIME_POLICY` selects an explicit common-rolling development
+composition: `strict` (default), `eager`, `deferred8`, `cached-double`,
+`cached-float`, `paired-double`, `paired-session` or `paired-periodic`. Non-strict policies require
+`VOXSHIFT_STUDIO_RENDERER=OFF` and guided stereo OFF. `paired-double` maps to
+numeric profile3 plus the paired-double flag; `paired-session` adds its cache
+session flag. Neither creates a new numeric profile or changes controls/state.
+`paired-periodic` also enables certified stereo table reads. It preserves the
+tested output but regresses measured MPC CPU and remains an experimental choice.
+The float-cache policy saves cache storage but regressed CPU in its measured
+cohort. Current 65Hz callbacks still fail admission for the paired/session builds.
+
+The pinned DSP Lab package must provide the selected public APIs; an old pin
+without ReadSession fails configuration. CMake passes the same definitions to
+the plugin and adapter tests and writes a requested-only
+`runtime-build-policy-<configuration>.json` outside the VST3 bundle. It does not
+claim to inspect the compiled backend. See the [full build mapping](../docs/BUILD.md#explicit-rolling-runtime-profiles)
+for native/MPC flags, metadata scope and remaining qualification gates.
+
 `VOXSHIFT_PROCESSOR_SOURCE` is an optional CMake `FILEPATH`. Leave it empty for
 the canonical selected processor (Studio with default options). An explicit path must name an existing
 compatible VoxShift wrapper source; invalid paths fail configuration. Both the

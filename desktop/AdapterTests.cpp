@@ -2,13 +2,16 @@
 // Functional adapter tests; no commercial plugin, audio fixture or timing fit.
 #include <juce_audio_utils/juce_audio_utils.h>
 #include "mpc_plugin.h"
+#include <algorithm>
 #include <array>
+#include <chrono>
 #include <cmath>
 #include <cstring>
 #include <iostream>
 #include <limits>
 #include <memory>
 #include <stdexcept>
+#include <string>
 #if JUCE_MAC
 #include <CoreFoundation/CoreFoundation.h>
 #endif
@@ -48,6 +51,45 @@ private:
 static void dispatchTimers() {
     juce::Thread::sleep(40);
     juce::Timer::callPendingTimersSynchronously();
+}
+
+template <typename Dispatch>
+static void waitForProgramNotifications(ProgramChangeRecorder& changes,
+                                        const std::vector<int>& expected,
+                                        Dispatch&& dispatch,
+                                        const char* context) {
+    const auto deadline = std::chrono::steady_clock::now() + std::chrono::seconds(1);
+    auto describe = [](const std::vector<int>& values) {
+        std::string result = "[";
+        for (size_t i = 0; i < values.size(); ++i) {
+            if (i != 0) result += ",";
+            result += std::to_string(values[i]);
+        }
+        return result + "]";
+    };
+    auto fail = [&](const char* reason) {
+        throw std::runtime_error(std::string(context) + ": " + reason
+            + "; expected=" + describe(expected) + "; observed=" + describe(changes.programs)
+            + "; messageThreadOnly=" + (changes.messageThreadOnly ? "true" : "false"));
+    };
+    auto complete = [&] {
+        if (!changes.messageThreadOnly) fail("notification arrived outside the message thread");
+        if (changes.programs.size() > expected.size()
+            || !std::equal(changes.programs.begin(), changes.programs.end(), expected.begin()))
+            fail("unexpected program notification sequence");
+        return changes.programs == expected;
+    };
+    // JUCE's pending-timer call does not advance countdowns; its background
+    // TimerThread must run too. Observe delivery instead of assuming that a
+    // fixed number of native-loop passes made the 30 Hz timer ready.
+    while (!complete()) {
+        if (std::chrono::steady_clock::now() >= deadline) fail("one-second notification deadline expired");
+        juce::Thread::yield();
+        dispatch();
+        const bool delivered = complete(); // Reject wrong-thread/extra events before considering timeout.
+        if (std::chrono::steady_clock::now() >= deadline) fail("one-second notification deadline expired");
+        if (delivered) return;
+    }
 }
 
 static std::vector<uint8_t> legacyChunk(const VoxShift& schema,float pitch,float formant,int extraVersion,float offset=0){
@@ -191,7 +233,7 @@ int main(int argc, char** argv) {
             juce::MemoryBlock edited;
             processor->getStateInformation(edited);
             require(changes.programs.empty(), "Program notification escaped the message-thread timer");
-            dispatchTimers();
+            waitForProgramNotifications(changes, {2}, dispatchTimers, "Program selection");
             require(changes.programs == std::vector<int>{2} && changes.messageThreadOnly,
                     "Program selection did not notify the host on the message thread");
             juce::MemoryBlock after;
@@ -202,7 +244,7 @@ int main(int argc, char** argv) {
             require(changes.programs.size() == 1, "Scalar edit incorrectly notified a program change");
             processor->setStateInformation(state.getData(), static_cast<int>(state.getSize()));
             require(changes.programs.size() == 1, "State restore notified the host synchronously");
-            dispatchTimers();
+            waitForProgramNotifications(changes, {2, 4}, dispatchTimers, "State restore");
             require(changes.programs == std::vector<int>({2, 4}) && changes.messageThreadOnly,
                     "State restore did not notify the selected program");
             processor->getStateInformation(after);
@@ -523,9 +565,11 @@ int main(int argc, char** argv) {
         ProgramChangeRecorder editorPrograms(*processor);
         const int program = processor->getCurrentProgram();
         button(">").triggerClick(); pump();
+        waitForProgramNotifications(editorPrograms, {(program + 1) % 7}, pump, "Next preset arrow");
         require(processor->getCurrentProgram() == (program + 1) % 7, "Next preset arrow failed");
         require(editorPrograms.programs == std::vector<int>{(program + 1) % 7}, "Next preset arrow did not notify host Program");
         button("<").triggerClick(); pump();
+        waitForProgramNotifications(editorPrograms, {(program + 1) % 7, program}, pump, "Previous preset arrow");
         require(processor->getCurrentProgram() == program, "Previous preset arrow failed");
         require(editorPrograms.programs == std::vector<int>({(program + 1) % 7, program}), "Previous preset arrow did not notify host Program");
         juce::ComboBox* menu = nullptr;
@@ -533,10 +577,12 @@ int main(int argc, char** argv) {
             if (auto* choice = dynamic_cast<juce::ComboBox*>(editor->getChildComponent(child))) menu = choice;
         require(menu != nullptr, "Missing preset menu");
         menu->setSelectedId(5, juce::sendNotificationSync);
+        require(processor->getCurrentProgram() == 4, "Synchronous preset menu selection did not set Program 4");
         processor->getParameters()[6]->setValueNotifyingHost(.312345f);
         juce::MemoryBlock editedPreset, notifiedPreset;
         processor->getStateInformation(editedPreset);
         pump();
+        waitForProgramNotifications(editorPrograms, {(program + 1) % 7, program, 4}, pump, "Preset menu");
         require(editorPrograms.programs == std::vector<int>({(program + 1) % 7, program, 4}) && editorPrograms.messageThreadOnly,
                 "Preset menu did not notify host Program on the message thread");
         processor->getStateInformation(notifiedPreset);

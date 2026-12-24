@@ -9,6 +9,7 @@ endif()
 
 set(VOXSHIFT_PROCESSOR_SOURCE "" CACHE FILEPATH
     "Optional experimental VoxShift processor .cpp; empty selects the canonical processor")
+include(cmake/VoxShiftRuntimePolicy.cmake)
 if(NOT "${VOXSHIFT_PROCESSOR_SOURCE}" STREQUAL "")
     get_filename_component(_voxshift_processor_source "${VOXSHIFT_PROCESSOR_SOURCE}" ABSOLUTE
         BASE_DIR "${CMAKE_CURRENT_SOURCE_DIR}")
@@ -48,6 +49,7 @@ if(NOT DSPLab_FOUND)
     find_package(DSPLab CONFIG REQUIRED PATHS "${_dsp_lab_cmake}" NO_DEFAULT_PATH)
 endif()
 
+voxshift_check_runtime_headers()
 add_subdirectory("${JUCE_DIR}" "${CMAKE_BINARY_DIR}/JUCE" EXCLUDE_FROM_ALL)
 juce_add_plugin(VoxShift
     COMPANY_NAME "FreqHeads"
@@ -81,7 +83,8 @@ target_compile_definitions(VoxShift PUBLIC
     JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0 JUCE_VST3_CAN_REPLACE_VST2=0)
 target_compile_definitions(VoxShift PRIVATE VOXSHIFT_DEFAULT_PROCESSOR=${_voxshift_default_processor}
     VOXSHIFT_STUDIO_RENDERER=$<BOOL:${VOXSHIFT_STUDIO_RENDERER}>
-    VOXSHIFT_GUIDED_STEREO_RENDERER=$<BOOL:${VOXSHIFT_GUIDED_STEREO_RENDERER}>)
+    VOXSHIFT_GUIDED_STEREO_RENDERER=$<BOOL:${VOXSHIFT_GUIDED_STEREO_RENDERER}>
+    ${_voxshift_runtime_definitions})
 if(NOT "${VOXSHIFT_PROCESSOR_SOURCE}" STREQUAL "")
     target_compile_definitions(VoxShift PRIVATE VOXSHIFT_PROCESSOR_SOURCE="${_voxshift_processor_source}")
 endif()
@@ -107,7 +110,8 @@ if(BUILD_TESTING)
         JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0 JUCE_VST3_CAN_REPLACE_VST2=0 JUCE_GLOBAL_MODULE_SETTINGS_INCLUDED=1
         VOXSHIFT_DEFAULT_PROCESSOR=${_voxshift_default_processor}
         VOXSHIFT_STUDIO_RENDERER=$<BOOL:${VOXSHIFT_STUDIO_RENDERER}>
-        VOXSHIFT_GUIDED_STEREO_RENDERER=$<BOOL:${VOXSHIFT_GUIDED_STEREO_RENDERER}>)
+        VOXSHIFT_GUIDED_STEREO_RENDERER=$<BOOL:${VOXSHIFT_GUIDED_STEREO_RENDERER}>
+        ${_voxshift_runtime_definitions})
     if(NOT "${VOXSHIFT_PROCESSOR_SOURCE}" STREQUAL "")
         target_compile_definitions(VoxShiftAdapterTests PRIVATE VOXSHIFT_PROCESSOR_SOURCE="${_voxshift_processor_source}")
     endif()

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Build and verify VoxShift; run from any directory. Python 3.9+."""
 import argparse
+import json
 import os
 import shutil
 from pathlib import Path
@@ -9,11 +10,17 @@ import sys
 
 root = Path(__file__).resolve().parent
 os.chdir(root)
+sys.path.insert(0, str(root / 'plugins/VoxShift/scripts'))
+import runtime_build
 ap = argparse.ArgumentParser(description=__doc__)
 ap.add_argument('--native', action='store_true', help='Host tests only; produces no MPC ARM installer')
 ap.add_argument('--desktop', action='store_true', help='Also build the MPC desktop plugin for this computer')
 ap.add_argument('--renderer', choices=('rolling', 'rolling-independent', 'studio'),
                 help='Build-time renderer: Studio default, rolling shared tracker, or rolling-independent guided stereo')
+ap.add_argument('--runtime-profile', choices=tuple(runtime_build.policies()),
+                help='Explicit experimental runtime composition; non-strict choices require --renderer rolling')
+ap.add_argument('--print-build-policy', action='store_true',
+                help='Print requested settings only and exit before skin generation, compilation or packaging')
 ap.add_argument('--formant-model', choices=('original', 'minimum-phase', 'psola'), default='original',
                 help='Opt-in research DSP; experimental models require --native and are not packaged')
 args = ap.parse_args()
@@ -24,6 +31,20 @@ if args.native and args.desktop:
     ap.error('--desktop requires the full build; omit --native')
 if args.formant_model != 'original' and not args.native:
     ap.error('Experimental formant models require --native; no experimental MPC installer is produced')
+try:
+    runtime = runtime_build.select(args.runtime_profile or 'strict', renderer,
+        formant_model=args.formant_model, explicit=args.runtime_profile is not None)
+except ValueError as error:
+    ap.error(str(error))
+if args.print_build_policy:
+    print(json.dumps({'requested': runtime, 'requested_definitions': runtime_build.definitions(runtime),
+        'compiled_policy_verified': False, 'planning_only': True}, indent=2))
+    raise SystemExit(0)
+if args.runtime_profile is not None:
+    try:
+        runtime_build.check_installed(runtime, root)
+    except (ImportError, OSError, ValueError) as error:
+        ap.error(str(error))
 os.environ.setdefault('ZIG_GLOBAL_CACHE_DIR', str(root / '.sdk-tools/zig-global'))
 os.environ.setdefault('ZIG_LOCAL_CACHE_DIR', str(root / '.sdk-tools/zig-local'))
 try:
@@ -42,6 +63,8 @@ if previous_skins.exists():
 cmd = [sys.executable, 'scripts/build.py', project,
        '--define', 'VOXSHIFT_STUDIO_RENDERER=' + str(int(renderer == 'studio')),
        '--define', 'VOXSHIFT_GUIDED_STEREO_RENDERER=' + str(int(renderer == 'rolling-independent'))]
+for definition in runtime_build.definitions(runtime):
+    cmd += ['--define', definition]
 if args.formant_model != 'original':
     model = {'minimum-phase': 1, 'psola': 2}[args.formant_model]
     cmd += ['--define', f'VOXSHIFT_EXPERIMENTAL_FORMANT={model}']
@@ -57,6 +80,11 @@ run(*cmd)
 host = Path('.sdk-tools/host_sim.exe' if os.name == 'nt' else '.sdk-tools/host_sim').resolve()
 suffix = '.dll' if os.name == 'nt' else ('.dylib' if sys.platform == 'darwin' else '.so')
 plugin = project / 'build/native' / ('voxshift' + suffix)
+if args.runtime_profile is not None:
+    # The native verification library is always produced in this invocation.
+    # Do not attribute pre-existing ARM/desktop files to the current request.
+    runtime_build.record_request(runtime, [plugin], project / 'build/runtime-build-policy.json',
+        entry_arguments=sys.argv)
 run(host, plugin, 'test', '--seconds', '3', '--wav', project / 'build/host-test.wav')
 # verify_audio.py takes explicit host/library paths for portability.
 run(sys.executable, project / 'scripts/verify_audio.py', '--plugin', plugin, '--host', host,

@@ -20,8 +20,15 @@ jobs:
       - run: python tests/runtime_reuse.py  --output build/runtime-reuse.json
       # This second recipe catches accidental changes to contraction boundaries.
       - run: python tests/runtime_reuse.py  --fp-contract off --output build/runtime-reuse-other-fp.json
+      - name: Public current-source runtime compositions
+        run: python tests/throughput_runtime.py --output build/throughput-runtime-default
+      - name: Public runtime compositions with alternate contraction
+        run: python tests/throughput_runtime.py --fp-contract off --output build/throughput-runtime-off
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: runtime-dsp-${{ matrix.os }}
-          path: build/runtime-reuse*.json
+          path: |
+            build/runtime-reuse*.json
+            build/throughput-runtime-*/summary.json
+            build/throughput-runtime-*/*.d
