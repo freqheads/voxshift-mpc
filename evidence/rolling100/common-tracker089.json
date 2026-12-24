@@ -1,0 +1,1229 @@
+{
+  "schema": "voxshift-rolling100-common-tracker089-v1",
+  "purpose": "Explicit same-voice stereo common tracker with unchanged full-band stereo audio; production remains unqualified",
+  "final_shared_pin": "4a96611a72a6c5970996d374b3ceb47dae5c351d",
+  "version": "1.2.0.dev13",
+  "production_default": "Studio unchanged",
+  "renderer_selection": {
+    "studio": "vox::Engine; default",
+    "rolling": "vox::RealtimeEngine with stableEnergyChannel analysis",
+    "rolling-independent": "vox::GuidedStereoRealtimeEngine; explicit Studio0+GUIDED1"
+  },
+  "dsp_algorithm_added": false,
+  "ui_parameter_preset_state_changes": false,
+  "selection_header_sha256": "58039f23d3d6d3c4d70ebecfd6397237fea0fc2f0646c74ce3a06c1c37a6c081",
+  "canonical_wrapper_sha256": "fb6bcaa1684e6c576197c3e26675cc5869de1b5a501b2052f36e094cdee31dc9",
+  "core_sha256": "0f98563c5576017191911d2df8e0501689dd05a86ff75c09b201d55f95d62207",
+  "shared_headers_sha256": {
+    "dsp_lab/benchmark.hpp": "9f558d88c2a3e1f22c59384fc3153ebf6aa7445162032bb25e2660f574441a4b",
+    "dsp_lab/rt_resource.hpp": "0984265b44f13cb159108de3265187c963b202e6daa19ea5d48ecd7500b35663",
+    "dsp_lab/runtime.hpp": "7b56b4e3b5d327ada182240f931f60cf5cf44b00a57b11927a067621409c54fb",
+    "dsp_lab/runtime_blocks.hpp": "f66b5151a8d81854f0f4dca42549d4ef22c7d60ce61e8a4c6d1bfdeb3054f274",
+    "dsp_lab/runtime_burg_lpc.hpp": "4fc4fe9781a1cea50e09149a3e213d0f0ba650023b19cf5b5790c8f9ffd30442",
+    "dsp_lab/runtime_cmsis_fir.hpp": "2a820c5ec25655f8102e450615d0784613e13bf6a8616758f2b652151221c963",
+    "dsp_lab/runtime_delay.hpp": "fbd2aac054b8fffa9a9ce6f102c6b546288ee400210fd54f0ae4fc4f9d1e6e85",
+    "dsp_lab/runtime_dynamics.hpp": "4a6236ea2270d8d3efb7a0e2ca9a3331b9d6ebc6808f059201d87b0d88783726",
+    "dsp_lab/runtime_fft.hpp": "d5057c6d565673268d227895c7befe7b6dc361fcc87cab156c0ba432b86e81b3",
+    "dsp_lab/runtime_filters.hpp": "8b2236875fa898af216e7ef222681804b16ab59a05d8b53aeb1ccb223df8dc26",
+    "dsp_lab/runtime_fir.hpp": "14821c2e84503493efc91d9a1ab69892a466248d8299017ac0848a0ca549f0dc",
+    "dsp_lab/runtime_float_quantize.hpp": "464b7bde65f2145dc54cf0c5f2a5e3f4a8b6d614ea79f7bd7a6a136fa0d7119a",
+    "dsp_lab/runtime_fused_tdf2.hpp": "2f0e32e9470c75217ecbc3e51c07824e701b4ddf1f89550fc1502516179d069f",
+    "dsp_lab/runtime_idle.hpp": "b7e38495dfb44093fe918714c305e856c16d9487237f4bd987ff3c79baac43c1",
+    "dsp_lab/runtime_limiter.hpp": "3933995d31e9b3f1060db6bc4a16b49eb1e33f7223dad1a05dd4304784f2f9ae",
+    "dsp_lab/runtime_lpc.hpp": "4dcf6d8052fb2a01ededbcb5873ffb4b562e52c29ac601551e8bd850e20a56d1",
+    "dsp_lab/runtime_lpc_conditioning.hpp": "2f7d20fbd4f4085e41395867a6f85e1c573c72bbe1bf3c1976924e57196a43ab",
+    "dsp_lab/runtime_pair.hpp": "99797ef7ef311d19a2d92bdc593a3e729c95941444708c64ef1ae507af343394",
+    "dsp_lab/runtime_period_hints.hpp": "f5789b9c6985c9503506ebba0308981fe7c0b24c1102579d720ff906c71dcacc",
+    "dsp_lab/runtime_pitch.hpp": "72b183a7a0b7377f57e9019f4d3ddbbe74d0164d951865ad5efc66e29bd19b0b",
+    "dsp_lab/runtime_prepared_fft.hpp": "4d4972cd5ce374cc274ab95bc16696d8dd2246394240dbd05d44f9b8c0d64d42",
+    "dsp_lab/runtime_profile.hpp": "98930cba8b6442f8414cd3d3466c42e280b0ba014966de4dddaef2856ec5f658",
+    "dsp_lab/runtime_reflected_mapped.hpp": "75ba25cbdb2ec10a8939faf844093a66666baaa330171ceabaac8acf4ec0103c",
+    "dsp_lab/runtime_resampling.hpp": "c1dbc1116c405dd3e2eaa4823183d8a969db2e2bb7e25152b57cd9eaa0dfab5b",
+    "dsp_lab/runtime_smoothing.hpp": "604a824ec3980adf16dd5854e87f898e5eea53d26c53f58ade0cafb61301ad13",
+    "dsp_lab/runtime_spline.hpp": "aca7ae6f282f262bea466944979383db6b8add5fc25d1fc27c8328d43affdf5c",
+    "dsp_lab/runtime_tiny_state.hpp": "6679c7d17e44328104691cfbe6e850aa55148ad4eb8573fc4a84e0b26043bbee",
+    "dsp_lab/runtime_vital.hpp": "343367d0afdc595ff68933e0d74556573bbeb655d11b56211d513fdb1aa9e81d",
+    "dsp_lab/ui_plotter.hpp": "0f5d91aef37d0de8fdb4b956005f23647d61925b1553520ebfe5408d94f41ddf",
+    "dsp_lab/ui_scalar_widgets.hpp": "ba9d4e97e658241d7fe669980f9e05c418f1203bad40dbe15ba9c49e1a1cf1c2",
+    "dsp_lab/ui_spectrum.hpp": "bfc8a40f0672716e2b27c1b7914f7e9f96f11b352d934ecd91ebafbaaa6f2aa4",
+    "dsp_lab/words.hpp": "ae1f633a277602cb2291b300171c0b476c5efa4f9b4a0ccf5cea8fb3b8663433"
+  },
+  "native_library": {
+    "path": "/private/tmp/voxshift-rolling100-089/native/canonical-common/voxshift.dylib",
+    "sha256": "449333a0812d272ed5560248bd14dc9ab6379b313263b3b6c92a6af6415d7df2"
+  },
+  "generation": {
+    "cpp_exact_to_archived086": true,
+    "cpp_sha256": "9b2f15d0c0de5017634cc761ea3ea4ffa458d4f930ee0451b8711a2e2822af0a",
+    "archived_cpp_sha256": "9b2f15d0c0de5017634cc761ea3ea4ffa458d4f930ee0451b8711a2e2822af0a",
+    "parent_wrapper_sha256": "fb6bcaa1684e6c576197c3e26675cc5869de1b5a501b2052f36e094cdee31dc9",
+    "generator_sha256": "0e0719d52045c3c33e4f53fbcb1354bc52b18178d05c682c0b02a7ec2427760f",
+    "metadata": {
+      "schema": "voxshift-realtime-native-project-v1",
+      "purpose": "Experimental actual audio-latency and sound validation; no installed-plugin change.",
+      "dsp_class": "vox::RealtimeEngine",
+      "initial_latency_samples_at_48k": 0,
+      "prepared_latency": "RealtimeEngine::latencySamples(), applied at quiescent prepare",
+      "setup_settings": {
+        "maxCaptureIntervalMs": 1,
+        "modelGainTimeSeconds": 0.00035,
+        "minimumPitchWindowPeriods": 1,
+        "maximumFormantSemitones": 24,
+        "initializePitchFromFirstEstimate": true,
+        "invalidateModelOnUnvoiced": true,
+        "adaptivePitchAnalysis": true,
+        "allowProvisionalPitch": true,
+        "analysisReference": "stableEnergyChannel",
+        "stabilizeTargetPhase": false,
+        "scaleSourcePhaseResiduals": false,
+        "envelopeProfile": "sourceLineNaturalCubic",
+        "cycleTransformMode": "adaptiveSourceOversampled",
+        "preferStableYinOnCrossingConflict": true
+      },
+      "setup_cpp": "vox::RealtimeSettings realtimeSettings;\n        realtimeSettings.maxCaptureIntervalMs=1.0;\n        realtimeSettings.modelGainTimeSeconds=0.00035;\n        realtimeSettings.minimumPitchWindowPeriods=1.0;\n        realtimeSettings.maximumFormantSemitones=24.0;\n        realtimeSettings.initializePitchFromFirstEstimate=true;\n        realtimeSettings.invalidateModelOnUnvoiced=true;\n        realtimeSettings.stabilizeTargetPhase=false;\n        realtimeSettings.scaleSourcePhaseResiduals=false;\n        realtimeSettings.adaptivePitchAnalysis=true;\n        realtimeSettings.allowProvisionalPitch=true;\n        realtimeSettings.preferStableYinOnCrossingConflict=true;\n        realtimeSettings.envelopeProfile=vox::CycleEnvelopeProfile::sourceLineNaturalCubic;\n        realtimeSettings.analysisReference=vox::VoiceAnalysisReferencePolicy::stableEnergyChannel;\n        realtimeSettings.cycleTransformMode=vox::CycleTransformMode::adaptiveSourceOversampled;\n        engine_.prepare(float(sr),realtimeSettings);setLatency(engine_.latencySamples());",
+      "setup_policy": "Setup-only partial RealtimeSettings; omitted fields retain engine defaults; no parameter, state or UI change.",
+      "expected_runtime_pin": "4a96611a72a6c5970996d374b3ceb47dae5c351d",
+      "latency_policy_extension": "Released0/2048-onlyVxLt not advertised; standard native initialDelay is measured.",
+      "parent_wrapper_sha256": "fb6bcaa1684e6c576197c3e26675cc5869de1b5a501b2052f36e094cdee31dc9",
+      "source_sha256": {
+        "AdaptiveVoiceTracker.h": "05162c289977ced2fc538cf34b02fc6d8990fa2f5db00973515fc68679d4eade",
+        "CycleEnvelopePolicy.h": "1b78840e9f33961cd7efe160d979eff67ab733d2f1593b7a948f92d2349e6e41",
+        "CyclePhasePolicy.h": "5cfc1ec51d326f80acb1513ee095e704572b121ac467e24fb2a63569f35cd639",
+        "CycleResidualPhasePolicy.h": "824c85b1e440c78fb11121e10917734e864d3e6c1c7f6c42e45be9ab4bc29f77",
+        "CycleTransformPolicy.h": "7a638f757639281cc87f5ff95af4bac7a416e74cc054987b6ad6d8195ae30a53",
+        "GuidedStereoRealtimeEngine.h": "f8930510c1b776ef73cfa6e2c1f47b15b9dee766832357b4d8a9a81fb9ff8dd5",
+        "InnovationFormantPolicy.h": "6891a454742a6e1839c7f3703004a814237007cd0e44f7116f2c536edabda033",
+        "LowLatencyVoiceEngine.h": "0f98563c5576017191911d2df8e0501689dd05a86ff75c09b201d55f95d62207",
+        "PitchCorrectionGuard.h": "d5cf0c7c272bc4a8669cd634a5b02131d2daa555ad011c0126994732b667fcb1",
+        "VoiceAnalysisReference.h": "d1b75a7060bb8aea00e400711b677968791e0133ed6bf6dca497135ab615eed4",
+        "VoiceEngine.h": "fb7d542cfa2fe3ea9c6cf437b2a0a2a2c02079d84c32db24006c5d0aa6c1b788",
+        "VoxShift.cpp": "9b2f15d0c0de5017634cc761ea3ea4ffa458d4f930ee0451b8711a2e2822af0a",
+        "VoxShiftRenderer.h": "58039f23d3d6d3c4d70ebecfd6397237fea0fc2f0646c74ce3a06c1c37a6c081"
+      },
+      "generator_sha256": "0e0719d52045c3c33e4f53fbcb1354bc52b18178d05c682c0b02a7ec2427760f",
+      "no_audio_fallback_in_adapter": true,
+      "observer": "Suspended-only voxshift_realtime_observer JSON v1 and voxshift_realtime_observer_v2 JSON v2; no processing callback instrumentation.",
+      "observer_version": 2
+    }
+  },
+  "native_lifecycle": {
+    "studio": false,
+    "parameter_ids": 13,
+    "programs": 7,
+    "rates": 5,
+    "zero_shifted_rates": 5,
+    "threads_before": 1,
+    "threads_open": 1,
+    "threads_processed": 1,
+    "threads_immediate_close": 1,
+    "vendor_version": 0,
+    "passed": true
+  },
+  "preliminary_selection_tests": {
+    "environment_pin": "c9708385e89e8054c9dfe0c6010d3214826f5036",
+    "tests": 3,
+    "passed": true,
+    "valid_compile_combinations": 4,
+    "invalid_compile_combinations": 4,
+    "log_local": "/private/tmp/voxshift-rolling100-089-selection-tests.log",
+    "log_sha256": "b979f20f4e04a69f40021510fa917b128db643c8479a7892b8f31cf09ba79db3"
+  },
+  "exact_native_wrapper_comparison": {
+    "cases": 24,
+    "all_complete_float32_outputs_exact": true,
+    "all_controls_latency_ui_snapshots_exact": true,
+    "policy": {
+      "schema": "voxshift-common089-exact-input-freeze-v1",
+      "runner_sha256": "3f0000165aa86eed828095ae460adfa4547efb53c80d7035e78f647d36e8eb62",
+      "build_sha256": "1a269fbf3412c69b2a7446ca4d04c519ddae367e44ff40805ea6b8008aad3115",
+      "objective": "Exact full unfitted native output and accepted controls/latency; not independent-note correctness",
+      "signal": "DSP Lab tone/time_axis/stereo primitives; fixed caller phase,levels and no fades or normalization",
+      "dsp_lab": {
+        "package": "freqheads-dsp-lab",
+        "version": "1.2.0.dev13",
+        "source_commit": "4a96611a72a6c5970996d374b3ceb47dae5c351d"
+      },
+      "cases": [
+        {
+          "name": "neutral",
+          "block": 37,
+          "rate": 48000,
+          "frames": 24000,
+          "source_hz": 220.0,
+          "right_source_hz": 220.0,
+          "phase": 0.7,
+          "left_gain": 1.0,
+          "right_gain": 1.0,
+          "controls": {
+            "Output": 0,
+            "Pitch": 0,
+            "Formant": 0,
+            "Link": 0,
+            "Mode": 0,
+            "Drive": 0,
+            "Mix": 100,
+            "Bypass": 0
+          },
+          "input_sha256": "ccf14a4a2da07950f3550bbd2000a99667e40ae26ff02204d45d2547b2c2a244"
+        },
+        {
+          "name": "neutral",
+          "block": 128,
+          "rate": 48000,
+          "frames": 24000,
+          "source_hz": 220.0,
+          "right_source_hz": 220.0,
+          "phase": 0.7,
+          "left_gain": 1.0,
+          "right_gain": 1.0,
+          "controls": {
+            "Output": 0,
+            "Pitch": 0,
+            "Formant": 0,
+            "Link": 0,
+            "Mode": 0,
+            "Drive": 0,
+            "Mix": 100,
+            "Bypass": 0
+          },
+          "input_sha256": "ccf14a4a2da07950f3550bbd2000a99667e40ae26ff02204d45d2547b2c2a244"
+        },
+        {
+          "name": "up-phase",
+          "block": 37,
+          "rate": 48000,
+          "frames": 24000,
+          "source_hz": 220.0,
+          "right_source_hz": 220.0,
+          "phase": 0.7,
+          "left_gain": 1.0,
+          "right_gain": 0.7,
+          "controls": {
+            "Output": 0,
+            "Pitch": 12.0,
+            "Formant": 12.0,
+            "Link": 1,
+            "Mode": 0,
+            "Drive": 0,
+            "Mix": 100,
+            "Bypass": 0
+          },
+          "input_sha256": "046062fdebadc0fa0edc98bce57683bde93e7904811e4a1fe872b192ca267aa5"
+        },
+        {
+          "name": "up-phase",
+          "block": 128,
+          "rate": 48000,
+          "frames": 24000,
+          "source_hz": 220.0,
+          "right_source_hz": 220.0,
+          "phase": 0.7,
+          "left_gain": 1.0,
+          "right_gain": 0.7,
+          "controls": {
+            "Output": 0,
+            "Pitch": 12.0,
+            "Formant": 12.0,
+            "Link": 1,
+            "Mode": 0,
+            "Drive": 0,
+            "Mix": 100,
+            "Bypass": 0
+          },
+          "input_sha256": "046062fdebadc0fa0edc98bce57683bde93e7904811e4a1fe872b192ca267aa5"
+        },
+        {
+          "name": "down-antiphase",
+          "block": 37,
+          "rate": 48000,
+          "frames": 24000,
+          "source_hz": 110.0,
+          "right_source_hz": 110.0,
+          "phase": 3.141592653589793,
+          "left_gain": 1.0,
+          "right_gain": 1.0,
+          "controls": {
+            "Output": 0,
+            "Pitch": -12.0,
+            "Formant": -12.0,
+            "Link": 1,
+            "Mode": 0,
+            "Drive": 0,
+            "Mix": 100,
+            "Bypass": 0
+          },
+          "input_sha256": "aefd14637a85533e98450b5fcda32c65aba5ca39817e0345443f41c7012354c7"
+        },
+        {
+          "name": "down-antiphase",
+          "block": 128,
+          "rate": 48000,
+          "frames": 24000,
+          "source_hz": 110.0,
+          "right_source_hz": 110.0,
+          "phase": 3.141592653589793,
+          "left_gain": 1.0,
+          "right_gain": 1.0,
+          "controls": {
+            "Output": 0,
+            "Pitch": -12.0,
+            "Formant": -12.0,
+            "Link": 1,
+            "Mode": 0,
+            "Drive": 0,
+            "Mix": 100,
+            "Bypass": 0
+          },
+          "input_sha256": "aefd14637a85533e98450b5fcda32c65aba5ca39817e0345443f41c7012354c7"
+        },
+        {
+          "name": "formant-high-left",
+          "block": 37,
+          "rate": 48000,
+          "frames": 24000,
+          "source_hz": 220.0,
+          "right_source_hz": 220.0,
+          "phase": 0.0,
+          "left_gain": 1.0,
+          "right_gain": 0.0,
+          "controls": {
+            "Output": 0,
+            "Pitch": 0,
+            "Formant": 12.0,
+            "Link": 0,
+            "Mode": 0,
+            "Drive": 0,
+            "Mix": 100,
+            "Bypass": 0
+          },
+          "input_sha256": "ccc1c504b8ea28bce7c83d6b355fd375411d00577fe03e49d76abad07d620d5c"
+        },
+        {
+          "name": "formant-high-left",
+          "block": 128,
+          "rate": 48000,
+          "frames": 24000,
+          "source_hz": 220.0,
+          "right_source_hz": 220.0,
+          "phase": 0.0,
+          "left_gain": 1.0,
+          "right_gain": 0.0,
+          "controls": {
+            "Output": 0,
+            "Pitch": 0,
+            "Formant": 12.0,
+            "Link": 0,
+            "Mode": 0,
+            "Drive": 0,
+            "Mix": 100,
+            "Bypass": 0
+          },
+          "input_sha256": "ccc1c504b8ea28bce7c83d6b355fd375411d00577fe03e49d76abad07d620d5c"
+        },
+        {
+          "name": "formant-low-right",
+          "block": 37,
+          "rate": 48000,
+          "frames": 24000,
+          "source_hz": 220.0,
+          "right_source_hz": 220.0,
+          "phase": 0.0,
+          "left_gain": 0.0,
+          "right_gain": 1.0,
+          "controls": {
+            "Output": 0,
+            "Pitch": 0,
+            "Formant": -12.0,
+            "Link": 0,
+            "Mode": 0,
+            "Drive": 0,
+            "Mix": 100,
+            "Bypass": 0
+          },
+          "input_sha256": "6ccbb6366090ed5b76d006cbb9da1c87f68e52b4e35e6412b1730bb35f6d0b29"
+        },
+        {
+          "name": "formant-low-right",
+          "block": 128,
+          "rate": 48000,
+          "frames": 24000,
+          "source_hz": 220.0,
+          "right_source_hz": 220.0,
+          "phase": 0.0,
+          "left_gain": 0.0,
+          "right_gain": 1.0,
+          "controls": {
+            "Output": 0,
+            "Pitch": 0,
+            "Formant": -12.0,
+            "Link": 0,
+            "Mode": 0,
+            "Drive": 0,
+            "Mix": 100,
+            "Bypass": 0
+          },
+          "input_sha256": "6ccbb6366090ed5b76d006cbb9da1c87f68e52b4e35e6412b1730bb35f6d0b29"
+        },
+        {
+          "name": "quantize",
+          "block": 37,
+          "rate": 48000,
+          "frames": 24000,
+          "source_hz": 230.0,
+          "right_source_hz": 230.0,
+          "phase": 0.7,
+          "left_gain": 1.0,
+          "right_gain": 0.7,
+          "controls": {
+            "Output": 0,
+            "Pitch": 0,
+            "Formant": 0,
+            "Link": 0,
+            "Mode": 1,
+            "Drive": 0,
+            "Mix": 100,
+            "Bypass": 0
+          },
+          "input_sha256": "d56898f10aed8c1d46e03e83179d67652a48a76f9aa39a446b289b29a445eee4"
+        },
+        {
+          "name": "quantize",
+          "block": 128,
+          "rate": 48000,
+          "frames": 24000,
+          "source_hz": 230.0,
+          "right_source_hz": 230.0,
+          "phase": 0.7,
+          "left_gain": 1.0,
+          "right_gain": 0.7,
+          "controls": {
+            "Output": 0,
+            "Pitch": 0,
+            "Formant": 0,
+            "Link": 0,
+            "Mode": 1,
+            "Drive": 0,
+            "Mix": 100,
+            "Bypass": 0
+          },
+          "input_sha256": "d56898f10aed8c1d46e03e83179d67652a48a76f9aa39a446b289b29a445eee4"
+        },
+        {
+          "name": "robot-drive",
+          "block": 37,
+          "rate": 48000,
+          "frames": 24000,
+          "source_hz": 220.0,
+          "right_source_hz": 220.0,
+          "phase": 3.141592653589793,
+          "left_gain": 1.0,
+          "right_gain": 1.0,
+          "controls": {
+            "Output": 0,
+            "Pitch": 7.0,
+            "Formant": -3.0,
+            "Link": 0,
+            "Mode": 2,
+            "Drive": 100.0,
+            "Mix": 100,
+            "Bypass": 0
+          },
+          "input_sha256": "6b9337aaa09086e54691a9819f476952afc4bf5c1f8fe126d17938cc5ffa68dd"
+        },
+        {
+          "name": "robot-drive",
+          "block": 128,
+          "rate": 48000,
+          "frames": 24000,
+          "source_hz": 220.0,
+          "right_source_hz": 220.0,
+          "phase": 3.141592653589793,
+          "left_gain": 1.0,
+          "right_gain": 1.0,
+          "controls": {
+            "Output": 0,
+            "Pitch": 7.0,
+            "Formant": -3.0,
+            "Link": 0,
+            "Mode": 2,
+            "Drive": 100.0,
+            "Mix": 100,
+            "Bypass": 0
+          },
+          "input_sha256": "6b9337aaa09086e54691a9819f476952afc4bf5c1f8fe126d17938cc5ffa68dd"
+        },
+        {
+          "name": "drive-mix",
+          "block": 37,
+          "rate": 48000,
+          "frames": 24000,
+          "source_hz": 220.0,
+          "right_source_hz": 220.0,
+          "phase": 0.7,
+          "left_gain": 1.0,
+          "right_gain": 0.7,
+          "controls": {
+            "Output": -6.0,
+            "Pitch": -7.0,
+            "Formant": 3.0,
+            "Link": 0,
+            "Mode": 0,
+            "Drive": 100.0,
+            "Mix": 50.0,
+            "Bypass": 0
+          },
+          "input_sha256": "046062fdebadc0fa0edc98bce57683bde93e7904811e4a1fe872b192ca267aa5"
+        },
+        {
+          "name": "drive-mix",
+          "block": 128,
+          "rate": 48000,
+          "frames": 24000,
+          "source_hz": 220.0,
+          "right_source_hz": 220.0,
+          "phase": 0.7,
+          "left_gain": 1.0,
+          "right_gain": 0.7,
+          "controls": {
+            "Output": -6.0,
+            "Pitch": -7.0,
+            "Formant": 3.0,
+            "Link": 0,
+            "Mode": 0,
+            "Drive": 100.0,
+            "Mix": 50.0,
+            "Bypass": 0
+          },
+          "input_sha256": "046062fdebadc0fa0edc98bce57683bde93e7904811e4a1fe872b192ca267aa5"
+        },
+        {
+          "name": "bypass",
+          "block": 37,
+          "rate": 48000,
+          "frames": 24000,
+          "source_hz": 220.0,
+          "right_source_hz": 220.0,
+          "phase": 0.7,
+          "left_gain": 1.0,
+          "right_gain": 0.7,
+          "controls": {
+            "Output": -12.0,
+            "Pitch": 12.0,
+            "Formant": -12.0,
+            "Link": 0,
+            "Mode": 0,
+            "Drive": 0,
+            "Mix": 100,
+            "Bypass": 1
+          },
+          "input_sha256": "046062fdebadc0fa0edc98bce57683bde93e7904811e4a1fe872b192ca267aa5"
+        },
+        {
+          "name": "bypass",
+          "block": 128,
+          "rate": 48000,
+          "frames": 24000,
+          "source_hz": 220.0,
+          "right_source_hz": 220.0,
+          "phase": 0.7,
+          "left_gain": 1.0,
+          "right_gain": 0.7,
+          "controls": {
+            "Output": -12.0,
+            "Pitch": 12.0,
+            "Formant": -12.0,
+            "Link": 0,
+            "Mode": 0,
+            "Drive": 0,
+            "Mix": 100,
+            "Bypass": 1
+          },
+          "input_sha256": "046062fdebadc0fa0edc98bce57683bde93e7904811e4a1fe872b192ca267aa5"
+        },
+        {
+          "name": "low65",
+          "block": 37,
+          "rate": 48000,
+          "frames": 24000,
+          "source_hz": 65.0,
+          "right_source_hz": 65.0,
+          "phase": 0.7,
+          "left_gain": 1.0,
+          "right_gain": 0.7,
+          "controls": {
+            "Output": 0,
+            "Pitch": 7.0,
+            "Formant": -3.0,
+            "Link": 0,
+            "Mode": 0,
+            "Drive": 0,
+            "Mix": 100,
+            "Bypass": 0
+          },
+          "input_sha256": "cf48ae140ee47a37f733ef816accbf2460706fd614ed211b571390b8f823bf4a"
+        },
+        {
+          "name": "low65",
+          "block": 128,
+          "rate": 48000,
+          "frames": 24000,
+          "source_hz": 65.0,
+          "right_source_hz": 65.0,
+          "phase": 0.7,
+          "left_gain": 1.0,
+          "right_gain": 0.7,
+          "controls": {
+            "Output": 0,
+            "Pitch": 7.0,
+            "Formant": -3.0,
+            "Link": 0,
+            "Mode": 0,
+            "Drive": 0,
+            "Mix": 100,
+            "Bypass": 0
+          },
+          "input_sha256": "cf48ae140ee47a37f733ef816accbf2460706fd614ed211b571390b8f823bf4a"
+        },
+        {
+          "name": "high800",
+          "block": 37,
+          "rate": 48000,
+          "frames": 24000,
+          "source_hz": 800.0,
+          "right_source_hz": 800.0,
+          "phase": 0.7,
+          "left_gain": 1.0,
+          "right_gain": 0.7,
+          "controls": {
+            "Output": 0,
+            "Pitch": 12.0,
+            "Formant": 12.0,
+            "Link": 1,
+            "Mode": 0,
+            "Drive": 0,
+            "Mix": 100,
+            "Bypass": 0
+          },
+          "input_sha256": "7d9a7c77ff5238e74511335b2bcd7d84784f85712fabbf0aa3d60e415f95851b"
+        },
+        {
+          "name": "high800",
+          "block": 128,
+          "rate": 48000,
+          "frames": 24000,
+          "source_hz": 800.0,
+          "right_source_hz": 800.0,
+          "phase": 0.7,
+          "left_gain": 1.0,
+          "right_gain": 0.7,
+          "controls": {
+            "Output": 0,
+            "Pitch": 12.0,
+            "Formant": 12.0,
+            "Link": 1,
+            "Mode": 0,
+            "Drive": 0,
+            "Mix": 100,
+            "Bypass": 0
+          },
+          "input_sha256": "7d9a7c77ff5238e74511335b2bcd7d84784f85712fabbf0aa3d60e415f95851b"
+        },
+        {
+          "name": "independent-negative-control",
+          "block": 37,
+          "rate": 48000,
+          "frames": 24000,
+          "source_hz": 220.0,
+          "right_source_hz": 330.0,
+          "phase": 0.0,
+          "left_gain": 1.0,
+          "right_gain": 1.0,
+          "controls": {
+            "Output": 0,
+            "Pitch": 12.0,
+            "Formant": 12.0,
+            "Link": 1,
+            "Mode": 0,
+            "Drive": 0,
+            "Mix": 100,
+            "Bypass": 0
+          },
+          "input_sha256": "7314e9d7f2e11aa0b450e9541964c7c109a108a39447b83f07cbd503c7d2c6a6"
+        },
+        {
+          "name": "independent-negative-control",
+          "block": 128,
+          "rate": 48000,
+          "frames": 24000,
+          "source_hz": 220.0,
+          "right_source_hz": 330.0,
+          "phase": 0.0,
+          "left_gain": 1.0,
+          "right_gain": 1.0,
+          "controls": {
+            "Output": 0,
+            "Pitch": 12.0,
+            "Formant": 12.0,
+            "Link": 1,
+            "Mode": 0,
+            "Drive": 0,
+            "Mix": 100,
+            "Bypass": 0
+          },
+          "input_sha256": "7314e9d7f2e11aa0b450e9541964c7c109a108a39447b83f07cbd503c7d2c6a6"
+        }
+      ]
+    },
+    "results": [
+      {
+        "name": "neutral",
+        "block": 37,
+        "frames": 24000,
+        "exact": true,
+        "state_exact": true,
+        "maximum_absolute_error": 0.0,
+        "canonical_output_sha256": "7fa15bba6263a1717b7c758074f2d72595f30fc9840b6816e8922d81b2dc699f",
+        "reference_output_sha256": "7fa15bba6263a1717b7c758074f2d72595f30fc9840b6816e8922d81b2dc699f"
+      },
+      {
+        "name": "neutral",
+        "block": 128,
+        "frames": 24000,
+        "exact": true,
+        "state_exact": true,
+        "maximum_absolute_error": 0.0,
+        "canonical_output_sha256": "7fa15bba6263a1717b7c758074f2d72595f30fc9840b6816e8922d81b2dc699f",
+        "reference_output_sha256": "7fa15bba6263a1717b7c758074f2d72595f30fc9840b6816e8922d81b2dc699f"
+      },
+      {
+        "name": "up-phase",
+        "block": 37,
+        "frames": 24000,
+        "exact": true,
+        "state_exact": true,
+        "maximum_absolute_error": 0.0,
+        "canonical_output_sha256": "a07c9b284f11ad3fcd0a4a44118c839f29abce0560663814bb5859e966d2b4dd",
+        "reference_output_sha256": "a07c9b284f11ad3fcd0a4a44118c839f29abce0560663814bb5859e966d2b4dd"
+      },
+      {
+        "name": "up-phase",
+        "block": 128,
+        "frames": 24000,
+        "exact": true,
+        "state_exact": true,
+        "maximum_absolute_error": 0.0,
+        "canonical_output_sha256": "a07c9b284f11ad3fcd0a4a44118c839f29abce0560663814bb5859e966d2b4dd",
+        "reference_output_sha256": "a07c9b284f11ad3fcd0a4a44118c839f29abce0560663814bb5859e966d2b4dd"
+      },
+      {
+        "name": "down-antiphase",
+        "block": 37,
+        "frames": 24000,
+        "exact": true,
+        "state_exact": true,
+        "maximum_absolute_error": 0.0,
+        "canonical_output_sha256": "b3b0e7a26aeb4efd1518182c60382f48e297c64c5f620fe1d24cfa110012a53d",
+        "reference_output_sha256": "b3b0e7a26aeb4efd1518182c60382f48e297c64c5f620fe1d24cfa110012a53d"
+      },
+      {
+        "name": "down-antiphase",
+        "block": 128,
+        "frames": 24000,
+        "exact": true,
+        "state_exact": true,
+        "maximum_absolute_error": 0.0,
+        "canonical_output_sha256": "b3b0e7a26aeb4efd1518182c60382f48e297c64c5f620fe1d24cfa110012a53d",
+        "reference_output_sha256": "b3b0e7a26aeb4efd1518182c60382f48e297c64c5f620fe1d24cfa110012a53d"
+      },
+      {
+        "name": "formant-high-left",
+        "block": 37,
+        "frames": 24000,
+        "exact": true,
+        "state_exact": true,
+        "maximum_absolute_error": 0.0,
+        "canonical_output_sha256": "32b7bc288336089ac8ca27c14fc7bb7f50c0ff3d854e5cd489523bbcda119a2e",
+        "reference_output_sha256": "32b7bc288336089ac8ca27c14fc7bb7f50c0ff3d854e5cd489523bbcda119a2e"
+      },
+      {
+        "name": "formant-high-left",
+        "block": 128,
+        "frames": 24000,
+        "exact": true,
+        "state_exact": true,
+        "maximum_absolute_error": 0.0,
+        "canonical_output_sha256": "32b7bc288336089ac8ca27c14fc7bb7f50c0ff3d854e5cd489523bbcda119a2e",
+        "reference_output_sha256": "32b7bc288336089ac8ca27c14fc7bb7f50c0ff3d854e5cd489523bbcda119a2e"
+      },
+      {
+        "name": "formant-low-right",
+        "block": 37,
+        "frames": 24000,
+        "exact": true,
+        "state_exact": true,
+        "maximum_absolute_error": 0.0,
+        "canonical_output_sha256": "b5fd181165baa66ee4cf95aa00594d3f01cf57f25699ff4c3b94285b0b792287",
+        "reference_output_sha256": "b5fd181165baa66ee4cf95aa00594d3f01cf57f25699ff4c3b94285b0b792287"
+      },
+      {
+        "name": "formant-low-right",
+        "block": 128,
+        "frames": 24000,
+        "exact": true,
+        "state_exact": true,
+        "maximum_absolute_error": 0.0,
+        "canonical_output_sha256": "b5fd181165baa66ee4cf95aa00594d3f01cf57f25699ff4c3b94285b0b792287",
+        "reference_output_sha256": "b5fd181165baa66ee4cf95aa00594d3f01cf57f25699ff4c3b94285b0b792287"
+      },
+      {
+        "name": "quantize",
+        "block": 37,
+        "frames": 24000,
+        "exact": true,
+        "state_exact": true,
+        "maximum_absolute_error": 0.0,
+        "canonical_output_sha256": "86214affabccaf6bc6b0af36391a893ce38a31a7a0be379f5e983238429464e9",
+        "reference_output_sha256": "86214affabccaf6bc6b0af36391a893ce38a31a7a0be379f5e983238429464e9"
+      },
+      {
+        "name": "quantize",
+        "block": 128,
+        "frames": 24000,
+        "exact": true,
+        "state_exact": true,
+        "maximum_absolute_error": 0.0,
+        "canonical_output_sha256": "86214affabccaf6bc6b0af36391a893ce38a31a7a0be379f5e983238429464e9",
+        "reference_output_sha256": "86214affabccaf6bc6b0af36391a893ce38a31a7a0be379f5e983238429464e9"
+      },
+      {
+        "name": "robot-drive",
+        "block": 37,
+        "frames": 24000,
+        "exact": true,
+        "state_exact": true,
+        "maximum_absolute_error": 0.0,
+        "canonical_output_sha256": "da8005c1aac2c8c786134ba568637b7097713e671dd7a41d8be8499ae63deafa",
+        "reference_output_sha256": "da8005c1aac2c8c786134ba568637b7097713e671dd7a41d8be8499ae63deafa"
+      },
+      {
+        "name": "robot-drive",
+        "block": 128,
+        "frames": 24000,
+        "exact": true,
+        "state_exact": true,
+        "maximum_absolute_error": 0.0,
+        "canonical_output_sha256": "da8005c1aac2c8c786134ba568637b7097713e671dd7a41d8be8499ae63deafa",
+        "reference_output_sha256": "da8005c1aac2c8c786134ba568637b7097713e671dd7a41d8be8499ae63deafa"
+      },
+      {
+        "name": "drive-mix",
+        "block": 37,
+        "frames": 24000,
+        "exact": true,
+        "state_exact": true,
+        "maximum_absolute_error": 0.0,
+        "canonical_output_sha256": "dbeb31c21a686613658df0a367ef59988ef7930c851a765d86212a9300191e34",
+        "reference_output_sha256": "dbeb31c21a686613658df0a367ef59988ef7930c851a765d86212a9300191e34"
+      },
+      {
+        "name": "drive-mix",
+        "block": 128,
+        "frames": 24000,
+        "exact": true,
+        "state_exact": true,
+        "maximum_absolute_error": 0.0,
+        "canonical_output_sha256": "dbeb31c21a686613658df0a367ef59988ef7930c851a765d86212a9300191e34",
+        "reference_output_sha256": "dbeb31c21a686613658df0a367ef59988ef7930c851a765d86212a9300191e34"
+      },
+      {
+        "name": "bypass",
+        "block": 37,
+        "frames": 24000,
+        "exact": true,
+        "state_exact": true,
+        "maximum_absolute_error": 0.0,
+        "canonical_output_sha256": "046062fdebadc0fa0edc98bce57683bde93e7904811e4a1fe872b192ca267aa5",
+        "reference_output_sha256": "046062fdebadc0fa0edc98bce57683bde93e7904811e4a1fe872b192ca267aa5"
+      },
+      {
+        "name": "bypass",
+        "block": 128,
+        "frames": 24000,
+        "exact": true,
+        "state_exact": true,
+        "maximum_absolute_error": 0.0,
+        "canonical_output_sha256": "046062fdebadc0fa0edc98bce57683bde93e7904811e4a1fe872b192ca267aa5",
+        "reference_output_sha256": "046062fdebadc0fa0edc98bce57683bde93e7904811e4a1fe872b192ca267aa5"
+      },
+      {
+        "name": "low65",
+        "block": 37,
+        "frames": 24000,
+        "exact": true,
+        "state_exact": true,
+        "maximum_absolute_error": 0.0,
+        "canonical_output_sha256": "551c45eb0ac07a7e2f150384067db212a961a6a045b548d09fe0f37829eb2462",
+        "reference_output_sha256": "551c45eb0ac07a7e2f150384067db212a961a6a045b548d09fe0f37829eb2462"
+      },
+      {
+        "name": "low65",
+        "block": 128,
+        "frames": 24000,
+        "exact": true,
+        "state_exact": true,
+        "maximum_absolute_error": 0.0,
+        "canonical_output_sha256": "551c45eb0ac07a7e2f150384067db212a961a6a045b548d09fe0f37829eb2462",
+        "reference_output_sha256": "551c45eb0ac07a7e2f150384067db212a961a6a045b548d09fe0f37829eb2462"
+      },
+      {
+        "name": "high800",
+        "block": 37,
+        "frames": 24000,
+        "exact": true,
+        "state_exact": true,
+        "maximum_absolute_error": 0.0,
+        "canonical_output_sha256": "09b740dda85e8c78ba76cd1b4c640233549418c07854564eaa191835a53bbd6a",
+        "reference_output_sha256": "09b740dda85e8c78ba76cd1b4c640233549418c07854564eaa191835a53bbd6a"
+      },
+      {
+        "name": "high800",
+        "block": 128,
+        "frames": 24000,
+        "exact": true,
+        "state_exact": true,
+        "maximum_absolute_error": 0.0,
+        "canonical_output_sha256": "09b740dda85e8c78ba76cd1b4c640233549418c07854564eaa191835a53bbd6a",
+        "reference_output_sha256": "09b740dda85e8c78ba76cd1b4c640233549418c07854564eaa191835a53bbd6a"
+      },
+      {
+        "name": "independent-negative-control",
+        "block": 37,
+        "frames": 24000,
+        "exact": true,
+        "state_exact": true,
+        "maximum_absolute_error": 0.0,
+        "canonical_output_sha256": "a3a227cc85d8c5e58c50264c7bda382462b39ea31eb2853be4167829f29c3979",
+        "reference_output_sha256": "a3a227cc85d8c5e58c50264c7bda382462b39ea31eb2853be4167829f29c3979"
+      },
+      {
+        "name": "independent-negative-control",
+        "block": 128,
+        "frames": 24000,
+        "exact": true,
+        "state_exact": true,
+        "maximum_absolute_error": 0.0,
+        "canonical_output_sha256": "a3a227cc85d8c5e58c50264c7bda382462b39ea31eb2853be4167829f29c3979",
+        "reference_output_sha256": "a3a227cc85d8c5e58c50264c7bda382462b39ea31eb2853be4167829f29c3979"
+      }
+    ]
+  },
+  "functional": {
+    "required_checks_passed": 32,
+    "required_checks": [
+      {
+        "name": "neutral null 44100",
+        "passed": true,
+        "max_error": 0.0,
+        "latency_samples": 0
+      },
+      {
+        "name": "neutral impulse delay 44100",
+        "passed": true,
+        "measured_delay_samples": 0,
+        "expected_delay_samples": 0
+      },
+      {
+        "name": "up frequency 44100",
+        "passed": true,
+        "measured_hz": 440.00105534855805,
+        "target_hz": 440,
+        "cents": 0.0041523935596766235
+      },
+      {
+        "name": "down frequency 44100",
+        "passed": true,
+        "measured_hz": 109.99945162119018,
+        "target_hz": 110,
+        "cents": -0.008630676670904048
+      },
+      {
+        "name": "formant frequency 44100",
+        "passed": true,
+        "measured_hz": 220.00000089997528,
+        "target_hz": 220,
+        "cents": 7.082126714965219e-06
+      },
+      {
+        "name": "robot frequency 44100",
+        "passed": true,
+        "measured_hz": 261.6245296311305,
+        "target_hz": 261.6255653,
+        "cents": -0.006853262819635062
+      },
+      {
+        "name": "dry path 44100",
+        "passed": true,
+        "max_error": 0.0,
+        "latency_samples": 0
+      },
+      {
+        "name": "neutral null 48000",
+        "passed": true,
+        "max_error": 0.0,
+        "latency_samples": 0
+      },
+      {
+        "name": "neutral impulse delay 48000",
+        "passed": true,
+        "measured_delay_samples": 0,
+        "expected_delay_samples": 0
+      },
+      {
+        "name": "up frequency 48000",
+        "passed": true,
+        "measured_hz": 440.0020974677658,
+        "target_hz": 440,
+        "cents": 0.008252724904665401
+      },
+      {
+        "name": "down frequency 48000",
+        "passed": true,
+        "measured_hz": 109.99895638942104,
+        "target_hz": 110,
+        "cents": -0.01642493398988514
+      },
+      {
+        "name": "formant frequency 48000",
+        "passed": true,
+        "measured_hz": 219.99999806732302,
+        "target_hz": 220,
+        "cents": -1.5208710043139083e-05
+      },
+      {
+        "name": "robot frequency 48000",
+        "passed": true,
+        "measured_hz": 261.62344379934757,
+        "target_hz": 261.6255653,
+        "cents": -0.01403849448635375
+      },
+      {
+        "name": "dry path 48000",
+        "passed": true,
+        "max_error": 0.0,
+        "latency_samples": 0
+      },
+      {
+        "name": "neutral null 96000",
+        "passed": true,
+        "max_error": 0.0,
+        "latency_samples": 0
+      },
+      {
+        "name": "neutral impulse delay 96000",
+        "passed": true,
+        "measured_delay_samples": 0,
+        "expected_delay_samples": 0
+      },
+      {
+        "name": "up frequency 96000",
+        "passed": true,
+        "measured_hz": 440.0003476664723,
+        "target_hz": 440,
+        "cents": 0.0013679359018423322
+      },
+      {
+        "name": "down frequency 96000",
+        "passed": true,
+        "measured_hz": 109.99982696148508,
+        "target_hz": 110,
+        "cents": -0.0027233673131606575
+      },
+      {
+        "name": "formant frequency 96000",
+        "passed": true,
+        "measured_hz": 219.9999980933852,
+        "target_hz": 220,
+        "cents": -1.5003620525996421e-05
+      },
+      {
+        "name": "robot frequency 96000",
+        "passed": true,
+        "measured_hz": 261.6251892243795,
+        "target_hz": 261.6255653,
+        "cents": -0.0024885770871736924
+      },
+      {
+        "name": "dry path 96000",
+        "passed": true,
+        "max_error": 0.0,
+        "latency_samples": 0
+      },
+      {
+        "name": "chromatic snap",
+        "passed": true,
+        "measured_hz": 233.07942157217883,
+        "target_hz": 233.08188075904496
+      },
+      {
+        "name": "independent formant direction",
+        "passed": true,
+        "neutral_hz": 770,
+        "dark_hz": 551,
+        "bright_hz": 1100
+      },
+      {
+        "name": "block size independent audio",
+        "passed": true,
+        "max_error": 0.0
+      },
+      {
+        "name": "common-source stereo same",
+        "passed": true,
+        "active_frequency_hz": [
+          440.00105534855805,
+          440.00105534855805
+        ],
+        "phase_error_degrees": 8.531099525801968e-17,
+        "level_ratio_relative_error": 0.0
+      },
+      {
+        "name": "common-source stereo phase",
+        "passed": true,
+        "active_frequency_hz": [
+          440.0010562258577,
+          440.0010556381997
+        ],
+        "phase_error_degrees": 0.0001950395064842477,
+        "level_ratio_relative_error": 4.21097530061143e-05
+      },
+      {
+        "name": "common-source stereo antiphase",
+        "passed": true,
+        "active_frequency_hz": [
+          440.00105534855805,
+          440.00105534855805
+        ],
+        "phase_error_degrees": 7.102020293792896e-15,
+        "level_ratio_relative_error": 0.0
+      },
+      {
+        "name": "common-source stereo left-only",
+        "passed": true,
+        "active_frequency_hz": [
+          440.00105534855805
+        ],
+        "inactive_peak": 0.0
+      },
+      {
+        "name": "common-source stereo right-only",
+        "passed": true,
+        "active_frequency_hz": [
+          440.00105534855805
+        ],
+        "inactive_peak": 0.0
+      },
+      {
+        "name": "drive adds harmonics",
+        "passed": true,
+        "clean_harmonic_ratio": 5.7411790208704186e-05,
+        "driven_harmonic_ratio": 0.22828679978585376
+      },
+      {
+        "name": "bypass preserves aligned dry",
+        "passed": true,
+        "max_error": 0.0,
+        "latency_samples": 0
+      },
+      {
+        "name": "no self-generated output",
+        "passed": true,
+        "peak": 0.0
+      }
+    ],
+    "original_independent_note_observation": {
+      "name": "stereo pitch independence",
+      "passed": false,
+      "required": false,
+      "applicability": "outside single-common-source stereo contract",
+      "threshold": "abs(left_hz-440)<1 and abs(right_hz-660)<1",
+      "left_hz": 220.00002505018605,
+      "right_hz": 660.0054369957626
+    },
+    "stereo_policy": "common-source-stereo-v1",
+    "verifier_sha256": "26d86d18260a92fd163eda37f1c459fce848b547f63c4ea5539d227f3a4d3a94"
+  },
+  "native_state": {
+    "executed_passes": 5,
+    "skips": 0,
+    "test_names": [
+      "test_original_controls_and_preset_routes",
+      "test_edited_preset_state_is_byte_exact",
+      "test_actual_legacy_project_controls_restore",
+      "test_link_stays_equal_during_rapid_uneven_serialized_parameter_delivery",
+      "test_meters_resume_after_idle_lifecycle_program_and_state_changes"
+    ],
+    "test_source_sha256": "06275022a2fc1c6eb239c393cd95f7ad0b31e3315c3baaabc0e097f906ebc644"
+  },
+  "postbinding": {
+    "all_initial_source_files_unchanged": true,
+    "shared_headers_unchanged": true,
+    "all_libraries_unchanged": true
+  },
+  "raw_artifacts": {
+    "freeze.json": {
+      "path": "/private/tmp/voxshift-rolling100-089/freeze.json",
+      "sha256": "af4d45809451ce5217058a2d266fbf1de13b54aa614036b7fa543b605462545b"
+    },
+    "build.json": {
+      "path": "/private/tmp/voxshift-rolling100-089/build.json",
+      "sha256": "1a269fbf3412c69b2a7446ca4d04c519ddae367e44ff40805ea6b8008aad3115"
+    },
+    "exact-input-freeze.json": {
+      "path": "/private/tmp/voxshift-rolling100-089/exact-input-freeze.json",
+      "sha256": "5cce4c7c5e3a560cff496b689d0e36f26816b938767d1b9bdc1cb19d82931fe1"
+    },
+    "exact-audio.json": {
+      "path": "/private/tmp/voxshift-rolling100-089/exact-audio.json",
+      "sha256": "84b675bae38d1ce157bb0fba8228b3ad1516052c48a88b0b29c08953a96f9ced"
+    },
+    "functional.json": {
+      "path": "/private/tmp/voxshift-rolling100-089/functional.json",
+      "sha256": "c2ca7be6e9bd978427863c23d2ce0664d0abce8ea9597b88f40a30b323822766"
+    },
+    "native-state-freeze.json": {
+      "path": "/private/tmp/voxshift-rolling100-089/native-state-freeze.json",
+      "sha256": "0c2c3ad0cbbf6c47ae52a43293c266b704001a29534618b7bcacc38bb97dd18a"
+    },
+    "native-state.json": {
+      "path": "/private/tmp/voxshift-rolling100-089/native-state.json",
+      "sha256": "5f88f8ef71dca963b890fd06edb72d481b8023389c8b5cae814c73527997193f"
+    },
+    "selection-source-hashes.json": {
+      "path": "/private/tmp/voxshift-rolling100-089/selection-source-hashes.json",
+      "sha256": "bc47ddbee5b9536d9bfc2551c779726e0faca70c08aa85b0c1c777359d237345"
+    },
+    "prepare_and_build.py": {
+      "path": "/private/tmp/voxshift-rolling100-089/prepare_and_build.py",
+      "sha256": "1ff0e398017c34106a136a2b1ddd8bb5d5839be8d849e674868220ee5a8ab603"
+    },
+    "exact_audio.py": {
+      "path": "/private/tmp/voxshift-rolling100-089/exact_audio.py",
+      "sha256": "3f0000165aa86eed828095ae460adfa4547efb53c80d7035e78f647d36e8eb62"
+    },
+    "functional_audio.py": {
+      "path": "/private/tmp/voxshift-rolling100-089/functional_audio.py",
+      "sha256": "72171a655bdd4debf0a6ae3f43d5c85b7c9ec6df395246f81248cc44b7c89bcf"
+    },
+    "native_state.py": {
+      "path": "/private/tmp/voxshift-rolling100-089/native_state.py",
+      "sha256": "f5116cac344c8f0bd93f1903632115ad2f846b26b80b57af33cd92e080f2ba90"
+    }
+  },
+  "limits": [
+    "One common carrier does not support unrelated left/right notes; original independent-note gate remains failed and explicit.",
+    "Synthetic functional, native state and exact-wrapper compatibility only; no current VST3, ARM/device, callback CPU/deadline, natural-vocal or listening acceptance.",
+    "Zero fixed output queue differs from pitch acquisition, transformed-feature response and physical monitoring latency.",
+    "No install, restart, default promotion, network or private audio access.",
+    "Historical086 guided selection and all prior frozen reports/environments remain unchanged."
+  ]
+}

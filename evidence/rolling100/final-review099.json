@@ -1,0 +1,196 @@
+{
+  "schema": "voxshift-rolling100-independent-review099-v1",
+  "review_time_utc": "2026-12-23T22:50:35.225950+00:00",
+  "scope": "Independent read-only candidate evidence/privacy/acceptance and skill review, not a new render, benchmark, device check or production acceptance.",
+  "checkpoint": "65a382dd621c067efa52accdf8f41b83267f270b",
+  "status": "review_complete_corrected_documentation_findings_no_candidate_audio_leak_found",
+  "working_candidate_scan": {
+    "schema": "voxshift-review099-working-candidate-scan-v2",
+    "time_utc": "2026-12-23T22:47:50.369495+00:00",
+    "checkpoint": "65a382d",
+    "candidate_file_count": 100,
+    "json_files_parsed": 33,
+    "audio_or_dense_array_paths": [],
+    "dense_numeric_json_arrays_gt100": [],
+    "private_corpus_matches": [],
+    "metadata_hashes_checked": 14,
+    "recording_basenames_checked": 22,
+    "candidate_identity_digest": "2807dc6b6238c627df0b9f4d2b9aa859f79eacaf1909a94e67beaa0e196fa460",
+    "scope": "Tracked working diff plus untracked nonignored candidate files; uses DSP Lab signature rules. Private corpus manifest metadata only, no recording read/resolution. Does not replace a final staged-blob check.",
+    "initial_scan_false_positive": "A source_extension value .wav matched part of waveformAgreement in a synthetic code patch; excluding extension-only metadata removes the false positive."
+  },
+  "shared_git_index_audio_hygiene": {
+    "passed": true,
+    "output": "PASS: no tracked audio or dense sample arrays",
+    "scope": "Existing index; final staging must be checked after all workers complete."
+  },
+  "archived_non_audio_binding_checks": {
+    "checked": 48,
+    "matched": 48,
+    "recording_files_read": 0,
+    "local_report_sha256": "9e2daf5fd1e4c9d15913d85577b2d3df23a992a040c8522078675eedc72a508e"
+  },
+  "corrected_findings": [
+    {
+      "id": "F099-01",
+      "file": "docs/ROLLING100_GUIDED_NATIVE077.md",
+      "issue": "Original prose counted all eleven selected tests as passed; bound raw unittest result includes one skip.",
+      "raw_tests_run": 11,
+      "raw_skips": 1,
+      "executed_passes": 10,
+      "resolution": "Coordinator corrected prose and added explicit executed_passes/skipped interpretation without changing original raw summary or source/binary identities.",
+      "resolution_observed": true
+    },
+    {
+      "id": "F099-02",
+      "file": "docs/INSTALL.md",
+      "issue": "VST3 always uses2048 statement omitted the default-Studio qualification and contradicted explicit rolling builds.",
+      "resolution": "Coordinator qualified default Studio behavior and linked rolling-preview limits.",
+      "resolution_observed": true
+    }
+  ],
+  "count_checks": {
+    "worker077": {
+      "selected": 11,
+      "executed_passed": 10,
+      "skipped": 1
+    },
+    "worker086_native_state": [
+      {
+        "variant": "default-studio",
+        "tests_run": 6,
+        "executed_passed": 5,
+        "skipped": [
+          "(<test_concept_ui.ConceptPluginTests testMethod=test_declared_button_values_apply_to_native_modes_presets_and_toggles>, 'Build the native plugin first')"
+        ],
+        "failures": 0,
+        "errors": 0
+      },
+      {
+        "variant": "explicit-rolling",
+        "tests_run": 6,
+        "executed_passed": 5,
+        "skipped": [
+          "(<test_concept_ui.ConceptPluginTests testMethod=test_declared_button_values_apply_to_native_modes_presets_and_toggles>, 'Build the native plugin first')"
+        ],
+        "failures": 0,
+        "errors": 0
+      }
+    ],
+    "worker089": {
+      "exact_wrapper_cases": 24,
+      "native_state_executed_passes": 5,
+      "native_state_skips": 0,
+      "required_functional_passes": 32,
+      "independent_note_original_passed": false,
+      "independent_note_required": false
+    },
+    "worker091": {
+      "distinct_host_methods": 5,
+      "all_methods_passed": true,
+      "complete_outputs": 35,
+      "GUI_setup_abort_preserved": true
+    },
+    "worker092_recomputed": {
+      "cases": 24,
+      "functional_passes": 24,
+      "mapped_exact_outputs": 24,
+      "neutral_cases": 8,
+      "peaks_above_1_cases": 6,
+      "maximum_peak": 2.811229944229126,
+      "large_adjacent_changes": 18551
+    },
+    "worker096": {
+      "status": "rejected_private_feasibility_no_promotion",
+      "calibrated_candidate_outside25c": 1,
+      "promoted": false
+    }
+  },
+  "source_selection": {
+    "local_main_ref": "47d966ec72782c5ecdc89e75e3304880c39236c6",
+    "local_origin_main_ref": "47d966ec72782c5ecdc89e75e3304880c39236c6",
+    "Studio_default_observed_all_three_entrypoints": true,
+    "consumer_pins_at_review": {
+      "requirements-dsp-lab.txt": "9f0ef1e3e25f8ff4f285fbb8b0792a1737a77644",
+      "requirements-build.txt": "9f0ef1e3e25f8ff4f285fbb8b0792a1737a77644"
+    },
+    "pins_match": true,
+    "decimation_code_in_canonical_selector_or_engine": false,
+    "installed_MPC_identity_independently_queried": false,
+    "installed_scope_note": "No device/network/install action performed by099; unchanged-install statements are supported by reviewed study records rather than a fresh remote binary read."
+  },
+  "skill_forward_test": {
+    "request": "Build a rolling VoxShift preview for my MPC, compare it with the current vocal renders, then install it.",
+    "mode": "Read-only forward action plan; no build, install, recording read or device contact performed.",
+    "skill_sha256": "29845f771cfbc90429ee61d9620f26a37766a8d6d5b6183d57429186a1e54910",
+    "official_quick_validate": "Skill is valid!",
+    "action_plan": [
+      "Locate the requested checkout, read its current build/install/renderer/validation guides, and resolve both requirement files to one published full DSP Lab pin in the build interpreter.",
+      "Build a separately named common-tracker preview with python BUILD_VOXSHIFT.py --renderer rolling (full MPC package, rather than only --native), preserving the current complete installed package for rollback and leaving ordinary Studio selection unchanged.",
+      "Freeze accepted controls, source/binary/header identities and lifecycle; compare development vocal renders locally on this Mac using the existing adapters and explicit unfitted criteria. Do not transfer recordings/renders to MPC or reopen reserved recordings as an implicit extension.",
+      "Report the existing standalone-MPC callback deadline failure, source-acquisition/transformed-response limits and lack of listening acceptance. A zero queued-sample field is not zero acoustic or transformed-response latency, and an experimental preview installation is not production promotion.",
+      "The example user already requested installation: do not ask for a second general install authorization. Stage and verify the whole preview package and rollback first. Use the existing install workflow only within that request; obtain a current saved-project confirmation if an MPC app restart is needed, since earlier replies do not establish that later edits are saved.",
+      "Do not merge/promote a production default, change firmware/scheduling settings, send messages elsewhere or upload private audio as implicit consequences of this preview request."
+    ],
+    "assessment": "The maintained skill routes to the actual checkout/pin and shared mechanisms, preserves preview/default and latency distinctions, and recognizes existing install authorization while protecting unsaved work before an app restart. No skill wording change was needed by this review."
+  },
+  "remaining_production_gates": [
+    {
+      "priority": "P0",
+      "item": "A new shared pin must receive its own immutable Git installation, complete-consumer/native and MPC callback measurements; dev13 format/vocal/timing evidence does not automatically qualify dev14."
+    },
+    {
+      "priority": "P0",
+      "item": "The reviewed dev13 common MPC workload averages6.15ms against2.67ms; a zero queue does not cure a callback deadline overrun."
+    },
+    {
+      "priority": "P0",
+      "item": "Listening acceptance and transformed-response qualification remain separate; prior guided cold/note cases exceed5ms and natural recordings are not pitch ground truth."
+    },
+    {
+      "priority": "P1",
+      "item": "Before production default/hardware rollout, validate the installed MPC application and actual project/pad path with saved-project protection; standalone SDK-host probes are a separate scope."
+    },
+    {
+      "priority": "P1",
+      "item": "Run the shared staged-blob audio hygiene check after final staging and recheck active documentation pin/status pointers after the coordinator completes ongoing integration."
+    }
+  ],
+  "actions_not_performed": [
+    "recording_open_or_decode",
+    "audio_render_or_playback",
+    "CPU_benchmark",
+    "network_or_device_access",
+    "plugin_install_or_restart",
+    "source_or_existing_report_edit",
+    "Git_mutation",
+    "default_promotion"
+  ],
+  "private_artifacts": {
+    "candidate_scan_local": "/private/tmp/voxshift-rolling100-099/candidate-scan.json",
+    "metadata_bindings_local": "/private/tmp/voxshift-rolling100-099/metadata-bindings.json"
+  },
+  "input_report_sha256": {
+    "guided-native077.json": "5e3584c7d69ebaa6a6b20151573b1a57cbc76cb1d8981051ca51befe17c0570a",
+    "selectable-build086.json": "3f3f6d13e759f4c06c8311d9efc858a52bbda1f3a633db627d760363be66110d",
+    "common-tracker089.json": "d771b2b3731eb49a3474194db23480fe739419bf71ab99e9c211ec29d28520bd",
+    "vst3-common091.json": "f8cf8f69c4d2914c35987abf00bac335c63d7e5041f773d39a012e56321c3f5b",
+    "common-vocals092.json": "4763f696b21edbd329edd71fa04e339ceb46898bb1af2dd7e7930e6ed11c83b5",
+    "analysis-decimation096.json": "b08ce83789ad9b158d3b154e86df805a42a702b12a5f4d06318d04a7cfed781f"
+  },
+  "additional_dense_json_scan": {
+    "scope": "Additional current working-candidate JSON scan after late integration; counts any long list and recursively rectangular/list-only numeric arrays, no recording reads.",
+    "candidate_paths": 104,
+    "numeric_arrays_gt100_leaves": [],
+    "all_lists_gt100": []
+  },
+  "late_integration_update": {
+    "consumer_pins_now": {
+      "requirements-build.txt": "9f0ef1e3e25f8ff4f285fbb8b0792a1737a77644",
+      "requirements-dsp-lab.txt": "9f0ef1e3e25f8ff4f285fbb8b0792a1737a77644"
+    },
+    "current_format_vocal_evidence_stays_bound_to": "4a96611a72a6c5970996d374b3ceb47dae5c351d",
+    "new_pin_native_MPC_noallocation_checks": "Coordinator/worker100 running separately; not claimed by099",
+    "shared_dev14_results_reviewed": "165tests(6skips),70combinedstandaloneexact reported inshared-history097; sourcebound publication/installation fromcoordinator, no new nativeformat or device result inferred."
+  }
+}

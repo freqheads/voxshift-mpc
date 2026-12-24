@@ -115,6 +115,11 @@ host/message thread.
 
 ## Latency policies
 
+This section describes Studio builds. Explicit rolling builds use their actual
+zero fixed output queue, return unsupported for the Studio vendor selector and
+start no latency-notification worker. Their acquisition, model age and host
+monitoring latency remain separate. See [renderer selection](renderers.md).
+
 `VoxShift::LatencyPolicy` is an adapter setup choice, not another sound control:
 
 | Policy | Value | Behavior |
@@ -190,7 +195,7 @@ setter). Its manifest records requested/effective policy, selection support,
 accepted controls, reported latency and applied latency after rendering.
 The worker CLI accepts the same `latency_policy` config key.
 
-For selector-less legacy libraries, `fixed`/`native` retain the library as built
+For selector-less libraries, including rolling builds, `fixed`/`native` retain the library as built
 and record `effective: legacy_as_built`; they do not claim that a policy was
 selected. `adaptive` fails if unsupported. Always use the recorded controls and
 latency for comparisons. A native direct candidate compared with a fixed
@@ -326,8 +331,10 @@ state API.
 VST3 processing supports matching mono/mono or stereo/stereo bus layouts and
 float32 audio, with no MIDI input/output. For mono input, the canonical wrapper duplicates the source into the engine's
 two input channels and returns the left result; the core's stereo API is unchanged.
-VST3 declares a fixed 2,048-sample latency, including during Bypass. Native MPC
-uses the adaptive policy described above; host buffering is additional.
+The default Studio VST3 declares a fixed 2,048-sample latency, including during
+Bypass; native Studio MPC uses the adaptive policy described above. Explicit
+rolling builds report zero fixed queued samples in both formats and require
+their own qualification. Host buffering is additional in every build.
 
 The adapter source and [desktop guide](../../desktop/README.md) are the authority
 for the current VST3 class, state validation and build identity. Validate real

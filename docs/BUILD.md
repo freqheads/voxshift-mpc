@@ -3,6 +3,8 @@
 Use this guide to build the MPC plugin, a native verification library, or the
 VST3 desktop plugin. For an existing package, start with [installation](INSTALL.md).
 Building does not install a plugin or restart your audio application.
+Ordinary builds select Studio; experimental rolling renderers require an
+explicit build choice.
 
 ## Set up the source and tools
 
@@ -64,6 +66,39 @@ This uses the local GCC/Clang-style compiler and produces a host-test library:
 The native library is a development input for the SDK host. It is not a VST3
 bundle. On Windows, use the full Zig build if a compatible local compiler is
 unavailable.
+
+## Experimental rolling builds
+
+Use a separate checkout or preserve separately named artifacts when comparing
+renderers: the build script replaces the native test library at its normal
+output path. These are development previews, not a production-default change.
+
+| Build choice | Pitch analysis and stereo policy |
+| --- | --- |
+| `studio` (default) | Established Studio processing and its native neutral/fixed latency policy. |
+| `rolling` | One phase-safe mono analysis feed for a stereo recording of the same voice; both audible channels remain stereo. |
+| `rolling-independent` | Guided composition with local trackers for different left/right notes; higher compute and storage costs. |
+
+```sh
+python BUILD_VOXSHIFT.py --native --renderer rolling
+python BUILD_VOXSHIFT.py --native --renderer rolling-independent
+```
+
+Both rolling builds have zero fixed output buffering. Pitch acquisition, past
+model history, transformed-feature response and host/device latency remain
+separate quantities. Current MPC callback measurements miss their deadline;
+neither rolling build is qualified as the production default. The common
+tracker also cannot claim independent left/right-note tracking. Its original
+independent-note criterion remains recorded as false, outside the declared
+common-source contract.
+
+For an experimental common-tracker VST3, use the VST3 command below with a
+separate build directory and add `-DVOXSHIFT_STUDIO_RENDERER=OFF`. Add
+`-DVOXSHIFT_GUIDED_STEREO_RENDERER=ON` as well for independent guided stereo.
+Do not reuse a CMake cache containing a different renderer selection.
+The [renderer API](api/renderers.md) documents definitions, lifecycle and
+qualification; the [desktop guide](../desktop/README.md) covers exported-host
+checks. Studio-only formant research models require `--renderer studio`.
 
 ## Build for MPC desktop
 

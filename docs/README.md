@@ -22,7 +22,9 @@ effect for MPC standalone and VST3, with an optional MPC desktop build.
 | Set up shared developer tools | [DSP Lab](DSP_LAB.md) |
 | Understand the shared processing blocks | [Runtime DSP](RUNTIME_DSP.md) |
 | Evaluate the optional early pitch guard | [Pitch guard study](PITCH_GUARD.md) |
-| Investigate audio latency below 2 ms | [Streaming renderer experiment](REALTIME_RENDERER.md) |
+| Select Studio or evaluate a rolling build | [Renderer selection API](api/renderers.md) |
+| Review rolling qualification and remaining blockers | [Rolling campaign status](ROLLING100_STATUS.md) |
+| Investigate output buffering and transformed response | [Streaming renderer experiment](REALTIME_RENDERER.md) |
 | Change the MPC artwork and bindings | [Skin development](../mpc-skin/README.md) |
 
 ## SDK reference and research
@@ -33,5 +35,9 @@ The bundled SDK references cover the [host contract](host-contract.md),
 The [research archive](../research/README.md) holds historical studies,
 source-specific results and earlier engineering notes. Use the guides above
 for current behavior and setup.
+
+Studio remains the default. Rolling builds are development previews; a zero
+fixed output queue alone does not establish pitch-acquisition speed, callback
+headroom, listening acceptance or physical monitoring latency.
 
 Return to the [project overview](../README.md).

@@ -1,0 +1,299 @@
+{
+  "schema": "voxshift-rolling100-mpc-cpu-smoke-root003-v1",
+  "purpose": "Descriptive actual SDK native processReplacing wall/process-CPU cost and callback budget observations; no quality/physical latency/installed MPC audio-host claim.",
+  "status": "completed_descriptive_callback_measurement",
+  "source_variant": "rolling063; earlier shared-pitch core, not final guided stereo",
+  "source_core_sha256": "39a30e2285d9ccdb1139c0a2e1738f6843b549a0cecd024c3895222e5a91f5a9",
+  "dsp_lab_pin": "c9708385e89e8054c9dfe0c6010d3214826f5036",
+  "raw_summary_local": "/private/tmp/voxshift-rolling100-mpc-cpu-smoke003/summary.json",
+  "raw_summary_sha256": "3330e604618035524eac85060f999884426c3228d078e12f0e9008689f8b5129",
+  "plan_sha256": "f3efe6d42c35866668034d07a35d7961e5a689bde3486a338248f56e9eae53c1",
+  "build_sha256": "900d856e220514ccffc368e00377168c94181d9054a716c934f00b05faf585b5",
+  "driver_sha256": "4f05ee8e91ba1be2c0e2079fd9ef2e264c52a723a610e1b788138e8c450f9cc8",
+  "rate": 48000,
+  "block": 128,
+  "callback_deadline_ms": 2.6666666666666665,
+  "pairs": 2,
+  "processed_timed_callbacks_per_variant": 2048,
+  "controls": "Output0dB, Pitch+7st, Formant-3st, Link0, ModeTranspose, Drive0%, Mix100%, Bypass0 except explicitly stated. Controls/readback/event setters outside callback clocks; control smoothing executes inside real callback.",
+  "device_architecture": "aarch64",
+  "cpu_parts": "A76 cores4/7 in timed callbacks; normal inherited scheduling",
+  "temporary_cleanup": "owned test binaries and synthetic payloads removed",
+  "comparisons": {
+    "48000-128-harmonic110-rolling063": {
+      "schema": "dsp-lab-paired-timing-v1",
+      "pair_count": 2,
+      "normalization": "raw batch totals divided only by explicit iterations",
+      "filtering": "none",
+      "statistics": {
+        "wall": {
+          "reference_seconds_per_iteration": {
+            "count": 2,
+            "undefined_count": 0,
+            "minimum": 0.000286047439453125,
+            "median": 0.0002861650712890625,
+            "maximum": 0.000286282703125,
+            "mad": 1.1763183593751884e-07
+          },
+          "candidate_seconds_per_iteration": {
+            "count": 2,
+            "undefined_count": 0,
+            "minimum": 0.006183259688476562,
+            "median": 0.006286097571289062,
+            "maximum": 0.006388935454101563,
+            "mad": 0.00010283788281250034
+          },
+          "speedup": {
+            "count": 2,
+            "undefined_count": 0,
+            "minimum": 0.04477231637541251,
+            "median": 0.04553597863423635,
+            "maximum": 0.046299640893060184,
+            "mad": 0.0007636622588238356
+          },
+          "reduction_percent": {
+            "count": 2,
+            "undefined_count": 0,
+            "minimum": -2133.5230360097407,
+            "median": -2096.6835008877756,
+            "maximum": -2059.8439657658105,
+            "mad": 36.83953512196513
+          }
+        },
+        "cpu": {
+          "reference_seconds_per_iteration": {
+            "count": 2,
+            "undefined_count": 0,
+            "minimum": 0.0002801794462890631,
+            "median": 0.00028021817871093835,
+            "maximum": 0.0002802569111328136,
+            "mad": 3.8732421875267015e-08
+          },
+          "candidate_seconds_per_iteration": {
+            "count": 2,
+            "undefined_count": 0,
+            "minimum": 0.00598414204980469,
+            "median": 0.0059956711435546935,
+            "maximum": 0.006007200237304696,
+            "mad": 1.1529093750002693e-05
+          },
+          "speedup": {
+            "count": 2,
+            "undefined_count": 0,
+            "minimum": 0.04665349914464629,
+            "median": 0.04673690962176645,
+            "maximum": 0.04682032009888661,
+            "mad": 8.341047712016186e-05
+          },
+          "reduction_percent": {
+            "count": 2,
+            "undefined_count": 0,
+            "minimum": -2043.4619446219067,
+            "median": -2039.6433636486836,
+            "maximum": -2035.8247826754607,
+            "mad": 3.8185809732229927
+          }
+        }
+      },
+      "pairs": [
+        {
+          "pair_index": 0,
+          "reference": {
+            "wall_seconds": 0.292912578,
+            "cpu_seconds": 0.2869037530000006,
+            "iterations": 1024,
+            "warmup_iterations": 263,
+            "raw_record": "48000-128-harmonic110-rolling063-pair0-reference.json",
+            "output_sha256": "79577dfdf5fd7e7d9f1ab265427aefb966d01304b79f3d19596930e681fb4557"
+          },
+          "candidate": {
+            "wall_seconds": 6.542269905,
+            "cpu_seconds": 6.127761459000003,
+            "iterations": 1024,
+            "warmup_iterations": 263,
+            "raw_record": "48000-128-harmonic110-rolling063-pair0-candidate.json",
+            "output_sha256": "b8cbdc8380faeb924d554ff9a2cf176309195d8a97440f90000b5e280da9f1c1"
+          },
+          "metadata": {
+            "order": [
+              "reference",
+              "candidate"
+            ],
+            "callback_summary": {
+              "reference": {
+                "deadline_seconds": 0.0026666666666666666,
+                "observed_wall_deadline_exceedances": 0,
+                "maximum_wall_deadline_fraction": 0.26677275,
+                "cpu_migrations": 0,
+                "cpu_ids": [
+                  4
+                ],
+                "filtering": "none",
+                "wall_seconds": {
+                  "p50": 0.000277674,
+                  "p95": 0.000631766,
+                  "p99": 0.00070338468,
+                  "max": 0.000711394
+                },
+                "cpu_seconds": {
+                  "p50": 0.00024514600000000164,
+                  "p95": 0.0006314579999999737,
+                  "p99": 0.0006377409100000103,
+                  "max": 0.000645167000000002
+                }
+              },
+              "candidate": {
+                "deadline_seconds": 0.0026666666666666666,
+                "observed_wall_deadline_exceedances": 713,
+                "maximum_wall_deadline_fraction": 3.479967375,
+                "cpu_migrations": 0,
+                "cpu_ids": [
+                  7
+                ],
+                "filtering": "none",
+                "wall_seconds": {
+                  "p50": 0.0068854120000000005,
+                  "p95": 0.00898761205,
+                  "p99": 0.009089387979999999,
+                  "max": 0.009279913
+                },
+                "cpu_seconds": {
+                  "p50": 0.006379041999999835,
+                  "p95": 0.00837604019999998,
+                  "p99": 0.00843848131999994,
+                  "max": 0.008481958999999817
+                }
+              }
+            }
+          },
+          "derived": {
+            "wall": {
+              "reference_seconds_per_iteration": 0.000286047439453125,
+              "candidate_seconds_per_iteration": 0.006388935454101563,
+              "speedup": 0.04477231637541251,
+              "reduction_percent": -2133.5230360097407
+            },
+            "cpu": {
+              "reference_seconds_per_iteration": 0.0002801794462890631,
+              "candidate_seconds_per_iteration": 0.00598414204980469,
+              "speedup": 0.04682032009888661,
+              "reduction_percent": -2035.8247826754607
+            }
+          }
+        },
+        {
+          "pair_index": 1,
+          "reference": {
+            "wall_seconds": 0.293153488,
+            "cpu_seconds": 0.28698307700000114,
+            "iterations": 1024,
+            "warmup_iterations": 263,
+            "raw_record": "48000-128-harmonic110-rolling063-pair1-reference.json",
+            "output_sha256": "79577dfdf5fd7e7d9f1ab265427aefb966d01304b79f3d19596930e681fb4557"
+          },
+          "candidate": {
+            "wall_seconds": 6.331657921,
+            "cpu_seconds": 6.151373043000008,
+            "iterations": 1024,
+            "warmup_iterations": 263,
+            "raw_record": "48000-128-harmonic110-rolling063-pair1-candidate.json",
+            "output_sha256": "b8cbdc8380faeb924d554ff9a2cf176309195d8a97440f90000b5e280da9f1c1"
+          },
+          "metadata": {
+            "order": [
+              "candidate",
+              "reference"
+            ],
+            "callback_summary": {
+              "candidate": {
+                "deadline_seconds": 0.0026666666666666666,
+                "observed_wall_deadline_exceedances": 712,
+                "maximum_wall_deadline_fraction": 3.3028845000000002,
+                "cpu_migrations": 0,
+                "cpu_ids": [
+                  4
+                ],
+                "filtering": "none",
+                "wall_seconds": {
+                  "p50": 0.0066077375,
+                  "p95": 0.0086685337,
+                  "p99": 0.00875725866,
+                  "max": 0.008807692
+                },
+                "cpu_seconds": {
+                  "p50": 0.006405000999999633,
+                  "p95": 0.008412162700000092,
+                  "p99": 0.00846632518000047,
+                  "max": 0.008522206999999948
+                }
+              },
+              "reference": {
+                "deadline_seconds": 0.0026666666666666666,
+                "observed_wall_deadline_exceedances": 0,
+                "maximum_wall_deadline_fraction": 0.268851,
+                "cpu_migrations": 0,
+                "cpu_ids": [
+                  4
+                ],
+                "filtering": "none",
+                "wall_seconds": {
+                  "p50": 0.0002798615,
+                  "p95": 0.0006322625499999999,
+                  "p99": 0.00070490984,
+                  "max": 0.000716936
+                },
+                "cpu_seconds": {
+                  "p50": 0.0002455834999999934,
+                  "p95": 0.000631166999999988,
+                  "p99": 0.0006375837700000181,
+                  "max": 0.0006416670000000124
+                }
+              }
+            }
+          },
+          "derived": {
+            "wall": {
+              "reference_seconds_per_iteration": 0.000286282703125,
+              "candidate_seconds_per_iteration": 0.006183259688476562,
+              "speedup": 0.046299640893060184,
+              "reduction_percent": -2059.8439657658105
+            },
+            "cpu": {
+              "reference_seconds_per_iteration": 0.0002802569111328136,
+              "candidate_seconds_per_iteration": 0.006007200237304696,
+              "speedup": 0.04665349914464629,
+              "reduction_percent": -2043.4619446219067
+            }
+          }
+        }
+      ]
+    }
+  },
+  "failures_retained": [
+    {
+      "attempt": 1,
+      "stage": "before remote construction",
+      "reason": "Frozen SDK Python closure missing mpc_discover; no transfer/load/callback"
+    },
+    {
+      "attempt": 2,
+      "stage": "device metadata",
+      "reason": "BusyBox ps rejects GNU -eo options; before transfer/load/callback"
+    },
+    {
+      "attempt": "recovery003/reuse-build001",
+      "stage": "source binding",
+      "reason": "New generator changed provenance hash; reuse correctly rejected, fresh full native/ARM64 build002 used"
+    }
+  ],
+  "audio_policy": "Synthetic source generated on MPC; no audio transferred. Private vocal files untouched. Scalar timing arrays and hashes returned.",
+  "claims": {
+    "actual_native_sdk_callbacks_on_mpc": true,
+    "all_timed_outputs_exact_to_own_untimed_preflight": true,
+    "quality_qualified": false,
+    "guided_profile_measured": false,
+    "installed_mpc_application_measured": false,
+    "physical_latency_measured": false,
+    "deadline_ready": false
+  }
+}

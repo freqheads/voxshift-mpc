@@ -1,0 +1,161 @@
+# Renderer selection and qualification
+
+VoxShift selects its renderer at build time in
+[`VoxShiftRenderer.h`](../../plugins/VoxShift/src/VoxShiftRenderer.h).
+Studio remains the default for MPC, native verification and VST3. A renderer
+choice adds no plugin parameter, preset, saved-state field or runtime quality
+menu. The thirteen native IDs and eight VST3 audio-control IDs remain the
+[existing compatibility contract](parameters.md).
+
+## Build choices
+
+| Renderer | Main build script | SDK definitions | VST3 CMake options |
+| --- | --- | --- | --- |
+| Studio | Omit `--renderer`, or `--renderer studio` | Defaults: Studio `1`, guided `0` | Defaults: Studio `ON`, guided `OFF` |
+| Common rolling | `--renderer rolling` | `VOXSHIFT_STUDIO_RENDERER=0` | `-DVOXSHIFT_STUDIO_RENDERER=OFF` |
+| Independent guided rolling | `--renderer rolling-independent` | Studio `0`, `VOXSHIFT_GUIDED_STEREO_RENDERER=1` | Studio `OFF`, `-DVOXSHIFT_GUIDED_STEREO_RENDERER=ON` |
+
+The full names of the two definitions are `VOXSHIFT_STUDIO_RENDERER` and
+`VOXSHIFT_GUIDED_STEREO_RENDERER`. Each accepts only `0` or `1`; guided stereo
+with Studio enabled is rejected. The optional Studio formant research models
+require Studio. Use separate CMake build directories and separately named
+native artifacts when comparing selections. Complete commands and dependencies
+are in [the build guide](../BUILD.md#experimental-rolling-builds).
+
+`VOXSHIFT_PROCESSOR_SOURCE` remains a separate explicit-wrapper override for
+frozen research projects. Leaving it empty uses the canonical selected wrapper.
+See [desktop builds](../../desktop/README.md#experimental-processor-builds).
+
+## Source-level selector
+
+The internal `voxshift_detail` namespace supplies these setup-time facilities:
+
+| Name | Contract |
+| --- | --- |
+| `SelectedEngine` | Alias for `vox::Engine`, `vox::RealtimeEngine` or `vox::GuidedStereoRealtimeEngine`. |
+| `rendererName` | Compile-time `const char*` naming `studio`, `rolling` or `rolling-independent`. |
+| `initialLatencySamples` | Initial latency metadata in samples. |
+| `declaredTailSamples` | Tail metadata using the SDK convention described below. |
+| `prepareSelectedEngine(SelectedEngine&, float sampleRate)` | Setup-only preparation with rate in Hz; returns `void`. |
+
+Minimal source integration, with selection supplied by compiler definitions:
+
+```cpp
+#include "VoxShiftRenderer.h"
+#include <memory>
+
+int main() {
+    auto engine = std::make_unique<voxshift_detail::SelectedEngine>();
+    voxshift_detail::prepareSelectedEngine(*engine, 48000.f);
+    vox::Controls controls;
+    engine->reset(controls);
+    float left = 0, right = 0;
+    engine->tick(.1f, .1f, left, right, controls);
+    return 0;
+}
+```
+
+This uses the engine's own timeline; Studio's optional native neutral-route
+policy is supplied by the full plugin wrapper, not by this minimal core call.
+
+The names are source-level integration details, not a stable binary ABI.
+`prepareSelectedEngine` accepts the audio sample rate in Hz and delegates to
+the selected engine. Supply a finite supported rate matching processing; call
+at a serialized, suspended lifecycle boundary. Rolling preparation can allocate
+its histories and can throw on invalid setup or allocation failure. Construct
+and prepare the large engine object outside the callback and retain one owner
+for chronological processing. Reset, tick and threading contracts remain those
+of [the Studio engine](engine.md) or [the rolling engine](../REALTIME_RENDERER.md#source-api-and-observations).
+
+For rolling builds, `rollingSettings()` returns the canonical setup snapshot:
+the natural source-line envelope, adaptive cycle transform and stable-energy
+analysis reference with provisional/stable-YIN policy. Both formats call the
+same setup helper. Its 1 ms maximum capture interval is a refresh policy, not
+a promise of 1 ms pitch acquisition or transformed output. Inspect the source
+when freezing all settings; partial generated-project settings otherwise retain
+`RealtimeSettings` defaults and do not implicitly copy this canonical profile.
+
+Both rolling engines return zero fixed queued samples. Studio's initial
+metadata is 2,048 samples; the native Studio wrapper can later select its
+documented immediate neutral route. A rolling tail metadata value of zero uses
+the SDK's unspecified-tail convention; it does not promise a zero-length tail.
+The desktop adapter retains its conservative tail estimate for that case.
+
+## Stereo policy
+
+Common rolling selects `vox::RealtimeEngine`. A phase-safe stable-energy
+reference supplies one mono analysis feed, avoiding cancellation from blindly
+averaging L+R. Waveform models and audible output remain separate stereo
+channels. This selection is intended for two channels carrying the same vocal
+pitch; it cannot establish independent left/right-note tracking.
+
+Guided rolling selects `vox::GuidedStereoRealtimeEngine`: a common analysis
+reference plus two local rendering lanes. It retains independent-note and
+coherent-phase checks at a higher compute/storage cost. Its complete reference
+and lane diagnostics must remain visible when validating it.
+
+The common-source functional policy retains the original independent-note
+measurement and unchanged criterion as a non-required observation. A false
+criterion stays false and is never counted as a common-source pass. Required
+common-source tests separately check equal, phase-offset, antiphase and
+one-sided vocal-like input. See [the declared stereo objectives](../ROLLING100_COMMON_TRACKER089.md#stereo-acceptance-policy).
+
+## Guided engine access
+
+`vox::GuidedStereoRealtimeEngine` has one processing owner and these interfaces:
+
+| Method | Contract |
+| --- | --- |
+| `prepare(float rate, const RealtimeSettings& settings = {})` | Setup at a finite supported rate in Hz; synchronizes all three engines and can allocate. |
+| `reset(const Controls& controls = {}) noexcept` | Clears reference/lane histories and synchronizes their reset epochs; serialized against processing. |
+| `tick(float left, float right, float& outLeft, float& outRight, const Controls&) noexcept` | Consumes one chronological stereo frame, publishes current-frame guidance internally, and writes caller-owned output floats. |
+| `latencySamples() const noexcept` | Returns `0` fixed queued samples. |
+| `settings() const noexcept` | Returns a copied common `RealtimeSettings` snapshot; all prepared lanes use it. |
+| `common() const noexcept` | Returns a borrowed const reference to the analysis engine. |
+| `lane(std::size_t channel) const noexcept` | Returns a borrowed const reference to rendering lane `0` or `1`; the caller must supply one of those indices. |
+| `stems() const noexcept` | Returns the audible left/right `RealtimeStems` value snapshot. |
+| `observation() const noexcept` | Returns a conservative compatibility projection; use the common and both lane observations for complete evidence. |
+
+Tick, reset and getters allocate nothing. The large owned engine belongs
+outside a small callback stack. Borrowed references do not outlive the parent
+engine, and const getters do not authorize concurrent queries while audio
+mutates history. Query at a serialized suspended boundary or publish a detached
+snapshot through a suitable handoff.
+
+Aggregate event counters sum the engines, frame age fields use conservative
+maxima, and carrier selection comes from the reference. Audible channel fields
+come from their actual lanes. This projection is not a substitute for all
+three component snapshots and cannot prove that either channel's pitch is
+correct. Current-frame guidance packets are tied to sample/rate/reset clocks;
+do not reuse one after its frame or across preparation/reset. Prefer the
+maintained composition to assembling those packets manually.
+
+## Native metadata and research observers
+
+Rolling builds omit the Studio-only `VxLt` latency-policy extension and its
+notification worker. Query capability before selecting a Studio policy; do not
+replace real transport by changing reported latency. The native comparison
+adapter can observe a selector-less binary as built, recording
+`legacy_as_built` rather than claiming a policy was selected.
+
+Canonical builds do not export private research diagnostics. The generated
+native adapter supports historical observer v1/v2 for a shared engine and
+explicit v3 for guided stereo. V3 retains the aggregate, common reference,
+both lanes, full settings and sample/rate/reset clocks. Observer formatting
+occurs only while suspended. Its detached validator checks schema and clock
+consistency; it does not certify pitch certainty, sound quality or latency.
+See [validation APIs](validation.md#experimental-streaming-renderer) and the
+[guided ABI study](../ROLLING100_GUIDED_NATIVE077.md).
+
+## Production gates
+
+Zero fixed output buffering, pitch acquisition, past model support,
+transformed-feature response, callback deadline and physical monitoring latency
+are separate claims. The rolling native/VST3 functional and preservation
+checks are useful evidence, but current MPC callbacks still miss their budget
+and cold/note response and listening remain unqualified. Neither rolling
+selection is the production default. Use [current validation scope](../VALIDATION.md#experimental-rolling-builds)
+and source-bound reports rather than inferring acceptance from an engine name
+or a zero latency field.
+
+Return to [API guide](../API.md).

@@ -1,0 +1,115 @@
+{
+  "schema": "voxshift-rolling100-guided-cpu084-preparation-v1",
+  "status": "built_awaiting_separate_root_execution",
+  "dsp_lab_pin": "c9708385e89e8054c9dfe0c6010d3214826f5036",
+  "source_freeze": {
+    "path": "/private/tmp/voxshift-rolling100-084/freeze001/freeze.json",
+    "sha256": "4b1c2ebe1c664754e724c7cb457e1c4e0edb24e032a0670d8c239c5efb4f8148"
+  },
+  "build": {
+    "path": "/private/tmp/voxshift-rolling100-084/build001/build.json",
+    "sha256": "8b93b9caa3951458ca750586dc7270299d0dca30930c3c8303a165d95289e1b7",
+    "artifact_count": 6,
+    "targets": [
+      "native",
+      "arm64"
+    ],
+    "all_commands_retained": true
+  },
+  "driver": {
+    "path": "/private/tmp/voxshift-rolling100-084/freeze001/driver.py",
+    "sha256": "024bcc1b6fe6ed397b9417233010b0049a4cb6636ba7041616ec95d1b8369e65"
+  },
+  "core_sha256": "0f98563c5576017191911d2df8e0501689dd05a86ff75c09b201d55f95d62207",
+  "guided_header_sha256": "f8930510c1b776ef73cfa6e2c1f47b15b9dee766832357b4d8a9a81fb9ff8dd5",
+  "generated_processor_sha256": "45c580d0c5ad1311a5afe3ffcfb0279279ef84cde6a794afca7c6c07bdd2cc97",
+  "native_adapter_sha256": "95e3b684a343efe45d3f0a5d4c7443d3e8656c86793b0aff9fc04abccd92df9a",
+  "variants": {
+    "studio063": {
+      "observer_version": 0,
+      "settings": null,
+      "declared_latency_samples": 2048,
+      "complete_source_exact_to063": true
+    },
+    "guided077": {
+      "observer_version": 3,
+      "channel_policy": "guided",
+      "settings": {
+        "maxCaptureIntervalMs": 1,
+        "modelGainTimeSeconds": 0.00035,
+        "minimumPitchWindowPeriods": 1,
+        "maximumFormantSemitones": 24,
+        "initializePitchFromFirstEstimate": true,
+        "invalidateModelOnUnvoiced": true,
+        "adaptivePitchAnalysis": true,
+        "allowProvisionalPitch": true,
+        "analysisReference": "stableEnergyChannel",
+        "stabilizeTargetPhase": false,
+        "scaleSourcePhaseResiduals": false,
+        "envelopeProfile": "sourceLineNaturalCubic",
+        "cycleTransformMode": "adaptiveSourceOversampled",
+        "preferStableYinOnCrossingConflict": true
+      },
+      "declared_latency_samples": 0,
+      "processor_exact_to077": true
+    }
+  },
+  "observer_policy": "Complete unchanged native pure validator plus all4snapshot settings/frame and3packet rate checks. Retain aggregate/reference/bothlanes and all failures/clocks. No projection or fallback.",
+  "plans": {
+    "smoke": {
+      "path": "/private/tmp/voxshift-rolling100-084/smoke-plan001.json",
+      "sha256": "c829a232f6119be78e212a498bc9d00ab38584835eae057c84d03010bf39580e",
+      "cases": 1,
+      "pairs": 2,
+      "executed_by_worker084": false
+    },
+    "ten_workload": {
+      "path": "/private/tmp/voxshift-rolling100-084/ten-workload-plan001.json",
+      "sha256": "7bb76b1dd4c98d8c331bba9facb0ceba5b1843a0503507e75549d0a38f746a45",
+      "cases": 10,
+      "pairs": 2,
+      "executed_by_worker084": false
+    },
+    "full": {
+      "path": "/private/tmp/voxshift-rolling100-084/full-plan001.json",
+      "sha256": "159b58e425c01cfbba33a3c886768d14332cf60b229b74c695cb337a4857e90c",
+      "cases": 160,
+      "pairs": 6,
+      "executed_by_worker084": false
+    }
+  },
+  "verification": {
+    "path": "/private/tmp/voxshift-rolling100-084/verification001.json",
+    "sha256": "2e1689b83b0ecc6f11210314021b47bd1d53d0816e0f69e50324b5ce8f61fae4",
+    "artifact_checks": 9,
+    "unit_tests": 13
+  },
+  "artifacts": {
+    "native": {
+      "runner": "f6b9a648d55b9bb8ea1cdcad647f281020fa2575057bca5c95b3c5c738a1b8f6",
+      "studio063": "ac626e40b172005a5f45f23e6284ebbccbd5ca7ea7db68c967453f5847a81620",
+      "guided077": "c677c0c0cb8871f2872e957fa97f050bbdcdf11ba55533ce98dcbdbde6cbeef4"
+    },
+    "arm64": {
+      "runner": "04a22a3a882d61019f9b8f597ad7e8cfbac96d326a24e6fd47c94458adbe8978",
+      "studio063": "2a79d86c43746ac2bd7176060f0f11a51c3fd8ec92af7b0dabb98d283372d070",
+      "guided077": "cd20e23bde011c6d1c080c16dbe6cacf2b00af9127cfb7a9a728cae511632e2b"
+    }
+  },
+  "scope": {
+    "worker084_callback_executions": 0,
+    "worker084_plugin_loads": 0,
+    "worker084_timed_executions": 0,
+    "worker084_device_connections": 0,
+    "private_audio_reads_or_transfers": 0,
+    "root_authorization_created_by_worker084": false,
+    "production_default_or_installed_plugin_changed": false,
+    "root_subsequent_execution_is_separate": "/private/tmp/voxshift-rolling100-mpc-guided-cpu-smoke001"
+  },
+  "limitations": [
+    "No CPU/deadline result in this preparation.",
+    "No quality, stereo, listening, physical-latency or universal transformed-response acceptance inferred.",
+    "Root must independently authorize each exact plan and quiet window; ten/full plans remain pending."
+  ],
+  "historical_preservation": "Existing070/075/root003 snapshots/results untouched; shared rolling defaults remain observer2. Frozen084source retains unused Prototype header from077precleanup; exact generated processor/core/header are unchanged."
+}

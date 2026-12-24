@@ -1,7 +1,7 @@
 // VoxShift: input -> pitch/formant -> drive -> aligned dry/wet -> output.
 // Original implementation by FreqHeads. SPDX-License-Identifier: MIT
 #include "mpc_plugin.h"
-#include "VoiceEngine.h"
+#include "VoxShiftRenderer.h"
 #include <chrono>
 #include <limits>
 #include <thread>
@@ -41,9 +41,9 @@ public:
     // 3 applied samples,4 capability. Policy changes require suspended audio.
     static constexpr int latencyPolicyMagic=MPC_FOURCC('V','x','L','t');
 private:
-    enum{Output,Pitch,Formant,Link,Mode,Drive,Mix,Bypass,MeterL,MeterR,Preset,ClipL,ClipR};vox::Engine engine_;
+    enum{Output,Pitch,Formant,Link,Mode,Drive,Mix,Bypass,MeterL,MeterR,Preset,ClipL,ClipR};voxshift_detail::SelectedEngine engine_;
     std::atomic<int> latencyPolicy_{int(LatencyPolicy::FixedStudio)};
-    std::atomic<int> appliedLatency_{vox::N},publishedLatency_{vox::N};
+    std::atomic<int> appliedLatency_{voxshift_detail::initialLatencySamples},publishedLatency_{voxshift_detail::initialLatencySamples};
     std::atomic<bool> suspended_{true},processing_{false},nativeOpened_{false},stopLatencyWorker_{false};
     std::atomic_flag publishingLatency_=ATOMIC_FLAG_INIT;
     std::thread latencyWorker_;
@@ -56,7 +56,7 @@ private:
         return supportsAdaptiveLatency()&&latencyPolicy_.load(std::memory_order_acquire)==int(LatencyPolicy::AdaptiveNeutral);
     }
     void resetRoute(const vox::Controls& controls){
-        const bool direct=adaptivePolicy()&&voxshift_detail::neutralTargets<vox::Engine>(controls);
+        const bool direct=adaptivePolicy()&&voxshift_detail::neutralTargets<voxshift_detail::SelectedEngine>(controls);
         route_=direct?Route::Direct:Route::Studio;fadePosition_=0;
         inputQuiet_=outputsQuiet_=neutralSettledAge_=0;routeClock_=lastQuietScan_=0;
         // Custom older engines can retain a generated, rate-dependent fixed
@@ -109,7 +109,7 @@ private:
         }
     }
     void beginStudioIfRequested(const vox::Controls& controls){
-        if(route_!=Route::Direct||voxshift_detail::neutralTargets<vox::Engine>(controls))return;
+        if(route_!=Route::Direct||voxshift_detail::neutralTargets<voxshift_detail::SelectedEngine>(controls))return;
         // This scan runs once for this route change, before consuming any new
         // input in the callback. A queued hit must not be silently discarded.
         if(voxshift_detail::queuedPeak(engine_)<=1.e-8f){
@@ -122,7 +122,7 @@ private:
         if(route_!=Route::Studio||neutralSettledAge_<vox::N+vox::H||
            inputQuiet_<2*vox::N||outputsQuiet_<vox::H||routeClock_-lastQuietScan_<std::uint64_t(vox::H))return;
         lastQuietScan_=routeClock_;
-        if(!voxshift_detail::neutralTargets<vox::Engine>(controls)||
+        if(!voxshift_detail::neutralTargets<voxshift_detail::SelectedEngine>(controls)||
            !voxshift_detail::neutralSettled(engine_,controls)||voxshift_detail::queuedPeak(engine_)>1.e-8f)return;
         route_=Route::Direct;appliedLatency_.store(0,std::memory_order_release);
     }
@@ -218,7 +218,7 @@ private:
     }
     static mpc::PluginInfo makeInfo(){
         mpc::PluginInfo i;i.name="VoxShift";i.vendor="FreqHeads";i.uniqueId=MPC_FOURCC('F','z','h','R');
-        i.version=200;i.numInputs=2;i.numOutputs=2;i.latencySamples=vox::N;i.tailSamples=vox::N;return i;
+        i.version=200;i.numInputs=2;i.numOutputs=2;i.latencySamples=voxshift_detail::initialLatencySamples;i.tailSamples=voxshift_detail::declaredTailSamples;return i;
     }
 public:
     VoxShift():mpc::Plugin(makeInfo()){
@@ -251,7 +251,7 @@ public:
     }
     ~VoxShift()override{stopNativeLatencyWorker();}
     static constexpr bool supportsAdaptiveLatency()noexcept{
-        return voxshift_detail::HasImmediateOutput<vox::Engine>::value;
+        return voxshift_detail::HasImmediateOutput<voxshift_detail::SelectedEngine>::value;
     }
     LatencyPolicy latencyPolicy()const noexcept{
         return LatencyPolicy(latencyPolicy_.load(std::memory_order_acquire));
@@ -260,6 +260,7 @@ public:
     // Quiescent setup only. Native factory chooses AdaptiveNeutral; embedded
     // desktop processors retain FixedStudio unless an adapter selects otherwise.
     bool selectLatencyPolicy(LatencyPolicy policy){
+        if(!supportsAdaptiveLatency())return false;
         if((policy!=LatencyPolicy::FixedStudio&&policy!=LatencyPolicy::AdaptiveNeutral)||
            (policy==LatencyPolicy::AdaptiveNeutral&&!supportsAdaptiveLatency())||
            !suspended_.load(std::memory_order_acquire)||processing_.load(std::memory_order_acquire))return false;
@@ -278,7 +279,7 @@ public:
     static VstIntPtr nativeDispatcher(AEffect* effect,VstInt32 opcode,VstInt32 index,VstIntPtr value,void* ptr,float opt){
         auto* plugin=static_cast<VoxShift*>(mpc::detail::self(effect));
         if(!plugin)return 0;
-        if(opcode==effVendorSpecific&&index==latencyPolicyMagic){
+        if(supportsAdaptiveLatency()&&opcode==effVendorSpecific&&index==latencyPolicyMagic){
             switch(value){
                 case 0:return 1;
                 case 1:return int(plugin->latencyPolicy());
@@ -312,7 +313,11 @@ public:
         return mpc::detail::dispatcher(effect,opcode,index,value,ptr,opt);
     }
     void prepare(double sr,int)override{
-        engine_.prepare(float(sr));meterRelease_=std::exp(-1.f/(.25f*float(sr)));
+        voxshift_detail::prepareSelectedEngine(engine_,float(sr));
+#if !VOXSHIFT_STUDIO_RENDERER
+        setLatency(engine_.latencySamples());
+#endif
+        meterRelease_=std::exp(-1.f/(.25f*float(sr)));
         meterInterval_=std::max(1,int(std::lround(sr/30)));
         fadeSamples_=std::max(1,int(std::lround(sr*.005)));reset();
     }

@@ -67,8 +67,25 @@ covers its separate ARM32/ARM64 toolchain.
 
 ## Experimental processor builds
 
+Studio remains the default. The canonical wrapper also supports these explicit
+development selections:
+
+| CMake options | Renderer |
+| --- | --- |
+| Defaults | Studio; fixed 2,048-sample VST3 timeline |
+| `-DVOXSHIFT_STUDIO_RENDERER=OFF` | Common rolling tracker with stereo audio output |
+| `-DVOXSHIFT_STUDIO_RENDERER=OFF -DVOXSHIFT_GUIDED_STEREO_RENDERER=ON` | Guided independent-note stereo rolling |
+
+Use a separate build directory and the same JUCE/Python arguments shown above.
+The common tracker is for a stereo recording of one voice; it cannot claim
+independent left/right-note tracking. Both rolling builds physically omit the
+fixed output queue, but current MPC callback timing and sound qualification do
+not support a production-default promotion. See
+[renderer contracts](../docs/api/renderers.md) and
+[current validation](../docs/VALIDATION.md#experimental-rolling-builds).
+
 `VOXSHIFT_PROCESSOR_SOURCE` is an optional CMake `FILEPATH`. Leave it empty for
-the canonical Studio processor. An explicit path must name an existing
+the canonical selected processor (Studio with default options). An explicit path must name an existing
 compatible VoxShift wrapper source; invalid paths fail configuration. Both the
 adapter and its independent native test instance include that exact file.
 There is no automatic source substitution or runtime engine switch.
@@ -95,7 +112,7 @@ tail retains the existing conservative 2,048-sample tail estimate. Hosts still
 apply their own buffers and latency treatment.
 
 Default builds retain the Studio-specific 2,048-sample and internal Studio
-engine sound checks. Explicit processor builds run exact selected-native versus
+engine sound checks. Canonical rolling and explicit processor builds run exact selected-native versus
 adapter comparisons, state, controls, automation and editor checks; their logs
 separately identify the Studio-only internal-engine legacy sound oracles as
 inapplicable. Loading the exported bundle and comparing it with the matching

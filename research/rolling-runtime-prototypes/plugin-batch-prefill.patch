@@ -1,0 +1,33 @@
+--- a/plugins/VoxShift/src/LowLatencyVoiceEngine.h
++++ b/plugins/VoxShift/src/LowLatencyVoiceEngine.h
+@@ -423,9 +423,29 @@
+         generation.tableSize=n;
+         generation.maximumHarmonic=std::min(n/2-1,int(std::floor(rate_*.5/hz_)));
+         while(generation.maximumHarmonic>0&&generation.maximumHarmonic*hz_>=rate_*.5)--generation.maximumHarmonic;
++        // Private feasibility: compute the same history phase/weights once for
++        // both independent channels. Retain the original path on rejection.
++        const std::array<const dsp_lab::runtime::DelayLine<double>*,2> histories{
++            &channels_[0].raw,&channels_[1].raw};
++        const std::array<std::size_t,2> capacities{historyCapacity_,historyCapacity_};
++        bool sourcesPrepared=true;
++        for(int i=0;i<n;++i){
++            const double sourceSample=generation.start+period*i/n;
++            const double age=double(clock_)-sourceSample+1.,base=std::floor(age);
++            std::array<double,2> values{};
++            if(base<double(Sinc::rightSupport)||base>double(historyCapacity_-Sinc::leftSupport-3)
++                ||!reader_.readHistories(histories,capacities,age,values)){
++                sourcesPrepared=false;break;
++            }
++            for(int channel=0;channel<2;++channel){
++                auto& model=generation.channel[std::size_t(channel)];
++                model.source[std::size_t(i)]=values[std::size_t(channel)];
++                model.spectrum[std::size_t(i)]=Complex(values[std::size_t(channel)],0.);
++            }
++        }
+         for(int channel=0;channel<2;++channel){
+             auto& model=generation.channel[std::size_t(channel)];
+-            for(int i=0;i<n;++i){
++            if(!sourcesPrepared)for(int i=0;i<n;++i){
+                 const double value=historySample(channel,generation.start+period*i/n);
+                 model.source[std::size_t(i)]=value;model.spectrum[std::size_t(i)]=Complex(value,0.);
+             }

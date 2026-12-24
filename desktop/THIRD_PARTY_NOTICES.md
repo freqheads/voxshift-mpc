@@ -1,7 +1,8 @@
 # VoxShift VST3 notices
 
-VoxShift's source and bundled MPC Plugin SDK code use the MIT license supplied
-as `VoxShift-MPC-SDK-LICENSE.txt`. The shared DSP Lab blocks use the MIT license
+VoxShift's source uses the MIT license supplied as `VoxShift-LICENSE.txt`.
+The bundled MPC Plugin SDK uses the MIT license supplied as
+`VoxShift-MPC-SDK-LICENSE.txt`. The shared DSP Lab blocks use the MIT license
 in `DSP-Lab-LICENSE.txt`.
 
 This desktop build uses JUCE 8.0.12. JUCE modules are dual-licensed under AGPLv3

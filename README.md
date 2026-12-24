@@ -49,13 +49,19 @@ to create the MPC package or VST3 bundle.
    character without changing the requested pitch.
 4. Lower Mix to blend with the original, then adjust Output to leave headroom.
 
-On MPC, Neutral in Transpose starts with **no added plugin delay**. Pitch or
+Normal builds use the **Studio** renderer. On MPC, Neutral in Transpose starts
+with **no added plugin delay**. Pitch or
 Formant shifts, Quantize and Robot use **2,048 samples**, about **42.7 ms at
 48 kHz**. After returning the controls to neutral, the immediate path resumes
-when the audio and processing tail are quiet. VST3 always uses 2,048 samples.
+when the audio and processing tail are quiet. Studio VST3 always uses 2,048 samples.
 See [latency and input limits](docs/USER_GUIDE.md#latency-and-input-limits) before
 using shifts for live monitoring. Quantize is chromatic; there is no key/scale
 selector or MIDI melody input.
+
+Developers can explicitly build the experimental rolling renderers. Their zero
+fixed output queue does not establish zero pitch-acquisition or monitoring
+latency, and current MPC CPU results do not qualify them for production. See
+[renderer build choices](docs/BUILD.md#experimental-rolling-builds).
 
 ## Guides
 

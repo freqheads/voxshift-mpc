@@ -1,0 +1,130 @@
+{
+  "schema": "voxshift-rolling100-default-readiness081-v1",
+  "purpose": "Private build-time guided-rolling selector candidate; production promotion remains unqualified",
+  "live_default_changed": false,
+  "private_audio_access": false,
+  "device_install_or_access": false,
+  "cpu_timing": false,
+  "listening": false,
+  "shared_runtime_pin": "c9708385e89e8054c9dfe0c6010d3214826f5036",
+  "core_sha256": "0f98563c5576017191911d2df8e0501689dd05a86ff75c09b201d55f95d62207",
+  "guided_header_sha256": "f8930510c1b776ef73cfa6e2c1f47b15b9dee766832357b4d8a9a81fb9ff8dd5",
+  "selector_patch_sha256": "1230c5eddfdd31465af0e658cf5d259fb9cff47dcac80c98575305728163d6fb",
+  "files": [
+    {
+      "path": "BUILD_VOXSHIFT.py",
+      "before_sha256": "cc2d41eca2363c81b2088dab5aa7e84c7b0c158d34dcd47ec94da605790b61b5",
+      "after_sha256": "30c0f5ed4d8c4f30f2c25e793c6c223835745a094e03764f31465c01fe2c646e"
+    },
+    {
+      "path": "desktop/CMakeLists.txt",
+      "before_sha256": "519564a66c52fb6f40ae8b83628c1bd447fc9388e68f8926aca65f9d66c4b7f9",
+      "after_sha256": "87b304d45eaae43fb3fab92f06cd32e1ae27c2b0c585f57081b5a6029579501f"
+    },
+    {
+      "path": "plugins/VoxShift/src/VoxShift.cpp",
+      "before_sha256": "7222ff903a1333705e1768b510ccaa81c4fb032136b2ad279b282d20c1d09d05",
+      "after_sha256": "fb6bcaa1684e6c576197c3e26675cc5869de1b5a501b2052f36e094cdee31dc9"
+    },
+    {
+      "path": "plugins/VoxShift/scripts/verify_audio.py",
+      "before_sha256": "a67bcac45b8d864a346732a01b4cef256b363d7395119b45df12d11df87cb60c",
+      "after_sha256": "0dacc0f5e03640c07ad1798fc7832c75340cc7c009cdea2bfa4c24a86429d380"
+    },
+    {
+      "path": "plugins/VoxShift/src/VoxShiftRenderer.h",
+      "before_sha256": null,
+      "after_sha256": "c270845cc6f6bf4ab1d3cdbdf4d261d103f1df5c260fbd4801c5054b5c3f0d22"
+    }
+  ],
+  "variants": [
+    {
+      "variant": "guided-rolling",
+      "native_library_sha256": "96473beba2228d890196db024676afdd007ab361f57c85b6e815c6f3ebb11f23",
+      "contract_binary_sha256": "ce5af045edc20dc288818082665092876a727a9837b70d3485fdddd1a64984bf",
+      "explicit_studio_macro": 0,
+      "result": {
+        "studio": false,
+        "parameter_ids": 13,
+        "programs": 7,
+        "rates": 5,
+        "zero_shifted_rates": 5,
+        "threads_before": 1,
+        "threads_open": 1,
+        "threads_processed": 1,
+        "threads_immediate_close": 1,
+        "vendor_version": 0,
+        "passed": true
+      }
+    },
+    {
+      "variant": "studio",
+      "native_library_sha256": "db7aa11faaf1683b91f24a314c6d260b67f3925134b5d0d02ff7d99c5548fe35",
+      "contract_binary_sha256": "6fd921eb7304c8f555542d14cc26dc7b94a8273a8bf23d04f1ec8aa85236f6b2",
+      "explicit_studio_macro": 1,
+      "result": {
+        "studio": true,
+        "parameter_ids": 13,
+        "programs": 7,
+        "rates": 5,
+        "zero_shifted_rates": 0,
+        "threads_before": 1,
+        "threads_open": 2,
+        "threads_processed": 2,
+        "threads_immediate_close": 1,
+        "vendor_version": 1,
+        "passed": true
+      }
+    }
+  ],
+  "checks": {
+    "patch_applies_check": true,
+    "python_syntax": [
+      {
+        "path": "BUILD_VOXSHIFT.py",
+        "passed": true
+      },
+      {
+        "path": "plugins/VoxShift/scripts/verify_audio.py",
+        "passed": true
+      }
+    ],
+    "invalid_selection": [
+      {
+        "defines": [
+          "VOXSHIFT_STUDIO_RENDERER=2"
+        ],
+        "returncode": 1,
+        "expected_error": "VOXSHIFT_STUDIO_RENDERER must be 0 or 1",
+        "expected_error_observed": true
+      },
+      {
+        "defines": [
+          "VOXSHIFT_STUDIO_RENDERER=0",
+          "VOXSHIFT_EXPERIMENTAL_FORMANT=1"
+        ],
+        "returncode": 1,
+        "expected_error": "Studio formant research models require VOXSHIFT_STUDIO_RENDERER=1",
+        "expected_error_observed": true
+      }
+    ],
+    "unchanged_canonical_regions": [
+      "link-controls-meters",
+      "parameter-program-schema",
+      "state-and-control-methods",
+      "audio-callback"
+    ]
+  },
+  "test_correction": {
+    "first_attempt_failed": true,
+    "cause": "The new contract incorrectly abbreviated four telemetry IDs; the canonical IDs were unchanged. Corrected only the new private test expected names. First attempt source/result retained.",
+    "product_code_changed_for_correction": false
+  },
+  "qualification_limits": [
+    "Native SDK libraries compiled; lifecycle contract includes the selected processor source. Exported native library host and VST3 gates are not rerun here.",
+    "Contract validates declared zero delay at five rates, not transformed-feature response time or physical monitoring latency.",
+    "Whole callback CPU/deadline/noalloc, dynamic quality/levels/tails, cross-rate transformed stereo, natural-vocal/listening and installed MPC acceptance remain separate.",
+    "Default promotion patch omits the active realtime_native.py generator; selected-wrapper support must be ported without rewriting old freezes.",
+    "Compile used explicit VOXSHIFT_STUDIO_RENDERER=0/1; ordinary absent-definition build selection is declared in the header and remains a final build gate."
+  ]
+}

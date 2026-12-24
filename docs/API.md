@@ -8,6 +8,7 @@ guides are for integrations, tests and contributions.
 | --- | --- |
 | Process audio with the shared C++ engine | [DSP engine](api/engine.md) |
 | Map controls, presets and saved state | [Parameters and state](api/parameters.md) |
+| Select Studio, common rolling or guided stereo | [Renderer selection](api/renderers.md) |
 | Render the actual native plugin or check a change | [Validation tools](api/validation.md) |
 | Build either plugin format | [Build guide](BUILD.md) |
 | Extend reusable test/runtime components | [DSP Lab integration](DSP_LAB.md) |
@@ -19,11 +20,17 @@ The engine lives in [`VoiceEngine.h`](../plugins/VoxShift/src/VoiceEngine.h).
 The MPC adapter is [`VoxShift.cpp`](../plugins/VoxShift/src/VoxShift.cpp), using
 the bundled SDK. The VST3 adapter lives in [`desktop/`](../desktop/README.md)
 and uses JUCE around the canonical MPC processor. Both formats use the same
-production engine, normalized control conversion and programs. VST3 keeps a
-fixed 2,048-sample delay. Native MPC uses the documented
+selected engine, normalized control conversion and programs. Normal builds
+select Studio: its VST3 keeps a fixed 2,048-sample delay, while native MPC uses the documented
 [adaptive latency policy](api/parameters.md#latency-policies): genuinely neutral
 Transpose can start direct, while shifted or tuning processing retains the
 original delayed engine.
+
+Explicit rolling builds select a different processing algorithm and report its
+actual zero fixed output queue. They do not advertise the Studio-only latency
+policy extension or start its notification worker. They retain the control IDs
+and state schema, but require separate CPU, sound, latency and listening
+qualification. See [renderer contracts](api/renderers.md).
 
 The core is a source-level C++17 API, not a stable shared-library ABI. Native
 parameter IDs, format identities and accepted saved-state formats are
@@ -32,7 +39,7 @@ MPC and VST3 state containers are format-specific and are not interchangeable.
 
 Generic signals, hosting support, file I/O, metrics, browser transport, temporary
 storage, provenance and CPU statistics belong in the pinned DSP Lab package.
-The [shared API reference](https://github.com/freqheads/dsp-lab/blob/c9708385e89e8054c9dfe0c6010d3214826f5036/docs/API.md)
+The [shared API reference](https://github.com/freqheads/dsp-lab/blob/9f0ef1e3e25f8ff4f285fbb8b0792a1737a77644/docs/API.md)
 documents those mechanisms; VoxShift owns its control mappings, composition,
 fixtures and acceptance criteria.
 

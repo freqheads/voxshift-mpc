@@ -1,0 +1,129 @@
+{
+  "schema": "voxshift-rolling100-cpu-deadline070-preparation-v1",
+  "status": "ready_awaiting_root_bound_quiet_window",
+  "objective": "Prepare comparable actual native SDK callback timing; no timing/quality/physical latency result.",
+  "current_source_core_sha256": "39a30e2285d9ccdb1139c0a2e1738f6843b549a0cecd024c3895222e5a91f5a9",
+  "dsp_lab": {
+    "package": "freqheads-dsp-lab",
+    "version": "1.2.0.dev12",
+    "source_commit": "c9708385e89e8054c9dfe0c6010d3214826f5036"
+  },
+  "source_freeze": {
+    "path": "/private/tmp/voxshift-rolling100-070/freeze005/freeze.json",
+    "sha256": "09a68cea78c4c59ced08c74e91e0365dac864d4a1b75e281513992c41949f0e4"
+  },
+  "protocol": {
+    "path": "/private/tmp/voxshift-rolling100-070/freeze005/protocol.json",
+    "sha256": "845cc3f7c03e192239ca7dfbe815efdd5ea450e3ef1ac5a9be96ceaef263e355",
+    "matrix_cells": 160
+  },
+  "build": {
+    "path": "/private/tmp/voxshift-rolling100-070/build005/build.json",
+    "sha256": "bb8f250bba05018ddff3291f95d8405a42b44c9a565e367c1faebb9666867e64",
+    "status": "built_no_timings",
+    "toolchains": {
+      "zig_argv": [
+        "/private/tmp/voxshift-formant-env/bin/python",
+        "-m",
+        "ziglang"
+      ],
+      "zig_version": "0.13.0",
+      "native_compiler": "Apple clang version 21.0.0 (clang-2100.3.34.2)\nTarget: arm64-apple-darwin25.6.0\nThread model: posix\nInstalledDir: /Library/Developer/CommandLineTools/usr/bin\n"
+    },
+    "targets": {
+      "native": {
+        "libraries": {
+          "studio063": {
+            "path": "/private/tmp/voxshift-rolling100-070/build005/native/studio063.dylib",
+            "sha256": "0c6f1bb42c8efef167e316e17864f4b42382f1655f2c4d42f61d4f306817122f",
+            "file": "/private/tmp/voxshift-rolling100-070/build005/native/studio063.dylib: Mach-O 64-bit dynamically linked shared library arm64"
+          },
+          "rolling063": {
+            "path": "/private/tmp/voxshift-rolling100-070/build005/native/rolling063.dylib",
+            "sha256": "b20998ba8fe6801ad772242aa837219aef95f122262870f7edf69bf90af0950d",
+            "file": "/private/tmp/voxshift-rolling100-070/build005/native/rolling063.dylib: Mach-O 64-bit dynamically linked shared library arm64"
+          }
+        },
+        "runner": {
+          "path": "/private/tmp/voxshift-rolling100-070/build005/native/callback-probe",
+          "sha256": "e1f2cdbeb2d486fd97192daf265f4206620d988fc4c532c1de0e0e5190042ecf",
+          "file": "/private/tmp/voxshift-rolling100-070/build005/native/callback-probe: Mach-O 64-bit executable arm64"
+        }
+      },
+      "arm64": {
+        "libraries": {
+          "studio063": {
+            "path": "/private/tmp/voxshift-rolling100-070/build005/arm64/studio063.so",
+            "sha256": "2a79d86c43746ac2bd7176060f0f11a51c3fd8ec92af7b0dabb98d283372d070",
+            "file": "/private/tmp/voxshift-rolling100-070/build005/arm64/studio063.so: ELF 64-bit LSB shared object, ARM aarch64, version 1 (SYSV), dynamically linked, stripped"
+          },
+          "rolling063": {
+            "path": "/private/tmp/voxshift-rolling100-070/build005/arm64/rolling063.so",
+            "sha256": "d1b3132a64e58c382123f87dc090537f1b76025ee81acc9542191adb84a80710",
+            "file": "/private/tmp/voxshift-rolling100-070/build005/arm64/rolling063.so: ELF 64-bit LSB shared object, ARM aarch64, version 1 (SYSV), dynamically linked, stripped"
+          }
+        },
+        "runner": {
+          "path": "/private/tmp/voxshift-rolling100-070/build005/arm64/callback-probe",
+          "sha256": "b9ffc6807f742799a67de3ffb7cd50546fc6ec2f97df99bcb9295fe7752c3739",
+          "file": "/private/tmp/voxshift-rolling100-070/build005/arm64/callback-probe: ELF 64-bit LSB executable, ARM aarch64, version 1 (SYSV), dynamically linked, interpreter /lib/ld-linux-aarch64.so.1, for GNU/Linux 2.0.0, with debug_info, not stripped"
+        }
+      }
+    }
+  },
+  "plans": {
+    "smoke": {
+      "path": "/private/tmp/voxshift-rolling100-070/smoke-plan005.json",
+      "sha256": "453b830ad3177a9c398eecfe551e31f74925907841a9aa3d599017daf08e5739",
+      "cells": 1,
+      "pairs": 2
+    },
+    "full": {
+      "path": "/private/tmp/voxshift-rolling100-070/full-plan005.json",
+      "sha256": "17853db1fd5180129d09b20576744a3cfc32a53830a5e235919d857aaad25c1e",
+      "cells": 160,
+      "pairs": 6
+    }
+  },
+  "verification": {
+    "path": "/private/tmp/voxshift-rolling100-070/verification005.json",
+    "sha256": "f63feb30ab1d313753dc4b0fcfeb89b2d456f0e8854886b00b7a7886adfd8842",
+    "unit_tests_passed": 4,
+    "actual_negative_guard_checks_passed": 4
+  },
+  "changed_files": {
+    "comparison/rolling100_cpu_deadline.py": "b3ac81a97416c4ccfd7d0ed48efa8a174191e1e3c5cce9a4a0a6a18d4f5906c7",
+    "comparison/rolling100_cpu_deadline_probe.cpp": "051e284ca6c458824a56d560c93ae4d31abf82eadcf5a6df07191d7f7775364b",
+    "tests/test_rolling100_cpu_deadline.py": "5b3eeec228c5d8f3bd01c1cb14b0dfc66f0441c9a184f2d1b9aa8ff8512feb46",
+    "docs/ROLLING100_CPU_DEADLINE.md": "4a28e1db0f155c24d8e99afb7329ed39ad28465ce79c4f3504af80a4e81f17dc"
+  },
+  "prior_attempts": [
+    {
+      "path": "/private/tmp/voxshift-rolling100-070/build003/build.json",
+      "status": "compile_failed_retained",
+      "reason": "C++ unqualified apply name collided with std::apply; fixed in fresh snapshot."
+    },
+    {
+      "path": "/private/tmp/voxshift-rolling100-070/build004/build.json",
+      "status": "not_selected_retained",
+      "reason": "Studio exact missing observer export caused SDK link-map retry; fresh005 wildcard map has no retry for either variant."
+    }
+  ],
+  "callback_executions": 0,
+  "timed_callback_executions": 0,
+  "plugin_loads": 0,
+  "arm_execution": false,
+  "device_transfers": false,
+  "scheduling_changes": false,
+  "private_audio_read_or_transferred": false,
+  "main_install_defaults_pin_unchanged": true,
+  "stereo069_binding": "Deferred: worker069V2 still fails strict dynamic same-waveform rejoin, no promotion/timing.",
+  "root_next_step": "Coordinate quiet window; write unexpired authorization bound to exact chosen planSHA,target,host; run initial smoke preflight/timing. No new user permission is required by this already authorized task.",
+  "limits": [
+    "No actual plugin callback/preflight or CPU/deadline evidence has run yet.",
+    "ARM64 artifacts are cross-built only; actual MPC audio-host/physical monitor not exercised.",
+    "Synthetic voice-like fixtures only; no actual vocal CPU/quality claim.",
+    "32/64 callback sizes use SDK prepared capacity128.",
+    "No output gain, delay, phase, polarity, normalization or timer-overhead fitting."
+  ]
+}

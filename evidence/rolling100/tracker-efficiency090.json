@@ -1,0 +1,172 @@
+{
+  "schema": "voxshift-rolling100-tracker-efficiency090-v1",
+  "status": "private_candidate_exact_cohort_passed_cpu_unmeasured",
+  "objective": "Behavior-preserving shared rolling-YIN loop partition and history-read hoist; no precision, range, history, latency or cadence change",
+  "baseline_shared_commit": "c9708385e89e8054c9dfe0c6010d3214826f5036",
+  "live_shared_source_edited": false,
+  "live_plugin_dsp_edited": false,
+  "candidate": {
+    "patch_sha256": "2ab41d58c492ce7d273c5dfe24696d355800ad38498dda712a9f2b85215948cb",
+    "patch_local": "/private/tmp/voxshift-rolling100-090/tracker-loop-prefix.patch",
+    "unified_diff": "--- a/src/dsp_lab/include/dsp_lab/runtime_pitch.hpp\n+++ b/src/dsp_lab/include/dsp_lab/runtime_pitch.hpp\n@@ -167,23 +167,32 @@\n         }\n         if (nonzeroEnergy_ == 0) energy_.clear();\n \n-        for (std::size_t lag = 1; lag <= maximumLag_ + 1; ++lag) {\n-            if (count_ >= lag) {\n-                const double delta = sample - ago(lag);\n-                const double newest = roundedSquare(delta);\n-                differences_[lag].add(newest);\n-                if (newest != 0.) ++nonzeroPairs_[lag];\n-            }\n-            if (count_ >= window + lag) {\n-                const double delta = ago(window) - ago(window + lag);\n-                const double oldest = roundedSquare(delta);\n-                differences_[lag].add(-oldest);\n-                if (oldest != 0.) --nonzeroPairs_[lag];\n-            }\n-            // Exact cancellation policy for a genuinely all-zero current\n-            // difference window, not a tolerance on normalized pitch evidence.\n+        // Complete removal pairs form a prefix of all available newest pairs.\n+        // Keep each lag's rounded newest-add/oldest-remove order unchanged.\n+        const auto available = std::min(count_, maximumLag_ + 1);\n+        const auto removable = count_ >= window\n+            ? std::min(count_ - window, maximumLag_ + 1) : std::size_t(0);\n+        const double oldestSample = removable ? ago(window) : 0.;\n+        for (std::size_t lag = 1; lag <= removable; ++lag) {\n+            const double delta = sample - ago(lag);\n+            const double newest = roundedSquare(delta);\n+            differences_[lag].add(newest);\n+            if (newest != 0.) ++nonzeroPairs_[lag];\n+            const double oldDelta = oldestSample - ago(window + lag);\n+            const double oldest = roundedSquare(oldDelta);\n+            differences_[lag].add(-oldest);\n+            if (oldest != 0.) --nonzeroPairs_[lag];\n             if (nonzeroPairs_[lag] == 0) differences_[lag].clear();\n         }\n+        for (std::size_t lag = removable + 1; lag <= available; ++lag) {\n+            const double delta = sample - ago(lag);\n+            const double newest = roundedSquare(delta);\n+            differences_[lag].add(newest);\n+            if (newest != 0.) ++nonzeroPairs_[lag];\n+            if (nonzeroPairs_[lag] == 0) differences_[lag].clear();\n+        }\n+        // Larger lags have never received a pair since prepare/reset; their\n+        // cleared sums and counters already equal the original inactive path.\n \n         if (++write_ == history_.size()) write_ = 0;\n         if (count_ < history_.size()) ++count_;\n",
+    "header_sha256": "f14e39ef80b6ed0362702b4641a402b44ba116aa2ef1e91e02c7f53855a3b6ed",
+    "parent_header_sha256": "72b183a7a0b7377f57e9019f4d3ddbbe74d0164d951865ad5efc66e29bd19b0b",
+    "changes": [
+      "Partition lags into newest-and-removal prefix and newest-only prefix; skip still-unwritten inactive suffix.",
+      "Hoist the identical oldest input read out of the removal loop."
+    ],
+    "unchanged": [
+      "Sum::add exact expression/order",
+      "volatile roundedSquare materialization",
+      "per-lag newest-add before oldest-remove",
+      "zero-pair exact clear policy",
+      "configuration/curve selection/update cadence",
+      "history/reset/move/nonfinite/allocation contracts",
+      "class state and public API"
+    ]
+  },
+  "validation": {
+    "component_contract_executions": 24,
+    "contract_groups": [
+      "configuration",
+      "oracle",
+      "reset",
+      "cadence",
+      "moves",
+      "signals",
+      "drift",
+      "allocation"
+    ],
+    "component_policies": [
+      "production",
+      "off",
+      "fast"
+    ],
+    "differential": [
+      {
+        "policy": "production",
+        "exact": true,
+        "trace_sha256": "6eaeedadda86dbe1058244dd4b0fcacfbd13649dc1d796b67c375c085c34dddd",
+        "trace_bytes": 36188444,
+        "counters": {
+          "configurations": 30,
+          "pushes": 185494,
+          "full_curve_snapshots": 742
+        }
+      },
+      {
+        "policy": "off",
+        "exact": true,
+        "trace_sha256": "d6b1c44d6ef49473804783f93800b3967866df2968abcc20e205c53d82a77587",
+        "trace_bytes": 36188444,
+        "counters": {
+          "configurations": 30,
+          "pushes": 185494,
+          "full_curve_snapshots": 742
+        }
+      },
+      {
+        "policy": "fast",
+        "exact": true,
+        "trace_sha256": "c4374ea70a3439efe965816edcf6a19c3330ea51527b0cdb176b6ade0a3a3a6f",
+        "trace_bytes": 36188444,
+        "counters": {
+          "configurations": 30,
+          "pushes": 185494,
+          "full_curve_snapshots": 742
+        }
+      }
+    ],
+    "full_renderer": {
+      "cases": 70,
+      "policies": [
+        "production",
+        "off"
+      ],
+      "rates": [
+        8000,
+        44100,
+        48000,
+        96000,
+        192000
+      ],
+      "exact_complete_output": true,
+      "exact_ten_stems": true,
+      "exact_all_snapshots": true,
+      "exact_object_size": true,
+      "baseline_reused_not_rerendered": true,
+      "cohort": "Frozen085 original35cases: independent notes,phase,antiphase,one-sided,all modes/Drive/Mix/Link/Bypass/reset/tail; guided reference plus both lanes.",
+      "results_sha256": "b811db8386b87e0eb975cc20ca4fb3be0d471b9f5665227bcd8e1ad492e43e23"
+    },
+    "post_source_bindings_passed": true,
+    "patch_applies_to_current_shared": true
+  },
+  "compiler": {
+    "platform": "macOS-26.7.3-arm64-arm-64bit-Mach-O",
+    "machine": "arm64",
+    "version": "Apple clang version 21.0.0 (clang-2100.3.34.2)\nTarget: arm64-apple-darwin25.6.0\nThread model: posix\nInstalledDir: /Library/Developer/CommandLineTools/usr/bin\n",
+    "component_flags": "C++17 -O2 -fno-fast-math -Wall -Wextra -Werror -pedantic; production/-ffp-contract=off/-ffp-contract=fast",
+    "renderer_flags": "Same085 release-like -O2 recipe, production/off; candidate include override only"
+  },
+  "assembly": {
+    "target": "native Apple ARM64",
+    "lag_loops_vectorized": false,
+    "compiler_remarks": "Loop-vectorizer reports the conditional zero-count clearing/call cannot be vectorized. The intentional volatile square remains unchanged. No claim that volatile is the sole blocker.",
+    "assembly_sha256": "9b30d8b070b51d3c3eb4107370826e321b66df965543788fa770466e977cfd45",
+    "remarks_sha256": "0384a2680a569d1e374a7346f3317ce80f27fd6684fd83d11eafb71b42a2820c"
+  },
+  "private_artifacts": {
+    "freeze001.json": {
+      "path": "/private/tmp/voxshift-rolling100-090/freeze001.json",
+      "sha256": "d738cdb9243082525819d50a6127c12140ce506e3a642535995ef122f68eb82e"
+    },
+    "freeze002.json": {
+      "path": "/private/tmp/voxshift-rolling100-090/freeze002.json",
+      "sha256": "4d9a24723655fab2c64dd9e2d8571d74f7624fd7b8b35b69d4cdcde300f46289"
+    },
+    "component-results.json": {
+      "path": "/private/tmp/voxshift-rolling100-090/component-results.json",
+      "sha256": "91eb2c8005af6777411b29a2542e3efb9c4a8867ca71fbe1129e03bf7974f51e"
+    },
+    "renderer001/freeze.json": {
+      "path": "/private/tmp/voxshift-rolling100-090/renderer001/freeze.json",
+      "sha256": "764d97f98e5dab047008bbab6870d249753028c42d53f072886549548e793ce6"
+    },
+    "renderer001/summary.json": {
+      "path": "/private/tmp/voxshift-rolling100-090/renderer001/summary.json",
+      "sha256": "b811db8386b87e0eb975cc20ca4fb3be0d471b9f5665227bcd8e1ad492e43e23"
+    },
+    "tracker-exact.cpp": {
+      "path": "/private/tmp/voxshift-rolling100-090/tracker-exact.cpp",
+      "sha256": "647d22b7e79fee0d9498a091b183686db5f456943693fec6a7c14ac9d78a8ff4"
+    },
+    "run_component.py": {
+      "path": "/private/tmp/voxshift-rolling100-090/run_component.py",
+      "sha256": "b4e973151f8cc894cf6df9a542ec7835b73d63515c5dad0cc77b541d36889b9d"
+    },
+    "run_renderer.py": {
+      "path": "/private/tmp/voxshift-rolling100-090/run_renderer.py",
+      "sha256": "cda8a6cb73cf10a8b799ea840b623b08c502cf3e15f50843035daec450c72b0d"
+    },
+    "candidate-arm64.s": {
+      "path": "/private/tmp/voxshift-rolling100-090/candidate-arm64.s",
+      "sha256": "9b30d8b070b51d3c3eb4107370826e321b66df965543788fa770466e977cfd45"
+    },
+    "assembly.remarks": {
+      "path": "/private/tmp/voxshift-rolling100-090/assembly.remarks",
+      "sha256": "0384a2680a569d1e374a7346f3317ce80f27fd6684fd83d11eafb71b42a2820c"
+    }
+  },
+  "failures_or_retries": [],
+  "no_timing_or_network_or_device_or_vocals": true,
+  "not_claimed": [
+    "CPU improvement",
+    "SIMD speedup",
+    "MPC ARM Linux execution",
+    "nativeSDK/VST3 integration",
+    "new pin/package publication",
+    "real-vocal quality",
+    "production/default readiness"
+  ],
+  "next_gate": "Only after root evaluates common-tracker+dev13 wrap CPU, consider source-bound paired whole-callback timing of this candidate; promotion needs shared package/pin and complete native/VST3/ARM consumer checks."
+}

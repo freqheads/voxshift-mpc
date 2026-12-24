@@ -1,0 +1,106 @@
+{
+  "schema": "voxshift-rolling100-integral-history094-v1",
+  "status": "private_candidate_exact_local_gates_passed_not_timed",
+  "base_shared_pin": "4a96611a72a6c5970996d374b3ceb47dae5c351d",
+  "live_shared_or_plugin_dsp_edits": false,
+  "no_private_audio_device_network_install_pin_default_git_changes": true,
+  "mechanism": {
+    "api": [
+      "DelayLine<T>::IntegralWindow::readNext(T&)",
+      "DelayLine<T>::capacity()",
+      "DelayLine<T>::integralWindow(firstAge,count,cursor)"
+    ],
+    "ownership": "Borrow read-only prepared storage; no mutation/move/destruction/FP-environment changes during consumption",
+    "arithmetic": "Retain legacy a+fraction*(b-a), compute same representable integer-position fraction once, advance ring indices in integers",
+    "fallback": "Declared-vs-actual capacity mismatch or unprovable cursor uses old per-tap path",
+    "latency": "No audio queue or added delay",
+    "allocation": "No cursor/read allocation; existing prepared history owns storage"
+  },
+  "changed_headers": {
+    "runtime_delay.hpp": {
+      "baseline": "fbd2aac054b8fffa9a9ce6f102c6b546288ee400210fd54f0ae4fc4f9d1e6e85",
+      "candidate": "b7ff5f32927f1d79afeac23399001864d6ae42507cbc9cf36bc778c8654199b6"
+    },
+    "runtime_resampling.hpp": {
+      "baseline": "c1dbc1116c405dd3e2eaa4823183d8a969db2e2bb7e25152b57cd9eaa0dfab5b",
+      "candidate": "c0d7a7dc9a10165d974568fda4f1bbcf2c35d6634a2a398f7b3b1c3fea894e31"
+    }
+  },
+  "other_runtime_headers_identical": 30,
+  "patch": {
+    "sha256": "13b1b5e5d500183cacc6d14b3d2b74c22216cbd25766d5151a2160468d2f6263",
+    "unified_diff": "--- a/src/dsp_lab/include/dsp_lab/runtime_delay.hpp\n+++ b/src/dsp_lab/include/dsp_lab/runtime_delay.hpp\n@@ -3,6 +3,7 @@\n #include <algorithm>\n #include <cmath>\n #include <cstddef>\n+#include <limits>\n #include <vector>\n namespace dsp_lab::runtime {\n // Owning fractional delay. Only prepare allocates. Delays use samples and\n@@ -42,6 +43,46 @@\n         return samples_[first] +\n                (position - static_cast<T>(first)) * (samples_[second] - samples_[first]);\n     }\n+    // Borrowed, forward-in-age integer window. No history mutation may occur\n+    // until consumption finishes; invalid/exhausted cursors preserve output.\n+    class IntegralWindow {\n+      public:\n+        bool readNext(T& output) noexcept {\n+            if (!remaining_) return false;\n+            const auto second = index_ + 1 == capacity_ ? std::size_t(0) : index_ + 1;\n+            output = samples_[index_] + fraction_ * (samples_[second] - samples_[index_]);\n+            if (index_ == 0) index_ = capacity_ - 1; else --index_;\n+            --remaining_;\n+            return true;\n+        }\n+      private:\n+        friend class DelayLine;\n+        const T* samples_ = nullptr;\n+        std::size_t capacity_ = 0, index_ = 0, remaining_ = 0;\n+        T fraction_ = T(0);\n+    };\n+    std::size_t capacity() const noexcept { return samples_.size(); }\n+    // Checked once, before any output/cursor write. Ages increase by one.\n+    // The capacity must be exactly representable by T; interpolation retains\n+    // the legacy zero-fraction arithmetic, including NaN/signed-zero behavior.\n+    bool integralWindow(std::size_t firstAge, std::size_t count,\n+                        IntegralWindow& output) const noexcept {\n+        const auto capacity = samples_.size();\n+        if (capacity < 4 || count == 0 || firstAge < 1 || firstAge > capacity - 2 ||\n+            count - 1 > capacity - 2 - firstAge) return false;\n+        if constexpr (std::numeric_limits<T>::digits < std::numeric_limits<std::size_t>::digits) {\n+            if (capacity > (std::size_t(1) << std::numeric_limits<T>::digits)) return false;\n+        }\n+        T position = static_cast<T>(position_) - static_cast<T>(firstAge);\n+        if (position < T(0)) position += static_cast<T>(capacity);\n+        if (position >= static_cast<T>(capacity)) position = T(0);\n+        IntegralWindow next;\n+        next.samples_ = samples_.data(); next.capacity_ = capacity;\n+        next.index_ = static_cast<std::size_t>(position); next.remaining_ = count;\n+        next.fraction_ = position - static_cast<T>(next.index_);\n+        output = next;\n+        return true;\n+    }\n     // Write at the current cursor, then advance modulo capacity.\n     void write(T sample) noexcept {\n         if (samples_.empty())\n--- a/src/dsp_lab/include/dsp_lab/runtime_resampling.hpp\n+++ b/src/dsp_lab/include/dsp_lab/runtime_resampling.hpp\n@@ -69,10 +69,18 @@\n             base > static_cast<double>(preparedCapacity - 2 - rightSupport)) return false;\n         std::size_t phase = 0;double mix = 0.;\n         selectPhase(age - base, phase, mix);\n+        typename DelayLine<T>::IntegralWindow window;\n+        const bool useWindow = preparedCapacity == history.capacity() &&\n+            history.integralWindow(static_cast<std::size_t>(base) - leftSupport, Taps, window);\n         double value = 0.;\n         for (std::size_t tap = 0; tap < Taps; ++tap) {\n-            const T sample = history.read(static_cast<T>(base - static_cast<double>(leftSupport) +\n-                                                         static_cast<double>(tap)));\n+            T sample;\n+            if (useWindow) {\n+                if (!window.readNext(sample)) return false;\n+            } else {\n+                sample = history.read(static_cast<T>(base - static_cast<double>(leftSupport) +\n+                                                     static_cast<double>(tap)));\n+            }\n             if (!std::isfinite(sample)) return false;\n             value += coefficient(phase, tap, mix) * static_cast<double>(sample);\n         }\n"
+  },
+  "kernel": {
+    "policies": [
+      "production",
+      "off",
+      "fast"
+    ],
+    "each_policy": {
+      "passed": true,
+      "ordinary_reads": 312816,
+      "cursor_reads": 173044920,
+      "sinc_reads": 1517568,
+      "failures": 0
+    },
+    "all_exact": true,
+    "raw_report_sha256": "3718ca467ce643fe486013f3b3f7c8ebdb6f2fce34d5cc7966b7c948f5e406a4",
+    "fixture": "float/double finite/max/NaN/Inf/subnormal/signed-zero; nearest/linear; Taps4/64,Phases8/1024; capacities4..4096; invalid and mismatched capacities; transactional windows/rejection"
+  },
+  "complete_consumer": {
+    "cases": 70,
+    "rates": [
+      8000,
+      44100,
+      48000,
+      96000,
+      192000
+    ],
+    "policies": [
+      "production",
+      "off"
+    ],
+    "exact_output_stems_snapshots_objectsize": true,
+    "guided_bytes": 9411672,
+    "baseline_rerenders": 0,
+    "archived_baseline": "worker085 frozen35cases each policy",
+    "raw_report_sha256": "802d6c1e9fa58ee5d2c229e42efcf2f7aab2bf35f71f090c71cc01dd85f9488a"
+  },
+  "supplements": {
+    "existing_resampling_noallocation_contracts": "pass",
+    "unrepresentable_float_capacity_and_rejected_cursor_transaction": "pass",
+    "direct_raw_sample_negative_control": "infinite raw sample produces legacyNaN at integral delay; candidate retains it",
+    "arm32_compile": "pass, not executed",
+    "linux_arm64_compile": "pass, not executed",
+    "raw_report_sha256": "ef25e69d8d210eac3e22c7eb8ea999f1ab48ad448820a6d592d0b3da6fed2e7c"
+  },
+  "assembly": {
+    "compiler": "Zig0.13.0 LLVM18, C++17 -O2 -fno-fast-math",
+    "linux_aarch64_fast_tap_path": "integer index/wrap/load plus retained fsub/fmadd; no per-tap age conversions or clamping in fast branch; fallback retains original path",
+    "excerpt_sha256": "c4397ae2950fe3c45c51173a49c3690d87ecad513508b0404002d79c589c03b0",
+    "scope": "compile/structural evidence only; no execution speed or MPC claim"
+  },
+  "limits": [
+    "No timing or CPU reduction measured",
+    "No new nativeSDK/VST3/MPC binary qualification",
+    "No GCC/othercompiler functional execution",
+    "Existing guided case cohort is not new natural-vocal or universal sonic/latency acceptance",
+    "Root must review public API, package/pin and maintained docs/tests before promotion"
+  ],
+  "local_artifacts": "/private/tmp/voxshift-rolling100-094",
+  "focused_CI_proposal": {
+    "path": "/private/tmp/voxshift-rolling100-094/focused-regression.patch",
+    "sha256": "a0c9221c5826d7cde22e40c88f75fbfd006e3bdddf5e91578eb8f3df09857bfb",
+    "target": "Existing tests/cpp/runtime_resampling_test.cpp; reuse established noallocation hooks",
+    "checks": "Small float/double wraparound cursor cohort, unchanged old fractional reads, invalid/exhausted transactionality, signedzero sentinel, directInf\u2192legacyNaN negativecontrol, capacitymismatch fallback",
+    "policies": [
+      "production",
+      "off",
+      "fast"
+    ],
+    "passed_local": true,
+    "raw_report_sha256": "f6607be63ca85b3ca74fa05469a2ea7d05a4e862e747ba313102f6bdf42a2faa",
+    "huge_archived_proof_added_to_CI": false
+  }
+}

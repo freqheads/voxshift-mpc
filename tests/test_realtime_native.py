@@ -63,7 +63,7 @@ class NativeSetupProfiles(unittest.TestCase):
         self.assertIn('value.pitchConfirmedDespiteCrossingConflict', realtime_native.observer_export_v2())
 
     def test_observer_version_rejects_invalid_values_before_destination(self):
-        for version in (True, False, 0, 3, '2', 2., None, [], {}):
+        for version in (True, False, 0, 4, '2', 2., None, [], {}):
             with self.subTest(version=version), tempfile.TemporaryDirectory() as temporary:
                 project = Path(temporary) / 'project'
                 with self.assertRaises(ValueError):

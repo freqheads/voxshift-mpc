@@ -1,0 +1,19 @@
+{
+  "schema": "voxshift-rolling100-vocal-features-policy-v1",
+  "objective": "Relative pitch consistency of frozen actual-native development-vocal captures. Natural source YIN is an observation, never ground-truth F0. This is not sonic, formant, listening, latency, stereo-independence or production acceptance.",
+  "allowed_clip_ids": ["splice-01", "splice-02", "splice-03", "splice-04", "splice-05", "splice-06", "existing-vocal-0", "existing-vocal-1"],
+  "reserved_clip_ids": ["splice-07", "splice-08"],
+  "windows": {"milliseconds": 120, "hop_milliseconds": 60, "first_source_frame": 0, "complete_windows_only": true, "channels": [0, 1]},
+  "source_observer": {"fmin": 65.0, "fmax": 1000.0, "threshold": 0.15, "rms_floor": 0.000001},
+  "output_observer": {"fmin": 32.0, "fmax": 2200.0, "threshold": 0.15, "rms_floor": 0.000001},
+  "minimum_confidence": 0.98,
+  "relative_pitch_criterion_cents": 25.0,
+  "source_stationarity": {"equal_halves": true, "maximum_pairwise_cents": 25.0, "all_three_estimates_require_confidence": true},
+  "source_ambiguity": {"competitive_confidence_gap_max": 0.02, "integer_multiple_tolerance_cents": 25.0, "competitive_noninteger_alternatives_inconclusive": true, "ordinary_integer_period_multiples_are_not_automatically_ambiguous": true},
+  "calibration": {"source_hz": [65.0, 82.4069, 110.0, 174.6141, 220.0, 329.6276, 440.0, 659.2551, 880.0, 1000.0], "harmonics": 12, "harmonic_amplitude": "0.12/h^1.1 times E(h*f0); E(f)=0.2+exp(-0.5*((f-700)/300)^2)+0.7*exp(-0.5*((f-1700)/500)^2)+0.4*exp(-0.5*((f-3000)/700)^2)", "harmonic_phase_radians": "0.17*h*h + 0.37*channel", "ideal_target": "Rich harmonic series at h*f0*P with amplitude 0.12/h^1.1 * E(h*f0*P/F); omit frequencies at or above Nyquist, with no normalization or fitting.", "error_control_cents": [-1200.0, -50.0, 50.0, 1200.0], "error_control_source_hz": 220.0},
+  "pitch_formant_grid_st": [[-12, -12], [-12, 0], [-12, 12], [0, -12], [0, 0], [0, 12], [12, -12], [12, 0], [12, 12]],
+  "transport": {"preroll_milliseconds": 100, "zero_tail_milliseconds": 1000, "declared_output_queue_samples": 0, "declared_comparison_offset_samples": 0, "block_frames": 128, "host_compensation": false},
+  "fitting": {"delay": false, "gain": false, "phase": false, "polarity": false, "normalization": false, "resampling": false},
+  "interpretation": "Require source full/half observations to be voiced, confident, mutually stationary and free of competitive noninteger alternatives. Retain all other source windows as inconclusive, never as output failures. Compare broad independent output YIN to observed full-window source frequency times declared P, without supplying that expectation to YIN. Retain every output low-confidence/unvoiced/ambiguous result and all local-minimum curves. Overlapping windows are correlated; support unions are not audible failure durations. Passing rich ideal calibration does not establish a natural-vocal F0 oracle.",
+  "privacy": "Originals, complete output WAVs, private names/paths, audio hashes, raw levels and dense traces remain local on this Mac. No rendering, upload or device transfer. Only clip-ID scalar outcome summaries may enter Git."
+}

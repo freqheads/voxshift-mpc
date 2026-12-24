@@ -293,8 +293,8 @@ def observer_from_configuration(config):
     enabled = config.get('realtime_observation', False)
     if 'realtime_observer_version' in config:
         version = config['realtime_observer_version']
-        if type(version) is not int or version not in (1, 2) or enabled is not True:
-            raise ValueError('Explicit realtime observer requires enabled flag and integer version1 or2')
+        if type(version) is not int or version not in (1, 2, 3) or enabled is not True:
+            raise ValueError('Explicit realtime observer requires enabled flag and integer version1,2 or3')
     else:
         version = 1
     if not enabled:
@@ -303,7 +303,7 @@ def observer_from_configuration(config):
     if version == 1:
         return observe
     from functools import partial
-    return partial(observe, observer_version=2)
+    return partial(observe, observer_version=version)
 
 
 def main():

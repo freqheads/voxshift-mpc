@@ -9,6 +9,8 @@ This page describes the production Studio engine. The separate opt-in
 [`RealtimeEngine` API](../REALTIME_RENDERER.md#source-api-and-observations)
 documents the zero-output-queue experiment, its different processing model and
 remaining quality/latency limits. It is not selected by a normal plugin build.
+The [renderer-selection API](renderers.md) selects Studio, a common rolling
+tracker or guided independent stereo without adding plugin parameters.
 
 ## Controls
 

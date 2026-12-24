@@ -1,0 +1,4673 @@
+{
+  "schema": "voxshift-rolling100-analysis-decimation096-v1",
+  "status": "rejected_private_feasibility_no_promotion",
+  "objective": "Bounded analysis-only factor2 decimation study; unchanged full-rate audible/model history and zero fixed outputqueue. No CPU timing.",
+  "dsp_lab": {
+    "package": "freqheads-dsp-lab",
+    "version": "1.2.0.dev13",
+    "source_commit": "4a96611a72a6c5970996d374b3ceb47dae5c351d"
+  },
+  "freeze_sha256": "73d20defdf3fadae75516129751b6fad928699f771f3fed1cf99c3bdc2bb72aa",
+  "ready_sha256": "e53e3cf7ba8bba90c9d34345332fcc42814db0d0bc05cc4ab4731af98a69ebad",
+  "plan_sha256": "84811666cf9aca5ed92d986e30415fc97b1f0acd147a9f4d98a28fd3844f1471",
+  "build_sha256": "096cff50e9eacf5e96b20e18b3a6b63513af90d6d9cbd7b4b83e7724b935d8b1",
+  "raw_summary_sha256": "7143935bc13269851f2668071137cf10aae825f60c43f8fbf18404a0106cbf8b",
+  "raw_summary_local": "/private/tmp/voxshift-rolling100-096/run001/summary.json",
+  "parent_source_sha256": {
+    "AdaptiveVoiceTracker.h": "05162c289977ced2fc538cf34b02fc6d8990fa2f5db00973515fc68679d4eade",
+    "CycleEnvelopePolicy.h": "1b78840e9f33961cd7efe160d979eff67ab733d2f1593b7a948f92d2349e6e41",
+    "CyclePhasePolicy.h": "5cfc1ec51d326f80acb1513ee095e704572b121ac467e24fb2a63569f35cd639",
+    "CycleResidualPhasePolicy.h": "824c85b1e440c78fb11121e10917734e864d3e6c1c7f6c42e45be9ab4bc29f77",
+    "CycleTransformPolicy.h": "7a638f757639281cc87f5ff95af4bac7a416e74cc054987b6ad6d8195ae30a53",
+    "GuidedStereoRealtimeEngine.h": "f8930510c1b776ef73cfa6e2c1f47b15b9dee766832357b4d8a9a81fb9ff8dd5",
+    "InnovationFormantPolicy.h": "6891a454742a6e1839c7f3703004a814237007cd0e44f7116f2c536edabda033",
+    "LowLatencyVoiceEngine.h": "0f98563c5576017191911d2df8e0501689dd05a86ff75c09b201d55f95d62207",
+    "PitchCorrectionGuard.h": "d5cf0c7c272bc4a8669cd634a5b02131d2daa555ad011c0126994732b667fcb1",
+    "VoiceAnalysisReference.h": "d1b75a7060bb8aea00e400711b677968791e0133ed6bf6dca497135ab615eed4",
+    "VoiceEngine.h": "fb7d542cfa2fe3ea9c6cf437b2a0a2a2c02079d84c32db24006c5d0aa6c1b788",
+    "VoxShift.cpp": "fb6bcaa1684e6c576197c3e26675cc5869de1b5a501b2052f36e094cdee31dc9",
+    "VoxShiftRenderer.h": "58039f23d3d6d3c4d70ebecfd6397237fea0fc2f0646c74ce3a06c1c37a6c081"
+  },
+  "candidate_source_sha256": {
+    "AdaptiveVoiceTracker.h": "05162c289977ced2fc538cf34b02fc6d8990fa2f5db00973515fc68679d4eade",
+    "CycleEnvelopePolicy.h": "1b78840e9f33961cd7efe160d979eff67ab733d2f1593b7a948f92d2349e6e41",
+    "CyclePhasePolicy.h": "5cfc1ec51d326f80acb1513ee095e704572b121ac467e24fb2a63569f35cd639",
+    "CycleResidualPhasePolicy.h": "824c85b1e440c78fb11121e10917734e864d3e6c1c7f6c42e45be9ab4bc29f77",
+    "CycleTransformPolicy.h": "7a638f757639281cc87f5ff95af4bac7a416e74cc054987b6ad6d8195ae30a53",
+    "DecimatedAdaptiveVoiceTracker096.h": "bf8037b8b49df596dde38efcccb211003aac64948883fa5ac28fce0774bda3b8",
+    "DecimationCoefficients096.h": "b53f736b79f22a1cec0b113adcb5015644782e84a1f68718a0f376d889182e9b",
+    "GuidedStereoRealtimeEngine.h": "f8930510c1b776ef73cfa6e2c1f47b15b9dee766832357b4d8a9a81fb9ff8dd5",
+    "InnovationFormantPolicy.h": "6891a454742a6e1839c7f3703004a814237007cd0e44f7116f2c536edabda033",
+    "LowLatencyVoiceEngine.h": "8abb738e468028c53ff0a4b606a998fe7c35325bd441e968a8c2af950dd62064",
+    "PitchCorrectionGuard.h": "d5cf0c7c272bc4a8669cd634a5b02131d2daa555ad011c0126994732b667fcb1",
+    "VoiceAnalysisReference.h": "d1b75a7060bb8aea00e400711b677968791e0133ed6bf6dca497135ab615eed4",
+    "VoiceEngine.h": "fb7d542cfa2fe3ea9c6cf437b2a0a2a2c02079d84c32db24006c5d0aa6c1b788",
+    "VoxShift.cpp": "fb6bcaa1684e6c576197c3e26675cc5869de1b5a501b2052f36e094cdee31dc9",
+    "VoxShiftRenderer.h": "58039f23d3d6d3c4d70ebecfd6397237fea0fc2f0646c74ce3a06c1c37a6c081"
+  },
+  "private_patch": {
+    "path": "/private/tmp/voxshift-rolling100-096/analysis-decimation-private.patch",
+    "sha256": "6f3695d2e609c23c54c067ad0957b01a17f56dc5ba9e30a8cc851caf9f77644b",
+    "unified_diff": "--- a/plugins/VoxShift/src/LowLatencyVoiceEngine.h\n+++ b/plugins/VoxShift/src/LowLatencyVoiceEngine.h\n@@ -6,6 +6,7 @@\n #include \"CyclePhasePolicy.h\"\n #include \"CycleResidualPhasePolicy.h\"\n #include \"AdaptiveVoiceTracker.h\"\n+#include \"DecimatedAdaptiveVoiceTracker096.h\"\n #include \"VoiceAnalysisReference.h\"\n #include <dsp_lab/runtime_pitch.hpp>\n #include <dsp_lab/runtime_delay.hpp>\n@@ -177,7 +178,7 @@\n     dsp_lab::runtime::Radix2FFT<Size,double> fft_;\n     Sinc reader_;\n     dsp_lab::runtime::RollingYin pitchTracker_;\n-    AdaptiveVoiceTracker adaptivePitchTracker_;\n+    DecimatedAdaptiveVoiceTracker096 adaptivePitchTracker_;\n     VoiceAnalysisReference analysisReference_;\n     // Explicit experimental acceptance bounds. Observed nearest-branch motion\n     // <=.25 cycles and <=20ms is necessary, never proof of no hidden turn.\n@@ -614,7 +615,7 @@\n     // Detached setup-policy snapshot; query only at a suspended boundary.\n     RealtimeSettings settings()const noexcept{return settings_;}\n     RealtimePitchGuidance pitchGuidance()const noexcept{return lastGuidance_;}\n-    AdaptiveVoiceResult lastLocalPitchEvidence()const noexcept{return adaptivePitchTracker_.result();}\n+    auto lastLocalPitchEvidence()const noexcept{return adaptivePitchTracker_.result();}\n     std::uint64_t guidanceAccepted()const noexcept{return guidanceAccepted_;}\n     std::uint64_t guidanceRejected()const noexcept{return guidanceRejected_;}\n     std::uint64_t guidanceLocalDecisions()const noexcept{return guidanceLocalDecisions_;}\n@@ -647,8 +648,8 @@\n             // Withheld provisional evidence never becomes voiced eligibility.\n             estimate.updated=selected.available!=adaptiveEvidenceAvailable_\n                 ||selected.source!=adaptiveEvidenceSource_||selected.evidenceSample!=adaptiveEvidenceSample_\n-                ||(!selected.available&&adaptive.fullRange.updated);\n-            estimate.ready=adaptive.fullRange.ready;estimate.voiced=selected.available;\n+                ||(!selected.available&&adaptive.analysis.fullRange.updated);\n+            estimate.ready=adaptive.analysis.fullRange.ready&&adaptive.fullRangeRequiredHistorySamples<=observation_.samples;estimate.voiced=selected.available;\n             estimate.frequencyHz=selected.frequencyHz;estimate.confidence=selected.yinConfidence;\n             adaptiveEvidenceAvailable_=selected.available;adaptiveEvidenceSource_=selected.source;\n             adaptiveEvidenceSample_=selected.evidenceSample;\n@@ -659,7 +660,7 @@\n             observation_.pitchEvidenceAgeSamples=selected.evidenceAgeSamples;\n             observation_.pitchEvidenceOldestAgeSamples=selected.supportOldestAgeSamples;\n             observation_.pitchEvidenceNewestAgeSamples=selected.supportNewestAgeSamples;\n-            observation_.pitchYinConfidence=adaptive.fullRangeSelection.confidence;\n+            observation_.pitchYinConfidence=adaptive.analysis.fullRangeSelection.confidence;\n             observation_.pitchCrossingConsistency=adaptive.provisional.crossingConsistency;\n             observation_.pitchWaveformAgreement=adaptive.provisional.waveformAgreement;\n             observation_.pitchProvisionalAvailable=adaptive.provisional.available;\n--- /dev/null\n+++ b/plugins/VoxShift/src/DecimatedAdaptiveVoiceTracker096.h\n@@ -0,0 +1,101 @@\n+// Private VoxShift analysis-rate feasibility prototype. SPDX-License-Identifier: MIT\n+#pragma once\n+#include \"AdaptiveVoiceTracker.h\"\n+#include \"DecimationCoefficients096.h\"\n+#include <dsp_lab/runtime_fir.hpp>\n+#include <array>\n+\n+namespace vox {\n+// Deliberately distinct from AdaptiveVoiceResult: analysis retains the actual\n+// lower-rate clock, curves, crossing brackets and sample units. The evidence\n+// projection below uses source-sample units and COMPLETE raw FIR support.\n+struct DecimatedVoiceResult096 {\n+    AdaptiveVoiceResult analysis{};\n+    AdaptivePitchEvidence provisional{},confirmed{},selected{};\n+    std::uint64_t samplesSeen=0,analysisPushes=0,epoch=0,suppressedForSupport=0;\n+    std::size_t fullRangeRequiredHistorySamples=0,fullRangeWindowSamples=0;\n+    double sourceSampleRate=0,analysisSampleRate=0;\n+    unsigned decimation=2,firTaps=33,firGroupDelaySamples=16,deliveryLagSamples=1;\n+    bool crossingYinConflict=false,confirmedDespiteCrossingConflict=false;\n+};\n+\n+class DecimatedAdaptiveVoiceTracker096 {\n+    AdaptiveVoiceTracker tracker_;\n+    dsp_lab::runtime::FirF64 fir_;\n+    std::array<double,2> input_{};\n+    DecimatedVoiceResult096 result_{};\n+    double rate_=0;\n+    unsigned pending_=0;\n+    std::uint64_t epoch_=0,suppressed_=0;\n+    static std::size_t support(std::size_t lowSamples)noexcept {\n+        return lowSamples ? 2*(lowSamples-1)+33 : 0;\n+    }\n+    AdaptivePitchEvidence map(const AdaptivePitchEvidence& low)noexcept {\n+        auto out=low;\n+        if(!low.available)return out;\n+        out.periodSamples*=2.;\n+        out.evidenceSample=2*low.evidenceSample; // source publication count\n+        out.evidenceAgeSamples=result_.samplesSeen-out.evidenceSample;\n+        out.waveformRequiredHistorySamples=support(low.waveformRequiredHistorySamples);\n+        out.crossingHistorySamples=support(low.crossingHistorySamples);\n+        out.totalRequiredHistorySamples=std::max(out.waveformRequiredHistorySamples,out.crossingHistorySamples);\n+        out.crossingObservedSpanSamples*=2.;\n+        const double hold=double(result_.samplesSeen-2*result_.analysis.samplesSeen);\n+        out.supportNewestAgeSamples=2*low.supportNewestAgeSamples+hold+1.;\n+        out.supportOldestAgeSamples=2*low.supportOldestAgeSamples+hold+1.+32.;\n+        // A reset FIR contains zeros, but those are not recorded source support.\n+        if(out.supportOldestAgeSamples>=double(result_.samplesSeen)){\n+            out.available=false;++suppressed_;\n+        }\n+        return out;\n+    }\n+    void publish()noexcept {\n+        result_.provisional=map(result_.analysis.provisional);\n+        result_.confirmed=map(result_.analysis.confirmed);\n+        result_.selected=result_.confirmed.available?result_.confirmed:result_.provisional;\n+        result_.crossingYinConflict=result_.analysis.crossingYinConflict;\n+        result_.confirmedDespiteCrossingConflict=result_.analysis.confirmedDespiteCrossingConflict;\n+        result_.fullRangeRequiredHistorySamples=support(result_.analysis.fullRangeRequiredHistorySamples);\n+        result_.fullRangeWindowSamples=support(result_.analysis.fullRangeWindowSamples);\n+        result_.analysisPushes=result_.analysis.samplesSeen;\n+        result_.suppressedForSupport=suppressed_;\n+    }\n+public:\n+    void prepare(const AdaptiveVoiceSettings& settings={}) {\n+        if(settings.sampleRate!=44100.&&settings.sampleRate!=48000.)\n+            throw std::invalid_argument(\"096 prototype is qualified for neither rate outside44.1/48k\");\n+        rate_=settings.sampleRate;\n+        const auto& coefficients=rate_==44100.?decimation096::at44100:decimation096::at48000;\n+        fir_.configure(std::vector<double>(coefficients.begin(),coefficients.end()),2,2);\n+        auto low=settings;low.sampleRate*=.5;\n+        low.lowNoteWindowQuantumSamples=std::max<std::size_t>(1,settings.lowNoteWindowQuantumSamples/2);\n+        tracker_.prepare(low);\n+        reset();\n+    }\n+    void reset()noexcept {\n+        fir_.reset();tracker_.reset();input_={};pending_=0;suppressed_=0;\n+        result_={};result_.sourceSampleRate=rate_;result_.analysisSampleRate=rate_*.5;\n+        result_.epoch=++epoch_;result_.analysis=tracker_.result();publish();\n+    }\n+    const DecimatedVoiceResult096& tick(double sample)noexcept {\n+        if(!std::isfinite(sample)||std::abs(sample)>16.||\n+            result_.samplesSeen==std::numeric_limits<std::uint64_t>::max()){\n+            reset();return result_;\n+        }\n+        ++result_.samplesSeen;\n+        result_.analysis.updated=false;\n+        result_.analysis.fullRange.updated=false;\n+        result_.analysis.fullRangeSelection.updated=false;\n+        result_.analysis.crossings.updated=false;\n+        result_.analysis.crossings.crossingDetected=false;\n+        input_[pending_++]=sample;\n+        if(pending_==2){\n+            double filtered=0;\n+            if(!fir_.process(input_.data(),&filtered,2)){reset();return result_;}\n+            result_.analysis=tracker_.tick(filtered);pending_=0;\n+        }\n+        publish();return result_;\n+    }\n+    const DecimatedVoiceResult096& result()const noexcept{return result_;}\n+};\n+}\n--- /dev/null\n+++ b/plugins/VoxShift/src/DecimationCoefficients096.h\n@@ -0,0 +1,6 @@\n+#pragma once\n+#include <array>\n+namespace vox::decimation096 {\n+inline const std::array<double,33> at44100={0.012189179072428152,0.064143274364312206,0.06818718472684096,0.022501422869365961,-0.031452602279499739,-0.02243258272525463,0.02601087594461644,0.027295087920971718,-0.025827950190625924,-0.037852796330286091,0.026691271002468236,0.057588724690099194,-0.027642301742912528,-0.10224996574840006,0.028267727602726413,0.31692902125724071,0.47138953657926835,0.31692902125724071,0.028267727602726413,-0.10224996574840006,-0.027642301742912528,0.057588724690099194,0.026691271002468236,-0.037852796330286091,-0.025827950190625924,0.027295087920971718,0.02601087594461644,-0.02243258272525463,-0.031452602279499739,0.022501422869365961,0.06818718472684096,0.064143274364312206,0.012189179072428152};\n+inline const std::array<double,33> at48000={0.01175340874088858,0.028284596151645341,0.017968535443279619,-0.0072643925990600071,-0.020087310658500387,0.0040660087298325818,0.025460182780662952,0.0041288257324520817,-0.033109165240107929,-0.017742157596786719,0.039942160930809718,0.041950242028809558,-0.0457656736804926,-0.092206576776245608,0.04950979635310692,0.31355129163976714,0.44918531898683917,0.31355129163976714,0.04950979635310692,-0.092206576776245608,-0.0457656736804926,0.041950242028809558,0.039942160930809718,-0.017742157596786719,-0.033109165240107929,0.0041288257324520817,0.025460182780662952,0.0040660087298325818,-0.020087310658500387,-0.0072643925990600071,0.017968535443279619,0.028284596151645341,0.01175340874088858};\n+}\n"
+  },
+  "filter": {
+    "taps": 33,
+    "designer": "scipy.signal.remez explicit33taps/pass0..10k/stopFs/4..Fs/2/weights1,10",
+    "prospective_targets": {
+      "passband_peak_to_peak_db_max": 1.0,
+      "stopband_attenuation_db_min": 40.0
+    },
+    "calibration": [
+      {
+        "rate": 44100,
+        "passband_peak_to_peak_db": 4.932512817925024,
+        "stopband_attenuation_db": 31.124337080762473,
+        "passband_target_pass": false,
+        "stopband_target_pass": false,
+        "magnitude_10000_db": -2.8061972189812967
+      },
+      {
+        "rate": 48000,
+        "passband_peak_to_peak_db": 1.5741271865015793,
+        "stopband_attenuation_db": 40.776437360023266,
+        "passband_target_pass": false,
+        "stopband_target_pass": true,
+        "magnitude_10000_db": -0.8197917074012149
+      }
+    ],
+    "group_delay_source_samples": 16,
+    "phase_zero_block_delivery_lag_source_samples": 1,
+    "additional_nominal_analysis_delay_ms": {
+      "44100": 0.3854875283446712,
+      "48000": 0.3541666666666667
+    }
+  },
+  "clock_contract": {
+    "distinct_type": "DecimatedVoiceResult096",
+    "analysis_snapshot": "Original lower-rate AdaptiveVoiceResult; crossing brackets,lag curves and inner samples stay explicitly analysis-rate units.",
+    "mapped_evidence": "Evidence publication counts and periods mapby2; oldest/newest raw ages include delivery and all33FIRtaps; complete source history required before available.",
+    "physical_support": "Mapped oldest age adds32rawsamples; group delay16samples is reported separately, never substituted for complete support.",
+    "audible_signal": "No decimation/filter/outputqueue is inserted into audible or captured waveform data.",
+    "old_native_observer_compatible": false
+  },
+  "totals": {
+    "cases": 48,
+    "captures": 96,
+    "baseline": {
+      "captures": 48,
+      "functional_probe_pass": 40,
+      "finite": 48,
+      "within25c": 44,
+      "outside25c": 0,
+      "inconclusive": 0
+    },
+    "candidate": {
+      "captures": 48,
+      "functional_probe_pass": 37,
+      "finite": 48,
+      "within25c": 43,
+      "outside25c": 1,
+      "inconclusive": 0
+    },
+    "full_raw_source_frames_per_variant": 1547280,
+    "analysis_pushes_candidate": 773640,
+    "candidate_available_evidence_checks": 1017790,
+    "candidate_clock_violations": 0,
+    "candidate_support_violations": 0,
+    "neutral_exact_cases": 8,
+    "raw_peak_max": {
+      "baseline": 4.597836971282959,
+      "candidate": 4.5979156494140625
+    }
+  },
+  "key_failure": {
+    "case": "44100-800--12-12-shift",
+    "known_source_hz": 800,
+    "candidate_internal_source_hz": 400.1098797579582,
+    "full_output_observer_error_cents": -1200.3535467884417,
+    "criterion_cents": 25,
+    "source_and_ideal_calibration_qualified": true,
+    "other_800_controls": "Source estimator also selects~400.11Hz; neutral exact path and upshift output observer remainwithin25c. Those outputs do not make the internal source correct."
+  },
+  "rows": [
+    {
+      "case": {
+        "id": "44100-65--12-12-shift",
+        "rate": 44100,
+        "hz": 65,
+        "pitch": -12,
+        "formant": 12,
+        "kind": "shift"
+      },
+      "outputs_equal": false,
+      "variants": {
+        "baseline": {
+          "finite": true,
+          "diagnostic_probe_pass": true,
+          "raw_peak": 4.573890686035156,
+          "warm_source_pitch_error_frames": 0,
+          "source_hz_at_body_end": 65.00012651599125,
+          "first_model_sample": 5501,
+          "latency_samples": 0,
+          "exact_dry": false,
+          "voiced_frames": 20967,
+          "output_pitch": {
+            "source": {
+              "voiced": true,
+              "frequency_hz": 65.00010643169381,
+              "confidence": 0.9919702708184209
+            },
+            "source_cents": 0.002834738790211801,
+            "ideal": {
+              "voiced": true,
+              "frequency_hz": 32.5000075655675,
+              "confidence": 0.999999933748935
+            },
+            "ideal_cents": 0.0004030082010875879,
+            "expected_hz": 32.5,
+            "observed": {
+              "voiced": true,
+              "frequency_hz": 32.49984973074391,
+              "confidence": 0.9993187772725719
+            },
+            "output_cents": -0.008004672433760473,
+            "calibration_qualified": true,
+            "outcome": "within25c"
+          },
+          "clock_support": null
+        },
+        "candidate": {
+          "finite": true,
+          "diagnostic_probe_pass": true,
+          "raw_peak": 4.503085136413574,
+          "warm_source_pitch_error_frames": 0,
+          "source_hz_at_body_end": 65.00249141514699,
+          "first_model_sample": 5524,
+          "latency_samples": 0,
+          "exact_dry": false,
+          "voiced_frames": 20970,
+          "output_pitch": {
+            "source": {
+              "voiced": true,
+              "frequency_hz": 65.00010643169381,
+              "confidence": 0.9919702708184209
+            },
+            "source_cents": 0.002834738790211801,
+            "ideal": {
+              "voiced": true,
+              "frequency_hz": 32.5000075655675,
+              "confidence": 0.999999933748935
+            },
+            "ideal_cents": 0.0004030082010875879,
+            "expected_hz": 32.5,
+            "observed": {
+              "voiced": true,
+              "frequency_hz": 32.498716669444995,
+              "confidence": 0.9999268058799081
+            },
+            "output_cents": -0.06836275136382944,
+            "calibration_qualified": true,
+            "outcome": "within25c"
+          },
+          "clock_support": {
+            "schema": "voxshift096-clock-support-v1",
+            "source_rate": 44100,
+            "analysis_rate": 22050,
+            "source_samples": 30870,
+            "analysis_pushes": 15435,
+            "fir_group_delay_source_samples": 16,
+            "delivery_lag_source_samples": 1,
+            "fir_taps": 33,
+            "epoch": 3,
+            "available_mapped_checks": 20970,
+            "support_violations": 0,
+            "clock_violations": 0,
+            "suppressed_for_support": 0
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "44100-65-12--12-shift",
+        "rate": 44100,
+        "hz": 65,
+        "pitch": 12,
+        "formant": -12,
+        "kind": "shift"
+      },
+      "outputs_equal": false,
+      "variants": {
+        "baseline": {
+          "finite": true,
+          "diagnostic_probe_pass": true,
+          "raw_peak": 1.2335073947906494,
+          "warm_source_pitch_error_frames": 0,
+          "source_hz_at_body_end": 65.00012651599125,
+          "first_model_sample": 5501,
+          "latency_samples": 0,
+          "exact_dry": false,
+          "voiced_frames": 20967,
+          "output_pitch": {
+            "source": {
+              "voiced": true,
+              "frequency_hz": 65.00010643169381,
+              "confidence": 0.9919702708184209
+            },
+            "source_cents": 0.002834738790211801,
+            "ideal": {
+              "voiced": true,
+              "frequency_hz": 130.00046029644346,
+              "confidence": 0.9999909703122372
+            },
+            "ideal_cents": 0.006129842037076425,
+            "expected_hz": 130.0,
+            "observed": {
+              "voiced": true,
+              "frequency_hz": 130.00312483855555,
+              "confidence": 0.9994746399397278
+            },
+            "output_cents": 0.04161355298185323,
+            "calibration_qualified": true,
+            "outcome": "within25c"
+          },
+          "clock_support": null
+        },
+        "candidate": {
+          "finite": true,
+          "diagnostic_probe_pass": true,
+          "raw_peak": 1.2335073947906494,
+          "warm_source_pitch_error_frames": 0,
+          "source_hz_at_body_end": 65.00249141514699,
+          "first_model_sample": 5524,
+          "latency_samples": 0,
+          "exact_dry": false,
+          "voiced_frames": 20970,
+          "output_pitch": {
+            "source": {
+              "voiced": true,
+              "frequency_hz": 65.00010643169381,
+              "confidence": 0.9919702708184209
+            },
+            "source_cents": 0.002834738790211801,
+            "ideal": {
+              "voiced": true,
+              "frequency_hz": 130.00046029644346,
+              "confidence": 0.9999909703122372
+            },
+            "ideal_cents": 0.006129842037076425,
+            "expected_hz": 130.0,
+            "observed": {
+              "voiced": true,
+              "frequency_hz": 130.00559084310228,
+              "confidence": 0.9993262771315129
+            },
+            "output_cents": 0.0744526908962269,
+            "calibration_qualified": true,
+            "outcome": "within25c"
+          },
+          "clock_support": {
+            "schema": "voxshift096-clock-support-v1",
+            "source_rate": 44100,
+            "analysis_rate": 22050,
+            "source_samples": 30870,
+            "analysis_pushes": 15435,
+            "fir_group_delay_source_samples": 16,
+            "delivery_lag_source_samples": 1,
+            "fir_taps": 33,
+            "epoch": 3,
+            "available_mapped_checks": 20970,
+            "support_violations": 0,
+            "clock_violations": 0,
+            "suppressed_for_support": 0
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "44100-65-0-0-shift",
+        "rate": 44100,
+        "hz": 65,
+        "pitch": 0,
+        "formant": 0,
+        "kind": "neutral"
+      },
+      "outputs_equal": true,
+      "variants": {
+        "baseline": {
+          "finite": true,
+          "diagnostic_probe_pass": true,
+          "raw_peak": 1.2431293725967407,
+          "warm_source_pitch_error_frames": 0,
+          "source_hz_at_body_end": 65.00012651599125,
+          "first_model_sample": 5501,
+          "latency_samples": 0,
+          "exact_dry": true,
+          "voiced_frames": 20967,
+          "output_pitch": {
+            "source": {
+              "voiced": true,
+              "frequency_hz": 65.00010643169381,
+              "confidence": 0.9919702708184209
+            },
+            "source_cents": 0.002834738790211801,
+            "ideal": {
+              "voiced": true,
+              "frequency_hz": 65.00002122017243,
+              "confidence": 0.9999907400101702
+            },
+            "ideal_cents": 0.0005651858314122415,
+            "expected_hz": 65.0,
+            "observed": {
+              "voiced": true,
+              "frequency_hz": 65.00010643169381,
+              "confidence": 0.9919702708184209
+            },
+            "output_cents": 0.002834738790211801,
+            "calibration_qualified": true,
+            "outcome": "within25c"
+          },
+          "clock_support": null
+        },
+        "candidate": {
+          "finite": true,
+          "diagnostic_probe_pass": true,
+          "raw_peak": 1.2431293725967407,
+          "warm_source_pitch_error_frames": 0,
+          "source_hz_at_body_end": 65.00249141514699,
+          "first_model_sample": 5524,
+          "latency_samples": 0,
+          "exact_dry": true,
+          "voiced_frames": 20970,
+          "output_pitch": {
+            "source": {
+              "voiced": true,
+              "frequency_hz": 65.00010643169381,
+              "confidence": 0.9919702708184209
+            },
+            "source_cents": 0.002834738790211801,
+            "ideal": {
+              "voiced": true,
+              "frequency_hz": 65.00002122017243,
+              "confidence": 0.9999907400101702
+            },
+            "ideal_cents": 0.0005651858314122415,
+            "expected_hz": 65.0,
+            "observed": {
+              "voiced": true,
+              "frequency_hz": 65.00010643169381,
+              "confidence": 0.9919702708184209
+            },
+            "output_cents": 0.002834738790211801,
+            "calibration_qualified": true,
+            "outcome": "within25c"
+          },
+          "clock_support": {
+            "schema": "voxshift096-clock-support-v1",
+            "source_rate": 44100,
+            "analysis_rate": 22050,
+            "source_samples": 30870,
+            "analysis_pushes": 15435,
+            "fir_group_delay_source_samples": 16,
+            "delivery_lag_source_samples": 1,
+            "fir_taps": 33,
+            "epoch": 3,
+            "available_mapped_checks": 20970,
+            "support_violations": 0,
+            "clock_violations": 0,
+            "suppressed_for_support": 0
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "44100-110--12-12-shift",
+        "rate": 44100,
+        "hz": 110,
+        "pitch": -12,
+        "formant": 12,
+        "kind": "shift"
+      },
+      "outputs_equal": false,
+      "variants": {
+        "baseline": {
+          "finite": true,
+          "diagnostic_probe_pass": true,
+          "raw_peak": 3.5159971714019775,
+          "warm_source_pitch_error_frames": 0,
+          "source_hz_at_body_end": 109.99986306364443,
+          "first_model_sample": 5559,
+          "latency_samples": 0,
+          "exact_dry": false,
+          "voiced_frames": 20909,
+          "output_pitch": {
+            "source": {
+              "voiced": true,
+              "frequency_hz": 109.99962336008723,
+              "confidence": 0.9997004634187622
+            },
+            "source_cents": -0.005927754159545995,
+            "ideal": {
+              "voiced": true,
+              "frequency_hz": 55.00003527906938,
+              "confidence": 0.9999990107746655
+            },
+            "ideal_cents": 0.0011104783006276341,
+            "expected_hz": 55.0,
+            "observed": {
+              "voiced": true,
+              "frequency_hz": 54.999378957593855,
+              "confidence": 0.9955778948003235
+            },
+            "output_cents": -0.019548651449335513,
+            "calibration_qualified": true,
+            "outcome": "within25c"
+          },
+          "clock_support": null
+        },
+        "candidate": {
+          "finite": true,
+          "diagnostic_probe_pass": true,
+          "raw_peak": 3.517082929611206,
+          "warm_source_pitch_error_frames": 0,
+          "source_hz_at_body_end": 110.00346891402174,
+          "first_model_sample": 5584,
+          "latency_samples": 0,
+          "exact_dry": false,
+          "voiced_frames": 20910,
+          "output_pitch": {
+            "source": {
+              "voiced": true,
+              "frequency_hz": 109.99962336008723,
+              "confidence": 0.9997004634187622
+            },
+            "source_cents": -0.005927754159545995,
+            "ideal": {
+              "voiced": true,
+              "frequency_hz": 55.00003527906938,
+              "confidence": 0.9999990107746655
+            },
+            "ideal_cents": 0.0011104783006276341,
+            "expected_hz": 55.0,
+            "observed": {
+              "voiced": true,
+              "frequency_hz": 54.997744301960736,
+              "confidence": 0.9967021991920467
+            },
+            "output_cents": -0.0710040242245233,
+            "calibration_qualified": true,
+            "outcome": "within25c"
+          },
+          "clock_support": {
+            "schema": "voxshift096-clock-support-v1",
+            "source_rate": 44100,
+            "analysis_rate": 22050,
+            "source_samples": 30870,
+            "analysis_pushes": 15435,
+            "fir_group_delay_source_samples": 16,
+            "delivery_lag_source_samples": 1,
+            "fir_taps": 33,
+            "epoch": 3,
+            "available_mapped_checks": 20910,
+            "support_violations": 0,
+            "clock_violations": 0,
+            "suppressed_for_support": 0
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "44100-110-12--12-shift",
+        "rate": 44100,
+        "hz": 110,
+        "pitch": 12,
+        "formant": -12,
+        "kind": "shift"
+      },
+      "outputs_equal": false,
+      "variants": {
+        "baseline": {
+          "finite": true,
+          "diagnostic_probe_pass": true,
+          "raw_peak": 0.9540362358093262,
+          "warm_source_pitch_error_frames": 0,
+          "source_hz_at_body_end": 109.99986306364443,
+          "first_model_sample": 5559,
+          "latency_samples": 0,
+          "exact_dry": false,
+          "voiced_frames": 20909,
+          "output_pitch": {
+            "source": {
+              "voiced": true,
+              "frequency_hz": 109.99962336008723,
+              "confidence": 0.9997004634187622
+            },
+            "source_cents": -0.005927754159545995,
+            "ideal": {
+              "voiced": true,
+              "frequency_hz": 220.00103719290763,
+              "confidence": 0.9998980775299674
+            },
+            "ideal_cents": 0.008161906565462868,
+            "expected_hz": 220.0,
+            "observed": {
+              "voiced": true,
+              "frequency_hz": 220.00407677083305,
+              "confidence": 0.9979477658479291
+            },
+            "output_cents": 0.03208081401627463,
+            "calibration_qualified": true,
+            "outcome": "within25c"
+          },
+          "clock_support": null
+        },
+        "candidate": {
+          "finite": true,
+          "diagnostic_probe_pass": true,
+          "raw_peak": 0.9540362358093262,
+          "warm_source_pitch_error_frames": 0,
+          "source_hz_at_body_end": 110.00346891402174,
+          "first_model_sample": 5584,
+          "latency_samples": 0,
+          "exact_dry": false,
+          "voiced_frames": 20910,
+          "output_pitch": {
+            "source": {
+              "voiced": true,
+              "frequency_hz": 109.99962336008723,
+              "confidence": 0.9997004634187622
+            },
+            "source_cents": -0.005927754159545995,
+            "ideal": {
+              "voiced": true,
+              "frequency_hz": 220.00103719290763,
+              "confidence": 0.9998980775299674
+            },
+            "ideal_cents": 0.008161906565462868,
+            "expected_hz": 220.0,
+            "observed": {
+              "voiced": true,
+              "frequency_hz": 220.00791886291887,
+              "confidence": 0.9979297683787666
+            },
+            "output_cents": 0.06231435630505597,
+            "calibration_qualified": true,
+            "outcome": "within25c"
+          },
+          "clock_support": {
+            "schema": "voxshift096-clock-support-v1",
+            "source_rate": 44100,
+            "analysis_rate": 22050,
+            "source_samples": 30870,
+            "analysis_pushes": 15435,
+            "fir_group_delay_source_samples": 16,
+            "delivery_lag_source_samples": 1,
+            "fir_taps": 33,
+            "epoch": 3,
+            "available_mapped_checks": 20910,
+            "support_violations": 0,
+            "clock_violations": 0,
+            "suppressed_for_support": 0
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "44100-110-0-0-shift",
+        "rate": 44100,
+        "hz": 110,
+        "pitch": 0,
+        "formant": 0,
+        "kind": "neutral"
+      },
+      "outputs_equal": true,
+      "variants": {
+        "baseline": {
+          "finite": true,
+          "diagnostic_probe_pass": true,
+          "raw_peak": 0.9551961421966553,
+          "warm_source_pitch_error_frames": 0,
+          "source_hz_at_body_end": 109.99986306364443,
+          "first_model_sample": 5559,
+          "latency_samples": 0,
+          "exact_dry": true,
+          "voiced_frames": 20909,
+          "output_pitch": {
+            "source": {
+              "voiced": true,
+              "frequency_hz": 109.99962336008723,
+              "confidence": 0.9997004634187622
+            },
+            "source_cents": -0.005927754159545995,
+            "ideal": {
+              "voiced": true,
+              "frequency_hz": 110.00029802558352,
+              "confidence": 0.9999989921559249
+            },
+            "ideal_cents": 0.004690466715684642,
+            "expected_hz": 110.0,
+            "observed": {
+              "voiced": true,
+              "frequency_hz": 109.99962336008723,
+              "confidence": 0.9997004634187622
+            },
+            "output_cents": -0.005927754159545995,
+            "calibration_qualified": true,
+            "outcome": "within25c"
+          },
+          "clock_support": null
+        },
+        "candidate": {
+          "finite": true,
+          "diagnostic_probe_pass": true,
+          "raw_peak": 0.9551961421966553,
+          "warm_source_pitch_error_frames": 0,
+          "source_hz_at_body_end": 110.00346891402174,
+          "first_model_sample": 5584,
+          "latency_samples": 0,
+          "exact_dry": true,
+          "voiced_frames": 20910,
+          "output_pitch": {
+            "source": {
+              "voiced": true,
+              "frequency_hz": 109.99962336008723,
+              "confidence": 0.9997004634187622
+            },
+            "source_cents": -0.005927754159545995,
+            "ideal": {
+              "voiced": true,
+              "frequency_hz": 110.00029802558352,
+              "confidence": 0.9999989921559249
+            },
+            "ideal_cents": 0.004690466715684642,
+            "expected_hz": 110.0,
+            "observed": {
+              "voiced": true,
+              "frequency_hz": 109.99962336008723,
+              "confidence": 0.9997004634187622
+            },
+            "output_cents": -0.005927754159545995,
+            "calibration_qualified": true,
+            "outcome": "within25c"
+          },
+          "clock_support": {
+            "schema": "voxshift096-clock-support-v1",
+            "source_rate": 44100,
+            "analysis_rate": 22050,
+            "source_samples": 30870,
+            "analysis_pushes": 15435,
+            "fir_group_delay_source_samples": 16,
+            "delivery_lag_source_samples": 1,
+            "fir_taps": 33,
+            "epoch": 3,
+            "available_mapped_checks": 20910,
+            "support_violations": 0,
+            "clock_violations": 0,
+            "suppressed_for_support": 0
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "44100-220--12-12-shift",
+        "rate": 44100,
+        "hz": 220,
+        "pitch": -12,
+        "formant": 12,
+        "kind": "shift"
+      },
+      "outputs_equal": false,
+      "variants": {
+        "baseline": {
+          "finite": true,
+          "diagnostic_probe_pass": true,
+          "raw_peak": 2.4862780570983887,
+          "warm_source_pitch_error_frames": 0,
+          "source_hz_at_body_end": 220.00228810605785,
+          "first_model_sample": 5356,
+          "latency_samples": 0,
+          "exact_dry": false,
+          "voiced_frames": 21112,
+          "output_pitch": {
+            "source": {
+              "voiced": true,
+              "frequency_hz": 220.0026789090515,
+              "confidence": 0.9924254675363661
+            },
+            "source_cents": 0.021080865125180762,
+            "ideal": {
+              "voiced": true,
+              "frequency_hz": 110.00029802558352,
+              "confidence": 0.9999989921559249
+            },
+            "ideal_cents": 0.004690466715684642,
+            "expected_hz": 110.0,
+            "observed": {
+              "voiced": true,
+              "frequency_hz": 109.99653751494911,
+              "confidence": 0.9989613864311385
+            },
+            "output_cents": -0.05449514872090545,
+            "calibration_qualified": true,
+            "outcome": "within25c"
+          },
+          "clock_support": null
+        },
+        "candidate": {
+          "finite": true,
+          "diagnostic_probe_pass": true,
+          "raw_peak": 2.4893059730529785,
+          "warm_source_pitch_error_frames": 0,
+          "source_hz_at_body_end": 220.03481917437614,
+          "first_model_sample": 5374,
+          "latency_samples": 0,
+          "exact_dry": false,
+          "voiced_frames": 21120,
+          "output_pitch": {
+            "source": {
+              "voiced": true,
+              "frequency_hz": 220.0026789090515,
+              "confidence": 0.9924254675363661
+            },
+            "source_cents": 0.021080865125180762,
+            "ideal": {
+              "voiced": true,
+              "frequency_hz": 110.00029802558352,
+              "confidence": 0.9999989921559249
+            },
+            "ideal_cents": 0.004690466715684642,
+            "expected_hz": 110.0,
+            "observed": {
+              "voiced": true,
+              "frequency_hz": 109.98237508978637,
+              "confidence": 0.9998730951487843
+            },
+            "output_cents": -0.2774117219746087,
+            "calibration_qualified": true,
+            "outcome": "within25c"
+          },
+          "clock_support": {
+            "schema": "voxshift096-clock-support-v1",
+            "source_rate": 44100,
+            "analysis_rate": 22050,
+            "source_samples": 30870,
+            "analysis_pushes": 15435,
+            "fir_group_delay_source_samples": 16,
+            "delivery_lag_source_samples": 1,
+            "fir_taps": 33,
+            "epoch": 3,
+            "available_mapped_checks": 21120,
+            "support_violations": 0,
+            "clock_violations": 0,
+            "suppressed_for_support": 0
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "44100-220-12--12-shift",
+        "rate": 44100,
+        "hz": 220,
+        "pitch": 12,
+        "formant": -12,
+        "kind": "shift"
+      },
+      "outputs_equal": false,
+      "variants": {
+        "baseline": {
+          "finite": true,
+          "diagnostic_probe_pass": true,
+          "raw_peak": 0.6742355823516846,
+          "warm_source_pitch_error_frames": 0,
+          "source_hz_at_body_end": 220.00228810605785,
+          "first_model_sample": 5356,
+          "latency_samples": 0,
+          "exact_dry": false,
+          "voiced_frames": 21112,
+          "output_pitch": {
+            "source": {
+              "voiced": true,
+              "frequency_hz": 220.0026789090515,
+              "confidence": 0.9924254675363661
+            },
+            "source_cents": 0.021080865125180762,
+            "ideal": {
+              "voiced": true,
+              "frequency_hz": 440.0184411122746,
+              "confidence": 0.9998984572642917
+            },
+            "ideal_cents": 0.07255730104202791,
+            "expected_hz": 440.0,
+            "observed": {
+              "voiced": true,
+              "frequency_hz": 440.04690591599376,
+              "confidence": 0.9996226070444222
+            },
+            "output_cents": 0.1845472517477181,
+            "calibration_qualified": true,
+            "outcome": "within25c"
+          },
+          "clock_support": null
+        },
+        "candidate": {
+          "finite": true,
+          "diagnostic_probe_pass": true,
+          "raw_peak": 0.6742355823516846,
+          "warm_source_pitch_error_frames": 0,
+          "source_hz_at_body_end": 220.03481917437614,
+          "first_model_sample": 5374,
+          "latency_samples": 0,
+          "exact_dry": false,
+          "voiced_frames": 21120,
+          "output_pitch": {
+            "source": {
+              "voiced": true,
+              "frequency_hz": 220.0026789090515,
+              "confidence": 0.9924254675363661
+            },
+            "source_cents": 0.021080865125180762,
+            "ideal": {
+              "voiced": true,
+              "frequency_hz": 440.0184411122746,
+              "confidence": 0.9998984572642917
+            },
+            "ideal_cents": 0.07255730104202791,
+            "expected_hz": 440.0,
+            "observed": {
+              "voiced": true,
+              "frequency_hz": 440.07530081260325,
+              "confidence": 0.9994750787795939
+            },
+            "output_cents": 0.2962549475001953,
+            "calibration_qualified": true,
+            "outcome": "within25c"
+          },
+          "clock_support": {
+            "schema": "voxshift096-clock-support-v1",
+            "source_rate": 44100,
+            "analysis_rate": 22050,
+            "source_samples": 30870,
+            "analysis_pushes": 15435,
+            "fir_group_delay_source_samples": 16,
+            "delivery_lag_source_samples": 1,
+            "fir_taps": 33,
+            "epoch": 3,
+            "available_mapped_checks": 21120,
+            "support_violations": 0,
+            "clock_violations": 0,
+            "suppressed_for_support": 0
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "44100-220-0-0-shift",
+        "rate": 44100,
+        "hz": 220,
+        "pitch": 0,
+        "formant": 0,
+        "kind": "neutral"
+      },
+      "outputs_equal": true,
+      "variants": {
+        "baseline": {
+          "finite": true,
+          "diagnostic_probe_pass": true,
+          "raw_peak": 0.6750586628913879,
+          "warm_source_pitch_error_frames": 0,
+          "source_hz_at_body_end": 220.00228810605785,
+          "first_model_sample": 5356,
+          "latency_samples": 0,
+          "exact_dry": true,
+          "voiced_frames": 21112,
+          "output_pitch": {
+            "source": {
+              "voiced": true,
+              "frequency_hz": 220.0026789090515,
+              "confidence": 0.9924254675363661
+            },
+            "source_cents": 0.021080865125180762,
+            "ideal": {
+              "voiced": true,
+              "frequency_hz": 220.00103719290763,
+              "confidence": 0.9998980775299674
+            },
+            "ideal_cents": 0.008161906565462868,
+            "expected_hz": 220.0,
+            "observed": {
+              "voiced": true,
+              "frequency_hz": 220.0026789090515,
+              "confidence": 0.9924254675363661
+            },
+            "output_cents": 0.021080865125180762,
+            "calibration_qualified": true,
+            "outcome": "within25c"
+          },
+          "clock_support": null
+        },
+        "candidate": {
+          "finite": true,
+          "diagnostic_probe_pass": true,
+          "raw_peak": 0.6750586628913879,
+          "warm_source_pitch_error_frames": 0,
+          "source_hz_at_body_end": 220.03481917437614,
+          "first_model_sample": 5374,
+          "latency_samples": 0,
+          "exact_dry": true,
+          "voiced_frames": 21120,
+          "output_pitch": {
+            "source": {
+              "voiced": true,
+              "frequency_hz": 220.0026789090515,
+              "confidence": 0.9924254675363661
+            },
+            "source_cents": 0.021080865125180762,
+            "ideal": {
+              "voiced": true,
+              "frequency_hz": 220.00103719290763,
+              "confidence": 0.9998980775299674
+            },
+            "ideal_cents": 0.008161906565462868,
+            "expected_hz": 220.0,
+            "observed": {
+              "voiced": true,
+              "frequency_hz": 220.0026789090515,
+              "confidence": 0.9924254675363661
+            },
+            "output_cents": 0.021080865125180762,
+            "calibration_qualified": true,
+            "outcome": "within25c"
+          },
+          "clock_support": {
+            "schema": "voxshift096-clock-support-v1",
+            "source_rate": 44100,
+            "analysis_rate": 22050,
+            "source_samples": 30870,
+            "analysis_pushes": 15435,
+            "fir_group_delay_source_samples": 16,
+            "delivery_lag_source_samples": 1,
+            "fir_taps": 33,
+            "epoch": 3,
+            "available_mapped_checks": 21120,
+            "support_violations": 0,
+            "clock_violations": 0,
+            "suppressed_for_support": 0
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "44100-800--12-12-shift",
+        "rate": 44100,
+        "hz": 800,
+        "pitch": -12,
+        "formant": 12,
+        "kind": "shift"
+      },
+      "outputs_equal": false,
+      "variants": {
+        "baseline": {
+          "finite": true,
+          "diagnostic_probe_pass": true,
+          "raw_peak": 1.4549596309661865,
+          "warm_source_pitch_error_frames": 0,
+          "source_hz_at_body_end": 800.140740116046,
+          "first_model_sample": 4660,
+          "latency_samples": 0,
+          "exact_dry": false,
+          "voiced_frames": 22330,
+          "output_pitch": {
+            "source": {
+              "voiced": true,
+              "frequency_hz": 800.1550634842706,
+              "confidence": 0.9995730747401685
+            },
+            "source_cents": 0.33553146279713353,
+            "ideal": {
+              "voiced": true,
+              "frequency_hz": 400.0136370308988,
+              "confidence": 0.9998987777239121
+            },
+            "ideal_cents": 0.059021224463454,
+            "expected_hz": 400.0,
+            "observed": {
+              "voiced": true,
+              "frequency_hz": 399.96731011947725,
+              "confidence": 0.9948843255129144
+            },
+            "output_cents": -0.14149036725998576,
+            "calibration_qualified": true,
+            "outcome": "within25c"
+          },
+          "clock_support": null
+        },
+        "candidate": {
+          "finite": true,
+          "diagnostic_probe_pass": false,
+          "raw_peak": 1.4531137943267822,
+          "warm_source_pitch_error_frames": 13230,
+          "source_hz_at_body_end": 400.1098797579582,
+          "first_model_sample": 4714,
+          "latency_samples": 0,
+          "exact_dry": false,
+          "voiced_frames": 22200,
+          "output_pitch": {
+            "source": {
+              "voiced": true,
+              "frequency_hz": 800.1550634842706,
+              "confidence": 0.9995730747401685
+            },
+            "source_cents": 0.33553146279713353,
+            "ideal": {
+              "voiced": true,
+              "frequency_hz": 400.0136370308988,
+              "confidence": 0.9998987777239121
+            },
+            "ideal_cents": 0.059021224463454,
+            "expected_hz": 400.0,
+            "observed": {
+              "voiced": true,
+              "frequency_hz": 199.9591608435587,
+              "confidence": 0.9115611543061989
+            },
+            "output_cents": -1200.3535467884417,
+            "calibration_qualified": true,
+            "outcome": "outside25c"
+          },
+          "clock_support": {
+            "schema": "voxshift096-clock-support-v1",
+            "source_rate": 44100,
+            "analysis_rate": 22050,
+            "source_samples": 30870,
+            "analysis_pushes": 15435,
+            "fir_group_delay_source_samples": 16,
+            "delivery_lag_source_samples": 1,
+            "fir_taps": 33,
+            "epoch": 3,
+            "available_mapped_checks": 22200,
+            "support_violations": 0,
+            "clock_violations": 0,
+            "suppressed_for_support": 0
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "44100-800-12--12-shift",
+        "rate": 44100,
+        "hz": 800,
+        "pitch": 12,
+        "formant": -12,
+        "kind": "shift"
+      },
+      "outputs_equal": false,
+      "variants": {
+        "baseline": {
+          "finite": true,
+          "diagnostic_probe_pass": true,
+          "raw_peak": 0.32630735635757446,
+          "warm_source_pitch_error_frames": 0,
+          "source_hz_at_body_end": 800.140740116046,
+          "first_model_sample": 4660,
+          "latency_samples": 0,
+          "exact_dry": false,
+          "voiced_frames": 22330,
+          "output_pitch": {
+            "source": {
+              "voiced": true,
+              "frequency_hz": 800.1550634842706,
+              "confidence": 0.9995730747401685
+            },
+            "source_cents": 0.33553146279713353,
+            "ideal": {
+              "voiced": true,
+              "frequency_hz": 1600.3971872306117,
+              "confidence": 0.994954816150145
+            },
+            "ideal_cents": 0.4297117018871293,
+            "expected_hz": 1600.0,
+            "observed": {
+              "voiced": true,
+              "frequency_hz": 1600.4882650800798,
+              "confidence": 0.994633427330939
+            },
+            "output_cents": 0.5282326121207273,
+            "calibration_qualified": true,
+            "outcome": "within25c"
+          },
+          "clock_support": null
+        },
+        "candidate": {
+          "finite": true,
+          "diagnostic_probe_pass": false,
+          "raw_peak": 0.33012503385543823,
+          "warm_source_pitch_error_frames": 13230,
+          "source_hz_at_body_end": 400.1098797579582,
+          "first_model_sample": 4714,
+          "latency_samples": 0,
+          "exact_dry": false,
+          "voiced_frames": 22200,
+          "output_pitch": {
+            "source": {
+              "voiced": true,
+              "frequency_hz": 800.1550634842706,
+              "confidence": 0.9995730747401685
+            },
+            "source_cents": 0.33553146279713353,
+            "ideal": {
+              "voiced": true,
+              "frequency_hz": 1600.3971872306117,
+              "confidence": 0.994954816150145
+            },
+            "ideal_cents": 0.4297117018871293,
+            "expected_hz": 1600.0,
+            "observed": {
+              "voiced": true,
+              "frequency_hz": 1602.0468324738952,
+              "confidence": 0.911459901781023
+            },
+            "output_cents": 2.213300891323045,
+            "calibration_qualified": true,
+            "outcome": "within25c"
+          },
+          "clock_support": {
+            "schema": "voxshift096-clock-support-v1",
+            "source_rate": 44100,
+            "analysis_rate": 22050,
+            "source_samples": 30870,
+            "analysis_pushes": 15435,
+            "fir_group_delay_source_samples": 16,
+            "delivery_lag_source_samples": 1,
+            "fir_taps": 33,
+            "epoch": 3,
+            "available_mapped_checks": 22200,
+            "support_violations": 0,
+            "clock_violations": 0,
+            "suppressed_for_support": 0
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "44100-800-0-0-shift",
+        "rate": 44100,
+        "hz": 800,
+        "pitch": 0,
+        "formant": 0,
+        "kind": "neutral"
+      },
+      "outputs_equal": true,
+      "variants": {
+        "baseline": {
+          "finite": true,
+          "diagnostic_probe_pass": true,
+          "raw_peak": 0.3353133201599121,
+          "warm_source_pitch_error_frames": 0,
+          "source_hz_at_body_end": 800.140740116046,
+          "first_model_sample": 4660,
+          "latency_samples": 0,
+          "exact_dry": true,
+          "voiced_frames": 22330,
+          "output_pitch": {
+            "source": {
+              "voiced": true,
+              "frequency_hz": 800.1550634842706,
+              "confidence": 0.9995730747401685
+            },
+            "source_cents": 0.33553146279713353,
+            "ideal": {
+              "voiced": true,
+              "frequency_hz": 800.1278263600944,
+              "confidence": 0.9998987767037901
+            },
+            "ideal_cents": 0.2765995863442553,
+            "expected_hz": 800.0,
+            "observed": {
+              "voiced": true,
+              "frequency_hz": 800.1550634842706,
+              "confidence": 0.9995730747401685
+            },
+            "output_cents": 0.33553146279713353,
+            "calibration_qualified": true,
+            "outcome": "within25c"
+          },
+          "clock_support": null
+        },
+        "candidate": {
+          "finite": true,
+          "diagnostic_probe_pass": false,
+          "raw_peak": 0.3353133201599121,
+          "warm_source_pitch_error_frames": 13230,
+          "source_hz_at_body_end": 400.1098797579582,
+          "first_model_sample": 4714,
+          "latency_samples": 0,
+          "exact_dry": true,
+          "voiced_frames": 22200,
+          "output_pitch": {
+            "source": {
+              "voiced": true,
+              "frequency_hz": 800.1550634842706,
+              "confidence": 0.9995730747401685
+            },
+            "source_cents": 0.33553146279713353,
+            "ideal": {
+              "voiced": true,
+              "frequency_hz": 800.1278263600944,
+              "confidence": 0.9998987767037901
+            },
+            "ideal_cents": 0.2765995863442553,
+            "expected_hz": 800.0,
+            "observed": {
+              "voiced": true,
+              "frequency_hz": 800.1550634842706,
+              "confidence": 0.9995730747401685
+            },
+            "output_cents": 0.33553146279713353,
+            "calibration_qualified": true,
+            "outcome": "within25c"
+          },
+          "clock_support": {
+            "schema": "voxshift096-clock-support-v1",
+            "source_rate": 44100,
+            "analysis_rate": 22050,
+            "source_samples": 30870,
+            "analysis_pushes": 15435,
+            "fir_group_delay_source_samples": 16,
+            "delivery_lag_source_samples": 1,
+            "fir_taps": 33,
+            "epoch": 3,
+            "available_mapped_checks": 22200,
+            "support_violations": 0,
+            "clock_violations": 0,
+            "suppressed_for_support": 0
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "44100-220-0-0-quantize",
+        "rate": 44100,
+        "hz": 220,
+        "pitch": 0,
+        "formant": 0,
+        "kind": "quantize"
+      },
+      "outputs_equal": false,
+      "variants": {
+        "baseline": {
+          "finite": true,
+          "diagnostic_probe_pass": true,
+          "raw_peak": 0.6751524806022644,
+          "warm_source_pitch_error_frames": 0,
+          "source_hz_at_body_end": 220.00228810605785,
+          "first_model_sample": 5356,
+          "latency_samples": 0,
+          "exact_dry": false,
+          "voiced_frames": 21112,
+          "output_pitch": {
+            "source": {
+              "voiced": true,
+              "frequency_hz": 220.0026789090515,
+              "confidence": 0.9924254675363661
+            },
+            "source_cents": 0.021080865125180762,
+            "ideal": {
+              "voiced": true,
+              "frequency_hz": 220.00103719290763,
+              "confidence": 0.9998980775299674
+            },
+            "ideal_cents": 0.008161906565462868,
+            "expected_hz": 220.0,
+            "observed": {
+              "voiced": true,
+              "frequency_hz": 220.0000733455095,
+              "confidence": 0.992350380112095
+            },
+            "output_cents": 0.0005771737374022658,
+            "calibration_qualified": true,
+            "outcome": "within25c"
+          },
+          "clock_support": null
+        },
+        "candidate": {
+          "finite": true,
+          "diagnostic_probe_pass": true,
+          "raw_peak": 0.6792469620704651,
+          "warm_source_pitch_error_frames": 0,
+          "source_hz_at_body_end": 220.03481917437614,
+          "first_model_sample": 5374,
+          "latency_samples": 0,
+          "exact_dry": false,
+          "voiced_frames": 21120,
+          "output_pitch": {
+            "source": {
+              "voiced": true,
+              "frequency_hz": 220.0026789090515,
+              "confidence": 0.9924254675363661
+            },
+            "source_cents": 0.021080865125180762,
+            "ideal": {
+              "voiced": true,
+              "frequency_hz": 220.00103719290763,
+              "confidence": 0.9998980775299674
+            },
+            "ideal_cents": 0.008161906565462868,
+            "expected_hz": 220.0,
+            "observed": {
+              "voiced": true,
+              "frequency_hz": 219.96701611804562,
+              "confidence": 0.9912980259844049
+            },
+            "output_cents": -0.25957772980645155,
+            "calibration_qualified": true,
+            "outcome": "within25c"
+          },
+          "clock_support": {
+            "schema": "voxshift096-clock-support-v1",
+            "source_rate": 44100,
+            "analysis_rate": 22050,
+            "source_samples": 30870,
+            "analysis_pushes": 15435,
+            "fir_group_delay_source_samples": 16,
+            "delivery_lag_source_samples": 1,
+            "fir_taps": 33,
+            "epoch": 3,
+            "available_mapped_checks": 21120,
+            "support_violations": 0,
+            "clock_violations": 0,
+            "suppressed_for_support": 0
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "44100-220-12--12-quantize",
+        "rate": 44100,
+        "hz": 220,
+        "pitch": 12,
+        "formant": -12,
+        "kind": "quantize"
+      },
+      "outputs_equal": false,
+      "variants": {
+        "baseline": {
+          "finite": true,
+          "diagnostic_probe_pass": true,
+          "raw_peak": 0.6742355823516846,
+          "warm_source_pitch_error_frames": 0,
+          "source_hz_at_body_end": 220.00228810605785,
+          "first_model_sample": 5356,
+          "latency_samples": 0,
+          "exact_dry": false,
+          "voiced_frames": 21112,
+          "output_pitch": {
+            "source": {
+              "voiced": true,
+              "frequency_hz": 220.0026789090515,
+              "confidence": 0.9924254675363661
+            },
+            "source_cents": 0.021080865125180762,
+            "ideal": {
+              "voiced": true,
+              "frequency_hz": 440.0184411122746,
+              "confidence": 0.9998984572642917
+            },
+            "ideal_cents": 0.07255730104202791,
+            "expected_hz": 440.0,
+            "observed": {
+              "voiced": true,
+              "frequency_hz": 440.04204773586616,
+              "confidence": 0.9996190640692458
+            },
+            "output_cents": 0.16543407729296342,
+            "calibration_qualified": true,
+            "outcome": "within25c"
+          },
+          "clock_support": null
+        },
+        "candidate": {
+          "finite": true,
+          "diagnostic_probe_pass": true,
+          "raw_peak": 0.6742355823516846,
+          "warm_source_pitch_error_frames": 0,
+          "source_hz_at_body_end": 220.03481917437614,
+          "first_model_sample": 5374,
+          "latency_samples": 0,
+          "exact_dry": false,
+          "voiced_frames": 21120,
+          "output_pitch": {
+            "source": {
+              "voiced": true,
+              "frequency_hz": 220.0026789090515,
+              "confidence": 0.9924254675363661
+            },
+            "source_cents": 0.021080865125180762,
+            "ideal": {
+              "voiced": true,
+              "frequency_hz": 440.0184411122746,
+              "confidence": 0.9998984572642917
+            },
+            "ideal_cents": 0.07255730104202791,
+            "expected_hz": 440.0,
+            "observed": {
+              "voiced": true,
+              "frequency_hz": 440.00926365311506,
+              "confidence": 0.9994212018994022
+            },
+            "output_cents": 0.03644859742858905,
+            "calibration_qualified": true,
+            "outcome": "within25c"
+          },
+          "clock_support": {
+            "schema": "voxshift096-clock-support-v1",
+            "source_rate": 44100,
+            "analysis_rate": 22050,
+            "source_samples": 30870,
+            "analysis_pushes": 15435,
+            "fir_group_delay_source_samples": 16,
+            "delivery_lag_source_samples": 1,
+            "fir_taps": 33,
+            "epoch": 3,
+            "available_mapped_checks": 21120,
+            "support_violations": 0,
+            "clock_violations": 0,
+            "suppressed_for_support": 0
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "44100-220-0-0-robot",
+        "rate": 44100,
+        "hz": 220,
+        "pitch": 0,
+        "formant": 0,
+        "kind": "robot"
+      },
+      "outputs_equal": false,
+      "variants": {
+        "baseline": {
+          "finite": true,
+          "diagnostic_probe_pass": true,
+          "raw_peak": 0.6742355823516846,
+          "warm_source_pitch_error_frames": 0,
+          "source_hz_at_body_end": 220.00228810605785,
+          "first_model_sample": 5356,
+          "latency_samples": 0,
+          "exact_dry": false,
+          "voiced_frames": 21112,
+          "output_pitch": {
+            "source": {
+              "voiced": true,
+              "frequency_hz": 220.0026789090515,
+              "confidence": 0.9924254675363661
+            },
+            "source_cents": 0.021080865125180762,
+            "ideal": {
+              "voiced": true,
+              "frequency_hz": 261.6275211843771,
+              "confidence": 0.999866207416077
+            },
+            "ideal_cents": 0.012942465819332397,
+            "expected_hz": 261.6255653005986,
+            "observed": {
+              "voiced": true,
+              "frequency_hz": 261.62141307022466,
+              "confidence": 0.993058765695016
+            },
+            "output_cents": -0.027476441910828604,
+            "calibration_qualified": true,
+            "outcome": "within25c"
+          },
+          "clock_support": null
+        },
+        "candidate": {
+          "finite": true,
+          "diagnostic_probe_pass": true,
+          "raw_peak": 0.6742355823516846,
+          "warm_source_pitch_error_frames": 0,
+          "source_hz_at_body_end": 220.03481917437614,
+          "first_model_sample": 5374,
+          "latency_samples": 0,
+          "exact_dry": false,
+          "voiced_frames": 21120,
+          "output_pitch": {
+            "source": {
+              "voiced": true,
+              "frequency_hz": 220.0026789090515,
+              "confidence": 0.9924254675363661
+            },
+            "source_cents": 0.021080865125180762,
+            "ideal": {
+              "voiced": true,
+              "frequency_hz": 261.6275211843771,
+              "confidence": 0.999866207416077
+            },
+            "ideal_cents": 0.012942465819332397,
+            "expected_hz": 261.6255653005986,
+            "observed": {
+              "voiced": true,
+              "frequency_hz": 261.58930507945814,
+              "confidence": 0.993590348412741
+            },
+            "output_cents": -0.23995850698964521,
+            "calibration_qualified": true,
+            "outcome": "within25c"
+          },
+          "clock_support": {
+            "schema": "voxshift096-clock-support-v1",
+            "source_rate": 44100,
+            "analysis_rate": 22050,
+            "source_samples": 30870,
+            "analysis_pushes": 15435,
+            "fir_group_delay_source_samples": 16,
+            "delivery_lag_source_samples": 1,
+            "fir_taps": 33,
+            "epoch": 3,
+            "available_mapped_checks": 21120,
+            "support_violations": 0,
+            "clock_violations": 0,
+            "suppressed_for_support": 0
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "44100-220-12--12-robot",
+        "rate": 44100,
+        "hz": 220,
+        "pitch": 12,
+        "formant": -12,
+        "kind": "robot"
+      },
+      "outputs_equal": false,
+      "variants": {
+        "baseline": {
+          "finite": true,
+          "diagnostic_probe_pass": true,
+          "raw_peak": 0.6742355823516846,
+          "warm_source_pitch_error_frames": 0,
+          "source_hz_at_body_end": 220.00228810605785,
+          "first_model_sample": 5356,
+          "latency_samples": 0,
+          "exact_dry": false,
+          "voiced_frames": 21112,
+          "output_pitch": {
+            "source": {
+              "voiced": true,
+              "frequency_hz": 220.0026789090515,
+              "confidence": 0.9924254675363661
+            },
+            "source_cents": 0.021080865125180762,
+            "ideal": {
+              "voiced": true,
+              "frequency_hz": 523.280298315945,
+              "confidence": 0.9997807619304975
+            },
+            "ideal_cents": 0.096501910066748,
+            "expected_hz": 523.2511306011972,
+            "observed": {
+              "voiced": true,
+              "frequency_hz": 523.318502635539,
+              "confidence": 0.9986047353387375
+            },
+            "output_cents": 0.22289345355400636,
+            "calibration_qualified": true,
+            "outcome": "within25c"
+          },
+          "clock_support": null
+        },
+        "candidate": {
+          "finite": true,
+          "diagnostic_probe_pass": true,
+          "raw_peak": 0.6742355823516846,
+          "warm_source_pitch_error_frames": 0,
+          "source_hz_at_body_end": 220.03481917437614,
+          "first_model_sample": 5374,
+          "latency_samples": 0,
+          "exact_dry": false,
+          "voiced_frames": 21120,
+          "output_pitch": {
+            "source": {
+              "voiced": true,
+              "frequency_hz": 220.0026789090515,
+              "confidence": 0.9924254675363661
+            },
+            "source_cents": 0.021080865125180762,
+            "ideal": {
+              "voiced": true,
+              "frequency_hz": 523.280298315945,
+              "confidence": 0.9997807619304975
+            },
+            "ideal_cents": 0.096501910066748,
+            "expected_hz": 523.2511306011972,
+            "observed": {
+              "voiced": true,
+              "frequency_hz": 523.2820699575446,
+              "confidence": 0.998023765120019
+            },
+            "output_cents": 0.10236324495357517,
+            "calibration_qualified": true,
+            "outcome": "within25c"
+          },
+          "clock_support": {
+            "schema": "voxshift096-clock-support-v1",
+            "source_rate": 44100,
+            "analysis_rate": 22050,
+            "source_samples": 30870,
+            "analysis_pushes": 15435,
+            "fir_group_delay_source_samples": 16,
+            "delivery_lag_source_samples": 1,
+            "fir_taps": 33,
+            "epoch": 3,
+            "available_mapped_checks": 21120,
+            "support_violations": 0,
+            "clock_violations": 0,
+            "suppressed_for_support": 0
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "44100-110-12--12-noise",
+        "rate": 44100,
+        "hz": 110,
+        "pitch": 12,
+        "formant": -12,
+        "kind": "noise"
+      },
+      "outputs_equal": true,
+      "variants": {
+        "baseline": {
+          "finite": true,
+          "diagnostic_probe_pass": false,
+          "raw_peak": 0.5312065482139587,
+          "warm_source_pitch_error_frames": 0,
+          "source_hz_at_body_end": 220,
+          "first_model_sample": 0,
+          "latency_samples": 0,
+          "exact_dry": true,
+          "voiced_frames": 0,
+          "output_pitch": {
+            "outcome": "not_declared_fundamental_truth"
+          },
+          "clock_support": null
+        },
+        "candidate": {
+          "finite": true,
+          "diagnostic_probe_pass": false,
+          "raw_peak": 0.5312065482139587,
+          "warm_source_pitch_error_frames": 0,
+          "source_hz_at_body_end": 220,
+          "first_model_sample": 0,
+          "latency_samples": 0,
+          "exact_dry": true,
+          "voiced_frames": 0,
+          "output_pitch": {
+            "outcome": "not_declared_fundamental_truth"
+          },
+          "clock_support": {
+            "schema": "voxshift096-clock-support-v1",
+            "source_rate": 44100,
+            "analysis_rate": 22050,
+            "source_samples": 30870,
+            "analysis_pushes": 15435,
+            "fir_group_delay_source_samples": 16,
+            "delivery_lag_source_samples": 1,
+            "fir_taps": 33,
+            "epoch": 3,
+            "available_mapped_checks": 0,
+            "support_violations": 0,
+            "clock_violations": 0,
+            "suppressed_for_support": 0
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "44100-110-12--12-weak",
+        "rate": 44100,
+        "hz": 110,
+        "pitch": 12,
+        "formant": -12,
+        "kind": "weak"
+      },
+      "outputs_equal": false,
+      "variants": {
+        "baseline": {
+          "finite": true,
+          "diagnostic_probe_pass": true,
+          "raw_peak": 0.9520821571350098,
+          "warm_source_pitch_error_frames": 0,
+          "source_hz_at_body_end": 109.99986310675145,
+          "first_model_sample": 5559,
+          "latency_samples": 0,
+          "exact_dry": false,
+          "voiced_frames": 20909,
+          "output_pitch": {
+            "source": {
+              "voiced": true,
+              "frequency_hz": 109.99962336167567,
+              "confidence": 0.9997004195914707
+            },
+            "source_cents": -0.005927729159663686,
+            "ideal": {
+              "voiced": true,
+              "frequency_hz": 220.00103719290763,
+              "confidence": 0.9998980775299674
+            },
+            "ideal_cents": 0.008161906565462868,
+            "expected_hz": 220.0,
+            "observed": {
+              "voiced": true,
+              "frequency_hz": 220.0040810123477,
+              "confidence": 0.9979164661026998
+            },
+            "output_cents": 0.032114190918423484,
+            "calibration_qualified": true,
+            "outcome": "within25c"
+          },
+          "clock_support": null
+        },
+        "candidate": {
+          "finite": true,
+          "diagnostic_probe_pass": true,
+          "raw_peak": 0.9520821571350098,
+          "warm_source_pitch_error_frames": 0,
+          "source_hz_at_body_end": 110.0034688842722,
+          "first_model_sample": 5584,
+          "latency_samples": 0,
+          "exact_dry": false,
+          "voiced_frames": 20910,
+          "output_pitch": {
+            "source": {
+              "voiced": true,
+              "frequency_hz": 109.99962336167567,
+              "confidence": 0.9997004195914707
+            },
+            "source_cents": -0.005927729159663686,
+            "ideal": {
+              "voiced": true,
+              "frequency_hz": 220.00103719290763,
+              "confidence": 0.9998980775299674
+            },
+            "ideal_cents": 0.008161906565462868,
+            "expected_hz": 220.0,
+            "observed": {
+              "voiced": true,
+              "frequency_hz": 220.00793259398822,
+              "confidence": 0.997898381843357
+            },
+            "output_cents": 0.06242240557055093,
+            "calibration_qualified": true,
+            "outcome": "within25c"
+          },
+          "clock_support": {
+            "schema": "voxshift096-clock-support-v1",
+            "source_rate": 44100,
+            "analysis_rate": 22050,
+            "source_samples": 30870,
+            "analysis_pushes": 15435,
+            "fir_group_delay_source_samples": 16,
+            "delivery_lag_source_samples": 1,
+            "fir_taps": 33,
+            "epoch": 3,
+            "available_mapped_checks": 20910,
+            "support_violations": 0,
+            "clock_violations": 0,
+            "suppressed_for_support": 0
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "44100-110-12--12-missing",
+        "rate": 44100,
+        "hz": 110,
+        "pitch": 12,
+        "formant": -12,
+        "kind": "missing"
+      },
+      "outputs_equal": false,
+      "variants": {
+        "baseline": {
+          "finite": true,
+          "diagnostic_probe_pass": true,
+          "raw_peak": 0.9520618319511414,
+          "warm_source_pitch_error_frames": 0,
+          "source_hz_at_body_end": 109.9998631061277,
+          "first_model_sample": 5559,
+          "latency_samples": 0,
+          "exact_dry": false,
+          "voiced_frames": 20909,
+          "output_pitch": {
+            "source": {
+              "voiced": true,
+              "frequency_hz": 109.99962336181241,
+              "confidence": 0.9997004195172635
+            },
+            "source_cents": -0.005927727007530324,
+            "ideal": {
+              "voiced": true,
+              "frequency_hz": 220.00103719290763,
+              "confidence": 0.9998980775299674
+            },
+            "ideal_cents": 0.008161906565462868,
+            "expected_hz": 220.0,
+            "observed": {
+              "voiced": true,
+              "frequency_hz": 220.00408099468882,
+              "confidence": 0.9979164660675542
+            },
+            "output_cents": 0.03211405195866592,
+            "calibration_qualified": true,
+            "outcome": "within25c"
+          },
+          "clock_support": null
+        },
+        "candidate": {
+          "finite": true,
+          "diagnostic_probe_pass": true,
+          "raw_peak": 0.9520618319511414,
+          "warm_source_pitch_error_frames": 0,
+          "source_hz_at_body_end": 110.00346888212331,
+          "first_model_sample": 5584,
+          "latency_samples": 0,
+          "exact_dry": false,
+          "voiced_frames": 20910,
+          "output_pitch": {
+            "source": {
+              "voiced": true,
+              "frequency_hz": 109.99962336181241,
+              "confidence": 0.9997004195172635
+            },
+            "source_cents": -0.005927727007530324,
+            "ideal": {
+              "voiced": true,
+              "frequency_hz": 220.00103719290763,
+              "confidence": 0.9998980775299674
+            },
+            "ideal_cents": 0.008161906565462868,
+            "expected_hz": 220.0,
+            "observed": {
+              "voiced": true,
+              "frequency_hz": 220.00793256840484,
+              "confidence": 0.9978983760721722
+            },
+            "output_cents": 0.0624222042559084,
+            "calibration_qualified": true,
+            "outcome": "within25c"
+          },
+          "clock_support": {
+            "schema": "voxshift096-clock-support-v1",
+            "source_rate": 44100,
+            "analysis_rate": 22050,
+            "source_samples": 30870,
+            "analysis_pushes": 15435,
+            "fir_group_delay_source_samples": 16,
+            "delivery_lag_source_samples": 1,
+            "fir_taps": 33,
+            "epoch": 3,
+            "available_mapped_checks": 20910,
+            "support_violations": 0,
+            "clock_violations": 0,
+            "suppressed_for_support": 0
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "44100-220-12--12-antiphase",
+        "rate": 44100,
+        "hz": 220,
+        "pitch": 12,
+        "formant": -12,
+        "kind": "antiphase"
+      },
+      "outputs_equal": false,
+      "variants": {
+        "baseline": {
+          "finite": true,
+          "diagnostic_probe_pass": true,
+          "raw_peak": 0.6742355823516846,
+          "warm_source_pitch_error_frames": 0,
+          "source_hz_at_body_end": 220.00228810605785,
+          "first_model_sample": 5356,
+          "latency_samples": 0,
+          "exact_dry": false,
+          "voiced_frames": 21112,
+          "output_pitch": {
+            "source": {
+              "voiced": true,
+              "frequency_hz": 220.0026789090515,
+              "confidence": 0.9924254675363661
+            },
+            "source_cents": 0.021080865125180762,
+            "ideal": {
+              "voiced": true,
+              "frequency_hz": 440.0184411122746,
+              "confidence": 0.9998984572642917
+            },
+            "ideal_cents": 0.07255730104202791,
+            "expected_hz": 440.0,
+            "observed": {
+              "voiced": true,
+              "frequency_hz": 440.04690591599376,
+              "confidence": 0.9996226070444222
+            },
+            "output_cents": 0.1845472517477181,
+            "calibration_qualified": true,
+            "outcome": "within25c"
+          },
+          "clock_support": null
+        },
+        "candidate": {
+          "finite": true,
+          "diagnostic_probe_pass": true,
+          "raw_peak": 0.6742355823516846,
+          "warm_source_pitch_error_frames": 0,
+          "source_hz_at_body_end": 220.03481917437614,
+          "first_model_sample": 5374,
+          "latency_samples": 0,
+          "exact_dry": false,
+          "voiced_frames": 21120,
+          "output_pitch": {
+            "source": {
+              "voiced": true,
+              "frequency_hz": 220.0026789090515,
+              "confidence": 0.9924254675363661
+            },
+            "source_cents": 0.021080865125180762,
+            "ideal": {
+              "voiced": true,
+              "frequency_hz": 440.0184411122746,
+              "confidence": 0.9998984572642917
+            },
+            "ideal_cents": 0.07255730104202791,
+            "expected_hz": 440.0,
+            "observed": {
+              "voiced": true,
+              "frequency_hz": 440.07530081260325,
+              "confidence": 0.9994750787795939
+            },
+            "output_cents": 0.2962549475001953,
+            "calibration_qualified": true,
+            "outcome": "within25c"
+          },
+          "clock_support": {
+            "schema": "voxshift096-clock-support-v1",
+            "source_rate": 44100,
+            "analysis_rate": 22050,
+            "source_samples": 30870,
+            "analysis_pushes": 15435,
+            "fir_group_delay_source_samples": 16,
+            "delivery_lag_source_samples": 1,
+            "fir_taps": 33,
+            "epoch": 3,
+            "available_mapped_checks": 21120,
+            "support_violations": 0,
+            "clock_violations": 0,
+            "suppressed_for_support": 0
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "44100-220-12--12-one-sided",
+        "rate": 44100,
+        "hz": 220,
+        "pitch": 12,
+        "formant": -12,
+        "kind": "one-sided"
+      },
+      "outputs_equal": false,
+      "variants": {
+        "baseline": {
+          "finite": true,
+          "diagnostic_probe_pass": true,
+          "raw_peak": 0.6742355823516846,
+          "warm_source_pitch_error_frames": 0,
+          "source_hz_at_body_end": 220.00228810605785,
+          "first_model_sample": 5356,
+          "latency_samples": 0,
+          "exact_dry": false,
+          "voiced_frames": 21112,
+          "output_pitch": {
+            "source": {
+              "voiced": true,
+              "frequency_hz": 220.0026789090515,
+              "confidence": 0.9924254675363661
+            },
+            "source_cents": 0.021080865125180762,
+            "ideal": {
+              "voiced": true,
+              "frequency_hz": 440.0184411122746,
+              "confidence": 0.9998984572642917
+            },
+            "ideal_cents": 0.07255730104202791,
+            "expected_hz": 440.0,
+            "observed": {
+              "voiced": true,
+              "frequency_hz": 440.04690591599376,
+              "confidence": 0.9996226070444222
+            },
+            "output_cents": 0.1845472517477181,
+            "calibration_qualified": true,
+            "outcome": "within25c"
+          },
+          "clock_support": null
+        },
+        "candidate": {
+          "finite": true,
+          "diagnostic_probe_pass": true,
+          "raw_peak": 0.6742355823516846,
+          "warm_source_pitch_error_frames": 0,
+          "source_hz_at_body_end": 220.03481917437614,
+          "first_model_sample": 5374,
+          "latency_samples": 0,
+          "exact_dry": false,
+          "voiced_frames": 21120,
+          "output_pitch": {
+            "source": {
+              "voiced": true,
+              "frequency_hz": 220.0026789090515,
+              "confidence": 0.9924254675363661
+            },
+            "source_cents": 0.021080865125180762,
+            "ideal": {
+              "voiced": true,
+              "frequency_hz": 440.0184411122746,
+              "confidence": 0.9998984572642917
+            },
+            "ideal_cents": 0.07255730104202791,
+            "expected_hz": 440.0,
+            "observed": {
+              "voiced": true,
+              "frequency_hz": 440.07530081260325,
+              "confidence": 0.9994750787795939
+            },
+            "output_cents": 0.2962549475001953,
+            "calibration_qualified": true,
+            "outcome": "within25c"
+          },
+          "clock_support": {
+            "schema": "voxshift096-clock-support-v1",
+            "source_rate": 44100,
+            "analysis_rate": 22050,
+            "source_samples": 30870,
+            "analysis_pushes": 15435,
+            "fir_group_delay_source_samples": 16,
+            "delivery_lag_source_samples": 1,
+            "fir_taps": 33,
+            "epoch": 3,
+            "available_mapped_checks": 21120,
+            "support_violations": 0,
+            "clock_violations": 0,
+            "suppressed_for_support": 0
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "44100-110-12--12-step-up",
+        "rate": 44100,
+        "hz": 110,
+        "pitch": 12,
+        "formant": -12,
+        "kind": "step-up"
+      },
+      "outputs_equal": false,
+      "variants": {
+        "baseline": {
+          "finite": true,
+          "diagnostic_probe_pass": false,
+          "raw_peak": 1.0460493564605713,
+          "warm_source_pitch_error_frames": 129,
+          "source_hz_at_body_end": 220.00228810605785,
+          "first_model_sample": 5559,
+          "latency_samples": 0,
+          "exact_dry": false,
+          "voiced_frames": 20300,
+          "output_pitch": {
+            "source": {
+              "voiced": true,
+              "frequency_hz": 220.0026789090515,
+              "confidence": 0.9924254675363661
+            },
+            "source_cents": 0.021080865125180762,
+            "ideal": {
+              "voiced": true,
+              "frequency_hz": 440.0184411122746,
+              "confidence": 0.9998984572642917
+            },
+            "ideal_cents": 0.07255730104202791,
+            "expected_hz": 440.0,
+            "observed": {
+              "voiced": true,
+              "frequency_hz": 440.0466924971108,
+              "confidence": 0.9996244150676377
+            },
+            "output_cents": 0.1837076182415298,
+            "calibration_qualified": true,
+            "outcome": "within25c"
+          },
+          "clock_support": null
+        },
+        "candidate": {
+          "finite": true,
+          "diagnostic_probe_pass": false,
+          "raw_peak": 0.9540362358093262,
+          "warm_source_pitch_error_frames": 49,
+          "source_hz_at_body_end": 220.03481917437614,
+          "first_model_sample": 5584,
+          "latency_samples": 0,
+          "exact_dry": false,
+          "voiced_frames": 20190,
+          "output_pitch": {
+            "source": {
+              "voiced": true,
+              "frequency_hz": 220.0026789090515,
+              "confidence": 0.9924254675363661
+            },
+            "source_cents": 0.021080865125180762,
+            "ideal": {
+              "voiced": true,
+              "frequency_hz": 440.0184411122746,
+              "confidence": 0.9998984572642917
+            },
+            "ideal_cents": 0.07255730104202791,
+            "expected_hz": 440.0,
+            "observed": {
+              "voiced": true,
+              "frequency_hz": 440.07729418328523,
+              "confidence": 0.9994656901295951
+            },
+            "output_cents": 0.3040967495167267,
+            "calibration_qualified": true,
+            "outcome": "within25c"
+          },
+          "clock_support": {
+            "schema": "voxshift096-clock-support-v1",
+            "source_rate": 44100,
+            "analysis_rate": 22050,
+            "source_samples": 30870,
+            "analysis_pushes": 15435,
+            "fir_group_delay_source_samples": 16,
+            "delivery_lag_source_samples": 1,
+            "fir_taps": 33,
+            "epoch": 3,
+            "available_mapped_checks": 20190,
+            "support_violations": 0,
+            "clock_violations": 0,
+            "suppressed_for_support": 0
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "44100-220-12--12-step-down",
+        "rate": 44100,
+        "hz": 220,
+        "pitch": 12,
+        "formant": -12,
+        "kind": "step-down"
+      },
+      "outputs_equal": false,
+      "variants": {
+        "baseline": {
+          "finite": true,
+          "diagnostic_probe_pass": false,
+          "raw_peak": 0.9371651411056519,
+          "warm_source_pitch_error_frames": 71,
+          "source_hz_at_body_end": 109.99986306364443,
+          "first_model_sample": 5356,
+          "latency_samples": 0,
+          "exact_dry": false,
+          "voiced_frames": 20445,
+          "output_pitch": {
+            "source": {
+              "voiced": true,
+              "frequency_hz": 109.99962336008723,
+              "confidence": 0.9997004634187622
+            },
+            "source_cents": -0.005927754159545995,
+            "ideal": {
+              "voiced": true,
+              "frequency_hz": 220.00103719290763,
+              "confidence": 0.9998980775299674
+            },
+            "ideal_cents": 0.008161906565462868,
+            "expected_hz": 220.0,
+            "observed": {
+              "voiced": true,
+              "frequency_hz": 220.00407201184777,
+              "confidence": 0.9979955189338716
+            },
+            "output_cents": 0.032043365085472,
+            "calibration_qualified": true,
+            "outcome": "within25c"
+          },
+          "clock_support": null
+        },
+        "candidate": {
+          "finite": true,
+          "diagnostic_probe_pass": false,
+          "raw_peak": 0.9371688365936279,
+          "warm_source_pitch_error_frames": 79,
+          "source_hz_at_body_end": 110.00346891402174,
+          "first_model_sample": 5374,
+          "latency_samples": 0,
+          "exact_dry": false,
+          "voiced_frames": 20370,
+          "output_pitch": {
+            "source": {
+              "voiced": true,
+              "frequency_hz": 109.99962336008723,
+              "confidence": 0.9997004634187622
+            },
+            "source_cents": -0.005927754159545995,
+            "ideal": {
+              "voiced": true,
+              "frequency_hz": 220.00103719290763,
+              "confidence": 0.9998980775299674
+            },
+            "ideal_cents": 0.008161906565462868,
+            "expected_hz": 220.0,
+            "observed": {
+              "voiced": true,
+              "frequency_hz": 220.00794890255702,
+              "confidence": 0.9979188719392792
+            },
+            "output_cents": 0.06255073707317194,
+            "calibration_qualified": true,
+            "outcome": "within25c"
+          },
+          "clock_support": {
+            "schema": "voxshift096-clock-support-v1",
+            "source_rate": 44100,
+            "analysis_rate": 22050,
+            "source_samples": 30870,
+            "analysis_pushes": 15435,
+            "fir_group_delay_source_samples": 16,
+            "delivery_lag_source_samples": 1,
+            "fir_taps": 33,
+            "epoch": 3,
+            "available_mapped_checks": 20370,
+            "support_violations": 0,
+            "clock_violations": 0,
+            "suppressed_for_support": 0
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "44100-800-12--12-near10k",
+        "rate": 44100,
+        "hz": 800,
+        "pitch": 12,
+        "formant": -12,
+        "kind": "near10k"
+      },
+      "outputs_equal": false,
+      "variants": {
+        "baseline": {
+          "finite": true,
+          "diagnostic_probe_pass": false,
+          "raw_peak": 0.15513943135738373,
+          "warm_source_pitch_error_frames": 13230,
+          "source_hz_at_body_end": 518.5139544747208,
+          "first_model_sample": 4689,
+          "latency_samples": 0,
+          "exact_dry": false,
+          "voiced_frames": 22069,
+          "output_pitch": {
+            "outcome": "not_declared_fundamental_truth"
+          },
+          "clock_support": null
+        },
+        "candidate": {
+          "finite": true,
+          "diagnostic_probe_pass": false,
+          "raw_peak": 0.14999905228614807,
+          "warm_source_pitch_error_frames": 13230,
+          "source_hz_at_body_end": 469.12797718344154,
+          "first_model_sample": 4744,
+          "latency_samples": 0,
+          "exact_dry": false,
+          "voiced_frames": 22050,
+          "output_pitch": {
+            "outcome": "not_declared_fundamental_truth"
+          },
+          "clock_support": {
+            "schema": "voxshift096-clock-support-v1",
+            "source_rate": 44100,
+            "analysis_rate": 22050,
+            "source_samples": 30870,
+            "analysis_pushes": 15435,
+            "fir_group_delay_source_samples": 16,
+            "delivery_lag_source_samples": 1,
+            "fir_taps": 33,
+            "epoch": 3,
+            "available_mapped_checks": 22050,
+            "support_violations": 0,
+            "clock_violations": 0,
+            "suppressed_for_support": 0
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "48000-65--12-12-shift",
+        "rate": 48000,
+        "hz": 65,
+        "pitch": -12,
+        "formant": 12,
+        "kind": "shift"
+      },
+      "outputs_equal": false,
+      "variants": {
+        "baseline": {
+          "finite": true,
+          "diagnostic_probe_pass": true,
+          "raw_peak": 4.597836971282959,
+          "warm_source_pitch_error_frames": 0,
+          "source_hz_at_body_end": 65.00010011675587,
+          "first_model_sample": 5987,
+          "latency_samples": 0,
+          "exact_dry": false,
+          "voiced_frames": 22816,
+          "output_pitch": {
+            "source": {
+              "voiced": true,
+              "frequency_hz": 65.00008639028441,
+              "confidence": 0.9931998907277372
+            },
+            "source_cents": 0.002300949268994047,
+            "ideal": {
+              "voiced": true,
+              "frequency_hz": 32.50000638501452,
+              "confidence": 0.9999999440776884
+            },
+            "ideal_cents": 0.0003401216449690269,
+            "expected_hz": 32.5,
+            "observed": {
+              "voiced": true,
+              "frequency_hz": 32.49987989056898,
+              "confidence": 0.9994204613193617
+            },
+            "output_cents": -0.006398089871957972,
+            "calibration_qualified": true,
+            "outcome": "within25c"
+          },
+          "clock_support": null
+        },
+        "candidate": {
+          "finite": true,
+          "diagnostic_probe_pass": true,
+          "raw_peak": 4.5979156494140625,
+          "warm_source_pitch_error_frames": 0,
+          "source_hz_at_body_end": 65.00184235913864,
+          "first_model_sample": 6020,
+          "latency_samples": 0,
+          "exact_dry": false,
+          "voiced_frames": 22816,
+          "output_pitch": {
+            "source": {
+              "voiced": true,
+              "frequency_hz": 65.00008639028441,
+              "confidence": 0.9931998907277372
+            },
+            "source_cents": 0.002300949268994047,
+            "ideal": {
+              "voiced": true,
+              "frequency_hz": 32.50000638501452,
+              "confidence": 0.9999999440776884
+            },
+            "ideal_cents": 0.0003401216449690269,
+            "expected_hz": 32.5,
+            "observed": {
+              "voiced": true,
+              "frequency_hz": 32.49905635015993,
+              "confidence": 0.9998695868700831
+            },
+            "output_cents": -0.05026776772981936,
+            "calibration_qualified": true,
+            "outcome": "within25c"
+          },
+          "clock_support": {
+            "schema": "voxshift096-clock-support-v1",
+            "source_rate": 48000,
+            "analysis_rate": 24000,
+            "source_samples": 33600,
+            "analysis_pushes": 16800,
+            "fir_group_delay_source_samples": 16,
+            "delivery_lag_source_samples": 1,
+            "fir_taps": 33,
+            "epoch": 3,
+            "available_mapped_checks": 22816,
+            "support_violations": 0,
+            "clock_violations": 0,
+            "suppressed_for_support": 0
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "48000-65-12--12-shift",
+        "rate": 48000,
+        "hz": 65,
+        "pitch": 12,
+        "formant": -12,
+        "kind": "shift"
+      },
+      "outputs_equal": false,
+      "variants": {
+        "baseline": {
+          "finite": true,
+          "diagnostic_probe_pass": true,
+          "raw_peak": 1.2383744716644287,
+          "warm_source_pitch_error_frames": 0,
+          "source_hz_at_body_end": 65.00010011675587,
+          "first_model_sample": 5987,
+          "latency_samples": 0,
+          "exact_dry": false,
+          "voiced_frames": 22816,
+          "output_pitch": {
+            "source": {
+              "voiced": true,
+              "frequency_hz": 65.00008639028441,
+              "confidence": 0.9931998907277372
+            },
+            "source_cents": 0.002300949268994047,
+            "ideal": {
+              "voiced": true,
+              "frequency_hz": 130.00038843008568,
+              "confidence": 0.9999923776465907
+            },
+            "ideal_cents": 0.005172787579810929,
+            "expected_hz": 130.0,
+            "observed": {
+              "voiced": true,
+              "frequency_hz": 130.00254941274414,
+              "confidence": 0.9995605220225139
+            },
+            "output_cents": 0.033950668236706595,
+            "calibration_qualified": true,
+            "outcome": "within25c"
+          },
+          "clock_support": null
+        },
+        "candidate": {
+          "finite": true,
+          "diagnostic_probe_pass": true,
+          "raw_peak": 1.2383744716644287,
+          "warm_source_pitch_error_frames": 0,
+          "source_hz_at_body_end": 65.00184235913864,
+          "first_model_sample": 6020,
+          "latency_samples": 0,
+          "exact_dry": false,
+          "voiced_frames": 22816,
+          "output_pitch": {
+            "source": {
+              "voiced": true,
+              "frequency_hz": 65.00008639028441,
+              "confidence": 0.9931998907277372
+            },
+            "source_cents": 0.002300949268994047,
+            "ideal": {
+              "voiced": true,
+              "frequency_hz": 130.00038843008568,
+              "confidence": 0.9999923776465907
+            },
+            "ideal_cents": 0.005172787579810929,
+            "expected_hz": 130.0,
+            "observed": {
+              "voiced": true,
+              "frequency_hz": 130.00422191308138,
+              "confidence": 0.9994837021596981
+            },
+            "output_cents": 0.056223084575620044,
+            "calibration_qualified": true,
+            "outcome": "within25c"
+          },
+          "clock_support": {
+            "schema": "voxshift096-clock-support-v1",
+            "source_rate": 48000,
+            "analysis_rate": 24000,
+            "source_samples": 33600,
+            "analysis_pushes": 16800,
+            "fir_group_delay_source_samples": 16,
+            "delivery_lag_source_samples": 1,
+            "fir_taps": 33,
+            "epoch": 3,
+            "available_mapped_checks": 22816,
+            "support_violations": 0,
+            "clock_violations": 0,
+            "suppressed_for_support": 0
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "48000-65-0-0-shift",
+        "rate": 48000,
+        "hz": 65,
+        "pitch": 0,
+        "formant": 0,
+        "kind": "neutral"
+      },
+      "outputs_equal": true,
+      "variants": {
+        "baseline": {
+          "finite": true,
+          "diagnostic_probe_pass": true,
+          "raw_peak": 1.2473057508468628,
+          "warm_source_pitch_error_frames": 0,
+          "source_hz_at_body_end": 65.00010011675587,
+          "first_model_sample": 5987,
+          "latency_samples": 0,
+          "exact_dry": true,
+          "voiced_frames": 22816,
+          "output_pitch": {
+            "source": {
+              "voiced": true,
+              "frequency_hz": 65.00008639028441,
+              "confidence": 0.9931998907277372
+            },
+            "source_cents": 0.002300949268994047,
+            "ideal": {
+              "voiced": true,
+              "frequency_hz": 65.0000179030578,
+              "confidence": 0.9999921837239649
+            },
+            "ideal_cents": 0.0004768365994926722,
+            "expected_hz": 65.0,
+            "observed": {
+              "voiced": true,
+              "frequency_hz": 65.00008639028441,
+              "confidence": 0.9931998907277372
+            },
+            "output_cents": 0.002300949268994047,
+            "calibration_qualified": true,
+            "outcome": "within25c"
+          },
+          "clock_support": null
+        },
+        "candidate": {
+          "finite": true,
+          "diagnostic_probe_pass": true,
+          "raw_peak": 1.2473057508468628,
+          "warm_source_pitch_error_frames": 0,
+          "source_hz_at_body_end": 65.00184235913864,
+          "first_model_sample": 6020,
+          "latency_samples": 0,
+          "exact_dry": true,
+          "voiced_frames": 22816,
+          "output_pitch": {
+            "source": {
+              "voiced": true,
+              "frequency_hz": 65.00008639028441,
+              "confidence": 0.9931998907277372
+            },
+            "source_cents": 0.002300949268994047,
+            "ideal": {
+              "voiced": true,
+              "frequency_hz": 65.0000179030578,
+              "confidence": 0.9999921837239649
+            },
+            "ideal_cents": 0.0004768365994926722,
+            "expected_hz": 65.0,
+            "observed": {
+              "voiced": true,
+              "frequency_hz": 65.00008639028441,
+              "confidence": 0.9931998907277372
+            },
+            "output_cents": 0.002300949268994047,
+            "calibration_qualified": true,
+            "outcome": "within25c"
+          },
+          "clock_support": {
+            "schema": "voxshift096-clock-support-v1",
+            "source_rate": 48000,
+            "analysis_rate": 24000,
+            "source_samples": 33600,
+            "analysis_pushes": 16800,
+            "fir_group_delay_source_samples": 16,
+            "delivery_lag_source_samples": 1,
+            "fir_taps": 33,
+            "epoch": 3,
+            "available_mapped_checks": 22816,
+            "support_violations": 0,
+            "clock_violations": 0,
+            "suppressed_for_support": 0
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "48000-110--12-12-shift",
+        "rate": 48000,
+        "hz": 110,
+        "pitch": -12,
+        "formant": 12,
+        "kind": "shift"
+      },
+      "outputs_equal": false,
+      "variants": {
+        "baseline": {
+          "finite": true,
+          "diagnostic_probe_pass": true,
+          "raw_peak": 3.533403158187866,
+          "warm_source_pitch_error_frames": 0,
+          "source_hz_at_body_end": 110.0006875212226,
+          "first_model_sample": 6051,
+          "latency_samples": 0,
+          "exact_dry": false,
+          "voiced_frames": 22752,
+          "output_pitch": {
+            "source": {
+              "voiced": true,
+              "frequency_hz": 110.00084167776578,
+              "confidence": 0.995953779074005
+            },
+            "source_cents": 0.01324668756132357,
+            "ideal": {
+              "voiced": true,
+              "frequency_hz": 55.00002567012967,
+              "confidence": 0.9999981210907033
+            },
+            "ideal_cents": 0.0008080180394659924,
+            "expected_hz": 55.0,
+            "observed": {
+              "voiced": true,
+              "frequency_hz": 54.99909531039027,
+              "confidence": 0.9918772503897189
+            },
+            "output_cents": -0.02847713341319181,
+            "calibration_qualified": true,
+            "outcome": "within25c"
+          },
+          "clock_support": null
+        },
+        "candidate": {
+          "finite": true,
+          "diagnostic_probe_pass": true,
+          "raw_peak": 3.526512384414673,
+          "warm_source_pitch_error_frames": 0,
+          "source_hz_at_body_end": 110.00498215573629,
+          "first_model_sample": 6084,
+          "latency_samples": 0,
+          "exact_dry": false,
+          "voiced_frames": 22752,
+          "output_pitch": {
+            "source": {
+              "voiced": true,
+              "frequency_hz": 110.00084167776578,
+              "confidence": 0.995953779074005
+            },
+            "source_cents": 0.01324668756132357,
+            "ideal": {
+              "voiced": true,
+              "frequency_hz": 55.00002567012967,
+              "confidence": 0.9999981210907033
+            },
+            "ideal_cents": 0.0008080180394659924,
+            "expected_hz": 55.0,
+            "observed": {
+              "voiced": true,
+              "frequency_hz": 54.996981919753,
+              "confidence": 0.9938150730375873
+            },
+            "output_cents": -0.0950026663740238,
+            "calibration_qualified": true,
+            "outcome": "within25c"
+          },
+          "clock_support": {
+            "schema": "voxshift096-clock-support-v1",
+            "source_rate": 48000,
+            "analysis_rate": 24000,
+            "source_samples": 33600,
+            "analysis_pushes": 16800,
+            "fir_group_delay_source_samples": 16,
+            "delivery_lag_source_samples": 1,
+            "fir_taps": 33,
+            "epoch": 3,
+            "available_mapped_checks": 22752,
+            "support_violations": 0,
+            "clock_violations": 0,
+            "suppressed_for_support": 0
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "48000-110-12--12-shift",
+        "rate": 48000,
+        "hz": 110,
+        "pitch": 12,
+        "formant": -12,
+        "kind": "shift"
+      },
+      "outputs_equal": false,
+      "variants": {
+        "baseline": {
+          "finite": true,
+          "diagnostic_probe_pass": true,
+          "raw_peak": 0.9488731026649475,
+          "warm_source_pitch_error_frames": 0,
+          "source_hz_at_body_end": 110.0006875212226,
+          "first_model_sample": 6051,
+          "latency_samples": 0,
+          "exact_dry": false,
+          "voiced_frames": 22752,
+          "output_pitch": {
+            "source": {
+              "voiced": true,
+              "frequency_hz": 110.00084167776578,
+              "confidence": 0.995953779074005
+            },
+            "source_cents": 0.01324668756132357,
+            "ideal": {
+              "voiced": true,
+              "frequency_hz": 220.00206181640436,
+              "confidence": 0.9999862150348352
+            },
+            "ideal_cents": 0.016224863799413743,
+            "expected_hz": 220.0,
+            "observed": {
+              "voiced": true,
+              "frequency_hz": 220.0078920635463,
+              "confidence": 0.9997220672074015
+            },
+            "output_cents": 0.062103473036230976,
+            "calibration_qualified": true,
+            "outcome": "within25c"
+          },
+          "clock_support": null
+        },
+        "candidate": {
+          "finite": true,
+          "diagnostic_probe_pass": true,
+          "raw_peak": 0.9488731026649475,
+          "warm_source_pitch_error_frames": 0,
+          "source_hz_at_body_end": 110.00498215573629,
+          "first_model_sample": 6084,
+          "latency_samples": 0,
+          "exact_dry": false,
+          "voiced_frames": 22752,
+          "output_pitch": {
+            "source": {
+              "voiced": true,
+              "frequency_hz": 110.00084167776578,
+              "confidence": 0.995953779074005
+            },
+            "source_cents": 0.01324668756132357,
+            "ideal": {
+              "voiced": true,
+              "frequency_hz": 220.00206181640436,
+              "confidence": 0.9999862150348352
+            },
+            "ideal_cents": 0.016224863799413743,
+            "expected_hz": 220.0,
+            "observed": {
+              "voiced": true,
+              "frequency_hz": 220.01234582600523,
+              "confidence": 0.9996163792015391
+            },
+            "output_cents": 0.09714961206178255,
+            "calibration_qualified": true,
+            "outcome": "within25c"
+          },
+          "clock_support": {
+            "schema": "voxshift096-clock-support-v1",
+            "source_rate": 48000,
+            "analysis_rate": 24000,
+            "source_samples": 33600,
+            "analysis_pushes": 16800,
+            "fir_group_delay_source_samples": 16,
+            "delivery_lag_source_samples": 1,
+            "fir_taps": 33,
+            "epoch": 3,
+            "available_mapped_checks": 22752,
+            "support_violations": 0,
+            "clock_violations": 0,
+            "suppressed_for_support": 0
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "48000-110-0-0-shift",
+        "rate": 48000,
+        "hz": 110,
+        "pitch": 0,
+        "formant": 0,
+        "kind": "neutral"
+      },
+      "outputs_equal": true,
+      "variants": {
+        "baseline": {
+          "finite": true,
+          "diagnostic_probe_pass": true,
+          "raw_peak": 0.9584158062934875,
+          "warm_source_pitch_error_frames": 0,
+          "source_hz_at_body_end": 110.0006875212226,
+          "first_model_sample": 6051,
+          "latency_samples": 0,
+          "exact_dry": true,
+          "voiced_frames": 22752,
+          "output_pitch": {
+            "source": {
+              "voiced": true,
+              "frequency_hz": 110.00084167776578,
+              "confidence": 0.995953779074005
+            },
+            "source_cents": 0.01324668756132357,
+            "ideal": {
+              "voiced": true,
+              "frequency_hz": 110.00015711067469,
+              "confidence": 0.9999864022023871
+            },
+            "ideal_cents": 0.0024726832294314155,
+            "expected_hz": 110.0,
+            "observed": {
+              "voiced": true,
+              "frequency_hz": 110.00084167776578,
+              "confidence": 0.995953779074005
+            },
+            "output_cents": 0.01324668756132357,
+            "calibration_qualified": true,
+            "outcome": "within25c"
+          },
+          "clock_support": null
+        },
+        "candidate": {
+          "finite": true,
+          "diagnostic_probe_pass": true,
+          "raw_peak": 0.9584158062934875,
+          "warm_source_pitch_error_frames": 0,
+          "source_hz_at_body_end": 110.00498215573629,
+          "first_model_sample": 6084,
+          "latency_samples": 0,
+          "exact_dry": true,
+          "voiced_frames": 22752,
+          "output_pitch": {
+            "source": {
+              "voiced": true,
+              "frequency_hz": 110.00084167776578,
+              "confidence": 0.995953779074005
+            },
+            "source_cents": 0.01324668756132357,
+            "ideal": {
+              "voiced": true,
+              "frequency_hz": 110.00015711067469,
+              "confidence": 0.9999864022023871
+            },
+            "ideal_cents": 0.0024726832294314155,
+            "expected_hz": 110.0,
+            "observed": {
+              "voiced": true,
+              "frequency_hz": 110.00084167776578,
+              "confidence": 0.995953779074005
+            },
+            "output_cents": 0.01324668756132357,
+            "calibration_qualified": true,
+            "outcome": "within25c"
+          },
+          "clock_support": {
+            "schema": "voxshift096-clock-support-v1",
+            "source_rate": 48000,
+            "analysis_rate": 24000,
+            "source_samples": 33600,
+            "analysis_pushes": 16800,
+            "fir_group_delay_source_samples": 16,
+            "delivery_lag_source_samples": 1,
+            "fir_taps": 33,
+            "epoch": 3,
+            "available_mapped_checks": 22752,
+            "support_violations": 0,
+            "clock_violations": 0,
+            "suppressed_for_support": 0
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "48000-220--12-12-shift",
+        "rate": 48000,
+        "hz": 220,
+        "pitch": -12,
+        "formant": 12,
+        "kind": "shift"
+      },
+      "outputs_equal": false,
+      "variants": {
+        "baseline": {
+          "finite": true,
+          "diagnostic_probe_pass": true,
+          "raw_peak": 2.499091863632202,
+          "warm_source_pitch_error_frames": 0,
+          "source_hz_at_body_end": 220.00404697506215,
+          "first_model_sample": 5827,
+          "latency_samples": 0,
+          "exact_dry": false,
+          "voiced_frames": 23008,
+          "output_pitch": {
+            "source": {
+              "voiced": true,
+              "frequency_hz": 220.00470454616962,
+              "confidence": 0.9989691833028218
+            },
+            "source_cents": 0.03702083377938431,
+            "ideal": {
+              "voiced": true,
+              "frequency_hz": 110.00015711067469,
+              "confidence": 0.9999864022023871
+            },
+            "ideal_cents": 0.0024726832294314155,
+            "expected_hz": 110.0,
+            "observed": {
+              "voiced": true,
+              "frequency_hz": 109.99936533132684,
+              "confidence": 0.9837981948455572
+            },
+            "output_cents": -0.009988756241987064,
+            "calibration_qualified": true,
+            "outcome": "within25c"
+          },
+          "clock_support": null
+        },
+        "candidate": {
+          "finite": true,
+          "diagnostic_probe_pass": true,
+          "raw_peak": 2.5008909702301025,
+          "warm_source_pitch_error_frames": 0,
+          "source_hz_at_body_end": 220.02006400284876,
+          "first_model_sample": 5828,
+          "latency_samples": 0,
+          "exact_dry": false,
+          "voiced_frames": 23008,
+          "output_pitch": {
+            "source": {
+              "voiced": true,
+              "frequency_hz": 220.00470454616962,
+              "confidence": 0.9989691833028218
+            },
+            "source_cents": 0.03702083377938431,
+            "ideal": {
+              "voiced": true,
+              "frequency_hz": 110.00015711067469,
+              "confidence": 0.9999864022023871
+            },
+            "ideal_cents": 0.0024726832294314155,
+            "expected_hz": 110.0,
+            "observed": {
+              "voiced": true,
+              "frequency_hz": 109.99264842469206,
+              "confidence": 0.981198686245851
+            },
+            "output_cents": -0.11570657095355896,
+            "calibration_qualified": true,
+            "outcome": "within25c"
+          },
+          "clock_support": {
+            "schema": "voxshift096-clock-support-v1",
+            "source_rate": 48000,
+            "analysis_rate": 24000,
+            "source_samples": 33600,
+            "analysis_pushes": 16800,
+            "fir_group_delay_source_samples": 16,
+            "delivery_lag_source_samples": 1,
+            "fir_taps": 33,
+            "epoch": 3,
+            "available_mapped_checks": 23008,
+            "support_violations": 0,
+            "clock_violations": 0,
+            "suppressed_for_support": 0
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "48000-220-12--12-shift",
+        "rate": 48000,
+        "hz": 220,
+        "pitch": 12,
+        "formant": -12,
+        "kind": "shift"
+      },
+      "outputs_equal": false,
+      "variants": {
+        "baseline": {
+          "finite": true,
+          "diagnostic_probe_pass": true,
+          "raw_peak": 0.6705536246299744,
+          "warm_source_pitch_error_frames": 0,
+          "source_hz_at_body_end": 220.00404697506215,
+          "first_model_sample": 5827,
+          "latency_samples": 0,
+          "exact_dry": false,
+          "voiced_frames": 23008,
+          "output_pitch": {
+            "source": {
+              "voiced": true,
+              "frequency_hz": 220.00470454616962,
+              "confidence": 0.9989691833028218
+            },
+            "source_cents": 0.03702083377938431,
+            "ideal": {
+              "voiced": true,
+              "frequency_hz": 440.0177259149128,
+              "confidence": 0.9999862673051314
+            },
+            "ideal_cents": 0.06974338481652625,
+            "expected_hz": 440.0,
+            "observed": {
+              "voiced": true,
+              "frequency_hz": 440.03153585074585,
+              "confidence": 0.9999477909577151
+            },
+            "output_cents": 0.1240772321825254,
+            "calibration_qualified": true,
+            "outcome": "within25c"
+          },
+          "clock_support": null
+        },
+        "candidate": {
+          "finite": true,
+          "diagnostic_probe_pass": true,
+          "raw_peak": 0.6705536246299744,
+          "warm_source_pitch_error_frames": 0,
+          "source_hz_at_body_end": 220.02006400284876,
+          "first_model_sample": 5828,
+          "latency_samples": 0,
+          "exact_dry": false,
+          "voiced_frames": 23008,
+          "output_pitch": {
+            "source": {
+              "voiced": true,
+              "frequency_hz": 220.00470454616962,
+              "confidence": 0.9989691833028218
+            },
+            "source_cents": 0.03702083377938431,
+            "ideal": {
+              "voiced": true,
+              "frequency_hz": 440.0177259149128,
+              "confidence": 0.9999862673051314
+            },
+            "ideal_cents": 0.06974338481652625,
+            "expected_hz": 440.0,
+            "observed": {
+              "voiced": true,
+              "frequency_hz": 440.041592320295,
+              "confidence": 0.9999039037973498
+            },
+            "output_cents": 0.16364235908040659,
+            "calibration_qualified": true,
+            "outcome": "within25c"
+          },
+          "clock_support": {
+            "schema": "voxshift096-clock-support-v1",
+            "source_rate": 48000,
+            "analysis_rate": 24000,
+            "source_samples": 33600,
+            "analysis_pushes": 16800,
+            "fir_group_delay_source_samples": 16,
+            "delivery_lag_source_samples": 1,
+            "fir_taps": 33,
+            "epoch": 3,
+            "available_mapped_checks": 23008,
+            "support_violations": 0,
+            "clock_violations": 0,
+            "suppressed_for_support": 0
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "48000-220-0-0-shift",
+        "rate": 48000,
+        "hz": 220,
+        "pitch": 0,
+        "formant": 0,
+        "kind": "neutral"
+      },
+      "outputs_equal": true,
+      "variants": {
+        "baseline": {
+          "finite": true,
+          "diagnostic_probe_pass": true,
+          "raw_peak": 0.6773223280906677,
+          "warm_source_pitch_error_frames": 0,
+          "source_hz_at_body_end": 220.00404697506215,
+          "first_model_sample": 5827,
+          "latency_samples": 0,
+          "exact_dry": true,
+          "voiced_frames": 23008,
+          "output_pitch": {
+            "source": {
+              "voiced": true,
+              "frequency_hz": 220.00470454616962,
+              "confidence": 0.9989691833028218
+            },
+            "source_cents": 0.03702083377938431,
+            "ideal": {
+              "voiced": true,
+              "frequency_hz": 220.00206181640436,
+              "confidence": 0.9999862150348352
+            },
+            "ideal_cents": 0.016224863799413743,
+            "expected_hz": 220.0,
+            "observed": {
+              "voiced": true,
+              "frequency_hz": 220.00470454616962,
+              "confidence": 0.9989691833028218
+            },
+            "output_cents": 0.03702083377938431,
+            "calibration_qualified": true,
+            "outcome": "within25c"
+          },
+          "clock_support": null
+        },
+        "candidate": {
+          "finite": true,
+          "diagnostic_probe_pass": true,
+          "raw_peak": 0.6773223280906677,
+          "warm_source_pitch_error_frames": 0,
+          "source_hz_at_body_end": 220.02006400284876,
+          "first_model_sample": 5828,
+          "latency_samples": 0,
+          "exact_dry": true,
+          "voiced_frames": 23008,
+          "output_pitch": {
+            "source": {
+              "voiced": true,
+              "frequency_hz": 220.00470454616962,
+              "confidence": 0.9989691833028218
+            },
+            "source_cents": 0.03702083377938431,
+            "ideal": {
+              "voiced": true,
+              "frequency_hz": 220.00206181640436,
+              "confidence": 0.9999862150348352
+            },
+            "ideal_cents": 0.016224863799413743,
+            "expected_hz": 220.0,
+            "observed": {
+              "voiced": true,
+              "frequency_hz": 220.00470454616962,
+              "confidence": 0.9989691833028218
+            },
+            "output_cents": 0.03702083377938431,
+            "calibration_qualified": true,
+            "outcome": "within25c"
+          },
+          "clock_support": {
+            "schema": "voxshift096-clock-support-v1",
+            "source_rate": 48000,
+            "analysis_rate": 24000,
+            "source_samples": 33600,
+            "analysis_pushes": 16800,
+            "fir_group_delay_source_samples": 16,
+            "delivery_lag_source_samples": 1,
+            "fir_taps": 33,
+            "epoch": 3,
+            "available_mapped_checks": 23008,
+            "support_violations": 0,
+            "clock_violations": 0,
+            "suppressed_for_support": 0
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "48000-800--12-12-shift",
+        "rate": 48000,
+        "hz": 800,
+        "pitch": -12,
+        "formant": 12,
+        "kind": "shift"
+      },
+      "outputs_equal": false,
+      "variants": {
+        "baseline": {
+          "finite": true,
+          "diagnostic_probe_pass": true,
+          "raw_peak": 1.4618122577667236,
+          "warm_source_pitch_error_frames": 0,
+          "source_hz_at_body_end": 800.1100194391767,
+          "first_model_sample": 5091,
+          "latency_samples": 0,
+          "exact_dry": false,
+          "voiced_frames": 24288,
+          "output_pitch": {
+            "source": {
+              "voiced": true,
+              "frequency_hz": 800.1109347781003,
+              "confidence": 1.0
+            },
+            "source_cents": 0.24005093797742869,
+            "ideal": {
+              "voiced": true,
+              "frequency_hz": 400.01387748217644,
+              "confidence": 1.0
+            },
+            "ideal_cents": 0.06006188226946192,
+            "expected_hz": 400.0,
+            "observed": {
+              "voiced": true,
+              "frequency_hz": 399.9604307852264,
+              "confidence": 0.9999837196097053
+            },
+            "output_cents": -0.1712674010626908,
+            "calibration_qualified": true,
+            "outcome": "within25c"
+          },
+          "clock_support": null
+        },
+        "candidate": {
+          "finite": true,
+          "diagnostic_probe_pass": true,
+          "raw_peak": 1.462331771850586,
+          "warm_source_pitch_error_frames": 0,
+          "source_hz_at_body_end": 800.4299862111898,
+          "first_model_sample": 5092,
+          "latency_samples": 0,
+          "exact_dry": false,
+          "voiced_frames": 24288,
+          "output_pitch": {
+            "source": {
+              "voiced": true,
+              "frequency_hz": 800.1109347781003,
+              "confidence": 1.0
+            },
+            "source_cents": 0.24005093797742869,
+            "ideal": {
+              "voiced": true,
+              "frequency_hz": 400.01387748217644,
+              "confidence": 1.0
+            },
+            "ideal_cents": 0.06006188226946192,
+            "expected_hz": 400.0,
+            "observed": {
+              "voiced": true,
+              "frequency_hz": 399.80834917010884,
+              "confidence": 0.99975749578846
+            },
+            "output_cents": -0.8296798825219277,
+            "calibration_qualified": true,
+            "outcome": "within25c"
+          },
+          "clock_support": {
+            "schema": "voxshift096-clock-support-v1",
+            "source_rate": 48000,
+            "analysis_rate": 24000,
+            "source_samples": 33600,
+            "analysis_pushes": 16800,
+            "fir_group_delay_source_samples": 16,
+            "delivery_lag_source_samples": 1,
+            "fir_taps": 33,
+            "epoch": 3,
+            "available_mapped_checks": 24288,
+            "support_violations": 0,
+            "clock_violations": 0,
+            "suppressed_for_support": 0
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "48000-800-12--12-shift",
+        "rate": 48000,
+        "hz": 800,
+        "pitch": 12,
+        "formant": -12,
+        "kind": "shift"
+      },
+      "outputs_equal": false,
+      "variants": {
+        "baseline": {
+          "finite": true,
+          "diagnostic_probe_pass": true,
+          "raw_peak": 0.3364761471748352,
+          "warm_source_pitch_error_frames": 0,
+          "source_hz_at_body_end": 800.1100194391767,
+          "first_model_sample": 5091,
+          "latency_samples": 0,
+          "exact_dry": false,
+          "voiced_frames": 24288,
+          "output_pitch": {
+            "source": {
+              "voiced": true,
+              "frequency_hz": 800.1109347781003,
+              "confidence": 1.0
+            },
+            "source_cents": 0.24005093797742869,
+            "ideal": {
+              "voiced": true,
+              "frequency_hz": 1600.8790903643737,
+              "confidence": 1.0
+            },
+            "ideal_cents": 0.95093326946121,
+            "expected_hz": 1600.0,
+            "observed": {
+              "voiced": true,
+              "frequency_hz": 1600.9891564991824,
+              "confidence": 0.9999623208989439
+            },
+            "output_cents": 1.0699576799700685,
+            "calibration_qualified": true,
+            "outcome": "within25c"
+          },
+          "clock_support": null
+        },
+        "candidate": {
+          "finite": true,
+          "diagnostic_probe_pass": true,
+          "raw_peak": 0.3364761471748352,
+          "warm_source_pitch_error_frames": 0,
+          "source_hz_at_body_end": 800.4299862111898,
+          "first_model_sample": 5092,
+          "latency_samples": 0,
+          "exact_dry": false,
+          "voiced_frames": 24288,
+          "output_pitch": {
+            "source": {
+              "voiced": true,
+              "frequency_hz": 800.1109347781003,
+              "confidence": 1.0
+            },
+            "source_cents": 0.24005093797742869,
+            "ideal": {
+              "voiced": true,
+              "frequency_hz": 1600.8790903643737,
+              "confidence": 1.0
+            },
+            "ideal_cents": 0.95093326946121,
+            "expected_hz": 1600.0,
+            "observed": {
+              "voiced": true,
+              "frequency_hz": 1601.3157053713635,
+              "confidence": 0.9994983889731495
+            },
+            "output_cents": 1.423036198442651,
+            "calibration_qualified": true,
+            "outcome": "within25c"
+          },
+          "clock_support": {
+            "schema": "voxshift096-clock-support-v1",
+            "source_rate": 48000,
+            "analysis_rate": 24000,
+            "source_samples": 33600,
+            "analysis_pushes": 16800,
+            "fir_group_delay_source_samples": 16,
+            "delivery_lag_source_samples": 1,
+            "fir_taps": 33,
+            "epoch": 3,
+            "available_mapped_checks": 24288,
+            "support_violations": 0,
+            "clock_violations": 0,
+            "suppressed_for_support": 0
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "48000-800-0-0-shift",
+        "rate": 48000,
+        "hz": 800,
+        "pitch": 0,
+        "formant": 0,
+        "kind": "neutral"
+      },
+      "outputs_equal": true,
+      "variants": {
+        "baseline": {
+          "finite": true,
+          "diagnostic_probe_pass": true,
+          "raw_peak": 0.3364761471748352,
+          "warm_source_pitch_error_frames": 0,
+          "source_hz_at_body_end": 800.1100194391767,
+          "first_model_sample": 5091,
+          "latency_samples": 0,
+          "exact_dry": true,
+          "voiced_frames": 24288,
+          "output_pitch": {
+            "source": {
+              "voiced": true,
+              "frequency_hz": 800.1109347781003,
+              "confidence": 1.0
+            },
+            "source_cents": 0.24005093797742869,
+            "ideal": {
+              "voiced": true,
+              "frequency_hz": 800.1107845877902,
+              "confidence": 0.999999999999998
+            },
+            "ideal_cents": 0.2397259647870079,
+            "expected_hz": 800.0,
+            "observed": {
+              "voiced": true,
+              "frequency_hz": 800.1109347781003,
+              "confidence": 1.0
+            },
+            "output_cents": 0.24005093797742869,
+            "calibration_qualified": true,
+            "outcome": "within25c"
+          },
+          "clock_support": null
+        },
+        "candidate": {
+          "finite": true,
+          "diagnostic_probe_pass": true,
+          "raw_peak": 0.3364761471748352,
+          "warm_source_pitch_error_frames": 0,
+          "source_hz_at_body_end": 800.4299862111898,
+          "first_model_sample": 5092,
+          "latency_samples": 0,
+          "exact_dry": true,
+          "voiced_frames": 24288,
+          "output_pitch": {
+            "source": {
+              "voiced": true,
+              "frequency_hz": 800.1109347781003,
+              "confidence": 1.0
+            },
+            "source_cents": 0.24005093797742869,
+            "ideal": {
+              "voiced": true,
+              "frequency_hz": 800.1107845877902,
+              "confidence": 0.999999999999998
+            },
+            "ideal_cents": 0.2397259647870079,
+            "expected_hz": 800.0,
+            "observed": {
+              "voiced": true,
+              "frequency_hz": 800.1109347781003,
+              "confidence": 1.0
+            },
+            "output_cents": 0.24005093797742869,
+            "calibration_qualified": true,
+            "outcome": "within25c"
+          },
+          "clock_support": {
+            "schema": "voxshift096-clock-support-v1",
+            "source_rate": 48000,
+            "analysis_rate": 24000,
+            "source_samples": 33600,
+            "analysis_pushes": 16800,
+            "fir_group_delay_source_samples": 16,
+            "delivery_lag_source_samples": 1,
+            "fir_taps": 33,
+            "epoch": 3,
+            "available_mapped_checks": 24288,
+            "support_violations": 0,
+            "clock_violations": 0,
+            "suppressed_for_support": 0
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "48000-220-0-0-quantize",
+        "rate": 48000,
+        "hz": 220,
+        "pitch": 0,
+        "formant": 0,
+        "kind": "quantize"
+      },
+      "outputs_equal": false,
+      "variants": {
+        "baseline": {
+          "finite": true,
+          "diagnostic_probe_pass": true,
+          "raw_peak": 0.6775750517845154,
+          "warm_source_pitch_error_frames": 0,
+          "source_hz_at_body_end": 220.00404697506215,
+          "first_model_sample": 5827,
+          "latency_samples": 0,
+          "exact_dry": false,
+          "voiced_frames": 23008,
+          "output_pitch": {
+            "source": {
+              "voiced": true,
+              "frequency_hz": 220.00470454616962,
+              "confidence": 0.9989691833028218
+            },
+            "source_cents": 0.03702083377938431,
+            "ideal": {
+              "voiced": true,
+              "frequency_hz": 220.00206181640436,
+              "confidence": 0.9999862150348352
+            },
+            "ideal_cents": 0.016224863799413743,
+            "expected_hz": 220.0,
+            "observed": {
+              "voiced": true,
+              "frequency_hz": 220.00042045510014,
+              "confidence": 0.9989219757640738
+            },
+            "output_cents": 0.0033086613178485752,
+            "calibration_qualified": true,
+            "outcome": "within25c"
+          },
+          "clock_support": null
+        },
+        "candidate": {
+          "finite": true,
+          "diagnostic_probe_pass": true,
+          "raw_peak": 0.6793825030326843,
+          "warm_source_pitch_error_frames": 0,
+          "source_hz_at_body_end": 220.02006400284876,
+          "first_model_sample": 5828,
+          "latency_samples": 0,
+          "exact_dry": false,
+          "voiced_frames": 23008,
+          "output_pitch": {
+            "source": {
+              "voiced": true,
+              "frequency_hz": 220.00470454616962,
+              "confidence": 0.9989691833028218
+            },
+            "source_cents": 0.03702083377938431,
+            "ideal": {
+              "voiced": true,
+              "frequency_hz": 220.00206181640436,
+              "confidence": 0.9999862150348352
+            },
+            "ideal_cents": 0.016224863799413743,
+            "expected_hz": 220.0,
+            "observed": {
+              "voiced": true,
+              "frequency_hz": 219.9871188391293,
+              "confidence": 0.9987562827419962
+            },
+            "output_cents": -0.10136798711786162,
+            "calibration_qualified": true,
+            "outcome": "within25c"
+          },
+          "clock_support": {
+            "schema": "voxshift096-clock-support-v1",
+            "source_rate": 48000,
+            "analysis_rate": 24000,
+            "source_samples": 33600,
+            "analysis_pushes": 16800,
+            "fir_group_delay_source_samples": 16,
+            "delivery_lag_source_samples": 1,
+            "fir_taps": 33,
+            "epoch": 3,
+            "available_mapped_checks": 23008,
+            "support_violations": 0,
+            "clock_violations": 0,
+            "suppressed_for_support": 0
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "48000-220-12--12-quantize",
+        "rate": 48000,
+        "hz": 220,
+        "pitch": 12,
+        "formant": -12,
+        "kind": "quantize"
+      },
+      "outputs_equal": false,
+      "variants": {
+        "baseline": {
+          "finite": true,
+          "diagnostic_probe_pass": true,
+          "raw_peak": 0.6705536246299744,
+          "warm_source_pitch_error_frames": 0,
+          "source_hz_at_body_end": 220.00404697506215,
+          "first_model_sample": 5827,
+          "latency_samples": 0,
+          "exact_dry": false,
+          "voiced_frames": 23008,
+          "output_pitch": {
+            "source": {
+              "voiced": true,
+              "frequency_hz": 220.00470454616962,
+              "confidence": 0.9989691833028218
+            },
+            "source_cents": 0.03702083377938431,
+            "ideal": {
+              "voiced": true,
+              "frequency_hz": 440.0177259149128,
+              "confidence": 0.9999862673051314
+            },
+            "ideal_cents": 0.06974338481652625,
+            "expected_hz": 440.0,
+            "observed": {
+              "voiced": true,
+              "frequency_hz": 440.02350865338445,
+              "confidence": 0.9999455343097268
+            },
+            "output_cents": 0.09249521358533816,
+            "calibration_qualified": true,
+            "outcome": "within25c"
+          },
+          "clock_support": null
+        },
+        "candidate": {
+          "finite": true,
+          "diagnostic_probe_pass": true,
+          "raw_peak": 0.6705536246299744,
+          "warm_source_pitch_error_frames": 0,
+          "source_hz_at_body_end": 220.02006400284876,
+          "first_model_sample": 5828,
+          "latency_samples": 0,
+          "exact_dry": false,
+          "voiced_frames": 23008,
+          "output_pitch": {
+            "source": {
+              "voiced": true,
+              "frequency_hz": 220.00470454616962,
+              "confidence": 0.9989691833028218
+            },
+            "source_cents": 0.03702083377938431,
+            "ideal": {
+              "voiced": true,
+              "frequency_hz": 440.0177259149128,
+              "confidence": 0.9999862673051314
+            },
+            "ideal_cents": 0.06974338481652625,
+            "expected_hz": 440.0,
+            "observed": {
+              "voiced": true,
+              "frequency_hz": 440.0075545335445,
+              "confidence": 0.9998946650690235
+            },
+            "output_cents": 0.02972398504989196,
+            "calibration_qualified": true,
+            "outcome": "within25c"
+          },
+          "clock_support": {
+            "schema": "voxshift096-clock-support-v1",
+            "source_rate": 48000,
+            "analysis_rate": 24000,
+            "source_samples": 33600,
+            "analysis_pushes": 16800,
+            "fir_group_delay_source_samples": 16,
+            "delivery_lag_source_samples": 1,
+            "fir_taps": 33,
+            "epoch": 3,
+            "available_mapped_checks": 23008,
+            "support_violations": 0,
+            "clock_violations": 0,
+            "suppressed_for_support": 0
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "48000-220-0-0-robot",
+        "rate": 48000,
+        "hz": 220,
+        "pitch": 0,
+        "formant": 0,
+        "kind": "robot"
+      },
+      "outputs_equal": false,
+      "variants": {
+        "baseline": {
+          "finite": true,
+          "diagnostic_probe_pass": true,
+          "raw_peak": 0.6705536246299744,
+          "warm_source_pitch_error_frames": 0,
+          "source_hz_at_body_end": 220.00404697506215,
+          "first_model_sample": 5827,
+          "latency_samples": 0,
+          "exact_dry": false,
+          "voiced_frames": 23008,
+          "output_pitch": {
+            "source": {
+              "voiced": true,
+              "frequency_hz": 220.00470454616962,
+              "confidence": 0.9989691833028218
+            },
+            "source_cents": 0.03702083377938431,
+            "ideal": {
+              "voiced": true,
+              "frequency_hz": 261.62694179118233,
+              "confidence": 0.999871855539034
+            },
+            "ideal_cents": 0.00910851772126267,
+            "expected_hz": 261.6255653005986,
+            "observed": {
+              "voiced": true,
+              "frequency_hz": 261.62411277697163,
+              "confidence": 0.9932036541584031
+            },
+            "output_cents": -0.009611695775362453,
+            "calibration_qualified": true,
+            "outcome": "within25c"
+          },
+          "clock_support": null
+        },
+        "candidate": {
+          "finite": true,
+          "diagnostic_probe_pass": true,
+          "raw_peak": 0.6705536246299744,
+          "warm_source_pitch_error_frames": 0,
+          "source_hz_at_body_end": 220.02006400284876,
+          "first_model_sample": 5828,
+          "latency_samples": 0,
+          "exact_dry": false,
+          "voiced_frames": 23008,
+          "output_pitch": {
+            "source": {
+              "voiced": true,
+              "frequency_hz": 220.00470454616962,
+              "confidence": 0.9989691833028218
+            },
+            "source_cents": 0.03702083377938431,
+            "ideal": {
+              "voiced": true,
+              "frequency_hz": 261.62694179118233,
+              "confidence": 0.999871855539034
+            },
+            "ideal_cents": 0.00910851772126267,
+            "expected_hz": 261.6255653005986,
+            "observed": {
+              "voiced": true,
+              "frequency_hz": 261.60927054525035,
+              "confidence": 0.9928840926587941
+            },
+            "output_cents": -0.10782934681200912,
+            "calibration_qualified": true,
+            "outcome": "within25c"
+          },
+          "clock_support": {
+            "schema": "voxshift096-clock-support-v1",
+            "source_rate": 48000,
+            "analysis_rate": 24000,
+            "source_samples": 33600,
+            "analysis_pushes": 16800,
+            "fir_group_delay_source_samples": 16,
+            "delivery_lag_source_samples": 1,
+            "fir_taps": 33,
+            "epoch": 3,
+            "available_mapped_checks": 23008,
+            "support_violations": 0,
+            "clock_violations": 0,
+            "suppressed_for_support": 0
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "48000-220-12--12-robot",
+        "rate": 48000,
+        "hz": 220,
+        "pitch": 12,
+        "formant": -12,
+        "kind": "robot"
+      },
+      "outputs_equal": false,
+      "variants": {
+        "baseline": {
+          "finite": true,
+          "diagnostic_probe_pass": true,
+          "raw_peak": 0.6705536246299744,
+          "warm_source_pitch_error_frames": 0,
+          "source_hz_at_body_end": 220.00404697506215,
+          "first_model_sample": 5827,
+          "latency_samples": 0,
+          "exact_dry": false,
+          "voiced_frames": 23008,
+          "output_pitch": {
+            "source": {
+              "voiced": true,
+              "frequency_hz": 220.00470454616962,
+              "confidence": 0.9989691833028218
+            },
+            "source_cents": 0.03702083377938431,
+            "ideal": {
+              "voiced": true,
+              "frequency_hz": 523.2751212558918,
+              "confidence": 0.9998330270695956
+            },
+            "ideal_cents": 0.07937390619712036,
+            "expected_hz": 523.2511306011972,
+            "observed": {
+              "voiced": true,
+              "frequency_hz": 523.2392574614653,
+              "confidence": 0.9989559433469662
+            },
+            "output_cents": -0.03928403740484059,
+            "calibration_qualified": true,
+            "outcome": "within25c"
+          },
+          "clock_support": null
+        },
+        "candidate": {
+          "finite": true,
+          "diagnostic_probe_pass": true,
+          "raw_peak": 0.6705536246299744,
+          "warm_source_pitch_error_frames": 0,
+          "source_hz_at_body_end": 220.02006400284876,
+          "first_model_sample": 5828,
+          "latency_samples": 0,
+          "exact_dry": false,
+          "voiced_frames": 23008,
+          "output_pitch": {
+            "source": {
+              "voiced": true,
+              "frequency_hz": 220.00470454616962,
+              "confidence": 0.9989691833028218
+            },
+            "source_cents": 0.03702083377938431,
+            "ideal": {
+              "voiced": true,
+              "frequency_hz": 523.2751212558918,
+              "confidence": 0.9998330270695956
+            },
+            "ideal_cents": 0.07937390619712036,
+            "expected_hz": 523.2511306011972,
+            "observed": {
+              "voiced": true,
+              "frequency_hz": 523.2193262448135,
+              "confidence": 0.9988455701340185
+            },
+            "output_cents": -0.10523141735531272,
+            "calibration_qualified": true,
+            "outcome": "within25c"
+          },
+          "clock_support": {
+            "schema": "voxshift096-clock-support-v1",
+            "source_rate": 48000,
+            "analysis_rate": 24000,
+            "source_samples": 33600,
+            "analysis_pushes": 16800,
+            "fir_group_delay_source_samples": 16,
+            "delivery_lag_source_samples": 1,
+            "fir_taps": 33,
+            "epoch": 3,
+            "available_mapped_checks": 23008,
+            "support_violations": 0,
+            "clock_violations": 0,
+            "suppressed_for_support": 0
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "48000-110-12--12-noise",
+        "rate": 48000,
+        "hz": 110,
+        "pitch": 12,
+        "formant": -12,
+        "kind": "noise"
+      },
+      "outputs_equal": true,
+      "variants": {
+        "baseline": {
+          "finite": true,
+          "diagnostic_probe_pass": false,
+          "raw_peak": 0.5312065482139587,
+          "warm_source_pitch_error_frames": 0,
+          "source_hz_at_body_end": 220,
+          "first_model_sample": 0,
+          "latency_samples": 0,
+          "exact_dry": true,
+          "voiced_frames": 0,
+          "output_pitch": {
+            "outcome": "not_declared_fundamental_truth"
+          },
+          "clock_support": null
+        },
+        "candidate": {
+          "finite": true,
+          "diagnostic_probe_pass": false,
+          "raw_peak": 0.5312065482139587,
+          "warm_source_pitch_error_frames": 0,
+          "source_hz_at_body_end": 220,
+          "first_model_sample": 0,
+          "latency_samples": 0,
+          "exact_dry": true,
+          "voiced_frames": 0,
+          "output_pitch": {
+            "outcome": "not_declared_fundamental_truth"
+          },
+          "clock_support": {
+            "schema": "voxshift096-clock-support-v1",
+            "source_rate": 48000,
+            "analysis_rate": 24000,
+            "source_samples": 33600,
+            "analysis_pushes": 16800,
+            "fir_group_delay_source_samples": 16,
+            "delivery_lag_source_samples": 1,
+            "fir_taps": 33,
+            "epoch": 3,
+            "available_mapped_checks": 0,
+            "support_violations": 0,
+            "clock_violations": 0,
+            "suppressed_for_support": 0
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "48000-110-12--12-weak",
+        "rate": 48000,
+        "hz": 110,
+        "pitch": 12,
+        "formant": -12,
+        "kind": "weak"
+      },
+      "outputs_equal": false,
+      "variants": {
+        "baseline": {
+          "finite": true,
+          "diagnostic_probe_pass": true,
+          "raw_peak": 0.9469187259674072,
+          "warm_source_pitch_error_frames": 0,
+          "source_hz_at_body_end": 110.0006874808543,
+          "first_model_sample": 6051,
+          "latency_samples": 0,
+          "exact_dry": false,
+          "voiced_frames": 22752,
+          "output_pitch": {
+            "source": {
+              "voiced": true,
+              "frequency_hz": 110.00084167701844,
+              "confidence": 0.9959531925749824
+            },
+            "source_cents": 0.013246675799584676,
+            "ideal": {
+              "voiced": true,
+              "frequency_hz": 220.00206181640436,
+              "confidence": 0.9999862150348352
+            },
+            "ideal_cents": 0.016224863799413743,
+            "expected_hz": 220.0,
+            "observed": {
+              "voiced": true,
+              "frequency_hz": 220.00790154929462,
+              "confidence": 0.9997178290597076
+            },
+            "output_cents": 0.06217811604074433,
+            "calibration_qualified": true,
+            "outcome": "within25c"
+          },
+          "clock_support": null
+        },
+        "candidate": {
+          "finite": true,
+          "diagnostic_probe_pass": true,
+          "raw_peak": 0.9469187259674072,
+          "warm_source_pitch_error_frames": 0,
+          "source_hz_at_body_end": 110.00498205475611,
+          "first_model_sample": 6084,
+          "latency_samples": 0,
+          "exact_dry": false,
+          "voiced_frames": 22752,
+          "output_pitch": {
+            "source": {
+              "voiced": true,
+              "frequency_hz": 110.00084167701844,
+              "confidence": 0.9959531925749824
+            },
+            "source_cents": 0.013246675799584676,
+            "ideal": {
+              "voiced": true,
+              "frequency_hz": 220.00206181640436,
+              "confidence": 0.9999862150348352
+            },
+            "ideal_cents": 0.016224863799413743,
+            "expected_hz": 220.0,
+            "observed": {
+              "voiced": true,
+              "frequency_hz": 220.0123871527891,
+              "confidence": 0.9996106321674336
+            },
+            "output_cents": 0.09747480439777512,
+            "calibration_qualified": true,
+            "outcome": "within25c"
+          },
+          "clock_support": {
+            "schema": "voxshift096-clock-support-v1",
+            "source_rate": 48000,
+            "analysis_rate": 24000,
+            "source_samples": 33600,
+            "analysis_pushes": 16800,
+            "fir_group_delay_source_samples": 16,
+            "delivery_lag_source_samples": 1,
+            "fir_taps": 33,
+            "epoch": 3,
+            "available_mapped_checks": 22752,
+            "support_violations": 0,
+            "clock_violations": 0,
+            "suppressed_for_support": 0
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "48000-110-12--12-missing",
+        "rate": 48000,
+        "hz": 110,
+        "pitch": 12,
+        "formant": -12,
+        "kind": "missing"
+      },
+      "outputs_equal": false,
+      "variants": {
+        "baseline": {
+          "finite": true,
+          "diagnostic_probe_pass": true,
+          "raw_peak": 0.946898341178894,
+          "warm_source_pitch_error_frames": 0,
+          "source_hz_at_body_end": 110.000687484759,
+          "first_model_sample": 6051,
+          "latency_samples": 0,
+          "exact_dry": false,
+          "voiced_frames": 22752,
+          "output_pitch": {
+            "source": {
+              "voiced": true,
+              "frequency_hz": 110.00084167956089,
+              "confidence": 0.9959531921677189
+            },
+            "source_cents": 0.013246715813407103,
+            "ideal": {
+              "voiced": true,
+              "frequency_hz": 220.00206181640436,
+              "confidence": 0.9999862150348352
+            },
+            "ideal_cents": 0.016224863799413743,
+            "expected_hz": 220.0,
+            "observed": {
+              "voiced": true,
+              "frequency_hz": 220.00790152161912,
+              "confidence": 0.9997178289765776
+            },
+            "output_cents": 0.06217789826310264,
+            "calibration_qualified": true,
+            "outcome": "within25c"
+          },
+          "clock_support": null
+        },
+        "candidate": {
+          "finite": true,
+          "diagnostic_probe_pass": true,
+          "raw_peak": 0.946898341178894,
+          "warm_source_pitch_error_frames": 0,
+          "source_hz_at_body_end": 110.00498205701835,
+          "first_model_sample": 6084,
+          "latency_samples": 0,
+          "exact_dry": false,
+          "voiced_frames": 22752,
+          "output_pitch": {
+            "source": {
+              "voiced": true,
+              "frequency_hz": 110.00084167956089,
+              "confidence": 0.9959531921677189
+            },
+            "source_cents": 0.013246715813407103,
+            "ideal": {
+              "voiced": true,
+              "frequency_hz": 220.00206181640436,
+              "confidence": 0.9999862150348352
+            },
+            "ideal_cents": 0.016224863799413743,
+            "expected_hz": 220.0,
+            "observed": {
+              "voiced": true,
+              "frequency_hz": 220.012387052012,
+              "confidence": 0.9996106071466883
+            },
+            "output_cents": 0.09747401140254386,
+            "calibration_qualified": true,
+            "outcome": "within25c"
+          },
+          "clock_support": {
+            "schema": "voxshift096-clock-support-v1",
+            "source_rate": 48000,
+            "analysis_rate": 24000,
+            "source_samples": 33600,
+            "analysis_pushes": 16800,
+            "fir_group_delay_source_samples": 16,
+            "delivery_lag_source_samples": 1,
+            "fir_taps": 33,
+            "epoch": 3,
+            "available_mapped_checks": 22752,
+            "support_violations": 0,
+            "clock_violations": 0,
+            "suppressed_for_support": 0
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "48000-220-12--12-antiphase",
+        "rate": 48000,
+        "hz": 220,
+        "pitch": 12,
+        "formant": -12,
+        "kind": "antiphase"
+      },
+      "outputs_equal": false,
+      "variants": {
+        "baseline": {
+          "finite": true,
+          "diagnostic_probe_pass": true,
+          "raw_peak": 0.6705536246299744,
+          "warm_source_pitch_error_frames": 0,
+          "source_hz_at_body_end": 220.00404697506215,
+          "first_model_sample": 5827,
+          "latency_samples": 0,
+          "exact_dry": false,
+          "voiced_frames": 23008,
+          "output_pitch": {
+            "source": {
+              "voiced": true,
+              "frequency_hz": 220.00470454616962,
+              "confidence": 0.9989691833028218
+            },
+            "source_cents": 0.03702083377938431,
+            "ideal": {
+              "voiced": true,
+              "frequency_hz": 440.0177259149128,
+              "confidence": 0.9999862673051314
+            },
+            "ideal_cents": 0.06974338481652625,
+            "expected_hz": 440.0,
+            "observed": {
+              "voiced": true,
+              "frequency_hz": 440.03153585074585,
+              "confidence": 0.9999477909577151
+            },
+            "output_cents": 0.1240772321825254,
+            "calibration_qualified": true,
+            "outcome": "within25c"
+          },
+          "clock_support": null
+        },
+        "candidate": {
+          "finite": true,
+          "diagnostic_probe_pass": true,
+          "raw_peak": 0.6705536246299744,
+          "warm_source_pitch_error_frames": 0,
+          "source_hz_at_body_end": 220.02006400284876,
+          "first_model_sample": 5828,
+          "latency_samples": 0,
+          "exact_dry": false,
+          "voiced_frames": 23008,
+          "output_pitch": {
+            "source": {
+              "voiced": true,
+              "frequency_hz": 220.00470454616962,
+              "confidence": 0.9989691833028218
+            },
+            "source_cents": 0.03702083377938431,
+            "ideal": {
+              "voiced": true,
+              "frequency_hz": 440.0177259149128,
+              "confidence": 0.9999862673051314
+            },
+            "ideal_cents": 0.06974338481652625,
+            "expected_hz": 440.0,
+            "observed": {
+              "voiced": true,
+              "frequency_hz": 440.041592320295,
+              "confidence": 0.9999039037973498
+            },
+            "output_cents": 0.16364235908040659,
+            "calibration_qualified": true,
+            "outcome": "within25c"
+          },
+          "clock_support": {
+            "schema": "voxshift096-clock-support-v1",
+            "source_rate": 48000,
+            "analysis_rate": 24000,
+            "source_samples": 33600,
+            "analysis_pushes": 16800,
+            "fir_group_delay_source_samples": 16,
+            "delivery_lag_source_samples": 1,
+            "fir_taps": 33,
+            "epoch": 3,
+            "available_mapped_checks": 23008,
+            "support_violations": 0,
+            "clock_violations": 0,
+            "suppressed_for_support": 0
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "48000-220-12--12-one-sided",
+        "rate": 48000,
+        "hz": 220,
+        "pitch": 12,
+        "formant": -12,
+        "kind": "one-sided"
+      },
+      "outputs_equal": false,
+      "variants": {
+        "baseline": {
+          "finite": true,
+          "diagnostic_probe_pass": true,
+          "raw_peak": 0.6705536246299744,
+          "warm_source_pitch_error_frames": 0,
+          "source_hz_at_body_end": 220.00404697506215,
+          "first_model_sample": 5827,
+          "latency_samples": 0,
+          "exact_dry": false,
+          "voiced_frames": 23008,
+          "output_pitch": {
+            "source": {
+              "voiced": true,
+              "frequency_hz": 220.00470454616962,
+              "confidence": 0.9989691833028218
+            },
+            "source_cents": 0.03702083377938431,
+            "ideal": {
+              "voiced": true,
+              "frequency_hz": 440.0177259149128,
+              "confidence": 0.9999862673051314
+            },
+            "ideal_cents": 0.06974338481652625,
+            "expected_hz": 440.0,
+            "observed": {
+              "voiced": true,
+              "frequency_hz": 440.03153585074585,
+              "confidence": 0.9999477909577151
+            },
+            "output_cents": 0.1240772321825254,
+            "calibration_qualified": true,
+            "outcome": "within25c"
+          },
+          "clock_support": null
+        },
+        "candidate": {
+          "finite": true,
+          "diagnostic_probe_pass": true,
+          "raw_peak": 0.6705536246299744,
+          "warm_source_pitch_error_frames": 0,
+          "source_hz_at_body_end": 220.02006400284876,
+          "first_model_sample": 5828,
+          "latency_samples": 0,
+          "exact_dry": false,
+          "voiced_frames": 23008,
+          "output_pitch": {
+            "source": {
+              "voiced": true,
+              "frequency_hz": 220.00470454616962,
+              "confidence": 0.9989691833028218
+            },
+            "source_cents": 0.03702083377938431,
+            "ideal": {
+              "voiced": true,
+              "frequency_hz": 440.0177259149128,
+              "confidence": 0.9999862673051314
+            },
+            "ideal_cents": 0.06974338481652625,
+            "expected_hz": 440.0,
+            "observed": {
+              "voiced": true,
+              "frequency_hz": 440.041592320295,
+              "confidence": 0.9999039037973498
+            },
+            "output_cents": 0.16364235908040659,
+            "calibration_qualified": true,
+            "outcome": "within25c"
+          },
+          "clock_support": {
+            "schema": "voxshift096-clock-support-v1",
+            "source_rate": 48000,
+            "analysis_rate": 24000,
+            "source_samples": 33600,
+            "analysis_pushes": 16800,
+            "fir_group_delay_source_samples": 16,
+            "delivery_lag_source_samples": 1,
+            "fir_taps": 33,
+            "epoch": 3,
+            "available_mapped_checks": 23008,
+            "support_violations": 0,
+            "clock_violations": 0,
+            "suppressed_for_support": 0
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "48000-110-12--12-step-up",
+        "rate": 48000,
+        "hz": 110,
+        "pitch": 12,
+        "formant": -12,
+        "kind": "step-up"
+      },
+      "outputs_equal": false,
+      "variants": {
+        "baseline": {
+          "finite": true,
+          "diagnostic_probe_pass": false,
+          "raw_peak": 1.0455636978149414,
+          "warm_source_pitch_error_frames": 258,
+          "source_hz_at_body_end": 220.00404697506215,
+          "first_model_sample": 6051,
+          "latency_samples": 0,
+          "exact_dry": false,
+          "voiced_frames": 22240,
+          "output_pitch": {
+            "source": {
+              "voiced": true,
+              "frequency_hz": 220.00470454616962,
+              "confidence": 0.9989691833028218
+            },
+            "source_cents": 0.03702083377938431,
+            "ideal": {
+              "voiced": true,
+              "frequency_hz": 440.0177259149128,
+              "confidence": 0.9999862673051314
+            },
+            "ideal_cents": 0.06974338481652625,
+            "expected_hz": 440.0,
+            "observed": {
+              "voiced": true,
+              "frequency_hz": 440.03180728451565,
+              "confidence": 0.99994795992465
+            },
+            "output_cents": 0.12514514482314856,
+            "calibration_qualified": true,
+            "outcome": "within25c"
+          },
+          "clock_support": null
+        },
+        "candidate": {
+          "finite": true,
+          "diagnostic_probe_pass": false,
+          "raw_peak": 0.9488731026649475,
+          "warm_source_pitch_error_frames": 291,
+          "source_hz_at_body_end": 220.02006400284876,
+          "first_model_sample": 6084,
+          "latency_samples": 0,
+          "exact_dry": false,
+          "voiced_frames": 22208,
+          "output_pitch": {
+            "source": {
+              "voiced": true,
+              "frequency_hz": 220.00470454616962,
+              "confidence": 0.9989691833028218
+            },
+            "source_cents": 0.03702083377938431,
+            "ideal": {
+              "voiced": true,
+              "frequency_hz": 440.0177259149128,
+              "confidence": 0.9999862673051314
+            },
+            "ideal_cents": 0.06974338481652625,
+            "expected_hz": 440.0,
+            "observed": {
+              "voiced": true,
+              "frequency_hz": 440.04358811288427,
+              "confidence": 0.9999021335413473
+            },
+            "output_cents": 0.17149429014838213,
+            "calibration_qualified": true,
+            "outcome": "within25c"
+          },
+          "clock_support": {
+            "schema": "voxshift096-clock-support-v1",
+            "source_rate": 48000,
+            "analysis_rate": 24000,
+            "source_samples": 33600,
+            "analysis_pushes": 16800,
+            "fir_group_delay_source_samples": 16,
+            "delivery_lag_source_samples": 1,
+            "fir_taps": 33,
+            "epoch": 3,
+            "available_mapped_checks": 22208,
+            "support_violations": 0,
+            "clock_violations": 0,
+            "suppressed_for_support": 0
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "48000-220-12--12-step-down",
+        "rate": 48000,
+        "hz": 220,
+        "pitch": 12,
+        "formant": -12,
+        "kind": "step-down"
+      },
+      "outputs_equal": false,
+      "variants": {
+        "baseline": {
+          "finite": true,
+          "diagnostic_probe_pass": false,
+          "raw_peak": 1.0080876350402832,
+          "warm_source_pitch_error_frames": 226,
+          "source_hz_at_body_end": 110.0006875212226,
+          "first_model_sample": 5827,
+          "latency_samples": 0,
+          "exact_dry": false,
+          "voiced_frames": 22496,
+          "output_pitch": {
+            "source": {
+              "voiced": true,
+              "frequency_hz": 110.00084167776578,
+              "confidence": 0.995953779074005
+            },
+            "source_cents": 0.01324668756132357,
+            "ideal": {
+              "voiced": true,
+              "frequency_hz": 220.00206181640436,
+              "confidence": 0.9999862150348352
+            },
+            "ideal_cents": 0.016224863799413743,
+            "expected_hz": 220.0,
+            "observed": {
+              "voiced": true,
+              "frequency_hz": 220.00805572253807,
+              "confidence": 0.9997292297347514
+            },
+            "output_cents": 0.06339129917250652,
+            "calibration_qualified": true,
+            "outcome": "within25c"
+          },
+          "clock_support": null
+        },
+        "candidate": {
+          "finite": true,
+          "diagnostic_probe_pass": false,
+          "raw_peak": 1.0137488842010498,
+          "warm_source_pitch_error_frames": 259,
+          "source_hz_at_body_end": 110.00498215573629,
+          "first_model_sample": 5828,
+          "latency_samples": 0,
+          "exact_dry": false,
+          "voiced_frames": 22496,
+          "output_pitch": {
+            "source": {
+              "voiced": true,
+              "frequency_hz": 110.00084167776578,
+              "confidence": 0.995953779074005
+            },
+            "source_cents": 0.01324668756132357,
+            "ideal": {
+              "voiced": true,
+              "frequency_hz": 220.00206181640436,
+              "confidence": 0.9999862150348352
+            },
+            "ideal_cents": 0.016224863799413743,
+            "expected_hz": 220.0,
+            "observed": {
+              "voiced": true,
+              "frequency_hz": 220.01312196442143,
+              "confidence": 0.999630414591865
+            },
+            "output_cents": 0.10325688244190044,
+            "calibration_qualified": true,
+            "outcome": "within25c"
+          },
+          "clock_support": {
+            "schema": "voxshift096-clock-support-v1",
+            "source_rate": 48000,
+            "analysis_rate": 24000,
+            "source_samples": 33600,
+            "analysis_pushes": 16800,
+            "fir_group_delay_source_samples": 16,
+            "delivery_lag_source_samples": 1,
+            "fir_taps": 33,
+            "epoch": 3,
+            "available_mapped_checks": 22496,
+            "support_violations": 0,
+            "clock_violations": 0,
+            "suppressed_for_support": 0
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "48000-800-12--12-near10k",
+        "rate": 48000,
+        "hz": 800,
+        "pitch": 12,
+        "formant": -12,
+        "kind": "near10k"
+      },
+      "outputs_equal": false,
+      "variants": {
+        "baseline": {
+          "finite": true,
+          "diagnostic_probe_pass": false,
+          "raw_peak": 0.1614588350057602,
+          "warm_source_pitch_error_frames": 14400,
+          "source_hz_at_body_end": 656.829654121278,
+          "first_model_sample": 5123,
+          "latency_samples": 0,
+          "exact_dry": false,
+          "voiced_frames": 24192,
+          "output_pitch": {
+            "outcome": "not_declared_fundamental_truth"
+          },
+          "clock_support": null
+        },
+        "candidate": {
+          "finite": true,
+          "diagnostic_probe_pass": false,
+          "raw_peak": 0.15000000596046448,
+          "warm_source_pitch_error_frames": 14400,
+          "source_hz_at_body_end": 615.4879722377543,
+          "first_model_sample": 5156,
+          "latency_samples": 0,
+          "exact_dry": false,
+          "voiced_frames": 24192,
+          "output_pitch": {
+            "outcome": "not_declared_fundamental_truth"
+          },
+          "clock_support": {
+            "schema": "voxshift096-clock-support-v1",
+            "source_rate": 48000,
+            "analysis_rate": 24000,
+            "source_samples": 33600,
+            "analysis_pushes": 16800,
+            "fir_group_delay_source_samples": 16,
+            "delivery_lag_source_samples": 1,
+            "fir_taps": 33,
+            "epoch": 3,
+            "available_mapped_checks": 24192,
+            "support_violations": 0,
+            "clock_violations": 0,
+            "suppressed_for_support": 0
+          }
+        }
+      }
+    }
+  ],
+  "verification": {
+    "all48cases": true,
+    "all96capturesfinite": true,
+    "all_runtime_counters_zero": true,
+    "all48candidate_clock_and_support_checks_zero": true,
+    "all8neutral_exact_dry": true,
+    "all_raw_payloads_unchanged": true,
+    "candidate_sources_unchanged": true,
+    "baseline_sources_unchanged": true,
+    "shared_headers_unchanged": true,
+    "probe_unchanged": true,
+    "plan_unchanged": true
+  },
+  "interpretation": [
+    "Full-output metric uses a broad25..2200Hz search and own source/ideal calibration; no expectednarrowsearch or waveform gain/delay fit.",
+    "Inherited diagnosticprobe flag also requires first model and zero warm sourceerror, so noise/near10k and note-transition flags are retained descriptivefailures, not blanket nominal-case acceptance counts.",
+    "Near9.85k tone is outside the65..1000Hz source-F0truth cohort; its internal vocal-band hypotheses are reported, not scored as knownfundamentaltruth.",
+    "33tap anti-alias targets fail; no candidate acceptance or userqualityclaim.",
+    "Onlyone productionFP recipe tested; native/VST3 observerintegration,other sample rates,performance,full formantspectralquality,vocals andlistening unqualified."
+  ],
+  "retained_attempts": [
+    {
+      "id": "prepare1",
+      "status": "10scommandtimeoutduringcoldimports; no generatedfreeze/compile/capture; retriedsameplanwith60sbound"
+    },
+    {
+      "id": "build001",
+      "status": "failedbeforebaselinecompile missingknownmacOS C++includeoverride; logs/manifestretained"
+    },
+    {
+      "id": "build002",
+      "status": "bothbaseline/candidatecompileusingdocumentedCPLUS_INCLUDE_PATH; capturecohortexecutedonce"
+    }
+  ],
+  "no_private_recordings_or_reserved_reads": true,
+  "no_device_network_timing_install_live_dsp_default_pin_git_writes": true,
+  "reproduction_sources": {
+    "run001.py": "8b82c1b577425036141dbb32e61a7c70edaeeceb48d6650b32cb46381db8f643",
+    "probe.cpp": "c6e6e9be7c04e736288dbf09cb46b3fd7c245021ea35ef4c6192ec5fc4bb4df8",
+    "original-signal.cpp": "5e032d525941c7a73d801bdc5969f405ac181c347da0973fe98a02c219b07b03",
+    "plan001.json": "84811666cf9aca5ed92d986e30415fc97b1f0acd147a9f4d98a28fd3844f1471",
+    "filter-calibration.json": "a93dbdac4752c5459130aba8eae560b0b7687a9d99785ecf486f35ed4db731c4"
+  }
+}

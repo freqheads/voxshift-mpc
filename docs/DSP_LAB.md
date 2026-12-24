@@ -19,15 +19,20 @@ python -c 'from dsp_lab.provenance import toolchain; print(toolchain())'
 Windows activation is `.venv\Scripts\Activate.ps1`. Use this same interpreter
 for experiments, native checks and CMake's `Python3_EXECUTABLE`.
 
-Both requirements files select immutable DSP Lab commit
-`c9708385e89e8054c9dfe0c6010d3214826f5036`. Build dependencies select image support;
+The authoritative full pin is in
+[`requirements-dsp-lab.txt`](../requirements-dsp-lab.txt); the
+[build requirements](../requirements-build.txt) must select that same commit.
+Build dependencies select image support;
 development requirements add analysis and plugin hosting. The full commit,
 not only the development-version string, identifies the installed code.
 
 The current pin includes the optional bounded natural spline used by the
 [experimental source-line envelope](ROLLING100_NATURAL_ENVELOPE.md). Generic
 fitting/evaluation remains shared; source-knot selection, gap filling, carrier
-gates and target spectral mapping remain VoxShift policy. Earlier experiment
+gates and target spectral mapping remain VoxShift policy. The selected runtime
+also removes a redundant integer remainder from fractional-delay reads without
+changing their interpolation arithmetic. This is a kernel preservation change,
+not a whole-plugin CPU acceptance claim. Earlier experiment
 pins and archived environments retain their original code and results.
 
 When deliberately changing between same-version development commits in an
@@ -68,7 +73,7 @@ python -m dsp_lab cpp --include-dir
 The resulting directory contains the FFT, smoothing, drive, filter and delay
 headers used by the engine. See [runtime integration](RUNTIME_DSP.md), the
 [engine API](api/engine.md) and the shared
-[runtime reference](https://github.com/freqheads/dsp-lab/blob/c9708385e89e8054c9dfe0c6010d3214826f5036/docs/RUNTIME_DSP.md).
+[runtime reference](https://github.com/freqheads/dsp-lab/blob/9f0ef1e3e25f8ff4f285fbb8b0792a1737a77644/docs/RUNTIME_DSP.md).
 Compiled plugins embed this code and have no Python package dependency at run time.
 
 ## Validate audio and adapters
@@ -79,8 +84,8 @@ is not a VST3 bundle, and a VST3 host does not load it as one.
 
 The [validation API guide](api/validation.md) documents native float32 rendering,
 source-preservation checks, browser checks and CPU tools. The shared
-[API reference](https://github.com/freqheads/dsp-lab/blob/c9708385e89e8054c9dfe0c6010d3214826f5036/docs/API.md)
-and [usage guide](https://github.com/freqheads/dsp-lab/blob/c9708385e89e8054c9dfe0c6010d3214826f5036/docs/USAGE.md)
+[API reference](https://github.com/freqheads/dsp-lab/blob/9f0ef1e3e25f8ff4f285fbb8b0792a1737a77644/docs/API.md)
+and [usage guide](https://github.com/freqheads/dsp-lab/blob/9f0ef1e3e25f8ff4f285fbb8b0792a1737a77644/docs/USAGE.md)
 describe generic hosting, I/O and measurement calls.
 
 Define the objective before measuring: functional behavior, exact-output
@@ -105,7 +110,7 @@ python -m dsp_lab browser-check \
 This needs Node.js 22 or later and an installed Chrome/Chromium. Choose a fresh
 output directory. A browser preview checks its own renderer and interactions;
 it does not replace actual MPC touch/display verification. See the shared
-[browser API](https://github.com/freqheads/dsp-lab/blob/c9708385e89e8054c9dfe0c6010d3214826f5036/docs/api/browser.md).
+[browser API](https://github.com/freqheads/dsp-lab/blob/9f0ef1e3e25f8ff4f285fbb8b0792a1737a77644/docs/api/browser.md).
 
 ## Keep generated audio local
 
@@ -122,7 +127,7 @@ python -m dsp_lab check-no-audio --repo .
 Historical acquisition records live in the [research archive](../research/README.md).
 They retain their original revisions and are not instructions for the current
 plugin. To improve the shared tools, follow DSP Lab's
-[contributor guide](https://github.com/freqheads/dsp-lab/blob/c9708385e89e8054c9dfe0c6010d3214826f5036/docs/DEVELOPING.md),
+[contributor guide](https://github.com/freqheads/dsp-lab/blob/9f0ef1e3e25f8ff4f285fbb8b0792a1737a77644/docs/DEVELOPING.md),
 run its affected tests and distribution build, then verify the actual consumer
 before updating the pin. Never infer real host/device success from a test double.
 

@@ -1,0 +1,244 @@
+{
+  "schema": "voxshift-rolling100-cpu-profile093-v1",
+  "status": "completed_qualitative_owned_process_stack_profile",
+  "objective": "Qualitative function stack sampling of our own synthetic renderer; no quiet CPU benchmark or performance gain claim",
+  "dsp_lab": {
+    "package": "freqheads-dsp-lab",
+    "version": "1.2.0.dev13",
+    "source_commit": "4a96611a72a6c5970996d374b3ceb47dae5c351d"
+  },
+  "renderer": "actual SDK native generated common-tracker profile; same compiled common-wrap library as root common+dev13 MPC-study Mac target",
+  "source_build_manifest_sha256": "40a9629a168813d954cc0f32520088cd2601e56f4b455b3f92938fe7184a2420",
+  "source_freeze_sha256": "0ec09a814c235a05778732452ad63d87dd2dd4a616e9ad612fb216341e7e24b5",
+  "runner_sha256": "a0bf41d86557456e8a542c434f12c63908e6bf1e5ac2197591cd5df9ef0a9a57",
+  "library_sha256": "f8933d68346de7b92726c56e2a693cfd94d33d30daa5a719a453619571325758",
+  "workload": {
+    "synthetic": "frozen ARM064 harmonic110 fixture, repeated; original silence/fades retained",
+    "rate_hz": 48000,
+    "callback_frames": 128,
+    "warmup_callbacks": 263,
+    "profile_run_callbacks": 8192,
+    "controls": "Output0dB Pitch+7st Formant-3st Link0 ModeTranspose Drive0 Mix100 Bypass0",
+    "timed_callback_flag": false
+  },
+  "sampler": {
+    "command": "/usr/bin/sample OWN_LAUNCHED_CHILD_PID 5 1 -mayDie -file LOCAL_REPORT",
+    "duration_seconds": 5,
+    "interval_ms": 1,
+    "main_thread_observations": 3840,
+    "observed_threads": 1,
+    "returncode": 0,
+    "retry": "Attempt001 failed task-port access inside sandbox (exit255), no stack report. Attempt002 used approved require_escalated for only its newly launched child, same user, no sudo or other-process selection; succeeded."
+  },
+  "leaf_counts_at_least_five": [
+    {
+      "symbol": "dsp_lab::runtime::WindowedSincReader<double, 64ul, 1024ul>::readHistory(dsp_lab::runtime::DelayLine<double> const&, unsigned long, double, double&) const  (in common-wrap.dylib)",
+      "samples": 1766,
+      "percent_of_main_thread_observations": 45.989583333333336
+    },
+    {
+      "symbol": "dsp_lab::runtime::RollingYin::push(double)  (in common-wrap.dylib)",
+      "samples": 1297,
+      "percent_of_main_thread_observations": 33.776041666666664
+    },
+    {
+      "symbol": "dsp_lab::runtime::WindowedSincReader<double, 64ul, 1024ul>::readPeriodic(double const*, unsigned long, double, double&) const  (in common-wrap.dylib)",
+      "samples": 227,
+      "percent_of_main_thread_observations": 5.911458333333333
+    },
+    {
+      "symbol": "dsp_lab::runtime::PreparedRadix2FFT<8192ul, double>::runPrefix(std::complex<double>*, unsigned long, unsigned long, bool) const  (in common-wrap.dylib)",
+      "samples": 190,
+      "percent_of_main_thread_observations": 4.947916666666667
+    },
+    {
+      "symbol": "dsp_lab::runtime::CrossingPeriodHints::verify(dsp_lab::runtime::CrossingPeriodCandidate&) const  (in common-wrap.dylib)",
+      "samples": 43,
+      "percent_of_main_thread_observations": 1.1197916666666667
+    },
+    {
+      "symbol": "dsp_lab::runtime::RollingYin::estimate()  (in common-wrap.dylib)",
+      "samples": 41,
+      "percent_of_main_thread_observations": 1.0677083333333333
+    },
+    {
+      "symbol": "hypot  (in libsystem_m.dylib)",
+      "samples": 31,
+      "percent_of_main_thread_observations": 0.8072916666666666
+    },
+    {
+      "symbol": "__bzero  (in libsystem_platform.dylib)",
+      "samples": 23,
+      "percent_of_main_thread_observations": 0.5989583333333334
+    },
+    {
+      "symbol": "vox::CycleTransformPolicy::transform(std::complex<double> const*, unsigned long, std::complex<double>*, unsigned long, unsigned long, bool)  (in common-wrap.dylib)",
+      "samples": 23,
+      "percent_of_main_thread_observations": 0.5989583333333334
+    },
+    {
+      "symbol": "dsp_lab::runtime::UniformNaturalCubicSpline<4095ul, double>::prepare(double const*, unsigned long, double, double)  (in common-wrap.dylib)",
+      "samples": 22,
+      "percent_of_main_thread_observations": 0.5729166666666666
+    },
+    {
+      "symbol": "vox::RealtimeEngine::tuneTarget(vox::RealtimeEngine::Generation&, double, double)  (in common-wrap.dylib)",
+      "samples": 21,
+      "percent_of_main_thread_observations": 0.546875
+    },
+    {
+      "symbol": "vox::RealtimeEngine::captureCycle(double, double)  (in common-wrap.dylib)",
+      "samples": 18,
+      "percent_of_main_thread_observations": 0.46875
+    },
+    {
+      "symbol": "vox::AdaptiveVoiceTracker::selectFullCurve()  (in common-wrap.dylib)",
+      "samples": 16,
+      "percent_of_main_thread_observations": 0.4166666666666667
+    },
+    {
+      "symbol": "vox::RealtimeEngine::tick(float, float, float&, float&, vox::Controls const&, vox::RealtimePitchGuidance const*, bool)  (in common-wrap.dylib)",
+      "samples": 14,
+      "percent_of_main_thread_observations": 0.3645833333333333
+    },
+    {
+      "symbol": "dsp_lab::runtime::UniformNaturalCubicSpline<4095ul, double>::evaluate(double, double&, unsigned int) const  (in common-wrap.dylib)",
+      "samples": 12,
+      "percent_of_main_thread_observations": 0.3125
+    },
+    {
+      "symbol": "log  (in libsystem_m.dylib)",
+      "samples": 11,
+      "percent_of_main_thread_observations": 0.2864583333333333
+    },
+    {
+      "symbol": "vox::AdaptiveVoiceTracker::tick(double)  (in common-wrap.dylib)",
+      "samples": 10,
+      "percent_of_main_thread_observations": 0.2604166666666667
+    },
+    {
+      "symbol": "_platform_memmove  (in libsystem_platform.dylib)",
+      "samples": 9,
+      "percent_of_main_thread_observations": 0.234375
+    },
+    {
+      "symbol": "vox::BasicCycleEnvelopePolicy<4095>::targetCoefficient(std::complex<double> const&, int, double, double, std::complex<double>&) const  (in common-wrap.dylib)",
+      "samples": 9,
+      "percent_of_main_thread_observations": 0.234375
+    },
+    {
+      "symbol": "DYLD-STUB$$hypot  (in common-wrap.dylib)",
+      "samples": 8,
+      "percent_of_main_thread_observations": 0.20833333333333334
+    },
+    {
+      "symbol": "vox::BasicCycleEnvelopePolicy<4095>::logEnvelope(double) const  (in common-wrap.dylib)",
+      "samples": 8,
+      "percent_of_main_thread_observations": 0.20833333333333334
+    },
+    {
+      "symbol": "dsp_lab::runtime::CrossingPeriodHints::push(double)  (in common-wrap.dylib)",
+      "samples": 7,
+      "percent_of_main_thread_observations": 0.18229166666666666
+    },
+    {
+      "symbol": "fmod  (in libsystem_m.dylib)",
+      "samples": 7,
+      "percent_of_main_thread_observations": 0.18229166666666666
+    },
+    {
+      "symbol": "vox::BasicCycleEnvelopePolicy<4095>::analyse(std::complex<double> const*, unsigned long, int, double)  (in common-wrap.dylib)",
+      "samples": 5,
+      "percent_of_main_thread_observations": 0.13020833333333334
+    }
+  ],
+  "selected_leaf_counts": {
+    "history_sinc": 1766,
+    "rolling_yin_push": 1297,
+    "rolling_yin_estimate": 41,
+    "periodic_sinc": 227,
+    "fft_prefix": 190,
+    "all_bzero": 23
+  },
+  "interpretation": {
+    "dominant_observed_regions": "history sinc and RollingYin together account for3063/3840=79.765625% leaf observations; plusYINestimate41. Prioritize them, not scratchzeroing.",
+    "scope": "Qualitative ARM64 macOS stack attribution under concurrent host load; no quiet-window timing, exact CPU-cycle attribution, MPC percentages, optimization speedup or callback deadline result.",
+    "disassembly": "DSP Lab inspect_binary disassembly of samebinary confirms per-tap floating delay conversion/clamp/cursor wrap/index conversions/fractional interpolation remains inside readHistory; sampled offsets424/452 land there.",
+    "priority_next": "Evaluate a shared checked integral-history/window traversal that hoists redundant conversion/support checks but preserves original interpolation/FMA/order, nonfinite and signed-zero policy. Directintegerlookup alone does not automatically preserve behavior. Measure whole plugin on MPC after any candidate passes exact gates.",
+    "secondary": "Evaluate090 unchanged-arithmetic tracker loop partition/hoist with actual timing; no benefit presumed.",
+    "lower_priority_here": "All bzero leaf frames23/3840=.599% in this sample; clearing inactive scratch should not be assumed to solve deadline failure."
+  },
+  "artifact_bindings": {
+    "plan.json": {
+      "local_path": "/private/tmp/voxshift-rolling100-093/plan.json",
+      "sha256": "a57e7586d201603a6956b8e54f9f567cf10fb5273925dc2373e97eb5354921a7"
+    },
+    "plan002.json": {
+      "local_path": "/private/tmp/voxshift-rolling100-093/plan002.json",
+      "sha256": "0a1d8ed810d268f08a0d28019b577a71a0322e27431d551d5fa7bcf833c671cb"
+    },
+    "execution.json": {
+      "local_path": "/private/tmp/voxshift-rolling100-093/execution.json",
+      "sha256": "9bbd5a97fc9b6ca48dd8b14473e84ca4600a2ebc12fa27a98496fbb67c174e16"
+    },
+    "execution002.json": {
+      "local_path": "/private/tmp/voxshift-rolling100-093/execution002.json",
+      "sha256": "97d1c26505fc7dd092f856436c62630de4d035678b087dfd93b9d9adcaf84052"
+    },
+    "sample002.txt": {
+      "local_path": "/private/tmp/voxshift-rolling100-093/sample002.txt",
+      "sha256": "2eec2943228bc738f1969c86160e33acd74b519e467e965e3b39acf8a14f62a3"
+    },
+    "symbols.json": {
+      "local_path": "/private/tmp/voxshift-rolling100-093/symbols.json",
+      "sha256": "621295cf695fa993359b28c8bf0a03622fbac460dc822a6b3658b140ea11d5de"
+    },
+    "disassembly.json": {
+      "local_path": "/private/tmp/voxshift-rolling100-093/disassembly.json",
+      "sha256": "9ebdb6b33073503a97b7109541f1c214d13a8ec73137c5e2dd4f91a39d758d55"
+    },
+    "read-history-disassembly.txt": {
+      "local_path": "/private/tmp/voxshift-rolling100-093/read-history-disassembly.txt",
+      "sha256": "1bb5a97185b4bdf74c1588faf8397d07f48925ff5311f8a97ae6ceca68026d6e"
+    }
+  },
+  "postchecks": {
+    "original_frozen_files_unchanged": 95,
+    "shared_header_hashes_unchanged": 32,
+    "runs": {
+      "001": {
+        "renderer_returncode": 0,
+        "callbacks_untimed": true,
+        "callback_clock_rows_zero": 16384,
+        "processed_frames": 2130816,
+        "reported_latency_samples": 0,
+        "complete_output_peak": 0.9488732218742371,
+        "synthetic_input_sha256": "00fa44bf5852d44a5dd3236a15437113dac236e6e2fb2581275077ecd6af9217",
+        "synthetic_output_sha256": "36df2979cc352e9582cab12075aaab76f05fefa75080b4ab98b034770343f59d"
+      },
+      "002": {
+        "renderer_returncode": 0,
+        "callbacks_untimed": true,
+        "callback_clock_rows_zero": 8192,
+        "processed_frames": 1082240,
+        "reported_latency_samples": 0,
+        "complete_output_peak": 0.9488732218742371,
+        "synthetic_input_sha256": "00fa44bf5852d44a5dd3236a15437113dac236e6e2fb2581275077ecd6af9217",
+        "synthetic_output_sha256": "b3f1d48b697940d2c54c5156ed345d8621f83d2f785751b1ec8531c8a1779f82"
+      }
+    }
+  },
+  "not_claimed": [
+    "CPU optimization speedup",
+    "MPC function percentages",
+    "quiet benchmark",
+    "physical monitoring latency",
+    "transformed-feature latency",
+    "quality or production readiness"
+  ],
+  "private_audio_access": false,
+  "device_access": false,
+  "network_access": false,
+  "live_source_edits": false,
+  "install_or_default_changes": false
+}

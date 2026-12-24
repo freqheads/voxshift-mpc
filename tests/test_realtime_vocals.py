@@ -347,7 +347,15 @@ class VocalObserverV3(unittest.TestCase):
                                                 'realtime_observer_version': 2})
         self.assertIs(selected.func, observe)
         self.assertEqual(selected.keywords, {'observer_version': 2})
-        for value in (True, False, 0, 3, 2., '2', None):
+        selected = observer_from_configuration({'realtime_observation': True,
+                                                'realtime_observer_version': 3})
+        self.assertIs(selected.func, observe)
+        self.assertEqual(selected.keywords, {'observer_version': 3})
+        # The existing frozen vocal worker remains explicitly v1/v2; guided
+        # native hosting has its own prospective setup and readback boundary.
+        with self.assertRaises(ValueError):
+            worker_configuration('/unused', 48000, DEFAULTS, 3)
+        for value in (True, False, 0, 4, 2., '2', None):
             with self.subTest(version=value), self.assertRaises(ValueError):
                 observer_from_configuration({'realtime_observation': True,
                                              'realtime_observer_version': value})

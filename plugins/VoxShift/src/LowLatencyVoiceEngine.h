@@ -94,6 +94,34 @@ struct RealtimeObservation {
     int latencySamples=0,modelOrder=0,modelWindow=0,pitchWindow=512,phaseTableSize=2048;
 };
 
+// Current-source-sample optional guidance, owned by the caller. No audio is
+// queued. Valid only for matching 0-based sampleIndex and sampleRate; stale,
+// future and mismatched-rate packets are counted and ignored. Common guidance
+// is selected until local CONFIRMED evidence establishes a distinct source.
+// Matching remains<=2cents.>=100centdisagreement selects local immediately;
+// closer disagreement must persist one full-range required-history horizon.
+// The latter is unresolved acquisition, never a declaration of equal pitches.
+// Local provisional uncertainty never creates asynchronous coherent carriers.
+// Canonical FFT-free attempt clock. A due event has complete past sinc support;
+// it reserves a transaction opportunity, not a promise that model building succeeds.
+struct RealtimeCaptureAttempt {
+    std::uint64_t serial=0,intervalSamples=0;
+    unsigned blendSamples=1;
+    bool due=false;
+};
+struct RealtimeCaptureScheduleObservation {
+    std::uint64_t attempts=0,commits=0,missedBusy=0,failures=0,lastSerial=0,lastCaptureSample=0;
+    int blendPosition=0,blendLength=1;
+};
+struct RealtimePitchGuidance {
+    std::uint64_t sampleIndex=0,resetEpoch=0;
+    double sampleRate=0,sourceHz=220,inputPhase=0,outputPhase=0;
+    dsp_lab::runtime::RollingYinResult estimate{};
+    RealtimeObservation observation{};
+    RealtimeCaptureAttempt capture{};
+    bool valid=false,crossing=false;
+};
+
 // R4 is VOICED feasibility, not a qualified Studio replacement. There is no
 // audio/output queue. Past-cycle FFTs model waveform material; they
 // are not an STFT audio queue. Current innovation is deliberately full-band and
@@ -175,6 +203,39 @@ class RealtimeEngine {
     bool adaptiveEvidenceAvailable_=false;
     int pitchWindow_=512,current_=0,previous_=1,blendPosition_=0,blendLength_=1;
     bool pitchVoiced_=false,cycleValid_=false,pitchInitialized_=false;
+    RealtimePitchGuidance lastGuidance_{};
+    std::uint64_t guidanceAccepted_=0,guidanceRejected_=0,guidanceLocalDecisions_=0;
+    std::uint64_t guidanceCloseDisagreementSamples_=0;
+    bool guidanceUsed_=false;
+    std::uint64_t resetEpoch_=0,canonicalLastCapture_=0,canonicalSerial_=0;
+    int canonicalBlendPosition_=0,canonicalBlendLength_=1;
+    bool canonicalValid_=false;
+    RealtimeCaptureScheduleObservation captureSchedule_{};
+
+    RealtimeCaptureAttempt canonicalCaptureAttempt(bool crossing)noexcept{
+        RealtimeCaptureAttempt result;
+        result.intervalSamples=captureIntervalSamples_;
+        // Mirror eligibility and blend cadence only. No raw writes, FFT, model
+        // construction, target retune, or render is performed by this clock.
+        if(settings_.invalidateModelOnUnvoiced&&!pitchVoiced_)canonicalValid_=false;
+        const bool deadline=captureIntervalSamples_&&clock_-canonicalLastCapture_>=captureIntervalSamples_;
+        const bool replace=!captureIntervalSamples_||canonicalBlendPosition_>=canonicalBlendLength_;
+        const double period=rate_/hz_;
+        std::size_t selectedSize=Size;
+        const bool transformSupported=settings_.cycleTransformMode!=CycleTransformMode::adaptiveSourceOversampled
+            ||CycleTransformPolicy::chooseSize(rate_,std::clamp(hz_,65.,1000.),settings_.cycleTransformMode,selectedSize);
+        const bool historySupported=clock_>std::uint64_t(std::ceil(period))+HistoryGuard+Sinc::rightSupport+2;
+        if(pitchVoiced_&&(!canonicalValid_||((crossing||deadline)&&replace))&&transformSupported&&historySupported){
+            result.due=true;result.serial=++canonicalSerial_;
+            canonicalBlendLength_=std::max(1,std::min(32,int(std::floor(period*.25))));
+            if(captureIntervalSamples_)canonicalBlendLength_=std::min(canonicalBlendLength_,int(captureIntervalSamples_));
+            canonicalBlendPosition_=0;canonicalLastCapture_=clock_;canonicalValid_=true;
+        }else result.serial=canonicalSerial_;
+        result.blendSamples=unsigned(canonicalBlendLength_);
+        if(canonicalValid_&&clock_-canonicalLastCapture_>std::uint64_t(rate_*.1))canonicalValid_=false;
+        if(canonicalBlendPosition_<canonicalBlendLength_)++canonicalBlendPosition_;
+        return result;
+    }
 
     static double wrapPhase(double x)noexcept{return x-std::floor(x);}
     bool residualPhaseEnabled()const noexcept{return settings_.stabilizeTargetPhase&&settings_.scaleSourcePhaseResiduals;}
@@ -544,12 +605,32 @@ class RealtimeEngine {
         drive_=controls.drive;mix_=controls.mix;gain_=controls.gain;bypass_=controls.bypass?1.:0.;voicedWeight_=0;
         pitchVoiced_=cycleValid_=pitchInitialized_=false;stems_={};observation_={};observation_.pitchWindow=pitchWindow_;
         observation_.sourcePhaseEnabled=residualPhaseEnabled();
+        ++resetEpoch_;canonicalLastCapture_=canonicalSerial_=0;
+        canonicalBlendPosition_=0;canonicalBlendLength_=1;canonicalValid_=false;captureSchedule_={};
+        lastGuidance_={};guidanceAccepted_=guidanceRejected_=guidanceLocalDecisions_=0;guidanceUsed_=false;guidanceCloseDisagreementSamples_=0;
     }
     RealtimeStems stems()const noexcept{return stems_;}
     RealtimeObservation observation()const noexcept{return observation_;}
     // Detached setup-policy snapshot; query only at a suspended boundary.
     RealtimeSettings settings()const noexcept{return settings_;}
-    void tick(float left,float right,float& outLeft,float& outRight,const Controls& controls)noexcept{
+    RealtimePitchGuidance pitchGuidance()const noexcept{return lastGuidance_;}
+    AdaptiveVoiceResult lastLocalPitchEvidence()const noexcept{return adaptivePitchTracker_.result();}
+    std::uint64_t guidanceAccepted()const noexcept{return guidanceAccepted_;}
+    std::uint64_t guidanceRejected()const noexcept{return guidanceRejected_;}
+    std::uint64_t guidanceLocalDecisions()const noexcept{return guidanceLocalDecisions_;}
+    bool guidanceUsed()const noexcept{return guidanceUsed_;}
+    RealtimeCaptureScheduleObservation captureSchedule()const noexcept{
+        auto result=captureSchedule_;result.lastCaptureSample=lastCapture_;
+        result.blendPosition=blendPosition_;result.blendLength=blendLength_;return result;
+    }
+    // Full-state analysis-only prototype: filters, pitch/control/carrier clocks
+    // advance, but no raw ring, FFT, target table, gain model or render executes.
+    // Unused model storage is intentionally retained and reported.
+    void analyze(float left,float right,const Controls& controls)noexcept{
+        float a=0,b=0;tick(left,right,a,b,controls,nullptr,true);
+    }
+    void tick(float left,float right,float& outLeft,float& outRight,const Controls& controls,
+              const RealtimePitchGuidance* external=nullptr,bool analysisOnly=false)noexcept{
         const double input[2]={std::isfinite(left)?std::clamp(double(left),-8.,8.):0.,
                                std::isfinite(right)?std::clamp(double(right),-8.,8.):0.};
         ++observation_.samples;
@@ -605,6 +686,62 @@ class RealtimeEngine {
                 observation_.pitchEvidenceOldestAgeSamples=observation_.pitchEvidenceNewestAgeSamples=0.;
             }
         }
+        // Freeze the LOCAL current-sample evidence before guidance selection;
+        // this has no one-frame decision lag and no future source support.
+        const auto localEstimate=estimate;
+        bool useExternal=false;
+        if(external){
+            const bool packetValid=external->valid&&external->sampleIndex==clock_&&external->resetEpoch==resetEpoch_
+                &&external->capture.intervalSamples==captureIntervalSamples_
+                &&external->capture.blendSamples>=1&&external->capture.blendSamples<=32
+                &&(!captureIntervalSamples_||external->capture.blendSamples<=captureIntervalSamples_)
+                &&(!external->capture.due||(external->capture.serial>0&&external->capture.serial<=clock_+1
+                    &&external->observation.voiced))
+                &&external->sampleRate==rate_&&std::isfinite(external->sourceHz)
+                &&external->sourceHz>=65.&&external->sourceHz<=1000.
+                &&std::isfinite(external->inputPhase)&&external->inputPhase>=0.&&external->inputPhase<1.
+                &&std::isfinite(external->outputPhase)&&external->outputPhase>=0.&&external->outputPhase<1.;
+            if(!packetValid)++guidanceRejected_;
+            else{
+                const bool localStrong=settings_.adaptivePitchAnalysis
+                    ?adaptivePitchTracker_.result().confirmed.available:localEstimate.voiced;
+                const double localHz=settings_.adaptivePitchAnalysis
+                    ?adaptivePitchTracker_.result().confirmed.frequencyHz:localEstimate.frequencyHz;
+                const double commonHz=external->estimate.voiced?external->estimate.frequencyHz:external->sourceHz;
+                const double separation=localStrong&&commonHz>0.?
+                    std::abs(1200.*std::log2(localHz/commonHz)):0.;
+                const bool disagrees=localStrong&&separation>2.;
+                if(disagrees){
+                    if(guidanceCloseDisagreementSamples_<std::numeric_limits<std::uint64_t>::max())
+                        ++guidanceCloseDisagreementSamples_;
+                }else guidanceCloseDisagreementSamples_=0;
+                const auto horizon=settings_.adaptivePitchAnalysis
+                    ?adaptivePitchTracker_.result().fullRangeRequiredHistorySamples:pitchTracker_.requiredHistorySamples();
+                const bool differs=disagrees&&(separation>=100.||guidanceCloseDisagreementSamples_>=horizon);
+                if(differs)++guidanceLocalDecisions_;
+                else{
+                    ++guidanceAccepted_;useExternal=true;estimate=external->estimate;
+                    // Evidence diagnostics describe the actually selected
+                    // common source; lane-local evidence remains queryable in
+                    // lastLocalPitchEvidence() and the local tracker itself.
+                    const auto& o=external->observation;
+                    observation_.pitchSource=o.pitchSource;observation_.pitchProvisional=o.pitchProvisional;
+                    observation_.pitchIntegerMultipleAmbiguity=o.pitchIntegerMultipleAmbiguity;
+                    observation_.pitchLowerFundamentalUnexcluded=o.pitchLowerFundamentalUnexcluded;
+                    observation_.pitchEvidenceAgeSamples=o.pitchEvidenceAgeSamples;
+                    observation_.pitchEvidenceOldestAgeSamples=o.pitchEvidenceOldestAgeSamples;
+                    observation_.pitchEvidenceNewestAgeSamples=o.pitchEvidenceNewestAgeSamples;
+                    observation_.pitchYinConfidence=o.pitchYinConfidence;
+                    observation_.pitchCrossingConsistency=o.pitchCrossingConsistency;
+                    observation_.pitchWaveformAgreement=o.pitchWaveformAgreement;
+                    observation_.pitchProvisionalAvailable=o.pitchProvisionalAvailable;
+                    observation_.pitchConfirmedAvailable=o.pitchConfirmedAvailable;
+                    observation_.pitchCrossingYinConflict=o.pitchCrossingYinConflict;
+                    observation_.pitchConfirmedDespiteCrossingConflict=o.pitchConfirmedDespiteCrossingConflict;
+                }
+            }
+        }
+        guidanceUsed_=useExternal;
         if(estimate.updated){
             ++observation_.pitchUpdates;confidence_=estimate.confidence;pitchVoiced_=estimate.voiced;
             if(residualPhaseEnabled()&&!estimate.voiced){
@@ -633,6 +770,7 @@ class RealtimeEngine {
             }
             if(settings_.adaptivePitchAnalysis)lastAdaptivePitchUpdate_=clock_;
         }
+        if(useExternal){hz_=external->sourceHz;pitchVoiced_=external->observation.voiced;}
         pitch_=dsp_lab::runtime::smooth(pitch_,double(controls.pitch),controlCoefficient_);
         formant_=dsp_lab::runtime::smooth(formant_,double(controls.formant+(controls.link?controls.pitch:0.f)),controlCoefficient_);
         drive_=dsp_lab::runtime::smooth(drive_,double(controls.drive),controlCoefficient_);
@@ -656,12 +794,35 @@ class RealtimeEngine {
                 breakSourcePhaseHistory();
             }
         }
-        for(int channel=0;channel<2;++channel)channels_[std::size_t(channel)].raw.write(input[channel]);
+        if(!analysisOnly)for(int channel=0;channel<2;++channel)channels_[std::size_t(channel)].raw.write(input[channel]);
         inputPhase_+=hz_/rate_;outputPhase_+=std::min(.45,P*hz_/rate_);
-        const bool crossing=inputPhase_>=1.;inputPhase_=wrapPhase(inputPhase_);outputPhase_=wrapPhase(outputPhase_);
+        bool crossing=inputPhase_>=1.;inputPhase_=wrapPhase(inputPhase_);outputPhase_=wrapPhase(outputPhase_);
+        if(useExternal){inputPhase_=external->inputPhase;outputPhase_=external->outputPhase;crossing=external->crossing;}
+        lastGuidance_.sampleIndex=clock_;lastGuidance_.resetEpoch=resetEpoch_;lastGuidance_.sampleRate=rate_;
+        lastGuidance_.capture=canonicalCaptureAttempt(crossing);
+        if(useExternal)lastGuidance_.capture=external->capture;
+        lastGuidance_.sourceHz=hz_;lastGuidance_.inputPhase=inputPhase_;lastGuidance_.outputPhase=outputPhase_;
+        lastGuidance_.estimate=estimate;lastGuidance_.observation=observation_;
+        lastGuidance_.observation.voiced=pitchVoiced_;lastGuidance_.crossing=crossing;lastGuidance_.valid=true;
+        if(analysisOnly){
+            observation_.sourceHz=hz_;observation_.confidence=confidence_;observation_.pitchRatio=P;observation_.formantRatio=F;
+            observation_.pitchReady=estimate.ready;observation_.voiced=pitchVoiced_;
+            outLeft=outRight=0.;++clock_;return;
+        }
         const bool captureDeadline=captureIntervalSamples_&&clock_-lastCapture_>=captureIntervalSamples_;
         const bool canReplace=!captureIntervalSamples_||blendPosition_>=blendLength_;
-        if(pitchVoiced_&&(!cycleValid_||((crossing||captureDeadline)&&canReplace)))captureCycle(P,F);
+        if(useExternal){
+            // A rejoining lane completes its old audible blend before reusing
+            // the inactive generation. It never invents a catch-up event or
+            // shifts the canonical clock. At most one interval event is missed
+            // with the qualified interval>=blend policy; the next joins both.
+            if(external->capture.due){
+                ++captureSchedule_.attempts;captureSchedule_.lastSerial=external->capture.serial;
+                if(blendPosition_<blendLength_)++captureSchedule_.missedBusy;
+                else if(captureCycle(P,F))++captureSchedule_.commits;
+                else ++captureSchedule_.failures;
+            }
+        }else if(pitchVoiced_&&(!cycleValid_||((crossing||captureDeadline)&&canReplace)))captureCycle(P,F);
         if(cycleValid_&&clock_-lastCapture_>std::uint64_t(rate_*.1)){
             cycleValid_=false;if(residualPhaseEnabled())breakSourcePhaseHistory();
         }

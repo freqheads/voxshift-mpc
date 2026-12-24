@@ -31,6 +31,24 @@ ROOT = Path(__file__).resolve().parents[1]
 PIN = 'c9708385e89e8054c9dfe0c6010d3214826f5036'
 CORE = '39a30e2285d9ccdb1139c0a2e1738f6843b549a0cecd024c3895222e5a91f5a9'
 PROBE = ROOT / 'tests/rolling100_arm_functional_probe.cpp'
+# SDK-local import closure: build -> signing/presets, remote -> discover.
+# Keep this target-specific declaration shared by this adapter's consumers.
+SDK_PYTHON_FILES = ('build.py', 'signing.py', 'presets.py', 'mpc_remote.py', 'mpc_discover.py')
+
+
+def sdk_python_dependencies(root):
+    scripts = root.resolve(strict=True) / 'sdk/scripts'
+    result = {}
+    for filename in SDK_PYTHON_FILES:
+        path = scripts / filename
+        if not path.is_file() or path.is_symlink() or path.resolve().parent != scripts:
+            raise ValueError('Frozen SDK Python dependency missing or outside archive: ' + filename)
+        # A previous SDK import must never satisfy a different frozen snapshot.
+        cached = sys.modules.get(path.stem)
+        if cached is not None and Path(getattr(cached, '__file__', '')).resolve() != path:
+            raise ValueError('Cached SDK Python module is outside archive: ' + path.stem)
+        result[filename] = sha256(path)
+    return result
 
 
 def package():
@@ -81,7 +99,7 @@ def prepare(args):
     shutil.copytree(ROOT / 'comparison', output / 'comparison',
                     ignore=shutil.ignore_patterns('__pycache__', '*.pyc', '*.wav'))
     (output / 'sdk/scripts').mkdir(parents=True)
-    for name in ('build.py', 'signing.py', 'presets.py', 'mpc_remote.py', 'mpc_discover.py'):
+    for name in SDK_PYTHON_FILES:
         shutil.copyfile(ROOT / 'scripts' / name, output / 'sdk/scripts' / name)
     shutil.copyfile(ROOT / 'VERSION', output / 'sdk/VERSION')
     shutil.copyfile(args.policy, output / 'profile-policy.json')
@@ -127,6 +145,7 @@ def prepare(args):
         'source_sha256': hashes(output / 'source'),
         'comparison_sha256': hashes(output / 'comparison'),
         'sdk_sha256': hashes(output / 'sdk'),
+        'sdk_python_dependencies': sdk_python_dependencies(output),
         'files': {name: sha256(output / name) for name in ('profile-policy.json', 'probe-template.cpp', 'signal.cpp', 'contract.cpp')},
         'preparer_sha256': sha256(Path(__file__)),
     }
@@ -149,9 +168,11 @@ def verify(path):
 
 
 def sdk_module(root):
+    sdk_python_dependencies(root)
     sys.path.insert(0, str(root / 'sdk/scripts'))
     spec = importlib.util.spec_from_file_location('voxshift_arm064_sdk', root / 'sdk/scripts/build.py')
     module = importlib.util.module_from_spec(spec); spec.loader.exec_module(module)
+    sdk_python_dependencies(root)
     return module
 
 
@@ -312,8 +333,10 @@ def mac(args):
 
 
 def remote_class(root):
+    sdk_python_dependencies(root)
     sys.path.insert(0, str(root / 'sdk/scripts'))
     from mpc_remote import Remote
+    sdk_python_dependencies(root)
     class VerifiedRemote(Remote):
         # Reuse all SDK SSH transport/lifecycle. This target policy strengthens
         # its developer-mode defaults to require the user's existing host key.

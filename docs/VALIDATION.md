@@ -8,6 +8,9 @@ predict how every recording or DAW will behave.
 
 ## Pitch, formant and latency
 
+This section describes the default Studio renderer. Explicit rolling builds
+have the separate scope and remaining gates below.
+
 The signal checks cover neutral reconstruction, octave shifts, independent
 formant movement, chromatic snapping, the Robot target, dry/wet alignment,
 bypass, stereo handling and silence.
@@ -52,6 +55,49 @@ installed build still had the reported neutral pad delay. Host buffers,
 converters and compensation add separate timing behavior; zero added plugin
 delay is not zero total monitoring delay.
 
+## Experimental rolling builds
+
+Studio remains the default. Explicit `rolling` builds use one phase-safe pitch
+analysis feed for stereo recordings of the same voice; the audible channels
+remain stereo. `rolling-independent` adds guided local tracking for different
+left/right notes. The common build's original independent-note criterion is
+retained as false, outside its declared common-source contract, and is not
+counted as a passing stereo test.
+
+The common build has source-bound native functional, state, Link and
+common-source stereo checks. The dev14 macOS follow-up passes four DSP-affected
+exported VST3 host methods, with all 35 complete outputs equal to matching
+native renders and the archived dev13 results. The earlier dev13 build passes
+all five distinct host methods, including the unchanged editor check; that GUI
+test was not repeated for dev14. Twenty-four actual dev14 native renders of
+eight local development vocals preserve their dev13 outputs exactly. These
+establish specific format and preservation properties, not natural-vocal
+ground truth or listening acceptance. Raw peaks remain visible; the vocal
+study reaches 2.811 FS without a fitted gain or limiter.
+
+Both rolling variants have zero fixed output buffering. Source acquisition,
+model age and transformed-feature confirmation remain separate: cold/note
+change tests retain cases above 5 ms. Host buffers and physical monitoring add
+their own latency. A zero latency field does not establish any of those other
+timing claims.
+
+The common build with the dev14 shared-history/tracker optimization averages
+4.127 ms per callback in the measured MPC synthetic 48 kHz/128-frame workload,
+against a 2.67 ms callback deadline; 1,424 of 2,048 measured callbacks exceed
+that budget. This is a temporary standalone SDK host on the MPC, not its
+installed audio application's scheduler. It is a production blocker, not a
+successful low-latency release. Larger matrices and private optimization
+prototypes do not inherit acceptance from this result.
+
+Source-bound details: [common native checks](ROLLING100_COMMON_TRACKER089.md),
+[dev14 VST3 checks](ROLLING100_VST3_FINAL_DEV14.md),
+[dev14 development vocals](ROLLING100_COMMON_VOCALS092_DEV14.md),
+[dev14 native hardening](ROLLING100_NATIVE_HARDENING100.md),
+[dynamic response](ROLLING100_GUIDED_RESPONSE087.md), and
+[MPC timing evidence](../evidence/rolling100/cpu-common-history-root001.json).
+See [build selection](BUILD.md#experimental-rolling-builds) for the explicit
+choices; none of these checks installs, restarts or promotes a rolling build.
+
 ## Sound and level
 
 Drive adds harmonics without an oversampling setting. Strong saturation can
@@ -59,7 +105,7 @@ produce aliasing, and pitch/formant processing can change the output peak level.
 There is no final limiter. Adjust Output for headroom, and use level-matched
 Bypass comparisons when judging a setting.
 
-The pitch tracker operates from the stereo input's mono sum. Opposite-phase
+The default Studio pitch tracker operates from the stereo input's mono sum. Opposite-phase
 stereo, chords, noisy or breathy sources, and effects printed into a vocal can
 make pitch detection less reliable. Quantize is chromatic; it has no key/scale
 selector. Robot uses middle C plus the Pitch offset. Insert-effect MIDI melody
@@ -69,7 +115,7 @@ control is not part of the current processing engine.
 
 VoxShift processes one instance on the host's audio-callback thread. Its DSP
 does not create a pool of audio workers. Scheduling separate tracks and plugin
-instances across cores belongs to the host. The native metadata worker only
+instances across cores belongs to the host. The Studio native metadata worker only
 publishes latency changes; it does not process audio on another core.
 
 Earlier optimization records are linked below and qualify their identified
@@ -92,7 +138,7 @@ not-yet-installed neutral-latency build. Manual observations of peak markers,
 independent clipping and touch protection remain unqualified. The temporary
 test panel is absent from this package.
 
-The current native/skin suite has **57 tests: 56 pass and one historical-binary
+The earlier Studio native/skin record has **57 tests: 56 pass and one historical-binary
 check is skipped**.
 It checks the original materials, cache budget, control delivery, state and
 meter bindings. Continuous native fill and peak position are firmware
@@ -110,14 +156,14 @@ legacy/current state recall, in-place processing, silence/resume, block/rate
 changes and finite output. A preview or successful offline render does not
 verify firmware touch, routing or liveness on every MPC model.
 
-The rebuilt macOS Apple Silicon VST3 passes 200 exact adapter/native audio
+The earlier Studio macOS Apple Silicon VST3 record passes 200 exact adapter/native audio
 cohorts over five sample rates, four block sizes and mono/stereo buses. These
 checks also cover factory programs, edited-state recall, invalid-state rejection,
 Link audio behavior, latency, silence tails and nonfinite input. Actual JUCE
 editor tests check Link/Bypass toggles, mode lights, preset arrows and numeric
 readouts.
 
-The current exported VST3 also passes all five DSP Lab/Pedalboard host
+That Studio exported VST3 also passes all five DSP Lab/Pedalboard host
 tests and 94 check records, including 89 exact native comparisons. Its 81
 static cohorts cover nine settings, three rates and three block sizes, with
 further impulse, Link and mono checks. These compare complete float32 output
@@ -128,7 +174,7 @@ Program delivery and coupled controller feedback are tested with the host's
 normal message loop rather than assuming immediate controller readbacks prove
 processor delivery.
 
-The current-source bundle was built separately from the native library and
+The Studio bundle in that record was built separately from the native library and
 keeps fixed 2,048-sample latency. Its bounded editor check requires a macOS GUI
 session: the first sandboxed attempt aborted during AppKit application
 registration; the unchanged suite passed with GUI access. This does not
