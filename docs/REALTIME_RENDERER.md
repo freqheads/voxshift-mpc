@@ -14,6 +14,14 @@ a universal sub-2 ms claim.
 
 ## Current rolling development
 
+Current canonical rolling builds gate processing on confirmed estimated
+fundamentals at or above 110 Hz. Lower notes, startup and uncertainty use
+current-sample full-band audio; the prior correction releases smoothly, without
+a new queue or buffered fallback. The full 65–1,000 Hz analysis search remains.
+See [the 110 Hz route, API and validation](ROLLING_110HZ_ROUTING.md) for exact
+semantics and retained boundary-estimation limits. The frozen R4 results below
+do not qualify this behavior change.
+
 The ongoing rolling campaign extends this experiment; the R4 results below
 remain historical evidence for their exact source and settings. Newer settings
 are not qualified by those earlier results. The production default and installed
@@ -118,6 +126,7 @@ same finite control units and linked-offset semantics as the
 | `int latencySamples() const noexcept` | Returns zero, the explicit audio-output queue length. Does not measure transformed-feature response. |
 | `RealtimeObservation observation() const noexcept` | Value snapshot of model ages, counters, pitch/confidence and table generations; serialize with processing. Ages use input sample clocks, frequencies Hz, ratios unitless. |
 | `RealtimeSettings settings() const noexcept` | Value copy of the actual prepared setup policy. Query while processing is suspended; editing the copy does not change the engine. |
+| `RealtimeRenderRoute renderRoute() const noexcept` | Value snapshot of the threshold in Hz, selected evidence, confirmation/eligibility and correction envelope. See [field units and lifecycle](ROLLING_110HZ_ROUTING.md#source-api). Serialize with processing. |
 | `RealtimeStems stems() const noexcept` | Last frame's periodic, innovation, wet, dry and final stereo samples. Wet precedes Drive/Mix/Output/Bypass; periodic plus innovation reconstructs wet to the recorded Float arithmetic. |
 
 All controls must be finite and valid. The source API is experimental and has

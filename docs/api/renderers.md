@@ -69,7 +69,11 @@ of [the Studio engine](engine.md) or [the rolling engine](../REALTIME_RENDERER.m
 
 For rolling builds, `rollingSettings()` returns the canonical setup snapshot:
 the natural source-line envelope, adaptive cycle transform and stable-energy
-analysis reference with provisional/stable-YIN policy. Both formats call the
+analysis reference with provisional/stable-YIN policy, plus a 110 Hz confirmed
+estimated-fundamental rendering threshold. Analysis still searches 65–1,000 Hz;
+startup, lower notes and uncertainty use current-sample full-band audio with a
+smooth correction release. See [routing and source API](../ROLLING_110HZ_ROUTING.md).
+Both formats call the
 same setup helper. Its 1 ms maximum capture interval is a refresh policy, not
 a promise of 1 ms pitch acquisition or transformed output. Inspect the source
 when freezing all settings; partial generated-project settings otherwise retain

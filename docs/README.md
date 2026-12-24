@@ -25,6 +25,7 @@ effect for MPC standalone and VST3, with an optional MPC desktop build.
 | Select Studio or evaluate a rolling build | [Renderer selection API](api/renderers.md) |
 | Review rolling qualification and remaining blockers | [Rolling campaign status](ROLLING100_STATUS.md) |
 | Review callback efficiency and current low-frequency limits | [Rolling efficiency qualification](THROUGHPUT100_STATUS.md) |
+| Evaluate immediate dry fallback below an estimated 110 Hz | [Rolling 110 Hz routing](ROLLING_110HZ_ROUTING.md) |
 | Read the sources behind interpolation and tracker experiments | [Efficiency research](THROUGHPUT100_RESEARCH.md) |
 | Investigate output buffering and transformed response | [Streaming renderer experiment](REALTIME_RENDERER.md) |
 | Change the MPC artwork and bindings | [Skin development](../mpc-skin/README.md) |

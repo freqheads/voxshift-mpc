@@ -24,6 +24,10 @@ jobs:
         run: python tests/throughput_runtime.py --output build/throughput-runtime-default
       - name: Public runtime compositions with alternate contraction
         run: python tests/throughput_runtime.py --fp-contract off --output build/throughput-runtime-off
+      - name: Confirmed 110 Hz rolling route
+        run: python tests/rolling110_gate.py --output build/rolling110-paired-session
+      - name: Confirmed 110 Hz strict and guided routes
+        run: python tests/rolling110_gate.py --runtime-profile strict --output build/rolling110-strict
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -32,3 +36,5 @@ jobs:
             build/runtime-reuse*.json
             build/throughput-runtime-*/summary.json
             build/throughput-runtime-*/*.d
+            build/rolling110-*/summary.json
+            build/rolling110-*/*.d
