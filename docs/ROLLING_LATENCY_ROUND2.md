@@ -190,7 +190,7 @@ to isolate its two local changes; it is not timing evidence for the new pin.
 
 ## Final local composition
 
-The current published shared pin is
+The shared pin at this checkpoint was
 `2eee12f04f6883c447615d6c4f16ecaf4d028ac7` (`1.2.0.dev21`). The final local
 consumer binds engine `388c65b5`, envelope `17269796` and policy `756eb8c5`;
 the [source-bound receipt](../evidence/latency-round2/final-local-quality.json)
@@ -308,6 +308,172 @@ the known 48 kHz/800 Hz finite-negative difference at frame 6,402, followed by
 observer/parity captures match complete output, ten stems and public traces.
 This is preserved failure evidence, not a repaired tracker or a response pass.
 
+## Further callback headroom candidates
+
+The requirements at this checkpoint selected DSP Lab dev22, commit
+`95f53805efe73e0b6058492df14a5d1f84de9f54`. Its optional compact spline
+factors and bounded normal-domain exponential are shared mechanisms. VoxShift
+keeps their call sites, capture policy and acceptance limits local. Existing
+studies above retain their original pins and results.
+
+Three additional default-off switches build on the earlier approximate SoA
+candidate. Compact factors reuse exact index-only spline calculations from one
+immutable 400-byte engine owner. The single-divide option regroups bounded
+Natural target scaling; the exponential option tries a bounded degree-nine
+approximation only for that target envelope and retains the original fallback.
+The [local API](api/cycle-envelope.md#further-natural-optimizations) documents
+their domain, floating-point environment and failure contracts.
+
+All 250 combined triplets (750 captures) pass the unchanged numerical,
+spectral/quiet-HF, diagnostic and applicable harmonic gates under production
+and disabled contraction. The new baseline matches the earlier approximate SoA
+variant exactly in every case. Compact factors plus regrouping match output and
+ten stems in 249 cases, with maximum difference 5.82e-11 FS. Adding the bounded
+exponential has maximum difference 1.1921e-7 FS; its output matches exactly in
+48 cases. All complete diagnostic differences and snapshots are retained.
+Engine storage increases from 3,011,912 to 3,012,312 bytes. These are finite
+preservation results; no callback speedup follows from operation counts.
+
+The shared delivery passes 209 Python tests with three expected external-header
+skips, all 50 CMake tests, API documentation checks, wheel/sdist and a fresh
+wheel installation. A fresh Git installation of dev22 matches all 43 headers
+used in the combined quality cohort. An initial local header-search failure and
+network-blocked isolated package attempt remain recorded; corrected environment
+and existing build tools pass. Historical reports are unchanged.
+
+The next SDK build binds this exact source, published headers and three
+selector combinations. Its native and ARM builds are complete; the subsequent OWN/CROSS and timing
+results are reported below.
+The new study uses a reviewed numerical-only projection of the original
+acceptance policy and the existing generated diagnostic workload. Private
+historical policy/cohort payloads are excluded from its executable dependency
+checks. Numeric limits, fixtures, supports, masks, seeds and case order remain
+unchanged; this is not a hermetic replay of the historical study.
+
+## Next measured callback comparison
+
+The matching dev22 SDK study compares the previous approximate SoA baseline
+with compact factors plus single-division scaling, and with those two changes
+plus the bounded target exponential. All actual native/ARM OWN/CROSS gates pass
+before timing, including the SDK's FZ1 path. Each candidate retains six paired
+runs and 12,288 measured callbacks per input/target. The independent audit passes
+6,790 raw checks and 61 source checks across 196,608 rows, 96 exact OWN identities
+and eight CROSS comparisons. Four CROSS comparisons are exact; the four with
+bounded exp pass their original numerical limits with nonexact output.
+
+| MPC input / candidate | Paired CPU reduction | Mean wall | p99 wall | Maximum wall | Wall deadline misses |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 65 Hz / compact + divide | 1.09% | 1.720 ms | 2.525 ms | 2.957 ms | 10 / 12,288 |
+| 65 Hz / compact + divide + exp | 1.83% | 1.691 ms | 2.493 ms | 2.907 ms | 1 / 12,288 |
+| 110 Hz / compact + divide | 0.94% | 1.257 ms | 1.854 ms | 2.078 ms | 0 / 12,288 |
+| 110 Hz / compact + divide + exp | 1.21% | 1.276 ms | 1.833 ms | 2.028 ms | 0 / 12,288 |
+
+These percentages are incremental comparisons against this study's baseline;
+no cumulative speedup is calculated from different windows. The all-three
+65 Hz reference has 11 wall misses versus the candidate's one. Its paired wall
+median nevertheless regresses by 0.097%; fewer misses alone do not establish a
+wall-time improvement. All MPC cells have zero CPU deadline misses. Neither
+candidate meets the 65 Hz wall deadline or p99 headroom goals, so the broader
+61-case timing qualification remains blocked.
+
+The remaining callback takes 2.907132 ms, exceeding the 2.902494 ms deadline by
+4.638 microseconds. Its process CPU time is 2.517082 ms. The corresponding
+same-pair reference callback has wall/CPU 2.736210/2.545958 ms on another boundary
+CPU. This observation does not identify the scheduler as the cause. The
+[full scalar report](../evidence/latency-round2/next-composition-timing.json)
+retains the single miss, neighbors and all untrimmed reference/candidate tails.
+Mac 110 Hz outliers also remain: four candidate misses/max 4.000 ms without
+bounded exp and ten/max 7.029 ms with it. Mac results do not qualify MPC.
+
+Temporary device payloads were removed, and Quiet09 was explicitly closed.
+Source/fixture/threshold semantics remain those declared above. The next
+candidate investigates exact reuse of repeated unary calculations; this result
+admits no default, installation, response-delay or production change.
+
+## Exact control calculation reuse
+
+The current requirements select dev23, commit
+`14408a8869c6dcfd449c7cda8c153b2607a7a13a`. The new shared
+`ExactUnaryCache<double>` stores a pure function's last finite input/result bits.
+VoxShift uses two separate owners for Pitch/Formant calculations, with explicit
+reset, function/context and stable-FP lifetime requirements. Signed-zero keys
+remain distinct; nonfinite input or result never remains cached.
+
+Mode 1 caches `exp2` after forming the original clamped/divided argument every
+sample. Mode 2 forms the same clamped semitone input every sample and caches
+both the original division and `exp2`. Both recalculate on a changed key.
+Mode 2 distinguishes some inputs that mode 1 maps to the same divided argument;
+the retained call-count witnesses show this tradeoff rather than assuming every
+workload improves. There is no approximation, changed smoothing, capture
+cadence, input history or audio queue. The [engine API](api/engine.md#optional-exact-control-ratio-reuse)
+documents the local contract.
+
+Across 250 triplets / 750 captures under production and disabled contraction,
+all three pairs have exact complete output, ten stems and snapshots. The two
+cache modes also have exact full diagnostics; comparisons with the uncached
+baseline differ only by the measured 48-byte engine increase. Ordinary Studio,
+explicit rolling and prior mode-1 preprocessing checks pass, as do lifecycle,
+reset, automation, modes, Link, rate and FP-mode witnesses. These checks do not
+establish a callback speedup. The matching SDK results follow below.
+
+The shared delivery passes 211 Python tests with three expected external-header
+skips, all 52 CMake tests, API checks, wheel/sdist and a fresh wheel install.
+The published Git pin matches all 44 qualified shared headers exactly. The cache
+is available through its explicit header; the ordinary runtime umbrella remains
+unchanged. The format/control suites pass for frozen engine `4969165b` with
+dev22: ordinary Studio and rolling-base profile3 with paired FFT/read sessions,
+while the other research switches stay zero. The current source has separate
+exact-token proof with the new cache disabled. These format checks do not
+execute the opt-in Natural optimizations or cache modes, and they do not host
+the exported VST3 bundle. No hardware monitoring-delay result is inferred.
+
+## Exact reuse callback results
+
+The dev23 SDK study compares the earlier all-three baseline with cache modes
+1 and 2. All eight native/ARM CROSS comparisons are now exact, as are all 96
+complete timed OWN output/state identities. The independent audit passes 6,798
+raw checks and 64 source checks across 196,608 rows and 12 untimed preflights.
+Every row and outlier remains included.
+
+| MPC input / candidate | Paired CPU reduction | Mean wall | p99 wall | Maximum wall | Wall deadline misses |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 65 Hz / exp2 cache | 0.43% | 1.676 ms | 2.484 ms | 2.917 ms | 1 / 12,288 |
+| 65 Hz / division + exp2 cache | −1.28% | 1.728 ms | 2.539 ms | 3.187 ms | 13 / 12,288 |
+| 110 Hz / exp2 cache | 0.47% | 1.216 ms | 1.675 ms | 1.879 ms | 0 / 12,288 |
+| 110 Hz / division + exp2 cache | −0.26% | 1.298 ms | 1.880 ms | 2.081 ms | 0 / 12,288 |
+
+Mode 1 provides a small incremental CPU improvement; its same-window 65 Hz
+reference has six wall misses versus the candidate's one. The remaining
+callback takes 2.917333 ms, 14.839 microseconds above the unchanged deadline,
+with process CPU 2.523501 ms. It still fails both the deadline and p99 headroom
+goals. Mode 2 regresses CPU and remains unselected. Its reference has zero
+observed wall misses, but maximum 2.902458 ms leaves only 36.331 ns of measured
+margin; its p99 still exceeds 2.4 ms. No robust headroom follows from that count.
+All MPC process-CPU maxima remain below the deadline.
+
+The [full scalar report](../evidence/latency-round2/memo-composition-timing.json)
+retains every reference/candidate distribution, the remaining miss and all
+13 mode-2 misses. The Mac mode-2 reference has 12 wall misses and maximum
+13.035125 ms; these remain evidence. Wall minus process CPU alone does not
+identify a scheduler cause. Percentages are same-window comparisons, not a
+cumulative gain assembled from separate studies.
+
+A final [assembly screen](../evidence/latency-round2/broadcast-screen.json)
+rejects speculative prebroadcast storage before implementation: the actual
+ARM tracker already uses replicate-load instructions, with no separate
+broadcast instruction to remove. Extra arrays would add storage and pressure;
+no backend or speedup is claimed. Source operation counts alone are insufficient.
+
+These are focused low-note stress measurements, not a proven worst-case bound.
+All knob extremes, modes, automation/stereo transitions, loaded projects and the
+MPC app's audio scheduler retain broader qualification requirements. The averages
+include the fixture's silence; p99/max and all tails remain mandatory. The
+primary headroom failure blocks the full 61-case timing qualification.
+Studio remains the ordinary default, and no plugin installation or restart was
+performed. Known response, pitch-gap, malformed-state/NaN, listening and physical
+monitoring-delay blockers remain. The current changes are published research
+options rather than a production admission.
+
 ## Experimental source switches
 
 All switches below default to `0`; none adds a host parameter or saved-state
@@ -329,6 +495,10 @@ field. Supply them as compile definitions only in a declared research build.
 | `VOXSHIFT_RESEARCH_CAPTURE_ENVELOPE_PEAK_REUSE` | 0/1; in nonzero runtime profiles, reports the exact accepted analysis peak so capture can reuse it. Rejection retains the original scan and failure path. |
 | `VOXSHIFT_RESEARCH_TARGET_MAGNITUDE_REUSE` | 0/1; in nonzero runtime profiles, passes the exact same-operation original-bin magnitude to an explicit helper. Finite stale or mismatched values are outside the contract. |
 | `VOXSHIFT_RESEARCH_NATURAL_SOURCE_MAGNITUDE` | 0/1; profile 3 and lifetime round-to-nearest only. Natural valid significant source bins with magnitude in inclusive `[2^-48,2^48]` may bypass the source exp/log roundtrip. This is an approximation; other cases retain the declared exact-helper/original fallback. |
+| `VOXSHIFT_RESEARCH_COMPACT_RNE_SPLINE_FACTORS` | Profile3 optional immutable 400-byte factor owner; exact RNE index recurrence with ordinary preparation fallback. Construction stays outside processing; lifetime FP policy and exception-timing limits apply. |
+| `VOXSHIFT_RESEARCH_NATURAL_SINGLE_DIVIDE` | Requires Natural source-magnitude mode; regroups eligible target scaling when target magnitude is also in `[2^-48,2^48]`. A declared roundoff approximation; other cases retain the prior expression. |
+| `VOXSHIFT_RESEARCH_BOUNDED_NATURAL_EXP` | Profile3/Natural-source mode only; checked shared degree-nine normal-domain exp at the target envelope, with original `std::exp` fallback. No pitch/control exponential is changed. |
+| `VOXSHIFT_RESEARCH_CONTROL_RATIO_MEMO` | 0 ordinary; 1 exact repeated-argument `exp2` reuse; 2 exact repeated-clamped-semitone division/`exp2` reuse. Two shared 24-byte owners, explicit reset/stable-FP contract. No held changed input, approximation or added queue. |
 
 `AdaptiveVoiceTracker::negativeDifferenceRepairStatistics()` is available only
 with repair enabled. It returns detached counters by value and requires

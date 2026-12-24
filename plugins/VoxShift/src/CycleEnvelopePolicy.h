@@ -3,6 +3,9 @@
 #include "VoxShiftRuntimePolicy.h"
 #include <dsp_lab/runtime_smoothing.hpp>
 #include <dsp_lab/runtime_spline.hpp>
+#if defined(VOXSHIFT_RESEARCH_BOUNDED_NATURAL_EXP) && VOXSHIFT_RESEARCH_BOUNDED_NATURAL_EXP
+#include <dsp_lab/runtime_bounded_exp.hpp>
+#endif
 #include <algorithm>
 #include <array>
 #include <cmath>
@@ -52,6 +55,18 @@
 #endif
 #endif
 
+// Optional Natural target scaling regrouping. This changes floating rounding.
+// The caller retains the analysed-source/RNE contract; all other paths are literal.
+#ifndef VOXSHIFT_RESEARCH_NATURAL_SINGLE_DIVIDE
+#define VOXSHIFT_RESEARCH_NATURAL_SINGLE_DIVIDE 0
+#endif
+#if VOXSHIFT_RESEARCH_NATURAL_SINGLE_DIVIDE != 0 && VOXSHIFT_RESEARCH_NATURAL_SINGLE_DIVIDE != 1
+#error VOXSHIFT_RESEARCH_NATURAL_SINGLE_DIVIDE_requires_0_or_1
+#endif
+#if VOXSHIFT_RESEARCH_NATURAL_SINGLE_DIVIDE && !VOXSHIFT_RESEARCH_NATURAL_SOURCE_MAGNITUDE
+#error Natural_single_divide_requires_Natural_source_magnitude
+#endif
+
 // Optional caller-local reuse of the exact original source-bin magnitude.
 #ifndef VOXSHIFT_RESEARCH_TARGET_MAGNITUDE_REUSE
 #define VOXSHIFT_RESEARCH_TARGET_MAGNITUDE_REUSE 0
@@ -60,11 +75,43 @@
 #error VOXSHIFT_RESEARCH_TARGET_MAGNITUDE_REUSE_requires_0_or_1
 #endif
 
+// Optional compact exact RNE index factors; generic arithmetic lives in DSP Lab.
+#ifndef VOXSHIFT_RESEARCH_COMPACT_RNE_SPLINE_FACTORS
+#define VOXSHIFT_RESEARCH_COMPACT_RNE_SPLINE_FACTORS 0
+#endif
+#if VOXSHIFT_RESEARCH_COMPACT_RNE_SPLINE_FACTORS != 0 && VOXSHIFT_RESEARCH_COMPACT_RNE_SPLINE_FACTORS != 1
+#error VOXSHIFT_RESEARCH_COMPACT_RNE_SPLINE_FACTORS_requires_0_or_1
+#endif
+#if VOXSHIFT_RESEARCH_COMPACT_RNE_SPLINE_FACTORS
+#if VOXSHIFT_RUNTIME_PROFILE != 3
+#error Compact_RNE_spline_factors_require_research_runtime_profile3
+#endif
+#if defined(__FAST_MATH__) || (defined(__FINITE_MATH_ONLY__) && __FINITE_MATH_ONLY__)
+#error Compact_RNE_spline_factors_require_no_fast_math_or_finite_only_assumptions
+#endif
+#endif
+
 namespace vox {
+
+#if VOXSHIFT_RESEARCH_COMPACT_RNE_SPLINE_FACTORS
+// Immutable caller-owned setup; lifetime and RNE promise are explicit at call sites.
+using NaturalSplineFactors = dsp_lab::runtime::UniformNaturalCubicSplineCompactRneFactors<16, double>;
+#endif
 
 // This policy is deliberately detached from RealtimeEngine. R4 remains the
 // default selection. The two vocal widths are prospective design profiles,
 // not measured vocal-quality presets or a replacement for engine acceptance.
+#ifndef VOXSHIFT_RESEARCH_BOUNDED_NATURAL_EXP
+#define VOXSHIFT_RESEARCH_BOUNDED_NATURAL_EXP 0
+#endif
+#if VOXSHIFT_RESEARCH_BOUNDED_NATURAL_EXP != 0 && VOXSHIFT_RESEARCH_BOUNDED_NATURAL_EXP != 1
+#error Bounded_Natural_exp_requires_0_or_1
+#endif
+#if VOXSHIFT_RESEARCH_BOUNDED_NATURAL_EXP
+#if VOXSHIFT_RUNTIME_PROFILE != 3 || !VOXSHIFT_RESEARCH_NATURAL_SOURCE_MAGNITUDE
+#error Bounded_Natural_exp_requires_profile3_and_Natural_source_magnitude
+#endif
+#endif
 enum class CycleEnvelopeProfile { r4SignificantLines, vocal180Hz2F0, vocal300Hz3F0, sourceLineNaturalCubic };
 
 template<int Capacity>
@@ -105,6 +152,26 @@ public:
         spline_.reset();
     }
 
+#if VOXSHIFT_RESEARCH_COMPACT_RNE_SPLINE_FACTORS
+    // The owner is borrowed only for this call. Ordinary entry points retain
+    // their exact typed signatures. A non-ready owner uses ordinary prepare.
+    bool analyseWithCompactRneFactors(const NaturalSplineFactors& factors,
+            const Complex* spectrum, std::size_t bins, int maximum, double sourceHz) noexcept {
+#if VOXSHIFT_RESEARCH_CAPTURE_ENVELOPE_PEAK_REUSE && VOXSHIFT_RUNTIME_PROFILE != 0
+        return analyseReportingPeak(spectrum, bins, maximum, sourceHz, nullptr, &factors);
+#else
+        return analyseForCompactRneFactors(spectrum, bins, maximum, sourceHz, &factors);
+#endif
+    }
+#if VOXSHIFT_RESEARCH_CAPTURE_ENVELOPE_PEAK_REUSE && VOXSHIFT_RUNTIME_PROFILE != 0
+    bool analyseWithCompactRneFactors(const NaturalSplineFactors& factors,
+            const Complex* spectrum, std::size_t bins, int maximum, double sourceHz,
+            double& acceptedPeak) noexcept {
+        return analyseReportingPeak(spectrum, bins, maximum, sourceHz, &acceptedPeak, &factors);
+    }
+#endif
+#endif
+
     // Source bins are an unnormalized complex cycle FFT (any common finite
     // scale works). Read only bins 1..maximum; DC and negative bins are ignored.
     // F0 is captured-cycle Hz, not output F0 or a later tracker estimate.
@@ -124,16 +191,37 @@ public:
     }
 private:
     bool analyseReportingPeak(const Complex* spectrum, std::size_t bins, int maximum,
-                              double sourceHz, double* acceptedPeak) noexcept {
+                              double sourceHz, double* acceptedPeak
+#if VOXSHIFT_RESEARCH_COMPACT_RNE_SPLINE_FACTORS
+                              , const NaturalSplineFactors* naturalFactors = nullptr
+#endif
+                              ) noexcept {
+#else
+#if VOXSHIFT_RESEARCH_COMPACT_RNE_SPLINE_FACTORS
+    bool analyse(const Complex* spectrum, std::size_t bins, int maximum, double sourceHz) noexcept {
+        return analyseForCompactRneFactors(spectrum, bins, maximum, sourceHz, nullptr);
+    }
+private:
+    bool analyseForCompactRneFactors(const Complex* spectrum, std::size_t bins, int maximum,
+                                    double sourceHz, const NaturalSplineFactors* naturalFactors) noexcept {
 #else
     bool analyse(const Complex* spectrum, std::size_t bins, int maximum, double sourceHz) noexcept {
+#endif
 #endif
 #if VOXSHIFT_RESEARCH_ENVELOPE_MAGNITUDE_CACHE && VOXSHIFT_RUNTIME_PROFILE != 0
         if constexpr (Capacity == 4095)
 #if VOXSHIFT_RESEARCH_CAPTURE_ENVELOPE_PEAK_REUSE && VOXSHIFT_RUNTIME_PROFILE != 0
-            return analyseCachedMagnitude(spectrum, bins, maximum, sourceHz, acceptedPeak);
+            return analyseCachedMagnitude(spectrum, bins, maximum, sourceHz, acceptedPeak
+#if VOXSHIFT_RESEARCH_COMPACT_RNE_SPLINE_FACTORS
+                , naturalFactors
+#endif
+                );
 #else
-            return analyseCachedMagnitude(spectrum, bins, maximum, sourceHz);
+            return analyseCachedMagnitude(spectrum, bins, maximum, sourceHz
+#if VOXSHIFT_RESEARCH_COMPACT_RNE_SPLINE_FACTORS
+                , naturalFactors
+#endif
+                );
 #endif
 #endif
         if (!spectrum || maximum < 1 || maximum > maximumHarmonics ||
@@ -198,7 +286,11 @@ private:
                     }
                     scratchLog_[std::size_t(h - first)] = value;
                 }
+#if VOXSHIFT_RESEARCH_COMPACT_RNE_SPLINE_FACTORS
+                if (last > first && !prepareNaturalSpline(naturalFactors, scratchLog_.data(), std::size_t(last - first + 1), double(first))) {
+#else
                 if (last > first && !spline_.prepare(scratchLog_.data(), std::size_t(last - first + 1), double(first), 1.)) {
+#endif
                     valid_ = false;
                     return false;
                 }
@@ -254,7 +346,7 @@ private:
 #endif
         return true;
     }
-#if VOXSHIFT_RESEARCH_CAPTURE_ENVELOPE_PEAK_REUSE && VOXSHIFT_RUNTIME_PROFILE != 0
+#if (VOXSHIFT_RESEARCH_CAPTURE_ENVELOPE_PEAK_REUSE && VOXSHIFT_RUNTIME_PROFILE != 0) || VOXSHIFT_RESEARCH_COMPACT_RNE_SPLINE_FACTORS
 public:
 #endif
 
@@ -342,7 +434,7 @@ public:
     // Natural significant integer h is an exact copied log(magnitude) knot.
     // A bounded, declared roundoff approximation removes only its exp/log-knot
     // roundtrip. Other profiles, silent models and unsupported scales retain the
-    // ordinary method. Division then target multiplication remain in that order.
+    // ordinary method. The optional single-divide selector below may regroup bounded target scaling.
     bool targetCoefficientFromAnalysedSource(const Complex& source, double magnitude,
             int h, double P, double F, Complex& output) const noexcept {
         if (profile_ != CycleEnvelopeProfile::sourceLineNaturalCubic || !valid_ ||
@@ -359,8 +451,25 @@ public:
             P < minimumPitchRatio || P > maximumPitchRatio ||
             F < minimumFormantRatio || F > maximumFormantRatio ||
             h < 1 || h > maximumHarmonics || h > maximum_) return false;
+#if VOXSHIFT_RESEARCH_BOUNDED_NATURAL_EXP
+        const double targetLogEnvelope = logEnvelope(h * P / F);
+        double targetEnvelope;
+        if (!dsp_lab::runtime::experimental::tryNormalDomainExp<9>(targetLogEnvelope, targetEnvelope))
+            targetEnvelope = std::exp(targetLogEnvelope);
+#else
         const double targetEnvelope = std::exp(logEnvelope(h * P / F));
+#endif
+#if VOXSHIFT_RESEARCH_NATURAL_SINGLE_DIVIDE
+        // Both positive scales are bounded normal doubles. Ratio is within
+        // [2^-96,2^96]; retain the original expression outside this domain.
+        // Source components may underflow differently; complex relative error
+        // and complete-consumer gates qualify this declared approximation.
+        const Complex value = targetEnvelope >= 0x1p-48 && targetEnvelope <= 0x1p48
+            ? source * (targetEnvelope / magnitude)
+            : (source / magnitude) * targetEnvelope;
+#else
         const Complex value = (source / magnitude) * targetEnvelope;
+#endif
         if (!std::isfinite(value.real()) || !std::isfinite(value.imag())) return false;
         output = value;
         return true;
@@ -412,15 +521,33 @@ public:
     double magnitudeFloor() const noexcept { return floor_; }
 
 private:
+#if VOXSHIFT_RESEARCH_COMPACT_RNE_SPLINE_FACTORS
+    // Called only from the two existing Natural preparation sites. The bank
+    // supplies index factors; all numeric fitting/evaluation stays in DSP Lab.
+    bool prepareNaturalSpline(const NaturalSplineFactors* factors, const double* values,
+                              std::size_t count, double origin) noexcept {
+        if (factors && factors->ready())
+            return spline_.prepareWithCompactRneFactors(*factors, values, count, origin, 1.);
+        return spline_.prepare(values, count, origin, 1.);
+    }
+#endif
 #if VOXSHIFT_RESEARCH_ENVELOPE_MAGNITUDE_CACHE && VOXSHIFT_RUNTIME_PROFILE != 0
     // Extended, optional path: reuse existing scratch storage for validated
     // magnitudes, then logs/knots. The original public analyse body stays below
     // its guarded dispatch and remains the detached/default implementation.
 #if VOXSHIFT_RESEARCH_CAPTURE_ENVELOPE_PEAK_REUSE && VOXSHIFT_RUNTIME_PROFILE != 0
     bool analyseCachedMagnitude(const Complex* spectrum, std::size_t bins, int maximum,
-                                double sourceHz, double* acceptedPeak) noexcept {
+                                double sourceHz, double* acceptedPeak
+#if VOXSHIFT_RESEARCH_COMPACT_RNE_SPLINE_FACTORS
+                                , const NaturalSplineFactors* naturalFactors
+#endif
+                                ) noexcept {
 #else
-    bool analyseCachedMagnitude(const Complex* spectrum, std::size_t bins, int maximum, double sourceHz) noexcept {
+    bool analyseCachedMagnitude(const Complex* spectrum, std::size_t bins, int maximum, double sourceHz
+#if VOXSHIFT_RESEARCH_COMPACT_RNE_SPLINE_FACTORS
+                                , const NaturalSplineFactors* naturalFactors
+#endif
+                                ) noexcept {
 #endif
         if (!spectrum || maximum < 1 || maximum > maximumHarmonics ||
             bins <= std::size_t(maximum) || !std::isfinite(sourceHz) ||
@@ -490,7 +617,11 @@ private:
                     }
                     scratchLog_[std::size_t(h - first)] = value;
                 }
+#if VOXSHIFT_RESEARCH_COMPACT_RNE_SPLINE_FACTORS
+                if (last > first && !prepareNaturalSpline(naturalFactors, scratchLog_.data(), std::size_t(last - first + 1), double(first))) {
+#else
                 if (last > first && !spline_.prepare(scratchLog_.data(), std::size_t(last - first + 1), double(first), 1.)) {
+#endif
                     valid_ = false;
                     return false;
                 }

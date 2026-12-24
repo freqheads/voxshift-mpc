@@ -77,8 +77,8 @@ This source review is not compilation, API execution or consumer qualification.
 
 ## Current published composition
 
-Both current requirements select `2eee12f04f6883c447615d6c4f16ecaf4d028ac7`
-(`1.2.0.dev21`), which provides all declared modes. The corrected local policy
+Both current requirements select `14408a8869c6dcfd449c7cda8c153b2607a7a13a`
+(`1.2.0.dev23`), which provides all declared modes. The corrected policy tested in this study
 has SHA-256 `756eb8c531e316d8d20e4e5bb7763c78567f2d4c39eb8a529cc25d3b5cf0595b`;
 the published pitch header remains `29673245a53cd6b9dd87a694230f569e0a258388833fb3dd9147afead32c0f94`.
 The original draft and Revision002 above retain their historical scope.
@@ -91,7 +91,7 @@ estimate point with at most seven pending samples. TwoSum/deferred8 is rejected.
 On AArch64, SoA requests report physical `compiledBackend()==neon4`,
 `requestedBackend==neon4SoA` and `lagStoragePolicy==separate`. Other targets
 retain scalar fallbacks and require their own complete-consumer evidence.
-See the immutable [shared policy API](https://github.com/freqheads/dsp-lab/blob/2eee12f04f6883c447615d6c4f16ecaf4d028ac7/docs/api/neumaier-policies.md).
+See the immutable [shared policy API](https://github.com/freqheads/dsp-lab/blob/14408a8869c6dcfd449c7cda8c153b2607a7a13a/docs/api/neumaier-policies.md).
 
 The finite [final local cohort](ROLLING_LATENCY_ROUND2.md#final-local-composition)
 qualifies declared combinations under unchanged preservation gates. It contains

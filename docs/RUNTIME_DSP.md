@@ -16,17 +16,17 @@ blocks come from the pinned [FreqHeads DSP Lab](DSP_LAB.md) headers.
 | Optional rolling pitch analysis | `RollingYin`, `FirF64`, `biquadTransposed`, `DelayLine<double>` | Guard and rolling profiles own their analysis coefficients, cadence, trust/novelty policy and evidence clocks. |
 
 The [engine API](api/engine.md) documents controls, lifecycle and buffer rules.
-The [DSP Lab runtime reference](https://github.com/freqheads/dsp-lab/blob/2eee12f04f6883c447615d6c4f16ecaf4d028ac7/docs/RUNTIME_DSP.md)
+The [DSP Lab runtime reference](https://github.com/freqheads/dsp-lab/blob/14408a8869c6dcfd449c7cda8c153b2607a7a13a/docs/RUNTIME_DSP.md)
 describes each shared block's arithmetic, ownership and preconditions.
 
 Both current requirements select DSP Lab commit
-`2eee12f04f6883c447615d6c4f16ecaf4d028ac7` (`1.2.0.dev21`). Its optional
+`14408a8869c6dcfd449c7cda8c153b2607a7a13a` (`1.2.0.dev23`). Its optional
 TwoSum and SoA pitch mechanisms are shared; VoxShift's capture/target helper
 contracts and acceptance remain local. See the
 [cycle-envelope API](api/cycle-envelope.md) and
 [current backend composition](ROLLING100_PITCH_BACKENDS073.md#current-published-composition).
-Package validation reports 207 Python tests (204 passed, three expected
-external-header skips) and 47 CMake tests. That shared result does not qualify
+Package validation reports 214 Python tests (211 passed, three expected
+external-header skips) and 52 CMake tests. That shared result does not qualify
 a complete plugin's callback or sound. Historical studies below retain their
 original pin and measurement scope.
 

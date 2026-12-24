@@ -4,7 +4,7 @@ These C++17 APIs belong to VoxShift's optional rolling engine. Include
 [`CycleEnvelopePolicy.h`](../../plugins/VoxShift/src/CycleEnvelopePolicy.h).
 They add no plugin parameter or saved-state field. Studio remains the default.
 The [study](../ROLLING_LATENCY_ROUND2.md#final-local-composition) records the
-finite qualification scope; the [shared runtime reference](https://github.com/freqheads/dsp-lab/blob/2eee12f04f6883c447615d6c4f16ecaf4d028ac7/docs/RUNTIME_DSP.md)
+finite qualification scope; the [shared runtime reference](https://github.com/freqheads/dsp-lab/blob/14408a8869c6dcfd449c7cda8c153b2607a7a13a/docs/RUNTIME_DSP.md)
 provides generic tracker, cache and spline contracts.
 
 ## Units and lifecycle
@@ -123,3 +123,42 @@ checks, absolute pitch/formant/response, listening and physical monitoring remai
 separate gates. Complete callbacks at 44.1 kHz/fixed 128 frames must retain
 headroom and all tails against 2.902494 ms. These helpers establish no callback
 saving, source-age reduction or production admission by themselves.
+
+## Further Natural optimizations
+
+All three selectors below default to zero and add no host parameter, saved-state
+field, capture interval, sample history or audio queue. They require the APIs introduced in dev22, available in the current
+published pin. Core preservation does not establish a callback speedup.
+
+With `VOXSHIFT_RESEARCH_COMPACT_RNE_SPLINE_FACTORS=1`, profile3 exposes
+`NaturalSplineFactors` and `analyseWithCompactRneFactors(factors, spectrum,
+bins, maximum, sourceHz)`; the accepted-peak overload adds `double& acceptedPeak`.
+The ordinary typed entry points remain available. The engine constructs one
+immutable factor owner outside processing and lends it only for the two Natural
+spline preparation sites. No pointer survives analysis. A missing or not-ready
+owner uses ordinary spline preparation. The owner needs native double precision,
+round-to-nearest and consistent compiler/contraction/denormal policy throughout
+use; setup does not certify another processing thread's lifetime. Precomputing
+factors changes FP exception/flag timing. See the
+[shared spline API](https://github.com/freqheads/dsp-lab/blob/14408a8869c6dcfd449c7cda8c153b2607a7a13a/docs/api/spline-compact.md).
+
+`VOXSHIFT_RESEARCH_NATURAL_SINGLE_DIVIDE=1` requires Natural source-magnitude
+mode. Within that helper's existing original-bin/magnitude contract, a target
+envelope in inclusive `[2^-48,2^48]` selects
+`source * (targetEnvelope / magnitude)` instead of
+`(source / magnitude) * targetEnvelope`. Outside that additional domain, the
+prior expression remains. The scalar ratio stays in `[2^-96,2^96]`; source
+components can underflow differently. This is a bounded numerical approximation,
+not FP identity. Invalid/nonfinite results preserve the caller's output.
+
+`VOXSHIFT_RESEARCH_BOUNDED_NATURAL_EXP=1` requires profile3 and Natural source
+magnitude mode. Only the target-envelope `exp(logEnvelope(h*P/F))` tries
+`experimental::tryNormalDomainExp<9>`; rejection invokes the original `std::exp`
+on the unchanged argument. Pitch tracking, control smoothing, other profiles and
+all other exponential calls retain their original expressions. The shared helper
+requires native IEEE binary64 at entry and checks a finite normal-or-zero
+argument in `[-64,64]`, nearest rounding and masked traps; its explicitly supported normal-domain path
+permits ARM FZ0/1. Subnormal arguments and unsupported environments fall back.
+It makes no errno, exception-flag or trap-timing equivalence promise. Read the
+[shared bounded-exp contract](https://github.com/freqheads/dsp-lab/blob/14408a8869c6dcfd449c7cda8c153b2607a7a13a/docs/api/bounded-exp.md)
+for entry preconditions and the corrected FZ proof.

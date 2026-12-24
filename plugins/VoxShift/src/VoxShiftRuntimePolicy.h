@@ -78,8 +78,8 @@
 #endif
 #endif
 // Optional research composition only; arithmetic and storage stay in DSP Lab.
-// 0 keeps the established policy literally. The new enum names require the
-// upcoming shared API; the current published dev20 pin supports only 0.
+// 0 keeps the established policy literally. Nonzero modes use the additive
+// shared API in the pinned DSP Lab version; see docs/RUNTIME_DSP.md.
 // 1 also changes deferred8 to eager: it is NOT an isolated arithmetic test.
 #ifndef VOXSHIFT_RESEARCH_PITCH_BACKEND
 #define VOXSHIFT_RESEARCH_PITCH_BACKEND 0

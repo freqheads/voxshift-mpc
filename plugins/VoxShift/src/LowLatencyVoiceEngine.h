@@ -22,6 +22,23 @@
 #include <cstdint>
 #include <stdexcept>
 
+// Optional exact reuse of bit-identical pure control-ratio calculations.
+#ifndef VOXSHIFT_RESEARCH_CONTROL_RATIO_MEMO
+#define VOXSHIFT_RESEARCH_CONTROL_RATIO_MEMO 0
+#endif
+#if VOXSHIFT_RESEARCH_CONTROL_RATIO_MEMO < 0 || VOXSHIFT_RESEARCH_CONTROL_RATIO_MEMO > 2
+#error Control_ratio_memo_requires_0_1_or_2
+#endif
+#if VOXSHIFT_RESEARCH_CONTROL_RATIO_MEMO
+#if VOXSHIFT_RUNTIME_PROFILE != 3
+#error Control_ratio_memo_requires_profile3
+#endif
+#if defined(__FAST_MATH__) || (defined(__FINITE_MATH_ONLY__) && __FINITE_MATH_ONLY__)
+#error Control_ratio_memo_requires_no_fast_math_or_finite_only
+#endif
+#include <dsp_lab/runtime_exact_unary_cache.hpp>
+#endif
+
 // Optional capture-only elision of outer metadata used exclusively by R4.
 // Studio/profile0 and the R4 loop retain their established source path.
 #ifndef VOXSHIFT_RESEARCH_SKIP_NON_R4_METADATA
@@ -270,6 +287,13 @@ class RealtimeEngine {
 #else
     std::array<std::array<double,MaximumSize>,2> targetScratch_{};
 #endif
+#if VOXSHIFT_RESEARCH_COMPACT_RNE_SPLINE_FACTORS
+    // Construct RealtimeEngine outside processing. One immutable shared factor
+    // bank serves both channels/generations, never one bank per model. The caller
+    // promises native double RNE and consistent FP policy through processing.
+    // Not-ready setup safely leaves both Natural call sites on ordinary prepare.
+    NaturalSplineFactors naturalSplineFactors_{NaturalSplineFactors::RoundToNearestLifetime{}};
+#endif
     CycleTransformPolicy adaptiveTransform_;
     dsp_lab::runtime::Radix2FFT<Size,double> fft_;
     Sinc reader_;
@@ -339,6 +363,12 @@ class RealtimeEngine {
     RealtimeObservation observation_{};
     RealtimeSettings settings_{};
     double rate_=48000,hz_=220,confidence_=0,inputPhase_=0,outputPhase_=0;
+#if VOXSHIFT_RESEARCH_CONTROL_RATIO_MEMO
+    // Dedicated to the unchanged pure exp2 ratio operations below. Reset on
+    // prepare/reset/context changes; stable RNE/FP policy is an opt-in promise.
+    // Suppressed libm errno/exception/trap side effects are not reproduced.
+    dsp_lab::runtime::ExactUnaryCache<double> pitchRatioMemo_,formantRatioMemo_;
+#endif
     double pitch_=0,formant_=0,drive_=0,mix_=1,gain_=1,bypass_=0,voicedWeight_=0;
     double controlCoefficient_=0,pitchCoefficient_=0,voicingCoefficient_=0,gainCoefficient_=0,dcPole_=0;
     std::size_t historyCapacity_=0;
@@ -856,8 +886,16 @@ class RealtimeEngine {
             bool envelopeAccepted=false;
             if(settings_.envelopeProfile!=CycleEnvelopeProfile::r4SignificantLines){
                 envelopeAccepted=model.envelope.prepare(settings_.envelopeProfile)
+#if VOXSHIFT_RESEARCH_COMPACT_RNE_SPLINE_FACTORS
+                    &&(settings_.envelopeProfile==CycleEnvelopeProfile::sourceLineNaturalCubic
+                        ?model.envelope.analyseWithCompactRneFactors(naturalSplineFactors_,model.spectrum.data(),model.spectrum.size(),
+                            generation.maximumHarmonic,hz_,peak)
+                        :model.envelope.analyse(model.spectrum.data(),model.spectrum.size(),
+                            generation.maximumHarmonic,hz_,peak));
+#else
                     &&model.envelope.analyse(model.spectrum.data(),model.spectrum.size(),
                         generation.maximumHarmonic,hz_,peak);
+#endif
             }
             // Rejected analysis has no accepted peak. The original scan still
             // owns partial/NaN/invalid-input floor, C1 and metadata semantics.
@@ -895,8 +933,16 @@ class RealtimeEngine {
                 if(!envelopeAccepted){
 #else
                 if(!model.envelope.prepare(settings_.envelopeProfile)
+#if VOXSHIFT_RESEARCH_COMPACT_RNE_SPLINE_FACTORS
+                    ||!(settings_.envelopeProfile==CycleEnvelopeProfile::sourceLineNaturalCubic
+                        ?model.envelope.analyseWithCompactRneFactors(naturalSplineFactors_,model.spectrum.data(),model.spectrum.size(),
+                            generation.maximumHarmonic,hz_)
+                        :model.envelope.analyse(model.spectrum.data(),model.spectrum.size(),
+                            generation.maximumHarmonic,hz_))){
+#else
                     ||!model.envelope.analyse(model.spectrum.data(),model.spectrum.size(),
                         generation.maximumHarmonic,hz_)){
+#endif
 #endif
                     ++observation_.modelFailures;
                     if(residualPhaseEnabled())breakSourcePhaseHistory();
@@ -1122,6 +1168,9 @@ class RealtimeEngine {
         reset();
     }
     void reset(const Controls& controls=Controls{})noexcept{
+#if VOXSHIFT_RESEARCH_CONTROL_RATIO_MEMO
+        pitchRatioMemo_.reset();formantRatioMemo_.reset();
+#endif
         pitchTracker_.reset();adaptivePitchTracker_.reset();analysisReference_.reset();
         sourcePhase_.reset();sourcePhaseScaleSum_=0.;sourcePhaseScaleSamples_=0;sourcePhaseCappedInterval_=false;
         pitchHighpass_.reset();pitchLowpass_.reset();
@@ -1350,7 +1399,23 @@ class RealtimeEngine {
         bypass_=dsp_lab::runtime::smooth(bypass_,controls.bypass?1.:0.,controlCoefficient_);
         double shift=pitch_;
         if(controls.mode&&pitchVoiced_){const double note=69.+12.*std::log2(hz_/440.);shift+=(controls.mode==1?std::round(note):60.)-note;}
+#if VOXSHIFT_RESEARCH_CONTROL_RATIO_MEMO == 1
+        // Arguments retain the exact original clamping/division and are formed
+        // every sample. Changed input bits always run the original function.
+        const double P=pitchRatioMemo_.evaluate(std::clamp(shift,-36.,36.)/12.,
+            [](double argument)noexcept{return std::exp2(argument);}),
+            F=formantRatioMemo_.evaluate(std::clamp(formant_,-settings_.maximumFormantSemitones,settings_.maximumFormantSemitones)/12.,
+            [](double argument)noexcept{return std::exp2(argument);});
+#elif VOXSHIFT_RESEARCH_CONTROL_RATIO_MEMO == 2
+        // The exact clamped semitone key is formed every sample. On a miss,
+        // the pure function performs the original division and exp2 operation.
+        const double P=pitchRatioMemo_.evaluate(std::clamp(shift,-36.,36.),
+            [](double semitone)noexcept{return std::exp2(semitone/12.);}),
+            F=formantRatioMemo_.evaluate(std::clamp(formant_,-settings_.maximumFormantSemitones,settings_.maximumFormantSemitones),
+            [](double semitone)noexcept{return std::exp2(semitone/12.);});
+#else
         const double P=std::exp2(std::clamp(shift,-36.,36.)/12.),F=std::exp2(std::clamp(formant_,-settings_.maximumFormantSemitones,settings_.maximumFormantSemitones)/12.);
+#endif
         const bool identityPitch=std::abs(shift)<1.e-5,identityFormant=std::abs(formant_)<1.e-5;
         if(residualPhaseEnabled()){
             // Phases below advance BEFORE capture at clock n. An interval
