@@ -12,6 +12,10 @@ remaining quality/latency limits. It is not selected by a normal plugin build.
 The [renderer-selection API](renderers.md) selects Studio, a common rolling
 tracker or guided independent stereo without adding plugin parameters.
 
+The rolling-only [cycle-envelope helper API](cycle-envelope.md) specifies
+accepted capture peaks, exact original-magnitude reuse and the optional Natural
+roundoff approximation. These compile-time helpers do not alter Studio's API.
+
 ## Controls
 
 `vox::Controls` is a value snapshot. Give it finite values in these units:

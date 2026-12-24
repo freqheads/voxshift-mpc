@@ -16,8 +16,19 @@ blocks come from the pinned [FreqHeads DSP Lab](DSP_LAB.md) headers.
 | Optional rolling pitch analysis | `RollingYin`, `FirF64`, `biquadTransposed`, `DelayLine<double>` | Guard and rolling profiles own their analysis coefficients, cadence, trust/novelty policy and evidence clocks. |
 
 The [engine API](api/engine.md) documents controls, lifecycle and buffer rules.
-The [DSP Lab runtime reference](https://github.com/freqheads/dsp-lab/blob/a9406cb434876ba8ab3d977e418b573e49b562d4/docs/RUNTIME_DSP.md)
+The [DSP Lab runtime reference](https://github.com/freqheads/dsp-lab/blob/2eee12f04f6883c447615d6c4f16ecaf4d028ac7/docs/RUNTIME_DSP.md)
 describes each shared block's arithmetic, ownership and preconditions.
+
+Both current requirements select DSP Lab commit
+`2eee12f04f6883c447615d6c4f16ecaf4d028ac7` (`1.2.0.dev21`). Its optional
+TwoSum and SoA pitch mechanisms are shared; VoxShift's capture/target helper
+contracts and acceptance remain local. See the
+[cycle-envelope API](api/cycle-envelope.md) and
+[current backend composition](ROLLING100_PITCH_BACKENDS073.md#current-published-composition).
+Package validation reports 207 Python tests (204 passed, three expected
+external-header skips) and 47 CMake tests. That shared result does not qualify
+a complete plugin's callback or sound. Historical studies below retain their
+original pin and measurement scope.
 
 ## Build dependency
 
@@ -91,6 +102,21 @@ The envelope/carrier mapping, generation transitions and full-band unshifted
 innovation remain VoxShift policy. It does not use the shared LPC helpers added
 during the earlier source/filter study. The immutable package provides both
 those helpers and the sinc reader without requiring copied headers.
+
+The [follow-on latency study](ROLLING_LATENCY_ROUND2.md) adds an optional
+caller for `NeumaierRollingYin::applyNegativeDifferencePolicy`. Its default is
+disabled. The shared method stages literal current-window repairs for finite
+negative lag differences; VoxShift supplies fixed scratch, a per-application
+pair-work budget and the adaptive tracker eligibility guard. It retains the
+same estimate clock and does not shorten analysis history. Suspended getters
+expose detached counters without changing the native observer schema.
+
+The same pin includes `PreparedFloatDeltaSincReader`, a separate opt-in owner
+with setup-prepared float coefficient differences. Its lifetime requires
+round-to-nearest and its setup can change floating-point exception timing.
+Availability in the shared package does not qualify either API's complete
+consumer sound, response or callback cost. Ordinary rolling and Studio builds
+retain their existing selections until an explicit build policy opts in.
 
 Both selected rolling compositions physically omit output rings and report zero queued samples. This
 does not remove source/model age or prove universal sub-2 ms transformed output.

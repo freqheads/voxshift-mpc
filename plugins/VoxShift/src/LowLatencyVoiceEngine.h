@@ -22,8 +22,48 @@
 #include <cstdint>
 #include <stdexcept>
 
+// Optional capture-only elision of outer metadata used exclusively by R4.
+// Studio/profile0 and the R4 loop retain their established source path.
+#ifndef VOXSHIFT_RESEARCH_SKIP_NON_R4_METADATA
+#define VOXSHIFT_RESEARCH_SKIP_NON_R4_METADATA 0
+#endif
+#if VOXSHIFT_RESEARCH_SKIP_NON_R4_METADATA != 0 && VOXSHIFT_RESEARCH_SKIP_NON_R4_METADATA != 1
+#error VOXSHIFT_RESEARCH_SKIP_NON_R4_METADATA_requires_0_or_1
+#endif
+
+// Functional scheduling experiment: a nonzero interval already bounds model
+// age. Avoid extra early crossing captures between those interval deadlines.
+#ifndef VOXSHIFT_RESEARCH_INTERVAL_CAPTURE_ONLY
+#define VOXSHIFT_RESEARCH_INTERVAL_CAPTURE_ONLY 0
+#endif
+#if VOXSHIFT_RESEARCH_INTERVAL_CAPTURE_ONLY != 0 && VOXSHIFT_RESEARCH_INTERVAL_CAPTURE_ONLY != 1
+#error VOXSHIFT_RESEARCH_INTERVAL_CAPTURE_ONLY_requires_0_or_1
+#endif
+
 #ifndef VOXSHIFT_RESEARCH_CACHED_READ_SESSION
 #define VOXSHIFT_RESEARCH_CACHED_READ_SESSION 0
+#endif
+
+// Composition-only elision of the caller's duplicate floor/support guard.
+// Both cache hits and complete original fallback retain their own checked
+// geometry. The source histories and historyCapacity_ share one setup value.
+#ifndef VOXSHIFT_RESEARCH_CACHE_OWNS_GEOMETRY
+#define VOXSHIFT_RESEARCH_CACHE_OWNS_GEOMETRY 0
+#endif
+#if VOXSHIFT_RESEARCH_CACHE_OWNS_GEOMETRY != 0 && VOXSHIFT_RESEARCH_CACHE_OWNS_GEOMETRY != 1
+#error VOXSHIFT_RESEARCH_CACHE_OWNS_GEOMETRY_requires_0_or_1
+#endif
+#if VOXSHIFT_RESEARCH_CACHE_OWNS_GEOMETRY && (VOXSHIFT_RUNTIME_PROFILE != 3 || VOXSHIFT_RESEARCH_CACHED_READ_SESSION != 1)
+#error Cache_owned_geometry_requires_profile3_and_cached_read_session_1
+#endif
+// Worker068 qualification scope: ordinary cache0 or selected Estrin power2.
+// Both expose identical support and retain shared finite/token/frame/epoch checks.
+#if VOXSHIFT_RESEARCH_CACHE_OWNS_GEOMETRY && defined(VOXSHIFT_RESEARCH_POWER_CACHE_EVALUATION) && VOXSHIFT_RESEARCH_POWER_CACHE_EVALUATION != 0 && VOXSHIFT_RESEARCH_POWER_CACHE_EVALUATION != 2
+#error Cache_owned_geometry_power_cache_combination_requires_separate_qualification
+#endif
+
+#ifndef VOXSHIFT_RESEARCH_SETTLED_GENERATION_READS
+#define VOXSHIFT_RESEARCH_SETTLED_GENERATION_READS 0
 #endif
 
 #ifndef VOXSHIFT_RESEARCH_BINARY_SOURCE_PRODUCT
@@ -38,6 +78,12 @@
 #endif
 #if VOXSHIFT_RESEARCH_CERTIFIED_PERIODIC && VOXSHIFT_RUNTIME_PROFILE != 0
 #include <dsp_lab/runtime_certified_periodic.hpp>
+#endif
+#if VOXSHIFT_RESEARCH_SETTLED_GENERATION_READS != 0 && VOXSHIFT_RESEARCH_SETTLED_GENERATION_READS != 1
+#error VOXSHIFT_RESEARCH_SETTLED_GENERATION_READS_requires_0_or_1
+#endif
+#if VOXSHIFT_RESEARCH_SETTLED_GENERATION_READS && (VOXSHIFT_RUNTIME_PROFILE == 0 || VOXSHIFT_RESEARCH_CERTIFIED_PERIODIC)
+#error Settled_generation_reads_require_nonzero_runtime_profile_and_ordinary_periodic_tables
 #endif
 
 namespace vox {
@@ -156,6 +202,11 @@ class RealtimeEngine {
         Bins=MaximumSize/2+1,RetuneCadence=64;
     static constexpr int HistoryGuard=34;
     static constexpr double SignificantAmplitude=.001;
+#if VOXSHIFT_RESEARCH_NATURAL_SOURCE_MAGNITUDE
+    static_assert(SignificantAmplitude == ExtendedCycleEnvelopePolicy::r4FloorRatio,
+                  "Natural analysed-source gate must match original envelope significance");
+#endif
+
     using Complex=std::complex<double>;
     using Spectrum=std::array<Complex,Size>;
     using WideSpectrum=CycleTransformPolicy::MaxArray;
@@ -224,6 +275,11 @@ class RealtimeEngine {
     Sinc reader_;
 #if VOXSHIFT_RUNTIME_PROFILE >= 3
     runtime_policy::CachedSource cachedSource_;
+#if VOXSHIFT_RESEARCH_CACHE_OWNS_GEOMETRY
+    static_assert(Sinc::rightSupport==runtime_policy::CachedSource::leftSupport+1 &&
+        Sinc::leftSupport+3==runtime_policy::CachedSource::rightSupport+2,
+        "Caller and cache history support guards must be identical");
+#endif
     auto selectedReader()const noexcept{
         return reader_.withCoordinatePolicies<
             dsp_lab::runtime::SincGeometryPolicy::exactIntegerWhenAvailable,
@@ -249,6 +305,17 @@ class RealtimeEngine {
             if(!selectedReader().readHistory(histories[c]->underlying(),historyCapacity_,age,next[c]))return false;
         output=next;return true;
     }
+#if VOXSHIFT_RESEARCH_PAIRED_CACHE_EVALUATION
+    bool cachedOrOriginalSessionSource(const runtime_policy::CachedSource::PairedEvaluationView& session,double age,std::array<double,2>& output)const noexcept{
+        const auto histories=sourceHistories();
+        if(session.tryReadTentative(age,output))return true;
+        // A cache miss adds no failure; stage both complete original double-bank reads.
+        std::array<double,2> next{};
+        for(std::size_t c=0;c<2;++c)
+            if(!selectedReader().readHistory(histories[c]->underlying(),historyCapacity_,age,next[c]))return false;
+        output=next;return true;
+    }
+#endif
 #endif
 #endif
 #if VOXSHIFT_RUNTIME_PROFILE != 0
@@ -304,7 +371,11 @@ class RealtimeEngine {
         const bool transformSupported=settings_.cycleTransformMode!=CycleTransformMode::adaptiveSourceOversampled
             ||CycleTransformPolicy::chooseSize(rate_,std::clamp(hz_,65.,1000.),settings_.cycleTransformMode,selectedSize);
         const bool historySupported=clock_>std::uint64_t(std::ceil(period))+HistoryGuard+Sinc::rightSupport+2;
+#if VOXSHIFT_RESEARCH_INTERVAL_CAPTURE_ONLY && VOXSHIFT_RUNTIME_PROFILE != 0
+        if(pitchVoiced_&&(!canonicalValid_||((captureIntervalSamples_?deadline:crossing)&&replace))&&transformSupported&&historySupported){
+#else
         if(pitchVoiced_&&(!canonicalValid_||((crossing||deadline)&&replace))&&transformSupported&&historySupported){
+#endif
             result.due=true;result.serial=++canonicalSerial_;
             canonicalBlendLength_=std::max(1,std::min(32,int(std::floor(period*.25))));
             if(captureIntervalSamples_)canonicalBlendLength_=std::min(canonicalBlendLength_,int(captureIntervalSamples_));
@@ -474,7 +545,18 @@ class RealtimeEngine {
                     const double sourceEnvelope=std::max(std::exp(envelopeLog(model,h)),model.magnitudeFloor);
                     const double targetEnvelope=std::exp(envelopeLog(model,h*P/F));
                     value=(model.spectrum[std::size_t(h)]/sourceEnvelope)*targetEnvelope;
+#if VOXSHIFT_RESEARCH_NATURAL_SOURCE_MAGNITUDE
+                }else if(settings_.envelopeProfile==CycleEnvelopeProfile::sourceLineNaturalCubic){
+                    // This generation's bins are unchanged after envelope analysis.
+                    if(!model.envelope.targetCoefficientFromAnalysedSource(
+                        model.spectrum[std::size_t(h)],magnitude,h,P,F,value))return false;
+#endif
+#if VOXSHIFT_RESEARCH_TARGET_MAGNITUDE_REUSE && VOXSHIFT_RUNTIME_PROFILE != 0
+                // magnitude belongs to this unchanged original bin above.
+                }else if(!model.envelope.targetCoefficientWithOriginalMagnitude(model.spectrum[std::size_t(h)],magnitude,h,P,F,value))return false;
+#else
                 }else if(!model.envelope.targetCoefficient(model.spectrum[std::size_t(h)],h,P,F,value))return false;
+#endif
                 if(!std::isfinite(value.real())||!std::isfinite(value.imag()))return false;
                 if(h==1)nextC1.coefficient[std::size_t(channel)]=value;
                 nextC1.peakMagnitude[std::size_t(channel)]=std::max(nextC1.peakMagnitude[std::size_t(channel)],std::abs(value));
@@ -554,7 +636,18 @@ class RealtimeEngine {
                     const double sourceEnvelope=std::max(std::exp(envelopeLog(model,h)),model.magnitudeFloor);
                     const double targetEnvelope=std::exp(envelopeLog(model,h*P/F));
                     value=(model.spectrum[std::size_t(h)]/sourceEnvelope)*targetEnvelope;
+#if VOXSHIFT_RESEARCH_NATURAL_SOURCE_MAGNITUDE
+                }else if(settings_.envelopeProfile==CycleEnvelopeProfile::sourceLineNaturalCubic){
+                    // This generation's bins are unchanged after envelope analysis.
+                    if(!model.envelope.targetCoefficientFromAnalysedSource(
+                        model.spectrum[std::size_t(h)],magnitude,h,P,F,value))return false;
+#endif
+#if VOXSHIFT_RESEARCH_TARGET_MAGNITUDE_REUSE && VOXSHIFT_RUNTIME_PROFILE != 0
+                // magnitude belongs to this unchanged original bin above.
+                }else if(!model.envelope.targetCoefficientWithOriginalMagnitude(model.spectrum[std::size_t(h)],magnitude,h,P,F,value))return false;
+#else
                 }else if(!model.envelope.targetCoefficient(model.spectrum[std::size_t(h)],h,P,F,value))return false;
+#endif
                 if(!std::isfinite(value.real())||!std::isfinite(value.imag()))return false;
                 if(h==1)nextC1.coefficient[std::size_t(channel)]=value;
                 nextC1.peakMagnitude[std::size_t(channel)]=std::max(nextC1.peakMagnitude[std::size_t(channel)],std::abs(value));
@@ -644,7 +737,13 @@ class RealtimeEngine {
         const std::array<const dsp_lab::runtime::CertifiedDelayHistory<float>*,2> histories{
             &channels_[0].raw,&channels_[1].raw};
 #if VOXSHIFT_RESEARCH_CACHED_READ_SESSION && VOXSHIFT_RUNTIME_PROFILE >= 3
+#if VOXSHIFT_RESEARCH_PAIRED_CACHE_EVALUATION
+        // The view borrows this engine's cache and raw owners for this call only.
+        // Its outputs still require the final whole-prefill validate() below.
+        const auto sourceSession=cachedSource_.beginPairedEvaluationView(histories);
+#else
         const auto sourceSession=cachedSource_.beginReadSession(histories);
+#endif
         const bool sessionStarted=bool(sourceSession);
 #endif
         bool sourcesPrepared=true;
@@ -658,17 +757,24 @@ class RealtimeEngine {
 #else
             const double sourceSample=generation.start+period*i/n;
 #endif
+#if VOXSHIFT_RESEARCH_CACHE_OWNS_GEOMETRY
+            const double age=double(clock_)-sourceSample+1.;
+#else
             const double age=double(clock_)-sourceSample+1.,base=std::floor(age);
+#endif
             std::array<double,2> values{};
-            if(base<double(Sinc::rightSupport)||base>double(historyCapacity_-Sinc::leftSupport-3)
+            if(
+#if !VOXSHIFT_RESEARCH_CACHE_OWNS_GEOMETRY
+                base<double(Sinc::rightSupport)||base>double(historyCapacity_-Sinc::leftSupport-3)||
+#endif
 #if VOXSHIFT_RUNTIME_PROFILE >= 3
 #if VOXSHIFT_RESEARCH_CACHED_READ_SESSION
-                ||!(sessionStarted?cachedOrOriginalSessionSource(sourceSession,age,values):cachedOrOriginalSource(age,values))){
+                !(sessionStarted?cachedOrOriginalSessionSource(sourceSession,age,values):cachedOrOriginalSource(age,values))){
 #else
-                ||!cachedOrOriginalSource(age,values)){
+                !cachedOrOriginalSource(age,values)){
 #endif
 #else
-                ||!reader_.readCertifiedFloatHistoriesWithPolicy<dsp_lab::runtime::SincMixedPrecision::float32Fma,
+                !reader_.readCertifiedFloatHistoriesWithPolicy<dsp_lab::runtime::SincMixedPrecision::float32Fma,
                     dsp_lab::runtime::SincMixedBackend::neon4,2>(histories,age,values)){
 #endif
                 sourcesPrepared=false;break;
@@ -744,7 +850,23 @@ class RealtimeEngine {
                 return false;
             }
             double peak=0;
+#if VOXSHIFT_RESEARCH_CAPTURE_ENVELOPE_PEAK_REUSE && VOXSHIFT_RUNTIME_PROFILE != 0
+            // Only the inactive generation is touched. Stage the acceptance
+            // result but retain the original failure branch below metadata.
+            bool envelopeAccepted=false;
+            if(settings_.envelopeProfile!=CycleEnvelopeProfile::r4SignificantLines){
+                envelopeAccepted=model.envelope.prepare(settings_.envelopeProfile)
+                    &&model.envelope.analyse(model.spectrum.data(),model.spectrum.size(),
+                        generation.maximumHarmonic,hz_,peak);
+            }
+            // Rejected analysis has no accepted peak. The original scan still
+            // owns partial/NaN/invalid-input floor, C1 and metadata semantics.
+            if(!envelopeAccepted){
+#endif
             for(int h=1;h<=generation.maximumHarmonic;++h)peak=std::max(peak,std::abs(model.spectrum[std::size_t(h)]));
+#if VOXSHIFT_RESEARCH_CAPTURE_ENVELOPE_PEAK_REUSE && VOXSHIFT_RUNTIME_PROFILE != 0
+            }
+#endif
             if(residualPhaseEnabled()){
                 generation.sourceC1.coefficient[std::size_t(channel)]=model.spectrum[1];
                 generation.sourceC1.peakMagnitude[std::size_t(channel)]=peak;
@@ -754,6 +876,10 @@ class RealtimeEngine {
 #else
             model.logMagnitude.fill(0.);
 #endif
+#if VOXSHIFT_RESEARCH_SKIP_NON_R4_METADATA && VOXSHIFT_RUNTIME_PROFILE != 0
+            // Non-R4 target paths consume model.envelope's independent metadata.
+            if(settings_.envelopeProfile==CycleEnvelopeProfile::r4SignificantLines){
+#endif
             if(peak>1.e-12)for(int h=1;h<=generation.maximumHarmonic;++h){
                 const double magnitude=std::abs(model.spectrum[std::size_t(h)]);
                 if(magnitude>=model.magnitudeFloor){
@@ -761,10 +887,17 @@ class RealtimeEngine {
                     model.significant[std::size_t(model.significantCount++)]=h;
                 }
             }
+#if VOXSHIFT_RESEARCH_SKIP_NON_R4_METADATA && VOXSHIFT_RUNTIME_PROFILE != 0
+            }
+#endif
             if(settings_.envelopeProfile!=CycleEnvelopeProfile::r4SignificantLines){
+#if VOXSHIFT_RESEARCH_CAPTURE_ENVELOPE_PEAK_REUSE && VOXSHIFT_RUNTIME_PROFILE != 0
+                if(!envelopeAccepted){
+#else
                 if(!model.envelope.prepare(settings_.envelopeProfile)
                     ||!model.envelope.analyse(model.spectrum.data(),model.spectrum.size(),
                         generation.maximumHarmonic,hz_)){
+#endif
                     ++observation_.modelFailures;
                     if(residualPhaseEnabled())breakSourcePhaseHistory();
                     return false;
@@ -839,6 +972,53 @@ class RealtimeEngine {
         return {tableSample(generation,0,phase,target),tableSample(generation,1,phase,target)};
     }
 #endif
+#if VOXSHIFT_RESEARCH_SETTLED_GENERATION_READS
+    // Reuse the earlier057 composition experiment with the current public
+    // runtime. Published table storage is private and finite on acceptance.
+    // Deliberate corruption of a dormant old payload remains outside this
+    // shortcut's contract; its retained fault failures are not called passes.
+    bool canReadSettledGeneration(const Generation& current,const Generation& previous,
+                                 double weight)const noexcept{
+        const auto geometry=[&](const Generation& generation)noexcept{
+            if(!generation.valid)return true;
+            const double targetOffset=settings_.stabilizeTargetPhase?generation.targetPhaseOffset:generation.phaseOffset;
+            return generation.tableSize>0&&generation.tableSize<=MaximumSize
+                &&std::isfinite(generation.phaseOffset)&&std::isfinite(generation.targetPhaseOffset)
+                &&std::isfinite(inputPhase_+generation.phaseOffset)
+                &&std::isfinite(outputPhase_+targetOffset);
+        };
+        return blendPosition_>=blendLength_&&weight==1.&&current.valid
+            &&observation_.filterFailures==0&&std::isfinite(inputPhase_)&&std::isfinite(outputPhase_)
+            &&geometry(current)&&geometry(previous);
+    }
+    std::array<double,2> readGenerationModels(const Generation& current,const Generation& previous,
+                                            int channel,double weight)noexcept{
+        if(canReadSettledGeneration(current,previous,weight)){
+            // Endpoint cancellation/signed zero need not be bit-identical in
+            // arbitrary finite domains; qualification uses the frozen gates.
+            const auto failuresBefore=observation_.filterFailures;
+            const double newSource=tableSample(current,channel,inputPhase_,false);
+            if(observation_.filterFailures!=failuresBefore){
+                const double oldSource=tableSample(previous,channel,inputPhase_,false);
+                const double inModel=oldSource+(newSource-oldSource)*weight;
+                const double newTarget=tableSample(current,channel,outputPhase_,true),oldTarget=tableSample(previous,channel,outputPhase_,true);
+                return {inModel,oldTarget+(newTarget-oldTarget)*weight};
+            }
+            const double newTarget=tableSample(current,channel,outputPhase_,true);
+            if(observation_.filterFailures!=failuresBefore){
+                const double oldSource=tableSample(previous,channel,inputPhase_,false);
+                const double oldTarget=tableSample(previous,channel,outputPhase_,true);
+                return {oldSource+(newSource-oldSource)*weight,
+                        oldTarget+(newTarget-oldTarget)*weight};
+            }
+            return {newSource,newTarget};
+        }
+        const double newSource=tableSample(current,channel,inputPhase_,false),oldSource=tableSample(previous,channel,inputPhase_,false);
+        const double inModel=oldSource+(newSource-oldSource)*weight;
+        const double newTarget=tableSample(current,channel,outputPhase_,true),oldTarget=tableSample(previous,channel,outputPhase_,true);
+        return {inModel,oldTarget+(newTarget-oldTarget)*weight};
+    }
+#endif
     double blendWeight()const noexcept{return std::min(1.,double(blendPosition_+1)/blendLength_);}
     void retuneChangedTables(double P,double F)noexcept{
         if(!cycleValid_||clock_-lastRetune_<RetuneCadence)return;
@@ -890,7 +1070,13 @@ class RealtimeEngine {
         if(settings_.minimumPitchWindowPeriods>0.)
             pitchWindow_=std::max(pitchWindow_,int(std::ceil(rate_/65.*settings_.minimumPitchWindowPeriods/32.))*32);
         historyCapacity_=std::size_t(std::ceil(2.*rate_/65.))+2*Sinc::rightSupport+32;
+#if VOXSHIFT_RESEARCH_PREPARED_FLOAT_DELTAS
+        if(!reader_.prepare(1.,dsp_lab::runtime::SincPhaseInterpolation::linear,
+                dsp_lab::runtime::SincFloatDeltaPolicy::roundToNearestLifetime))
+            throw std::invalid_argument("Cannot prepare sinc coefficient differences");
+#else
         reader_.prepare(1.,dsp_lab::runtime::SincPhaseInterpolation::linear);
+#endif
         dsp_lab::runtime::RollingYinConfig config;
         config.sampleRate=rate_;config.minHz=65.;config.maxHz=1000.;config.windowSamples=std::size_t(pitchWindow_);
         config.threshold=.15;config.silenceRms=1.e-5;
@@ -988,6 +1174,18 @@ class RealtimeEngine {
     RealtimeSettings settings()const noexcept{return settings_;}
     RealtimePitchGuidance pitchGuidance()const noexcept{return lastGuidance_;}
     AdaptiveVoiceResult lastLocalPitchEvidence()const noexcept{return adaptivePitchTracker_.result();}
+#if VOXSHIFT_RESEARCH_NEGATIVE_DIFFERENCE_REPAIR
+    // SUSPENDED query only: serialize against prepare(), reset() and tick().
+    // Forward detached counters without callback observation/state growth.
+    dsp_lab::runtime::RollingYinNegativeDifferenceStatistics negativeDifferenceRepairStatistics()const noexcept{
+        return adaptivePitchTracker_.negativeDifferenceRepairStatistics();
+    }
+#endif
+#if VOXSHIFT_RESEARCH_PREPARED_FLOAT_DELTAS
+    // SUSPENDED query only; setup eligibility does not prove another thread's
+    // floating-point mode remains round-to-nearest throughout rendering.
+    bool preparedFloatDeltasReady()const noexcept{return reader_.preparedFloatDeltasReady();}
+#endif
     std::uint64_t guidanceAccepted()const noexcept{return guidanceAccepted_;}
     std::uint64_t guidanceRejected()const noexcept{return guidanceRejected_;}
     std::uint64_t guidanceLocalDecisions()const noexcept{return guidanceLocalDecisions_;}
@@ -1205,7 +1403,11 @@ class RealtimeEngine {
                 else if(captureCycle(P,F))++captureSchedule_.commits;
                 else ++captureSchedule_.failures;
             }
+#if VOXSHIFT_RESEARCH_INTERVAL_CAPTURE_ONLY && VOXSHIFT_RUNTIME_PROFILE != 0
+        }else if(pitchVoiced_&&(!cycleValid_||((captureIntervalSamples_?captureDeadline:crossing)&&canReplace)))captureCycle(P,F);
+#else
         }else if(pitchVoiced_&&(!cycleValid_||((crossing||captureDeadline)&&canReplace)))captureCycle(P,F);
+#endif
         if(cycleValid_&&clock_-lastCapture_>std::uint64_t(rate_*.1)){
             cycleValid_=false;if(residualPhaseEnabled())breakSourcePhaseHistory();
         }
@@ -1223,6 +1425,10 @@ class RealtimeEngine {
 #endif
         for(int channel=0;channel<2;++channel){
             auto& state=channels_[std::size_t(channel)];
+#if VOXSHIFT_RESEARCH_SETTLED_GENERATION_READS
+            const auto models=readGenerationModels(current,previous,channel,weight);
+            const double inModel=models[0],outModel=models[1];
+#else
 #if VOXSHIFT_RESEARCH_CERTIFIED_PERIODIC && VOXSHIFT_RUNTIME_PROFILE != 0
             const double newSource=newSources[std::size_t(channel)],oldSource=oldSources[std::size_t(channel)];
 #else
@@ -1235,6 +1441,7 @@ class RealtimeEngine {
             const double newTarget=tableSample(current,channel,outputPhase_,true),oldTarget=tableSample(previous,channel,outputPhase_,true);
 #endif
             const double outModel=oldTarget+(newTarget-oldTarget)*weight;
+#endif
             // Raw audio/reference, NOT whitened LPC residual. One scalar fast
             // AM estimate multiplies both coherent source and target models.
             state.correlation=dsp_lab::runtime::smooth(state.correlation,input[channel]*inModel,gainCoefficient_);

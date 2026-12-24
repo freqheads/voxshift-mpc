@@ -4,6 +4,9 @@
 #include <dsp_lab/runtime_period_hints.hpp>
 #include <dsp_lab/runtime_pitch.hpp>
 #include <algorithm>
+#if VOXSHIFT_RESEARCH_NEGATIVE_DIFFERENCE_REPAIR
+#include <array>
+#endif
 #include <cmath>
 #include <cstddef>
 #include <cstdint>
@@ -125,6 +128,11 @@ public:
         y.estimateCadence = std::size_t(std::max(1., std::round(settings.sampleRate / 1500.)));
         y.threshold = .15; y.silenceRms = 1.e-5;
         fullRange_.prepare(y);
+#if VOXSHIFT_RESEARCH_NEGATIVE_DIFFERENCE_REPAIR
+        // Caller-owned fixed scratch is prepared outside processing. The
+        // shared operation rejects unchanged when 32 records are insufficient.
+        negativeDifferenceRepairScratch_.fill({});
+#endif
         window_ = y.windowSamples;
         dsp_lab::runtime::CrossingPeriodConfig c;
         c.sampleRate = settings.sampleRate;
@@ -144,6 +152,9 @@ public:
 
     void reset() noexcept {
         crossings_.reset(); fullRange_.reset();
+#if VOXSHIFT_RESEARCH_NEGATIVE_DIFFERENCE_REPAIR
+        negativeDifferenceRepairStatistics_ = {};
+#endif
         result_ = {}; previousYinHz_ = 0.; stable_ = 0;
         crossingEvidenceSample_ = 0;
         result_.fullRangeRequiredHistorySamples = fullRange_.requiredHistorySamples();
@@ -163,6 +174,18 @@ public:
         ++result_.samplesSeen;
         result_.crossings = crossings_.push(filteredMonoAnalysis);
         result_.fullRange = fullRange_.push(filteredMonoAnalysis);
+#if VOXSHIFT_RESEARCH_NEGATIVE_DIFFERENCE_REPAIR
+        // Only the current ordinary estimate's numerical rejection is eligible.
+        // Lag zero is finite for valid unvoiced/silent curves. DSP Lab alone
+        // validates/rebuilds/commits finite-negative sums, at the SAME clock.
+        if (result_.fullRange.updated && !result_.fullRange.voiced &&
+            !std::isfinite(fullRange_.normalizedDifferenceAtLag(0))) {
+            result_.fullRange = fullRange_.applyNegativeDifferencePolicy(
+                dsp_lab::runtime::RollingYinNegativeDifferencePolicy::literalWindowRecompute,
+                negativeDifferenceRepairStatistics_, negativeDifferenceRepairScratch_.data(),
+                negativeDifferenceRepairScratch_.size(), negativeDifferenceRepairMaxPairEvaluations_);
+        }
+#endif
         if (result_.fullRange.updated) selectFullCurve();
         result_.fullRangeSelection.samplesSeen = result_.samplesSeen;
         result_.fullRangeSelection.updated = result_.fullRange.updated;
@@ -227,6 +250,13 @@ public:
     }
 
     const AdaptiveVoiceResult& result() const noexcept { return result_; }
+#if VOXSHIFT_RESEARCH_NEGATIVE_DIFFERENCE_REPAIR
+    // SUSPENDED query only: serialize against prepare(), reset() and tick().
+    // Detached counters; these are not per-callback observations or controls.
+    dsp_lab::runtime::RollingYinNegativeDifferenceStatistics negativeDifferenceRepairStatistics() const noexcept {
+        return negativeDifferenceRepairStatistics_;
+    }
+#endif
     bool prepared() const noexcept { return prepared_; }
     // Every full-curve alternative remains queryable, including rejected
     // troughs. Values belong to fullRange.estimateSample, not this tick.
@@ -309,6 +339,13 @@ private:
     runtime_policy::PitchTracker fullRange_;
 #else
     dsp_lab::runtime::RollingYin fullRange_;
+#endif
+#if VOXSHIFT_RESEARCH_NEGATIVE_DIFFERENCE_REPAIR
+    // Exclusive, nonoverlapping storage for the shared transactional operation.
+    // A pair-work bound is not a bound on complete callback execution time.
+    static constexpr std::size_t negativeDifferenceRepairMaxPairEvaluations_ = 32768;
+    std::array<dsp_lab::runtime::RollingYinLiteralLagRepair, 32> negativeDifferenceRepairScratch_{};
+    dsp_lab::runtime::RollingYinNegativeDifferenceStatistics negativeDifferenceRepairStatistics_{};
 #endif
     AdaptiveVoiceResult result_{};
     std::size_t window_ = 0, stable_ = 0;
