@@ -1,0 +1,74 @@
+{
+  "schema": "voxshift-interleave30-later-source-only-validation-v1",
+  "created_unix": 1798196765.051991,
+  "status": "source_only_no_recipe_import_input_generation_build_render_device_or_network_execution",
+  "new_python_AST_parses": 6,
+  "exact29_named_function_ASTs": {
+    "source": true,
+    "cases": true,
+    "timing_case_order": true,
+    "observe_pitch": true,
+    "pitch_check": true,
+    "describe": true
+  },
+  "entire_timing_branch_AST_exact29": true,
+  "callbacks_AST_exact29": true,
+  "quality30_reverses_only_labels_to_byte_exact29": true,
+  "named_quality_source_binding_exact_to_frozen_plan": true,
+  "original56_minimal_hashes_unchanged": true,
+  "finalized_build_JSONs_and_tool_exit_observations_checked_without_execution": true,
+  "actual_compiled_depfiles": 16,
+  "unique_actual_compiled_dependencies": 2026,
+  "source_hashes": {
+    "interleave30_policy.py": "a5c9b43ec8e5f3d9465c3bf890e41578f0f66cef8ec631be10d6b093aebde83d",
+    "run_witness30.py": "7ba7b8ae28eccdfbb173d19d64695bf216f4f9dde3380ddafd24bbe6634f2bf7",
+    "source_functional30.py": "5578aaf142daac2d6a30f36fb14b9040394fa115c181fc294b1459263358bb02",
+    "compare_interleave30.py": "c2418cf73ee24db59e0f0ad57e04fd1c7c86c6329619a286fc2bfc7886b4abca",
+    "alternative_quality30.py": "9038384bdbb4b701164253a3dd519b9df04c6074dcb09009456a6382159780b5",
+    "admit_interleave30.py": "5d324b607e3a8216240fea9c6d118b312169fad59959b8fcb8d85a5f4bb47269",
+    "EXECUTION.md": "1ca060c8139584634a723e15aeb8557014d09688282dd12089558d0acd488055"
+  },
+  "preparer_executed_qualification": false,
+  "source_revision": {
+    "name": "arm_directory_ownership01",
+    "reason": "Validate remote mktemp output before committing it to the cleanup-owned directory variable. Malformed output leaves directory=None, preventing cleanup against an unaccepted directory.",
+    "previous_execution_manifest": {
+      "path": "/private/tmp/voxshift-interleave30-qualification/history/pre-arm-b8dd/execution-manifest30.json",
+      "sha256": "b8dd888ad5c56e1abd0991825243e5be05b9af5d9221e82ad7be4bcc6f8dc55e"
+    },
+    "previous_execution_binding": {
+      "path": "/private/tmp/voxshift-interleave30-qualification/history/pre-arm-b8dd/execution-binding30.json",
+      "sha256": "bd096ae25742f328537ba30bfde20931c17d3922b2a3f951890cd5f379e6b783"
+    },
+    "old_compare_source": {
+      "path": "/private/tmp/voxshift-interleave30-qualification/history/pre-arm-b8dd/compare_interleave30.py",
+      "sha256": "9035533366525cde1a0679347d525c48101b5e6e695a633adb2aeccba63b97b1"
+    },
+    "new_compare_source": {
+      "path": "/private/tmp/voxshift-interleave30-qualification/compare_interleave30.py",
+      "sha256": "c2418cf73ee24db59e0f0ad57e04fd1c7c86c6329619a286fc2bfc7886b4abca"
+    },
+    "exact_diff": "--- b8dd/compare_interleave30.py\n+++ arm-ownership01/compare_interleave30.py\n@@ -316,8 +316,9 @@\n             for key,command in [('architecture','uname -m'),('kernel','uname -r'),('cpu','cat /proc/cpuinfo'),('load_before','cat /proc/loadavg')]:\n                 report['device'][key]=text(command)\n             if report['device']['architecture'].strip()!='aarch64':raise ValueError('Expected actual ARM64 MPC')\n-            directory=text('mktemp -d /tmp/voxshift-pitch-band.XXXXXX').strip()\n-            if not directory.startswith('/tmp/voxshift-pitch-band.') or any(c.isspace() for c in directory):raise ValueError('Bad owned directory')\n+            created=text('mktemp -d /tmp/voxshift-pitch-band.XXXXXX').strip()\n+            if not created.startswith('/tmp/voxshift-pitch-band.') or any(c.isspace() for c in created):raise ValueError('Bad owned directory')\n+            directory=created\n             # Register every exact path before upload so partial tar failures clean up.\n             owned=[directory+'/probe',*[directory+'/'+label+'.so' for label in libraries],directory+'/metadata.json']\n             payload=io.BytesIO()\n",
+    "source_only": true,
+    "native80_ARM_or_timing_observed_before_revision": false,
+    "old_passed_receipts_compatible_with_new_binding": false,
+    "root_next_step": "Independently review new freeze; regenerate readiness and run each short native witness/functional correctness stage once under the revised binding. Root executes; no SDK build rerun,80capture or performance retry."
+  },
+  "revision_AST_checks": {
+    "unchanged_named_function_ASTs": {
+      "source": true,
+      "cases": true,
+      "timing_case_order": true,
+      "observe_pitch": true,
+      "pitch_check": true,
+      "describe": true,
+      "plan": true,
+      "read_plan": true
+    },
+    "entire_timing_branch_AST_unchanged": true,
+    "only_compare_source_change_is_created_validate_assign": true,
+    "other_six_execution_source_doc_files_byte_exact": true,
+    "historical_records_copied_and_verified_before_generated_output_removal": true,
+    "original56_builds_binaries_depfiles_dependencies_and_build_tool_observations_unchanged": true
+  }
+}

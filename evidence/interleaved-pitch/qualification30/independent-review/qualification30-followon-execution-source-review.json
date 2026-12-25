@@ -1,0 +1,103 @@
+{
+  "schema": "voxshift30-independent-followon-execution-source-review-v1",
+  "execution_manifest": {
+    "path": "/private/tmp/voxshift-interleave30-qualification/execution-manifest30.json",
+    "sha256": "b8dd888ad5c56e1abd0991825243e5be05b9af5d9221e82ad7be4bcc6f8dc55e"
+  },
+  "verdict": {
+    "functional_and_documented_native80_stages": "GO_source_only_after_actual_prior_gates_and_root_quiet_window",
+    "timing_math_schedule_and_admission": "retained29_source_semantics_preserved",
+    "ARM_execution": "HOLD_device_only_exact_owned_cleanup_exception_path"
+  },
+  "native_blocking_findings": [],
+  "ARM_blocking_findings": [
+    {
+      "file": "/private/tmp/voxshift-interleave30-qualification/compare_interleave30.py",
+      "source_sha256": "9035533366525cde1a0679347d525c48101b5e6e695a633adb2aeccba63b97b1",
+      "assignment_line": 319,
+      "validation_line": 320,
+      "cleanup_line": 506,
+      "finding": "Unvalidated nonempty mktemp stdout is stored in directory before ownership-prefix/whitespace validation. On validation failure owned remains empty, but finally still reaches rmdir(directory); GNU rm -f with no operands succeeds. Quoting prevents shell injection but does not establish path ownership.",
+      "rejected_path_assignment": "directory=text('mktemp -d /tmp/voxshift-pitch-band.XXXXXX').strip()",
+      "requested_minimal_fix": "Use created local, validate it, then assign directory exactly as run_witness30 does; refresh and review affected execution source bindings before ARM.",
+      "native_scope": "Native branch leaves remote=None and skips this remote cleanup; native80 GO is independent.",
+      "independent_review": "Confirmed by execution30_ast_review using source reads only."
+    }
+  ],
+  "quality_source_checks": {
+    "adapter30_reverses_only_version_labels_to_entire_byte_exact29": true,
+    "retained_adapter29_sha256": "ea3dcba536bf11216dfd4926ffea358d76446c64040e56e62f0bf00a1b57b32e",
+    "adapter30_sha256": "9038384bdbb4b701164253a3dd519b9df04c6074dcb09009456a6382159780b5",
+    "all_named_scalar_spectral_function_hashes_and_safe_policy_match_frozen_plan": true,
+    "original_case_metadata_count": 20,
+    "independent_stereo_pitch_cases_per_primary_role": [
+      "rich-220-p-12",
+      "rich-220-p+12",
+      "rich-800-p-12",
+      "rich-800-p+12"
+    ],
+    "primary_quality_roles": 3,
+    "independent_stereo_pitch_checks": 12
+  },
+  "reviewed_quality_flow": [
+    "Plan/read_plan binds fresh original17 COMMON5 to quality-reference, frozen target-matched original17 library to pin17-reference, current14 selector4 to reference and same current14 selector5 to candidate. Current4 never supplies numerical reference masks/context.",
+    "Original20 source/case/control hashes and target-matched library/probe/build/source/parent-plan identities are enforced before execution.",
+    "Per case: COMMON5 context is frozen before frozen17 and candidate access; old17 full array+byte/control bridge and unchanged scalar/local/band/quietHF/applicable harmonic gates use original reference-only contexts.",
+    "Candidate raw bytes and full finite array remain live until the additional current4 capture. Both arrays/full bytes/controls/relevant FP metadata compare before exact-owned case workspace cleanup; no candidate rerender or digest-only substitute.",
+    "All80 preflights and exact20 additional bridge receipts,12 stereo pitch checks,4 observer calibrations and original numerical/spectral calibrations must pass before any timing branch.",
+    "Native successful transport exit evidence truthfully derives from bound render_float32 subprocess.run(check=True), which validates byte extent/finiteness; failures retain actual CalledProcessError or final nonzero outer process.",
+    "Outer process receipt finalizes actual run_case args/exit/log/artifact only after helper workspace closure; admission requires finalized zero exit and frozen raw JSON evidence set, preventing live/incomplete summaries from admission.",
+    "Admission rechecks raw child/control/FP/callback records, all role/count/pitch/quality/old17/new exact bridges and case/final cleanup, with native preflights explicitly no timing or CPU admission."
+  ],
+  "timing_source_audit": {
+    "reviewer": "execution30_ast_review",
+    "named_functions_exact29": [
+      "source",
+      "cases",
+      "timing_case_order",
+      "observe_pitch",
+      "pitch_check",
+      "describe"
+    ],
+    "admit_callbacks_AST_exact29": true,
+    "entire_timing_branch_AST_exact29": true,
+    "timing_branch_AST_sha256": "f67a232d7e96146b096665fdf13537d6302544348d5776f3493b0ab195eb4518",
+    "rows_per_run": 2290,
+    "warmup_rows": 242,
+    "measured_rows": 2048,
+    "pairs": 6,
+    "order": "AB/BA repeated3times",
+    "deadline_seconds_expression": "128/44100",
+    "admission": "Candidate zero wall misses,max<deadline,mean<=2ms,p99<=2.4ms and no worse deadline count/p99/max than current4 for all cold-inclusive/warmup/measured cohorts. Raw finite four-column rows are independently recomputed.",
+    "conditional_stop": "Finish six pairs for a case, then stop before next case on any candidate miss,p99>2.4ms or max>=deadline. Mean is admission-only. No retries or row filtering; stopped/incomplete cohorts cannot receive CPU admission."
+  },
+  "nonblocking_interface_limit": "Direct low-level compare run --target native can collect unadmitted descriptive timing if preflights-only is omitted. The approved stage wrapper always appends it and native admission rejects timing; follow documented staged commands.",
+  "reviewed_sources": {
+    "interleave30_policy.py": {
+      "path": "/private/tmp/voxshift-interleave30-qualification/interleave30_policy.py",
+      "sha256": "a5c9b43ec8e5f3d9465c3bf890e41578f0f66cef8ec631be10d6b093aebde83d"
+    },
+    "admit_interleave30.py": {
+      "path": "/private/tmp/voxshift-interleave30-qualification/admit_interleave30.py",
+      "sha256": "5d324b607e3a8216240fea9c6d118b312169fad59959b8fcb8d85a5f4bb47269"
+    },
+    "run_witness30.py": {
+      "path": "/private/tmp/voxshift-interleave30-qualification/run_witness30.py",
+      "sha256": "7ba7b8ae28eccdfbb173d19d64695bf216f4f9dde3380ddafd24bbe6634f2bf7"
+    },
+    "source_functional30.py": {
+      "path": "/private/tmp/voxshift-interleave30-qualification/source_functional30.py",
+      "sha256": "5578aaf142daac2d6a30f36fb14b9040394fa115c181fc294b1459263358bb02"
+    },
+    "compare_interleave30.py": {
+      "path": "/private/tmp/voxshift-interleave30-qualification/compare_interleave30.py",
+      "sha256": "9035533366525cde1a0679347d525c48101b5e6e695a633adb2aeccba63b97b1"
+    },
+    "alternative_quality30.py": {
+      "path": "/private/tmp/voxshift-interleave30-qualification/alternative_quality30.py",
+      "sha256": "9038384bdbb4b701164253a3dd519b9df04c6074dcb09009456a6382159780b5"
+    }
+  },
+  "performed": "Source/AST/hash/JSON operations only. No recipe imports/function execution, arrays/inputs, compilation/builds, transport/device/network/Git/pin/environment actions or source edits by reviewers.",
+  "limits": "This is execution-source readiness, not actual captures/child exits/quality/pitch/timing/cleanup or production/listening/physical-delay admission. Root owns all execution and separate ARM authorization. Previous readiness/native-witness GO remains valid at its frozen source identity."
+}

@@ -1,0 +1,277 @@
+--- completed30/common.py
++++ prospective32/common.py
+@@ -1,4 +1,4 @@
+-"""Current30 rolling study bindings; reuse existing desktop process support."""
++"""Prospective snapshot32 VST3 bindings; same runtime30 desktop mechanisms."""
+ from pathlib import Path
+ import functools,hashlib,importlib.util,json,os,shlex,shutil,sys
+ from dsp_lab.cpp import get_include,cmake_dir
+@@ -6,7 +6,7 @@
+ 
+ OUT=Path(__file__).resolve().parent
+ ROOT=Path('/Users/cnolet/Documents/ChatGPT/VoxShift Plugin')
+-QUAL=Path('/private/tmp/voxshift-interleave30-qualification')
++SDK32=Path('/private/tmp/voxshift-snapshot32-sdk-preparation')
+ ENV=Path('/private/tmp/voxshift-interleave30-published-env')
+ PRIOR=Path('/private/tmp/voxshift-vst-link-ci-audit/corrected29-guardfix01')
+ assert hashlib.sha256((PRIOR/'common.py').read_bytes()).hexdigest()=='4b31be58c002602718dc51ddd298980d7387d4f7eec6e63d0bf7edc760d56b59'
+@@ -16,33 +16,57 @@
+ support.PYTHON=ENV/'bin/python';support.NINJA=ENV/'bin/ninja'
+ PYTHON=support.PYTHON;CMAKE=support.CMAKE;CXX=support.CXX;NINJA=support.NINJA;JUCE=support.JUCE
+ BUILD=OUT/'cmake-build';BUNDLE=BUILD/'VoxShift_artefacts/Release/VST3/VoxShift.vst3'
+-NATIVE=OUT/'native-oracle/voxshift.dylib'
+-VIEW=OUT/'snapshot'
++NATIVE=OUT/'native-oracle/voxshift.dylib';VIEW=OUT/'snapshot'
+ sha=support.sha;write=support.write;run=functools.partial(support.run,cwd=OUT);environment=support.environment
+ PIN='8a2b8359943843c3a99485769f4d340724faedc1'
+ HOST_SHA='67d32de12aa3556485e24078654c7c965bfb59f2870d8fbf6e86d9cb0483344b'
+ COMMON5={'VOXSHIFT_STUDIO_RENDERER','VOXSHIFT_GUIDED_STEREO_RENDERER','VOXSHIFT_RUNTIME_PROFILE','VOXSHIFT_RESEARCH_PAIRED_REAL_FFT','VOXSHIFT_RESEARCH_CACHED_READ_SESSION'}
++# Root fills completed Native80 identities and reviews/releases this source
++# after CPU admission, then freezes this exact public-input hash. No guessed
++# qualification evidence or implicit fallback may make this preparation runnable.
++PUBLIC_BINDING_SHA=None
++
+ 
+ def identity(path):return {'path':str(Path(path).resolve()),'sha256':sha(path)}
++
++
+ def check_binding():
+-    public_path=OUT/'public-binding30.json'
+-    assert sha(public_path)=='1a3b6bb752529006bfcc1c5b0367524baac3f40ab968102485f51486d63432fd'
++    if not isinstance(PUBLIC_BINDING_SHA,str) or len(PUBLIC_BINDING_SHA)!=64:
++        raise ValueError('Snapshot32 format inputs are pending completed Native80/root review and final public hash freeze')
++    public_path=OUT/'public-binding32.json'
++    assert sha(public_path)==PUBLIC_BINDING_SHA
+     public=json.loads(public_path.read_text())
+-    assert public['root']==str(ROOT) and public['qualification_root']==str(QUAL) and public['published_environment']==str(ENV)
+-    for name,expected in public['qualification_receipts'].items():assert identity(QUAL/name)==expected,name
+-    policy=json.loads((QUAL/'source-binding30.json').read_text())
+-    selected=json.loads((QUAL/'composition30-candidate5.json').read_text())
++    assert public['status']=='bound_completed_inputs_for_root_review'
++    assert public['root']==str(ROOT) and public['sdk32_root']==str(SDK32) and public['published_environment']==str(ENV)
++    pending=public['native80_receipts']
++    assert all(isinstance(row,dict) and set(('path','sha256'))<=set(row) for row in pending.values()),'Completed new32 Native80 identities required'
++    for row in (*public['runtime_origin_receipts'].values(),*public['sdk32_receipts'].values(),*pending.values()):
++        assert identity(row['path'])==row
++    origin=public['completed30_format_method_origin']
++    for row in (origin['receipt'],origin['source_binding'],*origin['adapters'].values()):assert identity(row['path'])==row
++    # Canonical4ff is a new source identity. The old30 receipt is only an origin;
++    # its previous source14 is never substituted for the current32 source.
+     actual={p.name:sha(p) for p in (ROOT/'plugins/VoxShift/src').iterdir() if p.is_file()}
+-    assert len(actual)==14 and actual==policy['source_files']['current']==public['source14']
+-    assert toolchain()==policy['dsp_lab']==public['dsp_lab'] and toolchain()['source_commit']==PIN
++    assert len(actual)==14 and actual==public['source14']
++    assert actual['AdaptiveVoiceTracker.h']=='477d71f6583f80dc83e3689e32accc0454686e9e6d937bb30eb3030d35a8781f'
++    assert toolchain()==public['dsp_lab'] and toolchain()['source_commit']==PIN
+     assert Path(sys.prefix).resolve()==ENV.resolve()
+-    assert Path(get_include()).resolve()==Path(policy['installed_include']).resolve() and Path(get_include()).resolve().is_relative_to(ENV)
++    assert Path(get_include()).resolve()==Path(public['installed_include']).resolve() and Path(get_include()).resolve().is_relative_to(ENV)
+     assert Path(cmake_dir()).resolve().is_relative_to(ENV)
+     headers={p.name:sha(p) for p in (get_include()/'dsp_lab').glob('*.hpp')}
+-    assert len(headers)==59 and headers==policy['shared_headers']==public['shared_headers']
+-    assert len(selected)==27 and selected==policy['definitions']['candidate']==public['definitions27']
+-    assert selected['VOXSHIFT_RESEARCH_PITCH_BACKEND']==5 and selected['VOXSHIFT_RESEARCH_BATCHED_PITCH_STARTUP']==1
++    assert len(headers)==59 and headers==public['shared_headers']
++    build=json.loads((SDK32/'build32.json').read_text());candidate=build['candidate32']
++    selected=candidate['definitions']
++    assert build['schema']=='voxshift-snapshot32-sdk-build-v1' and build['status']=='built_candidate_only_no_audio_no_timing'
++    assert build['dsp_lab']==toolchain() and build['shared_headers']==headers
++    assert build['preparation32']==public['sdk32_receipts']['preparation'] and candidate['source14']==actual and candidate['returncode']==0
++    assert len(selected)==28 and selected==public['definitions28']
++    assert selected['VOXSHIFT_RESEARCH_PITCH_BACKEND']==5 and selected['VOXSHIFT_RESEARCH_BATCHED_PITCH_STARTUP']==1 and selected['VOXSHIFT_RESEARCH_CROSSING_RESULT_SNAPSHOT']==1
++    assert {p.name:sha(p) for p in (Path(candidate['path'])/'src').iterdir() if p.is_file()}==actual
++    sources={name:sha(ROOT/name) for name in public['consumer_source_files']}
++    assert sources==public['consumer_source_files']
+     assert sha(ROOT/'tests/test_vst3_host.py')==HOST_SHA
++    assert all(PIN in (ROOT/name).read_text() for name in ('requirements-dsp-lab.txt','requirements-build.txt'))
+     assert (JUCE/'.git/HEAD').read_text().strip()==public['juce_commit']=='29396c22c93392d6738e021b83196283d6e4d850'
+     assert identity(JUCE/'.git/HEAD')==public['juce_head_file'] and identity(JUCE/'LICENSE.md')==public['juce_license']
+     assert identity(PRIOR/'common.py')==public['existing_process_support']
+@@ -50,34 +74,37 @@
+         'cxx_dispatcher':Path('/usr/bin/c++'),'clang':Path('/Library/Developer/CommandLineTools/usr/bin/clang'),'xcrun':Path('/usr/bin/xcrun'),'codesign':Path('/usr/bin/codesign'),'otool':Path('/usr/bin/otool')}
+     assert {name:str(path) for name,path in launches.items()}==public['tool_launch_paths']
+     assert {name:identity(path) for name,path in launches.items()}==public['tool_files']
+-    sources={name:sha(ROOT/name) for name in public['consumer_source_files']}
+-    assert sources==public['consumer_source_files']
+-    assert all(PIN in (ROOT/name).read_text() for name in ('requirements-dsp-lab.txt','requirements-build.txt'))
+-    build=json.loads((QUAL/'build30.json').read_text());candidate=build['projects']['candidate']
+-    assert build['source_binding']==identity(QUAL/'source-binding30.json') and build['preparation_manifest']==identity(QUAL/'preparation-manifest30.json')
+-    assert build['dsp_lab']==toolchain() and build['consumer_source_anchor']==policy['consumer_source_anchor']==public['consumer_source_anchor']
+-    assert candidate['source14']==actual and candidate['definitions']==selected and candidate['returncode']==0
+     oracle=Path(candidate['path'])/'build/native/voxshift.dylib'
+     assert identity(oracle)==public['native_oracle'] and sha(oracle)==candidate['binaries']['build/native/voxshift.dylib']
+     flags=candidate['target_flags']['native'];assert flags[:2]==['-MD','-MF'] and len(flags)==3
+     assert identity(flags[2])==public['native_dependency'] and identity(candidate['build_log']['path'])==candidate['build_log']==public['native_build_log']
+-    admission=json.loads((QUAL/'native-admission30.json').read_text());native=json.loads((QUAL/'native-quality30/summary.json').read_text())
+-    process=json.loads((QUAL/'process-native-preflights30.json').read_text());plan=json.loads((QUAL/'native-plan30.json').read_text())
+-    assert admission['target']=='native' and admission['full80_quality_pitch_bridge_gate_pass'] is True
+-    assert admission['source_process']==identity(QUAL/'process-native-preflights30.json') and admission['summary']==identity(QUAL/'native-quality30/summary.json')
+-    assert admission['native_member_witness']==identity(QUAL/'native-witness30.json')
+-    assert process['returncode']==0 and process['artifact']==admission['summary'] and process['finalized_after_run_case_cleanup'] is True
+-    assert process['execution_binding']==identity(QUAL/'execution-binding30.json')
+-    assert native['plan']==identity(QUAL/'native-plan30.json') and plan['build_receipt']==identity(QUAL/'build30.json') and plan['package']==toolchain()
+-    assert plan['libraries']['candidate']==identity(oracle) and native['target']=='native' and native['preflight_counts']['total']==80
+-    assert all(native[key] is True for key in ('all_untimed_output_pitch_gates_pass','all_declared_preflights_completed','all20_current4_candidate5_full_stream_bridges_pass','all_local_audio_workspaces_removed','cleanup_passed','finalized_after_cleanup'))
+-    native80={'admission':identity(QUAL/'native-admission30.json'),'process':identity(QUAL/'process-native-preflights30.json'),'summary':identity(QUAL/'native-quality30/summary.json'),'plan':identity(QUAL/'native-plan30.json'),
+-        'captures':80,'full80_quality_pitch_bridge_gate_pass':True,'scope':'Completed native functional gate only; no ARM, timing, natural54, listening, physical-delay or production prerequisite/claim'}
+-    result={'schema':'voxshift-rolling30-format-source-binding-v1','source14':actual,'shared_headers':headers,'toolchain':toolchain(),'definitions':selected,'source_files':sources,
++    admission=json.loads(Path(pending['admission']['path']).read_text());native=json.loads(Path(pending['summary']['path']).read_text())
++    process=json.loads(Path(pending['process']['path']).read_text());plan=json.loads(Path(pending['plan']['path']).read_text())
++    execution=json.loads(Path(pending['execution_binding']['path']).read_text())
++    assert admission['schema']=='voxshift-snapshot32-admission-v1' and admission['target']=='native' and admission['compiled_runtime']==toolchain()
++    assert admission['study']==plan['study']=='current14_runtime30_backend5_snapshot0_to1_full27_to28'
++    assert admission['full80_quality_pitch_bridge_gate_pass'] is True
++    assert admission['source_process']==pending['process'] and admission['summary']==pending['summary'] and admission['native_member_witness']==pending['member_witness']
++    assert process['stage']=='native-preflights' and process['returncode']==0 and process['artifact']==pending['summary'] and process['finalized_after_run_case_cleanup'] is True
++    assert process['actual_completed_process_args']==process['argv'] and process['execution_binding']==pending['execution_binding'] and process['compiled_runtime']==toolchain()
++    assert isinstance(process['started_unix'],(int,float)) and isinstance(process['ended_unix'],(int,float)) and process['ended_unix']>=process['started_unix']
++    assert execution['execution_manifest']==pending['execution_manifest'] and execution['source_binding']==pending['source_binding'] and execution['compiled_runtime']==toolchain()
++    assert execution['sdk_build32']==public['sdk32_receipts']['build']
++    assert native['plan']==pending['plan'] and native['target']=='native' and native['preflight_counts']=={'primary_quality_roles':60,'additional_baseline30':20,'total':80,'independent_stereo_pitch_checks':12}
++    assert plan['compiled_runtime']==toolchain() and plan['build_receipt']==public['sdk32_receipts']['build']
++    assert plan['source_binding']==pending['source_binding'] and plan['execution_binding']==pending['execution_binding']
++    assert plan['libraries']['candidate']==identity(oracle) and plan['libraries']['reference']==public['baseline30_native_oracle']
++    assert plan['candidate_backend']['reference_selector']==plan['candidate_backend']['candidate_selector']==5
++    assert plan['candidate_backend']['reference_snapshot']==0 and plan['candidate_backend']['candidate_snapshot']==1
++    assert all(native[key] is True for key in ('all_untimed_output_pitch_gates_pass','all_declared_preflights_completed','all20_baseline30_candidate32_full_stream_bridges_pass','all_local_audio_workspaces_removed','cleanup_passed','finalized_after_cleanup'))
++    native80={'admission':pending['admission'],'process':pending['process'],'summary':pending['summary'],'plan':pending['plan'],
++        'captures':80,'full80_quality_pitch_bridge_gate_pass':True,'scope':'Completed new32 native functional source prerequisite only; no CPU/ARM/listening/physical/default result is claimed by format tests'}
++    result={'schema':'voxshift-snapshot32-format-source-binding-v1','source14':actual,'shared_headers':headers,'toolchain':toolchain(),'definitions':selected,'source_files':sources,
++        'canonical_anchor_supplied_by_root':public['canonical_anchor_supplied_by_root'],'canonical_changes_since_completed30':public['canonical_changes_since_completed30'],
+         'public_input_binding':identity(public_path),'adapter_sources':{name:identity(OUT/name) for name in ('common.py','build.py','run_checks.py','host_worker.py','finalize.py')},
+-        'qualification_manifest':identity(QUAL/'preparation-manifest30.json'),'qualification_build':identity(QUAL/'build30.json'),'qualification_native_admission':identity(QUAL/'native-admission30.json'),'native80_source_gate':native80,
+-        'native_oracle_origin':identity(oracle),'native_oracle_original_dependency':identity(flags[2]),'native_oracle_original_build_log':identity(candidate['build_log']['path']),
++        'qualification_manifest':public['sdk32_receipts']['preparation'],'qualification_build':public['sdk32_receipts']['build'],'qualification_native_admission':pending['admission'],'native80_source_gate':native80,
++        'completed30_method_origin':origin,'native_oracle_origin':identity(oracle),'native_oracle_original_dependency':identity(flags[2]),'native_oracle_original_build_log':identity(candidate['build_log']['path']),
+         'existing_process_support':identity(PRIOR/'common.py'),'compiler_wrapper':identity(CXX),'tool_files':public['tool_files'],'juce_commit':public['juce_commit'],'juce_head_file':identity(JUCE/'.git/HEAD')}
+     before=OUT/'records/source-binding-before.json'
+-    if before.exists():assert result==json.loads(before.read_text()),'Source/package/definitions/receipts changed during study'
++    if before.exists():assert result==json.loads(before.read_text()),'Source/package/definitions/receipts changed during this32 format study'
+     return result
+--- completed30/build.py
++++ prospective32/build.py
+@@ -1,22 +1,23 @@
+-"""Build exact full27 rolling30 VST3/AdapterTests with existing CMake/JUCE."""
++"""Build exact full28 snapshot32 VST3/AdapterTests with existing CMake/JUCE."""
+ import subprocess
+ from common import *
+ 
++binding=check_binding()
+ (OUT/'logs').mkdir(exist_ok=False);(OUT/'records').mkdir(exist_ok=False)
+-binding=check_binding();write(OUT/'records/source-binding-before.json',binding)
++write(OUT/'records/source-binding-before.json',binding)
+ NATIVE.parent.mkdir();shutil.copy2(binding['native_oracle_origin']['path'],NATIVE)
+ assert sha(NATIVE)==binding['native_oracle_origin']['sha256']
+ shutil.copy2(binding['native_oracle_original_dependency']['path'],OUT/'records/native-oracle-dependencies.d')
+ shutil.copy2(binding['native_oracle_original_build_log']['path'],OUT/'records/native-oracle-build.log')
+ remaining={key:value for key,value in binding['definitions'].items() if key not in COMMON5}
+-assert len(remaining)==22
++assert len(remaining)==23
+ extra=shlex.join(['-D'+key+'='+str(value) for key,value in remaining.items()])
+ argv=[CMAKE,'-S',ROOT/'desktop','-B',BUILD,'-G','Ninja','-DCMAKE_MAKE_PROGRAM='+str(NINJA),'-DCMAKE_BUILD_TYPE=Release','-DCMAKE_EXPORT_COMPILE_COMMANDS=ON',
+     '-DCMAKE_CXX_COMPILER='+str(CXX),'-DCMAKE_OBJCXX_COMPILER='+str(CXX),'-DCMAKE_OSX_SYSROOT='+subprocess.check_output(['xcrun','--show-sdk-path'],text=True).strip(),
+     '-DJUCE_DIR='+str(JUCE),'-DPython3_EXECUTABLE='+str(PYTHON),'-DDSPLab_DIR='+str(cmake_dir()),'-DVOXSHIFT_STUDIO_RENDERER=OFF','-DVOXSHIFT_GUIDED_STEREO_RENDERER=OFF','-DVOXSHIFT_RUNTIME_POLICY=paired-session',
+     '-DCMAKE_CXX_FLAGS='+extra,'-DCMAKE_OBJCXX_FLAGS='+extra]
+-write(OUT/'records/build-mapping.json',{'base_mapping':'Existing paired-session plus StudioOFF/GUIDEDOFF supplies COMMON5','additional22_definition_only_flags':remaining,'CXX_FLAGS':extra,'OBJCXX_FLAGS':extra,
+-    'policy':'Existing SDK O2 oracle reused; desktop target O2/JUCE effective O3 preserved, no optimization/contraction/FZ override. Requested CMake metadata is base-only; actual27 command/dependency proof retained.'})
++write(OUT/'records/build-mapping.json',{'base_mapping':'Existing paired-session plus StudioOFF/GUIDEDOFF supplies COMMON5','additional23_definition_only_flags':remaining,'CXX_FLAGS':extra,'OBJCXX_FLAGS':extra,
++    'policy':'Existing SDK O2 oracle reused; desktop target O2/JUCE effective O3 preserved, no optimization/contraction/FZ override. Requested CMake metadata is base-only; actual28 command/dependency proof retained.'})
+ rc=run('cmake-configure',argv)
+ if rc:raise SystemExit(rc)
+ rc=run('cmake-build',[CMAKE,'--build',BUILD,'--config','Release','--target','VoxShift_VST3','VoxShiftAdapterTests','--parallel','2'])
+@@ -29,9 +30,9 @@
+         observed={token[2:].split('=',1)[0]:token[2:].split('=',1)[1] if '=' in token else '1' for token in argv if token.startswith('-D')}
+         assert {key:int(observed[key]) for key in binding['definitions']}==binding['definitions']
+         assert '-fno-fast-math' in argv and not any(token in argv for token in ('-ffast-math','-Ofast','-ffp-contract=off','-ffp-contract=fast'))
+-        compiled.append({'file':row['file'],'argv':argv,'observed27':{key:int(observed[key]) for key in binding['definitions']},'ordered_optimization_flags':[t for t in argv if t.startswith('-O')],'fp_policy_flags':[t for t in argv if 'fast-math' in t or 'fp-contract' in t or 'denormal' in t]})
++        compiled.append({'file':row['file'],'argv':argv,'observed28':{key:int(observed[key]) for key in binding['definitions']},'ordered_optimization_flags':[t for t in argv if t.startswith('-O')],'fp_policy_flags':[t for t in argv if 'fast-math' in t or 'fp-contract' in t or 'denormal' in t]})
+ assert {Path(row['file']).name for row in compiled}=={'PluginProcessor.cpp','AdapterTests.cpp'}
+ write(OUT/'records/actual-compiled-composition.json',compiled)
+ assert check_binding()==binding
+ write(OUT/'records/build-binaries.json',{'native':identity(NATIVE),'vst3':identity(BUNDLE/'Contents/MacOS/VoxShift'),'bundle':bundle_hashes(BUNDLE),'adapter':identity(BUILD/'VoxShiftAdapterTests_artefacts/Release/VoxShiftAdapterTests')})
+-print('Built exact27 rolling30 VST3 and unchanged AdapterTests; execution pending',flush=True)
++print('Built exact28 snapshot32 VST3 and unchanged AdapterTests; execution pending',flush=True)
+--- completed30/host_worker.py
++++ prospective32/host_worker.py
+@@ -18,7 +18,7 @@
+ harness=importlib.util.module_from_spec(spec);spec.loader.exec_module(harness)
+ harness.PIN=PIN
+ source_paths=[name for name in binding['source_files'] if (VIEW/name).is_file()]
+-freeze={'schema':'voxshift-rolling30-owned-host-view-v1','objective':'Exact full27 selector5/startup1 rolling30 format controls/state/program/Link/mono/editor/lifecycle qualification only; no CPU/sound/default claim',
++freeze={'schema':'voxshift-snapshot32-owned-host-view-v1','objective':'Exact full28 selector5/startup1/snapshot1 snapshot32 format controls/state/program/Link/mono/editor/lifecycle qualification only; no CPU/sound/default claim',
+     'gates':{'static_rates':[44100,48000,96000],'block':128,'reported_latency_samples':0,'impulse_bypass_peak_frame':0,'comparison':'Complete unfitted little-endian float32 exact native/export output and accepted normalized controls; six unmodified current methods'},
+     'source_sha256':{name:sha(VIEW/name) for name in source_paths},'runtime_headers_sha256':harness.tree_hashes(get_include()),'source_binding':identity(OUT/'records/source-binding-before.json')}
+ write(OUT/'freeze.json',freeze)
+@@ -49,13 +49,13 @@
+     and observed==expected and len(summary['test_methods'])==6 and all(row['status']=='passed' for row in summary['test_methods'])
+     and summary['status']=='passed' and not summary['failures'] and len(static)==27 and all(row.get('exact') for row in static)
+     and historical_return is False)
+-record={'schema':'voxshift-rolling30-actual-host-six-method-result-v1','status':'passed_declared_six_method_wrapper_gate' if passed else 'failed_retained',
++record={'schema':'voxshift-snapshot32-actual-host-six-method-result-v1','status':'passed_declared_six_method_wrapper_gate' if passed else 'failed_retained',
+     'actual_unittest_success':result.wasSuccessful(),'tests_run':result.testsRun,'failures':len(result.failures),'errors':len(result.errors),'skips':result.skipped,
+     'expected_methods':sorted(expected),'observed_methods':sorted(observed),'static_cases':len(static),'historical_helper_return':historical_return,
+     'historical_helper_acceptance':False,'historical_count_incompatibility':'Unmodified rolling helper requires testsRun==5; current inherited suite has six. Its false return is retained and is not counted as a passing historical command.',
+     'six_method_wrapper_gate':passed,'summary':identity(summary_path),'native':identity(NATIVE),'bundle':bundle_hashes(BUNDLE),
+     'body_policy':'Existing rolling host/zeroqueue override bodies and current six inherited methods/assertions unmodified; only source/artifact/pin/report view bindings and result recording adapted.',
+-    'scope':'Actual local rolling30 VST3/native format controls/state/program/Link/mono/editor lifecycle; no Studio2048 oracle, CPU/device/quality/default admission'}
++    'scope':'Actual local snapshot32 VST3/native format controls/state/program/Link/mono/editor lifecycle; no Studio2048 oracle, CPU/device/quality/default admission'}
+ write(OUT/'records/actual-host-result.json',record)
+ assert check_binding()==binding
+ print(json.dumps({'status':record['status'],'tests':result.testsRun,'static_cases':len(static),'historical_helper_return':historical_return,'summary':str(summary_path)}),flush=True)
+--- completed30/finalize.py
++++ prospective32/finalize.py
+@@ -45,13 +45,13 @@
+     dependency=groups.get(object_path,set())
+     definitions={token[2:].split('=',1)[0]:token[2:].split('=',1)[1] if '=' in token else '1' for token in argv if token.startswith('-D')}
+     observed={key:int(definitions[key]) for key in binding['definitions'] if key in definitions}
+-    item={'source':row['file'],'object':object_path,'compiler':argv[0],'definitions27_exact':observed==binding['definitions'],'ordered_optimization_flags':[token for token in argv if token.startswith('-O')],
++    item={'source':row['file'],'object':object_path,'compiler':argv[0],'definitions28_exact':observed==binding['definitions'],'ordered_optimization_flags':[token for token in argv if token.startswith('-O')],
+         'fp_policy_flags':[token for token in argv if 'fast-math' in token or 'fp-contract' in token or 'denormal' in token],
+         'includes_engine':any(path.name=='LowLatencyVoiceEngine.h' for path in dependency),'dependency_count':len(dependency)}
+     if suffix=='.mm':
+-        assert argv[0]==str(CXX) and item['definitions27_exact'];objective_cpp.append(item)
++        assert argv[0]==str(CXX) and item['definitions28_exact'];objective_cpp.append(item)
+     if item['includes_engine']:
+-        assert item['definitions27_exact'] and '-fno-fast-math' in argv and item['ordered_optimization_flags'][-1]=='-O3'
++        assert item['definitions28_exact'] and '-fno-fast-math' in argv and item['ordered_optimization_flags'][-1]=='-O3'
+         assert not any('fp-contract' in token or 'denormal' in token or token in ('-ffast-math','-Ofast','-flto') for token in argv)
+         engine_units.append(item)
+ assert {Path(row['source']).name for row in engine_units}=={'PluginProcessor.cpp','AdapterTests.cpp'}
+@@ -61,10 +61,10 @@
+ native_definitions={token[2:].split('=',1)[0]:token[2:].split('=',1)[1] for token in native_argv if token.startswith('-D') and '=' in token}
+ assert {key:int(native_definitions[key]) for key in binding['definitions']}==binding['definitions']
+ assert [token for token in native_argv if token.startswith('-O')]==['-O2']
+-write(OUT/'records/dependency-closure.json',{'schema':'voxshift-rolling30-actual-dependency-closure-v1','file_count':len(closure),'files':closure,
++write(OUT/'records/dependency-closure.json',{'schema':'voxshift-snapshot32-actual-dependency-closure-v1','file_count':len(closure),'files':closure,
+     'desktop_engine_translation_units':engine_units,'objective_cpp_actual_CXX_driver_units':objective_cpp,
+     'compiler_by_suffix':{key:sorted(value) for key,value in compiler_by_suffix.items()},
+-    'OBJCXX_configure_variables_unused':'Project builds .mm through CXX; actual commands have the same wrapper and exact27 definitions. No ODR-dependent renderer/engine unit has a different composition.',
++    'OBJCXX_configure_variables_unused':'Project builds .mm through CXX; actual commands have the same wrapper and exact28 definitions. No ODR-dependent renderer/engine unit has a different composition.',
+     'native_oracle_original_argv':native_argv,'native_compiler':identity(native_argv[0]),'desktop_compiler_wrapper':identity(CXX),'underlying_Apple_compiler':identity('/usr/bin/c++'),
+     'actual_ordered_policy':'SDK native O2; engine-dependent desktop units O3,O2,-fno-fast-math,O3 with final O3. No added optimization/contraction/FZ/LTO override.',
+     'shared_dependencies_only_from_published30_environment':actual_shared,
+@@ -103,10 +103,10 @@
+ exact=[row for row in summary['checks'] if row.get('exact')]
+ complete_output=[row for row in exact if ('native_sha256' in row and 'vst3_sha256' in row) or row.get('case')=='actual-host-mono']
+ assert len(complete_output)==35
+-receipt={'schema':'voxshift-current30-full-rolling-vst3-native-format-validation-v1','status':'passed_declared_rolling30_format_adapter_and_six_actual_host_methods',
+-    'created_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'source14':binding['source14'],'toolchain':binding['toolchain'],'definitions27':binding['definitions'],'installed_header_count':len(binding['shared_headers']),
++receipt={'schema':'voxshift-snapshot32-full-rolling-vst3-native-format-validation-v1','status':'passed_declared_snapshot32_format_adapter_and_six_actual_host_methods',
++    'created_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'source14':binding['source14'],'toolchain':binding['toolchain'],'definitions28':binding['definitions'],'installed_header_count':len(binding['shared_headers']),
+     'build_mapping':identity(OUT/'records/build-mapping.json'),'source_binding_before':identity(OUT/'records/source-binding-before.json'),'source_binding_after':identity(OUT/'records/source-binding-after.json'),
+-    'native_oracle':'Exact existing qualification30 candidate SDK O2 library copied and hash-bound; no redundant SDK build',
++    'native_oracle':'Exact existing SDK32 candidate32 SDK O2 library copied and hash-bound; no redundant SDK build',
+     'native80_source_gate':binding['native80_source_gate'],
+     'desktop_optimization_policy':'Existing effective O3 after explicit O2 and -fno-fast-math; no FP/contraction/FZ/LTO override',
+     'builds':{'configure_exit':0,'vst3_and_adapter_build_exit':0,'ctest_exit':0,'ctest_tests':1},
+@@ -115,8 +115,8 @@
+         'historical_helper_stale5_return':False,'historical_helper_acceptance':False,'six_method_wrapper_gate':True,'result':identity(OUT/'records/actual-host-result.json'),'summary':identity(OUT/'host/summary.json')},
+     'artifacts':artifacts,'dependency_closure':identity(OUT/'records/dependency-closure.json'),'strict_codesign_verify_exit':0,'bundled_license_copies_exact':True,
+     'process_records':{name:identity(OUT/'records'/f'{name}.json') for name in ('cmake-configure','cmake-build','ctest','actual-host-six-method-wrapper','vst-dependency-query','vst-command-query','codesign-verify')},
+-    'cleanup':identity(OUT/'records/cleanup-results.json'),'source14_pin_environment_repo_tests_unchanged':True,
+-    'limits':'Local Apple Silicon generated-diagnostic format integration only. Separate from Studio2048 and from current30 CPU/sound/physical-response/listening/natural/ARM-device/default-promotion acceptance. No MPC, install, deployment, network or Git command.'}
++    'cleanup':identity(OUT/'records/cleanup-results.json'),'source14_runtime_environment_tests_unchanged_during_this32_study':True,'canonical_changes_since_completed30':binding['canonical_changes_since_completed30'],
++    'limits':'Local Apple Silicon generated-diagnostic format integration only. Separate from Studio2048 and from snapshot32 CPU/sound/physical-response/listening/natural/ARM-device/default-promotion acceptance. No MPC, install, deployment, network or Git command.'}
+ write(OUT/'receipt.json',receipt)
+ write(OUT/'records/log-index.json',{p.name:{'sha256':sha(p),'bytes':p.stat().st_size} for p in sorted((OUT/'logs').glob('*.log'))})
+ print(json.dumps({'status':receipt['status'],'receipt':str(OUT/'receipt.json'),'sha256':sha(OUT/'receipt.json'),'actual_host_exact_rows':len(exact),'removed_bytes':sum(row['bytes'] for row in cleanup),'bundle':str(BUNDLE)},indent=2),flush=True)

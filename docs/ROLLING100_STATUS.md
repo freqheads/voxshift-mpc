@@ -1,6 +1,19 @@
 # Rolling renderer campaign status
 
-All 100 initial worker assignments are complete. The maintained candidate uses
+## Latest follow-up
+
+The [crossing-snapshot study](CROSSING_RESULT_SNAPSHOT.md) uses published DSP Lab
+dev30 for compiled DSP and separately verified tools31 for capture. Its 80
+native and 80 MPC ARM signal captures, member witnesses and VST3 checks pass.
+CPU admission fails: two startup callbacks exceed the 2.902494 ms deadline at
+44.1 kHz/128 frames, with a 4.178827 ms maximum. The prospective stop leaves
+19 timing cases untimed. Full output preservation does not establish final
+sound, response or listening acceptance. Studio remains the default; no rolling
+installation or promotion occurred.
+
+## Original 100-worker baseline
+
+All 100 initial worker assignments are complete. That candidate uses
 DSP Lab `9f0ef1e3e25f8ff4f285fbb8b0792a1737a77644` (`1.2.0.dev14`).
 Studio remains the ordinary build and the installed MPC plugin. No rolling
 default promotion or device installation has occurred.

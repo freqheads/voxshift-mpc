@@ -25,13 +25,14 @@ are in [the build guide](../BUILD.md#experimental-rolling-builds).
 The separate experimental pitch selector
 `VOXSHIFT_RESEARCH_PITCH_BACKEND=3` is guarded to common rolling/profile 3 and
 uses the experimental API introduced in shared dev27 and retained in the
-current dev29 pin. It adds no renderer menu or
+current development pin. It adds no renderer menu or
 default choice. Neumaier batched startup 1 and legacy negative repair reject
 for this FFT tracker. See the [setup owner, diagnostics and prospective policy](../FFT_PITCH_BACKEND.md)
 before preparing a new explicitly bound trial; existing pins are not upgraded.
 
-The separate opt-in `VOXSHIFT_RESEARCH_PITCH_BACKEND=4` uses the current
-published DSP Lab `a565afbbbfeeaeebe193451c12f1a19dc6deb69a` (`1.2.0.dev29`).
+The separate opt-in `VOXSHIFT_RESEARCH_PITCH_BACKEND=4` uses the API introduced
+in published DSP Lab `a565afbbbfeeaeebe193451c12f1a19dc6deb69a` (`1.2.0.dev29`)
+and retained by the current pin.
 It requires common rolling, profile 3, paired FFT/read sessions 1 and
 `VOXSHIFT_RESEARCH_BATCHED_PITCH_STARTUP=1`; the public renderer entry rejects
 selector 4 with Studio or guided rolling before its include split. The exact
@@ -41,6 +42,13 @@ separate storage and both deferred schedules; other targets use the shared
 scalar fallback 0. This adds no renderer choice, controls/state or output queue.
 Selectors 0–3 and ordinary Studio defaults remain unchanged. See the
 [alias, complete composition guards, units and validation scope](../TWOSUM_PITCH_BACKEND.md).
+
+`VOXSHIFT_RESEARCH_PITCH_BACKEND=5` requests the optional shared four-lag
+replay backend introduced in dev30. It has the same common-rolling/profile-3,
+paired FFT/read-session and batched-startup requirements; Studio and guided
+entry points reject it. Its exact alias, routing traits and remaining
+qualification are in [four-lag pitch replay](../INTERLEAVED_PITCH_REPLAY.md).
+This selector adds no output queue or host parameter.
 
 `VOXSHIFT_PROCESSOR_SOURCE` remains a separate explicit-wrapper override for
 frozen research projects. Leaving it empty uses the canonical selected wrapper.

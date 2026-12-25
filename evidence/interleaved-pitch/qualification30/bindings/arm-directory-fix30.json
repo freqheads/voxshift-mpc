@@ -1,0 +1,69 @@
+{
+  "schema": "voxshift-interleave30-arm-directory-source-fix-v1",
+  "created_unix": 1798196765.0660028,
+  "status": "source_only_refrozen_for_independent_bounded_review",
+  "archive_root": "/private/tmp/voxshift-interleave30-qualification/history/pre-arm-b8dd",
+  "archive_index_path": "/private/tmp/voxshift-interleave30-qualification/history/pre-arm-b8dd/archive-index30.json",
+  "archived_files": 16,
+  "old_execution_manifest": {
+    "path": "/private/tmp/voxshift-interleave30-qualification/execution-manifest30.json",
+    "sha256": "b8dd888ad5c56e1abd0991825243e5be05b9af5d9221e82ad7be4bcc6f8dc55e"
+  },
+  "new_execution_manifest": {
+    "path": "/private/tmp/voxshift-interleave30-qualification/execution-manifest30.json",
+    "sha256": "03971119808dae50efb4d911c4ac9639d12fff9f4b8d9edae6ba1f8434669f6b"
+  },
+  "old_execution_binding": {
+    "path": "/private/tmp/voxshift-interleave30-qualification/execution-binding30.json",
+    "sha256": "bd096ae25742f328537ba30bfde20931c17d3922b2a3f951890cd5f379e6b783"
+  },
+  "new_execution_binding": "not created; root-owned after source review",
+  "old_source_only_validation": {
+    "path": "/private/tmp/voxshift-interleave30-qualification/history/pre-arm-b8dd/source-only-validation30.json",
+    "sha256": "2b7381d127452645de38cc920d4266ba5e4b74455153decc630eda9aa4cb6cc0"
+  },
+  "new_source_only_validation": {
+    "path": "/private/tmp/voxshift-interleave30-qualification/source-only-validation30.json",
+    "sha256": "58f4963f3ab91d7d0df8132b858c37ddbb61e1e36da7b2c5075ca9b25baa515b"
+  },
+  "old_compare_source": {
+    "path": "/private/tmp/voxshift-interleave30-qualification/history/pre-arm-b8dd/compare_interleave30.py",
+    "sha256": "9035533366525cde1a0679347d525c48101b5e6e695a633adb2aeccba63b97b1"
+  },
+  "new_compare_source": {
+    "path": "/private/tmp/voxshift-interleave30-qualification/compare_interleave30.py",
+    "sha256": "c2418cf73ee24db59e0f0ad57e04fd1c7c86c6329619a286fc2bfc7886b4abca"
+  },
+  "exact_diff": "--- b8dd/compare_interleave30.py\n+++ arm-ownership01/compare_interleave30.py\n@@ -316,8 +316,9 @@\n             for key,command in [('architecture','uname -m'),('kernel','uname -r'),('cpu','cat /proc/cpuinfo'),('load_before','cat /proc/loadavg')]:\n                 report['device'][key]=text(command)\n             if report['device']['architecture'].strip()!='aarch64':raise ValueError('Expected actual ARM64 MPC')\n-            directory=text('mktemp -d /tmp/voxshift-pitch-band.XXXXXX').strip()\n-            if not directory.startswith('/tmp/voxshift-pitch-band.') or any(c.isspace() for c in directory):raise ValueError('Bad owned directory')\n+            created=text('mktemp -d /tmp/voxshift-pitch-band.XXXXXX').strip()\n+            if not created.startswith('/tmp/voxshift-pitch-band.') or any(c.isspace() for c in created):raise ValueError('Bad owned directory')\n+            directory=created\n             # Register every exact path before upload so partial tar failures clean up.\n             owned=[directory+'/probe',*[directory+'/'+label+'.so' for label in libraries],directory+'/metadata.json']\n             payload=io.BytesIO()\n",
+  "generated_original_paths_removed": [
+    "/private/tmp/voxshift-interleave30-qualification/execution-binding30.json",
+    "/private/tmp/voxshift-interleave30-qualification/native-witness30.json",
+    "/private/tmp/voxshift-interleave30-qualification/process-native-witness30.json",
+    "/private/tmp/voxshift-interleave30-qualification/process-native-witness30.log",
+    "/private/tmp/voxshift-interleave30-qualification/source-functional30.json",
+    "/private/tmp/voxshift-interleave30-qualification/process-functional30.json",
+    "/private/tmp/voxshift-interleave30-qualification/process-functional30.log"
+  ],
+  "old_receipts_not_admitted_for_ARM_or_new_binding": true,
+  "original_minimal56_unchanged": true,
+  "build_receipts_binaries_dependency_files_and_build_tool_observations_unchanged": true,
+  "AST_checks": {
+    "unchanged_named_function_ASTs": {
+      "source": true,
+      "cases": true,
+      "timing_case_order": true,
+      "observe_pitch": true,
+      "pitch_check": true,
+      "describe": true,
+      "plan": true,
+      "read_plan": true
+    },
+    "entire_timing_branch_AST_unchanged": true,
+    "only_compare_source_change_is_created_validate_assign": true,
+    "other_six_execution_source_doc_files_byte_exact": true,
+    "historical_records_copied_and_verified_before_generated_output_removal": true,
+    "original56_builds_binaries_depfiles_dependencies_and_build_tool_observations_unchanged": true
+  },
+  "qualification_recipe_import_or_execution_by_preparer": false,
+  "reviewer": "/root/production_capture_hotpath"
+}

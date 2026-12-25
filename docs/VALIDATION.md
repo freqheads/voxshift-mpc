@@ -88,6 +88,16 @@ check on Python 3.12, other hosts, GUI touch or hardware.
 
 ## Experimental rolling builds
 
+The latest [crossing-snapshot qualification](CROSSING_RESULT_SNAPSHOT.md)
+preserves the tested baseline's complete output in 80 native and 80 MPC ARM
+synthetic captures. Its native/ARM member witnesses and VST3 compatibility
+checks pass. Its **CPU qualification fails**: the first 44.1 kHz/128-frame case
+records two startup callbacks above the 2.902494 ms deadline, with a 4.178827 ms
+maximum. The prospective stop leaves 19 timing cases untimed. Those results
+do not qualify the complete matrix, natural-vocal behavior, installed MPC
+operation or default promotion. Studio remains the default. Earlier studies
+below retain their own sources and scope.
+
 The current source adds an inclusive **110 Hz confirmed-fundamental eligibility
 gate** to explicit rolling builds. Startup, lower notes and uncertain estimates
 use full-band current-sample audio with smooth release of the previous
