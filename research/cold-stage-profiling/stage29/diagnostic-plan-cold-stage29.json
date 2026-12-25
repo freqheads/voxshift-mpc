@@ -1,0 +1,110 @@
+{
+  "schema": "voxshift-cold-stage29-prospective-source-plan-v1",
+  "status": "source-authored-no-prefix-generation-build-or-execution",
+  "shared_pin": "a565afbbbfeeaeebe193451c12f1a19dc6deb69a",
+  "composition": "current29-full27-selector4-startup1",
+  "rate": 44100,
+  "block": 128,
+  "callback_count": 128,
+  "frames": 16384,
+  "cases": [
+    {
+      "id": "rich-800-p-12",
+      "hz": 800.0,
+      "fixture": "rich",
+      "pitch": -12,
+      "formant": 12,
+      "mode": 0,
+      "drive": 0,
+      "mix": 100,
+      "bypass": 0,
+      "link": 0,
+      "output": 0,
+      "generated_synthetic_sha256": "6b40798ec387655170fd3edcefbb64449445ddb5cf6d481d391adb343897f34f"
+    },
+    {
+      "id": "rich-110.5-p+12",
+      "hz": 110.5,
+      "fixture": "rich",
+      "pitch": 12,
+      "formant": -12,
+      "mode": 0,
+      "drive": 0,
+      "mix": 100,
+      "bypass": 0,
+      "link": 0,
+      "output": 0,
+      "generated_synthetic_sha256": "fd91bd08c9a957cb74a0594004ded5ae83deb0d5b049a87a185d03a2da5ca7d8"
+    }
+  ],
+  "source_recipe": {
+    "relative_path": "source-recipe/compare_fft_pitch27.py",
+    "sha256": "480b319a3c50bcde906f2c5a565736788c8b0b61b9fa55b9036fe83d4ebd0a71",
+    "reuse": [
+      "source",
+      "cases"
+    ],
+    "rule": "Generate the complete original frozen source20 recipe for the selected case, verify its frozen full-source digest, then consume only the first16384 frames. No shortened history/window/config or new source recipe."
+  },
+  "roles": [
+    "uninstrumented",
+    "instrumented"
+  ],
+  "launch_modes": {
+    "native": "unbound",
+    "device": "taskset-c0"
+  },
+  "taskset": {
+    "path": "/usr/bin/taskset",
+    "remote_sha256": "522567c02d729578103b7c61242577ebadb58b5467915fef3e5c3a32c10b6995",
+    "argv_prefix": [
+      "/usr/bin/taskset",
+      "-c",
+      "0"
+    ],
+    "online_cpus": "0-7",
+    "inherited_allowed_cpus": "0-7",
+    "required_callback_endpoints": [
+      0,
+      0
+    ],
+    "read_only_root_evidence": {
+      "path": "/private/tmp/voxshift-cold-stage29/root-readonly-device-utilities29.json",
+      "sha256": "932e454a884ec9f980fb34522d93436d14cc56c80ac2146c3749b6490bce19e4"
+    },
+    "scope": "Both new child processes only; recheck tool hash/path and CPU0 online/inherited permission before payload/capture. No -p or external process/system setting change. No unbound device fallback.",
+    "version_receipt": {
+      "path": "/private/tmp/voxshift-cold-stage29/root-readonly-taskset-version29.json",
+      "sha256": "a13f2857e2aeee727bfe2a3920251ac28b55faaf16e52af55b3f5feec2f99708"
+    },
+    "version": {
+      "returncode": 0,
+      "stdout": "taskset from util-linux 2.39.3\n",
+      "stderr": ""
+    }
+  },
+  "remote_adapter": {
+    "path": "/private/tmp/voxshift-rolling-twosum29/comparison/rolling100_arm_functional.py",
+    "sha256": "62d5558da388f7668645a8d2bba8805e86bd42fdeb8edc36a624ec76142b7bd0"
+  },
+  "sdk_snapshot": "/private/tmp/voxshift-latency2/root/sdk-build014/freeze",
+  "remote_source": {
+    "path": "/private/tmp/voxshift-latency2/root/sdk-build014/freeze/sdk/scripts/mpc_remote.py",
+    "sha256": "4b5d18be800538e7abe1acf46e17fbb1879cf43f97e933ad23bdea606f55aa5e"
+  },
+  "device_host": "192.168.1.20",
+  "stage_overlap": {
+    "entire_tick": "Inclusive of all nested stages and their clock/enqueue overhead; excludes outer plugin/SDK work.",
+    "analysis_pitch_observation": "Inclusive from estimate declaration through local/external evidence, pitch update and render eligibility, before control smoothing.",
+    "cache_push": "Guard plus pushAfterWrite only, excludes raw history writes.",
+    "capture_cycle": "Inclusive whole function, all early returns, including prefill and tuneTarget child.",
+    "tune_target": "Whole function, includes packed delegation; may occur inside capture or retuneChangedTables.",
+    "source_prefill": "Inside capture; complete tentative shared/cache/session prefill plus session validation, before source forward FFT; fallback per-channel source reads are outside this child and remain inside capture."
+  },
+  "owner_lifecycle": "ABI2: first post-prepare valid snapshot allocates once; six audio scopes borrow; release(nullptr,0) deletes before close with ack1; subsequent POD read is terminal and cannot reallocate/dereference Session",
+  "pairing_scope": "Each of two current29 prefixes: exact own plain/instrumented output, controls, latency, FP, lifecycle/records and all child exit0 plus validator exit0 AND JSON pass. Both fresh native pairs before device plan.",
+  "production_deadline_qualification": false,
+  "root_further_execution_review_required": true,
+  "scope": "New fixed taskset-c0 diagnostic; never replace, rewrite or claim replication of original unpinned current29 failure. Prefix hashes are generated/frozen by later reviewed plan command only.",
+  "native_outer_exit_policy": "Thin fixed native runner around existing DSP Lab run_case; require actual argv/exit0 after final summary cleanup/end, all4 child exits and both validator exit0/JSON passes."
+}

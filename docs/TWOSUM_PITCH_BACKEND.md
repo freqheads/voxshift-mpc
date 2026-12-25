@@ -157,6 +157,20 @@ with headroom, untrimmed tails and misses. Average/kernel cost, zero queued
 samples, acquisition/model age and transformed response are distinct measures.
 No default, installation or reduced-delay admission follows from these checks.
 
+The later [core-0 stage diagnostic](../research/cold-stage-profiling/stage29/REPORT.md)
+uses fresh plain and instrumented builds, two fixed synthetic prefixes and
+128 callbacks per prefix. All four native and all four MPC children exit
+successfully, with exact audio equality between each plain/instrumented pair,
+complete timing records and successful cleanup. Every MPC callback starts and
+ends on core 0. The plain runs reach 4.210019 ms for the 800 Hz downshift and
+5.809849 ms for the 110.5 Hz upshift, exceeding the 2.902494 ms callback period.
+Pitch analysis is the largest measured child stage in the 800 Hz case;
+cycle reconstruction also contributes substantially in the lower-note case.
+These inclusive stages overlap and include instrumentation overhead. Core
+affinity, prefix length and cache conditions differ from the earlier unpinned
+screen, so this diagnostic locates work to investigate and does not replace
+that failed screen or establish a production speedup.
+
 ## Historical policies and method references
 
 The dev28 checked-finite FFT and per-size prepared-plan-bank APIs were removed

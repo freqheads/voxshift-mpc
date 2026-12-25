@@ -1,0 +1,43 @@
+{
+  "schema": "voxshift-cold-stage29-readonly-utilities-v1",
+  "started_unix": 1798187757.995931,
+  "scope": "Read-only utility/architecture/allowed-CPU inspection; no render, payload, affinity, priority, governor, app or service change.",
+  "adapter_sha256": "62d5558da388f7668645a8d2bba8805e86bd42fdeb8edc36a624ec76142b7bd0",
+  "commands": {
+    "taskset_path": {
+      "argv_shell": "command -v taskset",
+      "returncode": 0,
+      "stdout": "/usr/bin/taskset\n",
+      "stderr": ""
+    },
+    "architecture": {
+      "argv_shell": "uname -m",
+      "returncode": 0,
+      "stdout": "aarch64\n",
+      "stderr": ""
+    },
+    "online_cpus": {
+      "argv_shell": "cat /sys/devices/system/cpu/online",
+      "returncode": 0,
+      "stdout": "0-7\n",
+      "stderr": ""
+    },
+    "taskset_help": {
+      "argv_shell": "/usr/bin/taskset --help",
+      "returncode": 0,
+      "stdout": "Usage: taskset [options] [mask | cpu-list] [pid|cmd [args...]]\n\n\nShow or change the CPU affinity of a process.\n\nOptions:\n -a, --all-tasks         operate on all the tasks (threads) for a given pid\n -p, --pid               operate on existing given pid\n -c, --cpu-list          display and specify cpus in list format\n -h, --help              display this help\n -V, --version           display version\n\nThe default behavior is to run a new command:\n    taskset 03 sshd -b 1024\nYou can retrieve the mask of an existing task:\n    taskset -p 700\nOr set it:\n    taskset -p 03 700\nList format uses a comma-separated list instead of a mask:\n    taskset -pc 0,3,7-11 700\nRanges in list format can take a stride argument:\n    e.g. 0-31:2 is equivalent to mask 0x55555555\n\nFor more details see taskset(1).\n",
+      "stderr": ""
+    },
+    "taskset_sha256": {
+      "argv_shell": "sha256sum /usr/bin/taskset",
+      "returncode": 0,
+      "stdout": "522567c02d729578103b7c61242577ebadb58b5467915fef3e5c3a32c10b6995  /usr/bin/taskset\n",
+      "stderr": ""
+    }
+  },
+  "allowed_cpu_fields": [
+    "Cpus_allowed:\tff",
+    "Cpus_allowed_list:\t0-7"
+  ],
+  "ended_unix": 1798187758.486645
+}

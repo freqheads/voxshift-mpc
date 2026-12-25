@@ -25,3 +25,7 @@ historical provenance; completed execution receipts are separate. No raw PCM,
 library, probe binary, cache, environment, original14 copy or shared header is
 vendored. Full raw metadata stays local under exact hashes. No archive action
 builds, captures, changes a device or removes files.
+
+[Current29 stage29 core0 diagnostic](stage29/REPORT.md) retains its separate
+[recipes](stage29/README.md) and [scalar evidence](../../evidence/cold-stage-profiling/stage29/README.md),
+with original unpinned failure and no-production-admission limits unchanged.
