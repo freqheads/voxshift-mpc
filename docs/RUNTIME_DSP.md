@@ -16,18 +16,25 @@ blocks come from the pinned [FreqHeads DSP Lab](DSP_LAB.md) headers.
 | Optional rolling pitch analysis | `RollingYin`, `NeumaierRollingYin`, `FirF64`, `biquadTransposed`, `DelayLine<double>` | Guard and rolling profiles own their analysis coefficients, cadence, trust/novelty policy and evidence clocks. |
 
 The [engine API](api/engine.md) documents controls, lifecycle and buffer rules.
-The [DSP Lab runtime reference](https://github.com/freqheads/dsp-lab/blob/a565afbbbfeeaeebe193451c12f1a19dc6deb69a/docs/RUNTIME_DSP.md)
+The [DSP Lab runtime reference](https://github.com/freqheads/dsp-lab/blob/8a2b8359943843c3a99485769f4d340724faedc1/docs/RUNTIME_DSP.md)
 describes each shared block's arithmetic, ownership and preconditions.
 
 Both current requirements select DSP Lab commit
-`a565afbbbfeeaeebe193451c12f1a19dc6deb69a` (`1.2.0.dev29`). The explicit
+`8a2b8359943843c3a99485769f4d340724faedc1` (`1.2.0.dev30`). It appends the
+optional [four-lag replay backend](INTERLEAVED_PITCH_REPLAY.md), selected by
+pitch selector 5, while preserving backend values 0–4, existing three-argument
+types and ordinary defaults. Shared kernel, compatibility, package and install
+checks pass their local scope; MPC callback qualification is separate.
+
+The original dev29 integration used
+`a565afbbbfeeaeebe193451c12f1a19dc6deb69a`. Its explicit
 [pitch selector 4](TWOSUM_PITCH_BACKEND.md) composes shared separate-storage
 TwoSum with deferred8 updates and deferred8 startup. Selector 0 and ordinary
 Studio remain the defaults; selectors 0–3 retain their existing policies.
 VoxShift's capture/target helper contracts and acceptance remain local. See the
 [cycle-envelope API](api/cycle-envelope.md) and
 [current backend composition](ROLLING100_PITCH_BACKENDS073.md#current-published-composition-dev29).
-The source-bound macOS shared validation records 233 Python tests (three
+That source-bound macOS shared validation records 233 Python tests (three
 optional external-header skips), 65 CMake tests, 77 native example invocations
 and fresh wheel/sdist checks. See the [shared validation receipt](https://github.com/freqheads/dsp-lab/blob/a565afbbbfeeaeebe193451c12f1a19dc6deb69a/docs/validation/neumaier-soa-twosum29-validation.json).
 Consumer correctness and final Studio native/VST3 compatibility also passed
@@ -79,6 +86,16 @@ one cold miss after twelve timed cases; eight cases remained untimed. Numerical
 preservation and zero measured-cohort misses do not remove that cold failure.
 
 ## Build dependency
+
+The opt-in [four-lag replay integration](INTERLEAVED_PITCH_REPLAY.md) uses
+`VOXSHIFT_RESEARCH_PITCH_BACKEND=5` with common rolling/profile 3, paired real
+FFT, cached read sessions and batched startup 1. Its shared backend 5 preserves
+the existing TwoSum arithmetic and per-lag chronology, with separate storage
+and no added members or audio queue. Contiguous AArch64 spans interleave two
+independent vector chains; existing paths handle seams and frontier/tail lags.
+The current API and tests preserve selectors 0–4 and reject unsupported
+compositions. A complete callback measurement remains necessary before a CPU
+or default-promotion claim.
 
 The opt-in [deferred SoA TwoSum integration](TWOSUM_PITCH_BACKEND.md) uses
 `VOXSHIFT_RESEARCH_PITCH_BACKEND=4`, profile 3, common rolling, paired real FFT,

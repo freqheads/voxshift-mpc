@@ -26,8 +26,10 @@ Build dependencies select image support;
 development requirements add analysis and plugin hosting. The full commit,
 not only the development-version string, identifies the installed code.
 
-The current pin is `a565afbbbfeeaeebe193451c12f1a19dc6deb69a`
-(`1.2.0.dev29`). It adds an explicit deferred SoA TwoSum pitch policy; the
+The current pin is `8a2b8359943843c3a99485769f4d340724faedc1`
+(`1.2.0.dev30`). It adds the optional
+[four-lag pitch replay](INTERLEAVED_PITCH_REPLAY.md) backend while preserving
+the existing deferred SoA TwoSum policies and their type identities. The
 ordinary plugin default remains Studio. The rejected prepared FFT additions
 from dev28 are absent from this pin. Their immutable source and failed
 qualification results remain in the [research record](../evidence/render-fft-runs/REPORT.md).
@@ -79,7 +81,7 @@ python -m dsp_lab cpp --include-dir
 The resulting directory contains the FFT, smoothing, drive, filter and delay
 headers used by the engine. See [runtime integration](RUNTIME_DSP.md), the
 [engine API](api/engine.md) and the shared
-[runtime reference](https://github.com/freqheads/dsp-lab/blob/a565afbbbfeeaeebe193451c12f1a19dc6deb69a/docs/RUNTIME_DSP.md).
+[runtime reference](https://github.com/freqheads/dsp-lab/blob/8a2b8359943843c3a99485769f4d340724faedc1/docs/RUNTIME_DSP.md).
 Compiled plugins embed this code and have no Python package dependency at run time.
 
 ## Validate audio and adapters
@@ -90,8 +92,8 @@ is not a VST3 bundle, and a VST3 host does not load it as one.
 
 The [validation API guide](api/validation.md) documents native float32 rendering,
 source-preservation checks, browser checks and CPU tools. The shared
-[API reference](https://github.com/freqheads/dsp-lab/blob/a565afbbbfeeaeebe193451c12f1a19dc6deb69a/docs/API.md)
-and [usage guide](https://github.com/freqheads/dsp-lab/blob/a565afbbbfeeaeebe193451c12f1a19dc6deb69a/docs/USAGE.md)
+[API reference](https://github.com/freqheads/dsp-lab/blob/8a2b8359943843c3a99485769f4d340724faedc1/docs/API.md)
+and [usage guide](https://github.com/freqheads/dsp-lab/blob/8a2b8359943843c3a99485769f4d340724faedc1/docs/USAGE.md)
 describe generic hosting, I/O and measurement calls.
 
 Define the objective before measuring: functional behavior, exact-output
@@ -116,7 +118,7 @@ python -m dsp_lab browser-check \
 This needs Node.js 22 or later and an installed Chrome/Chromium. Choose a fresh
 output directory. A browser preview checks its own renderer and interactions;
 it does not replace actual MPC touch/display verification. See the shared
-[browser API](https://github.com/freqheads/dsp-lab/blob/a565afbbbfeeaeebe193451c12f1a19dc6deb69a/docs/api/browser.md).
+[browser API](https://github.com/freqheads/dsp-lab/blob/8a2b8359943843c3a99485769f4d340724faedc1/docs/api/browser.md).
 
 ## Keep generated audio local
 
@@ -133,7 +135,7 @@ python -m dsp_lab check-no-audio --repo .
 Historical acquisition records live in the [research archive](../research/README.md).
 They retain their original revisions and are not instructions for the current
 plugin. To improve the shared tools, follow DSP Lab's
-[contributor guide](https://github.com/freqheads/dsp-lab/blob/a565afbbbfeeaeebe193451c12f1a19dc6deb69a/docs/DEVELOPING.md),
+[contributor guide](https://github.com/freqheads/dsp-lab/blob/8a2b8359943843c3a99485769f4d340724faedc1/docs/DEVELOPING.md),
 run its affected tests and distribution build, then verify the actual consumer
 before updating the pin. Never infer real host/device success from a test double.
 

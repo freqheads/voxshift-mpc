@@ -30,6 +30,7 @@ effect for MPC standalone and VST3, with an optional MPC desktop build.
 | Inspect retained startup callback failures | [Startup batching results](../evidence/rolling-startup/REPORT.md) |
 | Review the bounded-magnitude experiment | [Magnitude results and remaining misses](../evidence/bounded-magnitude/REPORT.md) |
 | Evaluate deferred SoA TwoSum pitch analysis | [Optional pitch backend](TWOSUM_PITCH_BACKEND.md) |
+| Evaluate four-lag pitch execution order | [Interleaved replay](INTERLEAVED_PITCH_REPLAY.md) |
 | Read the sources behind interpolation and tracker experiments | [Efficiency research](THROUGHPUT100_RESEARCH.md) |
 | Investigate output buffering and transformed response | [Streaming renderer experiment](REALTIME_RENDERER.md) |
 | Change the MPC artwork and bindings | [Skin development](../mpc-skin/README.md) |

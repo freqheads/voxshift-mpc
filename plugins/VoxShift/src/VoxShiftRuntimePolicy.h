@@ -92,8 +92,8 @@
 #ifndef VOXSHIFT_RESEARCH_PITCH_BACKEND
 #define VOXSHIFT_RESEARCH_PITCH_BACKEND 0
 #endif
-#if VOXSHIFT_RESEARCH_PITCH_BACKEND != 0 && VOXSHIFT_RESEARCH_PITCH_BACKEND != 1 && VOXSHIFT_RESEARCH_PITCH_BACKEND != 2 && VOXSHIFT_RESEARCH_PITCH_BACKEND != 3 && VOXSHIFT_RESEARCH_PITCH_BACKEND != 4
-#error VOXSHIFT_RESEARCH_PITCH_BACKEND_requires_0_ordinary_1_eagerTwoSum_2_deferred8SoA_3_experimentalFFT_or_4_deferred8SoATwoSum
+#if VOXSHIFT_RESEARCH_PITCH_BACKEND != 0 && VOXSHIFT_RESEARCH_PITCH_BACKEND != 1 && VOXSHIFT_RESEARCH_PITCH_BACKEND != 2 && VOXSHIFT_RESEARCH_PITCH_BACKEND != 3 && VOXSHIFT_RESEARCH_PITCH_BACKEND != 4 && VOXSHIFT_RESEARCH_PITCH_BACKEND != 5
+#error VOXSHIFT_RESEARCH_PITCH_BACKEND_requires_0_ordinary_1_eagerTwoSum_2_deferred8SoA_3_experimentalFFT_4_deferred8SoATwoSum_or_5_interleavedSoATwoSum
 #endif
 #if VOXSHIFT_RESEARCH_PITCH_BACKEND
 #if VOXSHIFT_RUNTIME_PROFILE != 3
@@ -147,6 +147,9 @@
 #error Deferred8_SoA_TwoSum_first_trial_requires_batched_startup1
 #endif
 // TWOSUM29_END composition
+#if VOXSHIFT_RESEARCH_PITCH_BACKEND == 5 && !VOXSHIFT_RESEARCH_BATCHED_PITCH_STARTUP
+#error Interleaved_SoA_TwoSum_requires_batched_startup1
+#endif
 #if VOXSHIFT_RUNTIME_PROFILE != 0
 #if !defined(VOXSHIFT_STUDIO_RENDERER) || VOXSHIFT_STUDIO_RENDERER || !defined(VOXSHIFT_GUIDED_STEREO_RENDERER) || VOXSHIFT_GUIDED_STEREO_RENDERER
 #error Candidate_runtime_profile_requires_common_tracker_rolling_renderer
@@ -190,6 +193,14 @@ static_assert(int(dsp_lab::runtime::RollingYinBackend::neon4SoATwoSum)==4,
               "Deferred8 SoA TwoSum requires matching immutable DSP Lab29 API");
 using PitchTracker=dsp_lab::runtime::NeumaierRollingYin<dsp_lab::runtime::RollingYinBackend::neon4SoATwoSum,dsp_lab::runtime::RollingYinLagUpdate::deferred8,dsp_lab::runtime::RollingYinStartupLagUpdate::deferred8>;
 // TWOSUM29_END shared_alias
+#elif VOXSHIFT_RESEARCH_PITCH_BACKEND == 5
+// Explicit replay ordering only. The three-argument shared type preserves the
+// established lag/window/publication arithmetic; no audio history is shortened.
+static_assert(int(dsp_lab::runtime::RollingYinBackend::neon4SoATwoSumInterleaved4)==5,
+              "Interleaved SoA TwoSum requires matching immutable DSP Lab30 API");
+using PitchTracker=dsp_lab::runtime::NeumaierRollingYin<dsp_lab::runtime::RollingYinBackend::neon4SoATwoSumInterleaved4,dsp_lab::runtime::RollingYinLagUpdate::deferred8,dsp_lab::runtime::RollingYinStartupLagUpdate::deferred8>;
+static_assert(PitchTracker::requestedReplayOrder==dsp_lab::runtime::RollingYinReplayOrder::interleaved4,
+              "Interleaved tracker replay request mismatch");
 #elif VOXSHIFT_RESEARCH_PITCH_BACKEND == 3
 // Only setup/lifetime and explicit VoxShift trial policy live here. The shared
 // FFT tracker owns history, curve construction, resolution and input handling.
@@ -307,6 +318,13 @@ static_assert(PitchTracker::lagStoragePolicy==dsp_lab::runtime::RollingYinLagSto
 static_assert(PitchTracker::lagUpdatePolicy==dsp_lab::runtime::RollingYinLagUpdate::deferred8,"Deferred8 SoA TwoSum update mismatch");
 static_assert(PitchTracker::startupLagUpdatePolicy==dsp_lab::runtime::RollingYinStartupLagUpdate::deferred8,"Deferred8 SoA TwoSum startup mismatch");
 // TWOSUM29_END actual_arm_backend
+#elif VOXSHIFT_RESEARCH_PITCH_BACKEND == 5
+static_assert(PitchTracker::requestedBackend==dsp_lab::runtime::RollingYinBackend::neon4SoATwoSumInterleaved4,"Interleaved tracker request mismatch");
+static_assert(PitchTracker::compiledBackend()==dsp_lab::runtime::RollingYinBackend::neon4TwoSum,"Interleaved tracker ARM arithmetic mismatch");
+static_assert(PitchTracker::lagStoragePolicy==dsp_lab::runtime::RollingYinLagStorage::separate,"Interleaved tracker storage mismatch");
+static_assert(PitchTracker::lagUpdatePolicy==dsp_lab::runtime::RollingYinLagUpdate::deferred8,"Interleaved tracker update mismatch");
+static_assert(PitchTracker::startupLagUpdatePolicy==dsp_lab::runtime::RollingYinStartupLagUpdate::deferred8,"Interleaved tracker startup mismatch");
+static_assert(PitchTracker::compiledReplayOrder()==dsp_lab::runtime::RollingYinReplayOrder::interleaved4,"Interleaved tracker ARM replay mismatch");
 #elif VOXSHIFT_RESEARCH_PITCH_BACKEND == 3
 // The FFT owner has no Neumaier backend/storage/startup traits. Its actual
 // transform paths, fallback and error/status evidence need separate validation.

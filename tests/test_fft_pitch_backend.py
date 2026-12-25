@@ -1,7 +1,7 @@
-"""Compile-only consumer guards; backends3/4 require matching shared27/29 APIs.
+"""Compile-only consumer guards; backends3/4/5 require matching shared27/29/30 APIs.
 
-This module is prepared without building the unpublished integration. It uses
-the selected interpreter's DSP Lab headers and the caller's coherent compiler.
+Uses the selected interpreter's DSP Lab headers and the caller's coherent
+compiler. Audio, wrapper, device and callback qualification are separate.
 """
 import os
 from pathlib import Path
@@ -72,7 +72,7 @@ int main(){
     def test_fft_rejects_incompatible_compositions(self):
         self.require_fft_api()
         cases = (
-            ({'VOXSHIFT_RESEARCH_PITCH_BACKEND': 5}, 'VOXSHIFT_RESEARCH_PITCH_BACKEND_requires_'),
+            ({'VOXSHIFT_RESEARCH_PITCH_BACKEND': 6}, 'VOXSHIFT_RESEARCH_PITCH_BACKEND_requires_'),
             ({'VOXSHIFT_RUNTIME_PROFILE': 0}, 'requires runtime profile3'),
             ({'VOXSHIFT_STUDIO_RENDERER': 1}, 'requires the common rolling renderer'),
             ({'VOXSHIFT_GUIDED_STEREO_RENDERER': 1}, 'requires the common rolling renderer'),
@@ -142,6 +142,59 @@ int main(){return 0;}
         for override, expected in cases:
             with self.subTest(override=override):
                 result = self.compile(dict(definitions, **override), source)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn(expected, result.stdout + result.stderr)
+
+    def test_interleaved_twosum_uses_actual_engine_member(self):
+        source = '''#include "VoxShiftRenderer.h"
+#include <type_traits>
+#include <utility>
+namespace vox {
+struct RealtimeEngineTestAccess {
+  using ActualPitchTracker=decltype(std::declval<RealtimeEngine&>().pitchTracker_);
+};
+}
+using Tracker=vox::runtime_policy::PitchTracker;
+using Expected=dsp_lab::runtime::NeumaierRollingYin<
+    dsp_lab::runtime::RollingYinBackend::neon4SoATwoSumInterleaved4,
+    dsp_lab::runtime::RollingYinLagUpdate::deferred8,
+    dsp_lab::runtime::RollingYinStartupLagUpdate::deferred8>;
+static_assert(std::is_same<Tracker,Expected>::value,"selector5 exact shared type");
+static_assert(std::is_same<vox::RealtimeEngineTestAccess::ActualPitchTracker,Expected>::value,"actual engine member uses selector5");
+static_assert(int(Tracker::requestedBackend)==5,"requested backend5");
+static_assert(Tracker::requestedReplayOrder==dsp_lab::runtime::RollingYinReplayOrder::interleaved4,"four-lag replay requested");
+static_assert(Tracker::lagStoragePolicy==dsp_lab::runtime::RollingYinLagStorage::separate,"separate storage");
+static_assert(Tracker::maximumPendingSamples==7,"pending bound unchanged");
+#if defined(__aarch64__)
+static_assert(int(Tracker::compiledBackend())==2,"physical TwoSum SIMD");
+static_assert(Tracker::compiledReplayOrder()==dsp_lab::runtime::RollingYinReplayOrder::interleaved4,"ARM four-lag replay");
+#else
+static_assert(Tracker::compiledBackend()==dsp_lab::runtime::RollingYinBackend::scalar,"scalar fallback");
+static_assert(Tracker::compiledReplayOrder()==dsp_lab::runtime::RollingYinReplayOrder::serialPairs,"portable serial fallback");
+#endif
+int main(){return 0;}
+'''
+        definitions = dict(BASE, VOXSHIFT_RESEARCH_PITCH_BACKEND=5,
+                           VOXSHIFT_RESEARCH_BATCHED_PITCH_STARTUP=1,
+                           VOXSHIFT_REALTIME_TEST_ACCESS=1)
+        result = self.compile(definitions, source)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def test_interleaved_twosum_rejects_unsupported_compositions(self):
+        definitions = dict(BASE, VOXSHIFT_RESEARCH_PITCH_BACKEND=5,
+                           VOXSHIFT_RESEARCH_BATCHED_PITCH_STARTUP=1)
+        cases = (
+            ({'VOXSHIFT_STUDIO_RENDERER': 1}, 'Candidate_runtime_profile_requires_common_tracker_rolling_renderer'),
+            ({'VOXSHIFT_GUIDED_STEREO_RENDERER': 1}, 'Candidate_runtime_profile_requires_common_tracker_rolling_renderer'),
+            *[({'VOXSHIFT_RUNTIME_PROFILE': profile}, 'Research_pitch_backend_requires_profile3_doubleFma')
+              for profile in (0, 1, 2, 4)],
+            ({'VOXSHIFT_RESEARCH_BATCHED_PITCH_STARTUP': 0}, 'Interleaved_SoA_TwoSum_requires_batched_startup1'),
+            ({'VOXSHIFT_RESEARCH_PAIRED_REAL_FFT': 0}, 'Research_pitch_backend_requires_paired_real_FFT_1_and_cached_read_session_1'),
+            ({'VOXSHIFT_RESEARCH_CACHED_READ_SESSION': 0}, 'Research_pitch_backend_requires_paired_real_FFT_1_and_cached_read_session_1'),
+        )
+        for override, expected in cases:
+            with self.subTest(override=override):
+                result = self.compile(dict(definitions, **override), '#include "VoxShiftRenderer.h"\n')
                 self.assertNotEqual(result.returncode, 0)
                 self.assertIn(expected, result.stdout + result.stderr)
 
