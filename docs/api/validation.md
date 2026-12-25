@@ -165,13 +165,24 @@ directions, both full-range endpoints, non-grid normalized Floats and independen
 editing after unlinking. Link keeps Pitch unchanged when enabled and sets
 Formant to Pitch.
 
-The uneven-rate interaction case sends many Pitch gestures interspersed with
-slower Formant gestures, without waiting for intermediate controller feedback.
-Each real callback's component state must contain the exact latest accepted
-value in both coordinates. Immediate controller caches are recorded separately;
-only the final controller feedback is allowed to settle. Compiled editor checks
-additionally verify that both local sliders update within the same gesture,
-before the next timer refresh.
+The main-thread interaction case sends 90 Pitch and six slower Formant gestures,
+with one primary setter before each 128-frame callback and no counterpart setter
+or intermediate feedback wait. Every callback is followed by an explicit
+main-thread provider dispatcher flush and public state replay into the second
+real instance; both replayed coordinates must equal the exact latest requested
+Float. The complete chronological fixture and tail are retained. Immediate live
+host caches are recorded separately and are not accepted-state evidence.
+Compiled editor checks also require both local sliders to update within the same
+gesture, before a timer refresh.
+
+Two fresh actual-host instances separately check visible controller publication,
+with one changed primary gesture in each direction on the real native editor
+loop. Exact factory feedback establishes readiness within the existing separate
+ten-second cold-start budget. One actual fixture callback drains the resulting
+stable feedback input before the sole changed gesture. That gesture retains the
+one-second exact-feedback budget; the entire two-instance editor case retains a
+twenty-second watchdog. It uses public `show_editor(close_event)` only, with no
+custom event pump, worker state operations or claim of GUI-touch automation.
 
 VST3/native output equality is complete float32 byte equality, with no fitted
 gain, delay or polarity. The VST3 parameter bridge retains normalized Float
@@ -183,43 +194,67 @@ setup on a fresh instance unlinks first, sets both visible Pitch/Formant
 coordinates, then applies the requested Link state last. Linked requests are
 recorded separately from their accepted snapshot, where Formant equals Pitch.
 The native comparison uses that same accepted state. During processing,
-the interactive test delivers Link OFF through a real processing callback and
-feedback barrier, delivers independent coordinates while OFF, then delivers
-Link ON through a separate barrier. Same-callback OFF/ON values can coalesce;
+the main-thread test delivers Link OFF through a real processing callback and
+explicit `raw_state` dispatcher flush, delivers independent coordinates while OFF
+through another such boundary, then delivers Link ON separately. Same-callback
+OFF/ON values can coalesce;
 use guarded state/program recall rather than assuming an ordered bulk setter
 transaction. Interactive moves set only the primary control and observe its
 coupled counterpart; they do not write that counterpart to manufacture a pass. The stable
 plugin IDs remain those in the [parameter contract](parameters.md).
 
-The edited-state scenario models an active session: it delivers the selected
-factory program through an actual `reset=False` fixture callback and waits for
-exact factory controller feedback before editing. A separate instance restores
-the factory component state to verify those values independently. It then
-delivers all edited controls through another callback before saving, including
-an override from Quantize back to Transpose. Controller display alone is not
-proof that a pending audio-parameter queue has reached the component. Both
-saved-state replay renders use the same public `reset=True` initialization and
-must match across the complete returned float32 arrays, with unchanged controls
-and saved bytes before/after. This is a same-host saved-state replay check,
-separate from the native/export `reset=False` preservation cohort; no gain,
-delay or polarity fitting is applied to either objective.
+The edited-state scenario first delivers fresh bulk-setup input through a complete
+`reset=False` callback before selecting another factory program. Program,
+control, capture and restore calls then stay on the main thread, with actual
+callbacks and explicit provider dispatcher flushes between transactions.
+A second real instance replays each complete saved state and checks exact
+normalized values before further edits. The first instance also publicly restores
+its accepted factory state before edited setters, and its accepted unlinked
+state before the independent unequal-pair setup. These declared setup restores
+synchronize its controller/cache and request a DSP-history reset on the next
+callback. A state read alone only flushes pending controller delivery; it does
+not refresh stale cache values. The retained first correction exposed this:
+Mode 0 still matched the stale cache after a factory change to Mode .5 and was
+not delivered as intended. No same-instance state restore or reset is performed
+within the 96-gesture burst; its state probes restore only the second instance. Edited controls include Quantize back
+to Transpose and non-display-grid Floats. Both saved-state audio renders use the
+same public `reset=True` initialization and require complete float32 byte
+equality, unchanged controls and saved bytes. This remains a same-host state
+replay check, separate from native/export `reset=False` preservation.
 
-Every run uses a new ignored `measurements/vst3-host/` report directory with
-source/bundle/native hashes, delivered normalized values and complete output
-hashes. Successful transient audio is removed through DSP Lab's workspace;
-failed output and postcondition diagnostics remain local. One bounded test
-combines edited-state and Link exercises, and opens and automatically closes
-the real editor through Pedalboard's public
-`show_editor(close_event)` lifecycle, with one serialized external writer while
-the main thread services GUI/controller feedback. This qualifies that host
-interaction, not arbitrary concurrent writers or an automatically serviced
-headless controller. A functioning GUI session is required for that case.
-The first exact factory-feedback gate allows up to ten seconds for cold native
-editor startup and records initial/final values and elapsed time. Subsequent
-interactive Link feedback retains a one-second budget. The complete editor
-case has a twenty-second watchdog; any deadline failure remains a failed check.
-Neither the test
-nor the host compensates latency, normalizes source audio or transfers inputs
+Pedalboard 0.9.26 exposes a live readable host cache and a separately deferred
+controller-update channel for worker setters. A cache can already match a request
+while an older controller copy remains pending; a processing callback alone does
+not drain that copy. Reading `raw_state` explicitly flushes that dispatcher and
+must happen on the host main/message thread. It is a delivery action, not a
+passive snapshot. Plugin feedback via `performEdit` can also populate the next
+input queue, which is why the visible case drains stable factory feedback before
+its fresh gesture. Production Link cannot distinguish a stale numeric input
+from a new legitimate gesture to the same value; its semantics are unchanged.
+
+Public complete-state replay is labelled as such. Pedalboard's outer state wraps
+encoded IComponent/IEditController streams, and full restore can apply those
+streams sequentially. Restored controller readbacks are not a direct component
+state decoder. The exact saved-state audio comparison independently checks the
+replayed renderer. Failure JSON retains the small wrapped state bytes in hex,
+along with before/after-flush caches and replayed values; it does not scan the
+outer byte stream for an unencoded component XML root.
+
+A controlled actual-host comparison at consumer `db261ca` reproduced the retained
+CI failure: delayed controller delivery yielded `.875/.875/Link1`; flushing the
+independent edit on main before relinking yielded `.75/.75/Link1`. The original
+CI record and failed run remain evidence of the provider ordering limitation.
+The local reproduction used Python 3.13.5 and Pedalboard 0.9.26; failed CI used
+Python 3.12.10. That local result does not qualify the revised test on Python 3.12.
+
+Every run uses a fresh ignored `measurements/vst3-host/` directory containing
+source/bundle/native hashes, separate cache/state-replay observations and complete
+output hashes. DSP Lab workspaces remove successful transient audio; failed
+output and postcondition diagnostics remain local. Main-thread control/state
+checks and bounded editor-loop publication are distinct evidence. A functioning
+GUI session is required for the latter. No arbitrary concurrent-writer or
+automatically serviced headless-controller guarantee is inferred.
+Neither the test nor the host compensates latency, normalizes source audio or transfers inputs
 to a device. A missing artifact/dependency produces an explicit skip, not a
 successful host qualification. Passing this host does not establish arbitrary
 DAW, GUI-touch, operating-system or hardware behavior.

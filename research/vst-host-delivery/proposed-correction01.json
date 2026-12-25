@@ -1,0 +1,62 @@
+{
+  "schema": "voxshift-vst3-host-delivery-source-proposal-v1",
+  "status": "staged-source-only-awaiting-root-review",
+  "tests_or_builds_executed_by_preparer": false,
+  "maintained_files_modified": false,
+  "production_adapter_or_DSP_changes": false,
+  "source_base": "db261ca10d7c7db6efe448fb203400171a056f49",
+  "files": {
+    "tests/test_vst3_host.py": {
+      "base_sha256": "e1f14038efa7c7a3caeb38a39d089450fc6a54e7eaf2ac53b843c239aeeb7722",
+      "staged_sha256": "27606fe0abd6745e9a74d5db3a6fd1f077de8bd7f06ecf48f023dc5c0293becf"
+    },
+    "docs/api/validation.md": {
+      "base_sha256": "5e9247cb0d085aa8c2d25d06c15aa43372a0f21a680ccc0704f0554195715b95",
+      "staged_sha256": "de13f28b9cb82199f414803196b69913708ef207ea775faeb68e4817805ec145"
+    },
+    "docs/api/parameters.md": {
+      "base_sha256": "71f24966f708d892950949ead9bedc3982271c214090a5a433c293e2eef5abee",
+      "staged_sha256": "c238de238b1cce09cf890ff5949aa1776423be9360f3efea4dba0357c5e8c811"
+    },
+    "docs/VALIDATION.md": {
+      "base_sha256": "000b2a86e3d94f116f82ae2d244fbec5b5adfdbf7b94033ce932ec995e3b4c06",
+      "staged_sha256": "4cdd35d5fd66dd7ba83f4aa53b0ef7b666ff2b1c9f142a5ff14ccca5264f8da8"
+    }
+  },
+  "patch_sha256": "0c9a0a000b3e9eef27ce0bb7cae2760968446079fffe3cf73d572e6f838258f4",
+  "source_only_checks": {
+    "Python_AST_parses": true,
+    "unchanged_AST": {
+      "fixture": true,
+      "normalized_controls": true,
+      "linked_snapshot": true,
+      "native_controls": true,
+      "load": true,
+      "host_audio": true,
+      "compare_case": true,
+      "test_01_static_actual_exported_vst3_matches_native": true,
+      "test_02_actual_host_reports_and_preserves_latency": true,
+      "test_04_actual_host_link_snap_static_states_and_zero_pitch": true,
+      "test_06_actual_host_mono_negotiation_matches_duplicated_native_left": true
+    },
+    "96_gesture_schedule_and_primary_setter_unchanged": true,
+    "all_original_Link_expected_update_calls_unchanged": true
+  },
+  "limits": {
+    "main_burst_oracle": "Exact public state replay per callback; live controller caches recorded diagnostically.",
+    "visible_feedback": "Separate two fresh single-primary editor instances with factory feedback input drained before gesture.",
+    "feedback_seconds": 1.0,
+    "cold_readiness_seconds": 10.0,
+    "total_editor_watchdog_seconds": 20.0,
+    "state_scope": "Host complete-state replay, not direct component decoding.",
+    "local_reproduction_python": "3.13.5",
+    "failed_CI_python": "3.12.10",
+    "final_head_execution_required": true
+  },
+  "retained_inputs": {
+    "/private/tmp/voxshift-vst-link-ci-audit/failed-ci-summary.json": "468095889c5e37ed0d784ebab8905b9181a9f7a88bb83dbb9a54a6c2547e6ea5",
+    "/private/tmp/voxshift-vst-link-ci-audit/failed-ci-state-inspection.json": "e206e84bdfc53c95f06d9313d324c1a66af1742fa4fc038e788af409f2ea7920",
+    "/private/tmp/voxshift-vst-link-ci-audit/repro-delayed-control01/report.json": "7a75813d110229b39d91a6a744b0c12f13618228dc3d294f41784139390a2602",
+    "/private/tmp/voxshift-vst-link-ci-audit/repro-command01.json": "e4440c0937d608c48bfca3bb6365c9f15bb77c4628623a539f5c9e2e32c824a4"
+  }
+}

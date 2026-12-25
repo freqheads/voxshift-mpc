@@ -1,0 +1,528 @@
+{
+  "schema": "voxshift-vst3-link-dual-queue-audit-v1",
+  "status": "reproduced-in-state-replay",
+  "script_sha256": "06f7a21d2db892ab5cb7d6f3284b0f66f93fac28a9e5b9d6d07cdbedb06aed4f",
+  "python": "3.13.5 (main, Jun 11 2025, 15:36:57) [Clang 17.0.0 (clang-1700.0.13.3)]",
+  "platform": "macOS-26.7.3-arm64-arm-64bit-Mach-O",
+  "dsp_lab": {
+    "package": "freqheads-dsp-lab",
+    "version": "1.2.0.dev27",
+    "source_commit": "000e7576c145216fbe9337f85f4b565112726754"
+  },
+  "pedalboard": "0.9.26",
+  "consumer_head": "db261ca10d7c7db6efe448fb203400171a056f49",
+  "source_sha256": {
+    "desktop/PluginProcessor.cpp": "7de637dff450db5df326dc4ab710031c732f5d471be3a5d4eec45bf392ec8687",
+    "desktop/CMakeLists.txt": "42690a593e3d5b45709080f881d8987faf43b61042a65c9794fc5d5c10eabf12",
+    "plugins/VoxShift/src/VoiceEngine.h": "fb7d542cfa2fe3ea9c6cf437b2a0a2a2c02079d84c32db24006c5d0aa6c1b788",
+    "plugins/VoxShift/src/VoxShift.cpp": "fb6bcaa1684e6c576197c3e26675cc5869de1b5a501b2052f36e094cdee31dc9",
+    "framework/mpc_plugin.h": "5d23a58bcb2b3b0641747835a7081c7891f8d159b07e78cd6db259fc074933fe",
+    "requirements-dsp-lab.txt": "87cf96f74ea84aa0ad94620a2ae196376b80f00c2a031c8a9c80f2121424f9d7",
+    "tests/test_vst3_host.py": "e1f14038efa7c7a3caeb38a39d089450fc6a54e7eaf2ac53b843c239aeeb7722"
+  },
+  "failed_ci_reference": "/private/tmp/voxshift-vst-link-ci-audit/failed-ci-summary.json",
+  "failed_ci_reference_sha256": "468095889c5e37ed0d784ebab8905b9181a9f7a88bb83dbb9a54a6c2547e6ea5",
+  "bundle": "/private/tmp/voxshift-vst-link-ci-audit/build-studio-coherent/VoxShift_artefacts/Release/VST3/VoxShift.vst3",
+  "bundle_sha256": {
+    "Contents/Info.plist": "405cb8b89686569c1a6f5fb24e48429f9d90427b75fe17e1b234a5757e6ad2ef",
+    "Contents/MacOS/VoxShift": "4bda9258a8cd0f27b6c651a14da05ef552ac2b26ae36d1d0786803b84c4d0c34",
+    "Contents/PkgInfo": "d06a80ba92de0833d0ed03de1b02b7c8913f126d9e8c8931b190765dd5d83b11",
+    "Contents/Resources/Content/DSP-Lab-LICENSE.txt": "a59a7de54b9945f0db820f0de1dad070f47823e276d32bdf9c83be0e79736bb2",
+    "Contents/Resources/Content/JUCE-LICENSE.md": "2633539bb26d244f0966fbc4df59400ea99bdf575fa96291851c1c3ff3456146",
+    "Contents/Resources/Content/THIRD_PARTY_NOTICES.md": "e0fd8c4ee7b1cdf1da9edb32db07bc5d042a1861a2a176e86f792573ca7af427",
+    "Contents/Resources/Content/VoxShift-LICENSE.txt": "a59a7de54b9945f0db820f0de1dad070f47823e276d32bdf9c83be0e79736bb2",
+    "Contents/Resources/Content/VoxShift-MPC-SDK-LICENSE.txt": "45ef332006f9958d3d342bd23b09ce18f728364de6173e10e1c54c4e8465c36c",
+    "Contents/Resources/moduleinfo.json": "f5cb17684f6d8fa0ecc7505ac0886fa85d2bf632745964e6770d9dbebd7f61c1",
+    "Contents/_CodeSignature/CodeResources": "00afaf2ee3fba3b46dc0264258cc30a057db5f67b73dab0d953ac7d958247976"
+  },
+  "rate": 48000,
+  "frames_per_callback": 128,
+  "reset": false,
+  "input": "Two channels, 128 in-memory float32 zero frames per callback",
+  "policy": "All instance creation/state capture/state restore on main; worker raw setters and callbacks serialized; main join does not service GUI messages; no sleeps or retries. raw_state is an explicit controller-dispatch flush action.",
+  "scope": "Control ordering, raw-state bytes and restored controller readbacks; the raw state is not decoded, so restored controller values are public state-replay evidence rather than direct canonical-component inspection. No waveform fidelity, GUI gesture, arbitrary concurrent writer, CPU, device or latency claim.",
+  "cases": [
+    {
+      "case": "delayed-controller-copy",
+      "intermediate_main_flush": false,
+      "baseline": {
+        "label": "baseline",
+        "state_bytes": 450,
+        "state_sha256": "6bfa349c19d2877772b9f0ce194481f4bd2368f983c072fbc86360b4719a4fb2",
+        "retained_state": "/private/tmp/voxshift-vst-link-ci-audit/repro-delayed-control01/delayed-controller-copy-baseline.vst3-state",
+        "restored_controller_controls": {
+          "output_db": 0.6666666865348816,
+          "pitch_st": 0.625,
+          "formant_st": 0.625,
+          "link": 0.0,
+          "mode": 0.0,
+          "drive": 0.0,
+          "mix": 1.0,
+          "bypass": 0.0
+        },
+        "probe_scope": "Public complete-state restore followed by controller readback; IComponent and any IEditController streams follow host ordering."
+      },
+      "boundary": null,
+      "final": {
+        "label": "after-relink",
+        "state_bytes": 450,
+        "state_sha256": "2c2b0cc13878a40373080bc8b3cd7015864833cb09c94d03dd15c7882c5aea1f",
+        "retained_state": "/private/tmp/voxshift-vst-link-ci-audit/repro-delayed-control01/delayed-controller-copy-after-relink.vst3-state",
+        "restored_controller_controls": {
+          "output_db": 0.6666666865348816,
+          "pitch_st": 0.875,
+          "formant_st": 0.875,
+          "link": 1.0,
+          "mode": 0.0,
+          "drive": 0.0,
+          "mix": 1.0,
+          "bypass": 0.0
+        },
+        "probe_scope": "Public complete-state restore followed by controller readback; IComponent and any IEditController streams follow host ordering."
+      },
+      "events": [
+        {
+          "sequence": 0,
+          "event": "baseline-program-callback",
+          "thread": "main",
+          "host_cache": {
+            "output_db": 0.6666666865348816,
+            "pitch_st": 0.5,
+            "formant_st": 0.5,
+            "link": 0.0,
+            "mode": 0.0,
+            "drive": 0.0,
+            "mix": 1.0,
+            "bypass": 0.0
+          }
+        },
+        {
+          "sequence": 1,
+          "event": "baseline-independent-callback",
+          "thread": "main",
+          "host_cache": {
+            "output_db": 0.6666666865348816,
+            "pitch_st": 0.625,
+            "formant_st": 0.625,
+            "link": 0.0,
+            "mode": 0.0,
+            "drive": 0.0,
+            "mix": 1.0,
+            "bypass": 0.0
+          }
+        },
+        {
+          "sequence": 2,
+          "event": "baseline:before-raw-state-flush",
+          "thread": "main",
+          "host_cache": {
+            "output_db": 0.6666666865348816,
+            "pitch_st": 0.625,
+            "formant_st": 0.625,
+            "link": 0.0,
+            "mode": 0.0,
+            "drive": 0.0,
+            "mix": 1.0,
+            "bypass": 0.0
+          }
+        },
+        {
+          "sequence": 3,
+          "event": "baseline:after-raw-state-flush",
+          "thread": "main",
+          "host_cache": {
+            "output_db": 0.6666666865348816,
+            "pitch_st": 0.625,
+            "formant_st": 0.625,
+            "link": 0.0,
+            "mode": 0.0,
+            "drive": 0.0,
+            "mix": 1.0,
+            "bypass": 0.0
+          }
+        },
+        {
+          "sequence": 4,
+          "event": "worker-raw-pitch-.75",
+          "thread": "worker",
+          "host_cache": {
+            "output_db": 0.6666666865348816,
+            "pitch_st": 0.75,
+            "formant_st": 0.625,
+            "link": 0.0,
+            "mode": 0.0,
+            "drive": 0.0,
+            "mix": 1.0,
+            "bypass": 0.0
+          }
+        },
+        {
+          "sequence": 5,
+          "event": "worker-raw-formant-.875",
+          "thread": "worker",
+          "host_cache": {
+            "output_db": 0.6666666865348816,
+            "pitch_st": 0.75,
+            "formant_st": 0.875,
+            "link": 0.0,
+            "mode": 0.0,
+            "drive": 0.0,
+            "mix": 1.0,
+            "bypass": 0.0
+          }
+        },
+        {
+          "sequence": 6,
+          "event": "worker-independent-callback",
+          "thread": "worker",
+          "host_cache": {
+            "output_db": 0.6666666865348816,
+            "pitch_st": 0.75,
+            "formant_st": 0.875,
+            "link": 0.0,
+            "mode": 0.0,
+            "drive": 0.0,
+            "mix": 1.0,
+            "bypass": 0.0
+          }
+        },
+        {
+          "sequence": 7,
+          "event": "worker-raw-link-1",
+          "thread": "worker",
+          "host_cache": {
+            "output_db": 0.6666666865348816,
+            "pitch_st": 0.75,
+            "formant_st": 0.875,
+            "link": 1.0,
+            "mode": 0.0,
+            "drive": 0.0,
+            "mix": 1.0,
+            "bypass": 0.0
+          }
+        },
+        {
+          "sequence": 8,
+          "event": "worker-relink-callback",
+          "thread": "worker",
+          "host_cache": {
+            "output_db": 0.6666666865348816,
+            "pitch_st": 0.75,
+            "formant_st": 0.875,
+            "link": 1.0,
+            "mode": 0.0,
+            "drive": 0.0,
+            "mix": 1.0,
+            "bypass": 0.0
+          }
+        },
+        {
+          "sequence": 9,
+          "event": "after-relink:before-raw-state-flush",
+          "thread": "main",
+          "host_cache": {
+            "output_db": 0.6666666865348816,
+            "pitch_st": 0.75,
+            "formant_st": 0.875,
+            "link": 1.0,
+            "mode": 0.0,
+            "drive": 0.0,
+            "mix": 1.0,
+            "bypass": 0.0
+          }
+        },
+        {
+          "sequence": 10,
+          "event": "after-relink:after-raw-state-flush",
+          "thread": "main",
+          "host_cache": {
+            "output_db": 0.6666666865348816,
+            "pitch_st": 0.75,
+            "formant_st": 0.875,
+            "link": 1.0,
+            "mode": 0.0,
+            "drive": 0.0,
+            "mix": 1.0,
+            "bypass": 0.0
+          }
+        }
+      ],
+      "required_link_result": {
+        "pitch_st": 0.75,
+        "formant_st": 0.75,
+        "link": 1.0
+      },
+      "state_replay_result": {
+        "pitch_st": 0.875,
+        "formant_st": 0.875,
+        "link": 1.0
+      }
+    },
+    {
+      "case": "flushed-before-relink",
+      "intermediate_main_flush": true,
+      "baseline": {
+        "label": "baseline",
+        "state_bytes": 450,
+        "state_sha256": "6bfa349c19d2877772b9f0ce194481f4bd2368f983c072fbc86360b4719a4fb2",
+        "retained_state": "/private/tmp/voxshift-vst-link-ci-audit/repro-delayed-control01/flushed-before-relink-baseline.vst3-state",
+        "restored_controller_controls": {
+          "output_db": 0.6666666865348816,
+          "pitch_st": 0.625,
+          "formant_st": 0.625,
+          "link": 0.0,
+          "mode": 0.0,
+          "drive": 0.0,
+          "mix": 1.0,
+          "bypass": 0.0
+        },
+        "probe_scope": "Public complete-state restore followed by controller readback; IComponent and any IEditController streams follow host ordering."
+      },
+      "boundary": {
+        "label": "independent-boundary",
+        "state_bytes": 448,
+        "state_sha256": "2fb79563b1117d6d9e3f15a740c29469b16e8205aa4d55cc00f325dce4df7485",
+        "retained_state": "/private/tmp/voxshift-vst-link-ci-audit/repro-delayed-control01/flushed-before-relink-independent-boundary.vst3-state",
+        "restored_controller_controls": {
+          "output_db": 0.6666666865348816,
+          "pitch_st": 0.75,
+          "formant_st": 0.875,
+          "link": 0.0,
+          "mode": 0.0,
+          "drive": 0.0,
+          "mix": 1.0,
+          "bypass": 0.0
+        },
+        "probe_scope": "Public complete-state restore followed by controller readback; IComponent and any IEditController streams follow host ordering."
+      },
+      "final": {
+        "label": "after-relink",
+        "state_bytes": 447,
+        "state_sha256": "d870774d04000174813b89533c85f8978ab23b0af56a558d41ef36759cf55c34",
+        "retained_state": "/private/tmp/voxshift-vst-link-ci-audit/repro-delayed-control01/flushed-before-relink-after-relink.vst3-state",
+        "restored_controller_controls": {
+          "output_db": 0.6666666865348816,
+          "pitch_st": 0.75,
+          "formant_st": 0.75,
+          "link": 1.0,
+          "mode": 0.0,
+          "drive": 0.0,
+          "mix": 1.0,
+          "bypass": 0.0
+        },
+        "probe_scope": "Public complete-state restore followed by controller readback; IComponent and any IEditController streams follow host ordering."
+      },
+      "events": [
+        {
+          "sequence": 0,
+          "event": "baseline-program-callback",
+          "thread": "main",
+          "host_cache": {
+            "output_db": 0.6666666865348816,
+            "pitch_st": 0.5,
+            "formant_st": 0.5,
+            "link": 0.0,
+            "mode": 0.0,
+            "drive": 0.0,
+            "mix": 1.0,
+            "bypass": 0.0
+          }
+        },
+        {
+          "sequence": 1,
+          "event": "baseline-independent-callback",
+          "thread": "main",
+          "host_cache": {
+            "output_db": 0.6666666865348816,
+            "pitch_st": 0.625,
+            "formant_st": 0.625,
+            "link": 0.0,
+            "mode": 0.0,
+            "drive": 0.0,
+            "mix": 1.0,
+            "bypass": 0.0
+          }
+        },
+        {
+          "sequence": 2,
+          "event": "baseline:before-raw-state-flush",
+          "thread": "main",
+          "host_cache": {
+            "output_db": 0.6666666865348816,
+            "pitch_st": 0.625,
+            "formant_st": 0.625,
+            "link": 0.0,
+            "mode": 0.0,
+            "drive": 0.0,
+            "mix": 1.0,
+            "bypass": 0.0
+          }
+        },
+        {
+          "sequence": 3,
+          "event": "baseline:after-raw-state-flush",
+          "thread": "main",
+          "host_cache": {
+            "output_db": 0.6666666865348816,
+            "pitch_st": 0.625,
+            "formant_st": 0.625,
+            "link": 0.0,
+            "mode": 0.0,
+            "drive": 0.0,
+            "mix": 1.0,
+            "bypass": 0.0
+          }
+        },
+        {
+          "sequence": 4,
+          "event": "worker-raw-pitch-.75",
+          "thread": "worker",
+          "host_cache": {
+            "output_db": 0.6666666865348816,
+            "pitch_st": 0.75,
+            "formant_st": 0.625,
+            "link": 0.0,
+            "mode": 0.0,
+            "drive": 0.0,
+            "mix": 1.0,
+            "bypass": 0.0
+          }
+        },
+        {
+          "sequence": 5,
+          "event": "worker-raw-formant-.875",
+          "thread": "worker",
+          "host_cache": {
+            "output_db": 0.6666666865348816,
+            "pitch_st": 0.75,
+            "formant_st": 0.875,
+            "link": 0.0,
+            "mode": 0.0,
+            "drive": 0.0,
+            "mix": 1.0,
+            "bypass": 0.0
+          }
+        },
+        {
+          "sequence": 6,
+          "event": "worker-independent-callback",
+          "thread": "worker",
+          "host_cache": {
+            "output_db": 0.6666666865348816,
+            "pitch_st": 0.75,
+            "formant_st": 0.875,
+            "link": 0.0,
+            "mode": 0.0,
+            "drive": 0.0,
+            "mix": 1.0,
+            "bypass": 0.0
+          }
+        },
+        {
+          "sequence": 7,
+          "event": "independent-boundary:before-raw-state-flush",
+          "thread": "main",
+          "host_cache": {
+            "output_db": 0.6666666865348816,
+            "pitch_st": 0.75,
+            "formant_st": 0.875,
+            "link": 0.0,
+            "mode": 0.0,
+            "drive": 0.0,
+            "mix": 1.0,
+            "bypass": 0.0
+          }
+        },
+        {
+          "sequence": 8,
+          "event": "independent-boundary:after-raw-state-flush",
+          "thread": "main",
+          "host_cache": {
+            "output_db": 0.6666666865348816,
+            "pitch_st": 0.75,
+            "formant_st": 0.875,
+            "link": 0.0,
+            "mode": 0.0,
+            "drive": 0.0,
+            "mix": 1.0,
+            "bypass": 0.0
+          }
+        },
+        {
+          "sequence": 9,
+          "event": "worker-raw-link-1",
+          "thread": "worker",
+          "host_cache": {
+            "output_db": 0.6666666865348816,
+            "pitch_st": 0.75,
+            "formant_st": 0.875,
+            "link": 1.0,
+            "mode": 0.0,
+            "drive": 0.0,
+            "mix": 1.0,
+            "bypass": 0.0
+          }
+        },
+        {
+          "sequence": 10,
+          "event": "worker-relink-callback",
+          "thread": "worker",
+          "host_cache": {
+            "output_db": 0.6666666865348816,
+            "pitch_st": 0.75,
+            "formant_st": 0.875,
+            "link": 1.0,
+            "mode": 0.0,
+            "drive": 0.0,
+            "mix": 1.0,
+            "bypass": 0.0
+          }
+        },
+        {
+          "sequence": 11,
+          "event": "after-relink:before-raw-state-flush",
+          "thread": "main",
+          "host_cache": {
+            "output_db": 0.6666666865348816,
+            "pitch_st": 0.75,
+            "formant_st": 0.875,
+            "link": 1.0,
+            "mode": 0.0,
+            "drive": 0.0,
+            "mix": 1.0,
+            "bypass": 0.0
+          }
+        },
+        {
+          "sequence": 12,
+          "event": "after-relink:after-raw-state-flush",
+          "thread": "main",
+          "host_cache": {
+            "output_db": 0.6666666865348816,
+            "pitch_st": 0.75,
+            "formant_st": 0.875,
+            "link": 1.0,
+            "mode": 0.0,
+            "drive": 0.0,
+            "mix": 1.0,
+            "bypass": 0.0
+          }
+        }
+      ],
+      "required_link_result": {
+        "pitch_st": 0.75,
+        "formant_st": 0.75,
+        "link": 1.0
+      },
+      "state_replay_result": {
+        "pitch_st": 0.75,
+        "formant_st": 0.75,
+        "link": 1.0
+      }
+    }
+  ],
+  "source_prediction_reproduced": true,
+  "final_raw_state_hashes_equal": false,
+  "audio_retained": false,
+  "temporary_workspace_removed": true
+}

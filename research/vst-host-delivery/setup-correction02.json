@@ -1,0 +1,61 @@
+{
+  "schema": "voxshift-vst3-host-setup-source-followup02-v1",
+  "status": "staged-source-only-awaiting-root-review",
+  "script_tests_builds_or_host_execution": false,
+  "maintained_files_changed": false,
+  "patch_sha256": "7c1df2af83f6c4b454f6f53118aacfdfc709bb3f7bee67c15fb2b2c3f85213d4",
+  "files": {
+    "tests/test_vst3_host.py": {
+      "base_sha256": "27606fe0abd6745e9a74d5db3a6fd1f077de8bd7f06ecf48f023dc5c0293becf",
+      "staged_sha256": "67d32de12aa3556485e24078654c7c965bfb59f2870d8fbf6e86d9cb0483344b"
+    },
+    "docs/api/validation.md": {
+      "base_sha256": "de13f28b9cb82199f414803196b69913708ef207ea775faeb68e4817805ec145",
+      "staged_sha256": "5cdb5577e72927f9d0bdf3be38d945e266379cca2c520092f8c391d76b354755"
+    },
+    "docs/VALIDATION.md": {
+      "base_sha256": "4cdd35d5fd66dd7ba83f4aa53b0ef7b666ff2b1c9f142a5ff14ccca5264f8da8",
+      "staged_sha256": "d4061bdb13da8ec749db0a77738b61f3f345aed61f1ba4aefa18dd59187f8237"
+    }
+  },
+  "source_only_checks": {
+    "Python_AST_parses": true,
+    "unchanged_whole_method_AST": {
+      "fixture": true,
+      "normalized_controls": true,
+      "linked_snapshot": true,
+      "native_controls": true,
+      "load": true,
+      "host_audio": true,
+      "state_replay_snapshot": true,
+      "compare_case": true,
+      "test_01_static_actual_exported_vst3_matches_native": true,
+      "test_02_actual_host_reports_and_preserves_latency": true,
+      "test_04_actual_host_link_snap_static_states_and_zero_pitch": true,
+      "exercise_uneven_link_burst": true,
+      "test_05_actual_host_link_coordinates_and_edited_state_roundtrip": true,
+      "test_06_actual_host_mono_negotiation_matches_duplicated_native_left": true,
+      "test_07_actual_host_visible_link_feedback": true
+    },
+    "all_original_Link_expected_update_calls_unchanged": true
+  },
+  "retained_first_failure": {
+    "path": "/private/tmp/voxshift-rolling-startup/measurements/vst3-host/20261225T054541.164428Z/summary.json",
+    "sha256": "60ad705cc1d223ce7a0b1096ee3fb41f21847556b61bf9fc6d7528a7afa3b19a"
+  },
+  "provider_source": {
+    "path": "/private/tmp/voxshift-vst-link-env27/lib/python3.13/site-packages/pedalboard/juce_overrides/juce_PatchedVST3PluginFormat.cpp",
+    "sha256": "3a5ce1ae40289207af07e3b3c9d19c049f624219695017a0f6b4e623eb608dcb",
+    "relevant_contract": "getStateInformation flushes controller dispatcher; setStateInformation calls setComponentStateAndResetParameters then resetParameters refreshes host cache.",
+    "bundled_host_JUCE_not_assumed_equal_to_adapter_JUCE8": true
+  },
+  "public_setup_restores": [
+    "Accepted factory state before edited setters",
+    "Accepted unlinked state before independent unequal pair"
+  ],
+  "setup_restore_requests_next_callback_history_reset": true,
+  "same_instance_restores_or_resets_inside96burst": false,
+  "extra_peer_setters_or_changed_requests": false,
+  "test07_SIGABRT_cause_claimed": false,
+  "production_adapter_DSP_IDs_thresholds_changed": false
+}

@@ -1,0 +1,77 @@
+{
+  "schema": "voxshift-corrected-host27-validation-v1",
+  "status": "failed-retained",
+  "scope": "Current off-plan consumer source with immutable shared27; prospective shared28 final-head validation remains separate.",
+  "toolchain": {
+    "package": "freqheads-dsp-lab",
+    "version": "1.2.0.dev27",
+    "source_commit": "000e7576c145216fbe9337f85f4b565112726754"
+  },
+  "current_head": "b51245015af767d031498419c1e36a085221389f",
+  "source14": {
+    "AdaptiveVoiceTracker.h": "0a9257b88868ea6b234f91a0387dd7ae2292ff454eb3cc1b6835082b4a4e5e65",
+    "CycleEnvelopePolicy.h": "9952469ab956c39a72789e3495f76294162831ce4ac64632b28940b1cf88ea9c",
+    "CyclePhasePolicy.h": "5cfc1ec51d326f80acb1513ee095e704572b121ac467e24fb2a63569f35cd639",
+    "CycleResidualPhasePolicy.h": "824c85b1e440c78fb11121e10917734e864d3e6c1c7f6c42e45be9ab4bc29f77",
+    "CycleTransformPolicy.h": "50fe400ce9bf8f8763d3b6ec767eb9b2701cb4afe5e45f06a174dad8cd0d1649",
+    "GuidedStereoRealtimeEngine.h": "f8930510c1b776ef73cfa6e2c1f47b15b9dee766832357b4d8a9a81fb9ff8dd5",
+    "InnovationFormantPolicy.h": "6891a454742a6e1839c7f3703004a814237007cd0e44f7116f2c536edabda033",
+    "LowLatencyVoiceEngine.h": "86749ab496b44d6f574f4152f6d996df6863c01a8cdcc26fb98e7a7f3d644dfb",
+    "PitchCorrectionGuard.h": "d5cf0c7c272bc4a8669cd634a5b02131d2daa555ad011c0126994732b667fcb1",
+    "VoiceAnalysisReference.h": "d1b75a7060bb8aea00e400711b677968791e0133ed6bf6dca497135ab615eed4",
+    "VoiceEngine.h": "fb7d542cfa2fe3ea9c6cf437b2a0a2a2c02079d84c32db24006c5d0aa6c1b788",
+    "VoxShift.cpp": "fb6bcaa1684e6c576197c3e26675cc5869de1b5a501b2052f36e094cdee31dc9",
+    "VoxShiftRenderer.h": "b7773a74d487f8e66e2099bc5a5c0382db44e4de728ca6b2070b1b71379a8d9b",
+    "VoxShiftRuntimePolicy.h": "f54fc8eb38e24bc5aa9c3e05058fef4f8aa9e97cf483bde322c379259dba5121"
+  },
+  "test_sha256": "27606fe0abd6745e9a74d5db3a6fd1f077de8bd7f06ecf48f023dc5c0293becf",
+  "commands": [
+    {
+      "kind": "native-sdk-build",
+      "returncode": 0,
+      "log": "/private/tmp/voxshift-vst-link-ci-audit/corrected27-001/native-build.log",
+      "sha256": "620dee397c85afbb90dd6737af652af7d838a49689f403d62e1d91dce61d837d"
+    },
+    {
+      "kind": "desktop-rebuild",
+      "argv": [
+        "/private/tmp/fatstack-memory-tools-venv/lib/python3.13/site-packages/cmake/data/bin/cmake",
+        "--build",
+        "/private/tmp/voxshift-vst-link-ci-audit/build-studio-coherent",
+        "--config",
+        "Release",
+        "--target",
+        "VoxShift_VST3",
+        "VoxShiftAdapterTests",
+        "--parallel",
+        "2"
+      ],
+      "returncode": 0,
+      "log": "/private/tmp/voxshift-vst-link-ci-audit/corrected27-001/desktop-rebuild.log",
+      "sha256": "c2ed93ffd93c840755c0e91392ae593b1b52de9b7aaf6c208123feaceb1dde2e"
+    },
+    {
+      "kind": "adapter-test",
+      "argv": [
+        "/private/tmp/fatstack-memory-tools-venv/lib/python3.13/site-packages/cmake/data/bin/ctest",
+        "--test-dir",
+        "/private/tmp/voxshift-vst-link-ci-audit/build-studio-coherent",
+        "--output-on-failure"
+      ],
+      "returncode": 0,
+      "log": "/private/tmp/voxshift-vst-link-ci-audit/corrected27-001/adapter-test.log",
+      "sha256": "6e741503c019d10840910ad4ccc07118ada1d33966c9f4895b3cdc57371d8cde"
+    },
+    {
+      "kind": "actual-host",
+      "argv": [
+        "/private/tmp/voxshift-vst-link-env27/bin/python",
+        "/private/tmp/voxshift-vst-link-ci-audit/validate_corrected27.py",
+        "--worker"
+      ],
+      "returncode": -6,
+      "log": "/private/tmp/voxshift-vst-link-ci-audit/corrected27-001/actual-host.log",
+      "sha256": "d4afc9c205356f9cfb89ddce4553dc4a7eea18d0da227381ec37f39a51843a12"
+    }
+  ]
+}

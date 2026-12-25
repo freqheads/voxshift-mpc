@@ -19,7 +19,6 @@ import sys
 from threading import Event, Thread, Timer, current_thread, main_thread
 import time
 import unittest
-import xml.etree.ElementTree as ET
 
 import numpy as np
 
@@ -193,6 +192,20 @@ class VST3Host(unittest.TestCase):
         self.assertEqual(plugin.reported_latency_samples, 2048)
         return output
 
+    def state_replay_snapshot(self, plugin, restored):
+        """Explicit main-thread provider flush and public complete-state replay."""
+        self.assertIs(current_thread(), main_thread(), 'Host state operations require the main thread')
+        before = {key: float(plugin.parameters[key].raw_value) for key in HOST_KEYS}
+        state = bytes(plugin.raw_state)  # Pedalboard 0.9.26 flushes its controller dispatcher here.
+        after = {key: float(plugin.parameters[key].raw_value) for key in HOST_KEYS}
+        restored.raw_state = state
+        replayed = {key: float(restored.parameters[key].raw_value) for key in HOST_KEYS}
+        return state, replayed, {
+            'before_flush_host_cache': before, 'after_flush_host_cache': after,
+            'state_replayed_controller': replayed,
+            'scope': 'Public complete-state restore into a second real instance; host stream ordering applies. '
+                     'This is state-replay evidence, not a direct component-state decoder or proof from a live controller cache.'}
+
     def compare_case(self, name, source, rate, block, normalized, program=0):
         accepted = linked_snapshot(normalized)
         row = {'case': name, 'sample_rate': rate, 'block_size': block,
@@ -279,7 +292,7 @@ class VST3Host(unittest.TestCase):
             raise
 
     def exercise_edited_state_roundtrip(self, first, restored):
-        """Edit a delivered factory program while its real controller is serviced."""
+        """Serialize program, control and state operations on the main thread."""
         normalized = normalized_controls({**DEFAULTS, 'Pitch': 5, 'Formant': -2, 'Drive': 37, 'Mix': 61})
         # Non-display-grid values exercise storage of normalized Float controls.
         normalized.update(output_db=float(np.float32(.2712345)), formant_st=float(np.float32(.713579)), mix=float(np.float32(.424242)))
@@ -289,43 +302,33 @@ class VST3Host(unittest.TestCase):
             parameters = first.parameters
             source = fixture(48000)
             row.update(sample_rate=48000, block_size=128, frames=len(source), input_sha256=audio_hash(source))
+            # Drain fresh bulk-setup input queues before selecting another program.
+            captured['initial_delivery'] = self.host_audio(first, source, 48000, 128)
+            bytes(first.raw_state)  # Explicit main-thread controller delivery boundary.
             parameters['program'].raw_value = 4 / (len(PROGRAMS) - 1)
             captured['factory_delivery'] = self.host_audio(first, source, 48000, 128)
             factory_expected = normalized_controls({**DEFAULTS, 'Output': -3, 'Mode': 1, 'Drive': 35})
-            # The worker starts before show_editor() enters its public native
-            # loop. Cold hosted AppKit startup can exceed the interactive
-            # feedback budget even after component delivery has succeeded.
-            # Exact factory feedback gates readiness; subsequent interactive
-            # Link moves retain their separate one-second deadline.
-            feedback_started = time.monotonic()
-            feedback_budget = 10.0
-            deadline = feedback_started + feedback_budget
-            factory_actual = {key: float(parameters[key].raw_value) for key in HOST_KEYS}
-            factory_initial = dict(factory_actual)
-            while factory_actual != factory_expected and time.monotonic() < deadline:
-                time.sleep(.01)
-                factory_actual = {key: float(parameters[key].raw_value) for key in HOST_KEYS}
-            feedback_elapsed = time.monotonic() - feedback_started
-            factory_state = bytes(first.raw_state)
-            restored.raw_state = factory_state
-            factory_component = {key: float(restored.parameters[key].raw_value) for key in HOST_KEYS}
+            factory_state, factory_replayed, factory_probe = self.state_replay_snapshot(first, restored)
             row.update(factory_expected_normalized=factory_expected,
-                       factory_delivered_normalized=factory_actual,
-                       factory_initial_controller_normalized=factory_initial,
-                       factory_startup_feedback_budget_seconds=feedback_budget,
-                       factory_startup_feedback_elapsed_seconds=feedback_elapsed,
-                       factory_startup_ready=factory_actual == factory_expected,
-                       factory_component_normalized_via_state_restore=factory_component,
+                       factory_state_replayed_normalized=factory_replayed,
+                       factory_delivery_probe=factory_probe,
                        factory_delivery_output_sha256=audio_hash(captured['factory_delivery']),
                        factory_state_sha256=hashlib.sha256(factory_state).hexdigest(),
-                       program_delivery_barrier='Actual reset=False fixture callback, exact factory controller feedback and independent component-state restore before edited setters')
+                       program_delivery_barrier='Main-thread actual reset=False callback, explicit provider dispatcher flush and public state replay before edited setters')
             self.assertEqual(parameters['program'].string_value, PROGRAMS[4])
-            self.assertEqual(factory_actual, factory_expected,
-                             'Factory program feedback must arrive before edited controls are written')
-            self.assertEqual(factory_component, factory_expected,
-                             'Factory component state differs from controller feedback')
-            # Finish the factory program's audio/controller delivery before
-            # editing. Its display alone does not prove callback delivery.
+            self.assertEqual(factory_replayed, factory_expected,
+                             'Factory state replay must match before edited controls are written')
+            # A dispatcher flush does not refresh the first instance's stale
+            # controller/cache values. Publicly restore its accepted factory
+            # state before edits, so Mode 0 is a real change from factory Mode .5.
+            # This explicit setup restore resets DSP history on the next block;
+            # it occurs before edited delivery, never within the uneven burst.
+            first.raw_state = factory_state
+            factory_synced = {key: float(first.parameters[key].raw_value) for key in HOST_KEYS}
+            self.assertEqual(factory_synced, factory_expected)
+            self.assertEqual(bytes(first.raw_state), factory_state)
+            row.update(factory_setup_synchronized_normalized=factory_synced,
+                       factory_setup_policy='Main-thread public restore of the already accepted factory state synchronizes controller/cache; it requests a DSP-history reset before edited delivery.')
             parameters['link'].raw_value = 0.0
             for key in HOST_KEYS:
                 if key != 'link':
@@ -334,12 +337,10 @@ class VST3Host(unittest.TestCase):
             self.assertEqual({key: float(parameters[key].raw_value) for key in HOST_KEYS}, normalized)
             captured['edited_delivery'] = self.host_audio(first, source, 48000, 128)
             self.assertEqual({key: float(parameters[key].raw_value) for key in HOST_KEYS}, normalized)
-            saved = bytes(first.raw_state)
+            saved, replayed_controls, edited_probe = self.state_replay_snapshot(first, restored)
             self.assertGreater(len(saved), 0)
-            restored.raw_state = saved
-            component_controls = {key: float(restored.parameters[key].raw_value) for key in HOST_KEYS}
-            self.assertEqual(component_controls, normalized)
-            row.update(edited_component_normalized_via_state_restore=component_controls,
+            self.assertEqual(replayed_controls, normalized)
+            row.update(edited_state_replayed_normalized=replayed_controls, edited_delivery_probe=edited_probe,
                        edited_delivered_normalized={key: float(parameters[key].raw_value) for key in HOST_KEYS})
             self.assertEqual(restored.parameters['program'].string_value, PROGRAMS[4])
             self.assertEqual(bytes(restored.raw_state), saved)
@@ -408,8 +409,8 @@ class VST3Host(unittest.TestCase):
             self.retain_postcondition_failure('link', error, captured)
             raise
 
-    def exercise_link_gestures(self, plugin):
-        """One serialized external writer; the host services feedback delivery."""
+    def exercise_link_gestures(self, plugin, restored):
+        """Main-thread transactions with actual callback and state-flush barriers."""
         parameters = plugin.parameters
         source = fixture(48000)
         expected = normalized_controls(DEFAULTS)
@@ -424,18 +425,16 @@ class VST3Host(unittest.TestCase):
             output = self.host_audio(plugin, source, 48000, 128)
             captured[name] = output
             after_process = snapshot()
-            deadline = time.monotonic() + 1.0
-            actual = after_process
-            while actual != expected and time.monotonic() < deadline:
-                time.sleep(.01)
-                actual = snapshot()
+            state, actual, probe = self.state_replay_snapshot(plugin, restored)
             row = {'step': name, 'expected_normalized': dict(expected),
-                   'immediate_controller': immediate, 'after_process_controller': after_process,
-                   'eventual_controller': actual, 'output_sha256': audio_hash(output),
+                   'immediate_host_cache': immediate, 'after_process_host_cache': after_process,
+                   'state_replay': probe, 'state_sha256': hashlib.sha256(state).hexdigest(),
+                   'output_sha256': audio_hash(output),
                    'exact': actual == expected}
             steps.append(row)
             self.assertEqual(actual, expected,
-                             'Coupled controller feedback did not reach the exact expected normalized pair: ' + name)
+                             'State replay differs from the exact expected normalized pair: ' + name)
+            return state
 
         try:
             # State validation precedes these gestures on the same instance.
@@ -449,16 +448,24 @@ class VST3Host(unittest.TestCase):
             parameters['pitch_st'].raw_value = .75
             expected.update(pitch_st=.75, formant_st=.75)
             settle('pitch_moves_formant')
+            parameters['formant_st'].raw_value = .75
+            settle('same_value_formant_echo_keeps_accepted_pair')
             parameters['formant_st'].raw_value = .625
             expected.update(pitch_st=.625, formant_st=.625)
             settle('formant_moves_pitch')
 
             # Deliver Link-off in its own actual callback. A VST3 host can
-            # coalesce off/on writes in one parameter queue, so a rapid series
-            # of setters is not an ordered multi-parameter transaction.
+            # coalesce off/on writes and separately defer controller updates.
+            # Every transaction also completes a main-thread provider flush.
             parameters['link'].raw_value = 0.0
             expected['link'] = 0.0
-            settle('unlink_keeps_equal_positions')
+            independent_setup = settle('unlink_keeps_equal_positions')
+            # Bulk independent setup must start with synchronized caches too:
+            # Pitch .75 otherwise equals its stale pre-Formant-move cache and
+            # may be suppressed although accepted Pitch is now .625.
+            plugin.raw_state = independent_setup
+            self.assertEqual(snapshot(), expected)
+            steps[-1]['independent_setup_policy'] = 'Main-thread public restore synchronizes the accepted unlinked setup before the unequal pair; resets history on its next callback. No restore occurs in the 96-gesture burst.'
             parameters['pitch_st'].raw_value = .75
             parameters['formant_st'].raw_value = .875
             expected.update(pitch_st=.75, formant_st=.875)
@@ -502,16 +509,16 @@ class VST3Host(unittest.TestCase):
             expected['link'] = 0.0
             settle('final_unlink_keeps_both_positions')
         except BaseException as error:
-            self.report['failures'].append({'case': 'visible-link-gestures', 'steps': steps})
-            self.retain_postcondition_failure('visible-link-gestures', error, captured)
+            self.report['failures'].append({'case': 'actual-host-link-gestures', 'steps': steps})
+            self.retain_postcondition_failure('actual-host-link-gestures', error, captured)
             raise
-        self.report['checks'].append({'case': 'visible-link-gestures', 'exact': True,
+        self.report['checks'].append({'case': 'actual-host-link-gestures', 'exact': True,
                                       'steps': steps,
-                                      'setter_policy': 'One external writer; actual callback and feedback barriers between Link-off, independent unequal pair setup and Link-on. Enabling Link must leave Pitch unchanged and snap Formant exactly to Pitch. Interactive moves set only the primary control and expect both controls to equal its exact normalized Float through both full endpoints; disabling preserves positions.'})
+                                      'setter_policy': 'One main-thread writer; actual callback and explicit provider raw_state flush/state-replay barriers between Link-off, independent unequal pair setup and Link-on. Enabling Link must leave Pitch unchanged and snap Formant exactly to Pitch. Moves set only the primary control and require exact state-replayed Float equality through both endpoints; disabling preserves positions. Visible controller publication is checked separately.'})
         self.save()
 
-    def exercise_uneven_link_burst(self, plugin, component_probe):
-        """Serialized primary gestures; inspect accepted component state per callback."""
+    def exercise_uneven_link_burst(self, plugin, restored):
+        """Main-thread primary gestures with exact public state replay per callback."""
         parameters = plugin.parameters
         source = fixture(48000)
         block = 128
@@ -522,21 +529,16 @@ class VST3Host(unittest.TestCase):
         def controller():
             return {key: float(parameters[key].raw_value) for key in HOST_KEYS}
 
-        def accepted_component():
-            # Public component-state recall into the already-created second
-            # real instance observes accepted state independently of the live
-            # controller cache. No custom state decoder or peer write is used.
-            state = bytes(plugin.raw_state)
-            component_probe.raw_state = state
-            actual = {key: float(component_probe.parameters[key].raw_value) for key in HOST_KEYS}
-            return actual, hashlib.sha256(state).hexdigest()
+        def replay():
+            state, actual, probe = self.state_replay_snapshot(plugin, restored)
+            return actual, hashlib.sha256(state).hexdigest(), probe
 
         try:
             parameters['link'].raw_value = 1.0
             outputs.append(self.host_audio(plugin, source[:block], 48000, block))
             cursor += block
-            baseline, baseline_state_hash = accepted_component()
-            self.assertEqual(baseline, expected, 'Uneven Link burst baseline component state is incorrect')
+            baseline, baseline_state_hash, baseline_probe = replay()
+            self.assertEqual(baseline, expected, 'Uneven Link burst baseline state replay is incorrect')
             for index in range(96):
                 primary = 'formant_st' if index % 17 == 8 else 'pitch_st'
                 value = float(np.float32(((index * 37 + 11) % 101) / 100))
@@ -552,138 +554,178 @@ class VST3Host(unittest.TestCase):
                 outputs.append(output)
                 after_callback = controller()
                 expected.update(pitch_st=value, formant_st=value)
-                component, state_hash = accepted_component()
+                replayed, state_hash, probe = replay()
                 row = {'index': index, 'primary': primary, 'requested_normalized': value,
                        'input_frame_start': cursor, 'frames': block,
                        'expected_normalized': dict(expected),
                        'immediate_controller': immediate,
                        'after_callback_controller': after_callback,
-                       'accepted_component_normalized_via_state_restore': component,
+                       'state_replayed_normalized': replayed, 'state_replay': probe,
                        'state_sha256': state_hash, 'output_sha256': audio_hash(output),
-                       'exact_component': component == expected}
+                       'exact_state_replay': replayed == expected}
                 steps.append(row)
-                self.assertEqual(component, expected,
-                                 'Accepted linked component coordinates diverged during uneven serialized burst: ' + str(index))
+                self.assertEqual(replayed, expected,
+                                 'Linked state-replayed coordinates diverged during uneven serialized burst: ' + str(index))
                 cursor += block
             # Drain the same chronological fixture, including its zero tail,
             # without another gesture or an intermediate feedback wait.
             outputs.append(self.host_audio(plugin, source[cursor:], 48000, block))
-            started = time.monotonic()
             actual = controller()
-            while actual != expected and time.monotonic() - started < 1.0:
-                time.sleep(.01)
-                actual = controller()
-            final_component, final_state_hash = accepted_component()
-            self.assertEqual(final_component, expected, 'Linked component state drifted after the burst tail')
-            self.assertEqual(actual, expected, 'Final host controller feedback did not reach the exact burst endpoint')
+            final_replayed, final_state_hash, final_probe = replay()
+            self.assertEqual(final_replayed, expected, 'Linked state replay drifted after the burst tail')
             complete_output = np.concatenate(outputs)
             self.assertEqual(complete_output.shape, source.shape)
-            self.report['checks'].append({'case': 'visible-link-uneven-burst', 'exact': True,
+            self.report['checks'].append({'case': 'actual-host-link-uneven-burst', 'exact': True,
                 'sample_rate': 48000, 'block_size': block, 'frames': len(source),
                 'input_sha256': audio_hash(source), 'output_sha256': audio_hash(complete_output),
-                'baseline_component_normalized': baseline, 'baseline_state_sha256': baseline_state_hash,
+                'baseline_state_replayed_normalized': baseline, 'baseline_state_sha256': baseline_state_hash,
+                'baseline_state_replay': baseline_probe,
                 'primary_writes': {'pitch_st': 90, 'formant_st': 6}, 'steps': steps,
-                'final_controller_normalized': actual, 'final_component_normalized': final_component,
+                'final_host_cache': actual, 'final_state_replayed_normalized': final_replayed,
+                'final_state_replay': final_probe,
                 'final_state_sha256': final_state_hash,
-                'final_feedback_budget_seconds': 1.0,
-                'final_feedback_elapsed_seconds': time.monotonic() - started,
-                'delivery_policy': 'One serialized external writer, one primary write before each 128-frame callback; no counterpart setter and no intermediate controller-feedback wait. Accepted component state is inspected after every callback through public state restore into the existing second real instance. Only final controller feedback is awaited.',
+                'delivery_policy': 'One main-thread writer, one primary write before each 128-frame callback; no counterpart setter or intermediate controller-feedback wait. Each callback is followed by an explicit provider raw_state flush/public replay into the second real instance. Immediate host caches are diagnostic only. Exact one-second visible feedback checks are separate.',
                 'audio_scope': 'Finite chronological actual-host continuation after the preceding Link gestures, with the complete declared fixture and tail. Output hashes are provenance; this control-delivery stress is separate from native/export static waveform equality and does not claim arbitrary concurrent-writer safety.'})
             self.save()
         except BaseException as error:
-            self.report['failures'].append({'case': 'visible-link-uneven-burst', 'steps': steps,
+            self.report['failures'].append({'case': 'actual-host-link-uneven-burst', 'steps': steps,
                                             'error': repr(error)})
-            self.retain_postcondition_failure('visible-link-uneven-burst', error,
+            self.retain_postcondition_failure('actual-host-link-uneven-burst', error,
                 {'output': np.concatenate(outputs)} if outputs else {})
             raise
 
     def test_05_actual_host_link_coordinates_and_edited_state_roundtrip(self):
         if current_thread() is not main_thread():
-            self.skipTest('Pedalboard public editor lifecycle requires the main thread')
+            self.skipTest('Pedalboard controller/state delivery requires the main thread')
         plugin, _ = self.load(normalized_controls(DEFAULTS))
-        # Actual VST3 construction belongs to the host's main thread. Keep
-        # this second fresh instance untouched until the state exercise.
         restored = load_plugin(BUNDLE)
-        close = Event()
-        watchdog_fired = Event()
-        errors = []
+        try:
+            self.exercise_edited_state_roundtrip(plugin, restored)
+            self.exercise_link_gestures(plugin, restored)
+            self.exercise_uneven_link_burst(plugin, restored)
+        except BaseException:
+            state, replayed, probe = self.state_replay_snapshot(plugin, restored)
+            failure = self.destination / 'main-thread-state-postcondition-failure'
+            failure.mkdir(exist_ok=True)
+            (failure / 'state.vst3-state').write_bytes(state)
+            # Pedalboard wraps encoded component/controller streams. Preserve
+            # small state bytes in uploaded JSON; a raw XML scan cannot decode it.
+            write_json(failure / 'state-inspection.json', {
+                'case': 'main-thread-state-after-failure', 'state_replay': probe,
+                'state_bytes': len(state), 'state_sha256': hashlib.sha256(state).hexdigest(),
+                'raw_state_hex': state.hex(), 'state_replayed_normalized': replayed})
+            raise
+
+    def test_07_actual_host_visible_link_feedback(self):
+        if current_thread() is not main_thread():
+            self.skipTest('Pedalboard public editor lifecycle requires the main thread')
+        source = fixture(48000)
         editor_started = time.monotonic()
         editor_budget = 20.0
+        lifecycles = []
+        for primary, value in (('pitch_st', .75), ('formant_st', .625)):
+            # Each instance has one changed worker gesture. Complete all bulk
+            # and state work on main before entering the blocking editor loop.
+            plugin, _ = self.load(normalized_controls(DEFAULTS))
+            restored = load_plugin(BUNDLE)
+            self.host_audio(plugin, source, 48000, 128)
+            bytes(plugin.raw_state)
+            parameters = plugin.parameters
+            parameters['program'].raw_value = 4 / (len(PROGRAMS) - 1)
+            parameters['link'].raw_value = 1.0
+            self.host_audio(plugin, source, 48000, 128)
+            factory_expected = normalized_controls({**DEFAULTS, 'Output': -3, 'Mode': 1, 'Drive': 35, 'Link': 1})
+            _, factory_replayed, factory_probe = self.state_replay_snapshot(plugin, restored)
+            self.assertEqual(factory_replayed, factory_expected)
+            expected = dict(factory_expected, pitch_st=value, formant_st=value)
+            close = Event()
+            watchdog_fired = Event()
+            errors, captured = [], {}
+            row = {'case': 'visible-link-feedback', 'primary': primary,
+                   'requested_normalized': value, 'expected_normalized': expected,
+                   'factory_state_replay': factory_probe,
+                   'sample_rate': 48000, 'block_size': 128, 'frames': len(source),
+                   'input_sha256': audio_hash(source)}
 
-        def work():
-            try:
-                self.exercise_edited_state_roundtrip(plugin, restored)
-                self.exercise_link_gestures(plugin)
-                self.exercise_uneven_link_burst(plugin, restored)
-            except BaseException as error:
-                errors.append(error)
-            finally:
+            def snapshot():
+                return {key: float(parameters[key].raw_value) for key in HOST_KEYS}
+
+            def work():
+                try:
+                    # Program feedback changes several cache coordinates, so
+                    # equality observes actual editor-loop delivery, not a cache
+                    # already filled by our explicit setters. Preserve the
+                    # separate ten-second cold-start gate and one-second move.
+                    started = time.monotonic()
+                    factory = snapshot()
+                    row['factory_initial_host_cache'] = factory
+                    while factory != factory_expected and time.monotonic() - started < 10.0 and not close.is_set():
+                        time.sleep(.01)
+                        factory = snapshot()
+                    row.update(factory_feedback_normalized=factory,
+                               factory_feedback_budget_seconds=10.0,
+                               factory_feedback_elapsed_seconds=time.monotonic() - started)
+                    self.assertEqual(factory, factory_expected, 'Factory editor feedback did not establish readiness')
+                    # JUCE performEdit readback also enters Pedalboard's next
+                    # input queue. Drain that stable feedback before the sole
+                    # changed primary; no state call or peer setter runs here.
+                    captured['feedback_drain'] = self.host_audio(plugin, source, 48000, 128)
+                    self.assertEqual(snapshot(), factory_expected)
+                    parameters[primary].raw_value = value
+                    row['immediate_host_cache'] = snapshot()
+                    captured['gesture'] = self.host_audio(plugin, source, 48000, 128)
+                    actual = snapshot()
+                    row['after_process_host_cache'] = actual
+                    started = time.monotonic()
+                    while actual != expected and time.monotonic() - started < 1.0 and not close.is_set():
+                        time.sleep(.01)
+                        actual = snapshot()
+                    row.update(eventual_controller=actual, feedback_budget_seconds=1.0,
+                               feedback_elapsed_seconds=time.monotonic() - started)
+                    self.assertEqual(actual, expected, 'Visible linked feedback did not reach the exact normalized pair')
+                except BaseException as error:
+                    errors.append(error)
+                finally:
+                    close.set()
+
+            def stop_on_deadline():
+                watchdog_fired.set()
                 close.set()
 
-        # Use the host's public editor lifecycle rather than creating a local
-        # platform event-pump framework. One serialized external control writer
-        # operates while the main thread services the actual native UI loop.
-        worker = Thread(target=work, name='VoxShift-host-control-writer', daemon=True)
-
-        def stop_on_deadline():
-            watchdog_fired.set()
-            close.set()
-
-        watchdog = Timer(editor_budget, stop_on_deadline)
-        watchdog.daemon = True
-        worker.start()
-        watchdog.start()
-        try:
-            plugin.show_editor(close)
-        finally:
-            close.set()
-            watchdog.cancel()
-            worker.join(timeout=3.0)
-            self.report['editor_lifecycle'] = {
-                'budget_seconds': editor_budget,
-                'elapsed_seconds': time.monotonic() - editor_started,
-                'watchdog_fired': watchdog_fired.is_set(),
-                'worker_finished': not worker.is_alive(),
-                'startup_readiness': 'Exact factory controller feedback within its separate ten-second startup gate before edited setters; interactive Link feedback remains one second',
-            }
+            remaining = editor_budget - (time.monotonic() - editor_started)
+            self.assertGreater(remaining, 0, 'Actual host/editor lifecycle exceeded its twenty-second budget')
+            worker = Thread(target=work, name='VoxShift-single-gesture-writer', daemon=True)
+            watchdog = Timer(remaining, stop_on_deadline)
+            watchdog.daemon = True
+            worker.start()
+            watchdog.start()
+            try:
+                plugin.show_editor(close)
+            finally:
+                close.set()
+                watchdog.cancel()
+                worker.join(timeout=3.0)
+                lifecycles.append({'primary': primary, 'worker_finished': not worker.is_alive(),
+                                   'watchdog_fired': watchdog_fired.is_set()})
+                self.report['editor_lifecycle'] = {'budget_seconds': editor_budget,
+                    'elapsed_seconds': time.monotonic() - editor_started, 'instances': lifecycles}
+                self.save()
+            self.assertFalse(worker.is_alive(), 'Actual host/editor writer did not finish within its bounded window')
+            self.assertFalse(watchdog_fired.is_set(), 'Actual host/editor lifecycle exceeded its bounded window')
+            state, replayed, probe = self.state_replay_snapshot(plugin, restored)
+            row.update(final_state_replay=probe, final_state_sha256=hashlib.sha256(state).hexdigest(),
+                       output_sha256={name: audio_hash(output) for name, output in captured.items()},
+                       writer_policy='One changed primary per fresh instance after exact factory feedback and a callback draining that feedback. State operations occur on main outside the public editor lifecycle.',
+                       scope='Actual native editor loop and programmatic host setter; no GUI-touch or arbitrary concurrent-writer claim')
+            if errors:
+                row['error'] = repr(errors[0])
+                self.report['failures'].append(row)
+                self.retain_postcondition_failure('visible-link-feedback-' + primary, errors[0], captured)
+                raise errors[0]
+            self.assertEqual(replayed, expected, 'Linked state replay drifted after editor close/provider flush')
+            row['exact'] = True
+            self.report['checks'].append(row)
             self.save()
-        self.assertFalse(worker.is_alive(), 'Actual host/editor control writer did not finish within the bounded window')
-        self.assertFalse(watchdog_fired.is_set(), 'Actual host/editor lifecycle exceeded its bounded window')
-        if errors:
-            # Capture the component's own state on the main thread after the
-            # host editor closes. Its canonical coordinates distinguish stale
-            # controller feedback from an actual coupled-state error.
-            before_state = {key: float(plugin.parameters[key].raw_value) for key in HOST_KEYS}
-            state = bytes(plugin.raw_state)
-            failure = self.destination / 'controller-feedback-postcondition-failure'
-            failure.mkdir(exist_ok=True)
-            (failure / 'after-editor-close.vst3-state').write_bytes(state)
-            roots = []
-            cursor = 0
-            while True:
-                start = state.find(b'<VOXSHIFT_VST3', cursor)
-                if start < 0:
-                    break
-                end = state.find(b'/>', start)
-                if end < 0:
-                    break
-                roots.append(dict(ET.fromstring(state[start:end+2]).attrib))
-                cursor = end + 2
-            details = {'case': 'controller-feedback-state-after-editor-close',
-                'before_raw_state_controller': before_state,
-                'after_raw_state_controller': {key: float(plugin.parameters[key].raw_value) for key in HOST_KEYS},
-                'canonical_xml_roots': roots, 'state_bytes': len(state),
-                'state_sha256': hashlib.sha256(state).hexdigest(), 'retained_state': str(failure)}
-            write_json(failure / 'state-inspection.json', details)
-            self.report['failures'].append(details)
-            self.save()
-            raise errors[0]
-        for row in self.report['checks']:
-            if row['case'] in ('visible-link-gestures', 'actual-host-state', 'visible-link-uneven-burst'):
-                row.update(
-                    event_loop='Pedalboard show_editor(close_event) public native editor lifecycle',
-                    writer_policy='One serialized external parameter/audio writer while the main thread services the GUI; no arbitrary concurrent-writer guarantee')
-        self.save()
 
     def test_06_actual_host_mono_negotiation_matches_duplicated_native_left(self):
         captured = {}

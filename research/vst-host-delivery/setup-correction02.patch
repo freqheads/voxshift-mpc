@@ -1,0 +1,81 @@
+--- a/tests/test_vst3_host.py
++++ b/tests/test_vst3_host.py
+@@ -318,8 +318,17 @@
+             self.assertEqual(parameters['program'].string_value, PROGRAMS[4])
+             self.assertEqual(factory_replayed, factory_expected,
+                              'Factory state replay must match before edited controls are written')
+-            # Finish the factory program's audio/controller delivery before
+-            # editing. Its display alone does not prove callback delivery.
++            # A dispatcher flush does not refresh the first instance's stale
++            # controller/cache values. Publicly restore its accepted factory
++            # state before edits, so Mode 0 is a real change from factory Mode .5.
++            # This explicit setup restore resets DSP history on the next block;
++            # it occurs before edited delivery, never within the uneven burst.
++            first.raw_state = factory_state
++            factory_synced = {key: float(first.parameters[key].raw_value) for key in HOST_KEYS}
++            self.assertEqual(factory_synced, factory_expected)
++            self.assertEqual(bytes(first.raw_state), factory_state)
++            row.update(factory_setup_synchronized_normalized=factory_synced,
++                       factory_setup_policy='Main-thread public restore of the already accepted factory state synchronizes controller/cache; it requests a DSP-history reset before edited delivery.')
+             parameters['link'].raw_value = 0.0
+             for key in HOST_KEYS:
+                 if key != 'link':
+@@ -425,6 +434,7 @@
+             steps.append(row)
+             self.assertEqual(actual, expected,
+                              'State replay differs from the exact expected normalized pair: ' + name)
++            return state
+ 
+         try:
+             # State validation precedes these gestures on the same instance.
+@@ -449,7 +459,13 @@
+             # Every transaction also completes a main-thread provider flush.
+             parameters['link'].raw_value = 0.0
+             expected['link'] = 0.0
+-            settle('unlink_keeps_equal_positions')
++            independent_setup = settle('unlink_keeps_equal_positions')
++            # Bulk independent setup must start with synchronized caches too:
++            # Pitch .75 otherwise equals its stale pre-Formant-move cache and
++            # may be suppressed although accepted Pitch is now .625.
++            plugin.raw_state = independent_setup
++            self.assertEqual(snapshot(), expected)
++            steps[-1]['independent_setup_policy'] = 'Main-thread public restore synchronizes the accepted unlinked setup before the unequal pair; resets history on its next callback. No restore occurs in the 96-gesture burst.'
+             parameters['pitch_st'].raw_value = .75
+             parameters['formant_st'].raw_value = .875
+             expected.update(pitch_st=.75, formant_st=.875)
+--- a/docs/api/validation.md
++++ b/docs/api/validation.md
+@@ -208,7 +208,15 @@
+ control, capture and restore calls then stay on the main thread, with actual
+ callbacks and explicit provider dispatcher flushes between transactions.
+ A second real instance replays each complete saved state and checks exact
+-normalized values before further edits. Edited controls include Quantize back
++normalized values before further edits. The first instance also publicly restores
++its accepted factory state before edited setters, and its accepted unlinked
++state before the independent unequal-pair setup. These declared setup restores
++synchronize its controller/cache and request a DSP-history reset on the next
++callback. A state read alone only flushes pending controller delivery; it does
++not refresh stale cache values. The retained first correction exposed this:
++Mode 0 still matched the stale cache after a factory change to Mode .5 and was
++not delivered as intended. No same-instance state restore or reset is performed
++within the 96-gesture burst; its state probes restore only the second instance. Edited controls include Quantize back
+ to Transpose and non-display-grid Floats. Both saved-state audio renders use the
+ same public `reset=True` initialization and require complete float32 byte
+ equality, unchanged controls and saved bytes. This remains a same-host state
+--- a/docs/VALIDATION.md
++++ b/docs/VALIDATION.md
+@@ -73,6 +73,14 @@
+ cohort, audio equality, native 13 parameter IDs and production adapter are
+ unchanged. [Host API details](api/validation.md#exported-vst3-host-checks) describe
+ provider flush/input-queue boundaries and the limits of state-replay evidence.
++
++The main-state check uses explicit public setup restores to synchronize the live
++controller/cache after factory selection and before independent unequal-pair
++setup. These request a next-callback history reset and are recorded as setup.
++Reading state alone does not refresh stale values: the retained first correction
++failed when requested Mode 0 still matched the stale host cache while factory
++state held Mode .5. The 96-gesture burst applies no state or reset to its live
++instance; only the separate probe instance receives replayed state.
+ 
+ The local ordering probe used Python 3.13.5; failed hosted CI used Python 3.12.10.
+ Both used Pedalboard 0.9.26. Local reproduction alone does not qualify the revised

@@ -55,6 +55,37 @@ installed build still had the reported neutral pad delay. Host buffers,
 converters and compensation add separate timing behavior; zero added plugin
 delay is not zero total monitoring delay.
 
+## Actual-host control delivery
+
+An actual Pedalboard 0.9.26 ordering probe on Studio consumer `db261ca` reproduced
+the retained Link CI failure. After independent Pitch `.75`/Formant `.875`, a
+later controller copy delivered after Link ON produced `.875/.875`. Completing
+that provider dispatcher on the main thread before relinking produced the
+required `.75/.75`. The failed CI record is retained; it is not replaced by a
+passing duplicate job or a tolerance change.
+
+The host checks now distinguish main-thread control/state transactions, exact
+public state replay and visible editor-loop feedback. The 90 Pitch/six Formant
+burst keeps every 128-frame callback and its full fixture/tail. Its live cache is
+diagnostic; state replay is the exact per-step oracle. Separate fresh-instance
+single-primary editor checks retain one-second exact feedback, ten-second cold
+readiness and the twenty-second total watchdog. The 81 static native/export
+cohort, audio equality, native 13 parameter IDs and production adapter are
+unchanged. [Host API details](api/validation.md#exported-vst3-host-checks) describe
+provider flush/input-queue boundaries and the limits of state-replay evidence.
+
+The main-state check uses explicit public setup restores to synchronize the live
+controller/cache after factory selection and before independent unequal-pair
+setup. These request a next-callback history reset and are recorded as setup.
+Reading state alone does not refresh stale values: the retained first correction
+failed when requested Mode 0 still matched the stale host cache while factory
+state held Mode .5. The 96-gesture burst applies no state or reset to its live
+instance; only the separate probe instance receives replayed state.
+
+The local ordering probe used Python 3.13.5; failed hosted CI used Python 3.12.10.
+Both used Pedalboard 0.9.26. Local reproduction alone does not qualify the revised
+check on Python 3.12, other hosts, GUI touch or hardware.
+
 ## Experimental rolling builds
 
 The current source adds an inclusive **110 Hz confirmed-fundamental eligibility

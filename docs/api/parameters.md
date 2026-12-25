@@ -49,10 +49,17 @@ then apply Link last. If Link is enabled, the accepted Formant becomes Pitch,
 even when the requested snapshot supplied a different Formant. During VST3
 processing, use actual delivery boundaries: deliver Link OFF, edit while OFF,
 then deliver Link ON. Hosts can coalesce same-callback OFF/ON writes or reorder
-parameter queues. Prefer the guarded state/program API for whole-state recall.
+parameter queues. In Pedalboard 0.9.26, worker setters additionally queue a deferred
+controller copy: complete its explicit main-thread `raw_state` flush before
+changing transaction authority, such as enabling Link. A readable host cache and
+a callback alone do not prove that this channel has finished. Prefer the guarded
+state/program API for whole-state recall.
 The native render adapter exposes its setter policy through `control_order`;
-see [validation APIs](validation.md). Test accepted controller and processor
-values rather than assuming a setter's request is the final value. The VST3
+see [validation APIs](validation.md). Record live host caches separately from
+public state-replay observations; neither a setter return nor a cache read proves
+complete controller/component delivery. Full state replay also follows the
+host's component/controller stream ordering and is not a direct component decoder.
+The VST3
 adapter publishes coupled notifications from its message loop. Native MPC
 setters notify the host synchronously on the calling thread; the host must
 serialize these calls according to its native parameter contract.
