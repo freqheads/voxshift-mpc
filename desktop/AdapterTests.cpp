@@ -110,7 +110,9 @@ static std::vector<uint8_t> legacyChunk(const VoxShift& schema,float pitch,float
 }
 static void checkLegacyState(){
     for(int extraVersion:{0,1,2})for(const auto pair:std::array<std::array<float,2>,5>{{{{-5,0}},{{6,3}},{{12,12}},{{-12,-12}},{{12,-12}}}}){
-        VoxShift loaded;loaded.setProgram(3);
+        auto loadedOwner = std::make_unique<VoxShift>();
+        auto& loaded = *loadedOwner;
+        loaded.setProgram(3);
         const float pitch=loaded.param(1).toPlain(loaded.param(1).toNormalised(pair[0]));
         const float oldFormant=loaded.param(2).toPlain(loaded.param(2).toNormalised(pair[1]));
         const float oldVisible=extraVersion==2?vox::bound(pitch+oldFormant,-12,12):oldFormant;
@@ -123,7 +125,9 @@ static void checkLegacyState(){
         loaded.setNormalised(1,loaded.getNormalised(1));loaded.setNormalised(2,loaded.getNormalised(2));
         require(loaded.linkedEngineOffset()==oldFormant,"Repeated Link-on delivery discarded legacy overflow");
         const std::vector<uint8_t> saved=loaded.internalSaveState();
-        VoxShift restored;require(restored.internalLoadState(saved.data(),saved.size()),"Current MPC state rejected");
+        auto restoredOwner = std::make_unique<VoxShift>();
+        auto& restored = *restoredOwner;
+        require(restored.internalLoadState(saved.data(),saved.size()),"Current MPC state rejected");
         require(restored.getNormalised(1)==loaded.getNormalised(1)&&restored.getNormalised(2)==loaded.getNormalised(2)
             &&restored.linkedEngineOffset()==oldFormant,"Current native state lost migrated target");
         std::vector<uint8_t> extra;restored.saveExtraState(extra);
@@ -155,7 +159,9 @@ static void checkLegacyState(){
         restored.setNormalised(2,.125f);
         require(restored.getNormalised(1)==.125f&&restored.getNormalised(2)==.125f,
                 "Linked Formant move did not adopt equal-value Link");
-        VoxShift toggled;require(toggled.internalLoadState(saved.data(),saved.size()),"Saved legacy state rejected");
+        auto toggledOwner = std::make_unique<VoxShift>();
+        auto& toggled = *toggledOwner;
+        require(toggled.internalLoadState(saved.data(),saved.size()),"Saved legacy state rejected");
         const float before=toggled.getNormalised(1);toggled.setNormalised(3,0);
         require(toggled.linkedEngineOffset()==0&&toggled.getNormalised(1)==before&&toggled.getNormalised(2)==before,
                 "Explicit unlink changed positions or retained legacy offset");

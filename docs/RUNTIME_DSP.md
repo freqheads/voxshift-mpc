@@ -16,8 +16,44 @@ blocks come from the pinned [FreqHeads DSP Lab](DSP_LAB.md) headers.
 | Optional rolling pitch analysis | `RollingYin`, `FirF64`, `biquadTransposed`, `DelayLine<double>` | Guard and rolling profiles own their analysis coefficients, cadence, trust/novelty policy and evidence clocks. |
 
 The [engine API](api/engine.md) documents controls, lifecycle and buffer rules.
-The [DSP Lab runtime reference](https://github.com/freqheads/dsp-lab/blob/a9406cb434876ba8ab3d977e418b573e49b562d4/docs/RUNTIME_DSP.md)
+The [DSP Lab runtime reference](https://github.com/freqheads/dsp-lab/blob/6dc91ba3e5f86f51a395425db09dfcb7249752be/docs/RUNTIME_DSP.md)
 describes each shared block's arithmetic, ownership and preconditions.
+
+Both current requirements select DSP Lab commit
+`6dc91ba3e5f86f51a395425db09dfcb7249752be` (`1.2.0.dev26`). Its optional
+TwoSum and SoA pitch mechanisms are shared; VoxShift's capture/target helper
+contracts and acceptance remain local. See the
+[cycle-envelope API](api/cycle-envelope.md) and
+[current backend composition](ROLLING100_PITCH_BACKENDS073.md#current-published-composition).
+Package validation covers 226 Python tests (223 passed, three expected
+external-header skips) and 59 CMake tests. That shared result does not qualify
+a complete plugin's callback or sound. Historical studies below retain their
+original pin and measurement scope.
+
+The [startup batching study](../evidence/rolling-startup/REPORT.md) keeps the
+original 80 Hz–10 kHz detector and confirmed 110 Hz rendering gate. The proposed
+[70 Hz–15 kHz detector-only band](../evidence/pitch-analysis-band/REPORT.md)
+increased observed cold deadline misses and remains rejected. Neither filter
+acts on the audible signal. Startup batching changes the schedule of lag work,
+with unchanged readiness, history and publication cadence. Its simplest tested
+composition had two misses; the full composition had one across eleven timed
+cases, with nine cases left untimed by the prospective stop rule. All cold
+callbacks remain in the result; no default promotion follows from these runs.
+
+The [bounded-magnitude follow-up](../evidence/bounded-magnitude/REPORT.md)
+passed all twenty output-quality cases but retained two cold callback misses
+on its first timed case. Nineteen cases remained untimed. Its optional Natural
+measurements use the shared bounded hypotenuse API, with literal library
+fallback outside the declared domain and explicit rounding/environment rules.
+
+The current pin also traverses the cache's existing checked history spans in
+contiguous runs. Tap, channel, conversion and FMA order, ownership checks,
+layout and publication remain unchanged. The complete public runtime matrix
+passes all nine comparisons under both production and disabled contraction.
+On the MPC, all twenty candidate outputs and controls exactly matched the
+previous candidate, but the first complete callback screen still stopped on
+one cold miss after twelve timed cases; eight cases remained untimed. Numerical
+preservation and zero measured-cohort misses do not remove that cold failure.
 
 ## Build dependency
 
@@ -79,7 +115,7 @@ not a smaller-window setting of Studio. It uses these shared mechanisms:
 
 | Mechanism | Shared block | VoxShift policy |
 | --- | --- | --- |
-| Rolling pitch | `RollingYin` | 65–1,000 Hz search, rate-scaled 512-sample comparison window at 48 kHz, roughly 1,500 updates/second. |
+| Rolling pitch | `RollingYin` / optional `NeumaierRollingYin` | 65–1,000 Hz search; adaptive window includes the configured low-note period floor. At 44.1 kHz the current composition uses 704 comparison samples and a 29-sample estimate cadence, with 678 as the maximum search lag plus interpolation lag 679. |
 | Analysis shaping | `biquadTransposed` | 80 Hz high-pass and 10 kHz low-pass on mono analysis only; audible input stays full-band. |
 | Past samples | `DelayLine<double>` | Prepared history bounds cover completed waveform cycles and all sinc taps. |
 | Interpolation | `WindowedSincReader<double,64,1024>` | Prepared cutoff 1, linear phase-table interpolation; checked real past support and cyclic phase-table reads. |
@@ -100,6 +136,21 @@ Settle::absoluteTolerance>` with the existing per-sample 1 ms coefficient and
 `1e-9` tolerance, reaching an exact dry endpoint before table reads stop.
 The threshold/topology stay local; shared headers and the immutable pin are
 unchanged. See [routing and qualification](ROLLING_110HZ_ROUTING.md).
+
+The [follow-on latency study](ROLLING_LATENCY_ROUND2.md) adds an optional
+caller for `NeumaierRollingYin::applyNegativeDifferencePolicy`. Its default is
+disabled. The shared method stages literal current-window repairs for finite
+negative lag differences; VoxShift supplies fixed scratch, a per-application
+pair-work budget and the adaptive tracker eligibility guard. It retains the
+same estimate clock and does not shorten analysis history. Suspended getters
+expose detached counters without changing the native observer schema.
+
+The same pin includes `PreparedFloatDeltaSincReader`, a separate opt-in owner
+with setup-prepared float coefficient differences. Its lifetime requires
+round-to-nearest and its setup can change floating-point exception timing.
+Availability in the shared package does not qualify either API's complete
+consumer sound, response or callback cost. Ordinary rolling and Studio builds
+retain their existing selections until an explicit build policy opts in.
 
 Both selected rolling compositions physically omit output rings and report zero queued samples. This
 does not remove source/model age or prove universal sub-2 ms transformed output.

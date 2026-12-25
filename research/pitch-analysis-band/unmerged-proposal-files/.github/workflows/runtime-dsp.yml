@@ -1,0 +1,42 @@
+name: Runtime DSP source parity
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  parity:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -r requirements-dsp-lab.txt
+      # Keep the corrected P100 source with local kernels available in shallow CI.
+      - run: git fetch --depth=1 origin ba4fdae87889c9c8f4021a6e4669252de7ecfc8c
+      - run: python tests/runtime_reuse.py --component fft --output build/runtime-reuse-fft.json
+      - run: python tests/runtime_reuse.py  --output build/runtime-reuse.json
+      # This second recipe catches accidental changes to contraction boundaries.
+      - run: python tests/runtime_reuse.py  --fp-contract off --output build/runtime-reuse-other-fp.json
+      - name: Public current-source runtime compositions
+        run: python tests/throughput_runtime.py --output build/throughput-runtime-default
+      - name: Public runtime compositions with alternate contraction
+        run: python tests/throughput_runtime.py --fp-contract off --output build/throughput-runtime-off
+      - name: Confirmed 110 Hz rolling route
+        run: python tests/rolling110_gate.py --output build/rolling110-paired-session
+      - name: Detector-only pitch filter and full-band audio
+        run: python -m unittest discover -s tests -p test_pitch_analysis_band.py -v
+      - name: Confirmed 110 Hz strict and guided routes
+        run: python tests/rolling110_gate.py --runtime-profile strict --output build/rolling110-strict
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: runtime-dsp-${{ matrix.os }}
+          path: |
+            build/runtime-reuse*.json
+            build/throughput-runtime-*/summary.json
+            build/throughput-runtime-*/*.d
+            build/rolling110-*/summary.json
+            build/rolling110-*/*.d

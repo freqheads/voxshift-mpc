@@ -73,6 +73,13 @@ fits interpolation coefficients; it does not fit audio or measured output errors
 Ten double-precision basis results are cached per incoming stereo frame and
 evaluated with Clenshaw recurrence when the rolling model reads past samples.
 
+The original recurrence reference is **C. W. Clenshaw, “A note on the summation
+of Chebyshev series,” Mathematics of Computation 9(51), pp. 118–120, 1955**.
+[DOI:10.1090/S0025-5718-1955-0071856-0](https://doi.org/10.1090/S0025-5718-1955-0071856-0).
+The publisher-deposited Crossref record verifies the citation; its current
+journal label is Mathematics of Computation. The original full text was not
+reviewed here because both AMS access attempts returned 403.
+
 The original raw history remains the sole sample owner. Published cache frames
 carry source epochs and reset identity; missing, stale, unsafe or unsupported
 frames use the complete original interpolation path. Sample coordinates,
@@ -88,6 +95,14 @@ plugin. Frozen synthetic, high-frequency and quiet-band comparisons qualify only
 the tested candidate and tolerance. Natural recordings, independent control
 function, startup response, complete native callbacks and listening remain
 separate evidence.
+
+The [consumer integration notes](RUNTIME_DSP.md#optional-common-rolling-runtime-profiles)
+identify the selected cache policies. Paired-step recombination of Clenshaw
+and direct Chebyshev-to-power FIR conversion are local algebraic experiments.
+Neither is a published speed claim attributed to Clenshaw or the Farrow
+literature. They change evaluation arithmetic, retain the original sample
+support, and require their own numerical, complete-consumer and callback gates.
+A faster evaluation would not by itself shorten pitch-acquisition context.
 
 ## Pitch-tracker accumulation
 
@@ -133,6 +148,19 @@ buffer-refilling sections. It distinguishes inference throughput from the
 context required by the analysis transform. Its published real-time factors
 are not measurements on the MPC or guarantees of an immediate new-note estimate.
 No neural model is introduced into VoxShift by this review.
+
+A bounded additional check reviewed the full open author preprint of
+**Satwinder Singh, Ruili Wang and Yuanhang Qiu, “DeepF0: End-To-End Fundamental
+Frequency Estimation for Music and Speech Signals,” ICASSP 2021, pp. 61–65**.
+The conference publication is verified separately by
+[DOI:10.1109/ICASSP39728.2021.9414050](https://doi.org/10.1109/ICASSP39728.2021.9414050);
+the reviewed text is [arXiv:2102.06306v1](https://arxiv.org/abs/2102.06306v1).
+Its causal residual convolutions operate within 1,024-sample frames at 16 kHz
+(64 ms of input). The paper does not report a hop/timestamp contract, measured
+output latency, or inference CPU timing/platform; its RTX 2080 Ti is training
+hardware. Causal layers and fewer parameters do not establish streaming
+acquisition delay or MPC callback cost. This check supplied no qualifying new
+low-delay/CPU method and proposes no replacement tracker.
 
 Two additional verified sources inform alternatives and ambiguity handling:
 

@@ -1,0 +1,111 @@
+--- compare_software_alternative.py
++++ compare_full_startup24.py
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env python3
+-"""VoxShift startup24 simple/full policy over the existing SDK host/SSH and DSP Lab.
++"""Separate full-startup24 priority screen over the existing SDK/DSP Lab host.
+ 
+ No compiler, installer, app restart, scheduling or recording support. Root supplies
+ fresh matched SDK binaries/receipt. All device execution is through existing
+@@ -113,6 +113,18 @@
+ 
+ 
+ 
++
++def timing_case_order():
++    # New full-candidate plan: prior failed case first, then recovery/robot
++    # stresses. All original20 IDs remain exactly once; preflights stay original.
++    priority=('rich-110.5-p-12','recovery110.5-p+12','recovery220-p-12','rich220-hf-robot-drive100')
++    original=[case['id'] for case in cases()]
++    result=[*priority,*[case_id for case_id in original if case_id not in priority]]
++    if len(result)!=20 or len(set(result))!=20 or set(result)!=set(original):
++        raise ValueError('Priority timing order must contain all original20 cases exactly once')
++    return result
++
++
+ def observe_pitch(samples, channel):
+     result=yin_f0(samples,RATE,fmin=20.,fmax=3000.,threshold=.15,rms_floor=1.e-6,
+                   start_frame=len(samples)-RATE//2,stop_frame=len(samples),channel=channel)
+@@ -154,8 +166,8 @@
+         if allowed.get(str(library.resolve(strict=True)))!=sha256(library):
+             raise ValueError('Supplied '+role+' library is outside its current24 compiled build receipt')
+     composition=build_info.get('composition');kind=build_info.get('kind')
+-    if (composition,kind) not in (('simple','paired-session-startup-only'),('full','prior-full-composition-plus-startup')):
+-        raise ValueError('Explicit simple/full startup24 build kind required')
++    if (composition,kind)!=('full','prior-full-composition-plus-startup'):
++        raise ValueError('This separate priority screen requires build24-full composition')
+     rows = cases()
+     # Freeze source-only synthetic identities before any plugin output exists.
+     for case in rows:
+@@ -165,18 +177,18 @@
+     expected_inputs={case['id']:case['generated_synthetic_sha256'] for case in parent_input_plan['cases']}
+     if {case['id']:case['generated_synthetic_sha256'] for case in rows}!=expected_inputs:
+         raise ValueError('New source20 synthetic input bytes differ from frozen previous20 plan')
+-    value = dict(parent_input_plan=ident(args.parent_input_plan),schema='voxshift-startup24-callback-plan-v1', adapter=ident(OWN),
++    value = dict(parent_input_plan=ident(args.parent_input_plan),schema='voxshift-startup24-full-priority-callback-plan-v1', adapter=ident(OWN),
+         package=package(), probe_source=ident(PROBE_SOURCE), probe_recipe=ident(PROBE_RECEIPT),
+         build_receipt=ident(args.build_receipt), quality_receipt=ident(args.quality_receipt),
+         libraries={'reference': ident(args.baseline), 'pin17-reference':ident(args.pin17_reference), 'candidate': ident(args.candidate)},
+         quality_adapter=ident(QUALITY_ADAPTER), quality_source_binding=quality_module().source_binding(),
+         probe=ident(args.probe), remote_adapter=ident(args.remote_adapter),
+         sdk_snapshot=str(args.sdk_snapshot.resolve(strict=True)),
+-        source_root=str(root), cases=rows, orders=paired_order(PAIRS),
++        source_root=str(root), cases=rows, orders=paired_order(PAIRS), timing_case_order=timing_case_order(),
+         rate=RATE, block=BLOCK, warmup=WARMUP, iterations=ITERATIONS, deadline_seconds=DEADLINE,
+         candidate_composition=composition,build_kind=kind,
+         artifact_contract=build_info['artifact_contract']+' Both use publisheddev24 and SDK-O2 ordinaryA55; the originalpin17 reference must be full-output exact againstpin24reference across all20 untimed cases.',
+-        policy={'no_filtering_or_retries': True, 'comparison': 'Every case and each all/cold/measured cohort: candidate deadline-count,p99,max no greater than reference. Six paired p99/max differences also retained; no post-hoc tolerance.',
++        policy={'priority_screen': 'New full candidate/new plan, prospectively prioritizing the prior simple-candidate failure rich-110.5-p-12, then two recovery and robot stresses. All20 cases remain; all60 preflights use original order; paired orders and thresholds are unchanged. No case exclusion, retry or retrospective change to simple history.', 'no_filtering_or_retries': True, 'comparison': 'Every case and each all/cold/measured cohort: candidate deadline-count,p99,max no greater than reference. Six paired p99/max differences also retained; no post-hoc tolerance.',
+                 'absolute': 'Candidate zero misses and max<128/44100; mean<=2ms,p99<=2.4ms. Report separately from comparative outcome.',
+                 'quality': 'All20 fresh full-output scalar/local/complete-band/quiet-HF/applicable harmonic gates use named retained source functions and unchanged public safe policy, with calibration before outputs. Pin17->pin24reference output bytes must match. All60 own preflights and independent pitch gates precede ANY timing. Every timed full output/final controls/FP metadata must equal its own preflight.',
+                 'conditional_stop': 'After all60 untimed preflights pass, finish sixAB/BA pairs for each case. Stop BEFORE next case if candidate has any wall row>=deadline, any cohort p99>2.4ms or max>=deadline. Retain all collected rows, timed/untimed case lists and failed conditional outcome; no retries or success claim for remaining untimed cases.',
+@@ -186,9 +198,13 @@
+ 
+ def read_plan(path):
+     value = json.loads(path.read_text())
+-    if value.get('schema') != 'voxshift-startup24-callback-plan-v1' or value['adapter'] != ident(OWN):
++    if value.get('schema') != 'voxshift-startup24-full-priority-callback-plan-v1' or value['adapter'] != ident(OWN):
+         raise ValueError('Unexpected or changed plan/adapter')
+     if package() != value['package']: raise ValueError('Pinned interpreter changed')
++    if value.get('candidate_composition')!='full' or value.get('build_kind')!='prior-full-composition-plus-startup':
++        raise ValueError('Full-candidate priority plan required')
++    if value.get('timing_case_order')!=timing_case_order():
++        raise ValueError('Fixed prospective full-candidate timing order changed')
+     for key in ('parent_input_plan', 'probe_source', 'probe_recipe', 'build_receipt', 'quality_receipt', 'probe', 'remote_adapter'):
+         if ident(value[key]['path']) != value[key]: raise ValueError('Bound artifact changed: '+key)
+     for item in value['libraries'].values():
+@@ -221,9 +237,12 @@
+ def run(args):
+     value=read_plan(args.plan); out=args.output.resolve();out.mkdir(parents=True,exist_ok=False)
+     if not args.quiet_window or args.target not in ('native','device'): raise ValueError('Root must name the active serial quiet window')
+-    report=dict(schema='voxshift-startup24-callback-result-v1',status='preflights',plan=ident(args.plan),
++    report=dict(schema='voxshift-startup24-full-priority-callback-result-v1',status='preflights',plan=ident(args.plan),
+         target=args.target,quiet_window=args.quiet_window,started_unix=time.time(),observer_calibration=[],
+         scope=value['policy']['limits'],preflights={},pairs={},comparisons={},device={},temporary_cleanup='pending')
++    report['timing_case_order']=value['timing_case_order']
++    report['preflight_case_order']=[case['id'] for case in value['cases']]
++    report['recorded_timing_case_starts']=[]
+     save=lambda:write_json(out/'summary.json',report)
+     remote=None;directory=None
+     probe=value['probe']['path'];libraries={k:v['path'] for k,v in value['libraries'].items()}
+@@ -320,7 +339,10 @@
+         save()
+         if not report['numerical_quality']['pass']:raise ValueError('All20 unfitted numerical/spectral/quietHF/harmonic or pin17-to-pin24bridge gate failed before timing')
+         report['status']='timing';report['prospective_early_stop']=None;save()
+-        for case in value['cases']:
++        timing_cases={case['id']:case for case in value['cases']}
++        for case_id in value['timing_case_order']:
++            case=timing_cases[case_id]
++            report['recorded_timing_case_starts'].append(case_id);save()
+             entries=[]
+             for index,order in enumerate(value['orders']):
+                 pair={'order':order,'callback_summary':{}}
+@@ -351,7 +373,7 @@
+                      if metrics['wall']['misses_ge_deadline']>0 or metrics['wall']['p99']>.0024 or metrics['wall']['max']>=DEADLINE}
+             if failing:
+                 report['prospective_early_stop']={'after_complete_case':case['id'],'completed_pairs':PAIRS,'candidate_failed_cohorts':failing,
+-                    'rule':value['policy']['conditional_stop'],'remaining_cases_not_timed':[row['id'] for row in value['cases'] if row['id'] not in report['comparisons']]}
++                    'rule':value['policy']['conditional_stop'],'remaining_cases_not_timed':[case_id for case_id in value['timing_case_order'] if case_id not in report['comparisons']]}
+                 save();break
+         report['all_declared_cases_timed']=len(report['comparisons'])==len(value['cases'])
+         report['deadline_count_no_increase_observed_among_timed_cases']=all(g['deadline_count_no_worse'] for c in report['comparisons'].values() for g in c['gates'].values())

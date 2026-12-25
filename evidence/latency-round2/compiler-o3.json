@@ -1,0 +1,591 @@
+{
+  "schema": "voxshift-o3-study-v1",
+  "selected": false,
+  "reason": "MPC paired CPU medians below0.1percent; low65Hz deadline remains failed",
+  "quality": {
+    "schema": "voxshift-o3-finite-quality-v1",
+    "completed": true,
+    "dsp_lab_pin": "a9406cb434876ba8ab3d977e418b573e49b562d4",
+    "source_hashes": {
+      "AdaptiveVoiceTracker.h": "711353beb826f3f197e52554b8164155a34090a1e551d87dd708c82f117b1b40",
+      "CycleEnvelopePolicy.h": "65c0ffbdc805ab058147de8b5c527915eaca91c43cd065236fb6c2752d6985a0",
+      "CyclePhasePolicy.h": "5cfc1ec51d326f80acb1513ee095e704572b121ac467e24fb2a63569f35cd639",
+      "CycleResidualPhasePolicy.h": "824c85b1e440c78fb11121e10917734e864d3e6c1c7f6c42e45be9ab4bc29f77",
+      "CycleTransformPolicy.h": "5452d5101db49e69e18d62133232a2b377e8747b62b95c02572aafbfb7cf245a",
+      "GuidedStereoRealtimeEngine.h": "f8930510c1b776ef73cfa6e2c1f47b15b9dee766832357b4d8a9a81fb9ff8dd5",
+      "InnovationFormantPolicy.h": "6891a454742a6e1839c7f3703004a814237007cd0e44f7116f2c536edabda033",
+      "LowLatencyVoiceEngine.h": "46aa78dfb81fbade39702c0ee9875f335d946c859f2837f4882ba9edba69e66e",
+      "PitchCorrectionGuard.h": "d5cf0c7c272bc4a8669cd634a5b02131d2daa555ad011c0126994732b667fcb1",
+      "VoiceAnalysisReference.h": "d1b75a7060bb8aea00e400711b677968791e0133ed6bf6dca497135ab615eed4",
+      "VoiceEngine.h": "fb7d542cfa2fe3ea9c6cf437b2a0a2a2c02079d84c32db24006c5d0aa6c1b788",
+      "VoxShift.cpp": "fb6bcaa1684e6c576197c3e26675cc5869de1b5a501b2052f36e094cdee31dc9",
+      "VoxShiftRenderer.h": "58039f23d3d6d3c4d70ebecfd6397237fea0fc2f0646c74ce3a06c1c37a6c081",
+      "VoxShiftRuntimePolicy.h": "063abc444ab44b44da8a4ebd30a4ee72d0e7abb44622d3a9c1d896e470e13a35"
+    },
+    "cohort": {
+      "source_only_fixtures": 125,
+      "paired_cases": 250,
+      "actual_captures": 500,
+      "policy_failures": 0,
+      "raw_output_stems_diagnostics_exact_pairs": 250,
+      "thresholds_offsets_fits_masks_supports_unchanged": true
+    },
+    "artifacts": [
+      {
+        "path": "/private/tmp/voxshift-latency2/root/o3-quality001/run.py",
+        "sha256": "4e1018ccafae76b8796470dac25f79cd85ca7d086b7a6073c133b4f11a1a8613"
+      },
+      {
+        "path": "/private/tmp/voxshift-latency2/root/o3-quality001/freeze.json",
+        "sha256": "7e8a2441fa140417fd3674ab79dfa18d7decf4f886cbf1322f00d037e4a4e0bd"
+      },
+      {
+        "path": "/private/tmp/voxshift-latency2/root/o3-quality001/build.json",
+        "sha256": "5c94ba084bcd5c2d23ee7145b8387de4e37134303147bbf3891a83c8517afa02"
+      },
+      {
+        "path": "/private/tmp/voxshift-latency2/root/o3-quality001/summary.json",
+        "sha256": "c4f2621d45bc30318b8b18c7b6486f29fa929db552492edfc4157a148f5645df"
+      },
+      {
+        "path": "/private/tmp/voxshift-latency2/workers/022/SOURCE-FREEZE.json",
+        "sha256": "4a6c92edfd2e73ae8b2b657fa836c324b6138c09bc2f75e4b9005aadab151035"
+      }
+    ],
+    "optimizations": {
+      "0": "-O2",
+      "1": "-O3"
+    },
+    "metadata_flags_fixed": 1,
+    "scope": "Original250 finite paired scalar/diagnostic/spectral/quiet-HF/harmonic gates, production and off contraction; all raw output+10stems+serialized diagnostics exact. No timing, fault, independent response or production claim."
+  },
+  "timing": {
+    "native-o3003": {
+      "schema": "voxshift-latency2-o3003-aggregate-v1",
+      "target": "native-o3003",
+      "summary": {
+        "path": "/private/tmp/voxshift-latency2/root/native-o3003/summary.json",
+        "sha256": "c3d831e861db23c3e5396c595f712a1d25d49a86ea784ee060461ed4ac3d3327"
+      },
+      "script": {
+        "path": "/private/tmp/voxshift-latency2/root/summarize_o3003.py",
+        "sha256": "bf3f0190c75cb27240cdb44bbd7ad90bda97193b2f4680e44ace4ed5288f3d1a"
+      },
+      "binding": {
+        "path": "/private/tmp/voxshift-latency2/root/sdk_campaign003.py",
+        "sha256": "0124f49e4ae164c3a94b7a5180b488c3e2972e95e2c7e30cd4c49b4d9ce1764b"
+      },
+      "filtering": "none",
+      "physical_latency_claim": false,
+      "cases": {
+        "44100-128-harmonic65-o3-vs-o2": {
+          "paired_median_reduction_percent": {
+            "wall": 2.583439762762424,
+            "cpu": 2.5841790732039516
+          },
+          "reference": {
+            "deadline_seconds": 0.0029024943310657597,
+            "observed_wall_deadline_exceedances": 0,
+            "maximum_wall_deadline_fraction": 0.58454033203125,
+            "cpu_migrations": 0,
+            "cpu_ids": [
+              -1
+            ],
+            "filtering": "none",
+            "wall_seconds": {
+              "p50": 0.000543771,
+              "p95": 0.00061169365,
+              "p99": 0.0006570596699999997,
+              "max": 0.001696625,
+              "mean": 0.0004422517026367188
+            },
+            "cpu_seconds": {
+              "p50": 0.0005439999999999889,
+              "p95": 0.0006099999999999994,
+              "p99": 0.0006430000000000047,
+              "max": 0.0016500000000001513,
+              "mean": 0.00044139355468749976
+            },
+            "observed_wall_at_or_above_deadline": 0,
+            "deadline_pass": true,
+            "headroom_mean_pass": true,
+            "headroom_p99_pass": true,
+            "observed_cpu_at_or_above_deadline": 0,
+            "raw_records": [
+              {
+                "path": "/private/tmp/voxshift-latency2/root/native-o3003/44100-128-harmonic65-o3-vs-o2-pair0-reference.json",
+                "sha256": "3adc478af805d3d5e99b8d0a680616acc84eb78da055e85c11ce59b252b653b4"
+              },
+              {
+                "path": "/private/tmp/voxshift-latency2/root/native-o3003/44100-128-harmonic65-o3-vs-o2-pair1-reference.json",
+                "sha256": "cfc71084f09742cad9c91f18c39e75a56b462c70070e9532a7811ccf694ad826"
+              },
+              {
+                "path": "/private/tmp/voxshift-latency2/root/native-o3003/44100-128-harmonic65-o3-vs-o2-pair2-reference.json",
+                "sha256": "1dad7d34ff8983ad821fe05bd1ff9917eb7aa91cc33063abc3eee099aab86e27"
+              },
+              {
+                "path": "/private/tmp/voxshift-latency2/root/native-o3003/44100-128-harmonic65-o3-vs-o2-pair3-reference.json",
+                "sha256": "99aef0a0b3b3ec738197d003de4dc2b680a128b8489252944207b34d2b618a19"
+              },
+              {
+                "path": "/private/tmp/voxshift-latency2/root/native-o3003/44100-128-harmonic65-o3-vs-o2-pair4-reference.json",
+                "sha256": "10c3540ab6ade5e398e434a6303d51bbaad329338cf380abea8b87f86666ef76"
+              },
+              {
+                "path": "/private/tmp/voxshift-latency2/root/native-o3003/44100-128-harmonic65-o3-vs-o2-pair5-reference.json",
+                "sha256": "53fbaaca8e61da69712d47ef4754ac31abea3229a0a878ef6d9ca9db142c74b3"
+              }
+            ],
+            "callback_count": 12288
+          },
+          "candidate": {
+            "deadline_seconds": 0.0029024943310657597,
+            "observed_wall_deadline_exceedances": 0,
+            "maximum_wall_deadline_fraction": 0.4418468578125,
+            "cpu_migrations": 0,
+            "cpu_ids": [
+              -1
+            ],
+            "filtering": "none",
+            "wall_seconds": {
+              "p50": 0.000527166,
+              "p95": 0.0005825,
+              "p99": 0.0006237143299999999,
+              "max": 0.001282458,
+              "mean": 0.0004266650099283853
+            },
+            "cpu_seconds": {
+              "p50": 0.0005270000000000552,
+              "p95": 0.0005819999999999714,
+              "p99": 0.0006169999999999787,
+              "max": 0.0007699999999999929,
+              "mean": 0.0004264901529947919
+            },
+            "observed_wall_at_or_above_deadline": 0,
+            "deadline_pass": true,
+            "headroom_mean_pass": true,
+            "headroom_p99_pass": true,
+            "observed_cpu_at_or_above_deadline": 0,
+            "raw_records": [
+              {
+                "path": "/private/tmp/voxshift-latency2/root/native-o3003/44100-128-harmonic65-o3-vs-o2-pair0-candidate.json",
+                "sha256": "c894b7ef5cddc0b423c09404a7d080e9804ceb2113a9874fd07470aeee5b6757"
+              },
+              {
+                "path": "/private/tmp/voxshift-latency2/root/native-o3003/44100-128-harmonic65-o3-vs-o2-pair1-candidate.json",
+                "sha256": "b54330e4009b560283da36e25d77e24990e110febc2dfb5689fff464180c79db"
+              },
+              {
+                "path": "/private/tmp/voxshift-latency2/root/native-o3003/44100-128-harmonic65-o3-vs-o2-pair2-candidate.json",
+                "sha256": "21ca050c924701494e414343db868558f2ef66b0e6bef3f3b9562921a281fa56"
+              },
+              {
+                "path": "/private/tmp/voxshift-latency2/root/native-o3003/44100-128-harmonic65-o3-vs-o2-pair3-candidate.json",
+                "sha256": "ca79a89322a29da8c4f21d59bbf78669957996e10153422051244fd89ff0fe22"
+              },
+              {
+                "path": "/private/tmp/voxshift-latency2/root/native-o3003/44100-128-harmonic65-o3-vs-o2-pair4-candidate.json",
+                "sha256": "1a1f6d1476d2c65d5b9e9600e8f9e69b8feb8c45c2747c3093fcaff94be3d8ab"
+              },
+              {
+                "path": "/private/tmp/voxshift-latency2/root/native-o3003/44100-128-harmonic65-o3-vs-o2-pair5-candidate.json",
+                "sha256": "49d58dce09e77ca4957d97d0d579e602da674f479f7fe84e1888e9b94022e4d4"
+              }
+            ],
+            "callback_count": 12288
+          }
+        },
+        "44100-128-harmonic110-o3-vs-o2": {
+          "paired_median_reduction_percent": {
+            "wall": 3.2227665570023714,
+            "cpu": 3.141354540632346
+          },
+          "reference": {
+            "deadline_seconds": 0.0029024943310657597,
+            "observed_wall_deadline_exceedances": 6,
+            "maximum_wall_deadline_fraction": 4.18835167734375,
+            "cpu_migrations": 0,
+            "cpu_ids": [
+              -1
+            ],
+            "filtering": "none",
+            "wall_seconds": {
+              "p50": 0.000392375,
+              "p95": 0.00046223564999999997,
+              "p99": 0.0008555130799999997,
+              "max": 0.012156667,
+              "mean": 0.00035515470719401043
+            },
+            "cpu_seconds": {
+              "p50": 0.00039200000000005897,
+              "p95": 0.00046000000000001595,
+              "p99": 0.0006016500000000595,
+              "max": 0.0013729999999999576,
+              "mean": 0.00034810660807291677
+            },
+            "observed_wall_at_or_above_deadline": 6,
+            "deadline_pass": false,
+            "headroom_mean_pass": true,
+            "headroom_p99_pass": true,
+            "observed_cpu_at_or_above_deadline": 0,
+            "raw_records": [
+              {
+                "path": "/private/tmp/voxshift-latency2/root/native-o3003/44100-128-harmonic110-o3-vs-o2-pair0-reference.json",
+                "sha256": "ad993b4fd7192f28337b4ba9a1296971df2c8c25d3fb9f5da0e67e1ffd855b6b"
+              },
+              {
+                "path": "/private/tmp/voxshift-latency2/root/native-o3003/44100-128-harmonic110-o3-vs-o2-pair1-reference.json",
+                "sha256": "d91205aebc38301bb33ce273a98b2b1c236935c2b84e5415a107c4c375cc52f4"
+              },
+              {
+                "path": "/private/tmp/voxshift-latency2/root/native-o3003/44100-128-harmonic110-o3-vs-o2-pair2-reference.json",
+                "sha256": "4eaa93faaeb063fe90f5f073d58b79bac6bd4a942371459b8419de2cd12ddf32"
+              },
+              {
+                "path": "/private/tmp/voxshift-latency2/root/native-o3003/44100-128-harmonic110-o3-vs-o2-pair3-reference.json",
+                "sha256": "3f258ed981ca7a1d62ae2f4f6426b2df487291aaee95551e6cd8ba0005bfa4d6"
+              },
+              {
+                "path": "/private/tmp/voxshift-latency2/root/native-o3003/44100-128-harmonic110-o3-vs-o2-pair4-reference.json",
+                "sha256": "134c1f68a07025a14cf2198de03db042c03105a628834dc60cee3b77bfa1af78"
+              },
+              {
+                "path": "/private/tmp/voxshift-latency2/root/native-o3003/44100-128-harmonic110-o3-vs-o2-pair5-reference.json",
+                "sha256": "64234a92e270db404cd0518bae482889313f6852e1587f4336a13806aaf98a92"
+              }
+            ],
+            "callback_count": 12288
+          },
+          "candidate": {
+            "deadline_seconds": 0.0029024943310657597,
+            "observed_wall_deadline_exceedances": 0,
+            "maximum_wall_deadline_fraction": 0.33095086171875,
+            "cpu_migrations": 0,
+            "cpu_ids": [
+              -1
+            ],
+            "filtering": "none",
+            "wall_seconds": {
+              "p50": 0.0003804165,
+              "p95": 0.00043719365,
+              "p99": 0.00046321891999999995,
+              "max": 0.000960583,
+              "mean": 0.00033162419734700526
+            },
+            "cpu_seconds": {
+              "p50": 0.0003809999999999647,
+              "p95": 0.00043599999999999195,
+              "p99": 0.00045999999999991577,
+              "max": 0.0005279999999999729,
+              "mean": 0.0003315364583333337
+            },
+            "observed_wall_at_or_above_deadline": 0,
+            "deadline_pass": true,
+            "headroom_mean_pass": true,
+            "headroom_p99_pass": true,
+            "observed_cpu_at_or_above_deadline": 0,
+            "raw_records": [
+              {
+                "path": "/private/tmp/voxshift-latency2/root/native-o3003/44100-128-harmonic110-o3-vs-o2-pair0-candidate.json",
+                "sha256": "e4695f43f5dc3a92c157c5b35ded3002394b1736ef75237bea9ff134eb12f579"
+              },
+              {
+                "path": "/private/tmp/voxshift-latency2/root/native-o3003/44100-128-harmonic110-o3-vs-o2-pair1-candidate.json",
+                "sha256": "df1827125c66c90c29f0de0863379e7fe5cb24195fcd3cf423c2c63e128da0a2"
+              },
+              {
+                "path": "/private/tmp/voxshift-latency2/root/native-o3003/44100-128-harmonic110-o3-vs-o2-pair2-candidate.json",
+                "sha256": "d98f244a421a1f733f1c38ae1f539652d7c1514ec39a649b6ccee272d7f3168e"
+              },
+              {
+                "path": "/private/tmp/voxshift-latency2/root/native-o3003/44100-128-harmonic110-o3-vs-o2-pair3-candidate.json",
+                "sha256": "f2b81e5791a782e46ddb83798cc0afe1934b110ba4caa9a3c3ac84bb8f573f47"
+              },
+              {
+                "path": "/private/tmp/voxshift-latency2/root/native-o3003/44100-128-harmonic110-o3-vs-o2-pair4-candidate.json",
+                "sha256": "9be1588681b4e75358b2db1f2c0b5e175ceb07b49f65cc7a54a57c31c79c852e"
+              },
+              {
+                "path": "/private/tmp/voxshift-latency2/root/native-o3003/44100-128-harmonic110-o3-vs-o2-pair5-candidate.json",
+                "sha256": "8deeefc5f8e4aa48d1c2b59a188e88a5c024cfdb3b5bb6e3c47873c5a8703e8f"
+              }
+            ],
+            "callback_count": 12288
+          }
+        }
+      }
+    },
+    "mpc-o3003": {
+      "schema": "voxshift-latency2-o3003-aggregate-v1",
+      "target": "mpc-o3003",
+      "summary": {
+        "path": "/private/tmp/voxshift-latency2/root/mpc-o3003/summary.json",
+        "sha256": "6be85921b8bddd443ea8116c7852a984a1afc1182900d8c2b539de8eb82940ad"
+      },
+      "script": {
+        "path": "/private/tmp/voxshift-latency2/root/summarize_o3003.py",
+        "sha256": "bf3f0190c75cb27240cdb44bbd7ad90bda97193b2f4680e44ace4ed5288f3d1a"
+      },
+      "binding": {
+        "path": "/private/tmp/voxshift-latency2/root/sdk_campaign003.py",
+        "sha256": "0124f49e4ae164c3a94b7a5180b488c3e2972e95e2c7e30cd4c49b4d9ce1764b"
+      },
+      "filtering": "none",
+      "physical_latency_claim": false,
+      "cases": {
+        "44100-128-harmonic65-o3-vs-o2": {
+          "paired_median_reduction_percent": {
+            "wall": 0.062003710463331974,
+            "cpu": 0.02745120165209003
+          },
+          "reference": {
+            "deadline_seconds": 0.0029024943310657597,
+            "observed_wall_deadline_exceedances": 38,
+            "maximum_wall_deadline_fraction": 1.23051093046875,
+            "cpu_migrations": 1,
+            "cpu_ids": [
+              4,
+              6,
+              7
+            ],
+            "filtering": "none",
+            "wall_seconds": {
+              "p50": 0.002289351,
+              "p95": 0.0026538418,
+              "p99": 0.0027482297899999995,
+              "max": 0.003571551,
+              "mean": 0.0018084497685546877
+            },
+            "cpu_seconds": {
+              "p50": 0.002232124999999918,
+              "p95": 0.002319231149999945,
+              "p99": 0.0023417929999998434,
+              "max": 0.002828584999999939,
+              "mean": 0.00172867066088867
+            },
+            "observed_wall_at_or_above_deadline": 38,
+            "deadline_pass": false,
+            "headroom_mean_pass": true,
+            "headroom_p99_pass": false,
+            "observed_cpu_at_or_above_deadline": 0,
+            "raw_records": [
+              {
+                "path": "/private/tmp/voxshift-latency2/root/mpc-o3003/44100-128-harmonic65-o3-vs-o2-pair0-reference.json",
+                "sha256": "32fd7fcdf78bcfb9976c826a2ee1b0ccd037a009cb46e59a936efebde6a0157f"
+              },
+              {
+                "path": "/private/tmp/voxshift-latency2/root/mpc-o3003/44100-128-harmonic65-o3-vs-o2-pair1-reference.json",
+                "sha256": "d417026b479ed2ffeb804d06b79cd28757bc4934792fcc4c0eac180ae63f27a9"
+              },
+              {
+                "path": "/private/tmp/voxshift-latency2/root/mpc-o3003/44100-128-harmonic65-o3-vs-o2-pair2-reference.json",
+                "sha256": "04dc112b51c52e89bd6c367c15d0998b335bd63b46f7f36c035136b4793bd62c"
+              },
+              {
+                "path": "/private/tmp/voxshift-latency2/root/mpc-o3003/44100-128-harmonic65-o3-vs-o2-pair3-reference.json",
+                "sha256": "c3aff6de27e84d28836847e94f81d6257a5e5eff3d519c6ed3812575e021807f"
+              },
+              {
+                "path": "/private/tmp/voxshift-latency2/root/mpc-o3003/44100-128-harmonic65-o3-vs-o2-pair4-reference.json",
+                "sha256": "10994deaeff41b9678f714a7536bf40fa318caa752a7cbf03c90e88b6057e898"
+              },
+              {
+                "path": "/private/tmp/voxshift-latency2/root/mpc-o3003/44100-128-harmonic65-o3-vs-o2-pair5-reference.json",
+                "sha256": "376699c39b3ce174e83b5c531165f617c1e57fb00e2a11a558df61bc02c15097"
+              }
+            ],
+            "callback_count": 12288
+          },
+          "candidate": {
+            "deadline_seconds": 0.0029024943310657597,
+            "observed_wall_deadline_exceedances": 88,
+            "maximum_wall_deadline_fraction": 1.22769714375,
+            "cpu_migrations": 0,
+            "cpu_ids": [
+              4,
+              6
+            ],
+            "filtering": "none",
+            "wall_seconds": {
+              "p50": 0.002296059,
+              "p95": 0.002701195,
+              "p99": 0.002819092539999996,
+              "max": 0.003563384,
+              "mean": 0.0018543087930501304
+            },
+            "cpu_seconds": {
+              "p50": 0.0022338749999999408,
+              "p95": 0.0023205006500002234,
+              "p99": 0.0023429579999998396,
+              "max": 0.002819832999999994,
+              "mean": 0.001729556012695312
+            },
+            "observed_wall_at_or_above_deadline": 88,
+            "deadline_pass": false,
+            "headroom_mean_pass": true,
+            "headroom_p99_pass": false,
+            "observed_cpu_at_or_above_deadline": 0,
+            "raw_records": [
+              {
+                "path": "/private/tmp/voxshift-latency2/root/mpc-o3003/44100-128-harmonic65-o3-vs-o2-pair0-candidate.json",
+                "sha256": "8b1cc76b1bffb908fb5b39b46ef87a5f57dc33bcaf050ad2da0d0acafcdec96b"
+              },
+              {
+                "path": "/private/tmp/voxshift-latency2/root/mpc-o3003/44100-128-harmonic65-o3-vs-o2-pair1-candidate.json",
+                "sha256": "a09d4d5d84f787fc8a5cced592994c83bd94cf971faab43fae09667f827a6051"
+              },
+              {
+                "path": "/private/tmp/voxshift-latency2/root/mpc-o3003/44100-128-harmonic65-o3-vs-o2-pair2-candidate.json",
+                "sha256": "782831374bd236d0caeeada6c5b855c587553b8c1e3725fcf081f6c0eb1e1516"
+              },
+              {
+                "path": "/private/tmp/voxshift-latency2/root/mpc-o3003/44100-128-harmonic65-o3-vs-o2-pair3-candidate.json",
+                "sha256": "45d4c0990dd93ca5dbdef11de1eb887fab1c3f0ad1648f54fa53ede66959a96c"
+              },
+              {
+                "path": "/private/tmp/voxshift-latency2/root/mpc-o3003/44100-128-harmonic65-o3-vs-o2-pair4-candidate.json",
+                "sha256": "56abfb2c4436db4ce1b95ec654b857ecca33360bebecf47f9ba39b8133d072a2"
+              },
+              {
+                "path": "/private/tmp/voxshift-latency2/root/mpc-o3003/44100-128-harmonic65-o3-vs-o2-pair5-candidate.json",
+                "sha256": "41f6885efdb7d9a798912a4fa4c9ebbb9b37d2f7131f9bcfee4ec88031342b8c"
+              }
+            ],
+            "callback_count": 12288
+          }
+        },
+        "44100-128-harmonic110-o3-vs-o2": {
+          "paired_median_reduction_percent": {
+            "wall": -0.11577181900077615,
+            "cpu": 0.07214925132005834
+          },
+          "reference": {
+            "deadline_seconds": 0.0029024943310657597,
+            "observed_wall_deadline_exceedances": 0,
+            "maximum_wall_deadline_fraction": 0.78423064453125,
+            "cpu_migrations": 0,
+            "cpu_ids": [
+              4,
+              6,
+              7
+            ],
+            "filtering": "none",
+            "wall_seconds": {
+              "p50": 0.0015608945,
+              "p95": 0.001901424,
+              "p99": 0.0020099648299999997,
+              "max": 0.002276225,
+              "mean": 0.0013474201572265625
+            },
+            "cpu_seconds": {
+              "p50": 0.0015236670000000618,
+              "p95": 0.001650541999999844,
+              "p99": 0.0016750411299999435,
+              "max": 0.0018821249999999567,
+              "mean": 0.0012768888219401042
+            },
+            "observed_wall_at_or_above_deadline": 0,
+            "deadline_pass": true,
+            "headroom_mean_pass": true,
+            "headroom_p99_pass": true,
+            "observed_cpu_at_or_above_deadline": 0,
+            "raw_records": [
+              {
+                "path": "/private/tmp/voxshift-latency2/root/mpc-o3003/44100-128-harmonic110-o3-vs-o2-pair0-reference.json",
+                "sha256": "32b5e32626bd443dfe509242fd2a47d9700ca3e3f9cf7fe38a6b8dd67190f1a2"
+              },
+              {
+                "path": "/private/tmp/voxshift-latency2/root/mpc-o3003/44100-128-harmonic110-o3-vs-o2-pair1-reference.json",
+                "sha256": "d01fd0d0e9209099875300d9d1cac00cadc7a60f46a94b28f53d4e58bb3b96aa"
+              },
+              {
+                "path": "/private/tmp/voxshift-latency2/root/mpc-o3003/44100-128-harmonic110-o3-vs-o2-pair2-reference.json",
+                "sha256": "1db3bdcbec3f9d4ede7a9d9ed7ac7f9e7b609ae21065119b0d0bc34a1fbe8350"
+              },
+              {
+                "path": "/private/tmp/voxshift-latency2/root/mpc-o3003/44100-128-harmonic110-o3-vs-o2-pair3-reference.json",
+                "sha256": "24553ee7621d0621b9a2c47ce5dbef5787330d907833296b4a41371b7390862f"
+              },
+              {
+                "path": "/private/tmp/voxshift-latency2/root/mpc-o3003/44100-128-harmonic110-o3-vs-o2-pair4-reference.json",
+                "sha256": "ee7f6ce7828c535fa8807480328be06b46358f28636fcbcd679a08f016a76d6e"
+              },
+              {
+                "path": "/private/tmp/voxshift-latency2/root/mpc-o3003/44100-128-harmonic110-o3-vs-o2-pair5-reference.json",
+                "sha256": "49517cdaa4d915be84314689d8baada5aa7ee9ce987e3f103454ec1d95821584"
+              }
+            ],
+            "callback_count": 12288
+          },
+          "candidate": {
+            "deadline_seconds": 0.0029024943310657597,
+            "observed_wall_deadline_exceedances": 0,
+            "maximum_wall_deadline_fraction": 0.7168014,
+            "cpu_migrations": 1,
+            "cpu_ids": [
+              4,
+              6,
+              7
+            ],
+            "filtering": "none",
+            "wall_seconds": {
+              "p50": 0.001552874,
+              "p95": 0.001771629,
+              "p99": 0.0018787489199999995,
+              "max": 0.002080512,
+              "mean": 0.001328828728108724
+            },
+            "cpu_seconds": {
+              "p50": 0.0015207500000000707,
+              "p95": 0.0016487910000000383,
+              "p99": 0.0016744581300000827,
+              "max": 0.0018838740000000076,
+              "mean": 0.0012757317670084659
+            },
+            "observed_wall_at_or_above_deadline": 0,
+            "deadline_pass": true,
+            "headroom_mean_pass": true,
+            "headroom_p99_pass": true,
+            "observed_cpu_at_or_above_deadline": 0,
+            "raw_records": [
+              {
+                "path": "/private/tmp/voxshift-latency2/root/mpc-o3003/44100-128-harmonic110-o3-vs-o2-pair0-candidate.json",
+                "sha256": "fddaf43f082cdc1fdad845d548800543657d9c648426ee3123c1d83eca5e994d"
+              },
+              {
+                "path": "/private/tmp/voxshift-latency2/root/mpc-o3003/44100-128-harmonic110-o3-vs-o2-pair1-candidate.json",
+                "sha256": "b6c08165b87049593097ed78b54e8b759af27cffe18346843b0bff3321549461"
+              },
+              {
+                "path": "/private/tmp/voxshift-latency2/root/mpc-o3003/44100-128-harmonic110-o3-vs-o2-pair2-candidate.json",
+                "sha256": "6667142f4f1df37bd864d556d07a7250ab322ca94602970ad8b553b62c0718e8"
+              },
+              {
+                "path": "/private/tmp/voxshift-latency2/root/mpc-o3003/44100-128-harmonic110-o3-vs-o2-pair3-candidate.json",
+                "sha256": "8b3db5b598b503473551cd2547c88ec96173a273bcc03bacd1f4b8d02b6e8e02"
+              },
+              {
+                "path": "/private/tmp/voxshift-latency2/root/mpc-o3003/44100-128-harmonic110-o3-vs-o2-pair4-candidate.json",
+                "sha256": "1b13d034237337f637315d9e693570fb7101d74de2fe0890ab926fb6c3c1b876"
+              },
+              {
+                "path": "/private/tmp/voxshift-latency2/root/mpc-o3003/44100-128-harmonic110-o3-vs-o2-pair5-candidate.json",
+                "sha256": "ae70a972f3e724fffc83e9d3ed6aeb668f8b9874edba17413ee5f01b469dd518"
+              }
+            ],
+            "callback_count": 12288
+          }
+        }
+      }
+    }
+  },
+  "independent_audit": {
+    "worker": "036",
+    "receipt": {
+      "path": "/private/tmp/voxshift-latency2/workers/036/result.json",
+      "sha256": "50599413b97759c8ec4a7a26ea286a3cbb76b6f4c3ad40ada3ddddc4dcbf949f"
+    },
+    "status": "completed_receipts_consistent"
+  }
+}

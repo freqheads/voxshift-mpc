@@ -1,0 +1,59 @@
+{
+  "schema": "voxshift-dev25-frozen-raw-audit-adaptation-v1",
+  "created_utc": "2026-12-25T01:52:10.153458+00:00",
+  "origin": {
+    "path": "/private/tmp/voxshift-pitch-band-alternatives/device24-full001/audit/audit_raw.py",
+    "sha256": "7111e2e73f36db074bc4cd3159198d383a6d743b56fc881b7ed537bcaa725171"
+  },
+  "derived": {
+    "path": "/private/tmp/voxshift-bounded-magnitude25/device25-001/audit/audit_raw.py",
+    "sha256": "7b7fb74d2d08e5f113cef3437c8409bba704caf424016db79eb8a62dd588f112"
+  },
+  "changes": [
+    {
+      "from": "timed_ids==timing_order[:11],'eleven-case priority prefix'",
+      "to": "timed_ids==timing_order[:1],'one-case priority prefix'",
+      "count": 1
+    },
+    {
+      "from": "len(expected)==192,'132 timed+60preflight/no9case timings'",
+      "to": "len(expected)==72,'12 timed+60preflight/no19case timings'",
+      "count": 1
+    },
+    {
+      "from": "pin17_pin24_exact_pass",
+      "to": "pin17_pin25_exact_pass",
+      "count": 1
+    },
+    {
+      "from": "voxshift-startup24-full-independent-raw-audit-v1",
+      "to": "voxshift-startup25-full-independent-raw-audit-v1",
+      "count": 1
+    },
+    {
+      "from": "timed_files=132",
+      "to": "timed_files=12",
+      "count": 1
+    },
+    {
+      "from": "all_raw_callback_rows_included=302280",
+      "to": "all_raw_callback_rows_included=27480",
+      "count": 1
+    },
+    {
+      "from": "Eleven timed cases cannot establish results for9untimed cases",
+      "to": "One timed case cannot establish results for19untimed cases",
+      "count": 1
+    },
+    {
+      "from": "'timed_files':132",
+      "to": "'timed_files':12",
+      "count": 1
+    }
+  ],
+  "added_checks": [
+    "Bind exact prior118check source/build/plan report and plan identity.",
+    "Require recorded exact owned remote cleanup."
+  ],
+  "scope": "Path-relative root, cohort size, version-key/schema and descriptive count labels adapted; all raw checks, stats, clocks, >= deadline, cohorts and quality/pitch logic unchanged. No render/device/benchmark."
+}

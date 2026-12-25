@@ -1,0 +1,593 @@
+diff --git a/.github/workflows/runtime-dsp.yml b/.github/workflows/runtime-dsp.yml
+--- a/.github/workflows/runtime-dsp.yml
++++ b/.github/workflows/runtime-dsp.yml
+@@ -26,6 +26,8 @@
+         run: python tests/throughput_runtime.py --fp-contract off --output build/throughput-runtime-off
+       - name: Confirmed 110 Hz rolling route
+         run: python tests/rolling110_gate.py --output build/rolling110-paired-session
++      - name: Detector-only pitch filter and full-band audio
++        run: python -m unittest discover -s tests -p test_pitch_analysis_band.py -v
+       - name: Confirmed 110 Hz strict and guided routes
+         run: python tests/rolling110_gate.py --runtime-profile strict --output build/rolling110-strict
+       - uses: actions/upload-artifact@v4
+diff --git a/docs/README.md b/docs/README.md
+--- a/docs/README.md
++++ b/docs/README.md
+@@ -26,6 +26,7 @@
+ | Review rolling qualification and remaining blockers | [Rolling campaign status](ROLLING100_STATUS.md) |
+ | Review callback efficiency and current low-frequency limits | [Rolling efficiency qualification](THROUGHPUT100_STATUS.md) |
+ | Evaluate immediate dry fallback below an estimated 110 Hz | [Rolling 110 Hz routing](ROLLING_110HZ_ROUTING.md) |
++| Understand the detector-only 70 Hz–15 kHz rolloffs | [Pitch-detection filtering](PITCH_ANALYSIS_BAND.md) |
+ | Read the sources behind interpolation and tracker experiments | [Efficiency research](THROUGHPUT100_RESEARCH.md) |
+ | Investigate output buffering and transformed response | [Streaming renderer experiment](REALTIME_RENDERER.md) |
+ | Change the MPC artwork and bindings | [Skin development](../mpc-skin/README.md) |
+diff --git a/docs/REALTIME_RENDERER.md b/docs/REALTIME_RENDERER.md
+--- a/docs/REALTIME_RENDERER.md
++++ b/docs/REALTIME_RENDERER.md
+@@ -63,8 +63,11 @@
+ `vox::RealtimeEngine` in
+ [`LowLatencyVoiceEngine.h`](../plugins/VoxShift/src/LowLatencyVoiceEngine.h)
+ combines a rolling pitch tracker, past-cycle spectral model and current
+-innovation. Its 80 Hz high-pass and 10 kHz low-pass affect pitch analysis only;
+-the tracker searches 65–1,000 Hz. The audible input remains full-band.
++innovation. Its 70 Hz high-pass and 15 kHz low-pass affect pitch detection only;
++the tracker searches 65–1,000 Hz. The audible input remains full-band. These
++second-order filters roll off out-of-band energy; they are not brick-wall
++cutoffs. At lower sample rates, the upper cutoff is limited to 47.5% of the
++sample rate. See [pitch-analysis filtering](PITCH_ANALYSIS_BAND.md).
+ 
+ Completed past waveform cycles are read using DSP Lab's checked windowed-sinc
+ reader and represented by a 2,048-point phase table. This FFT models a waveform
+diff --git a/docs/ROLLING100_ADAPTIVE_ANALYSIS.md b/docs/ROLLING100_ADAPTIVE_ANALYSIS.md
+--- a/docs/ROLLING100_ADAPTIVE_ANALYSIS.md
++++ b/docs/ROLLING100_ADAPTIVE_ANALYSIS.md
+@@ -25,8 +25,8 @@
+ 
+ ## Analysis composition
+ 
+-`legacyMid` keeps the old `.5*(left+right)` expression followed by the existing
+-80 Hz high-pass and `min(10000, rate*.475)` low-pass. Its default tracker and
++`legacyMid` keeps the old `.5*(left+right)` expression followed by an
++70 Hz high-pass and `min(15000, rate*.475)` low-pass. Its default tracker and
+ pitch-update arithmetic remain selected when adaptive analysis is disabled.
+ 
+ `stableEnergyChannel` gives left and right independent copies of those filters
+@@ -84,6 +84,10 @@
+ 
+ ## Frozen functional checks
+ 
++The historical results below used 80 Hz / 10 kHz rolloffs. Current rolling
++builds use the [70 Hz / 15 kHz detector-only band](PITCH_ANALYSIS_BAND.md);
++the archived results do not qualify that changed analysis feed.
++
+ Run against the immutable installed DSP Lab pin in a fresh output directory:
+ 
+ ```sh
+diff --git a/docs/ROLLING_110HZ_ROUTING.md b/docs/ROLLING_110HZ_ROUTING.md
+--- a/docs/ROLLING_110HZ_ROUTING.md
++++ b/docs/ROLLING_110HZ_ROUTING.md
+@@ -13,8 +13,8 @@
+ 
+ ## Signal path and timing
+ 
+-The tracker continues searching **65–1,000 Hz**, using the existing 80 Hz and
+-10 kHz analysis filters. Keeping the lower search range matters: raising its
++The tracker continues searching **65–1,000 Hz**, using the
++[70 Hz / 15 kHz detector-only filters](PITCH_ANALYSIS_BAND.md). Keeping the lower search range matters: raising its
+ minimum to 110 Hz could make a lower fundamental appear to be a higher harmonic.
+ Provisional crossing evidence alone never opens this route.
+ 
+@@ -42,7 +42,8 @@
+ recognizes the change.
+ 
+ The threshold applies to an **estimate**, so it cannot guarantee classification
+-of every true fundamental. A retained 109.5 Hz fixture with a 15 kHz component
++of every true fundamental. Under the earlier 80 Hz / 10 kHz analysis filters,
++a retained 109.5 Hz fixture with a 15 kHz component
+ produces approximately 110.16–110.23 Hz estimates and can become eligible. A
+ separate clean 109.5 Hz witness stays dry. Frequencies below the tracker's
+ 65 Hz search range, natural-vocal accuracy, boundary chatter and listening
+@@ -121,6 +122,11 @@
+ 
+ ## Recorded scope
+ 
++The results in this section were captured before the detector changed from
++80 Hz / 10 kHz to 70 Hz / 15 kHz. Current-source filtering and routing checks
++are described in [pitch-detection filtering](PITCH_ANALYSIS_BAND.md); the old
++binary's timing and audio results remain bound to that original source.
++
+ [Scalar evidence](../evidence/rolling110/validation.json) identifies the source,
+ shared pin, probes, binaries, reports and retained failures. All inputs are
+ synthetic diagnostics. No private recordings were read or transferred.
+@@ -130,7 +136,7 @@
+ | Complete engine routing | Pass at 44.1/48 kHz with strict and paired-session compositions: inclusive estimated boundary, confirmed/provisional evidence, low/high notes, stereo, threshold crossings, startup, silence recovery and downstream controls. Actual guided lanes also pass low/high, coherent, antiphase and mixed-note route checks. |
+ | Allocation and partitioning | No tick/reset C++ allocation or free, with interception positive control. Complete emitted streams match when tick calls are grouped as 1 or 128; this grouping is separate from a native callback. |
+ | Arithmetic and memory checks | Default contraction, contraction off, and AddressSanitizer/UndefinedBehaviorSanitizer pass. |
+-| Existing public integration | All nine current-source runtime comparisons pass, including Studio selection and explicit rolling compositions. This is not the entire research quality matrix. |
++| Existing public integration | All nine then-current-source runtime comparisons pass, including Studio selection and explicit rolling compositions. This is not the entire research quality matrix. |
+ | Actual native SDK library | All 17 cases pass: exact timed/untimed streams, actual zero reported queue, same-frame cold impulse, full-band low-note/noise fallback and independent stereo output-pitch observations. The tested shifted tones are within 0.564 cents of their expected steady F0; formant-envelope accuracy is not inferred from pure tones. |
+ | Mac native callback timing | The final run retains 36,648 complete 44.1 kHz/128-frame callbacks, including cold/warmup; maximum wall time 0.698 ms, zero misses against 2.902494 ms. Earlier runs and their raw timing rows also remain retained. This measures the Mac SDK library, not the MPC device/application or physical latency. |
+ 
+diff --git a/docs/RUNTIME_DSP.md b/docs/RUNTIME_DSP.md
+--- a/docs/RUNTIME_DSP.md
++++ b/docs/RUNTIME_DSP.md
+@@ -80,7 +80,7 @@
+ | Mechanism | Shared block | VoxShift policy |
+ | --- | --- | --- |
+ | Rolling pitch | `RollingYin` | 65–1,000 Hz search, rate-scaled 512-sample comparison window at 48 kHz, roughly 1,500 updates/second. |
+-| Analysis shaping | `biquadTransposed` | 80 Hz high-pass and 10 kHz low-pass on mono analysis only; audible input stays full-band. |
++| Analysis shaping | `biquadTransposed` | 70 Hz high-pass and 15 kHz low-pass for pitch detection only, with upper cutoff limited to `0.475*sampleRate`; audible input stays full-band. |
+ | Past samples | `DelayLine<double>` | Prepared history bounds cover completed waveform cycles and all sinc taps. |
+ | Interpolation | `WindowedSincReader<double,64,1024>` | Prepared cutoff 1, linear phase-table interpolation; checked real past support and cyclic phase-table reads. |
+ | Cycle spectrum | `Radix2FFT<2048,double>`, `PreparedRadix2FFT<8192,double>` | Historical R4 fixed phase tables or the selected natural profile's source-adaptive phase tables; common spectral scale and no STFT audio queue. |
+diff --git a/plugins/VoxShift/src/AdaptiveVoiceTracker.h b/plugins/VoxShift/src/AdaptiveVoiceTracker.h
+--- a/plugins/VoxShift/src/AdaptiveVoiceTracker.h
++++ b/plugins/VoxShift/src/AdaptiveVoiceTracker.h
+@@ -76,8 +76,8 @@
+     bool confirmedDespiteCrossingConflict = false;
+ };
+ 
+-// Analysis only: feed chronological, caller-owned 80-Hz high-pass / 10-kHz
+-// low-pass mono analysis samples (LP capped to .475*rate). Both mechanisms see
++// Analysis only: feed chronological, caller-owned filtered mono samples.
++// RealtimeEngine uses 70-Hz HP / 15-kHz LP (LP capped to .475*rate). Both mechanisms see
+ // that SAME filtered stream; no raw-audio verification is implied. Audible
+ // full-band audio, stereo policy, filters, gain tracking, smoothing, phase and
+ // capture/model decisions remain with the engine. No F0/event truth is input.
+diff --git a/plugins/VoxShift/src/LowLatencyVoiceEngine.h b/plugins/VoxShift/src/LowLatencyVoiceEngine.h
+--- a/plugins/VoxShift/src/LowLatencyVoiceEngine.h
++++ b/plugins/VoxShift/src/LowLatencyVoiceEngine.h
+@@ -922,10 +922,13 @@
+             adaptivePitchTracker_.prepare(adaptive);
+             pitchWindow_=int(adaptivePitchTracker_.result().fullRangeWindowSamples);
+         }
+-        pitchHighpass_=section(rate_,80.,true);pitchLowpass_=section(rate_,std::min(10000.,rate_*.475),false);
++        // Pitch detection only: second-order 70 Hz / 15 kHz rolloffs. At low
++        // sample rates, keep the upper cutoff below Nyquist. Raw histories,
++        // waveform modelling and the audible stereo path retain full bandwidth.
++        pitchHighpass_=section(rate_,70.,true);pitchLowpass_=section(rate_,std::min(15000.,rate_*.475),false);
+         for(std::size_t i=0;i<referenceHighpass_.size();++i){
+-            referenceHighpass_[i]=section(rate_,80.,true);
+-            referenceLowpass_[i]=section(rate_,std::min(10000.,rate_*.475),false);
++            referenceHighpass_[i]=section(rate_,70.,true);
++            referenceLowpass_[i]=section(rate_,std::min(15000.,rate_*.475),false);
+         }
+         VoiceAnalysisReferenceSettings reference;
+         reference.policy=settings_.analysisReference;reference.sampleRate=rate_;
+diff --git a/docs/PITCH_ANALYSIS_BAND.md b/docs/PITCH_ANALYSIS_BAND.md
+new file mode 100644
+--- /dev/null
++++ b/docs/PITCH_ANALYSIS_BAND.md
+@@ -0,0 +1,69 @@
++# Pitch-detection filtering
++
++Rolling builds use a **70 Hz high-pass and 15 kHz low-pass for pitch detection
++only**. The audible stereo input, cycle-model histories, processed signal and
++output are not passed through these filters. Changing the detector feed can
++change the pitch decisions and therefore the resulting effect, but it does
++not apply a 70 Hz–15 kHz EQ to the sound.
++
++The existing second-order Butterworth sections provide approximately −3 dB at
++each cutoff and 12 dB/octave asymptotic attenuation. Energy outside the band
++is attenuated rather than eliminated. The low-pass cutoff is
++`min(15000, 0.475*sampleRate)` Hz, keeping it below Nyquist at lower rates.
++Coefficients are prepared outside processing, and reset clears the filter
++histories. The change adds no sections, lookahead or output queue.
++
++Both adaptive and ordinary rolling pitch trackers receive the filtered feed.
++With `legacyMid`, it follows the existing half-sum of the stereo input. With
++`stableEnergyChannel`, each channel is filtered continuously before reference
++selection; the selected sample is not filtered a second time. Guided stereo
++uses the same policy for its common tracker and both rendering lanes.
++
++The pitch search remains **65–1,000 Hz**, and confirmed estimated pitch must
++still reach **110 Hz** to open canonical rolling's processed route. The filter
++cutoffs, detectable fundamental and render threshold serve different purposes.
++In-band harmonics can identify a fundamental below 70 Hz, and filtering does
++not guarantee a correct estimate. The existing off-band/boundary failure
++fixtures remain part of validation.
++
++This updates the rolling renderer's previous 80 Hz / 10 kHz detector filters.
++Studio and the archived optional Studio pitch-guard/source-filter studies keep
++their existing algorithms. Historical measurements retain their original
++sources, input hashes and results; they do not establish quality or CPU
++qualification for this changed feed. Studio remains the ordinary build
++default pending rolling's complete qualification.
++
++## Functional checks
++
++Run with the interpreter containing the published DSP Lab requirements pin:
++
++```sh
++python -m unittest discover -s tests -p test_pitch_analysis_band.py -v
++python tests/rolling110_gate.py --output /absolute/fresh-routing-report
++python tests/throughput_runtime.py --output /absolute/fresh-runtime-report
++```
++
++The three focused tests pass at 8, 22.05, 32, 44.1, 48, 96 and 192 kHz. They
++measure the actual filter sections, reference selection and reset/reprepare
++behavior. Exact full-band history and neutral/Mix-zero/Bypass output checks
++include 40 Hz and, where supported, 18 kHz. The routing tests also pass with
++strict and paired-session compositions and with contraction disabled; all nine
++public runtime comparisons pass. These are engine checks, not an installed
++MPC/VST3 host, listening or callback timing qualification.
++
++## CPU and underruns
++
++The change replaces coefficients in the existing sections. It adds no filters
++or per-sample processing stages. Pitch decisions can nevertheless change model
++capture and rendering work, so section counts alone cannot establish unchanged
++callback cost. Compare complete callbacks against the old detector settings,
++including low notes, routing boundaries, bright inputs, mode extremes and
++silence recovery. At 44.1 kHz and 128 frames, the deadline is 2.902494 ms.
++Retain every deadline miss and timing outlier. Standalone SDK callback timing
++and the installed MPC application's audio-device underrun count are separate
++measurements.
++
++The implementation uses DSP Lab's existing `biquadTransposed` kernel; VoxShift
++owns the cutoff policy and signal-chain placement. See
++[runtime integration](RUNTIME_DSP.md), [adaptive analysis](ROLLING100_ADAPTIVE_ANALYSIS.md)
++and [110 Hz routing](ROLLING_110HZ_ROUTING.md).
+diff --git a/tests/pitch_analysis_band_probe.cpp b/tests/pitch_analysis_band_probe.cpp
+new file mode 100644
+--- /dev/null
++++ b/tests/pitch_analysis_band_probe.cpp
+@@ -0,0 +1,262 @@
++// Actual rolling-engine detector filters and full-band audible-path regression.
++// DSP Lab supplies compilation, bounded scratch storage and byte comparison.
++#include "VoxShiftRenderer.h"
++#include <array>
++#include <cmath>
++#include <complex>
++#include <cstdio>
++#include <cstdlib>
++#include <iomanip>
++#include <iostream>
++#include <limits>
++#include <memory>
++#include <vector>
++
++#ifndef VOXSHIFT_TEST_BLOCK
++#define VOXSHIFT_TEST_BLOCK 128
++#endif
++
++namespace vox {
++struct RealtimeEngineTestAccess {
++    using Coefficients = std::array<double, 5>;
++    static Coefficients coefficients(const RealtimeEngine& e, int chain, bool high) {
++        const auto& s = chain == 0 ? (high ? e.pitchHighpass_ : e.pitchLowpass_) :
++            (high ? e.referenceHighpass_[std::size_t(chain - 1)] : e.referenceLowpass_[std::size_t(chain - 1)]);
++        return {s.b0, s.b1, s.b2, s.a1, s.a2};
++    }
++    static double mono(RealtimeEngine& e, double x) {
++        return e.pitchLowpass_.tick(e.pitchHighpass_.tick(x));
++    }
++    static double stable(RealtimeEngine& e, double l, double r) {
++        return e.stableFilteredAnalysis(l, r);
++    }
++    static double channel(RealtimeEngine& e, int chain, double x) {
++        if (!chain) return mono(e, x);
++        return e.referenceLowpass_[std::size_t(chain - 1)].tick(
++            e.referenceHighpass_[std::size_t(chain - 1)].tick(x));
++    }
++    static std::array<double, 12> states(const RealtimeEngine& e) {
++        return {e.pitchHighpass_.z1, e.pitchHighpass_.z2, e.pitchLowpass_.z1, e.pitchLowpass_.z2,
++            e.referenceHighpass_[0].z1, e.referenceHighpass_[0].z2,
++            e.referenceLowpass_[0].z1, e.referenceLowpass_[0].z2,
++            e.referenceHighpass_[1].z1, e.referenceHighpass_[1].z2,
++            e.referenceLowpass_[1].z1, e.referenceLowpass_[1].z2};
++    }
++    static auto reference(const RealtimeEngine& e) { return e.analysisReference_.observation(); }
++    static double raw(const RealtimeEngine& e, int channel, int age = 1) {
++#if VOXSHIFT_RUNTIME_PROFILE != 0
++        return e.channels_[std::size_t(channel)].raw.underlying().read(float(age));
++#else
++        return e.channels_[std::size_t(channel)].raw.read(double(age));
++#endif
++    }
++    static bool search(const RealtimeEngine& e, int rate) {
++        const auto& adaptive = e.adaptivePitchTracker_.result();
++        return e.pitchTracker_.minimumLag() == std::size_t(std::ceil(rate / 1000.)) &&
++            e.pitchTracker_.maximumLag() == std::size_t(std::floor(rate / 65.)) &&
++            adaptive.fullRangeRequiredHistorySamples - adaptive.fullRangeWindowSamples - 1 ==
++                std::size_t(std::floor(rate / 65.));
++    }
++};
++}
++
++namespace {
++using Access = vox::RealtimeEngineTestAccess;
++constexpr double Tau = 6.283185307179586476925286766559;
++constexpr double LowCutoff = 70.;
++constexpr std::array<int, 7> Rates{8000, 22050, 32000, 44100, 48000, 96000, 192000};
++std::uint64_t checks = 0, failures = 0;
++void check(bool ok, const char* message) {
++    ++checks;
++    if (!ok && ++failures <= 16) std::cerr << "FAIL: " << message << '\n';
++}
++template<class T> void emit(const T& value) {
++    if (std::fwrite(&value, sizeof value, 1, stdout) != 1) std::exit(3);
++}
++double amplitude(int rate, double frequency, std::size_t n) {
++    return .125 * std::sin(Tau * frequency * double(n) / rate + .31);
++}
++bool stablePoles(const Access::Coefficients& c) {
++    for (double v : c) if (!std::isfinite(v)) return false;
++    const auto root = std::sqrt(std::complex<double>(c[3] * c[3] - 4. * c[4], 0.));
++    return std::abs((-c[3] + root) * .5) < 1. && std::abs((-c[3] - root) * .5) < 1.;
++}
++double measuredDb(vox::RealtimeEngine& e, int rate, double frequency, int chain) {
++    e.reset();
++    const auto settle = std::size_t(std::ceil(rate * .15));
++    const auto count = std::size_t(std::ceil(rate * .30));
++    double in = 0., out = 0.;
++    for (std::size_t n = 0; n < settle + count; ++n) {
++        const double x = amplitude(rate, frequency, n), y = Access::channel(e, chain, x);
++        check(std::isfinite(y), "finite measured filter response");
++        if (n >= settle) { in += x * x; out += y * y; }
++    }
++    return 10. * std::log10(out / in);
++}
++void response(vox::RealtimeEngine& e, int rate) {
++    const double upper = std::min(15000., rate * .475);
++    for (int chain = 0; chain < 3; ++chain) {
++        check(Access::coefficients(e, chain, true) == Access::coefficients(e, 0, true), "all three HP coefficient sets match");
++        check(Access::coefficients(e, chain, false) == Access::coefficients(e, 0, false), "all three LP coefficient sets match");
++        check(stablePoles(Access::coefficients(e, chain, true)), "stable highpass poles");
++        check(stablePoles(Access::coefficients(e, chain, false)), "stable lowpass poles");
++        const double low = measuredDb(e, rate, LowCutoff, chain);
++        const double high = measuredDb(e, rate, upper, chain);
++        const double mid = measuredDb(e, rate, 1000., chain);
++        const double below = measuredDb(e, rate, 20., chain);
++        const double above = measuredDb(e, rate, std::min(upper * 1.20, rate * .49), chain);
++        check(low >= -3.2 && low <= -2.8, "70 Hz is the actual -3 dB boundary");
++        check(high >= -3.2 && high <= -2.8, "effective upper cutoff is the actual -3 dB boundary");
++        check(std::abs(mid) < .1, "1 kHz passband remains near unity");
++        check(below < -20. && below > -80., "low out-of-band material rolls off without a brick wall");
++        check(above < -3.8 && above > -80., "high out-of-band material rolls off without a brick wall");
++        for (double v : {low, high, mid, below, above}) emit(v);
++        std::cerr << "{\"kind\":\"response\",\"rate\":" << rate << ",\"chain\":" << chain
++            << ",\"low_hz\":" << LowCutoff << ",\"upper_hz\":" << upper
++            << ",\"low_db\":" << low << ",\"upper_db\":" << high
++            << ",\"mid_db\":" << mid << ",\"below_db\":" << below << ",\"above_db\":" << above << "}\n";
++    }
++}
++void references(vox::RealtimeEngine& e, int rate) {
++    // The same engine's independent mono/reference states start at zero. Exact
++    // equality observes actual Section::tick calls, including contraction.
++    for (int layout = 0; layout < 3; ++layout) {
++        e.reset();
++        for (std::size_t n = 0; n < 1024; ++n) {
++            const double x = amplitude(rate, 70., n) + amplitude(rate, 1000., n) * .25;
++            const double mono = Access::mono(e, x);
++            const double selected = Access::stable(e, layout == 2 ? 0. : x, layout == 1 ? -x : x);
++            check(mono == selected, "coherent/antiphase/right-only reference is filtered exactly once");
++            const auto o = Access::reference(e);
++            check(o.invalidFrames == 0 && o.sourceSamples == n + 1, "one reference selection per source sample");
++            if (n > 16) check(o.selected == (layout == 2 ? vox::VoiceAnalysisReferenceChannel::right :
++                vox::VoiceAnalysisReferenceChannel::left), "deterministic stereo analysis selection");
++            emit(selected);
++        }
++    }
++    e.reset();
++    for (std::size_t n = 0; n < std::size_t(rate / 5); ++n)
++        (void)Access::stable(e, amplitude(rate, 20., n) * 2., amplitude(rate, 1000., n));
++    check(Access::reference(e).selected == vox::VoiceAnalysisReferenceChannel::right,
++        "selection compares filtered energy rather than stronger raw off-band audio");
++}
++void resetAndReprepare(vox::RealtimeEngine& e, int rate, const vox::RealtimeSettings& settings) {
++    std::array<double, 257> expected{};
++    e.reset();
++    for (std::size_t n = 0; n < expected.size(); ++n)
++        expected[n] = Access::stable(e, amplitude(rate, 70., n), -amplitude(rate, 70., n));
++    for (int pass = 0; pass < 3; ++pass) {
++        if (pass == 0) e.reset();
++        else {
++            if (pass == 2) e.prepare(float(rate == 8000 ? 192000 : 8000), settings);
++            e.prepare(float(rate), settings);
++        }
++        for (std::size_t n = 0; n < expected.size(); ++n)
++            check(Access::stable(e, amplitude(rate, 70., n), -amplitude(rate, 70., n)) == expected[n],
++                "reset/same-rate/cross-rate reprepare retains deterministic filter state");
++    }
++}
++struct Input { float left, right; };
++Input fullBand(int rate, std::size_t n) {
++    const double upper = rate > 36000 ? 18000. : rate * .4;
++    return {float(amplitude(rate, 40., n) + amplitude(rate, upper, n) * .5),
++        float(-amplitude(rate, 40., n) * .75 + amplitude(rate, upper, n) * .25)};
++}
++void fullBandTick(vox::RealtimeEngine& e, int rate, const vox::RealtimeSettings& settings) {
++    for (int path = 0; path < 3; ++path) {
++        vox::Controls c;
++        if (path) { c.pitch = 7.; c.formant = -3.; }
++        if (path == 1) c.mix = 0.;
++        if (path == 2) { c.bypass = true; c.drive = .7f; c.gain = .3f; }
++        std::vector<Input> first;
++        for (int repeat = 0; repeat < 3; ++repeat) {
++            if (repeat == 2) e.prepare(float(rate), settings);
++            e.reset(c);
++            Input previous{};
++            for (std::size_t begin = 0; begin < 513; begin += VOXSHIFT_TEST_BLOCK) {
++                for (std::size_t n = begin; n < std::min<std::size_t>(513, begin + VOXSHIFT_TEST_BLOCK); ++n) {
++                    const auto input = fullBand(rate, n);
++                    float l = 0, r = 0; e.tick(input.left, input.right, l, r, c);
++                    check(l == input.left && r == input.right, "neutral/dry/bypass output is the exact current full-band sample");
++                    check(Access::raw(e, 0) == input.left && Access::raw(e, 1) == input.right,
++                        "actual audible raw history retains the exact unfiltered current sample");
++                    if (n) check(Access::raw(e, 0, 2) == previous.left && Access::raw(e, 1, 2) == previous.right,
++                        "actual raw history retains the previous unfiltered sample");
++                    check(e.latencySamples() == 0, "no output queue");
++                    if (!repeat) first.push_back({l, r});
++                    else check(l == first[n].left && r == first[n].right, "actual engine reset/reprepare deterministic output");
++                    previous = input; emit(l); emit(r);
++                }
++            }
++        }
++    }
++    vox::Controls c; e.reset(c);
++    for (int n = 0; n < 513; ++n) {
++        const Input input = n ? Input{0, 0} : Input{.25f, -.125f};
++        float l = 0, r = 0; e.tick(input.left, input.right, l, r, c);
++        check(l == input.left && r == input.right, "same-sample impulse with no queued output tail");
++    }
++    std::cerr << "{\"kind\":\"fullband\",\"rate\":" << rate
++        << ",\"low_hz\":40,\"high_hz\":" << (rate > 36000 ? 18000. : rate * .4)
++        << ",\"paths\":3,\"repetitions\":3,\"frames_per_path\":513}\n";
++}
++void actualTickAnalysis(vox::RealtimeEngine& e, vox::RealtimeEngine& expected, int rate,
++        const vox::RealtimeSettings& settings) {
++    for (bool adaptive : {false, true}) for (bool stable : {false, true}) {
++        auto selected = settings; selected.adaptivePitchAnalysis = adaptive;
++        selected.minimumRenderPitchHz = adaptive ? 110. : 0.;
++        selected.analysisReference = stable ? vox::VoiceAnalysisReferencePolicy::stableEnergyChannel :
++            vox::VoiceAnalysisReferencePolicy::legacyMid;
++        e.prepare(float(rate), selected); expected.prepare(float(rate), selected);
++        vox::Controls c; c.mix = 0.; e.reset(c); expected.reset(c);
++        for (std::size_t n = 0; n < 129; ++n) {
++            const auto input = fullBand(rate, n);
++            if (stable) (void)Access::stable(expected, input.left, input.right);
++            else (void)Access::mono(expected, .5 * (double(input.left) + double(input.right)));
++            float l = 0, r = 0; e.tick(input.left, input.right, l, r, c);
++            check(Access::states(e) == Access::states(expected), "actual adaptive/legacy tick filters the chosen reference exactly once");
++            check(l == input.left && r == input.right, "analysis branch does not replace audible samples");
++        }
++    }
++}
++void sanitation(vox::RealtimeEngine& e, vox::RealtimeEngine& expected, int rate,
++        const vox::RealtimeSettings& settings) {
++    e.prepare(float(rate), settings); expected.prepare(float(rate), settings);
++    vox::Controls c; c.mix = 0.; e.reset(c); expected.reset(c);
++    const std::array<float, 7> bad{std::numeric_limits<float>::quiet_NaN(),
++        std::numeric_limits<float>::infinity(), -std::numeric_limits<float>::infinity(), 9.f, -9.f, .125f, 0.f};
++    for (std::size_t n = 0; n < 257; ++n) {
++        const float l = n < bad.size() ? bad[n] : fullBand(rate, n).left;
++        const float r = n < bad.size() ? bad[bad.size() - 1 - n] : fullBand(rate, n).right;
++        const float cleanL = std::isfinite(l) ? std::clamp(l, -8.f, 8.f) : 0.f;
++        const float cleanR = std::isfinite(r) ? std::clamp(r, -8.f, 8.f) : 0.f;
++        float a = 0, b = 0, x = 0, y = 0;
++        e.tick(l, r, a, b, c); expected.tick(cleanL, cleanR, x, y, c);
++        check(a == cleanL && b == cleanR && a == x && b == y, "real tick sanitizes invalid input and recovers exact full-band output");
++        check(Access::states(e) == Access::states(expected), "invalid input cannot poison detector state");
++        check(Access::raw(e, 0) == cleanL && Access::raw(e, 1) == cleanR, "sanitized current samples reach actual history");
++        emit(a); emit(b);
++    }
++}
++}
++
++int main() {
++    std::cerr << std::setprecision(12);
++    auto engine = std::make_unique<vox::RealtimeEngine>();
++    auto expected = std::make_unique<vox::RealtimeEngine>();
++    const auto settings = voxshift_detail::rollingSettings();
++    check(settings.minimumRenderPitchHz == 110., "110 Hz rendering threshold is unchanged");
++    for (int rate : Rates) {
++        engine->prepare(float(rate), settings);
++        check(Access::search(*engine, rate), "actual legacy/adaptive pitch search retains 65..1000 Hz support");
++        response(*engine, rate); references(*engine, rate); resetAndReprepare(*engine, rate, settings);
++        fullBandTick(*engine, rate, settings);
++        actualTickAnalysis(*engine, *expected, rate, settings);
++        sanitation(*engine, *expected, rate, settings);
++    }
++    std::cerr << "{\"kind\":\"summary\",\"passed\":" << (failures ? "false" : "true")
++        << ",\"checks\":" << checks << ",\"failures\":" << failures
++        << ",\"rates\":7,\"filter_chains\":3,\"low_hz\":" << LowCutoff
++        << ",\"upper_hz\":15000,\"search_min_hz\":65,\"search_max_hz\":1000,\"render_min_hz\":110}\n";
++    return failures ? 1 : 0;
++}
+diff --git a/tests/test_pitch_analysis_band.py b/tests/test_pitch_analysis_band.py
+new file mode 100644
+--- /dev/null
++++ b/tests/test_pitch_analysis_band.py
+@@ -0,0 +1,91 @@
++"""Actual detector rolloffs and full-band rolling audio; bounded synthetic input."""
++from __future__ import annotations
++
++import importlib.util
++import json
++import os
++from pathlib import Path
++import platform
++import shutil
++import subprocess
++import unittest
++
++from dsp_lab.cpp import compare_programs, get_include
++
++ROOT = Path(__file__).resolve().parents[1]
++RATES = {8000, 22050, 32000, 44100, 48000, 96000, 192000}
++
++
++@unittest.skipUnless(shutil.which(os.environ.get('CXX', 'c++')), 'C++17 compiler unavailable')
++class PitchAnalysisBand(unittest.TestCase):
++    @classmethod
++    def setUpClass(cls):
++        spec = importlib.util.spec_from_file_location(
++            'pitch_band_runtime_build', ROOT / 'plugins/VoxShift/scripts/runtime_build.py')
++        runtime_build = importlib.util.module_from_spec(spec)
++        spec.loader.exec_module(runtime_build)
++        request = runtime_build.select('paired-session', 'rolling', explicit=True)
++        runtime_build.check_installed(request, ROOT)
++        flags = ['-std=c++17', '-O2', '-Wall', '-Wextra', '-pedantic',
++                 '-DVOXSHIFT_STUDIO_RENDERER=0', '-DVOXSHIFT_GUIDED_STEREO_RENDERER=0',
++                 '-DVOXSHIFT_REALTIME_TEST_ACCESS=1']
++        flags += ['-D' + value for value in runtime_build.definitions(request)]
++        if platform.system() == 'Darwin':
++            sdk = Path(subprocess.check_output(['xcrun', '--show-sdk-path'], text=True).strip())
++            flags += ['-isystem', str(sdk / 'usr/include/c++/v1')]
++        headers = ROOT / 'plugins/VoxShift/src'
++        try:
++            cls.comparison = compare_programs(
++                ROOT / 'tests/pitch_analysis_band_probe.cpp',
++                [headers, get_include()], [headers, get_include()],
++                compiler=os.environ.get('CXX', 'c++'),
++                flags=flags + ['-DVOXSHIFT_TEST_BLOCK=1'],
++                candidate_flags=flags + ['-DVOXSHIFT_TEST_BLOCK=128'], timeout=180)
++        except subprocess.CalledProcessError as error:
++            stderr = error.stderr.decode(errors='replace') if isinstance(error.stderr, bytes) else error.stderr
++            raise AssertionError(stderr or str(error)) from error
++        cls.records = [[json.loads(line) for line in variant['stderr'].splitlines()]
++                       for variant in cls.comparison['variants']]
++
++    def test_actual_filter_rolloffs_and_low_rate_clamp(self):
++        for records in self.records:
++            rows = [row for row in records if row['kind'] == 'response']
++            self.assertEqual(len(rows), len(RATES) * 3)
++            self.assertEqual({row['rate'] for row in rows}, RATES)
++            for row in rows:
++                with self.subTest(rate=row['rate'], chain=row['chain']):
++                    self.assertEqual(row['low_hz'], 70)
++                    self.assertEqual(row['upper_hz'], min(15000, row['rate'] * .475))
++                    self.assertGreaterEqual(row['low_db'], -3.2)
++                    self.assertLessEqual(row['low_db'], -2.8)
++                    self.assertGreaterEqual(row['upper_db'], -3.2)
++                    self.assertLessEqual(row['upper_db'], -2.8)
++                    self.assertLess(abs(row['mid_db']), .1)
++                    self.assertLess(row['below_db'], -20)
++                    self.assertGreater(row['below_db'], -80)
++                    self.assertLess(row['above_db'], -3.8)
++                    self.assertGreater(row['above_db'], -80)
++
++    def test_real_tick_history_stereo_lifecycle_and_sanitation(self):
++        for records in self.records:
++            summary = records[-1]
++            self.assertEqual(summary['kind'], 'summary')
++            self.assertTrue(summary['passed'], summary)
++            self.assertEqual(summary['failures'], 0)
++            self.assertGreater(summary['checks'], 100000)
++            self.assertEqual((summary['search_min_hz'], summary['search_max_hz'], summary['render_min_hz']),
++                             (65, 1000, 110))
++            rows = [row for row in records if row['kind'] == 'fullband']
++            self.assertEqual({row['rate'] for row in rows}, RATES)
++            self.assertTrue(all(row['low_hz'] == 40 and row['paths'] == 3 and row['repetitions'] == 3
++                                for row in rows))
++            self.assertTrue(all(row['high_hz'] == 18000 for row in rows if row['rate'] > 36000))
++
++    def test_one_and_128_tick_groupings_are_identical(self):
++        self.assertTrue(self.comparison['equal'], self.comparison)
++        self.assertIsNone(self.comparison['first_differing_byte'])
++        self.assertGreater(self.comparison['variants'][0]['bytes'], 0)
++
++
++if __name__ == '__main__':
++    unittest.main()

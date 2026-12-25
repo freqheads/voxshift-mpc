@@ -1,0 +1,145 @@
+--- a/src/CycleEnvelopePolicy.h
++++ b/src/CycleEnvelopePolicy.h
+@@ -3,6 +3,9 @@
+ #include "VoxShiftRuntimePolicy.h"
+ #include <dsp_lab/runtime_smoothing.hpp>
+ #include <dsp_lab/runtime_spline.hpp>
++#if VOXSHIFT_RESEARCH_BOUNDED_COMPLEX_MAGNITUDE
++#include <dsp_lab/runtime_bounded_hypot.hpp>
++#endif
+ #if defined(VOXSHIFT_RESEARCH_BOUNDED_NATURAL_EXP) && VOXSHIFT_RESEARCH_BOUNDED_NATURAL_EXP
+ #include <dsp_lab/runtime_bounded_exp.hpp>
+ #endif
+@@ -113,6 +116,23 @@
+ #endif
+ #endif
+ enum class CycleEnvelopeProfile { r4SignificantLines, vocal180Hz2F0, vocal300Hz3F0, sourceLineNaturalCubic };
++
++#if VOXSHIFT_RESEARCH_BOUNDED_COMPLEX_MAGNITUDE
++#if VOXSHIFT_RUNTIME_PROFILE != 3 || !VOXSHIFT_RESEARCH_ENVELOPE_MAGNITUDE_CACHE || !VOXSHIFT_RESEARCH_CAPTURE_ENVELOPE_PEAK_REUSE || !VOXSHIFT_RESEARCH_TARGET_MAGNITUDE_REUSE || !VOXSHIFT_RESEARCH_NATURAL_SOURCE_MAGNITUDE
++#error Bounded_complex_magnitude_requires_profile3_and_the_complete_Natural_magnitude_reuse_composition
++#endif
++// VoxShift selects where the shared approximation is admitted. Only Natural
++// source/target measurements participate; other profiles retain literal abs.
++// Caller promises stable binary64 RNE and masked traps, including ARM FZ0/1.
++// Value accuracy is bounded; library errno/status/trap parity is not promised.
++inline double cycleEnvelopeMeasuredMagnitude(const std::complex<double>& value,
++        CycleEnvelopeProfile profile) noexcept {
++    if (profile == CycleEnvelopeProfile::sourceLineNaturalCubic)
++        return dsp_lab::runtime::experimental::boundedNormalHypot(value.real(), value.imag(),
++            dsp_lab::runtime::experimental::HypotRnePolicy{}).value;
++    return std::abs(value);
++}
++#endif
+ 
+ template<int Capacity>
+ class BasicCycleEnvelopePolicy {
+@@ -429,7 +449,11 @@
+ #if VOXSHIFT_RESEARCH_NATURAL_SOURCE_MAGNITUDE
+     // Explicit caller precondition: source is exactly spectrum[h] from the most
+     // recent successful analyse(), unchanged since analysis, and magnitude is
+-    // the same std::abs(source) result. The caller must retain FE_TONEAREST.
++    // the same measured magnitude result. By default this is std::abs(source);
++    // bounded-complex-magnitude builds use cycleEnvelopeMeasuredMagnitude for
++    // the extended Capacity4095 Natural analysis and its engine caller together.
++    // Other capacities keep literal analysis and require its literal result.
++    // The caller retains FE_TONEAREST.
+     // This does NOT accept an arbitrary carrier or a later-generation source.
+     // Natural significant integer h is an exact copied log(magnitude) knot.
+     // A bounded, declared roundoff approximation removes only its exp/log-knot
+@@ -477,12 +501,14 @@
+ #endif
+ 
+ #if VOXSHIFT_RESEARCH_TARGET_MAGNITUDE_REUSE && VOXSHIFT_RUNTIME_PROFILE != 0
+-    // Caller contract: originalMagnitude is the exact std::abs(source) value
+-    // measured from this ORIGINAL, same-channel/same-index bin in the same
++    // Caller contract: originalMagnitude is the exact same selected measurement
++    // from this ORIGINAL, same-channel/same-index bin in the same
+     // serialized operation and rounding environment. No intervening source
+     // mutation, scaling, phase replacement, profile/model change or stale read
+     // is permitted. Finite nonnegative magnitude alone cannot prove that
+-    // relation without repeating std::abs: a finite mismatch is out of contract.
++    // relation without repeating it: a finite mismatch is out of contract.
++    // Selection is literal std::abs, except the explicitly opted-in extended
++    // Capacity4095 Natural engine composition uses cycleEnvelopeMeasuredMagnitude.
+     // The caller may pass a nonfinite measured result so the retained rejection
+     // can run; all original source/control/bounds/output validation remains.
+     // Validity, floor and profile are always read from this accepted policy.
+@@ -555,7 +581,11 @@
+         double peak = 0.;
+         for (int h = 1; h <= maximum; ++h) {
+             const auto& value = spectrum[std::size_t(h)];
++#if VOXSHIFT_RESEARCH_BOUNDED_COMPLEX_MAGNITUDE
++            const double magnitude = cycleEnvelopeMeasuredMagnitude(value, profile_);
++#else
+             const double magnitude = std::abs(value);
++#endif
+             if (!std::isfinite(value.real()) || !std::isfinite(value.imag()) || !std::isfinite(magnitude)) return false;
+             // Scratch is not part of the accepted model; invalid input below
+             // may overwrite it without changing queries or the copied spline.
+--- a/src/LowLatencyVoiceEngine.h
++++ b/src/LowLatencyVoiceEngine.h
+@@ -577,7 +577,11 @@
+                 // Q=0 below significance and outside the known source range.
+                 // Physical OUTPUT Nyquist is an independent hard alias bound.
+                 if(h*P*hz_>=rate_*.5)break;
++#if VOXSHIFT_RESEARCH_BOUNDED_COMPLEX_MAGNITUDE
++                const double magnitude=cycleEnvelopeMeasuredMagnitude(model.spectrum[std::size_t(h)],settings_.envelopeProfile);
++#else
+                 const double magnitude=std::abs(model.spectrum[std::size_t(h)]);
++#endif
+                 if(settings_.envelopeProfile==CycleEnvelopeProfile::r4SignificantLines){
+                     if(magnitude<model.magnitudeFloor||!(model.magnitudeFloor>0.))continue;
+                 }else if(settings_.envelopeProfile==CycleEnvelopeProfile::sourceLineNaturalCubic){
+@@ -602,7 +606,11 @@
+ #endif
+                 if(!std::isfinite(value.real())||!std::isfinite(value.imag()))return false;
+                 if(h==1)nextC1.coefficient[std::size_t(channel)]=value;
++#if VOXSHIFT_RESEARCH_BOUNDED_COMPLEX_MAGNITUDE
++                nextC1.peakMagnitude[std::size_t(channel)]=std::max(nextC1.peakMagnitude[std::size_t(channel)],cycleEnvelopeMeasuredMagnitude(value,settings_.envelopeProfile));
++#else
+                 nextC1.peakMagnitude[std::size_t(channel)]=std::max(nextC1.peakMagnitude[std::size_t(channel)],std::abs(value));
++#endif
+                 transformed[std::size_t(h)]=value;transformed[std::size_t(n-h)]=std::conj(value);
+             }
+         }
+@@ -668,7 +676,11 @@
+                 // Q=0 below significance and outside the known source range.
+                 // Physical OUTPUT Nyquist is an independent hard alias bound.
+                 if(h*P*hz_>=rate_*.5)break;
++#if VOXSHIFT_RESEARCH_BOUNDED_COMPLEX_MAGNITUDE
++                const double magnitude=cycleEnvelopeMeasuredMagnitude(model.spectrum[std::size_t(h)],settings_.envelopeProfile);
++#else
+                 const double magnitude=std::abs(model.spectrum[std::size_t(h)]);
++#endif
+                 if(settings_.envelopeProfile==CycleEnvelopeProfile::r4SignificantLines){
+                     if(magnitude<model.magnitudeFloor||!(model.magnitudeFloor>0.))continue;
+                 }else if(settings_.envelopeProfile==CycleEnvelopeProfile::sourceLineNaturalCubic){
+@@ -693,7 +705,11 @@
+ #endif
+                 if(!std::isfinite(value.real())||!std::isfinite(value.imag()))return false;
+                 if(h==1)nextC1.coefficient[std::size_t(channel)]=value;
++#if VOXSHIFT_RESEARCH_BOUNDED_COMPLEX_MAGNITUDE
++                nextC1.peakMagnitude[std::size_t(channel)]=std::max(nextC1.peakMagnitude[std::size_t(channel)],cycleEnvelopeMeasuredMagnitude(value,settings_.envelopeProfile));
++#else
+                 nextC1.peakMagnitude[std::size_t(channel)]=std::max(nextC1.peakMagnitude[std::size_t(channel)],std::abs(value));
++#endif
+                 transformed[std::size_t(h)]=value;transformed[std::size_t(n-h)]=std::conj(value);
+             }
+             if(adaptive){
+--- a/src/VoxShiftRuntimePolicy.h
++++ b/src/VoxShiftRuntimePolicy.h
+@@ -1,5 +1,13 @@
+ // VoxShift build composition; reusable implementations remain in DSP Lab. SPDX-License-Identifier: MIT
+ #pragma once
++// Optional bounded complex magnitude for the Natural envelope composition.
++// The shared helper retains literal hypot outside its explicitly normal domain.
++#ifndef VOXSHIFT_RESEARCH_BOUNDED_COMPLEX_MAGNITUDE
++#define VOXSHIFT_RESEARCH_BOUNDED_COMPLEX_MAGNITUDE 0
++#endif
++#if VOXSHIFT_RESEARCH_BOUNDED_COMPLEX_MAGNITUDE != 0 && VOXSHIFT_RESEARCH_BOUNDED_COMPLEX_MAGNITUDE != 1
++#error Bounded_complex_magnitude_requires_0_or_1
++#endif
+ #ifndef VOXSHIFT_RUNTIME_PROFILE
+ #define VOXSHIFT_RUNTIME_PROFILE 0
+ #endif

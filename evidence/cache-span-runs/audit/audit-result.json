@@ -1,0 +1,3421 @@
+{
+  "schema": "voxshift-startup26-full-independent-raw-audit-v1",
+  "passed": true,
+  "checks": 12279,
+  "mismatches": [],
+  "summary": {
+    "path": "/private/tmp/voxshift-span-startup26/device26-001/summary.json",
+    "sha256": "73d6fd1d6a89e90f06b875b60c9b26ee40e21d73513c388df491ba492a56fac5"
+  },
+  "plan": {
+    "path": "/private/tmp/voxshift-span-startup26/device-plan26-reviewed.json",
+    "sha256": "ecb81fa8b631be4dad9a38760d04c1501b30d06840e8336e10001374d4edfe6c"
+  },
+  "audit_source_sha256": "9f3b9d6f906ffc7a126864a09a5c376841de602099552993c926b289d76610f5",
+  "raw_file_index": {
+    "path": "/private/tmp/voxshift-span-startup26/device26-001/audit/file-index.json",
+    "sha256": "f1b0738967a4519f8b9944235143c631a7a66e3f945e7dfcaf9f4511d4a73c2c"
+  },
+  "timed_files": 144,
+  "untimed_preflight_files": 60,
+  "timed_recorded_OWN_identities": 144,
+  "untimed_recorded_OWN_identities": 60,
+  "quality_cases": 20,
+  "bridge_cases": 20,
+  "pitch_preflight_gates": 12,
+  "timed_cases": [
+    "rich-110.5-p+12",
+    "rich-110.5-p-12",
+    "recovery110.5-p+12",
+    "recovery220-p-12",
+    "rich220-hf-robot-drive100",
+    "rich-65-p-12",
+    "rich-65-p+12",
+    "rich-90-p-12",
+    "rich-90-p+12",
+    "rich-109.5-p-12",
+    "rich-109.5-p+12",
+    "rich-220-p-12"
+  ],
+  "untimed_cases": [
+    "rich-220-p+12",
+    "rich-800-p-12",
+    "rich-800-p+12",
+    "boundary110.5-hf-quantize-drive100",
+    "rich-noise220",
+    "hf-only12k20k-robot-drive100",
+    "opposite220-quantize-drive100",
+    "one-sided110.5-transients-robot-drive100"
+  ],
+  "all_raw_callback_rows_included": 329760,
+  "deadline_seconds": 0.0029024943310657597,
+  "miss_comparison": "inclusive>=; no cold or other callback excluded",
+  "global_statistics": {
+    "reference": {
+      "all_callbacks_including_cold": {
+        "callbacks": 164880,
+        "wall": {
+          "mean": 0.0009430793233139253,
+          "p99": 0.00170833,
+          "max": 0.005934094,
+          "misses_ge_deadline": 9
+        },
+        "cpu": {
+          "mean": 0.0009132065879124213,
+          "p99": 0.0016097090000000037,
+          "max": 0.005921999999999997,
+          "misses_ge_deadline": 9
+        }
+      },
+      "warmup": {
+        "callbacks": 17424,
+        "wall": {
+          "mean": 0.0009943237742768595,
+          "p99": 0.00173859707,
+          "max": 0.005934094,
+          "misses_ge_deadline": 9
+        },
+        "cpu": {
+          "mean": 0.0009627570606634527,
+          "p99": 0.0016408490699999958,
+          "max": 0.005921999999999997,
+          "misses_ge_deadline": 9
+        }
+      },
+      "measured": {
+        "callbacks": 147456,
+        "wall": {
+          "mean": 0.000937024070807563,
+          "p99": 0.00170512245,
+          "max": 0.00194692,
+          "misses_ge_deadline": 0
+        },
+        "cpu": {
+          "mean": 0.0009073515027533639,
+          "p99": 0.0016088329999999706,
+          "max": 0.0018211680000002062,
+          "misses_ge_deadline": 0
+        }
+      }
+    },
+    "candidate": {
+      "all_callbacks_including_cold": {
+        "callbacks": 164880,
+        "wall": {
+          "mean": 0.0008620903038512857,
+          "p99": 0.001503284,
+          "max": 0.004296645,
+          "misses_ge_deadline": 1
+        },
+        "cpu": {
+          "mean": 0.0008326193438379426,
+          "p99": 0.0013985420000000026,
+          "max": 0.004279334000000003,
+          "misses_ge_deadline": 1
+        }
+      },
+      "warmup": {
+        "callbacks": 17424,
+        "wall": {
+          "mean": 0.0008983344725091828,
+          "p99": 0.00153501038,
+          "max": 0.004296645,
+          "misses_ge_deadline": 1
+        },
+        "cpu": {
+          "mean": 0.0008677766334940312,
+          "p99": 0.0014285829999999993,
+          "max": 0.004279334000000003,
+          "misses_ge_deadline": 1
+        }
+      },
+      "measured": {
+        "callbacks": 147456,
+        "wall": {
+          "mean": 0.0008578075456407336,
+          "p99": 0.001501242,
+          "max": 0.001669247,
+          "misses_ge_deadline": 0
+        },
+        "cpu": {
+          "mean": 0.0008284650156656899,
+          "p99": 0.001397375000000256,
+          "max": 0.001550501000000093,
+          "misses_ge_deadline": 0
+        }
+      }
+    }
+  },
+  "misses": [
+    {
+      "case_id": "rich-110.5-p-12",
+      "pair_index": 5,
+      "label": "reference",
+      "absolute_callback_index_0": 11,
+      "sample_start_0": 1408,
+      "wall_ms": 5.934094,
+      "cpu_ms": 5.921999999999997,
+      "cpu_before": 2,
+      "cpu_after": 2,
+      "wall_miss": true,
+      "cpu_miss": true,
+      "raw_file": "rich-110.5-p-12-pair5-reference.json"
+    },
+    {
+      "case_id": "rich-110.5-p-12",
+      "pair_index": 5,
+      "label": "reference",
+      "absolute_callback_index_0": 12,
+      "sample_start_0": 1536,
+      "wall_ms": 5.501834,
+      "cpu_ms": 5.455041000000008,
+      "cpu_before": 2,
+      "cpu_after": 4,
+      "wall_miss": true,
+      "cpu_miss": true,
+      "raw_file": "rich-110.5-p-12-pair5-reference.json"
+    },
+    {
+      "case_id": "rich-220-p-12",
+      "pair_index": 2,
+      "label": "reference",
+      "absolute_callback_index_0": 10,
+      "sample_start_0": 1280,
+      "wall_ms": 2.9788639999999997,
+      "cpu_ms": 2.9516659999999986,
+      "cpu_before": 0,
+      "cpu_after": 0,
+      "wall_miss": true,
+      "cpu_miss": true,
+      "raw_file": "rich-220-p-12-pair2-reference.json"
+    },
+    {
+      "case_id": "rich-220-p-12",
+      "pair_index": 2,
+      "label": "reference",
+      "absolute_callback_index_0": 11,
+      "sample_start_0": 1408,
+      "wall_ms": 3.6613800000000003,
+      "cpu_ms": 3.640000000000004,
+      "cpu_before": 0,
+      "cpu_after": 4,
+      "wall_miss": true,
+      "cpu_miss": true,
+      "raw_file": "rich-220-p-12-pair2-reference.json"
+    },
+    {
+      "case_id": "rich-220-p-12",
+      "pair_index": 5,
+      "label": "reference",
+      "absolute_callback_index_0": 10,
+      "sample_start_0": 1280,
+      "wall_ms": 2.9336539999999998,
+      "cpu_ms": 2.9353330000000053,
+      "cpu_before": 0,
+      "cpu_after": 0,
+      "wall_miss": true,
+      "cpu_miss": true,
+      "raw_file": "rich-220-p-12-pair5-reference.json"
+    },
+    {
+      "case_id": "rich-220-p-12",
+      "pair_index": 5,
+      "label": "reference",
+      "absolute_callback_index_0": 11,
+      "sample_start_0": 1408,
+      "wall_ms": 4.884951,
+      "cpu_ms": 4.847791000000004,
+      "cpu_before": 0,
+      "cpu_after": 0,
+      "wall_miss": true,
+      "cpu_miss": true,
+      "raw_file": "rich-220-p-12-pair5-reference.json"
+    },
+    {
+      "case_id": "rich-220-p-12",
+      "pair_index": 5,
+      "label": "reference",
+      "absolute_callback_index_0": 12,
+      "sample_start_0": 1536,
+      "wall_ms": 5.1562079999999995,
+      "cpu_ms": 5.1584170000000125,
+      "cpu_before": 0,
+      "cpu_after": 0,
+      "wall_miss": true,
+      "cpu_miss": true,
+      "raw_file": "rich-220-p-12-pair5-reference.json"
+    },
+    {
+      "case_id": "rich-220-p-12",
+      "pair_index": 5,
+      "label": "reference",
+      "absolute_callback_index_0": 13,
+      "sample_start_0": 1664,
+      "wall_ms": 4.812615999999999,
+      "cpu_ms": 4.787709000000001,
+      "cpu_before": 0,
+      "cpu_after": 0,
+      "wall_miss": true,
+      "cpu_miss": true,
+      "raw_file": "rich-220-p-12-pair5-reference.json"
+    },
+    {
+      "case_id": "rich-220-p-12",
+      "pair_index": 5,
+      "label": "reference",
+      "absolute_callback_index_0": 14,
+      "sample_start_0": 1792,
+      "wall_ms": 3.182744,
+      "cpu_ms": 3.148249999999991,
+      "cpu_before": 0,
+      "cpu_after": 6,
+      "wall_miss": true,
+      "cpu_miss": true,
+      "raw_file": "rich-220-p-12-pair5-reference.json"
+    },
+    {
+      "case_id": "rich-220-p-12",
+      "pair_index": 5,
+      "label": "candidate",
+      "absolute_callback_index_0": 11,
+      "sample_start_0": 1408,
+      "wall_ms": 4.296645,
+      "cpu_ms": 4.279334000000003,
+      "cpu_before": 0,
+      "cpu_after": 4,
+      "wall_miss": true,
+      "cpu_miss": true,
+      "raw_file": "rich-220-p-12-pair5-candidate.json"
+    }
+  ],
+  "observed_cpu_info": {
+    "0": {
+      "implementer": "0x41",
+      "part": "0xd05",
+      "class": "Arm Cortex-A55"
+    },
+    "1": {
+      "implementer": "0x41",
+      "part": "0xd05",
+      "class": "Arm Cortex-A55"
+    },
+    "2": {
+      "implementer": "0x41",
+      "part": "0xd05",
+      "class": "Arm Cortex-A55"
+    },
+    "3": {
+      "implementer": "0x41",
+      "part": "0xd05",
+      "class": "Arm Cortex-A55"
+    },
+    "4": {
+      "implementer": "0x41",
+      "part": "0xd0b",
+      "class": "Arm Cortex-A76"
+    },
+    "5": {
+      "implementer": "0x41",
+      "part": "0xd0b",
+      "class": "Arm Cortex-A76"
+    },
+    "6": {
+      "implementer": "0x41",
+      "part": "0xd0b",
+      "class": "Arm Cortex-A76"
+    },
+    "7": {
+      "implementer": "0x41",
+      "part": "0xd0b",
+      "class": "Arm Cortex-A76"
+    }
+  },
+  "all_timed_CPU_before_counts": {
+    "reference": {
+      "0": 251,
+      "1": 11,
+      "2": 23,
+      "4": 41043,
+      "5": 6844,
+      "6": 13665,
+      "7": 103043
+    },
+    "candidate": {
+      "0": 246,
+      "1": 42,
+      "4": 31923,
+      "5": 4557,
+      "6": 29642,
+      "7": 98470
+    }
+  },
+  "observed_boundary_changes": {
+    "reference": 28,
+    "candidate": 29
+  },
+  "FPCR_snapshots": [
+    "0000000000000000"
+  ],
+  "rounding_snapshots": [
+    0
+  ],
+  "failing_case_first16_and_cold_pair_comparison": [
+    {
+      "pair_index": 0,
+      "label": "reference",
+      "first16_cpu_before": [
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7
+      ],
+      "first16_cpu_after": [
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7
+      ],
+      "first16_wall_max_ms": 1.513787,
+      "first16_cpu_max_ms": 1.2926659999999979,
+      "first16_wall_max_callback_0": 12,
+      "first16_cpu_counts": {
+        "7": 16
+      },
+      "cold242": {
+        "wall": {
+          "mean": 0.0012556912438016529,
+          "p99": 0.00143652806,
+          "max": 0.001513787,
+          "misses_ge_deadline": 0
+        },
+        "cpu": {
+          "mean": 0.001206899871900826,
+          "p99": 0.0013077126900000033,
+          "max": 0.0013116260000000102,
+          "misses_ge_deadline": 0
+        }
+      },
+      "complete_run": {
+        "wall": {
+          "mean": 0.0012824932925764193,
+          "p99": 0.0014245661200000001,
+          "max": 0.001528078,
+          "misses_ge_deadline": 0
+        },
+        "cpu": {
+          "mean": 0.0012336258388646252,
+          "p99": 0.0013724460999999747,
+          "max": 0.001419249999999872,
+          "misses_ge_deadline": 0
+        }
+      },
+      "boundary_changes": 0
+    },
+    {
+      "pair_index": 0,
+      "label": "candidate",
+      "first16_cpu_before": [
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7
+      ],
+      "first16_cpu_after": [
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7
+      ],
+      "first16_wall_max_ms": 1.407034,
+      "first16_cpu_max_ms": 1.1459580000000025,
+      "first16_wall_max_callback_0": 12,
+      "first16_cpu_counts": {
+        "7": 16
+      },
+      "cold242": {
+        "wall": {
+          "mean": 0.0011049876280991736,
+          "p99": 0.00127213172,
+          "max": 0.001407034,
+          "misses_ge_deadline": 0
+        },
+        "cpu": {
+          "mean": 0.0010627597892562,
+          "p99": 0.0011614695600000117,
+          "max": 0.0011698739999999874,
+          "misses_ge_deadline": 0
+        }
+      },
+      "complete_run": {
+        "wall": {
+          "mean": 0.001134104015720524,
+          "p99": 0.001288614,
+          "max": 0.001429201,
+          "misses_ge_deadline": 0
+        },
+        "cpu": {
+          "mean": 0.0010909297358078596,
+          "p99": 0.0011993962400000003,
+          "max": 0.0012375410000000642,
+          "misses_ge_deadline": 0
+        }
+      },
+      "boundary_changes": 0
+    },
+    {
+      "pair_index": 1,
+      "label": "reference",
+      "first16_cpu_before": [
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7
+      ],
+      "first16_cpu_after": [
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7
+      ],
+      "first16_wall_max_ms": 1.417534,
+      "first16_cpu_max_ms": 1.283916000000003,
+      "first16_wall_max_callback_0": 12,
+      "first16_cpu_counts": {
+        "7": 16
+      },
+      "cold242": {
+        "wall": {
+          "mean": 0.0012563831322314049,
+          "p99": 0.00141454469,
+          "max": 0.001433576,
+          "misses_ge_deadline": 0
+        },
+        "cpu": {
+          "mean": 0.001206702115702479,
+          "p99": 0.001293594560000011,
+          "max": 0.0013110420000000123,
+          "misses_ge_deadline": 0
+        }
+      },
+      "complete_run": {
+        "wall": {
+          "mean": 0.0012817625082969433,
+          "p99": 0.00142757937,
+          "max": 0.001533037,
+          "misses_ge_deadline": 0
+        },
+        "cpu": {
+          "mean": 0.0012324547087336254,
+          "p99": 0.0013671061300000221,
+          "max": 0.0014131260000000978,
+          "misses_ge_deadline": 0
+        }
+      },
+      "boundary_changes": 0
+    },
+    {
+      "pair_index": 1,
+      "label": "candidate",
+      "first16_cpu_before": [
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7
+      ],
+      "first16_cpu_after": [
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7
+      ],
+      "first16_wall_max_ms": 1.271406,
+      "first16_cpu_max_ms": 1.1369169999999977,
+      "first16_wall_max_callback_0": 12,
+      "first16_cpu_counts": {
+        "7": 16
+      },
+      "cold242": {
+        "wall": {
+          "mean": 0.001106858173553719,
+          "p99": 0.0012757076900000001,
+          "max": 0.001351616,
+          "misses_ge_deadline": 0
+        },
+        "cpu": {
+          "mean": 0.0010633467809917363,
+          "p99": 0.0011601149100000025,
+          "max": 0.001172208000000008,
+          "misses_ge_deadline": 0
+        }
+      },
+      "complete_run": {
+        "wall": {
+          "mean": 0.001134515544978166,
+          "p99": 0.00128258525,
+          "max": 0.001422201,
+          "misses_ge_deadline": 0
+        },
+        "cpu": {
+          "mean": 0.0010912760515283835,
+          "p99": 0.001187885230000024,
+          "max": 0.0012378319999999388,
+          "misses_ge_deadline": 0
+        }
+      },
+      "boundary_changes": 0
+    },
+    {
+      "pair_index": 2,
+      "label": "reference",
+      "first16_cpu_before": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4,
+        4,
+        4,
+        4
+      ],
+      "first16_cpu_after": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "first16_wall_max_ms": 3.6613800000000003,
+      "first16_cpu_max_ms": 3.640000000000004,
+      "first16_wall_max_callback_0": 11,
+      "first16_cpu_counts": {
+        "0": 12,
+        "4": 4
+      },
+      "cold242": {
+        "wall": {
+          "mean": 0.001287243946280992,
+          "p99": 0.0027805571700000005,
+          "max": 0.00366138,
+          "misses_ge_deadline": 2
+        },
+        "cpu": {
+          "mean": 0.0012785870991735544,
+          "p99": 0.002782412500000001,
+          "max": 0.0036400000000000043,
+          "misses_ge_deadline": 2
+        }
+      },
+      "complete_run": {
+        "wall": {
+          "mean": 0.0012517743820960698,
+          "p99": 0.0014050562400000001,
+          "max": 0.00366138,
+          "misses_ge_deadline": 2
+        },
+        "cpu": {
+          "mean": 0.001242461893449785,
+          "p99": 0.001402202380000055,
+          "max": 0.0036400000000000043,
+          "misses_ge_deadline": 2
+        }
+      },
+      "boundary_changes": 1
+    },
+    {
+      "pair_index": 2,
+      "label": "candidate",
+      "first16_cpu_before": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "first16_cpu_after": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "first16_wall_max_ms": 1.500078,
+      "first16_cpu_max_ms": 1.5017910000000023,
+      "first16_wall_max_callback_0": 4,
+      "first16_cpu_counts": {
+        "0": 6,
+        "4": 10
+      },
+      "cold242": {
+        "wall": {
+          "mean": 0.0010924589917355372,
+          "p99": 0.00123222528,
+          "max": 0.001500078,
+          "misses_ge_deadline": 0
+        },
+        "cpu": {
+          "mean": 0.0010841695991735541,
+          "p99": 0.0012023549999999915,
+          "max": 0.0015017910000000023,
+          "misses_ge_deadline": 0
+        }
+      },
+      "complete_run": {
+        "wall": {
+          "mean": 0.0011035316991266375,
+          "p99": 0.0012266131200000005,
+          "max": 0.001500078,
+          "misses_ge_deadline": 0
+        },
+        "cpu": {
+          "mean": 0.0010954318506550171,
+          "p99": 0.001198198120000002,
+          "max": 0.0015017910000000023,
+          "misses_ge_deadline": 0
+        }
+      },
+      "boundary_changes": 1
+    },
+    {
+      "pair_index": 3,
+      "label": "reference",
+      "first16_cpu_before": [
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7
+      ],
+      "first16_cpu_after": [
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7
+      ],
+      "first16_wall_max_ms": 1.419284,
+      "first16_cpu_max_ms": 1.2900419999999981,
+      "first16_wall_max_callback_0": 12,
+      "first16_cpu_counts": {
+        "7": 16
+      },
+      "cold242": {
+        "wall": {
+          "mean": 0.0012573076239669422,
+          "p99": 0.00141545747,
+          "max": 0.001432118,
+          "misses_ge_deadline": 0
+        },
+        "cpu": {
+          "mean": 0.0012079953471074386,
+          "p99": 0.0012993690300000219,
+          "max": 0.0013066669999999836,
+          "misses_ge_deadline": 0
+        }
+      },
+      "complete_run": {
+        "wall": {
+          "mean": 0.0012837916681222707,
+          "p99": 0.0014322783800000002,
+          "max": 0.001534787,
+          "misses_ge_deadline": 0
+        },
+        "cpu": {
+          "mean": 0.0012341659589519662,
+          "p99": 0.0013662279900000665,
+          "max": 0.001418374,
+          "misses_ge_deadline": 0
+        }
+      },
+      "boundary_changes": 0
+    },
+    {
+      "pair_index": 3,
+      "label": "candidate",
+      "first16_cpu_before": [
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7
+      ],
+      "first16_cpu_after": [
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7
+      ],
+      "first16_wall_max_ms": 1.266155,
+      "first16_cpu_max_ms": 1.124082999999998,
+      "first16_wall_max_callback_0": 11,
+      "first16_cpu_counts": {
+        "7": 16
+      },
+      "cold242": {
+        "wall": {
+          "mean": 0.001105753053719008,
+          "p99": 0.00127059178,
+          "max": 0.001282489,
+          "misses_ge_deadline": 0
+        },
+        "cpu": {
+          "mean": 0.0010625646280991731,
+          "p99": 0.001159546869999998,
+          "max": 0.0011675429999999931,
+          "misses_ge_deadline": 0
+        }
+      },
+      "complete_run": {
+        "wall": {
+          "mean": 0.0011355166170305677,
+          "p99": 0.00128349237,
+          "max": 0.001358324,
+          "misses_ge_deadline": 0
+        },
+        "cpu": {
+          "mean": 0.0010915675742358068,
+          "p99": 0.001189317499999818,
+          "max": 0.0012398739999999187,
+          "misses_ge_deadline": 0
+        }
+      },
+      "boundary_changes": 0
+    },
+    {
+      "pair_index": 4,
+      "label": "reference",
+      "first16_cpu_before": [
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7
+      ],
+      "first16_cpu_after": [
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7
+      ],
+      "first16_wall_max_ms": 1.425117,
+      "first16_cpu_max_ms": 1.2868340000000007,
+      "first16_wall_max_callback_0": 12,
+      "first16_cpu_counts": {
+        "7": 16
+      },
+      "cold242": {
+        "wall": {
+          "mean": 0.001254471669421488,
+          "p99": 0.00142045963,
+          "max": 0.001436493,
+          "misses_ge_deadline": 0
+        },
+        "cpu": {
+          "mean": 0.0012060175867768602,
+          "p99": 0.001306120189999994,
+          "max": 0.0013113339999999973,
+          "misses_ge_deadline": 0
+        }
+      },
+      "complete_run": {
+        "wall": {
+          "mean": 0.00128186666069869,
+          "p99": 0.0014595959900000005,
+          "max": 0.001570663,
+          "misses_ge_deadline": 0
+        },
+        "cpu": {
+          "mean": 0.0012324098484716172,
+          "p99": 0.0013775731199999837,
+          "max": 0.0014163329999998808,
+          "misses_ge_deadline": 0
+        }
+      },
+      "boundary_changes": 0
+    },
+    {
+      "pair_index": 4,
+      "label": "candidate",
+      "first16_cpu_before": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "first16_cpu_after": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "first16_wall_max_ms": 2.4345999999999997,
+      "first16_cpu_max_ms": 2.4362919999999995,
+      "first16_wall_max_callback_0": 9,
+      "first16_cpu_counts": {
+        "0": 11,
+        "4": 5
+      },
+      "cold242": {
+        "wall": {
+          "mean": 0.0011284951404958677,
+          "p99": 0.00213331022,
+          "max": 0.0024346,
+          "misses_ge_deadline": 0
+        },
+        "cpu": {
+          "mean": 0.0011221911322314051,
+          "p99": 0.0021305286899999986,
+          "max": 0.0024362919999999996,
+          "misses_ge_deadline": 0
+        }
+      },
+      "complete_run": {
+        "wall": {
+          "mean": 0.001109567382532751,
+          "p99": 0.0012258696300000002,
+          "max": 0.0024346,
+          "misses_ge_deadline": 0
+        },
+        "cpu": {
+          "mean": 0.0011013846633187777,
+          "p99": 0.0012224391299997816,
+          "max": 0.0024362919999999996,
+          "misses_ge_deadline": 0
+        }
+      },
+      "boundary_changes": 1
+    },
+    {
+      "pair_index": 5,
+      "label": "reference",
+      "first16_cpu_before": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        6
+      ],
+      "first16_cpu_after": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        6,
+        6
+      ],
+      "first16_wall_max_ms": 5.1562079999999995,
+      "first16_cpu_max_ms": 5.1584170000000125,
+      "first16_wall_max_callback_0": 12,
+      "first16_cpu_counts": {
+        "0": 15,
+        "6": 1
+      },
+      "cold242": {
+        "wall": {
+          "mean": 0.0013982282396694215,
+          "p99": 0.004144368480000006,
+          "max": 0.005156208,
+          "misses_ge_deadline": 5
+        },
+        "cpu": {
+          "mean": 0.0013250995000000001,
+          "p99": 0.004115530810000003,
+          "max": 0.005158417000000012,
+          "misses_ge_deadline": 5
+        }
+      },
+      "complete_run": {
+        "wall": {
+          "mean": 0.0013261916506550218,
+          "p99": 0.0014781002500000005,
+          "max": 0.005156208,
+          "misses_ge_deadline": 5
+        },
+        "cpu": {
+          "mean": 0.0012496151379912676,
+          "p99": 0.0014070929999999598,
+          "max": 0.005158417000000012,
+          "misses_ge_deadline": 5
+        }
+      },
+      "boundary_changes": 1
+    },
+    {
+      "pair_index": 5,
+      "label": "candidate",
+      "first16_cpu_before": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4,
+        4,
+        4,
+        4
+      ],
+      "first16_cpu_after": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "first16_wall_max_ms": 4.296645,
+      "first16_cpu_max_ms": 4.279334000000003,
+      "first16_wall_max_callback_0": 11,
+      "first16_cpu_counts": {
+        "0": 12,
+        "4": 4
+      },
+      "cold242": {
+        "wall": {
+          "mean": 0.0011411926198347103,
+          "p99": 0.0023695541100000007,
+          "max": 0.004296645,
+          "misses_ge_deadline": 1
+        },
+        "cpu": {
+          "mean": 0.0011348159421487609,
+          "p99": 0.002371299720000001,
+          "max": 0.004279334000000003,
+          "misses_ge_deadline": 1
+        }
+      },
+      "complete_run": {
+        "wall": {
+          "mean": 0.0011089192008733623,
+          "p99": 0.0012362092500000001,
+          "max": 0.004296645,
+          "misses_ge_deadline": 1
+        },
+        "cpu": {
+          "mean": 0.0011009182502183408,
+          "p99": 0.0012195221300000125,
+          "max": 0.004279334000000003,
+          "misses_ge_deadline": 1
+        }
+      },
+      "boundary_changes": 1
+    }
+  ],
+  "prospective_stop": {
+    "after_complete_case": "rich-220-p-12",
+    "completed_pairs": 6,
+    "candidate_failed_cohorts": {
+      "all_callbacks_including_cold": {
+        "mean": 0.0011210257433770016,
+        "p99": 0.0012733331200000001,
+        "max": 0.004296645,
+        "misses_ge_deadline": 1
+      },
+      "warmup": {
+        "mean": 0.0011132909345730028,
+        "p99": 0.00149933391,
+        "max": 0.004296645,
+        "misses_ge_deadline": 1
+      }
+    },
+    "rule": "After all60 untimed preflights pass, finish sixAB/BA pairs for each case. Stop BEFORE next case if candidate has any wall row>=deadline, any cohort p99>2.4ms or max>=deadline. Retain all collected rows, timed/untimed case lists and failed conditional outcome; no retries or success claim for remaining untimed cases.",
+    "remaining_cases_not_timed": [
+      "rich-220-p+12",
+      "rich-800-p-12",
+      "rich-800-p+12",
+      "boundary110.5-hf-quantize-drive100",
+      "rich-noise220",
+      "hf-only12k20k-robot-drive100",
+      "opposite220-quantize-drive100",
+      "one-sided110.5-transients-robot-drive100"
+    ]
+  },
+  "cases": {
+    "rich-110.5-p+12": {
+      "statistics": {
+        "reference": {
+          "all_callbacks_including_cold": {
+            "wall": {
+              "mean": 0.0015718447333333333,
+              "p99": 0.00173545561,
+              "max": 0.002140881,
+              "misses_ge_deadline": 0
+            },
+            "cpu": {
+              "mean": 0.0015128781003639,
+              "p99": 0.0016169996099999907,
+              "max": 0.0021422909999999976,
+              "misses_ge_deadline": 0
+            }
+          },
+          "warmup": {
+            "wall": {
+              "mean": 0.0015401100247933884,
+              "p99": 0.0017485625000000001,
+              "max": 0.002140881,
+              "misses_ge_deadline": 0
+            },
+            "cpu": {
+              "mean": 0.0014818528884297517,
+              "p99": 0.001618743160000016,
+              "max": 0.0021422909999999976,
+              "misses_ge_deadline": 0
+            }
+          },
+          "measured": {
+            "wall": {
+              "mean": 0.0015755946354166668,
+              "p99": 0.0017343268299999997,
+              "max": 0.001936126,
+              "misses_ge_deadline": 0
+            },
+            "cpu": {
+              "mean": 0.0015165441654459624,
+              "p99": 0.0016164548300001311,
+              "max": 0.0017966660000001689,
+              "misses_ge_deadline": 0
+            }
+          }
+        },
+        "candidate": {
+          "all_callbacks_including_cold": {
+            "wall": {
+              "mean": 0.0013553566681222705,
+              "p99": 0.00152370061,
+              "max": 0.00199242,
+              "misses_ge_deadline": 0
+            },
+            "cpu": {
+              "mean": 0.0013096902849344982,
+              "p99": 0.0014125410000001004,
+              "max": 0.0019459990000000038,
+              "misses_ge_deadline": 0
+            }
+          },
+          "warmup": {
+            "wall": {
+              "mean": 0.0013230280378787877,
+              "p99": 0.00152452299,
+              "max": 0.00199242,
+              "misses_ge_deadline": 0
+            },
+            "cpu": {
+              "mean": 0.0012773258305785126,
+              "p99": 0.0014120952400000111,
+              "max": 0.0019459990000000038,
+              "misses_ge_deadline": 0
+            }
+          },
+          "measured": {
+            "wall": {
+              "mean": 0.001359176750406901,
+              "p99": 0.00152370013,
+              "max": 0.001633078,
+              "misses_ge_deadline": 0
+            },
+            "cpu": {
+              "mean": 0.0013135146003417971,
+              "p99": 0.0014125410000001004,
+              "max": 0.0015204580000001133,
+              "misses_ge_deadline": 0
+            }
+          }
+        }
+      },
+      "gates": {
+        "all_callbacks_including_cold": {
+          "deadline_count_no_worse": true,
+          "p99_no_worse": true,
+          "maximum_no_worse": true,
+          "absolute_zero_misses": true,
+          "absolute_max_below_deadline": true,
+          "mean_headroom": true,
+          "p99_headroom": true
+        },
+        "warmup": {
+          "deadline_count_no_worse": true,
+          "p99_no_worse": true,
+          "maximum_no_worse": true,
+          "absolute_zero_misses": true,
+          "absolute_max_below_deadline": true,
+          "mean_headroom": true,
+          "p99_headroom": true
+        },
+        "measured": {
+          "deadline_count_no_worse": true,
+          "p99_no_worse": true,
+          "maximum_no_worse": true,
+          "absolute_zero_misses": true,
+          "absolute_max_below_deadline": true,
+          "mean_headroom": true,
+          "p99_headroom": true
+        }
+      }
+    },
+    "rich-110.5-p-12": {
+      "statistics": {
+        "reference": {
+          "all_callbacks_including_cold": {
+            "wall": {
+              "mean": 0.001576921852474527,
+              "p99": 0.001752373,
+              "max": 0.005934094,
+              "misses_ge_deadline": 2
+            },
+            "cpu": {
+              "mean": 0.0015399147230713253,
+              "p99": 0.001643427290000026,
+              "max": 0.005921999999999997,
+              "misses_ge_deadline": 2
+            }
+          },
+          "warmup": {
+            "wall": {
+              "mean": 0.0015630538719008265,
+              "p99": 0.0019959114200000004,
+              "max": 0.005934094,
+              "misses_ge_deadline": 2
+            },
+            "cpu": {
+              "mean": 0.0015273462286501372,
+              "p99": 0.0019470057599999964,
+              "max": 0.005921999999999997,
+              "misses_ge_deadline": 2
+            }
+          },
+          "measured": {
+            "wall": {
+              "mean": 0.0015785605493977863,
+              "p99": 0.0017503689599999996,
+              "max": 0.00194692,
+              "misses_ge_deadline": 0
+            },
+            "cpu": {
+              "mean": 0.0015413998674316419,
+              "p99": 0.0016427056999999043,
+              "max": 0.0018211680000002062,
+              "misses_ge_deadline": 0
+            }
+          }
+        },
+        "candidate": {
+          "all_callbacks_including_cold": {
+            "wall": {
+              "mean": 0.0013797850144832606,
+              "p99": 0.001542368,
+              "max": 0.001963253,
+              "misses_ge_deadline": 0
+            },
+            "cpu": {
+              "mean": 0.0013281136162299864,
+              "p99": 0.001431500000000252,
+              "max": 0.0019646670000000033,
+              "misses_ge_deadline": 0
+            }
+          },
+          "warmup": {
+            "wall": {
+              "mean": 0.001347647106060606,
+              "p99": 0.00155432067,
+              "max": 0.001963253,
+              "misses_ge_deadline": 0
+            },
+            "cpu": {
+              "mean": 0.0012972178553719007,
+              "p99": 0.0014351430799999913,
+              "max": 0.0019646670000000033,
+              "misses_ge_deadline": 0
+            }
+          },
+          "measured": {
+            "wall": {
+              "mean": 0.0013835825603027343,
+              "p99": 0.0015406568299999998,
+              "max": 0.001666621,
+              "misses_ge_deadline": 0
+            },
+            "cpu": {
+              "mean": 0.0013317643848470065,
+              "p99": 0.00143150000000003,
+              "max": 0.0015423329999999513,
+              "misses_ge_deadline": 0
+            }
+          }
+        }
+      },
+      "gates": {
+        "all_callbacks_including_cold": {
+          "deadline_count_no_worse": true,
+          "p99_no_worse": true,
+          "maximum_no_worse": true,
+          "absolute_zero_misses": true,
+          "absolute_max_below_deadline": true,
+          "mean_headroom": true,
+          "p99_headroom": true
+        },
+        "warmup": {
+          "deadline_count_no_worse": true,
+          "p99_no_worse": true,
+          "maximum_no_worse": true,
+          "absolute_zero_misses": true,
+          "absolute_max_below_deadline": true,
+          "mean_headroom": true,
+          "p99_headroom": true
+        },
+        "measured": {
+          "deadline_count_no_worse": true,
+          "p99_no_worse": true,
+          "maximum_no_worse": true,
+          "absolute_zero_misses": true,
+          "absolute_max_below_deadline": true,
+          "mean_headroom": true,
+          "p99_headroom": true
+        }
+      }
+    },
+    "recovery110.5-p+12": {
+      "statistics": {
+        "reference": {
+          "all_callbacks_including_cold": {
+            "wall": {
+              "mean": 0.0010808540477438137,
+              "p99": 0.0017149261200000003,
+              "max": 0.001927961,
+              "misses_ge_deadline": 0
+            },
+            "cpu": {
+              "mean": 0.0010448200720524021,
+              "p99": 0.0016064999999999552,
+              "max": 0.0018135830000000075,
+              "misses_ge_deadline": 0
+            }
+          },
+          "warmup": {
+            "wall": {
+              "mean": 0.0014049897851239669,
+              "p99": 0.0017217421599999999,
+              "max": 0.001927961,
+              "misses_ge_deadline": 0
+            },
+            "cpu": {
+              "mean": 0.0013568811453168043,
+              "p99": 0.0016137904900000036,
+              "max": 0.0018135830000000075,
+              "misses_ge_deadline": 0
+            }
+          },
+          "measured": {
+            "wall": {
+              "mean": 0.0010425528522135417,
+              "p99": 0.001713581,
+              "max": 0.001923586,
+              "misses_ge_deadline": 0
+            },
+            "cpu": {
+              "mean": 0.0010079456678873703,
+              "p99": 0.001604166129999966,
+              "max": 0.0018135820000000358,
+              "misses_ge_deadline": 0
+            }
+          }
+        },
+        "candidate": {
+          "all_callbacks_including_cold": {
+            "wall": {
+              "mean": 0.0009694873513100437,
+              "p99": 0.001512618,
+              "max": 0.001669247,
+              "misses_ge_deadline": 0
+            },
+            "cpu": {
+              "mean": 0.0009325021886462874,
+              "p99": 0.0014000006099999828,
+              "max": 0.0015580839999999874,
+              "misses_ge_deadline": 0
+            }
+          },
+          "warmup": {
+            "wall": {
+              "mean": 0.0012236547093663912,
+              "p99": 0.00151975575,
+              "max": 0.001666914,
+              "misses_ge_deadline": 0
+            },
+            "cpu": {
+              "mean": 0.0011754466212121214,
+              "p99": 0.0014077085800000102,
+              "max": 0.0015580839999999874,
+              "misses_ge_deadline": 0
+            }
+          },
+          "measured": {
+            "wall": {
+              "mean": 0.0009394539037272135,
+              "p99": 0.001510285,
+              "max": 0.001669247,
+              "misses_ge_deadline": 0
+            },
+            "cpu": {
+              "mean": 0.0009037948875325512,
+              "p99": 0.0013985420000000026,
+              "max": 0.001550501000000093,
+              "misses_ge_deadline": 0
+            }
+          }
+        }
+      },
+      "gates": {
+        "all_callbacks_including_cold": {
+          "deadline_count_no_worse": true,
+          "p99_no_worse": true,
+          "maximum_no_worse": true,
+          "absolute_zero_misses": true,
+          "absolute_max_below_deadline": true,
+          "mean_headroom": true,
+          "p99_headroom": true
+        },
+        "warmup": {
+          "deadline_count_no_worse": true,
+          "p99_no_worse": true,
+          "maximum_no_worse": true,
+          "absolute_zero_misses": true,
+          "absolute_max_below_deadline": true,
+          "mean_headroom": true,
+          "p99_headroom": true
+        },
+        "measured": {
+          "deadline_count_no_worse": true,
+          "p99_no_worse": true,
+          "maximum_no_worse": true,
+          "absolute_zero_misses": true,
+          "absolute_max_below_deadline": true,
+          "mean_headroom": true,
+          "p99_headroom": true
+        }
+      }
+    },
+    "recovery220-p-12": {
+      "statistics": {
+        "reference": {
+          "all_callbacks_including_cold": {
+            "wall": {
+              "mean": 0.0009542046573508006,
+              "p99": 0.0014180667500000004,
+              "max": 0.002444223,
+              "misses_ge_deadline": 0
+            },
+            "cpu": {
+              "mean": 0.0009165884083697233,
+              "p99": 0.0013213778699999966,
+              "max": 0.0024132499999999987,
+              "misses_ge_deadline": 0
+            }
+          },
+          "warmup": {
+            "wall": {
+              "mean": 0.0012012157926997245,
+              "p99": 0.00164829041,
+              "max": 0.002444223,
+              "misses_ge_deadline": 0
+            },
+            "cpu": {
+              "mean": 0.0011538933650137744,
+              "p99": 0.0016161334099999995,
+              "max": 0.0024132499999999987,
+              "misses_ge_deadline": 0
+            }
+          },
+          "measured": {
+            "wall": {
+              "mean": 0.0009250168181152344,
+              "p99": 0.001411407,
+              "max": 0.001537119,
+              "misses_ge_deadline": 0
+            },
+            "cpu": {
+              "mean": 0.0008885474906412758,
+              "p99": 0.0013095819999999758,
+              "max": 0.0014180830000000144,
+              "misses_ge_deadline": 0
+            }
+          }
+        },
+        "candidate": {
+          "all_callbacks_including_cold": {
+            "wall": {
+              "mean": 0.000852480918922853,
+              "p99": 0.001248071,
+              "max": 0.002186093,
+              "misses_ge_deadline": 0
+            },
+            "cpu": {
+              "mean": 0.0008327036973071319,
+              "p99": 0.001163928509999982,
+              "max": 0.0020795820000000034,
+              "misses_ge_deadline": 0
+            }
+          },
+          "warmup": {
+            "wall": {
+              "mean": 0.0010467911735537192,
+              "p99": 0.00135126417,
+              "max": 0.002186093,
+              "misses_ge_deadline": 0
+            },
+            "cpu": {
+              "mean": 0.0010215498395316808,
+              "p99": 0.0013528405799999993,
+              "max": 0.0020795820000000034,
+              "misses_ge_deadline": 0
+            }
+          },
+          "measured": {
+            "wall": {
+              "mean": 0.0008295204298502604,
+              "p99": 0.0012428588299999998,
+              "max": 0.001353365,
+              "misses_ge_deadline": 0
+            },
+            "cpu": {
+              "mean": 0.0008103888699544266,
+              "p99": 0.00116258312999995,
+              "max": 0.0012372499999999675,
+              "misses_ge_deadline": 0
+            }
+          }
+        }
+      },
+      "gates": {
+        "all_callbacks_including_cold": {
+          "deadline_count_no_worse": true,
+          "p99_no_worse": true,
+          "maximum_no_worse": true,
+          "absolute_zero_misses": true,
+          "absolute_max_below_deadline": true,
+          "mean_headroom": true,
+          "p99_headroom": true
+        },
+        "warmup": {
+          "deadline_count_no_worse": true,
+          "p99_no_worse": true,
+          "maximum_no_worse": true,
+          "absolute_zero_misses": true,
+          "absolute_max_below_deadline": true,
+          "mean_headroom": true,
+          "p99_headroom": true
+        },
+        "measured": {
+          "deadline_count_no_worse": true,
+          "p99_no_worse": true,
+          "maximum_no_worse": true,
+          "absolute_zero_misses": true,
+          "absolute_max_below_deadline": true,
+          "mean_headroom": true,
+          "p99_headroom": true
+        }
+      }
+    },
+    "rich220-hf-robot-drive100": {
+      "statistics": {
+        "reference": {
+          "all_callbacks_including_cold": {
+            "wall": {
+              "mean": 0.0007185159262736537,
+              "p99": 0.000833894,
+              "max": 0.002803273,
+              "misses_ge_deadline": 0
+            },
+            "cpu": {
+              "mean": 0.000690402163682679,
+              "p99": 0.00072916661000002,
+              "max": 0.0028052499999999952,
+              "misses_ge_deadline": 0
+            }
+          },
+          "warmup": {
+            "wall": {
+              "mean": 0.0007363525475206612,
+              "p99": 0.0022837710400000016,
+              "max": 0.002803273,
+              "misses_ge_deadline": 0
+            },
+            "cpu": {
+              "mean": 0.0007081471646005511,
+              "p99": 0.0022645960799999995,
+              "max": 0.0028052499999999952,
+              "misses_ge_deadline": 0
+            }
+          },
+          "measured": {
+            "wall": {
+              "mean": 0.0007164082786458334,
+              "p99": 0.000831561,
+              "max": 0.000910604,
+              "misses_ge_deadline": 0
+            },
+            "cpu": {
+              "mean": 0.000688305342285157,
+              "p99": 0.0007277079999999936,
+              "max": 0.000748415999999974,
+              "misses_ge_deadline": 0
+            }
+          }
+        },
+        "candidate": {
+          "all_callbacks_including_cold": {
+            "wall": {
+              "mean": 0.0006804745013100437,
+              "p99": 0.000798602,
+              "max": 0.002627103,
+              "misses_ge_deadline": 0
+            },
+            "cpu": {
+              "mean": 0.0006595920233624455,
+              "p99": 0.0006970826099999644,
+              "max": 0.0025888330000000057,
+              "misses_ge_deadline": 0
+            }
+          },
+          "warmup": {
+            "wall": {
+              "mean": 0.0006938638367768596,
+              "p99": 0.00170960075,
+              "max": 0.002627103,
+              "misses_ge_deadline": 0
+            },
+            "cpu": {
+              "mean": 0.0006728366418732785,
+              "p99": 0.0016881170900000008,
+              "max": 0.0025888330000000057,
+              "misses_ge_deadline": 0
+            }
+          },
+          "measured": {
+            "wall": {
+              "mean": 0.0006788923630371094,
+              "p99": 0.00079656,
+              "max": 0.000890479,
+              "misses_ge_deadline": 0
+            },
+            "cpu": {
+              "mean": 0.0006580269854329427,
+              "p99": 0.0006956636999999508,
+              "max": 0.0007116670000000269,
+              "misses_ge_deadline": 0
+            }
+          }
+        }
+      },
+      "gates": {
+        "all_callbacks_including_cold": {
+          "deadline_count_no_worse": true,
+          "p99_no_worse": true,
+          "maximum_no_worse": true,
+          "absolute_zero_misses": true,
+          "absolute_max_below_deadline": true,
+          "mean_headroom": true,
+          "p99_headroom": true
+        },
+        "warmup": {
+          "deadline_count_no_worse": true,
+          "p99_no_worse": true,
+          "maximum_no_worse": true,
+          "absolute_zero_misses": true,
+          "absolute_max_below_deadline": true,
+          "mean_headroom": true,
+          "p99_headroom": true
+        },
+        "measured": {
+          "deadline_count_no_worse": true,
+          "p99_no_worse": true,
+          "maximum_no_worse": true,
+          "absolute_zero_misses": true,
+          "absolute_max_below_deadline": true,
+          "mean_headroom": true,
+          "p99_headroom": true
+        }
+      }
+    },
+    "rich-65-p-12": {
+      "statistics": {
+        "reference": {
+          "all_callbacks_including_cold": {
+            "wall": {
+              "mean": 0.0006786544874818049,
+              "p99": 0.0008019881200000002,
+              "max": 0.002564976,
+              "misses_ge_deadline": 0
+            },
+            "cpu": {
+              "mean": 0.0006683344625181943,
+              "p99": 0.000731499999999885,
+              "max": 0.0025130000000000013,
+              "misses_ge_deadline": 0
+            }
+          },
+          "warmup": {
+            "wall": {
+              "mean": 0.0007020659545454546,
+              "p99": 0.00198619733,
+              "max": 0.002564976,
+              "misses_ge_deadline": 0
+            },
+            "cpu": {
+              "mean": 0.0006919500433884294,
+              "p99": 0.0019877524099999972,
+              "max": 0.0025130000000000013,
+              "misses_ge_deadline": 0
+            }
+          },
+          "measured": {
+            "wall": {
+              "mean": 0.0006758880934244791,
+              "p99": 0.0007963068299999997,
+              "max": 0.000875021,
+              "misses_ge_deadline": 0
+            },
+            "cpu": {
+              "mean": 0.0006655439495442701,
+              "p99": 0.000729787830000068,
+              "max": 0.0007446239999999715,
+              "misses_ge_deadline": 0
+            }
+          }
+        },
+        "candidate": {
+          "all_callbacks_including_cold": {
+            "wall": {
+              "mean": 0.0006566000669577875,
+              "p99": 0.00078956,
+              "max": 0.002321138,
+              "misses_ge_deadline": 0
+            },
+            "cpu": {
+              "mean": 0.0006362896656477434,
+              "p99": 0.0006999999999999652,
+              "max": 0.0023231250000000023,
+              "misses_ge_deadline": 0
+            }
+          },
+          "warmup": {
+            "wall": {
+              "mean": 0.0006619302885674932,
+              "p99": 0.0011688059800000006,
+              "max": 0.002321138,
+              "misses_ge_deadline": 0
+            },
+            "cpu": {
+              "mean": 0.0006415746584022039,
+              "p99": 0.0011339290200000002,
+              "max": 0.0023231250000000023,
+              "misses_ge_deadline": 0
+            }
+          },
+          "measured": {
+            "wall": {
+              "mean": 0.0006559702263183594,
+              "p99": 0.0007866818299999997,
+              "max": 0.000886104,
+              "misses_ge_deadline": 0
+            },
+            "cpu": {
+              "mean": 0.0006356651694335932,
+              "p99": 0.0006991250000000371,
+              "max": 0.0007122499999999699,
+              "misses_ge_deadline": 0
+            }
+          }
+        }
+      },
+      "gates": {
+        "all_callbacks_including_cold": {
+          "deadline_count_no_worse": true,
+          "p99_no_worse": true,
+          "maximum_no_worse": true,
+          "absolute_zero_misses": true,
+          "absolute_max_below_deadline": true,
+          "mean_headroom": true,
+          "p99_headroom": true
+        },
+        "warmup": {
+          "deadline_count_no_worse": true,
+          "p99_no_worse": true,
+          "maximum_no_worse": true,
+          "absolute_zero_misses": true,
+          "absolute_max_below_deadline": true,
+          "mean_headroom": true,
+          "p99_headroom": true
+        },
+        "measured": {
+          "deadline_count_no_worse": true,
+          "p99_no_worse": true,
+          "maximum_no_worse": false,
+          "absolute_zero_misses": true,
+          "absolute_max_below_deadline": true,
+          "mean_headroom": true,
+          "p99_headroom": true
+        }
+      }
+    },
+    "rich-65-p+12": {
+      "statistics": {
+        "reference": {
+          "all_callbacks_including_cold": {
+            "wall": {
+              "mean": 0.000682784016812227,
+              "p99": 0.0008194891200000001,
+              "max": 0.002684271,
+              "misses_ge_deadline": 0
+            },
+            "cpu": {
+              "mean": 0.0006666687205240177,
+              "p99": 0.0007303330000000952,
+              "max": 0.0026856660000000032,
+              "misses_ge_deadline": 0
+            }
+          },
+          "warmup": {
+            "wall": {
+              "mean": 0.0006994718815426997,
+              "p99": 0.0016690057400000002,
+              "max": 0.002684271,
+              "misses_ge_deadline": 0
+            },
+            "cpu": {
+              "mean": 0.0006829208360881544,
+              "p99": 0.0016707162500000006,
+              "max": 0.0026856660000000032,
+              "misses_ge_deadline": 0
+            }
+          },
+          "measured": {
+            "wall": {
+              "mean": 0.000680812110921224,
+              "p99": 0.0008152658299999997,
+              "max": 0.000882896,
+              "misses_ge_deadline": 0
+            },
+            "cpu": {
+              "mean": 0.0006647483045247398,
+              "p99": 0.0007289129600000385,
+              "max": 0.0007446239999999715,
+              "misses_ge_deadline": 0
+            }
+          }
+        },
+        "candidate": {
+          "all_callbacks_including_cold": {
+            "wall": {
+              "mean": 0.0006591153443959243,
+              "p99": 0.0007941135100000002,
+              "max": 0.002446266,
+              "misses_ge_deadline": 0
+            },
+            "cpu": {
+              "mean": 0.0006351968467976709,
+              "p99": 0.0006987195099999987,
+              "max": 0.0023657090000000006,
+              "misses_ge_deadline": 0
+            }
+          },
+          "warmup": {
+            "wall": {
+              "mean": 0.0006596110179063362,
+              "p99": 0.0008932532400000002,
+              "max": 0.002446266,
+              "misses_ge_deadline": 0
+            },
+            "cpu": {
+              "mean": 0.0006360223636363637,
+              "p99": 0.0008066369299999977,
+              "max": 0.0023657090000000006,
+              "misses_ge_deadline": 0
+            }
+          },
+          "measured": {
+            "wall": {
+              "mean": 0.0006590567736002604,
+              "p99": 0.0007922229599999998,
+              "max": 0.000872688,
+              "misses_ge_deadline": 0
+            },
+            "cpu": {
+              "mean": 0.0006350993003743488,
+              "p99": 0.0006979968299999851,
+              "max": 0.0007148759999999754,
+              "misses_ge_deadline": 0
+            }
+          }
+        }
+      },
+      "gates": {
+        "all_callbacks_including_cold": {
+          "deadline_count_no_worse": true,
+          "p99_no_worse": true,
+          "maximum_no_worse": true,
+          "absolute_zero_misses": true,
+          "absolute_max_below_deadline": true,
+          "mean_headroom": true,
+          "p99_headroom": true
+        },
+        "warmup": {
+          "deadline_count_no_worse": true,
+          "p99_no_worse": true,
+          "maximum_no_worse": true,
+          "absolute_zero_misses": true,
+          "absolute_max_below_deadline": true,
+          "mean_headroom": true,
+          "p99_headroom": true
+        },
+        "measured": {
+          "deadline_count_no_worse": true,
+          "p99_no_worse": true,
+          "maximum_no_worse": true,
+          "absolute_zero_misses": true,
+          "absolute_max_below_deadline": true,
+          "mean_headroom": true,
+          "p99_headroom": true
+        }
+      }
+    },
+    "rich-90-p-12": {
+      "statistics": {
+        "reference": {
+          "all_callbacks_including_cold": {
+            "wall": {
+              "mean": 0.0006968742584425036,
+              "p99": 0.0008381561200000001,
+              "max": 0.00097944,
+              "misses_ge_deadline": 0
+            },
+            "cpu": {
+              "mean": 0.0006719062782387195,
+              "p99": 0.0007355836099999885,
+              "max": 0.000806458999999999,
+              "misses_ge_deadline": 0
+            }
+          },
+          "warmup": {
+            "wall": {
+              "mean": 0.0006933050316804407,
+              "p99": 0.00084655625,
+              "max": 0.00097944,
+              "misses_ge_deadline": 0
+            },
+            "cpu": {
+              "mean": 0.0006678236480716252,
+              "p99": 0.0007516244899999991,
+              "max": 0.000806458999999999,
+              "misses_ge_deadline": 0
+            }
+          },
+          "measured": {
+            "wall": {
+              "mean": 0.0006972960127766926,
+              "p99": 0.000837103,
+              "max": 0.000940647,
+              "misses_ge_deadline": 0
+            },
+            "cpu": {
+              "mean": 0.0006723886984049483,
+              "p99": 0.0007344169999999872,
+              "max": 0.0007519159999997971,
+              "misses_ge_deadline": 0
+            }
+          }
+        },
+        "candidate": {
+          "all_callbacks_including_cold": {
+            "wall": {
+              "mean": 0.0006702744168850073,
+              "p99": 0.000797436,
+              "max": 0.002868901,
+              "misses_ge_deadline": 0
+            },
+            "cpu": {
+              "mean": 0.0006445246935225622,
+              "p99": 0.0007055419999999775,
+              "max": 0.002870583000000003,
+              "misses_ge_deadline": 0
+            }
+          },
+          "warmup": {
+            "wall": {
+              "mean": 0.0006778106005509641,
+              "p99": 0.00142986241,
+              "max": 0.002868901,
+              "misses_ge_deadline": 0
+            },
+            "cpu": {
+              "mean": 0.0006522596604683197,
+              "p99": 0.001431578410000002,
+              "max": 0.002870583000000003,
+              "misses_ge_deadline": 0
+            }
+          },
+          "measured": {
+            "wall": {
+              "mean": 0.0006693839108072918,
+              "p99": 0.000794227,
+              "max": 0.000880271,
+              "misses_ge_deadline": 0
+            },
+            "cpu": {
+              "mean": 0.0006436106984049483,
+              "p99": 0.0007046670000000477,
+              "max": 0.0007186660000000344,
+              "misses_ge_deadline": 0
+            }
+          }
+        }
+      },
+      "gates": {
+        "all_callbacks_including_cold": {
+          "deadline_count_no_worse": true,
+          "p99_no_worse": true,
+          "maximum_no_worse": false,
+          "absolute_zero_misses": true,
+          "absolute_max_below_deadline": true,
+          "mean_headroom": true,
+          "p99_headroom": true
+        },
+        "warmup": {
+          "deadline_count_no_worse": true,
+          "p99_no_worse": false,
+          "maximum_no_worse": false,
+          "absolute_zero_misses": true,
+          "absolute_max_below_deadline": true,
+          "mean_headroom": true,
+          "p99_headroom": true
+        },
+        "measured": {
+          "deadline_count_no_worse": true,
+          "p99_no_worse": true,
+          "maximum_no_worse": true,
+          "absolute_zero_misses": true,
+          "absolute_max_below_deadline": true,
+          "mean_headroom": true,
+          "p99_headroom": true
+        }
+      }
+    },
+    "rich-90-p+12": {
+      "statistics": {
+        "reference": {
+          "all_callbacks_including_cold": {
+            "wall": {
+              "mean": 0.0006941475715429402,
+              "p99": 0.0008375725100000002,
+              "max": 0.002441599,
+              "misses_ge_deadline": 0
+            },
+            "cpu": {
+              "mean": 0.000674153191848618,
+              "p99": 0.0007366365099999585,
+              "max": 0.0024432919999999997,
+              "misses_ge_deadline": 0
+            }
+          },
+          "warmup": {
+            "wall": {
+              "mean": 0.0007027766818181818,
+              "p99": 0.0010584049100000003,
+              "max": 0.002441599,
+              "misses_ge_deadline": 0
+            },
+            "cpu": {
+              "mean": 0.0006822358457300278,
+              "p99": 0.0010468995899999974,
+              "max": 0.0024432919999999997,
+              "misses_ge_deadline": 0
+            }
+          },
+          "measured": {
+            "wall": {
+              "mean": 0.0006931279208170575,
+              "p99": 0.000833603,
+              "max": 0.000938897,
+              "misses_ge_deadline": 0
+            },
+            "cpu": {
+              "mean": 0.0006731981126302092,
+              "p99": 0.0007353297000000823,
+              "max": 0.0007510399999999251,
+              "misses_ge_deadline": 0
+            }
+          }
+        },
+        "candidate": {
+          "all_callbacks_including_cold": {
+            "wall": {
+              "mean": 0.0006743113718340611,
+              "p99": 0.0007935299000000002,
+              "max": 0.00289661,
+              "misses_ge_deadline": 0
+            },
+            "cpu": {
+              "mean": 0.0006459649850800575,
+              "p99": 0.0007064159999999875,
+              "max": 0.002878167000000001,
+              "misses_ge_deadline": 0
+            }
+          },
+          "warmup": {
+            "wall": {
+              "mean": 0.0006899542858126721,
+              "p99": 0.001804452880000001,
+              "max": 0.00289661,
+              "misses_ge_deadline": 0
+            },
+            "cpu": {
+              "mean": 0.0006620967885674929,
+              "p99": 0.0017313480800000038,
+              "max": 0.002878167000000001,
+              "misses_ge_deadline": 0
+            }
+          },
+          "measured": {
+            "wall": {
+              "mean": 0.0006724629415690103,
+              "p99": 0.0007907656999999997,
+              "max": 0.000886396,
+              "misses_ge_deadline": 0
+            },
+            "cpu": {
+              "mean": 0.0006440587856445304,
+              "p99": 0.0007052499999999906,
+              "max": 0.000720708999999875,
+              "misses_ge_deadline": 0
+            }
+          }
+        }
+      },
+      "gates": {
+        "all_callbacks_including_cold": {
+          "deadline_count_no_worse": true,
+          "p99_no_worse": true,
+          "maximum_no_worse": false,
+          "absolute_zero_misses": true,
+          "absolute_max_below_deadline": true,
+          "mean_headroom": true,
+          "p99_headroom": true
+        },
+        "warmup": {
+          "deadline_count_no_worse": true,
+          "p99_no_worse": false,
+          "maximum_no_worse": false,
+          "absolute_zero_misses": true,
+          "absolute_max_below_deadline": true,
+          "mean_headroom": true,
+          "p99_headroom": true
+        },
+        "measured": {
+          "deadline_count_no_worse": true,
+          "p99_no_worse": true,
+          "maximum_no_worse": true,
+          "absolute_zero_misses": true,
+          "absolute_max_below_deadline": true,
+          "mean_headroom": true,
+          "p99_headroom": true
+        }
+      }
+    },
+    "rich-109.5-p-12": {
+      "statistics": {
+        "reference": {
+          "all_callbacks_including_cold": {
+            "wall": {
+              "mean": 0.0006871205740902475,
+              "p99": 0.00081901961,
+              "max": 0.00162433,
+              "misses_ge_deadline": 0
+            },
+            "cpu": {
+              "mean": 0.0006653340611353721,
+              "p99": 0.0007177916100000101,
+              "max": 0.0016204989999999975,
+              "misses_ge_deadline": 0
+            }
+          },
+          "warmup": {
+            "wall": {
+              "mean": 0.0006866732121212121,
+              "p99": 0.00082804934,
+              "max": 0.00162433,
+              "misses_ge_deadline": 0
+            },
+            "cpu": {
+              "mean": 0.0006644813560606061,
+              "p99": 0.0007698399100000019,
+              "max": 0.0016204989999999975,
+              "misses_ge_deadline": 0
+            }
+          },
+          "measured": {
+            "wall": {
+              "mean": 0.0006871734361979168,
+              "p99": 0.000818144,
+              "max": 0.00091148,
+              "misses_ge_deadline": 0
+            },
+            "cpu": {
+              "mean": 0.0006654348202311208,
+              "p99": 0.0007172079999999692,
+              "max": 0.0007309179999999138,
+              "misses_ge_deadline": 0
+            }
+          }
+        },
+        "candidate": {
+          "all_callbacks_including_cold": {
+            "wall": {
+              "mean": 0.0006593453262008735,
+              "p99": 0.0007888635100000001,
+              "max": 0.002559145,
+              "misses_ge_deadline": 0
+            },
+            "cpu": {
+              "mean": 0.0006354198168850069,
+              "p99": 0.0006871660000000506,
+              "max": 0.0025252499999999997,
+              "misses_ge_deadline": 0
+            }
+          },
+          "warmup": {
+            "wall": {
+              "mean": 0.0006660324724517907,
+              "p99": 0.0013935758200000006,
+              "max": 0.002559145,
+              "misses_ge_deadline": 0
+            },
+            "cpu": {
+              "mean": 0.0006424663381542696,
+              "p99": 0.0013795653299999997,
+              "max": 0.0025252499999999997,
+              "misses_ge_deadline": 0
+            }
+          },
+          "measured": {
+            "wall": {
+              "mean": 0.0006585551458333335,
+              "p99": 0.000786935,
+              "max": 0.000861603,
+              "misses_ge_deadline": 0
+            },
+            "cpu": {
+              "mean": 0.0006345871713053381,
+              "p99": 0.0006862910000000128,
+              "max": 0.000702625999999984,
+              "misses_ge_deadline": 0
+            }
+          }
+        }
+      },
+      "gates": {
+        "all_callbacks_including_cold": {
+          "deadline_count_no_worse": true,
+          "p99_no_worse": true,
+          "maximum_no_worse": false,
+          "absolute_zero_misses": true,
+          "absolute_max_below_deadline": true,
+          "mean_headroom": true,
+          "p99_headroom": true
+        },
+        "warmup": {
+          "deadline_count_no_worse": true,
+          "p99_no_worse": false,
+          "maximum_no_worse": false,
+          "absolute_zero_misses": true,
+          "absolute_max_below_deadline": true,
+          "mean_headroom": true,
+          "p99_headroom": true
+        },
+        "measured": {
+          "deadline_count_no_worse": true,
+          "p99_no_worse": true,
+          "maximum_no_worse": true,
+          "absolute_zero_misses": true,
+          "absolute_max_below_deadline": true,
+          "mean_headroom": true,
+          "p99_headroom": true
+        }
+      }
+    },
+    "rich-109.5-p+12": {
+      "statistics": {
+        "reference": {
+          "all_callbacks_including_cold": {
+            "wall": {
+              "mean": 0.0006903830604803493,
+              "p99": 0.0008189055100000002,
+              "max": 0.002731815,
+              "misses_ge_deadline": 0
+            },
+            "cpu": {
+              "mean": 0.000670023308733624,
+              "p99": 0.000720708609999997,
+              "max": 0.002702292000000002,
+              "misses_ge_deadline": 0
+            }
+          },
+          "warmup": {
+            "wall": {
+              "mean": 0.0007169828650137741,
+              "p99": 0.0020176878000000014,
+              "max": 0.002731815,
+              "misses_ge_deadline": 0
+            },
+            "cpu": {
+              "mean": 0.0006970019531680443,
+              "p99": 0.0020066023300000005,
+              "max": 0.002702292000000002,
+              "misses_ge_deadline": 0
+            }
+          },
+          "measured": {
+            "wall": {
+              "mean": 0.0006872399195149739,
+              "p99": 0.0008135149599999997,
+              "max": 0.000904772,
+              "misses_ge_deadline": 0
+            },
+            "cpu": {
+              "mean": 0.0006668354025065097,
+              "p99": 0.0007189581299999953,
+              "max": 0.0007320840000000217,
+              "misses_ge_deadline": 0
+            }
+          }
+        },
+        "candidate": {
+          "all_callbacks_including_cold": {
+            "wall": {
+              "mean": 0.0006668269224163028,
+              "p99": 0.0007827385100000002,
+              "max": 0.002263971,
+              "misses_ge_deadline": 0
+            },
+            "cpu": {
+              "mean": 0.0006361829533478902,
+              "p99": 0.0006877500000000208,
+              "max": 0.002265958999999998,
+              "misses_ge_deadline": 0
+            }
+          },
+          "warmup": {
+            "wall": {
+              "mean": 0.0006763992066115704,
+              "p99": 0.0014490986300000016,
+              "max": 0.002263971,
+              "misses_ge_deadline": 0
+            },
+            "cpu": {
+              "mean": 0.0006462150254820935,
+              "p99": 0.0014506710800000011,
+              "max": 0.002265958999999998,
+              "misses_ge_deadline": 0
+            }
+          },
+          "measured": {
+            "wall": {
+              "mean": 0.0006656958224283855,
+              "p99": 0.000780519,
+              "max": 0.000893979,
+              "misses_ge_deadline": 0
+            },
+            "cpu": {
+              "mean": 0.0006349975229492196,
+              "p99": 0.0006868750000000385,
+              "max": 0.0007032080000000107,
+              "misses_ge_deadline": 0
+            }
+          }
+        }
+      },
+      "gates": {
+        "all_callbacks_including_cold": {
+          "deadline_count_no_worse": true,
+          "p99_no_worse": true,
+          "maximum_no_worse": true,
+          "absolute_zero_misses": true,
+          "absolute_max_below_deadline": true,
+          "mean_headroom": true,
+          "p99_headroom": true
+        },
+        "warmup": {
+          "deadline_count_no_worse": true,
+          "p99_no_worse": true,
+          "maximum_no_worse": true,
+          "absolute_zero_misses": true,
+          "absolute_max_below_deadline": true,
+          "mean_headroom": true,
+          "p99_headroom": true
+        },
+        "measured": {
+          "deadline_count_no_worse": true,
+          "p99_no_worse": true,
+          "maximum_no_worse": true,
+          "absolute_zero_misses": true,
+          "absolute_max_below_deadline": true,
+          "mean_headroom": true,
+          "p99_headroom": true
+        }
+      }
+    },
+    "rich-220-p-12": {
+      "statistics": {
+        "reference": {
+          "all_callbacks_including_cold": {
+            "wall": {
+              "mean": 0.0012846466937409024,
+              "p99": 0.001435810500000001,
+              "max": 0.005156208,
+              "misses_ge_deadline": 7
+            },
+            "cpu": {
+              "mean": 0.001237455564410481,
+              "p99": 0.0013787080000000618,
+              "max": 0.005158417000000012,
+              "misses_ge_deadline": 7
+            }
+          },
+          "warmup": {
+            "wall": {
+              "mean": 0.0012848876425619834,
+              "p99": 0.0021843439600000014,
+              "max": 0.005156208,
+              "misses_ge_deadline": 7
+            },
+            "cpu": {
+              "mean": 0.0012385502534435263,
+              "p99": 0.002169387669999999,
+              "max": 0.005158417000000012,
+              "misses_ge_deadline": 7
+            }
+          },
+          "measured": {
+            "wall": {
+              "mean": 0.0012846182222493489,
+              "p99": 0.0014318639599999996,
+              "max": 0.001570663,
+              "misses_ge_deadline": 0
+            },
+            "cpu": {
+              "mean": 0.0012373262115071622,
+              "p99": 0.0013778708300000002,
+              "max": 0.0014239169999998857,
+              "misses_ge_deadline": 0
+            }
+          }
+        },
+        "candidate": {
+          "all_callbacks_including_cold": {
+            "wall": {
+              "mean": 0.0011210257433770016,
+              "p99": 0.0012733331200000001,
+              "max": 0.004296645,
+              "misses_ge_deadline": 1
+            },
+            "cpu": {
+              "mean": 0.001095251354294031,
+              "p99": 0.0011993336100000196,
+              "max": 0.004279334000000003,
+              "misses_ge_deadline": 1
+            }
+          },
+          "warmup": {
+            "wall": {
+              "mean": 0.0011132909345730028,
+              "p99": 0.00149933391,
+              "max": 0.004296645,
+              "misses_ge_deadline": 1
+            },
+            "cpu": {
+              "mean": 0.0010883079786501383,
+              "p99": 0.0015008990100000012,
+              "max": 0.004279334000000003,
+              "misses_ge_deadline": 1
+            }
+          },
+          "measured": {
+            "wall": {
+              "mean": 0.0011219397198079428,
+              "p99": 0.001271989,
+              "max": 0.001429201,
+              "misses_ge_deadline": 0
+            },
+            "cpu": {
+              "mean": 0.0010960718117675767,
+              "p99": 0.0011990419999999835,
+              "max": 0.0012398739999999187,
+              "misses_ge_deadline": 0
+            }
+          }
+        }
+      },
+      "gates": {
+        "all_callbacks_including_cold": {
+          "deadline_count_no_worse": true,
+          "p99_no_worse": true,
+          "maximum_no_worse": true,
+          "absolute_zero_misses": false,
+          "absolute_max_below_deadline": false,
+          "mean_headroom": true,
+          "p99_headroom": true
+        },
+        "warmup": {
+          "deadline_count_no_worse": true,
+          "p99_no_worse": true,
+          "maximum_no_worse": true,
+          "absolute_zero_misses": false,
+          "absolute_max_below_deadline": false,
+          "mean_headroom": true,
+          "p99_headroom": true
+        },
+        "measured": {
+          "deadline_count_no_worse": true,
+          "p99_no_worse": true,
+          "maximum_no_worse": true,
+          "absolute_zero_misses": true,
+          "absolute_max_below_deadline": true,
+          "mean_headroom": true,
+          "p99_headroom": true
+        }
+      }
+    }
+  },
+  "limits": [
+    "No DSP/device/network/compiler/timing execution; JSON/statistics only.",
+    "Output hashes, controls and FP records checked against each untimed OWN record; discarded audio cannot be independently rehashed.",
+    "CPU IDs sampled outside measured clocks at callback boundaries. Equal endpoints cannot exclude intervening migration; different endpoints do not identify its timing or cause.",
+    "CPU class maps observed implementer0x41/part0xd05 toCortex-A55 and0xd0b toCortex-A76; no per-core frequency/load/performance cause inferred.",
+    "FPCR snapshots are outside callbacks; observed zeros plus exact SDK source establish only the reviewed source-bound FZ scope inference.",
+    "Twelve timed cases cannot establish results for8untimed cases; all cold/warmup rows remain required."
+  ],
+  "span_preservation": {
+    "all20_complete_preflight_outputs_exact_prior25": true,
+    "recorded_candidate_span_gates": 92,
+    "untimed_preflight_span_gates": 20,
+    "timed_candidate_span_gates": 72,
+    "records": [
+      {
+        "file": "rich-65-p-12-candidate-preflight.json",
+        "case": "rich-65-p-12",
+        "tag": "rich-65-p-12-candidate-preflight",
+        "preflight": true,
+        "output_sha256": "bd0c805c0f3428e70235fad31c6f62add6249e8adf32323df9a349f1dabc6a65"
+      },
+      {
+        "file": "rich-65-p-12-pair0-candidate.json",
+        "case": "rich-65-p-12",
+        "tag": "rich-65-p-12-pair0-candidate",
+        "preflight": false,
+        "output_sha256": "bd0c805c0f3428e70235fad31c6f62add6249e8adf32323df9a349f1dabc6a65"
+      },
+      {
+        "file": "rich-65-p-12-pair1-candidate.json",
+        "case": "rich-65-p-12",
+        "tag": "rich-65-p-12-pair1-candidate",
+        "preflight": false,
+        "output_sha256": "bd0c805c0f3428e70235fad31c6f62add6249e8adf32323df9a349f1dabc6a65"
+      },
+      {
+        "file": "rich-65-p-12-pair2-candidate.json",
+        "case": "rich-65-p-12",
+        "tag": "rich-65-p-12-pair2-candidate",
+        "preflight": false,
+        "output_sha256": "bd0c805c0f3428e70235fad31c6f62add6249e8adf32323df9a349f1dabc6a65"
+      },
+      {
+        "file": "rich-65-p-12-pair3-candidate.json",
+        "case": "rich-65-p-12",
+        "tag": "rich-65-p-12-pair3-candidate",
+        "preflight": false,
+        "output_sha256": "bd0c805c0f3428e70235fad31c6f62add6249e8adf32323df9a349f1dabc6a65"
+      },
+      {
+        "file": "rich-65-p-12-pair4-candidate.json",
+        "case": "rich-65-p-12",
+        "tag": "rich-65-p-12-pair4-candidate",
+        "preflight": false,
+        "output_sha256": "bd0c805c0f3428e70235fad31c6f62add6249e8adf32323df9a349f1dabc6a65"
+      },
+      {
+        "file": "rich-65-p-12-pair5-candidate.json",
+        "case": "rich-65-p-12",
+        "tag": "rich-65-p-12-pair5-candidate",
+        "preflight": false,
+        "output_sha256": "bd0c805c0f3428e70235fad31c6f62add6249e8adf32323df9a349f1dabc6a65"
+      },
+      {
+        "file": "rich-65-p+12-candidate-preflight.json",
+        "case": "rich-65-p+12",
+        "tag": "rich-65-p+12-candidate-preflight",
+        "preflight": true,
+        "output_sha256": "bd0c805c0f3428e70235fad31c6f62add6249e8adf32323df9a349f1dabc6a65"
+      },
+      {
+        "file": "rich-65-p+12-pair0-candidate.json",
+        "case": "rich-65-p+12",
+        "tag": "rich-65-p+12-pair0-candidate",
+        "preflight": false,
+        "output_sha256": "bd0c805c0f3428e70235fad31c6f62add6249e8adf32323df9a349f1dabc6a65"
+      },
+      {
+        "file": "rich-65-p+12-pair1-candidate.json",
+        "case": "rich-65-p+12",
+        "tag": "rich-65-p+12-pair1-candidate",
+        "preflight": false,
+        "output_sha256": "bd0c805c0f3428e70235fad31c6f62add6249e8adf32323df9a349f1dabc6a65"
+      },
+      {
+        "file": "rich-65-p+12-pair2-candidate.json",
+        "case": "rich-65-p+12",
+        "tag": "rich-65-p+12-pair2-candidate",
+        "preflight": false,
+        "output_sha256": "bd0c805c0f3428e70235fad31c6f62add6249e8adf32323df9a349f1dabc6a65"
+      },
+      {
+        "file": "rich-65-p+12-pair3-candidate.json",
+        "case": "rich-65-p+12",
+        "tag": "rich-65-p+12-pair3-candidate",
+        "preflight": false,
+        "output_sha256": "bd0c805c0f3428e70235fad31c6f62add6249e8adf32323df9a349f1dabc6a65"
+      },
+      {
+        "file": "rich-65-p+12-pair4-candidate.json",
+        "case": "rich-65-p+12",
+        "tag": "rich-65-p+12-pair4-candidate",
+        "preflight": false,
+        "output_sha256": "bd0c805c0f3428e70235fad31c6f62add6249e8adf32323df9a349f1dabc6a65"
+      },
+      {
+        "file": "rich-65-p+12-pair5-candidate.json",
+        "case": "rich-65-p+12",
+        "tag": "rich-65-p+12-pair5-candidate",
+        "preflight": false,
+        "output_sha256": "bd0c805c0f3428e70235fad31c6f62add6249e8adf32323df9a349f1dabc6a65"
+      },
+      {
+        "file": "rich-90-p-12-candidate-preflight.json",
+        "case": "rich-90-p-12",
+        "tag": "rich-90-p-12-candidate-preflight",
+        "preflight": true,
+        "output_sha256": "0afd9673541195142842a4810b2fa5d707c81daf4036671e6304f18858d4b947"
+      },
+      {
+        "file": "rich-90-p-12-pair0-candidate.json",
+        "case": "rich-90-p-12",
+        "tag": "rich-90-p-12-pair0-candidate",
+        "preflight": false,
+        "output_sha256": "0afd9673541195142842a4810b2fa5d707c81daf4036671e6304f18858d4b947"
+      },
+      {
+        "file": "rich-90-p-12-pair1-candidate.json",
+        "case": "rich-90-p-12",
+        "tag": "rich-90-p-12-pair1-candidate",
+        "preflight": false,
+        "output_sha256": "0afd9673541195142842a4810b2fa5d707c81daf4036671e6304f18858d4b947"
+      },
+      {
+        "file": "rich-90-p-12-pair2-candidate.json",
+        "case": "rich-90-p-12",
+        "tag": "rich-90-p-12-pair2-candidate",
+        "preflight": false,
+        "output_sha256": "0afd9673541195142842a4810b2fa5d707c81daf4036671e6304f18858d4b947"
+      },
+      {
+        "file": "rich-90-p-12-pair3-candidate.json",
+        "case": "rich-90-p-12",
+        "tag": "rich-90-p-12-pair3-candidate",
+        "preflight": false,
+        "output_sha256": "0afd9673541195142842a4810b2fa5d707c81daf4036671e6304f18858d4b947"
+      },
+      {
+        "file": "rich-90-p-12-pair4-candidate.json",
+        "case": "rich-90-p-12",
+        "tag": "rich-90-p-12-pair4-candidate",
+        "preflight": false,
+        "output_sha256": "0afd9673541195142842a4810b2fa5d707c81daf4036671e6304f18858d4b947"
+      },
+      {
+        "file": "rich-90-p-12-pair5-candidate.json",
+        "case": "rich-90-p-12",
+        "tag": "rich-90-p-12-pair5-candidate",
+        "preflight": false,
+        "output_sha256": "0afd9673541195142842a4810b2fa5d707c81daf4036671e6304f18858d4b947"
+      },
+      {
+        "file": "rich-90-p+12-candidate-preflight.json",
+        "case": "rich-90-p+12",
+        "tag": "rich-90-p+12-candidate-preflight",
+        "preflight": true,
+        "output_sha256": "0afd9673541195142842a4810b2fa5d707c81daf4036671e6304f18858d4b947"
+      },
+      {
+        "file": "rich-90-p+12-pair0-candidate.json",
+        "case": "rich-90-p+12",
+        "tag": "rich-90-p+12-pair0-candidate",
+        "preflight": false,
+        "output_sha256": "0afd9673541195142842a4810b2fa5d707c81daf4036671e6304f18858d4b947"
+      },
+      {
+        "file": "rich-90-p+12-pair1-candidate.json",
+        "case": "rich-90-p+12",
+        "tag": "rich-90-p+12-pair1-candidate",
+        "preflight": false,
+        "output_sha256": "0afd9673541195142842a4810b2fa5d707c81daf4036671e6304f18858d4b947"
+      },
+      {
+        "file": "rich-90-p+12-pair2-candidate.json",
+        "case": "rich-90-p+12",
+        "tag": "rich-90-p+12-pair2-candidate",
+        "preflight": false,
+        "output_sha256": "0afd9673541195142842a4810b2fa5d707c81daf4036671e6304f18858d4b947"
+      },
+      {
+        "file": "rich-90-p+12-pair3-candidate.json",
+        "case": "rich-90-p+12",
+        "tag": "rich-90-p+12-pair3-candidate",
+        "preflight": false,
+        "output_sha256": "0afd9673541195142842a4810b2fa5d707c81daf4036671e6304f18858d4b947"
+      },
+      {
+        "file": "rich-90-p+12-pair4-candidate.json",
+        "case": "rich-90-p+12",
+        "tag": "rich-90-p+12-pair4-candidate",
+        "preflight": false,
+        "output_sha256": "0afd9673541195142842a4810b2fa5d707c81daf4036671e6304f18858d4b947"
+      },
+      {
+        "file": "rich-90-p+12-pair5-candidate.json",
+        "case": "rich-90-p+12",
+        "tag": "rich-90-p+12-pair5-candidate",
+        "preflight": false,
+        "output_sha256": "0afd9673541195142842a4810b2fa5d707c81daf4036671e6304f18858d4b947"
+      },
+      {
+        "file": "rich-109.5-p-12-candidate-preflight.json",
+        "case": "rich-109.5-p-12",
+        "tag": "rich-109.5-p-12-candidate-preflight",
+        "preflight": true,
+        "output_sha256": "45b0132432c011efbd664b0c85674a9a265bb86e692b2728511b7732a2997bb0"
+      },
+      {
+        "file": "rich-109.5-p-12-pair0-candidate.json",
+        "case": "rich-109.5-p-12",
+        "tag": "rich-109.5-p-12-pair0-candidate",
+        "preflight": false,
+        "output_sha256": "45b0132432c011efbd664b0c85674a9a265bb86e692b2728511b7732a2997bb0"
+      },
+      {
+        "file": "rich-109.5-p-12-pair1-candidate.json",
+        "case": "rich-109.5-p-12",
+        "tag": "rich-109.5-p-12-pair1-candidate",
+        "preflight": false,
+        "output_sha256": "45b0132432c011efbd664b0c85674a9a265bb86e692b2728511b7732a2997bb0"
+      },
+      {
+        "file": "rich-109.5-p-12-pair2-candidate.json",
+        "case": "rich-109.5-p-12",
+        "tag": "rich-109.5-p-12-pair2-candidate",
+        "preflight": false,
+        "output_sha256": "45b0132432c011efbd664b0c85674a9a265bb86e692b2728511b7732a2997bb0"
+      },
+      {
+        "file": "rich-109.5-p-12-pair3-candidate.json",
+        "case": "rich-109.5-p-12",
+        "tag": "rich-109.5-p-12-pair3-candidate",
+        "preflight": false,
+        "output_sha256": "45b0132432c011efbd664b0c85674a9a265bb86e692b2728511b7732a2997bb0"
+      },
+      {
+        "file": "rich-109.5-p-12-pair4-candidate.json",
+        "case": "rich-109.5-p-12",
+        "tag": "rich-109.5-p-12-pair4-candidate",
+        "preflight": false,
+        "output_sha256": "45b0132432c011efbd664b0c85674a9a265bb86e692b2728511b7732a2997bb0"
+      },
+      {
+        "file": "rich-109.5-p-12-pair5-candidate.json",
+        "case": "rich-109.5-p-12",
+        "tag": "rich-109.5-p-12-pair5-candidate",
+        "preflight": false,
+        "output_sha256": "45b0132432c011efbd664b0c85674a9a265bb86e692b2728511b7732a2997bb0"
+      },
+      {
+        "file": "rich-109.5-p+12-candidate-preflight.json",
+        "case": "rich-109.5-p+12",
+        "tag": "rich-109.5-p+12-candidate-preflight",
+        "preflight": true,
+        "output_sha256": "45b0132432c011efbd664b0c85674a9a265bb86e692b2728511b7732a2997bb0"
+      },
+      {
+        "file": "rich-109.5-p+12-pair0-candidate.json",
+        "case": "rich-109.5-p+12",
+        "tag": "rich-109.5-p+12-pair0-candidate",
+        "preflight": false,
+        "output_sha256": "45b0132432c011efbd664b0c85674a9a265bb86e692b2728511b7732a2997bb0"
+      },
+      {
+        "file": "rich-109.5-p+12-pair1-candidate.json",
+        "case": "rich-109.5-p+12",
+        "tag": "rich-109.5-p+12-pair1-candidate",
+        "preflight": false,
+        "output_sha256": "45b0132432c011efbd664b0c85674a9a265bb86e692b2728511b7732a2997bb0"
+      },
+      {
+        "file": "rich-109.5-p+12-pair2-candidate.json",
+        "case": "rich-109.5-p+12",
+        "tag": "rich-109.5-p+12-pair2-candidate",
+        "preflight": false,
+        "output_sha256": "45b0132432c011efbd664b0c85674a9a265bb86e692b2728511b7732a2997bb0"
+      },
+      {
+        "file": "rich-109.5-p+12-pair3-candidate.json",
+        "case": "rich-109.5-p+12",
+        "tag": "rich-109.5-p+12-pair3-candidate",
+        "preflight": false,
+        "output_sha256": "45b0132432c011efbd664b0c85674a9a265bb86e692b2728511b7732a2997bb0"
+      },
+      {
+        "file": "rich-109.5-p+12-pair4-candidate.json",
+        "case": "rich-109.5-p+12",
+        "tag": "rich-109.5-p+12-pair4-candidate",
+        "preflight": false,
+        "output_sha256": "45b0132432c011efbd664b0c85674a9a265bb86e692b2728511b7732a2997bb0"
+      },
+      {
+        "file": "rich-109.5-p+12-pair5-candidate.json",
+        "case": "rich-109.5-p+12",
+        "tag": "rich-109.5-p+12-pair5-candidate",
+        "preflight": false,
+        "output_sha256": "45b0132432c011efbd664b0c85674a9a265bb86e692b2728511b7732a2997bb0"
+      },
+      {
+        "file": "rich-110.5-p-12-candidate-preflight.json",
+        "case": "rich-110.5-p-12",
+        "tag": "rich-110.5-p-12-candidate-preflight",
+        "preflight": true,
+        "output_sha256": "eeb9b4a49c7c4813790f09e7c52d62ef292ede11053fe8b8da67e5d08ea8d397"
+      },
+      {
+        "file": "rich-110.5-p-12-pair0-candidate.json",
+        "case": "rich-110.5-p-12",
+        "tag": "rich-110.5-p-12-pair0-candidate",
+        "preflight": false,
+        "output_sha256": "eeb9b4a49c7c4813790f09e7c52d62ef292ede11053fe8b8da67e5d08ea8d397"
+      },
+      {
+        "file": "rich-110.5-p-12-pair1-candidate.json",
+        "case": "rich-110.5-p-12",
+        "tag": "rich-110.5-p-12-pair1-candidate",
+        "preflight": false,
+        "output_sha256": "eeb9b4a49c7c4813790f09e7c52d62ef292ede11053fe8b8da67e5d08ea8d397"
+      },
+      {
+        "file": "rich-110.5-p-12-pair2-candidate.json",
+        "case": "rich-110.5-p-12",
+        "tag": "rich-110.5-p-12-pair2-candidate",
+        "preflight": false,
+        "output_sha256": "eeb9b4a49c7c4813790f09e7c52d62ef292ede11053fe8b8da67e5d08ea8d397"
+      },
+      {
+        "file": "rich-110.5-p-12-pair3-candidate.json",
+        "case": "rich-110.5-p-12",
+        "tag": "rich-110.5-p-12-pair3-candidate",
+        "preflight": false,
+        "output_sha256": "eeb9b4a49c7c4813790f09e7c52d62ef292ede11053fe8b8da67e5d08ea8d397"
+      },
+      {
+        "file": "rich-110.5-p-12-pair4-candidate.json",
+        "case": "rich-110.5-p-12",
+        "tag": "rich-110.5-p-12-pair4-candidate",
+        "preflight": false,
+        "output_sha256": "eeb9b4a49c7c4813790f09e7c52d62ef292ede11053fe8b8da67e5d08ea8d397"
+      },
+      {
+        "file": "rich-110.5-p-12-pair5-candidate.json",
+        "case": "rich-110.5-p-12",
+        "tag": "rich-110.5-p-12-pair5-candidate",
+        "preflight": false,
+        "output_sha256": "eeb9b4a49c7c4813790f09e7c52d62ef292ede11053fe8b8da67e5d08ea8d397"
+      },
+      {
+        "file": "rich-110.5-p+12-candidate-preflight.json",
+        "case": "rich-110.5-p+12",
+        "tag": "rich-110.5-p+12-candidate-preflight",
+        "preflight": true,
+        "output_sha256": "e38ea6412c12ab7a3f168df5662f978260eae9e69e9d42db8fb29e749030669b"
+      },
+      {
+        "file": "rich-110.5-p+12-pair0-candidate.json",
+        "case": "rich-110.5-p+12",
+        "tag": "rich-110.5-p+12-pair0-candidate",
+        "preflight": false,
+        "output_sha256": "e38ea6412c12ab7a3f168df5662f978260eae9e69e9d42db8fb29e749030669b"
+      },
+      {
+        "file": "rich-110.5-p+12-pair1-candidate.json",
+        "case": "rich-110.5-p+12",
+        "tag": "rich-110.5-p+12-pair1-candidate",
+        "preflight": false,
+        "output_sha256": "e38ea6412c12ab7a3f168df5662f978260eae9e69e9d42db8fb29e749030669b"
+      },
+      {
+        "file": "rich-110.5-p+12-pair2-candidate.json",
+        "case": "rich-110.5-p+12",
+        "tag": "rich-110.5-p+12-pair2-candidate",
+        "preflight": false,
+        "output_sha256": "e38ea6412c12ab7a3f168df5662f978260eae9e69e9d42db8fb29e749030669b"
+      },
+      {
+        "file": "rich-110.5-p+12-pair3-candidate.json",
+        "case": "rich-110.5-p+12",
+        "tag": "rich-110.5-p+12-pair3-candidate",
+        "preflight": false,
+        "output_sha256": "e38ea6412c12ab7a3f168df5662f978260eae9e69e9d42db8fb29e749030669b"
+      },
+      {
+        "file": "rich-110.5-p+12-pair4-candidate.json",
+        "case": "rich-110.5-p+12",
+        "tag": "rich-110.5-p+12-pair4-candidate",
+        "preflight": false,
+        "output_sha256": "e38ea6412c12ab7a3f168df5662f978260eae9e69e9d42db8fb29e749030669b"
+      },
+      {
+        "file": "rich-110.5-p+12-pair5-candidate.json",
+        "case": "rich-110.5-p+12",
+        "tag": "rich-110.5-p+12-pair5-candidate",
+        "preflight": false,
+        "output_sha256": "e38ea6412c12ab7a3f168df5662f978260eae9e69e9d42db8fb29e749030669b"
+      },
+      {
+        "file": "rich-220-p-12-candidate-preflight.json",
+        "case": "rich-220-p-12",
+        "tag": "rich-220-p-12-candidate-preflight",
+        "preflight": true,
+        "output_sha256": "b6cdfa96275ce757b333503e6be7b07dfd0755e05f9dec9052c7e4533381ea64"
+      },
+      {
+        "file": "rich-220-p-12-pair0-candidate.json",
+        "case": "rich-220-p-12",
+        "tag": "rich-220-p-12-pair0-candidate",
+        "preflight": false,
+        "output_sha256": "b6cdfa96275ce757b333503e6be7b07dfd0755e05f9dec9052c7e4533381ea64"
+      },
+      {
+        "file": "rich-220-p-12-pair1-candidate.json",
+        "case": "rich-220-p-12",
+        "tag": "rich-220-p-12-pair1-candidate",
+        "preflight": false,
+        "output_sha256": "b6cdfa96275ce757b333503e6be7b07dfd0755e05f9dec9052c7e4533381ea64"
+      },
+      {
+        "file": "rich-220-p-12-pair2-candidate.json",
+        "case": "rich-220-p-12",
+        "tag": "rich-220-p-12-pair2-candidate",
+        "preflight": false,
+        "output_sha256": "b6cdfa96275ce757b333503e6be7b07dfd0755e05f9dec9052c7e4533381ea64"
+      },
+      {
+        "file": "rich-220-p-12-pair3-candidate.json",
+        "case": "rich-220-p-12",
+        "tag": "rich-220-p-12-pair3-candidate",
+        "preflight": false,
+        "output_sha256": "b6cdfa96275ce757b333503e6be7b07dfd0755e05f9dec9052c7e4533381ea64"
+      },
+      {
+        "file": "rich-220-p-12-pair4-candidate.json",
+        "case": "rich-220-p-12",
+        "tag": "rich-220-p-12-pair4-candidate",
+        "preflight": false,
+        "output_sha256": "b6cdfa96275ce757b333503e6be7b07dfd0755e05f9dec9052c7e4533381ea64"
+      },
+      {
+        "file": "rich-220-p-12-pair5-candidate.json",
+        "case": "rich-220-p-12",
+        "tag": "rich-220-p-12-pair5-candidate",
+        "preflight": false,
+        "output_sha256": "b6cdfa96275ce757b333503e6be7b07dfd0755e05f9dec9052c7e4533381ea64"
+      },
+      {
+        "file": "rich-220-p+12-candidate-preflight.json",
+        "case": "rich-220-p+12",
+        "tag": "rich-220-p+12-candidate-preflight",
+        "preflight": true,
+        "output_sha256": "d8a7c1735d0790e05527adc8131cbfeda0318b7c1aea127432e056a49499bdda"
+      },
+      {
+        "file": "rich-800-p-12-candidate-preflight.json",
+        "case": "rich-800-p-12",
+        "tag": "rich-800-p-12-candidate-preflight",
+        "preflight": true,
+        "output_sha256": "bbcb7de1044e914797684ecfdb45fcf1b068585cd0e97c288ab9f794ec7202bc"
+      },
+      {
+        "file": "rich-800-p+12-candidate-preflight.json",
+        "case": "rich-800-p+12",
+        "tag": "rich-800-p+12-candidate-preflight",
+        "preflight": true,
+        "output_sha256": "f1bdf1c7edf68c8d4773aa07dad59352516474ba09b877d2c6fcb66f5dba8ca2"
+      },
+      {
+        "file": "boundary110.5-hf-quantize-drive100-candidate-preflight.json",
+        "case": "boundary110.5-hf-quantize-drive100",
+        "tag": "boundary110.5-hf-quantize-drive100-candidate-preflight",
+        "preflight": true,
+        "output_sha256": "743206c569df9ac9f5cc4aac8b35a53cb0fb0c49ae10c8c2a0fdf97da7eefac3"
+      },
+      {
+        "file": "rich220-hf-robot-drive100-candidate-preflight.json",
+        "case": "rich220-hf-robot-drive100",
+        "tag": "rich220-hf-robot-drive100-candidate-preflight",
+        "preflight": true,
+        "output_sha256": "c2a39530306453fe6daf199c3d8d15ec3972ad9b844cdeec1f8f77497afd585d"
+      },
+      {
+        "file": "rich220-hf-robot-drive100-pair0-candidate.json",
+        "case": "rich220-hf-robot-drive100",
+        "tag": "rich220-hf-robot-drive100-pair0-candidate",
+        "preflight": false,
+        "output_sha256": "c2a39530306453fe6daf199c3d8d15ec3972ad9b844cdeec1f8f77497afd585d"
+      },
+      {
+        "file": "rich220-hf-robot-drive100-pair1-candidate.json",
+        "case": "rich220-hf-robot-drive100",
+        "tag": "rich220-hf-robot-drive100-pair1-candidate",
+        "preflight": false,
+        "output_sha256": "c2a39530306453fe6daf199c3d8d15ec3972ad9b844cdeec1f8f77497afd585d"
+      },
+      {
+        "file": "rich220-hf-robot-drive100-pair2-candidate.json",
+        "case": "rich220-hf-robot-drive100",
+        "tag": "rich220-hf-robot-drive100-pair2-candidate",
+        "preflight": false,
+        "output_sha256": "c2a39530306453fe6daf199c3d8d15ec3972ad9b844cdeec1f8f77497afd585d"
+      },
+      {
+        "file": "rich220-hf-robot-drive100-pair3-candidate.json",
+        "case": "rich220-hf-robot-drive100",
+        "tag": "rich220-hf-robot-drive100-pair3-candidate",
+        "preflight": false,
+        "output_sha256": "c2a39530306453fe6daf199c3d8d15ec3972ad9b844cdeec1f8f77497afd585d"
+      },
+      {
+        "file": "rich220-hf-robot-drive100-pair4-candidate.json",
+        "case": "rich220-hf-robot-drive100",
+        "tag": "rich220-hf-robot-drive100-pair4-candidate",
+        "preflight": false,
+        "output_sha256": "c2a39530306453fe6daf199c3d8d15ec3972ad9b844cdeec1f8f77497afd585d"
+      },
+      {
+        "file": "rich220-hf-robot-drive100-pair5-candidate.json",
+        "case": "rich220-hf-robot-drive100",
+        "tag": "rich220-hf-robot-drive100-pair5-candidate",
+        "preflight": false,
+        "output_sha256": "c2a39530306453fe6daf199c3d8d15ec3972ad9b844cdeec1f8f77497afd585d"
+      },
+      {
+        "file": "recovery110.5-p+12-candidate-preflight.json",
+        "case": "recovery110.5-p+12",
+        "tag": "recovery110.5-p+12-candidate-preflight",
+        "preflight": true,
+        "output_sha256": "af9e82f0c61674cbeb027973e06b70a947dc0e6f2c58711ed51798a57f4dc45c"
+      },
+      {
+        "file": "recovery110.5-p+12-pair0-candidate.json",
+        "case": "recovery110.5-p+12",
+        "tag": "recovery110.5-p+12-pair0-candidate",
+        "preflight": false,
+        "output_sha256": "af9e82f0c61674cbeb027973e06b70a947dc0e6f2c58711ed51798a57f4dc45c"
+      },
+      {
+        "file": "recovery110.5-p+12-pair1-candidate.json",
+        "case": "recovery110.5-p+12",
+        "tag": "recovery110.5-p+12-pair1-candidate",
+        "preflight": false,
+        "output_sha256": "af9e82f0c61674cbeb027973e06b70a947dc0e6f2c58711ed51798a57f4dc45c"
+      },
+      {
+        "file": "recovery110.5-p+12-pair2-candidate.json",
+        "case": "recovery110.5-p+12",
+        "tag": "recovery110.5-p+12-pair2-candidate",
+        "preflight": false,
+        "output_sha256": "af9e82f0c61674cbeb027973e06b70a947dc0e6f2c58711ed51798a57f4dc45c"
+      },
+      {
+        "file": "recovery110.5-p+12-pair3-candidate.json",
+        "case": "recovery110.5-p+12",
+        "tag": "recovery110.5-p+12-pair3-candidate",
+        "preflight": false,
+        "output_sha256": "af9e82f0c61674cbeb027973e06b70a947dc0e6f2c58711ed51798a57f4dc45c"
+      },
+      {
+        "file": "recovery110.5-p+12-pair4-candidate.json",
+        "case": "recovery110.5-p+12",
+        "tag": "recovery110.5-p+12-pair4-candidate",
+        "preflight": false,
+        "output_sha256": "af9e82f0c61674cbeb027973e06b70a947dc0e6f2c58711ed51798a57f4dc45c"
+      },
+      {
+        "file": "recovery110.5-p+12-pair5-candidate.json",
+        "case": "recovery110.5-p+12",
+        "tag": "recovery110.5-p+12-pair5-candidate",
+        "preflight": false,
+        "output_sha256": "af9e82f0c61674cbeb027973e06b70a947dc0e6f2c58711ed51798a57f4dc45c"
+      },
+      {
+        "file": "recovery220-p-12-candidate-preflight.json",
+        "case": "recovery220-p-12",
+        "tag": "recovery220-p-12-candidate-preflight",
+        "preflight": true,
+        "output_sha256": "a0dcf726e833be6e60b703273949405459ea9fbdec3724e99d21e33d6cc46e56"
+      },
+      {
+        "file": "recovery220-p-12-pair0-candidate.json",
+        "case": "recovery220-p-12",
+        "tag": "recovery220-p-12-pair0-candidate",
+        "preflight": false,
+        "output_sha256": "a0dcf726e833be6e60b703273949405459ea9fbdec3724e99d21e33d6cc46e56"
+      },
+      {
+        "file": "recovery220-p-12-pair1-candidate.json",
+        "case": "recovery220-p-12",
+        "tag": "recovery220-p-12-pair1-candidate",
+        "preflight": false,
+        "output_sha256": "a0dcf726e833be6e60b703273949405459ea9fbdec3724e99d21e33d6cc46e56"
+      },
+      {
+        "file": "recovery220-p-12-pair2-candidate.json",
+        "case": "recovery220-p-12",
+        "tag": "recovery220-p-12-pair2-candidate",
+        "preflight": false,
+        "output_sha256": "a0dcf726e833be6e60b703273949405459ea9fbdec3724e99d21e33d6cc46e56"
+      },
+      {
+        "file": "recovery220-p-12-pair3-candidate.json",
+        "case": "recovery220-p-12",
+        "tag": "recovery220-p-12-pair3-candidate",
+        "preflight": false,
+        "output_sha256": "a0dcf726e833be6e60b703273949405459ea9fbdec3724e99d21e33d6cc46e56"
+      },
+      {
+        "file": "recovery220-p-12-pair4-candidate.json",
+        "case": "recovery220-p-12",
+        "tag": "recovery220-p-12-pair4-candidate",
+        "preflight": false,
+        "output_sha256": "a0dcf726e833be6e60b703273949405459ea9fbdec3724e99d21e33d6cc46e56"
+      },
+      {
+        "file": "recovery220-p-12-pair5-candidate.json",
+        "case": "recovery220-p-12",
+        "tag": "recovery220-p-12-pair5-candidate",
+        "preflight": false,
+        "output_sha256": "a0dcf726e833be6e60b703273949405459ea9fbdec3724e99d21e33d6cc46e56"
+      },
+      {
+        "file": "rich-noise220-candidate-preflight.json",
+        "case": "rich-noise220",
+        "tag": "rich-noise220-candidate-preflight",
+        "preflight": true,
+        "output_sha256": "0d91628032e33d419b691970a30182b9cd7fa9a4be260dcfe1dfe3c3602bdd97"
+      },
+      {
+        "file": "hf-only12k20k-robot-drive100-candidate-preflight.json",
+        "case": "hf-only12k20k-robot-drive100",
+        "tag": "hf-only12k20k-robot-drive100-candidate-preflight",
+        "preflight": true,
+        "output_sha256": "3704a7c713917aa0d2bbd0c5d4f2b869d7e266ade925315962048c117ca18feb"
+      },
+      {
+        "file": "opposite220-quantize-drive100-candidate-preflight.json",
+        "case": "opposite220-quantize-drive100",
+        "tag": "opposite220-quantize-drive100-candidate-preflight",
+        "preflight": true,
+        "output_sha256": "5d4664aae5740088a0ada0de888e3c1158ed552d3f1e438f7e805b381b331ac8"
+      },
+      {
+        "file": "one-sided110.5-transients-robot-drive100-candidate-preflight.json",
+        "case": "one-sided110.5-transients-robot-drive100",
+        "tag": "one-sided110.5-transients-robot-drive100-candidate-preflight",
+        "preflight": true,
+        "output_sha256": "99f46968a837091ad0e6ef817a2e8a9126d4c1c9a5de48c96091bc58457ca0eb"
+      }
+    ],
+    "prior_build": {
+      "path": "/private/tmp/voxshift-bounded-magnitude25/build25-full.json",
+      "sha256": "fb37cd219c93946fd5b6b641cde8a1a0cd91f55c9b7197f4658b6c6d655fcae9"
+    },
+    "prior_summary": {
+      "path": "/private/tmp/voxshift-bounded-magnitude25/device25-001/summary.json",
+      "sha256": "3b222946b5af01bfd480445519ba5fc52839c1995fe3bdd0e25571c454dd0d3e"
+    },
+    "failure_retention": "Source-reviewed failure record+summary receipt precede raise; this run contains no span mismatch, so the failure branch was not exercised."
+  }
+}

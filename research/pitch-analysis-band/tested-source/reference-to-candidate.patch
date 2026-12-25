@@ -1,0 +1,16 @@
+--- a/LowLatencyVoiceEngine.h
++++ b/LowLatencyVoiceEngine.h
+@@ -925,10 +925,10 @@
+         // Pitch detection only: second-order 70 Hz / 15 kHz rolloffs. At low
+         // sample rates, keep the upper cutoff below Nyquist. Raw histories,
+         // waveform modelling and the audible stereo path retain full bandwidth.
+-        pitchHighpass_=section(rate_,80.,true);pitchLowpass_=section(rate_,std::min(10000.,rate_*.475),false);
++        pitchHighpass_=section(rate_,70.,true);pitchLowpass_=section(rate_,std::min(15000.,rate_*.475),false);
+         for(std::size_t i=0;i<referenceHighpass_.size();++i){
+-            referenceHighpass_[i]=section(rate_,80.,true);
+-            referenceLowpass_[i]=section(rate_,std::min(10000.,rate_*.475),false);
++            referenceHighpass_[i]=section(rate_,70.,true);
++            referenceLowpass_[i]=section(rate_,std::min(15000.,rate_*.475),false);
+         }
+         VoiceAnalysisReferenceSettings reference;
+         reference.policy=settings_.analysisReference;reference.sampleRate=rate_;

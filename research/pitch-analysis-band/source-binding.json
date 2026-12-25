@@ -1,0 +1,760 @@
+{
+  "schema": "voxshift-pitch-analysis-band-historical-source-v1",
+  "status": "historical_failed_study_not_a_parallel_maintained_harness",
+  "base_commit": "2707b5df43945f3a37c48045503b31a7f1b29118",
+  "original_checkout": "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin",
+  "original_dirty_branch": "codex/pitch-analysis-70-15k",
+  "original11_file_proposal": [
+    {
+      "path": ".github/workflows/runtime-dsp.yml",
+      "new_file": false,
+      "base_sha256": "89e303b96b24b578543f1e0b84317d4d245af43e4db84af3c3a27e1904f7f47a",
+      "proposed_sha256": "cd226f1a14cdcb4b3a3aa84f73fb0a8775fde26d941cb375546a72e9135f3191"
+    },
+    {
+      "path": "docs/README.md",
+      "new_file": false,
+      "base_sha256": "ba2253a52fdddcf052e94ab36e34c99fed4483e5210d596febd0b99b71460eed",
+      "proposed_sha256": "549730de8e5603bde3d72f2e4b330762fc0b8b5a2e288f46a72b416a194ba00a"
+    },
+    {
+      "path": "docs/REALTIME_RENDERER.md",
+      "new_file": false,
+      "base_sha256": "bd478eafcd7564ce8815715e3aa2cc0c9764d6d45218a06e05f8a85c96114005",
+      "proposed_sha256": "5e8defe1b8c9f1a5a0c4b2db8d0fada1ad8d3be5b196290ea86f1556576cba52"
+    },
+    {
+      "path": "docs/ROLLING100_ADAPTIVE_ANALYSIS.md",
+      "new_file": false,
+      "base_sha256": "70ca1a6c19d61c3511aad5694e90489268900965c43191eaab9d5d08edcfb0ad",
+      "proposed_sha256": "11fd578cc02eb86c4e95e74ae37c81c8f997d944a6d46a5558d125a612a9b7bf"
+    },
+    {
+      "path": "docs/ROLLING_110HZ_ROUTING.md",
+      "new_file": false,
+      "base_sha256": "b4a9711641df61d300db5ed57f049ea059ed0c8dbc177cfe62b55535c2156b7e",
+      "proposed_sha256": "d8049dba5abe25622e1e822b5e6ed21f98486e4e61a505e286f1e19c62dda834"
+    },
+    {
+      "path": "docs/RUNTIME_DSP.md",
+      "new_file": false,
+      "base_sha256": "d7d6de8ddfd6c722524c7c6da49e2e972530a0dc96a82099b4cdb31e036eccb9",
+      "proposed_sha256": "d3000aa9a275dd0ddcc6305473ca1bda56e9385eacb4e88b2a13cedfbd719774"
+    },
+    {
+      "path": "plugins/VoxShift/src/AdaptiveVoiceTracker.h",
+      "new_file": false,
+      "base_sha256": "711353beb826f3f197e52554b8164155a34090a1e551d87dd708c82f117b1b40",
+      "proposed_sha256": "1bf92868eb70c5332e9a2a4074be2586ef7cc9e7a75ec9cad421fa426cff0d49"
+    },
+    {
+      "path": "plugins/VoxShift/src/LowLatencyVoiceEngine.h",
+      "new_file": false,
+      "base_sha256": "d42064d192662ac58f568a82724e21a5035732f80e795abfc2df5a9d07bac09a",
+      "proposed_sha256": "69cd81e76054721e4d297d52b7eeeee934d530a397eaa089049b578b7057b358"
+    },
+    {
+      "path": "docs/PITCH_ANALYSIS_BAND.md",
+      "new_file": true,
+      "base_sha256": null,
+      "proposed_sha256": "353a15d6389e6c8f580801fe833d5ddb8460abe502c94635f905229b3ef672e4"
+    },
+    {
+      "path": "tests/pitch_analysis_band_probe.cpp",
+      "new_file": true,
+      "base_sha256": null,
+      "proposed_sha256": "57f94db55812d29d01b92b20227b52526cb84019dac6d6f957308cce4bc79cb0"
+    },
+    {
+      "path": "tests/test_pitch_analysis_band.py",
+      "new_file": true,
+      "base_sha256": null,
+      "proposed_sha256": "797f0c529bce658efc1105441c63f8dd4f84bf258a81e7304cac5fd14474c936"
+    }
+  ],
+  "combined_patch": {
+    "path": "/private/tmp/voxshift-rolling-startup/research/pitch-analysis-band/unmerged-70-15k-against-2707.patch",
+    "sha256": "d7a63fb0a4b84c94fccb9d3ea8c5d7513577d95f6a43edeb7deb0018c1bbab1e",
+    "bytes": 34631
+  },
+  "tested_build_receipt": "../../evidence/pitch-analysis-band/bindings/build.json",
+  "tested_probe_receipt": "../../evidence/pitch-analysis-band/bindings/probe-build.json",
+  "historical_recipe_paths": "All archived source files are byte-identical; absolute paths retain original meaning. Do not execute archived scripts against current/main or stale authorizations. Fresh studies require fresh source/pin/quality/plan/binary/authorization binding.",
+  "reference_derivation": "Copy the14 candidate source files, then replace only LowLatencyVoiceEngine.h with the archived reference header; all14 original reference hashes are in build.json.",
+  "SDK_sources": [
+    {
+      "path": "framework/dsp/adsr.h",
+      "sha256": "b8dbdd18891f7be01d1b3b6e229562e480a668823f666434c9c3a688286b513f",
+      "immutable_repository_base": "2707b5df43945f3a37c48045503b31a7f1b29118"
+    },
+    {
+      "path": "framework/dsp/biquad.h",
+      "sha256": "e77b8fedc0ac7ac76c1a82ec976cb570e640c693f23729e9a286e851cb0f80b8",
+      "immutable_repository_base": "2707b5df43945f3a37c48045503b31a7f1b29118"
+    },
+    {
+      "path": "framework/dsp/delay_line.h",
+      "sha256": "66deabce3139a217b8514017b48c9d37aca39e5bef8cdc9bc9e501fdef395e07",
+      "immutable_repository_base": "2707b5df43945f3a37c48045503b31a7f1b29118"
+    },
+    {
+      "path": "framework/dsp/lfo.h",
+      "sha256": "0a2fffff6e5d6f2d4e00dcfd343e2631a826e7ea056dc6a0f7f7ef84a99dabb5",
+      "immutable_repository_base": "2707b5df43945f3a37c48045503b31a7f1b29118"
+    },
+    {
+      "path": "framework/dsp/math.h",
+      "sha256": "a5c991f8d680ac9c6dcb1b053f0a6f83f7efc21df53ce5633081985c7a0de8b6",
+      "immutable_repository_base": "2707b5df43945f3a37c48045503b31a7f1b29118"
+    },
+    {
+      "path": "framework/dsp/midi_cc.h",
+      "sha256": "77190ac55f4728d4693d3ba8b41faafadabba87ac1e33c2e777b678df3dc0f68",
+      "immutable_repository_base": "2707b5df43945f3a37c48045503b31a7f1b29118"
+    },
+    {
+      "path": "framework/dsp/mpe.h",
+      "sha256": "51a252a8ed1a3e6b4696fcde241b129d734eb471470ee063bba701155bd02d4f",
+      "immutable_repository_base": "2707b5df43945f3a37c48045503b31a7f1b29118"
+    },
+    {
+      "path": "framework/dsp/noise.h",
+      "sha256": "9af2db7e09686154faaef5dab18e0582b960eb571203efa7ef8bb0376ad12c65",
+      "immutable_repository_base": "2707b5df43945f3a37c48045503b31a7f1b29118"
+    },
+    {
+      "path": "framework/dsp/onepole.h",
+      "sha256": "c71a0335d19bbe5997a4f41a45b1775f251078c7b76bf79c9e7f58921f4638bb",
+      "immutable_repository_base": "2707b5df43945f3a37c48045503b31a7f1b29118"
+    },
+    {
+      "path": "framework/dsp/oscillator.h",
+      "sha256": "dd518a0676dc79939426ed7c263be5e3b041326f75acab6acab4f44697754477",
+      "immutable_repository_base": "2707b5df43945f3a37c48045503b31a7f1b29118"
+    },
+    {
+      "path": "framework/dsp/smoother.h",
+      "sha256": "baa9bd3cb8b69c5bfa97baf1b98dece043fa4a8ff74c1055adaa81f6c91734f9",
+      "immutable_repository_base": "2707b5df43945f3a37c48045503b31a7f1b29118"
+    },
+    {
+      "path": "framework/dsp/svf.h",
+      "sha256": "bde5bb23f43f2f66dec73f95f03352160cbab36240389beb8b483a174e3f9517",
+      "immutable_repository_base": "2707b5df43945f3a37c48045503b31a7f1b29118"
+    },
+    {
+      "path": "framework/dsp/tempo.h",
+      "sha256": "1a7b993095d8d451c25273fd8ee228eda03847796faae0c7c86a2de877c760c3",
+      "immutable_repository_base": "2707b5df43945f3a37c48045503b31a7f1b29118"
+    },
+    {
+      "path": "framework/dsp/voice.h",
+      "sha256": "be7662452cac4a935ffb59b08e4df243d1aa19614d26167c168f0eb759f93109",
+      "immutable_repository_base": "2707b5df43945f3a37c48045503b31a7f1b29118"
+    },
+    {
+      "path": "framework/dsp/wav.h",
+      "sha256": "7d3c29749653a3ac04251f0da4bea452b0b14521ac2ed4e794942fe81dca302b",
+      "immutable_repository_base": "2707b5df43945f3a37c48045503b31a7f1b29118"
+    },
+    {
+      "path": "framework/mpc_mpe.h",
+      "sha256": "e825a42345f3fc62307c8b39d9433b30efa87c505d02f32d2e2cee69cb3e8c35",
+      "immutable_repository_base": "2707b5df43945f3a37c48045503b31a7f1b29118"
+    },
+    {
+      "path": "framework/mpc_plugin.h",
+      "sha256": "5d23a58bcb2b3b0641747835a7081c7891f8d159b07e78cd6db259fc074933fe",
+      "immutable_repository_base": "2707b5df43945f3a37c48045503b31a7f1b29118"
+    },
+    {
+      "path": "framework/mpc_resources.h",
+      "sha256": "fe6e8a06d565d661bbde8c36e5bac1476f22662cc05279372950aa3864bbf19f",
+      "immutable_repository_base": "2707b5df43945f3a37c48045503b31a7f1b29118"
+    },
+    {
+      "path": "framework/mpc_vst2_abi.h",
+      "sha256": "92a6dd115535ed15f355790807543b48eeda5cb78a1918422ffae205b3ec786b",
+      "immutable_repository_base": "2707b5df43945f3a37c48045503b31a7f1b29118"
+    },
+    {
+      "path": "scripts/build.py",
+      "sha256": "ba835f434a348e5438f9cea57622ce9b928617941dd93ff1fbbff4f98de32389",
+      "immutable_repository_base": "2707b5df43945f3a37c48045503b31a7f1b29118"
+    },
+    {
+      "path": "scripts/exports.map",
+      "sha256": "8e99474783b072d4b8562f39994e0e8c79c585d6b6cf050fdda5cc139b912e0c",
+      "immutable_repository_base": "2707b5df43945f3a37c48045503b31a7f1b29118"
+    },
+    {
+      "path": "scripts/host-sim/host_sim.cpp",
+      "sha256": "e6b78d1bee9b58683df2a91bcc94163d6710da9ca6789b3eb71bb9306b534346",
+      "immutable_repository_base": "2707b5df43945f3a37c48045503b31a7f1b29118"
+    },
+    {
+      "path": "scripts/legacy_convert.py",
+      "sha256": "1bbfda5aa322ee43e8b590a73b6ae286ff52dce90fdfc82c30b64c6390d7352a",
+      "immutable_repository_base": "2707b5df43945f3a37c48045503b31a7f1b29118"
+    },
+    {
+      "path": "scripts/mpc_discover.py",
+      "sha256": "2531b2bdf5e8517d4901bcc8b7a3a6619c908d9e62bf6e6de766396d97799138",
+      "immutable_repository_base": "2707b5df43945f3a37c48045503b31a7f1b29118"
+    },
+    {
+      "path": "scripts/mpc_firmware.py",
+      "sha256": "eb675d5d9f773db85ccbdbf2a788b605ca45e042e917b169ad6eccdedff51e28",
+      "immutable_repository_base": "2707b5df43945f3a37c48045503b31a7f1b29118"
+    },
+    {
+      "path": "scripts/mpc_local.py",
+      "sha256": "ff20c90fd5b156d8efba0fb9da8b12aac85d692ec804c9ed9f8dd0fd029c3df4",
+      "immutable_repository_base": "2707b5df43945f3a37c48045503b31a7f1b29118"
+    },
+    {
+      "path": "scripts/mpc_remote.py",
+      "sha256": "4b5d18be800538e7abe1acf46e17fbb1879cf43f97e933ad23bdea606f55aa5e",
+      "immutable_repository_base": "2707b5df43945f3a37c48045503b31a7f1b29118"
+    },
+    {
+      "path": "scripts/new_plugin.py",
+      "sha256": "c99ee6ef5d0a93abc7ad48f6acaadac703b6087eed3ecfb223ac5b9272e233d7",
+      "immutable_repository_base": "2707b5df43945f3a37c48045503b31a7f1b29118"
+    },
+    {
+      "path": "scripts/package.py",
+      "sha256": "70917f01638138989a710eba3c8968b7037645247cb1ea1210a3c1e419140af1",
+      "immutable_repository_base": "2707b5df43945f3a37c48045503b31a7f1b29118"
+    },
+    {
+      "path": "scripts/presets.py",
+      "sha256": "7978e37feaa9a1b5f9558e74b2e9ee9039c478f897c8f06d1da6c97bf1039561",
+      "immutable_repository_base": "2707b5df43945f3a37c48045503b31a7f1b29118"
+    },
+    {
+      "path": "scripts/signing.py",
+      "sha256": "58dc095be92e5a28d965207e42028ff927b9f351eceb7480b7e9639d64f538e1",
+      "immutable_repository_base": "2707b5df43945f3a37c48045503b31a7f1b29118"
+    },
+    {
+      "path": "scripts/sync_skills.py",
+      "sha256": "1cfbb116ebbab21d2468f73ffa4fe6fd9f98da12bb7eed1d88f80df6000e9e9b",
+      "immutable_repository_base": "2707b5df43945f3a37c48045503b31a7f1b29118"
+    },
+    {
+      "path": "scripts/validate.py",
+      "sha256": "b43630c10049eb4bc70dbd649665ddd3bfb3fda539a81084ea8cd547ea776f89",
+      "immutable_repository_base": "2707b5df43945f3a37c48045503b31a7f1b29118"
+    }
+  ],
+  "shared_pin": {
+    "package": "freqheads-dsp-lab",
+    "version": "1.2.0.dev17",
+    "source_commit": "a9406cb434876ba8ab3d977e418b573e49b562d4"
+  },
+  "shared_header_sha256": {
+    "benchmark.hpp": "9f558d88c2a3e1f22c59384fc3153ebf6aa7445162032bb25e2660f574441a4b",
+    "rt_resource.hpp": "0984265b44f13cb159108de3265187c963b202e6daa19ea5d48ecd7500b35663",
+    "runtime.hpp": "7b56b4e3b5d327ada182240f931f60cf5cf44b00a57b11927a067621409c54fb",
+    "runtime_binary_scale_product.hpp": "79d25d6e0ce82a11174633ec75cb5c1c9db25bf27490c2978a06a469741aa090",
+    "runtime_blocks.hpp": "f66b5151a8d81854f0f4dca42549d4ef22c7d60ce61e8a4c6d1bfdeb3054f274",
+    "runtime_burg_lpc.hpp": "4fc4fe9781a1cea50e09149a3e213d0f0ba650023b19cf5b5790c8f9ffd30442",
+    "runtime_cached_chebyshev_history.hpp": "52fc4041ef6e78fc80cddbbd3d731bc76ab8ee46f821572b41b73d58cf6822bc",
+    "runtime_certified_history.hpp": "6c76f284455c523796cf3f0efb3800be50705b97c558ae3a2b6387b5cd42bcff",
+    "runtime_certified_periodic.hpp": "a85bdb803e4a4d0936c6094fc8374c844a9bf5ddac467c1ff9b81730e3430b4d",
+    "runtime_cmsis_fir.hpp": "2a820c5ec25655f8102e450615d0784613e13bf6a8616758f2b652151221c963",
+    "runtime_delay.hpp": "f316899ceb1f50aea5218088e51dc0b16f7e673bd56440083b70326f9927618e",
+    "runtime_dynamics.hpp": "4a6236ea2270d8d3efb7a0e2ca9a3331b9d6ebc6808f059201d87b0d88783726",
+    "runtime_fft.hpp": "d5057c6d565673268d227895c7befe7b6dc361fcc87cab156c0ba432b86e81b3",
+    "runtime_filters.hpp": "8b2236875fa898af216e7ef222681804b16ab59a05d8b53aeb1ccb223df8dc26",
+    "runtime_fir.hpp": "14821c2e84503493efc91d9a1ab69892a466248d8299017ac0848a0ca549f0dc",
+    "runtime_float_quantize.hpp": "464b7bde65f2145dc54cf0c5f2a5e3f4a8b6d614ea79f7bd7a6a136fa0d7119a",
+    "runtime_fused_tdf2.hpp": "2f0e32e9470c75217ecbc3e51c07824e701b4ddf1f89550fc1502516179d069f",
+    "runtime_idle.hpp": "b7e38495dfb44093fe918714c305e856c16d9487237f4bd987ff3c79baac43c1",
+    "runtime_limiter.hpp": "3933995d31e9b3f1060db6bc4a16b49eb1e33f7223dad1a05dd4304784f2f9ae",
+    "runtime_lpc.hpp": "4dcf6d8052fb2a01ededbcb5873ffb4b562e52c29ac601551e8bd850e20a56d1",
+    "runtime_lpc_conditioning.hpp": "2f7d20fbd4f4085e41395867a6f85e1c573c72bbe1bf3c1976924e57196a43ab",
+    "runtime_pair.hpp": "99797ef7ef311d19a2d92bdc593a3e729c95941444708c64ef1ae507af343394",
+    "runtime_paired_real_fft.hpp": "13a117e5b7719828f826c1f6b54cf68e6c727c2f78c2e83ba04160009f5f78f0",
+    "runtime_period_hints.hpp": "f5789b9c6985c9503506ebba0308981fe7c0b24c1102579d720ff906c71dcacc",
+    "runtime_pitch.hpp": "f14e39ef80b6ed0362702b4641a402b44ba116aa2ef1e91e02c7f53855a3b6ed",
+    "runtime_pitch_neumaier.hpp": "06b629378921d8da173337cd2e2c59631e00f9d1e1a5976fe8d4f6d04f8aec5e",
+    "runtime_prepared_fft.hpp": "4d4972cd5ce374cc274ab95bc16696d8dd2246394240dbd05d44f9b8c0d64d42",
+    "runtime_profile.hpp": "98930cba8b6442f8414cd3d3466c42e280b0ba014966de4dddaef2856ec5f658",
+    "runtime_reflected_mapped.hpp": "75ba25cbdb2ec10a8939faf844093a66666baaa330171ceabaac8acf4ec0103c",
+    "runtime_resampling.hpp": "46ea734b9a5cd677a23e5a5512162f36f51dcbdd7d28b48245bd0f86096a5e2f",
+    "runtime_resampling_coordinates.hpp": "5b1a8216cde16aa54fac7ad2fb15f83f58efe8f4677e3db93752f5b7787b4a5c",
+    "runtime_resampling_float.hpp": "356454572c9d79cffefa0289bde6e08930550cff228cc6af4b7f6bd88acadafa",
+    "runtime_smoothing.hpp": "604a824ec3980adf16dd5854e87f898e5eea53d26c53f58ade0cafb61301ad13",
+    "runtime_spline.hpp": "aca7ae6f282f262bea466944979383db6b8add5fc25d1fc27c8328d43affdf5c",
+    "runtime_tiny_state.hpp": "6679c7d17e44328104691cfbe6e850aa55148ad4eb8573fc4a84e0b26043bbee",
+    "runtime_vital.hpp": "343367d0afdc595ff68933e0d74556573bbeb655d11b56211d513fdb1aa9e81d",
+    "ui_plotter.hpp": "0f5d91aef37d0de8fdb4b956005f23647d61925b1553520ebfe5408d94f41ddf",
+    "ui_scalar_widgets.hpp": "ba9d4e97e658241d7fe669980f9e05c418f1203bad40dbe15ba9c49e1a1cf1c2",
+    "ui_spectrum.hpp": "bfc8a40f0672716e2b27c1b7914f7e9f96f11b352d934ecd91ebafbaaa6f2aa4",
+    "words.hpp": "ae1f633a277602cb2291b300171c0b476c5efa4f9b4a0ccf5cea8fb3b8663433"
+  },
+  "shared_mechanisms_not_vendored": "Use the immutable published package/base sources; no plugin-local source fallback or new shared implementation.",
+  "archived_original_files": {
+    "research/pitch-analysis-band/tested-source/candidate/src/AdaptiveVoiceTracker.h": {
+      "original": {
+        "path": "/private/tmp/voxshift-pitch-band-cpu/projects/candidate/src/AdaptiveVoiceTracker.h",
+        "sha256": "1bf92868eb70c5332e9a2a4074be2586ef7cc9e7a75ec9cad421fa426cff0d49",
+        "bytes": 18218
+      },
+      "sha256": "1bf92868eb70c5332e9a2a4074be2586ef7cc9e7a75ec9cad421fa426cff0d49",
+      "bytes": 18218
+    },
+    "research/pitch-analysis-band/tested-source/candidate/src/CycleEnvelopePolicy.h": {
+      "original": {
+        "path": "/private/tmp/voxshift-pitch-band-cpu/projects/candidate/src/CycleEnvelopePolicy.h",
+        "sha256": "990a4deab0d73556944e949e218db94f145b6223cc7a435a1ff3479598012034",
+        "bytes": 13777
+      },
+      "sha256": "990a4deab0d73556944e949e218db94f145b6223cc7a435a1ff3479598012034",
+      "bytes": 13777
+    },
+    "research/pitch-analysis-band/tested-source/candidate/src/CyclePhasePolicy.h": {
+      "original": {
+        "path": "/private/tmp/voxshift-pitch-band-cpu/projects/candidate/src/CyclePhasePolicy.h",
+        "sha256": "5cfc1ec51d326f80acb1513ee095e704572b121ac467e24fb2a63569f35cd639",
+        "bytes": 7998
+      },
+      "sha256": "5cfc1ec51d326f80acb1513ee095e704572b121ac467e24fb2a63569f35cd639",
+      "bytes": 7998
+    },
+    "research/pitch-analysis-band/tested-source/candidate/src/CycleResidualPhasePolicy.h": {
+      "original": {
+        "path": "/private/tmp/voxshift-pitch-band-cpu/projects/candidate/src/CycleResidualPhasePolicy.h",
+        "sha256": "824c85b1e440c78fb11121e10917734e864d3e6c1c7f6c42e45be9ab4bc29f77",
+        "bytes": 10702
+      },
+      "sha256": "824c85b1e440c78fb11121e10917734e864d3e6c1c7f6c42e45be9ab4bc29f77",
+      "bytes": 10702
+    },
+    "research/pitch-analysis-band/tested-source/candidate/src/CycleTransformPolicy.h": {
+      "original": {
+        "path": "/private/tmp/voxshift-pitch-band-cpu/projects/candidate/src/CycleTransformPolicy.h",
+        "sha256": "5452d5101db49e69e18d62133232a2b377e8747b62b95c02572aafbfb7cf245a",
+        "bytes": 10177
+      },
+      "sha256": "5452d5101db49e69e18d62133232a2b377e8747b62b95c02572aafbfb7cf245a",
+      "bytes": 10177
+    },
+    "research/pitch-analysis-band/tested-source/candidate/src/GuidedStereoRealtimeEngine.h": {
+      "original": {
+        "path": "/private/tmp/voxshift-pitch-band-cpu/projects/candidate/src/GuidedStereoRealtimeEngine.h",
+        "sha256": "f8930510c1b776ef73cfa6e2c1f47b15b9dee766832357b4d8a9a81fb9ff8dd5",
+        "bytes": 6000
+      },
+      "sha256": "f8930510c1b776ef73cfa6e2c1f47b15b9dee766832357b4d8a9a81fb9ff8dd5",
+      "bytes": 6000
+    },
+    "research/pitch-analysis-band/tested-source/candidate/src/InnovationFormantPolicy.h": {
+      "original": {
+        "path": "/private/tmp/voxshift-pitch-band-cpu/projects/candidate/src/InnovationFormantPolicy.h",
+        "sha256": "6891a454742a6e1839c7f3703004a814237007cd0e44f7116f2c536edabda033",
+        "bytes": 19644
+      },
+      "sha256": "6891a454742a6e1839c7f3703004a814237007cd0e44f7116f2c536edabda033",
+      "bytes": 19644
+    },
+    "research/pitch-analysis-band/tested-source/candidate/src/LowLatencyVoiceEngine.h": {
+      "original": {
+        "path": "/private/tmp/voxshift-pitch-band-cpu/projects/candidate/src/LowLatencyVoiceEngine.h",
+        "sha256": "69cd81e76054721e4d297d52b7eeeee934d530a397eaa089049b578b7057b358",
+        "bytes": 82896
+      },
+      "sha256": "69cd81e76054721e4d297d52b7eeeee934d530a397eaa089049b578b7057b358",
+      "bytes": 82896
+    },
+    "research/pitch-analysis-band/tested-source/candidate/src/PitchCorrectionGuard.h": {
+      "original": {
+        "path": "/private/tmp/voxshift-pitch-band-cpu/projects/candidate/src/PitchCorrectionGuard.h",
+        "sha256": "d5cf0c7c272bc4a8669cd634a5b02131d2daa555ad011c0126994732b667fcb1",
+        "bytes": 20105
+      },
+      "sha256": "d5cf0c7c272bc4a8669cd634a5b02131d2daa555ad011c0126994732b667fcb1",
+      "bytes": 20105
+    },
+    "research/pitch-analysis-band/tested-source/candidate/src/VoiceAnalysisReference.h": {
+      "original": {
+        "path": "/private/tmp/voxshift-pitch-band-cpu/projects/candidate/src/VoiceAnalysisReference.h",
+        "sha256": "d1b75a7060bb8aea00e400711b677968791e0133ed6bf6dca497135ab615eed4",
+        "bytes": 9479
+      },
+      "sha256": "d1b75a7060bb8aea00e400711b677968791e0133ed6bf6dca497135ab615eed4",
+      "bytes": 9479
+    },
+    "research/pitch-analysis-band/tested-source/candidate/src/VoiceEngine.h": {
+      "original": {
+        "path": "/private/tmp/voxshift-pitch-band-cpu/projects/candidate/src/VoiceEngine.h",
+        "sha256": "fb7d542cfa2fe3ea9c6cf437b2a0a2a2c02079d84c32db24006c5d0aa6c1b788",
+        "bytes": 26532
+      },
+      "sha256": "fb7d542cfa2fe3ea9c6cf437b2a0a2a2c02079d84c32db24006c5d0aa6c1b788",
+      "bytes": 26532
+    },
+    "research/pitch-analysis-band/tested-source/candidate/src/VoxShift.cpp": {
+      "original": {
+        "path": "/private/tmp/voxshift-pitch-band-cpu/projects/candidate/src/VoxShift.cpp",
+        "sha256": "fb6bcaa1684e6c576197c3e26675cc5869de1b5a501b2052f36e094cdee31dc9",
+        "bytes": 26411
+      },
+      "sha256": "fb6bcaa1684e6c576197c3e26675cc5869de1b5a501b2052f36e094cdee31dc9",
+      "bytes": 26411
+    },
+    "research/pitch-analysis-band/tested-source/candidate/src/VoxShiftRenderer.h": {
+      "original": {
+        "path": "/private/tmp/voxshift-pitch-band-cpu/projects/candidate/src/VoxShiftRenderer.h",
+        "sha256": "62998673fe99dfc6f5512d9b013c75143245e70b528b1a9ef73ace52868ab9e6",
+        "bytes": 3571
+      },
+      "sha256": "62998673fe99dfc6f5512d9b013c75143245e70b528b1a9ef73ace52868ab9e6",
+      "bytes": 3571
+    },
+    "research/pitch-analysis-band/tested-source/candidate/src/VoxShiftRuntimePolicy.h": {
+      "original": {
+        "path": "/private/tmp/voxshift-pitch-band-cpu/projects/candidate/src/VoxShiftRuntimePolicy.h",
+        "sha256": "063abc444ab44b44da8a4ebd30a4ee72d0e7abb44622d3a9c1d896e470e13a35",
+        "bytes": 2385
+      },
+      "sha256": "063abc444ab44b44da8a4ebd30a4ee72d0e7abb44622d3a9c1d896e470e13a35",
+      "bytes": 2385
+    },
+    "research/pitch-analysis-band/tested-source/candidate/plugin.json": {
+      "original": {
+        "path": "/private/tmp/voxshift-pitch-band-cpu/projects/candidate/plugin.json",
+        "sha256": "c5f8c50c8c18801787d63675d505f3b9099b677c70e9de4143363d7c8476935c",
+        "bytes": 883
+      },
+      "sha256": "c5f8c50c8c18801787d63675d505f3b9099b677c70e9de4143363d7c8476935c",
+      "bytes": 883
+    },
+    "research/pitch-analysis-band/tested-source/reference/src/LowLatencyVoiceEngine.h": {
+      "original": {
+        "path": "/private/tmp/voxshift-pitch-band-cpu/projects/reference/src/LowLatencyVoiceEngine.h",
+        "sha256": "00859d28fb4114c26325ac467a734ddccbe9c778497f368734e0bf249d4b708c",
+        "bytes": 82896
+      },
+      "sha256": "00859d28fb4114c26325ac467a734ddccbe9c778497f368734e0bf249d4b708c",
+      "bytes": 82896
+    },
+    "research/pitch-analysis-band/tested-source/reference/plugin.json": {
+      "original": {
+        "path": "/private/tmp/voxshift-pitch-band-cpu/projects/reference/plugin.json",
+        "sha256": "c5f8c50c8c18801787d63675d505f3b9099b677c70e9de4143363d7c8476935c",
+        "bytes": 883
+      },
+      "sha256": "c5f8c50c8c18801787d63675d505f3b9099b677c70e9de4143363d7c8476935c",
+      "bytes": 883
+    },
+    "research/pitch-analysis-band/recipes/prepare_builds.py": {
+      "original": {
+        "path": "/private/tmp/voxshift-pitch-band-cpu/prepare_builds.py",
+        "sha256": "82667347c8dc1fbc9dcc62f964f9a4c0fd7b4f7914d29ea2ecfa03841411cfb7",
+        "bytes": 4586
+      },
+      "sha256": "82667347c8dc1fbc9dcc62f964f9a4c0fd7b4f7914d29ea2ecfa03841411cfb7",
+      "bytes": 4586
+    },
+    "research/pitch-analysis-band/recipes/build_probe.py": {
+      "original": {
+        "path": "/private/tmp/voxshift-pitch-band-cpu/build_probe.py",
+        "sha256": "b3076498b6b31bc96572eb80a1e51bd9fece459ebf4dccaaa85c774652832746",
+        "bytes": 1465
+      },
+      "sha256": "b3076498b6b31bc96572eb80a1e51bd9fece459ebf4dccaaa85c774652832746",
+      "bytes": 1465
+    },
+    "research/pitch-analysis-band/recipes/compare_pitch_band.py": {
+      "original": {
+        "path": "/private/tmp/voxshift-pitch-band-cpu/compare_pitch_band.py",
+        "sha256": "858c9a30383fb440e2cc9399c827ce3b07f83d2478fdfbeacdbf25b23a49186a",
+        "bytes": 22360
+      },
+      "sha256": "858c9a30383fb440e2cc9399c827ce3b07f83d2478fdfbeacdbf25b23a49186a",
+      "bytes": 22360
+    },
+    "research/pitch-analysis-band/recipes/pitch_band_probe.cpp": {
+      "original": {
+        "path": "/private/tmp/voxshift-pitch-band-cpu/pitch_band_probe.cpp",
+        "sha256": "499e416259d1fb239ce17eac1471aa2164fe5b7671e6bb133ce842b908f04f97",
+        "bytes": 5021
+      },
+      "sha256": "499e416259d1fb239ce17eac1471aa2164fe5b7671e6bb133ce842b908f04f97",
+      "bytes": 5021
+    },
+    "research/pitch-analysis-band/recipes/probe-extension.patch": {
+      "original": {
+        "path": "/private/tmp/voxshift-pitch-band-cpu/probe-extension.patch",
+        "sha256": "4376778fd1632f06df825cf857ceabbf3a1b42b026ebc260011d298bb836ea53",
+        "bytes": 3239
+      },
+      "sha256": "4376778fd1632f06df825cf857ceabbf3a1b42b026ebc260011d298bb836ea53",
+      "bytes": 3239
+    },
+    "research/pitch-analysis-band/recipes/README-adapter.md": {
+      "original": {
+        "path": "/private/tmp/voxshift-pitch-band-cpu/README-adapter.md",
+        "sha256": "4db5eae56b5fc51e86d2e6cdf4b1b0d58c1e980b944f79d527eccff5e8ff8526",
+        "bytes": 5467
+      },
+      "sha256": "4db5eae56b5fc51e86d2e6cdf4b1b0d58c1e980b944f79d527eccff5e8ff8526",
+      "bytes": 5467
+    },
+    "research/pitch-analysis-band/diagnostics/diagnose_pitch_band.py": {
+      "original": {
+        "path": "/private/tmp/voxshift-pitch-band-cpu/diagnostic/diagnose_pitch_band.py",
+        "sha256": "f80719fbb10ab146c153712aadb07f806074400dafe705965f4ee36a1b554188",
+        "bytes": 6446
+      },
+      "sha256": "f80719fbb10ab146c153712aadb07f806074400dafe705965f4ee36a1b554188",
+      "bytes": 6446
+    },
+    "research/pitch-analysis-band/diagnostics/pitch_band_diagnostic.cpp": {
+      "original": {
+        "path": "/private/tmp/voxshift-pitch-band-cpu/diagnostic/pitch_band_diagnostic.cpp",
+        "sha256": "db56ff28ba6b73461493f7a36532d207ef65bbe900290b7dc49a1e76cf6bc9c3",
+        "bytes": 9917
+      },
+      "sha256": "db56ff28ba6b73461493f7a36532d207ef65bbe900290b7dc49a1e76cf6bc9c3",
+      "bytes": 9917
+    },
+    "research/pitch-analysis-band/diagnostics/README.md": {
+      "original": {
+        "path": "/private/tmp/voxshift-pitch-band-cpu/diagnostic/README.md",
+        "sha256": "4cbbde7b94d12ee98c97fb8e871225323e05afcb85818dd782e97df4ca349528",
+        "bytes": 2998
+      },
+      "sha256": "4cbbde7b94d12ee98c97fb8e871225323e05afcb85818dd782e97df4ca349528",
+      "bytes": 2998
+    },
+    "research/pitch-analysis-band/audit-source/audit_raw.py": {
+      "original": {
+        "path": "/private/tmp/voxshift-pitch-band-cpu/device001/audit/audit_raw.py",
+        "sha256": "e6ee3f5c6df9ad583a1f5509ee540a3ac613ea6e9d7ea74ca8cd742eb3176b1a",
+        "bytes": 12472
+      },
+      "sha256": "e6ee3f5c6df9ad583a1f5509ee540a3ac613ea6e9d7ea74ca8cd742eb3176b1a",
+      "bytes": 12472
+    },
+    "research/pitch-analysis-band/audit-source/index_misses.py": {
+      "original": {
+        "path": "/private/tmp/voxshift-pitch-band-cpu/device001/audit/index_misses.py",
+        "sha256": "98e4e12bfdfc09e0f57f4f57a41f18615ca7a52a29e6a395449c1807da897b15",
+        "bytes": 5633
+      },
+      "sha256": "98e4e12bfdfc09e0f57f4f57a41f18615ca7a52a29e6a395449c1807da897b15",
+      "bytes": 5633
+    },
+    "evidence/pitch-analysis-band/bindings/build.json": {
+      "original": {
+        "path": "/private/tmp/voxshift-pitch-band-cpu/build.json",
+        "sha256": "69e22453cadad9cd679e668654036752e536d475bd636bc42332ca965eaf7d87",
+        "bytes": 12674
+      },
+      "sha256": "69e22453cadad9cd679e668654036752e536d475bd636bc42332ca965eaf7d87",
+      "bytes": 12674
+    },
+    "evidence/pitch-analysis-band/bindings/probe-build.json": {
+      "original": {
+        "path": "/private/tmp/voxshift-pitch-band-cpu/probe-build.json",
+        "sha256": "efdc1b7721b5cae0e1373d134250f4e0b380b3d03b947336e7046316d90f4239",
+        "bytes": 1959
+      },
+      "sha256": "efdc1b7721b5cae0e1373d134250f4e0b380b3d03b947336e7046316d90f4239",
+      "bytes": 1959
+    },
+    "evidence/pitch-analysis-band/bindings/probe-source.json": {
+      "original": {
+        "path": "/private/tmp/voxshift-pitch-band-cpu/probe-source.json",
+        "sha256": "49848b6c1f6b0881efd5a2d3141cace30afad1f8f173e5186808bfcbefc2010b",
+        "bytes": 868
+      },
+      "sha256": "49848b6c1f6b0881efd5a2d3141cace30afad1f8f173e5186808bfcbefc2010b",
+      "bytes": 868
+    },
+    "evidence/pitch-analysis-band/bindings/device-plan.json": {
+      "original": {
+        "path": "/private/tmp/voxshift-pitch-band-cpu/device-plan.json",
+        "sha256": "fd77858177a44328bc25cd73fa0595483fab924a26584fabf3180db3c85ddeb8",
+        "bytes": 10642
+      },
+      "sha256": "fd77858177a44328bc25cd73fa0595483fab924a26584fabf3180db3c85ddeb8",
+      "bytes": 10642
+    },
+    "evidence/pitch-analysis-band/bindings/functional-gate.json": {
+      "original": {
+        "path": "/private/tmp/voxshift-pitch-band-cpu/functional-gate.json",
+        "sha256": "db2c57e917debda5b359b4d8039ca411de7a490ddd95aa6075f24011a0549043",
+        "bytes": 5817
+      },
+      "sha256": "db2c57e917debda5b359b4d8039ca411de7a490ddd95aa6075f24011a0549043",
+      "bytes": 5817
+    },
+    "evidence/pitch-analysis-band/bindings/quiet-pitch-band-001.json": {
+      "original": {
+        "path": "/private/tmp/voxshift-pitch-band-cpu/quiet-pitch-band-001.json",
+        "sha256": "98d9efdf9235df8445c66db26ec65b922085fcf048b43f4acd4f8b715e321e85",
+        "bytes": 428
+      },
+      "sha256": "98d9efdf9235df8445c66db26ec65b922085fcf048b43f4acd4f8b715e321e85",
+      "bytes": 428
+    },
+    "evidence/pitch-analysis-band/bindings/resume-pitch-band-001.json": {
+      "original": {
+        "path": "/private/tmp/voxshift-pitch-band-cpu/resume-pitch-band-001.json",
+        "sha256": "9d2a98d84382c1ed1206673bab90804af3c6b6d8c2b856c31acb580ccec0eadd",
+        "bytes": 274
+      },
+      "sha256": "9d2a98d84382c1ed1206673bab90804af3c6b6d8c2b856c31acb580ccec0eadd",
+      "bytes": 274
+    },
+    "evidence/pitch-analysis-band/audit-result.json": {
+      "original": {
+        "path": "/private/tmp/voxshift-pitch-band-cpu/device001/audit/audit-result.json",
+        "sha256": "4810dca76284a27f9eb5b34a1a20da5d16ef1822f6ac12c7c4f9391c39ea3999",
+        "bytes": 79331
+      },
+      "sha256": "4810dca76284a27f9eb5b34a1a20da5d16ef1822f6ac12c7c4f9391c39ea3999",
+      "bytes": 79331
+    },
+    "evidence/pitch-analysis-band/miss-index.json": {
+      "original": {
+        "path": "/private/tmp/voxshift-pitch-band-cpu/device001/audit/miss-index.json",
+        "sha256": "f0ca7f9268e6e087b5a5cc1e72ce3efef22a73fea1ccb81f0dadafff8d981b92",
+        "bytes": 102813
+      },
+      "sha256": "f0ca7f9268e6e087b5a5cc1e72ce3efef22a73fea1ccb81f0dadafff8d981b92",
+      "bytes": 102813
+    },
+    "evidence/pitch-analysis-band/raw-file-index.json": {
+      "original": {
+        "path": "/private/tmp/voxshift-pitch-band-cpu/device001/audit/raw-file-index.json",
+        "sha256": "c5874761dc9540963bc6765e98ecffdbae4de0a3c1c9db228cee66fa35444fc8",
+        "bytes": 45595
+      },
+      "sha256": "c5874761dc9540963bc6765e98ecffdbae4de0a3c1c9db228cee66fa35444fc8",
+      "bytes": 45595
+    },
+    "evidence/pitch-analysis-band/sdk-lifecycle-source-review.json": {
+      "original": {
+        "path": "/private/tmp/voxshift-pitch-band-cpu/device001/audit/sdk-lifecycle-source-review.json",
+        "sha256": "819378e76c24bee3f0a2857a8ea8b03a967aaf3691cf2d3a31d312e1332740b4",
+        "bytes": 1952
+      },
+      "sha256": "819378e76c24bee3f0a2857a8ea8b03a967aaf3691cf2d3a31d312e1332740b4",
+      "bytes": 1952
+    },
+    "evidence/pitch-analysis-band/native-routing-diagnostic.json": {
+      "original": {
+        "path": "/private/tmp/voxshift-pitch-band-cpu/diagnostic/native001/summary.json",
+        "sha256": "7eeec0bf762c2f174716b5742d8bd0c1d67a36df1e687003c1098c2a02ba7489",
+        "bytes": 8585
+      },
+      "sha256": "7eeec0bf762c2f174716b5742d8bd0c1d67a36df1e687003c1098c2a02ba7489",
+      "bytes": 8585
+    },
+    "research/pitch-analysis-band/unmerged-proposal-files/.github/workflows/runtime-dsp.yml": {
+      "original": {
+        "path": "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/.github/workflows/runtime-dsp.yml",
+        "sha256": "cd226f1a14cdcb4b3a3aa84f73fb0a8775fde26d941cb375546a72e9135f3191",
+        "bytes": 2027
+      },
+      "sha256": "cd226f1a14cdcb4b3a3aa84f73fb0a8775fde26d941cb375546a72e9135f3191",
+      "bytes": 2027
+    },
+    "research/pitch-analysis-band/unmerged-proposal-files/docs/README.md": {
+      "original": {
+        "path": "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/docs/README.md",
+        "sha256": "549730de8e5603bde3d72f2e4b330762fc0b8b5a2e288f46a72b416a194ba00a",
+        "bytes": 2575
+      },
+      "sha256": "549730de8e5603bde3d72f2e4b330762fc0b8b5a2e288f46a72b416a194ba00a",
+      "bytes": 2575
+    },
+    "research/pitch-analysis-band/unmerged-proposal-files/docs/REALTIME_RENDERER.md": {
+      "original": {
+        "path": "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/docs/REALTIME_RENDERER.md",
+        "sha256": "5e8defe1b8c9f1a5a0c4b2db8d0fada1ad8d3be5b196290ea86f1556576cba52",
+        "bytes": 17327
+      },
+      "sha256": "5e8defe1b8c9f1a5a0c4b2db8d0fada1ad8d3be5b196290ea86f1556576cba52",
+      "bytes": 17327
+    },
+    "research/pitch-analysis-band/unmerged-proposal-files/docs/ROLLING100_ADAPTIVE_ANALYSIS.md": {
+      "original": {
+        "path": "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/docs/ROLLING100_ADAPTIVE_ANALYSIS.md",
+        "sha256": "11fd578cc02eb86c4e95e74ae37c81c8f997d944a6d46a5558d125a612a9b7bf",
+        "bytes": 7220
+      },
+      "sha256": "11fd578cc02eb86c4e95e74ae37c81c8f997d944a6d46a5558d125a612a9b7bf",
+      "bytes": 7220
+    },
+    "research/pitch-analysis-band/unmerged-proposal-files/docs/ROLLING_110HZ_ROUTING.md": {
+      "original": {
+        "path": "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/docs/ROLLING_110HZ_ROUTING.md",
+        "sha256": "d8049dba5abe25622e1e822b5e6ed21f98486e4e61a505e286f1e19c62dda834",
+        "bytes": 10026
+      },
+      "sha256": "d8049dba5abe25622e1e822b5e6ed21f98486e4e61a505e286f1e19c62dda834",
+      "bytes": 10026
+    },
+    "research/pitch-analysis-band/unmerged-proposal-files/docs/RUNTIME_DSP.md": {
+      "original": {
+        "path": "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/docs/RUNTIME_DSP.md",
+        "sha256": "d3000aa9a275dd0ddcc6305473ca1bda56e9385eacb4e88b2a13cedfbd719774",
+        "bytes": 12247
+      },
+      "sha256": "d3000aa9a275dd0ddcc6305473ca1bda56e9385eacb4e88b2a13cedfbd719774",
+      "bytes": 12247
+    },
+    "research/pitch-analysis-band/unmerged-proposal-files/plugins/VoxShift/src/AdaptiveVoiceTracker.h": {
+      "original": {
+        "path": "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/plugins/VoxShift/src/AdaptiveVoiceTracker.h",
+        "sha256": "1bf92868eb70c5332e9a2a4074be2586ef7cc9e7a75ec9cad421fa426cff0d49",
+        "bytes": 18218
+      },
+      "sha256": "1bf92868eb70c5332e9a2a4074be2586ef7cc9e7a75ec9cad421fa426cff0d49",
+      "bytes": 18218
+    },
+    "research/pitch-analysis-band/unmerged-proposal-files/plugins/VoxShift/src/LowLatencyVoiceEngine.h": {
+      "original": {
+        "path": "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/plugins/VoxShift/src/LowLatencyVoiceEngine.h",
+        "sha256": "69cd81e76054721e4d297d52b7eeeee934d530a397eaa089049b578b7057b358",
+        "bytes": 82896
+      },
+      "sha256": "69cd81e76054721e4d297d52b7eeeee934d530a397eaa089049b578b7057b358",
+      "bytes": 82896
+    },
+    "research/pitch-analysis-band/unmerged-proposal-files/docs/PITCH_ANALYSIS_BAND.md": {
+      "original": {
+        "path": "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/docs/PITCH_ANALYSIS_BAND.md",
+        "sha256": "353a15d6389e6c8f580801fe833d5ddb8460abe502c94635f905229b3ef672e4",
+        "bytes": 3821
+      },
+      "sha256": "353a15d6389e6c8f580801fe833d5ddb8460abe502c94635f905229b3ef672e4",
+      "bytes": 3821
+    },
+    "research/pitch-analysis-band/unmerged-proposal-files/tests/pitch_analysis_band_probe.cpp": {
+      "original": {
+        "path": "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/tests/pitch_analysis_band_probe.cpp",
+        "sha256": "57f94db55812d29d01b92b20227b52526cb84019dac6d6f957308cce4bc79cb0",
+        "bytes": 14527
+      },
+      "sha256": "57f94db55812d29d01b92b20227b52526cb84019dac6d6f957308cce4bc79cb0",
+      "bytes": 14527
+    },
+    "research/pitch-analysis-band/unmerged-proposal-files/tests/test_pitch_analysis_band.py": {
+      "original": {
+        "path": "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/tests/test_pitch_analysis_band.py",
+        "sha256": "797f0c529bce658efc1105441c63f8dd4f84bf258a81e7304cac5fd14474c936",
+        "bytes": 4628
+      },
+      "sha256": "797f0c529bce658efc1105441c63f8dd4f84bf258a81e7304cac5fd14474c936",
+      "bytes": 4628
+    }
+  }
+}

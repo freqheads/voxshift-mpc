@@ -1,0 +1,991 @@
+{
+  "comparisons": {
+    "rich-110.5-p+12": {
+      "cohorts": {
+        "reference": {
+          "all_callbacks_including_cold": {
+            "wall": {
+              "mean": 0.0015828686941775838,
+              "p99": 0.001742472,
+              "max": 0.006520416,
+              "misses_ge_deadline": 4
+            },
+            "cpu": {
+              "mean": 0.001515684574308589,
+              "p99": 0.001619333000000056,
+              "max": 0.006358624999999993,
+              "misses_ge_deadline": 3
+            }
+          },
+          "warmup": {
+            "wall": {
+              "mean": 0.0015600896067493113,
+              "p99": 0.0018327626600000001,
+              "max": 0.006520416,
+              "misses_ge_deadline": 4
+            },
+            "cpu": {
+              "mean": 0.0014937170027548203,
+              "p99": 0.0017403278500000025,
+              "max": 0.006358624999999993,
+              "misses_ge_deadline": 3
+            }
+          },
+          "measured": {
+            "wall": {
+              "mean": 0.0015855603636881512,
+              "p99": 0.0017401768299999997,
+              "max": 0.001941687,
+              "misses_ge_deadline": 0
+            },
+            "cpu": {
+              "mean": 0.0015182803518066417,
+              "p99": 0.0016187501300000129,
+              "max": 0.0017978339999999982,
+              "misses_ge_deadline": 0
+            }
+          }
+        },
+        "candidate": {
+          "all_callbacks_including_cold": {
+            "wall": {
+              "mean": 0.0013494102213245998,
+              "p99": 0.00151164212,
+              "max": 0.004653688,
+              "misses_ge_deadline": 2
+            },
+            "cpu": {
+              "mean": 0.0013037875189228526,
+              "p99": 0.0014034996099999452,
+              "max": 0.004630209000000003,
+              "misses_ge_deadline": 2
+            }
+          },
+          "warmup": {
+            "wall": {
+              "mean": 0.0013318048216253444,
+              "p99": 0.0015825805,
+              "max": 0.004653688,
+              "misses_ge_deadline": 2
+            },
+            "cpu": {
+              "mean": 0.0012871233691460053,
+              "p99": 0.001469839379999992,
+              "max": 0.004630209000000003,
+              "misses_ge_deadline": 2
+            }
+          },
+          "measured": {
+            "wall": {
+              "mean": 0.0013514905468749998,
+              "p99": 0.001508548,
+              "max": 0.001688804,
+              "misses_ge_deadline": 0
+            },
+            "cpu": {
+              "mean": 0.0013057566225585938,
+              "p99": 0.001402625130000016,
+              "max": 0.0015146249999999917,
+              "misses_ge_deadline": 0
+            }
+          }
+        }
+      },
+      "gates": {
+        "all_callbacks_including_cold": {
+          "deadline_count_no_worse": true,
+          "p99_no_worse": true,
+          "maximum_no_worse": true,
+          "absolute_zero_misses": false,
+          "absolute_max_below_deadline": false,
+          "mean_headroom": true,
+          "p99_headroom": true
+        },
+        "warmup": {
+          "deadline_count_no_worse": true,
+          "p99_no_worse": true,
+          "maximum_no_worse": true,
+          "absolute_zero_misses": false,
+          "absolute_max_below_deadline": false,
+          "mean_headroom": true,
+          "p99_headroom": true
+        },
+        "measured": {
+          "deadline_count_no_worse": true,
+          "p99_no_worse": true,
+          "maximum_no_worse": true,
+          "absolute_zero_misses": true,
+          "absolute_max_below_deadline": true,
+          "mean_headroom": true,
+          "p99_headroom": true
+        }
+      }
+    }
+  },
+  "six_pair_statistics": {
+    "rich-110.5-p+12": {
+      "schema": "dsp-lab-paired-timing-v1",
+      "pair_count": 6,
+      "normalization": "raw batch totals divided only by explicit iterations",
+      "filtering": "none",
+      "statistics": {
+        "wall": {
+          "reference_seconds_per_iteration": {
+            "count": 6,
+            "undefined_count": 0,
+            "minimum": 0.0015768529692382813,
+            "median": 0.0015793581479492187,
+            "maximum": 0.0016202956962890625,
+            "mad": 1.2549843750001444e-06
+          },
+          "candidate_seconds_per_iteration": {
+            "count": 6,
+            "undefined_count": 0,
+            "minimum": 0.0013159414653320313,
+            "median": 0.0013552767648925782,
+            "maximum": 0.0013913198525390626,
+            "mad": 1.0663636230468865e-05
+          },
+          "speedup": {
+            "count": 6,
+            "undefined_count": 0,
+            "minimum": 1.133810908467773,
+            "median": 1.1656621253609014,
+            "maximum": 1.231282499241133,
+            "mad": 0.010141009914328314
+          },
+          "reduction_percent": {
+            "count": 6,
+            "undefined_count": 0,
+            "minimum": 11.801871676169029,
+            "median": 14.211830369731787,
+            "maximum": 18.78386961429873,
+            "mad": 0.7373157269770783
+          }
+        },
+        "cpu": {
+          "reference_seconds_per_iteration": {
+            "count": 6,
+            "undefined_count": 0,
+            "minimum": 0.0015155601030273458,
+            "median": 0.0015174258776855488,
+            "maximum": 0.0015247332197265602,
+            "mad": 5.487258300791546e-07
+          },
+          "candidate_seconds_per_iteration": {
+            "count": 6,
+            "undefined_count": 0,
+            "minimum": 0.0013026630556640622,
+            "median": 0.001304830644042969,
+            "maximum": 0.0013097349912109348,
+            "mad": 1.9624982910166223e-06
+          },
+          "speedup": {
+            "count": 6,
+            "undefined_count": 0,
+            "minimum": 1.158649451180156,
+            "median": 1.1630816562100383,
+            "maximum": 1.1678175812517702,
+            "mad": 0.00310368043410969
+          },
+          "reduction_percent": {
+            "count": 6,
+            "undefined_count": 0,
+            "minimum": 13.692618679321999,
+            "median": 14.02151389429957,
+            "maximum": 14.370187942528522,
+            "mad": 0.22987135674223413
+          }
+        }
+      },
+      "pairs": [
+        {
+          "pair_index": 0,
+          "reference": {
+            "wall_seconds": 3.318365586,
+            "cpu_seconds": 3.1226536339999953,
+            "iterations": 2048,
+            "warmup_iterations": 242
+          },
+          "candidate": {
+            "wall_seconds": 2.695048121,
+            "cpu_seconds": 2.673922437999999,
+            "iterations": 2048,
+            "warmup_iterations": 242
+          },
+          "metadata": {
+            "order": [
+              "reference",
+              "candidate"
+            ],
+            "callback_summary": {
+              "reference": {
+                "all_callbacks_including_cold": {
+                  "callbacks": 2290,
+                  "wall": {
+                    "mean": 0.0016274370868995633,
+                    "p99": 0.00177530038,
+                    "max": 0.006520416,
+                    "misses_ge_deadline": 4
+                  },
+                  "cpu": {
+                    "mean": 0.0015321621956331855,
+                    "p99": 0.0016302221400002063,
+                    "max": 0.006358624999999993,
+                    "misses_ge_deadline": 3
+                  }
+                },
+                "warmup": {
+                  "callbacks": 242,
+                  "wall": {
+                    "mean": 0.001687873318181818,
+                    "p99": 0.00463671103000001,
+                    "max": 0.006520416,
+                    "misses_ge_deadline": 4
+                  },
+                  "cpu": {
+                    "mean": 0.001595032206611569,
+                    "p99": 0.004567532220000013,
+                    "max": 0.006358624999999993,
+                    "misses_ge_deadline": 3
+                  }
+                },
+                "measured": {
+                  "callbacks": 2048,
+                  "wall": {
+                    "mean": 0.0016202956962890625,
+                    "p99": 0.00175444799,
+                    "max": 0.001941687,
+                    "misses_ge_deadline": 0
+                  },
+                  "cpu": {
+                    "mean": 0.0015247332197265602,
+                    "p99": 0.0016238627599998545,
+                    "max": 0.0017978339999999982,
+                    "misses_ge_deadline": 0
+                  }
+                }
+              },
+              "candidate": {
+                "all_callbacks_including_cold": {
+                  "callbacks": 2290,
+                  "wall": {
+                    "mean": 0.001318151111790393,
+                    "p99": 0.0014623322700000002,
+                    "max": 0.004428516,
+                    "misses_ge_deadline": 1
+                  },
+                  "cpu": {
+                    "mean": 0.0013078274860262007,
+                    "p99": 0.0014038231200000076,
+                    "max": 0.004419625000000003,
+                    "misses_ge_deadline": 1
+                  }
+                },
+                "warmup": {
+                  "callbacks": 242,
+                  "wall": {
+                    "mean": 0.001336850929752066,
+                    "p99": 0.0020209638300000003,
+                    "max": 0.004428516,
+                    "misses_ge_deadline": 1
+                  },
+                  "cpu": {
+                    "mean": 0.001326456632231406,
+                    "p99": 0.0020223584700000035,
+                    "max": 0.004419625000000003,
+                    "misses_ge_deadline": 1
+                  }
+                },
+                "measured": {
+                  "callbacks": 2048,
+                  "wall": {
+                    "mean": 0.0013159414653320313,
+                    "p99": 0.00145824223,
+                    "max": 0.001554341,
+                    "misses_ge_deadline": 0
+                  },
+                  "cpu": {
+                    "mean": 0.001305626190429687,
+                    "p99": 0.0014012019799999808,
+                    "max": 0.0014979999999999993,
+                    "misses_ge_deadline": 0
+                  }
+                }
+              }
+            }
+          },
+          "derived": {
+            "wall": {
+              "reference_seconds_per_iteration": 0.0016202956962890625,
+              "candidate_seconds_per_iteration": 0.0013159414653320313,
+              "speedup": 1.231282499241133,
+              "reduction_percent": 18.78386961429873
+            },
+            "cpu": {
+              "reference_seconds_per_iteration": 0.0015247332197265602,
+              "candidate_seconds_per_iteration": 0.001305626190429687,
+              "speedup": 1.1678175812517702,
+              "reduction_percent": 14.370187942528522
+            }
+          }
+        },
+        {
+          "pair_index": 1,
+          "reference": {
+            "wall_seconds": 3.2307069459999997,
+            "cpu_seconds": 3.107110692000007,
+            "iterations": 2048,
+            "warmup_iterations": 242
+          },
+          "candidate": {
+            "wall_seconds": 2.849423058,
+            "cpu_seconds": 2.681665873000003,
+            "iterations": 2048,
+            "warmup_iterations": 242
+          },
+          "metadata": {
+            "order": [
+              "candidate",
+              "reference"
+            ],
+            "callback_summary": {
+              "candidate": {
+                "all_callbacks_including_cold": {
+                  "callbacks": 2290,
+                  "wall": {
+                    "mean": 0.0013878432716157205,
+                    "p99": 0.0015207957500000002,
+                    "max": 0.00163776,
+                    "misses_ge_deadline": 0
+                  },
+                  "cpu": {
+                    "mean": 0.001306254511790394,
+                    "p99": 0.0014049900099997936,
+                    "max": 0.0015067499999998901,
+                    "misses_ge_deadline": 0
+                  }
+                },
+                "warmup": {
+                  "callbacks": 242,
+                  "wall": {
+                    "mean": 0.0013584216280991736,
+                    "p99": 0.001512387,
+                    "max": 0.001535966,
+                    "misses_ge_deadline": 0
+                  },
+                  "cpu": {
+                    "mean": 0.0012795742107438008,
+                    "p99": 0.0014074888699999973,
+                    "max": 0.0014615410000000106,
+                    "misses_ge_deadline": 0
+                  }
+                },
+                "measured": {
+                  "callbacks": 2048,
+                  "wall": {
+                    "mean": 0.0013913198525390626,
+                    "p99": 0.001523132,
+                    "max": 0.00163776,
+                    "misses_ge_deadline": 0
+                  },
+                  "cpu": {
+                    "mean": 0.0013094071645507828,
+                    "p99": 0.0014045292300000577,
+                    "max": 0.0015067499999998901,
+                    "misses_ge_deadline": 0
+                  }
+                }
+              },
+              "reference": {
+                "all_callbacks_including_cold": {
+                  "callbacks": 2290,
+                  "wall": {
+                    "mean": 0.0015728150397379913,
+                    "p99": 0.00173372111,
+                    "max": 0.001893268,
+                    "misses_ge_deadline": 0
+                  },
+                  "cpu": {
+                    "mean": 0.0015125002851528414,
+                    "p99": 0.0016181680000000554,
+                    "max": 0.001787333000000002,
+                    "misses_ge_deadline": 0
+                  }
+                },
+                "warmup": {
+                  "callbacks": 242,
+                  "wall": {
+                    "mean": 0.0015332210537190082,
+                    "p99": 0.0017219435,
+                    "max": 0.001869642,
+                    "misses_ge_deadline": 0
+                  },
+                  "cpu": {
+                    "mean": 0.0014732023181818178,
+                    "p99": 0.0016064852200000051,
+                    "max": 0.0017482500000000067,
+                    "misses_ge_deadline": 0
+                  }
+                },
+                "measured": {
+                  "callbacks": 2048,
+                  "wall": {
+                    "mean": 0.0015774936259765624,
+                    "p99": 0.00173372153,
+                    "max": 0.001893268,
+                    "misses_ge_deadline": 0
+                  },
+                  "cpu": {
+                    "mean": 0.0015171438925781285,
+                    "p99": 0.0016186312200000973,
+                    "max": 0.001787333000000002,
+                    "misses_ge_deadline": 0
+                  }
+                }
+              }
+            }
+          },
+          "derived": {
+            "wall": {
+              "reference_seconds_per_iteration": 0.0015774936259765624,
+              "candidate_seconds_per_iteration": 0.0013913198525390626,
+              "speedup": 1.133810908467773,
+              "reduction_percent": 11.801871676169029
+            },
+            "cpu": {
+              "reference_seconds_per_iteration": 0.0015171438925781285,
+              "candidate_seconds_per_iteration": 0.0013094071645507828,
+              "speedup": 1.158649451180156,
+              "reduction_percent": 13.692618679321999
+            }
+          }
+        },
+        {
+          "pair_index": 2,
+          "reference": {
+            "wall_seconds": 3.229394881,
+            "cpu_seconds": 3.103867091000004,
+            "iterations": 2048,
+            "warmup_iterations": 242
+          },
+          "candidate": {
+            "wall_seconds": 2.777554643,
+            "cpu_seconds": 2.6686939869999975,
+            "iterations": 2048,
+            "warmup_iterations": 242
+          },
+          "metadata": {
+            "order": [
+              "reference",
+              "candidate"
+            ],
+            "callback_summary": {
+              "reference": {
+                "all_callbacks_including_cold": {
+                  "callbacks": 2290,
+                  "wall": {
+                    "mean": 0.0015721931663755459,
+                    "p99": 0.00173112812,
+                    "max": 0.001903769,
+                    "misses_ge_deadline": 0
+                  },
+                  "cpu": {
+                    "mean": 0.0015109715288209626,
+                    "p99": 0.001617129260000056,
+                    "max": 0.0017870429999997661,
+                    "misses_ge_deadline": 0
+                  }
+                },
+                "warmup": {
+                  "callbacks": 242,
+                  "wall": {
+                    "mean": 0.0015327581404958677,
+                    "p99": 0.00175165075,
+                    "max": 0.001850392,
+                    "misses_ge_deadline": 0
+                  },
+                  "cpu": {
+                    "mean": 0.001472139297520661,
+                    "p99": 0.0016197157500000073,
+                    "max": 0.00174270700000001,
+                    "misses_ge_deadline": 0
+                  }
+                },
+                "measured": {
+                  "callbacks": 2048,
+                  "wall": {
+                    "mean": 0.0015768529692382813,
+                    "p99": 0.0017301197399999999,
+                    "max": 0.001903769,
+                    "misses_ge_deadline": 0
+                  },
+                  "cpu": {
+                    "mean": 0.0015155601030273458,
+                    "p99": 0.001616416000000065,
+                    "max": 0.0017870429999997661,
+                    "misses_ge_deadline": 0
+                  }
+                }
+              },
+              "candidate": {
+                "all_callbacks_including_cold": {
+                  "callbacks": 2290,
+                  "wall": {
+                    "mean": 0.001351866984716157,
+                    "p99": 0.00151525611,
+                    "max": 0.001610343,
+                    "misses_ge_deadline": 0
+                  },
+                  "cpu": {
+                    "mean": 0.0012987198187772917,
+                    "p99": 0.0013997407899999637,
+                    "max": 0.0014944990000000935,
+                    "misses_ge_deadline": 0
+                  }
+                },
+                "warmup": {
+                  "callbacks": 242,
+                  "wall": {
+                    "mean": 0.0013149617851239668,
+                    "p99": 0.00153624281,
+                    "max": 0.00157855,
+                    "misses_ge_deadline": 0
+                  },
+                  "cpu": {
+                    "mean": 0.0012618776776859503,
+                    "p99": 0.0013871670000000168,
+                    "max": 0.001469122999999961,
+                    "misses_ge_deadline": 0
+                  }
+                },
+                "measured": {
+                  "callbacks": 2048,
+                  "wall": {
+                    "mean": 0.0013562278530273439,
+                    "p99": 0.00151395223,
+                    "max": 0.001610343,
+                    "misses_ge_deadline": 0
+                  },
+                  "cpu": {
+                    "mean": 0.0013030732358398425,
+                    "p99": 0.0013998621699999347,
+                    "max": 0.0014944990000000935,
+                    "misses_ge_deadline": 0
+                  }
+                }
+              }
+            }
+          },
+          "derived": {
+            "wall": {
+              "reference_seconds_per_iteration": 0.0015768529692382813,
+              "candidate_seconds_per_iteration": 0.0013562278530273439,
+              "speedup": 1.162675553166426,
+              "reduction_percent": 13.991483068805909
+            },
+            "cpu": {
+              "reference_seconds_per_iteration": 0.0015155601030273458,
+              "candidate_seconds_per_iteration": 0.0013030732358398425,
+              "speedup": 1.1630659439110906,
+              "reduction_percent": 14.020352394013191
+            }
+          }
+        },
+        {
+          "pair_index": 3,
+          "reference": {
+            "wall_seconds": 3.234991196,
+            "cpu_seconds": 3.106242131000001,
+            "iterations": 2048,
+            "warmup_iterations": 242
+          },
+          "candidate": {
+            "wall_seconds": 2.776485259,
+            "cpu_seconds": 2.6706638800000015,
+            "iterations": 2048,
+            "warmup_iterations": 242
+          },
+          "metadata": {
+            "order": [
+              "candidate",
+              "reference"
+            ],
+            "callback_summary": {
+              "candidate": {
+                "all_callbacks_including_cold": {
+                  "callbacks": 2290,
+                  "wall": {
+                    "mean": 0.0013511954423580787,
+                    "p99": 0.001508548,
+                    "max": 0.001610634,
+                    "misses_ge_deadline": 0
+                  },
+                  "cpu": {
+                    "mean": 0.0012996424480349353,
+                    "p99": 0.0014026249999999907,
+                    "max": 0.001502667000000013,
+                    "misses_ge_deadline": 0
+                  }
+                },
+                "warmup": {
+                  "callbacks": 242,
+                  "wall": {
+                    "mean": 0.0013130260495867769,
+                    "p99": 0.0015053919699999998,
+                    "max": 0.001585258,
+                    "misses_ge_deadline": 0
+                  },
+                  "cpu": {
+                    "mean": 0.001262468289256199,
+                    "p99": 0.0013999506899999928,
+                    "max": 0.0014705850000000242,
+                    "misses_ge_deadline": 0
+                  }
+                },
+                "measured": {
+                  "callbacks": 2048,
+                  "wall": {
+                    "mean": 0.0013557056928710939,
+                    "p99": 0.001508548,
+                    "max": 0.001610634,
+                    "misses_ge_deadline": 0
+                  },
+                  "cpu": {
+                    "mean": 0.0013040350976562508,
+                    "p99": 0.0014022132799999987,
+                    "max": 0.001502667000000013,
+                    "misses_ge_deadline": 0
+                  }
+                }
+              },
+              "reference": {
+                "all_callbacks_including_cold": {
+                  "callbacks": 2290,
+                  "wall": {
+                    "mean": 0.0015749547384279476,
+                    "p99": 0.0017387762500000001,
+                    "max": 0.001920394,
+                    "misses_ge_deadline": 0
+                  },
+                  "cpu": {
+                    "mean": 0.0015121353908296947,
+                    "p99": 0.0016175831099998327,
+                    "max": 0.0017917079999998364,
+                    "misses_ge_deadline": 0
+                  }
+                },
+                "warmup": {
+                  "callbacks": 242,
+                  "wall": {
+                    "mean": 0.0015357651033057853,
+                    "p99": 0.0017260505,
+                    "max": 0.00187956,
+                    "misses_ge_deadline": 0
+                  },
+                  "cpu": {
+                    "mean": 0.0014733384876033065,
+                    "p99": 0.0016078037499999969,
+                    "max": 0.0017497080000000165,
+                    "misses_ge_deadline": 0
+                  }
+                },
+                "measured": {
+                  "callbacks": 2048,
+                  "wall": {
+                    "mean": 0.001579585544921875,
+                    "p99": 0.00173914375,
+                    "max": 0.001920394,
+                    "misses_ge_deadline": 0
+                  },
+                  "cpu": {
+                    "mean": 0.0015167197905273442,
+                    "p99": 0.0016178929900000339,
+                    "max": 0.0017917079999998364,
+                    "misses_ge_deadline": 0
+                  }
+                }
+              }
+            }
+          },
+          "derived": {
+            "wall": {
+              "reference_seconds_per_iteration": 0.001579585544921875,
+              "candidate_seconds_per_iteration": 0.0013557056928710939,
+              "speedup": 1.165138977602618,
+              "reduction_percent": 14.173328742499613
+            },
+            "cpu": {
+              "reference_seconds_per_iteration": 0.0015167197905273442,
+              "candidate_seconds_per_iteration": 0.0013040350976562508,
+              "speedup": 1.1630973685089863,
+              "reduction_percent": 14.02267539458595
+            }
+          }
+        },
+        {
+          "pair_index": 4,
+          "reference": {
+            "wall_seconds": 3.2340597779999998,
+            "cpu_seconds": 3.1084897120000052,
+            "iterations": 2048,
+            "warmup_iterations": 242
+          },
+          "candidate": {
+            "wall_seconds": 2.7338763889999997,
+            "cpu_seconds": 2.6823372619999946,
+            "iterations": 2048,
+            "warmup_iterations": 242
+          },
+          "metadata": {
+            "order": [
+              "reference",
+              "candidate"
+            ],
+            "callback_summary": {
+              "reference": {
+                "all_callbacks_including_cold": {
+                  "callbacks": 2290,
+                  "wall": {
+                    "mean": 0.0015745384471615722,
+                    "p99": 0.00173618237,
+                    "max": 0.00190581,
+                    "misses_ge_deadline": 0
+                  },
+                  "cpu": {
+                    "mean": 0.0015132011864628842,
+                    "p99": 0.0016144383499998628,
+                    "max": 0.0017876250000004035,
+                    "misses_ge_deadline": 0
+                  }
+                },
+                "warmup": {
+                  "callbacks": 242,
+                  "wall": {
+                    "mean": 0.001535674652892562,
+                    "p99": 0.00174290034,
+                    "max": 0.001839308,
+                    "misses_ge_deadline": 0
+                  },
+                  "cpu": {
+                    "mean": 0.001474136384297519,
+                    "p99": 0.0016073076600000027,
+                    "max": 0.0017380419999999952,
+                    "misses_ge_deadline": 0
+                  }
+                },
+                "measured": {
+                  "callbacks": 2048,
+                  "wall": {
+                    "mean": 0.0015791307509765624,
+                    "p99": 0.001735471,
+                    "max": 0.00190581,
+                    "misses_ge_deadline": 0
+                  },
+                  "cpu": {
+                    "mean": 0.0015178172421875026,
+                    "p99": 0.0016146840499998616,
+                    "max": 0.0017876250000004035,
+                    "misses_ge_deadline": 0
+                  }
+                }
+              },
+              "candidate": {
+                "all_callbacks_including_cold": {
+                  "callbacks": 2290,
+                  "wall": {
+                    "mean": 0.001336942415283843,
+                    "p99": 0.00150948713,
+                    "max": 0.004653688,
+                    "misses_ge_deadline": 1
+                  },
+                  "cpu": {
+                    "mean": 0.0013119561366812204,
+                    "p99": 0.0014078749999999474,
+                    "max": 0.004630209000000003,
+                    "misses_ge_deadline": 1
+                  }
+                },
+                "warmup": {
+                  "callbacks": 242,
+                  "wall": {
+                    "mean": 0.0013542220743801652,
+                    "p99": 0.0020553266700000005,
+                    "max": 0.004653688,
+                    "misses_ge_deadline": 1
+                  },
+                  "cpu": {
+                    "mean": 0.0013307532685950393,
+                    "p99": 0.0020375664999999995,
+                    "max": 0.004630209000000003,
+                    "misses_ge_deadline": 1
+                  }
+                },
+                "measured": {
+                  "callbacks": 2048,
+                  "wall": {
+                    "mean": 0.0013349005805664061,
+                    "p99": 0.00149471922,
+                    "max": 0.001611509,
+                    "misses_ge_deadline": 0
+                  },
+                  "cpu": {
+                    "mean": 0.0013097349912109348,
+                    "p99": 0.0014061249999999836,
+                    "max": 0.0015146249999999917,
+                    "misses_ge_deadline": 0
+                  }
+                }
+              }
+            }
+          },
+          "derived": {
+            "wall": {
+              "reference_seconds_per_iteration": 0.0015791307509765624,
+              "candidate_seconds_per_iteration": 0.0013349005805664061,
+              "speedup": 1.1829575729950825,
+              "reduction_percent": 15.466114522760066
+            },
+            "cpu": {
+              "reference_seconds_per_iteration": 0.0015178172421875026,
+              "candidate_seconds_per_iteration": 0.0013097349912109348,
+              "speedup": 1.1588735525682048,
+              "reduction_percent": 13.709308683084675
+            }
+          }
+        },
+        {
+          "pair_index": 5,
+          "reference": {
+            "wall_seconds": 3.2358473620000003,
+            "cpu_seconds": 3.1082657030000007,
+            "iterations": 2048,
+            "warmup_iterations": 242
+          },
+          "candidate": {
+            "wall_seconds": 2.77472837,
+            "cpu_seconds": 2.6678539379999995,
+            "iterations": 2048,
+            "warmup_iterations": 242
+          },
+          "metadata": {
+            "order": [
+              "candidate",
+              "reference"
+            ],
+            "callback_summary": {
+              "candidate": {
+                "all_callbacks_including_cold": {
+                  "callbacks": 2290,
+                  "wall": {
+                    "mean": 0.0013504621021834062,
+                    "p99": 0.00151100937,
+                    "max": 0.001688804,
+                    "misses_ge_deadline": 0
+                  },
+                  "cpu": {
+                    "mean": 0.001298324712227074,
+                    "p99": 0.0013986694799999501,
+                    "max": 0.0015047070000000495,
+                    "misses_ge_deadline": 0
+                  }
+                },
+                "warmup": {
+                  "callbacks": 242,
+                  "wall": {
+                    "mean": 0.0013133464628099175,
+                    "p99": 0.00151152519,
+                    "max": 0.001549091,
+                    "misses_ge_deadline": 0
+                  },
+                  "cpu": {
+                    "mean": 0.001261610136363636,
+                    "p99": 0.0013984013499999963,
+                    "max": 0.001451625000000012,
+                    "misses_ge_deadline": 0
+                  }
+                },
+                "measured": {
+                  "callbacks": 2048,
+                  "wall": {
+                    "mean": 0.0013548478369140625,
+                    "p99": 0.00150992126,
+                    "max": 0.001688804,
+                    "misses_ge_deadline": 0
+                  },
+                  "cpu": {
+                    "mean": 0.0013026630556640622,
+                    "p99": 0.0013984047000000176,
+                    "max": 0.0015047070000000495,
+                    "misses_ge_deadline": 0
+                  }
+                }
+              },
+              "reference": {
+                "all_callbacks_including_cold": {
+                  "callbacks": 2290,
+                  "wall": {
+                    "mean": 0.0015752736864628823,
+                    "p99": 0.0017404941300000001,
+                    "max": 0.00189706,
+                    "misses_ge_deadline": 0
+                  },
+                  "cpu": {
+                    "mean": 0.0015131368589519653,
+                    "p99": 0.0016193329999998585,
+                    "max": 0.0017867510000000308,
+                    "misses_ge_deadline": 0
+                  }
+                },
+                "warmup": {
+                  "callbacks": 242,
+                  "wall": {
+                    "mean": 0.0015352453719008265,
+                    "p99": 0.00173456744,
+                    "max": 0.001826474,
+                    "misses_ge_deadline": 0
+                  },
+                  "cpu": {
+                    "mean": 0.0014744533223140493,
+                    "p99": 0.0016156459399999977,
+                    "max": 0.0017467910000000253,
+                    "misses_ge_deadline": 0
+                  }
+                },
+                "measured": {
+                  "callbacks": 2048,
+                  "wall": {
+                    "mean": 0.0015800035947265627,
+                    "p99": 0.00174178574,
+                    "max": 0.00189706,
+                    "misses_ge_deadline": 0
+                  },
+                  "cpu": {
+                    "mean": 0.001517707862792969,
+                    "p99": 0.0016196414600000409,
+                    "max": 0.0017867510000000308,
+                    "misses_ge_deadline": 0
+                  }
+                }
+              }
+            }
+          },
+          "derived": {
+            "wall": {
+              "reference_seconds_per_iteration": 0.0015800035947265627,
+              "candidate_seconds_per_iteration": 0.0013548478369140625,
+              "speedup": 1.1661852731191846,
+              "reduction_percent": 14.250331996963961
+            },
+            "cpu": {
+              "reference_seconds_per_iteration": 0.001517707862792969,
+              "candidate_seconds_per_iteration": 0.0013026630556640622,
+              "speedup": 1.1650809134364242,
+              "reduction_percent": 14.169051396569143
+            }
+          }
+        }
+      ]
+    }
+  }
+}

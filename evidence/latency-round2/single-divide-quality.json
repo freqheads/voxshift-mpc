@@ -1,0 +1,64 @@
+{
+  "schema": "voxshift-latency2-worker098-final-quality-v1",
+  "worker": "098",
+  "completed": true,
+  "status": "bounded_single_divide_consumer_quality_pass_no_timing_or_admission",
+  "concrete_finding": "Natural target scaling can use one scalar division in a bounded optional branch. All250same-source paired completecore cases pass unchanged gates; exactness counts and residuals below are unfiltered. Current detached max relative1.914e-16; no CPU speedup is inferred.",
+  "source_hashes": {
+    "AdaptiveVoiceTracker.h": "0a9257b88868ea6b234f91a0387dd7ae2292ff454eb3cc1b6835082b4a4e5e65",
+    "CycleEnvelopePolicy.h": "b2e3716c68f4b9970bb6e76e6b3dea4cc190d793e281751f4fc67bb883df9b2d",
+    "CyclePhasePolicy.h": "5cfc1ec51d326f80acb1513ee095e704572b121ac467e24fb2a63569f35cd639",
+    "CycleResidualPhasePolicy.h": "824c85b1e440c78fb11121e10917734e864d3e6c1c7f6c42e45be9ab4bc29f77",
+    "CycleTransformPolicy.h": "5452d5101db49e69e18d62133232a2b377e8747b62b95c02572aafbfb7cf245a",
+    "GuidedStereoRealtimeEngine.h": "f8930510c1b776ef73cfa6e2c1f47b15b9dee766832357b4d8a9a81fb9ff8dd5",
+    "InnovationFormantPolicy.h": "6891a454742a6e1839c7f3703004a814237007cd0e44f7116f2c536edabda033",
+    "LowLatencyVoiceEngine.h": "388c65b52187d03644cc6e34c69d819ad1f5c2176f1494ffdc9cf972558e225f",
+    "PitchCorrectionGuard.h": "d5cf0c7c272bc4a8669cd634a5b02131d2daa555ad011c0126994732b667fcb1",
+    "VoiceAnalysisReference.h": "d1b75a7060bb8aea00e400711b677968791e0133ed6bf6dca497135ab615eed4",
+    "VoiceEngine.h": "fb7d542cfa2fe3ea9c6cf437b2a0a2a2c02079d84c32db24006c5d0aa6c1b788",
+    "VoxShift.cpp": "fb6bcaa1684e6c576197c3e26675cc5869de1b5a501b2052f36e094cdee31dc9",
+    "VoxShiftRenderer.h": "58039f23d3d6d3c4d70ebecfd6397237fea0fc2f0646c74ce3a06c1c37a6c081",
+    "VoxShiftRuntimePolicy.h": "756eb8c531e316d8d20e4e5bb7763c78567f2d4c39eb8a529cc25d3b5cf0595b"
+  },
+  "cohort": {
+    "source_only_fixtures": 125,
+    "case_pairs": 250,
+    "actual_captures": 500,
+    "rates": [
+      8000,
+      44100,
+      48000,
+      96000,
+      192000
+    ],
+    "groups": {
+      "original95": 190,
+      "hf30": 60
+    },
+    "complete": true,
+    "policy_failures": 0,
+    "thresholds_offsets_fits_masks_supports_unchanged": true,
+    "source_frames_once": 5459696,
+    "actual_output_stereo_frames": 10919392
+  },
+  "limitations": [
+    "Finite synthetic preservation only,not universal equivalence",
+    "No native/VST3SDK/device/CPUcallback/physicalmonitoring/listening/realvocal qualification",
+    "No absolute pitch/formant,acquisition,model-age or transformedresponse gate; existing response/state/deadline and known6402negativeD failures remain",
+    "Single-divide changes rounding; final float32 equality,where observed,does not prove bit-identical internal states universally",
+    "No FPflags/errno/trap-event timing equivalence; arbitrary host FP lifetime unsupported",
+    "Isolated assembly operation counts do not establish complete helper or callback speedup",
+    "All complete captures use Natural profile;triangular interior weights remain inactive"
+  ],
+  "validation_needed": [
+    "Root review/integrate source-bound patch then complete source/SDKbuild closure",
+    "Root-owned actual ARM O2/A55ISA/A76schedule complete callback44100Hz128 with unchangedOWN/CROSSqualitypreflight and allrawtails retained",
+    "Separate combination quality if composed with097compact spline or othernewselectors",
+    "Independent functional/response/host/state/listening gates before anyproductionadmission"
+  ],
+  "root_original_receipt": {
+    "path": "/private/tmp/voxshift-latency2/workers/098/result.json",
+    "sha256": "5092684459c28c0ecf6eda309d7b9891f2c67b489b2e1bd7d0a9244f096ccf67"
+  },
+  "no_speed_or_default_claim": true
+}

@@ -1,0 +1,137 @@
+{
+  "schema": "voxshift-dev26-span-preservation-source-review-final-v1",
+  "created_utc": "2026-12-25T02:20:01.886743+00:00",
+  "reviewer": "/root/production_promotion_audit/archive25_validation",
+  "status": "source-review-pass",
+  "source_review_passed": true,
+  "ready_for_target_source_gate": true,
+  "driver": {
+    "path": "/private/tmp/voxshift-span-startup26/compare_span26.py",
+    "sha256": "adab64f7f4eb20f6896cfb2c00868c113c6edee8239ba3d30d6077f8483f8c1b"
+  },
+  "plan": {
+    "path": "/private/tmp/voxshift-span-startup26/device-plan26-reviewed.json",
+    "sha256": "ecb81fa8b631be4dad9a38760d04c1501b30d06840e8336e10001374d4edfe6c"
+  },
+  "initial_review": {
+    "path": "/private/tmp/voxshift-span-startup26/independent-span-preservation-source-review-initial.json",
+    "sha256": "11f9e419905fb65335b995ae6e1851388be1a00d91c94a36f5a0f5225d96982d",
+    "checks": 42,
+    "retention_gap_fixed": true
+  },
+  "checks": [
+    {
+      "name": "initial42_source_data_checks_passed",
+      "passed": true
+    },
+    {
+      "name": "new_plan_only_driver_hash_change",
+      "passed": true
+    },
+    {
+      "name": "new_plan_exact_final_driver_binding",
+      "passed": true
+    },
+    {
+      "name": "reviewed_plan_expected_hash",
+      "passed": true
+    },
+    {
+      "name": "unchanged25_AST_quality_module",
+      "passed": true
+    },
+    {
+      "name": "unchanged25_AST_ident",
+      "passed": true
+    },
+    {
+      "name": "unchanged25_AST_source",
+      "passed": true
+    },
+    {
+      "name": "unchanged25_AST_cases",
+      "passed": true
+    },
+    {
+      "name": "unchanged25_AST_timing_case_order",
+      "passed": true
+    },
+    {
+      "name": "unchanged25_AST_observe_pitch",
+      "passed": true
+    },
+    {
+      "name": "unchanged25_AST_pitch_check",
+      "passed": true
+    },
+    {
+      "name": "unchanged25_AST_describe",
+      "passed": true
+    },
+    {
+      "name": "unchanged25_AST_main",
+      "passed": true
+    },
+    {
+      "name": "exact_output_controls_gate_still_plain_equality",
+      "passed": true
+    },
+    {
+      "name": "failed_record_persisted_before_failure_branch",
+      "passed": true
+    },
+    {
+      "name": "raw_record_has_complete_OWN_metadata",
+      "passed": true
+    },
+    {
+      "name": "span_record_retains_case_tag_expected_observed_pass",
+      "passed": true
+    },
+    {
+      "name": "summary_failure_receipt_before_raise",
+      "passed": true
+    },
+    {
+      "name": "entire_run_unchanged_except_labels_span_gate_retention_flag",
+      "passed": true,
+      "removed": [
+        "rawrecord local",
+        "candidate span gate andretention",
+        "all20flag"
+      ]
+    },
+    {
+      "name": "quality_module_math_labels_only",
+      "passed": true
+    },
+    {
+      "name": "prior_build_summary_hashes_still_bound",
+      "passed": true
+    },
+    {
+      "name": "all20_complete_OWN_expectations_still_exact",
+      "passed": true
+    },
+    {
+      "name": "fresh_flag_prospective_after_all_preflights_before_timing",
+      "passed": true
+    },
+    {
+      "name": "source_stable_during_review",
+      "passed": true
+    }
+  ],
+  "failed_checks": [],
+  "findings": [
+    "Prior25 build/summary identities are bound and recomputed; all20 full-output digests and accepted controls match prior25 actual preflight OWN evidence.",
+    "Every candidate preflight andtimed capture requires exact equality; no fitting/tolerance/crop is added. All60preflights and12pitch/numerical/spectral gates precede alltiming.",
+    "Failed candidate rawrecord now persists complete OWN/metadata and expected/observed fields; summary saves case/tag/receipt before raising.",
+    "The complete run body, after removing only reviewed span/retention/flag additions and normalizing version labels, is AST-identical to25. Cold/deadline>=/sixpairs/quality thresholds/stop behavior remain unchanged.",
+    "Reviewed plan differs from initial26 only by final adapter hash."
+  ],
+  "scope": "Source/AST/hash/JSON inspection only. No campaign/host imports/execution,compiler/build/tests/render/audio/private manifests/reservedclips/workers/device/network/Git actions. Pin/build/binary/dependency qualification is the parent audit scope.",
+  "limits": [
+    "Source-gate readiness does not establish actual26preflight outputs, callback performance, quality acceptance or installed audio-device underruns."
+  ]
+}

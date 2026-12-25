@@ -1,0 +1,63 @@
+{
+  "schema": "voxshift-startup26-telemetry-probe-build-v1",
+  "dsp_lab": {
+    "package": "freqheads-dsp-lab",
+    "version": "1.2.0.dev26",
+    "source_commit": "6dc91ba3e5f86f51a395425db09dfcb7249752be"
+  },
+  "source_sha256": "1e812c80cc56c9891d12c355d6b0d3121f84693f5f57297a5cdd696aad133f21",
+  "source_receipt": {
+    "path": "/private/tmp/voxshift-span-startup26/telemetry-probe-source26.json",
+    "sha256": "0f6aefedf8d88b9b8f74c0a7774ecbc5640e42ead0d1f670b7f9f30b145e8883"
+  },
+  "builds": {
+    "native": {
+      "argv": [
+        "c++",
+        "-isystem",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+        "-std=c++17",
+        "-O2",
+        "-I/private/tmp/voxshift-span-published26-env/lib/python3.13/site-packages/dsp_lab/include",
+        "-MD",
+        "-MF",
+        "/private/tmp/voxshift-span-startup26/probe26-native.d",
+        "/private/tmp/voxshift-span-startup26/alternative_telemetry_probe.cpp",
+        "-o",
+        "/private/tmp/voxshift-span-startup26/probe26-native"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "path": "/private/tmp/voxshift-span-startup26/probe26-native",
+      "sha256": "0cfaf6320a1ca6a133771b40f28dd8ca1c167f0d9a0b32c7b14849fb04e3e7a7",
+      "bytes": 206576
+    },
+    "arm64": {
+      "argv": [
+        "/private/tmp/voxshift-span-published26-env/bin/python",
+        "-m",
+        "ziglang",
+        "c++",
+        "-target",
+        "aarch64-linux-gnu.2.31",
+        "-mcpu=cortex_a55",
+        "-std=c++17",
+        "-O2",
+        "-I/private/tmp/voxshift-span-published26-env/lib/python3.13/site-packages/dsp_lab/include",
+        "-MD",
+        "-MF",
+        "/private/tmp/voxshift-span-startup26/probe26-arm64.d",
+        "/private/tmp/voxshift-span-startup26/alternative_telemetry_probe.cpp",
+        "-o",
+        "/private/tmp/voxshift-span-startup26/probe26-arm64"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "path": "/private/tmp/voxshift-span-startup26/probe26-arm64",
+      "sha256": "f0f9807d940a6874af05e8651d1401f1e92397491b807b04be393811f85ef759",
+      "bytes": 2625040
+    }
+  }
+}

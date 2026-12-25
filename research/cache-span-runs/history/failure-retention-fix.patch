@@ -1,0 +1,26 @@
+--- a/compare_span26.py
++++ b/compare_span26.py
+@@ -354,12 +354,21 @@
+                 if not np.allclose(record['normalized_controls'],expected,rtol=0,atol=1.e-7):raise ValueError('Actual native controls differ')
+                 own={'output_sha256':hashlib.sha256(raw).hexdigest(),'normalized_controls':record['normalized_controls'],
+                      'rate':record['rate'],'block':record['block'],'frames':record['frames'],'latency_samples':record['latency_samples'],'clock':record['clock'],'fp_environment':fp}
++                raw_record = dict(argv=argv, output_scope='Only generated synthetic float32; discarded after digest/finite checks', own=own, metadata=record)
+                 if label == 'candidate':
+                     expected_span = value['span_preservation']['required_candidate_outputs'][case['id']]
+-                    if {key: own[key] for key in expected_span} != expected_span:
++                    observed_span = {key: own[key] for key in expected_span}
++                    span_pass = observed_span == expected_span
++                    raw_record['span_preservation'] = dict(case=case['id'], tag=tag, expected=expected_span, observed=observed_span, passed=span_pass)
++                    # Retain every actual output/control/FP observation BEFORE a
++                    # failed exact gate can abort quality preflights or timing.
++                    write_json(out/(tag+'.json'), raw_record)
++                    if not span_pass:
++                        report['span_preservation_failure'] = dict(case=case['id'], tag=tag, receipt=ident(out/(tag+'.json')))
++                        save()
+                         raise ValueError('Shared span traversal changed a complete candidate output/control record')
+                 if not timed:quality.accept(case,label,data,output_audio,own)
+-                write_json(out/(tag+'.json'),dict(argv=argv,output_scope='Only generated synthetic float32; discarded after digest/finite checks',own=own,metadata=record))
++                write_json(out/(tag+'.json'), raw_record)
+                 return record,own
+         # ALL sixty own preflights, pin bridge and numerical gates precede ANY timing.
+         for case in value['cases']:

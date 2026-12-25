@@ -1,0 +1,43 @@
+Building VoxShift by FreqHeads  (/private/tmp/voxshift-bounded-magnitude25/projects25/full/reference)
+  MPC Plugin SDK 1.2
+  toolchain: zig   target: arm64   release
+    $ /private/tmp/voxshift-magnitude-published25-env/bin/python -m ziglang version
+Using zig 0.13.0 (from --zig)
+    $ xcrun --show-sdk-path
+
+[1/6] Native build (for host_sim and testing on this computer)
+  [native] compiling 1 source file -> build/native/voxshift.dylib
+    $ /usr/bin/c++ -isystem /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1 -std=c++17 -fPIC -shared -fvisibility=hidden -fvisibility-inlines-hidden -ffunction-sections -fdata-sections -Wall -Wextra -I/private/tmp/voxshift-magnitude-published25-env/lib/python3.13/site-packages/dsp_lab/include -DVOXSHIFT_STUDIO_RENDERER=0 -DVOXSHIFT_GUIDED_STEREO_RENDERER=0 -DVOXSHIFT_RUNTIME_PROFILE=3 -DVOXSHIFT_RESEARCH_PAIRED_REAL_FFT=1 -DVOXSHIFT_RESEARCH_CACHED_READ_SESSION=1 -I/private/tmp/voxshift-magnitude-published25-env/lib/python3.13/site-packages/dsp_lab/include -O2 -I/private/tmp/voxshift-rolling-startup/framework -I/private/tmp/voxshift-bounded-magnitude25/projects25/full/reference/src -MD -MF /private/tmp/voxshift-bounded-magnitude25/full-reference24-native.d -o /private/tmp/voxshift-bounded-magnitude25/projects25/full/reference/build/native/voxshift.dylib /private/tmp/voxshift-bounded-magnitude25/projects25/full/reference/src/VoxShift.cpp -dynamiclib
+  [native] ok (150 KB, 1.6s)
+
+[2/6] Parameter dump (host_sim) -> build/params.json
+  host_sim dump -> build/params.json
+    $ /private/tmp/voxshift-rolling-startup/.sdk-tools/host_sim /private/tmp/voxshift-bounded-magnitude25/projects25/full/reference/build/native/voxshift.dylib dump
+
+[3/6] arm64 build (MPC Live II/One+/Key 61/X SE/3 (64-bit))
+  [arm64] compiling 1 source file -> build/FreqHeads - VST - VoxShift/VST/voxshift-arm64.so
+    $ /private/tmp/voxshift-magnitude-published25-env/bin/python -m ziglang c++ -std=c++17 -fPIC -shared -fvisibility=hidden -fvisibility-inlines-hidden -ffunction-sections -fdata-sections -Wall -Wextra -I/private/tmp/voxshift-magnitude-published25-env/lib/python3.13/site-packages/dsp_lab/include -DVOXSHIFT_STUDIO_RENDERER=0 -DVOXSHIFT_GUIDED_STEREO_RENDERER=0 -DVOXSHIFT_RUNTIME_PROFILE=3 -DVOXSHIFT_RESEARCH_PAIRED_REAL_FFT=1 -DVOXSHIFT_RESEARCH_CACHED_READ_SESSION=1 -I/private/tmp/voxshift-magnitude-published25-env/lib/python3.13/site-packages/dsp_lab/include -O2 -I/private/tmp/voxshift-rolling-startup/framework -I/private/tmp/voxshift-bounded-magnitude25/projects25/full/reference/src -MD -MF /private/tmp/voxshift-bounded-magnitude25/full-reference24-arm64.d -Wl,--gc-sections -Wl,-s -Wl,--version-script=/private/tmp/voxshift-rolling-startup/scripts/exports.map -target aarch64-linux-gnu.2.31 -mcpu=cortex_a55 -o "/private/tmp/voxshift-bounded-magnitude25/projects25/full/reference/build/FreqHeads - VST - VoxShift/VST/voxshift-arm64.so" /private/tmp/voxshift-bounded-magnitude25/projects25/full/reference/src/VoxShift.cpp
+  [arm64] ok (402 KB, 11.5s)
+
+[4/6] Assemble output folder: build/FreqHeads - VST - VoxShift/
+  copied plugin.json
+  --no-ui: no Plugin Skins (the MPC shows its generic parameter UI)
+
+[5/6] version.xml
+  version 0.2.0.0 (no Plugin Skins, so no uiversion)
+
+[6/6] Validate
+  skipped (--no-validate)
+
+========================================================================
+Build finished: FreqHeads - VST - VoxShift
+  Output folder: /private/tmp/voxshift-bounded-magnitude25/projects25/full/reference/build/FreqHeads - VST - VoxShift
+    plugin.json                              883 B
+    version.xml                              117 B
+    VST/voxshift-arm64.so                    402 KB
+  Native test build: /private/tmp/voxshift-bounded-magnitude25/projects25/full/reference/build/native/voxshift.dylib
+
+Next:
+  * Make a zip for sharing:   python scripts/package.py projects25/full/reference
+  * Or copy the output folder into a folder named "VST2 Plugins" on your MPC's drive (see INSTALL.txt in the zip).
+  * To try it in the MPC software on this computer, rebuild with --desktop, then use scripts/mpc_local.py install.

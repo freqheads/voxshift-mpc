@@ -1,0 +1,23 @@
+{
+  "schema": "voxshift-pitch-band-sdk-lifecycle-source-review-v1",
+  "scope": "Read-only source/retained-statistics review; no DSP, builds, timing, device or source edit.",
+  "sources": {
+    "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/framework/mpc_plugin.h": "5d23a58bcb2b3b0641747835a7081c7891f8d159b07e78cd6db259fc074933fe",
+    "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/scripts/host-sim/host_sim.cpp": "e6b78d1bee9b58683df2a91bcc94163d6710da9ca6789b3eb71bb9306b534346",
+    "/private/tmp/voxshift-pitch-band-cpu/pitch_band_probe.cpp": "499e416259d1fb239ce17eac1471aa2164fe5b7671e6bb133ce842b908f04f97"
+  },
+  "observations": [
+    "setProgram stores stateLoadPending_=true after controls/programChanged (framework842).",
+    "Sample-rate/block setters set prepared_=false (framework552-553).",
+    "internalResume prepares if needed and invokes reset, without consuming stateLoadPending (framework554-559).",
+    "Probe selects program0 then calls mpcPrepare; SDK resume prepares/resets before the timed callback loop.",
+    "internalProcess consumes pending state and resets on callback0, so that reset is redundant for this quiescent sequence.",
+    "No retained deadline miss is at callback0; earliest is callback9 and latest48. This reset does not directly explain the recorded miss locations."
+  ],
+  "possible_fix_boundary": "At serialized internalResume/reset and lazy-prepare, consume an existing pending flag before applying current controls; preserve a later concurrent publication for the next callback. Never clear pending after prepare/reset and never remove active setProgram/chunk reset signalling.",
+  "limits": [
+    "Source-only finding, not a measured saving or proof of generic consumer behavioral equivalence.",
+    "Any change needs lifecycle ordering, state-load concurrency/retention and actual output regression checks.",
+    "No callback exclusion, warmup adjustment or changed deadline is justified."
+  ]
+}

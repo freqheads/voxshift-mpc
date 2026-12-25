@@ -1,0 +1,198 @@
+{
+  "schema": "voxshift-dev26-span-preservation-source-review-initial-v1",
+  "created_utc": "2026-12-25T02:17:49.559104+00:00",
+  "reviewer": "/root/production_promotion_audit/archive25_validation",
+  "status": "blocked-failure-retention-gap",
+  "source_checks_passed": true,
+  "checks": [
+    {
+      "name": "exact25_AST_quality_module",
+      "passed": true
+    },
+    {
+      "name": "exact25_AST_ident",
+      "passed": true
+    },
+    {
+      "name": "exact25_AST_source",
+      "passed": true
+    },
+    {
+      "name": "exact25_AST_cases",
+      "passed": true
+    },
+    {
+      "name": "exact25_AST_timing_case_order",
+      "passed": true
+    },
+    {
+      "name": "exact25_AST_observe_pitch",
+      "passed": true
+    },
+    {
+      "name": "exact25_AST_pitch_check",
+      "passed": true
+    },
+    {
+      "name": "exact25_AST_describe",
+      "passed": true
+    },
+    {
+      "name": "exact25_AST_main",
+      "passed": true
+    },
+    {
+      "name": "run_unchanged_except_labels_and2_span_additions",
+      "passed": true,
+      "removed": [
+        "candidate span equality",
+        "all20 span flag"
+      ]
+    },
+    {
+      "name": "quality_math_AST_labels_only",
+      "passed": true
+    },
+    {
+      "name": "plan20_inputcontrols_hashes_exact25",
+      "passed": true
+    },
+    {
+      "name": "plan6pairs_timingpriority_parameters_exact25",
+      "passed": true
+    },
+    {
+      "name": "policies_same_except_pin_label",
+      "passed": true
+    },
+    {
+      "name": "prior_build_hash_bound",
+      "passed": true
+    },
+    {
+      "name": "prior_summary_hash_bound",
+      "passed": true
+    },
+    {
+      "name": "prior_summary_matches25_raw_audit",
+      "passed": true
+    },
+    {
+      "name": "all20_expected_complete_outputs_exact25_summary",
+      "passed": true
+    },
+    {
+      "name": "prior20_raw_candidate_OWN_boundary110.5-hf-quantize-drive100",
+      "passed": true
+    },
+    {
+      "name": "prior20_raw_candidate_OWN_hf-only12k20k-robot-drive100",
+      "passed": true
+    },
+    {
+      "name": "prior20_raw_candidate_OWN_one-sided110.5-transients-robot-drive100",
+      "passed": true
+    },
+    {
+      "name": "prior20_raw_candidate_OWN_opposite220-quantize-drive100",
+      "passed": true
+    },
+    {
+      "name": "prior20_raw_candidate_OWN_recovery110.5-p+12",
+      "passed": true
+    },
+    {
+      "name": "prior20_raw_candidate_OWN_recovery220-p-12",
+      "passed": true
+    },
+    {
+      "name": "prior20_raw_candidate_OWN_rich-109.5-p+12",
+      "passed": true
+    },
+    {
+      "name": "prior20_raw_candidate_OWN_rich-109.5-p-12",
+      "passed": true
+    },
+    {
+      "name": "prior20_raw_candidate_OWN_rich-110.5-p+12",
+      "passed": true
+    },
+    {
+      "name": "prior20_raw_candidate_OWN_rich-110.5-p-12",
+      "passed": true
+    },
+    {
+      "name": "prior20_raw_candidate_OWN_rich-220-p+12",
+      "passed": true
+    },
+    {
+      "name": "prior20_raw_candidate_OWN_rich-220-p-12",
+      "passed": true
+    },
+    {
+      "name": "prior20_raw_candidate_OWN_rich-65-p+12",
+      "passed": true
+    },
+    {
+      "name": "prior20_raw_candidate_OWN_rich-65-p-12",
+      "passed": true
+    },
+    {
+      "name": "prior20_raw_candidate_OWN_rich-800-p+12",
+      "passed": true
+    },
+    {
+      "name": "prior20_raw_candidate_OWN_rich-800-p-12",
+      "passed": true
+    },
+    {
+      "name": "prior20_raw_candidate_OWN_rich-90-p+12",
+      "passed": true
+    },
+    {
+      "name": "prior20_raw_candidate_OWN_rich-90-p-12",
+      "passed": true
+    },
+    {
+      "name": "prior20_raw_candidate_OWN_rich-noise220",
+      "passed": true
+    },
+    {
+      "name": "prior20_raw_candidate_OWN_rich220-hf-robot-drive100",
+      "passed": true
+    },
+    {
+      "name": "consumer_source_and_definitions_exact25",
+      "passed": true
+    },
+    {
+      "name": "sole_shared_header_declared",
+      "passed": true
+    },
+    {
+      "name": "prior_reference_recomputed_full_equality_before_execute",
+      "passed": true
+    },
+    {
+      "name": "driver_bound_to_plan",
+      "passed": true
+    }
+  ],
+  "failed_checks": [],
+  "driver": {
+    "path": "/private/tmp/voxshift-span-startup26/compare_span26.py",
+    "sha256": "1e74ddb8be49ec4a7643241418a4420a7bdc1a949970d2846306aefbb94fdaac"
+  },
+  "plan": {
+    "path": "/private/tmp/voxshift-span-startup26/device-plan26.json",
+    "sha256": "3365455a96169290f606af3dcc10eb5ddbb827308045c982f66609b4caa8dd32"
+  },
+  "gap": {
+    "location": "execute(): candidate span equality block before tag.json write and preflight return",
+    "finding": "A complete-output/control mismatch fails closed before all60/timing, but expected/observed hashes,controls,case/tag andmetadata are not persisted. Only generic summaryerror survives.",
+    "recommendation": "Save failed actual OWN/rawmetadata plus expected-vs-observed span andcase/tag into tagged JSON and summaryreceipt, then raise with no timing. No audio retention required.",
+    "reported_to_parent": true
+  },
+  "scope": "Source/AST/hash/JSON only; campaign/host code not imported/executed, no audio/private manifests,reservedclips/workers,compiler/build/test/device/network/Git actions.",
+  "source_findings": "All20 required candidate complete-output hashes/acceptedcontrols match actual prior25 raw preflight OWN and summary; all60preflights/pitch/numeric/spectral/pairs/cold/>=deadline logic retained. New span gate applies to preflight and timed candidate captures and flag sets only after all60 completed."
+}

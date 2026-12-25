@@ -1,0 +1,63 @@
+{
+  "schema": "voxshift-startup24-telemetry-probe-build-v1",
+  "dsp_lab": {
+    "package": "freqheads-dsp-lab",
+    "version": "1.2.0.dev24",
+    "source_commit": "279796c2c4cf8f6195e7198a7105fdbc92a2ae02"
+  },
+  "source_sha256": "1e812c80cc56c9891d12c355d6b0d3121f84693f5f57297a5cdd696aad133f21",
+  "source_receipt": {
+    "path": "/private/tmp/voxshift-pitch-band-alternatives/telemetry-probe-source24.json",
+    "sha256": "52b3f9ddf5b90a6c2cc4378c0c559a5f65bebbbacf2c61d43a7aa7c992c51df3"
+  },
+  "builds": {
+    "native": {
+      "argv": [
+        "c++",
+        "-isystem",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+        "-std=c++17",
+        "-O2",
+        "-I/private/tmp/voxshift-startup-published24-env/lib/python3.13/site-packages/dsp_lab/include",
+        "-MD",
+        "-MF",
+        "/private/tmp/voxshift-pitch-band-alternatives/probe24-native.d",
+        "/private/tmp/voxshift-pitch-band-alternatives/alternative_telemetry_probe.cpp",
+        "-o",
+        "/private/tmp/voxshift-pitch-band-alternatives/probe24-native"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "path": "/private/tmp/voxshift-pitch-band-alternatives/probe24-native",
+      "sha256": "b8083d3e845f9acbbf0f00dff38d3c570e0366d70db3dc075bb34c11671c7274",
+      "bytes": 206576
+    },
+    "arm64": {
+      "argv": [
+        "/private/tmp/voxshift-startup-published24-env/bin/python",
+        "-m",
+        "ziglang",
+        "c++",
+        "-target",
+        "aarch64-linux-gnu.2.31",
+        "-mcpu=cortex_a55",
+        "-std=c++17",
+        "-O2",
+        "-I/private/tmp/voxshift-startup-published24-env/lib/python3.13/site-packages/dsp_lab/include",
+        "-MD",
+        "-MF",
+        "/private/tmp/voxshift-pitch-band-alternatives/probe24-arm64.d",
+        "/private/tmp/voxshift-pitch-band-alternatives/alternative_telemetry_probe.cpp",
+        "-o",
+        "/private/tmp/voxshift-pitch-band-alternatives/probe24-arm64"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "path": "/private/tmp/voxshift-pitch-band-alternatives/probe24-arm64",
+      "sha256": "ceb99da225c668f4ee050fee28dbc103967ca121f44d6a42dc4e21061bb5c68f",
+      "bytes": 2592720
+    }
+  }
+}

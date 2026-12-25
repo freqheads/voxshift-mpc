@@ -1,0 +1,37 @@
+{
+  "schema": "voxshift-startup25-telemetry-probe-source-v1",
+  "status": "source_only_uncompiled_unexecuted",
+  "parent": {
+    "path": "/private/tmp/voxshift-pitch-band-cpu/pitch_band_probe.cpp",
+    "sha256": "499e416259d1fb239ce17eac1471aa2164fe5b7671e6bb133ce842b908f04f97"
+  },
+  "derived": {
+    "path": "/private/tmp/voxshift-bounded-magnitude25/alternative_telemetry_probe.cpp",
+    "sha256": "1e812c80cc56c9891d12c355d6b0d3121f84693f5f57297a5cdd696aad133f21"
+  },
+  "cpu_boundary_pattern": {
+    "path": "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/comparison/rolling100_cpu_deadline_probe.cpp",
+    "sha256": "4f4e472fb527d59df750c2567e22a18e51356af9c2c31d0c5255cb53f84d02e7"
+  },
+  "SDK_scope_source": {
+    "path": "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/framework/mpc_plugin.h",
+    "sha256": "5d23a58bcb2b3b0641747835a7081c7891f8d159b07e78cd6db259fc074933fe"
+  },
+  "API": "Same14arguments; callbacks append CPU-before/CPU-after columns, also retained in cpu_boundaries metadata. Timing consumers must use first two columns for wall/CPU statistics.",
+  "outside_clocks": [
+    "Linux sched_getcpu before/after each timed callback; -1 on non-Linux",
+    "fegetround and AArch64FPCR MRS once before plugin load, immediately before loop and immediately after loop"
+  ],
+  "FP_mutations": "None added; no environment setter or added ScopedDenormalsOff. Existing plugin SDK callback scope remains unchanged.",
+  "scope_limit": "Endpoints do not observe FPCR inside the callback or prove absence of intervening FP writes; combine with exact compiled framework/source and own/cross evidence. RNE-lifetime/memo reset contracts remain mandatory.",
+  "frozen_filter_probe_touched": false,
+  "target_shared_pin": "b4796fbdd031515a6bb59392d12bafedd94d8603",
+  "prior_source_receipt": {
+    "path": "/private/tmp/voxshift-pitch-band-alternatives/telemetry-probe-source24.json",
+    "sha256": "52b3f9ddf5b90a6c2cc4378c0c559a5f65bebbbacf2c61d43a7aa7c992c51df3"
+  },
+  "probe25_outputs": {
+    "native": "/private/tmp/voxshift-bounded-magnitude25/probe25-native",
+    "arm64": "/private/tmp/voxshift-bounded-magnitude25/probe25-arm64"
+  }
+}

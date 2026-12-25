@@ -1,0 +1,129 @@
+--- before-dev24/compare_software_alternative.py
++++ dev24/compare_software_alternative.py
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env python3
+-"""VoxShift-only detector-band A/B policy over the SDK host/SSH and DSP Lab.
++"""VoxShift startup24 simple/full policy over the existing SDK host/SSH and DSP Lab.
+ 
+ No compiler, installer, app restart, scheduling or recording support. Root supplies
+ fresh matched SDK binaries/receipt. All device execution is through existing
+@@ -24,13 +24,13 @@
+ from dsp_lab.signals import time_axis, tone, stereo, normal_noise, log_sweep
+ from dsp_lab.workspace import audio_workspace
+ 
+-PIN = '14408a8869c6dcfd449c7cda8c153b2607a7a13a'
++PIN = '279796c2c4cf8f6195e7198a7105fdbc92a2ae02'
+ RATE, BLOCK, WARMUP, ITERATIONS, PAIRS = 44100, 128, 242, 2048, 6
+ FRAMES = (WARMUP + ITERATIONS) * BLOCK
+ DEADLINE = BLOCK / RATE
+ OWN = Path(__file__).resolve()
+ PROBE_SOURCE = OWN.parent / 'alternative_telemetry_probe.cpp'
+-PROBE_RECEIPT = OWN.parent / 'telemetry-probe-source.json'
++PROBE_RECEIPT = OWN.parent / 'telemetry-probe-source24.json'
+ QUALITY_ADAPTER = OWN.parent / 'alternative_quality.py'
+ DEFAULT_REMOTE_ADAPTER = Path('/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/comparison/rolling100_arm_functional.py')
+ DEFAULT_SDK = Path('/private/tmp/voxshift-latency2/root/sdk-build014/freeze')
+@@ -134,7 +134,7 @@
+ def package():
+     result = toolchain()
+     if result.get('source_commit') != PIN or result.get('editable_install'):
+-        raise ValueError('Use the fresh noneditable pinned DSP Lab dev23 interpreter')
++        raise ValueError('Use the fresh noneditable pinned DSP Lab dev24 interpreter')
+     return result
+ 
+ 
+@@ -145,6 +145,17 @@
+     probe_recipe = json.loads(PROBE_RECEIPT.read_text())
+     if sha256(PROBE_SOURCE) != probe_recipe['derived']['sha256']:
+         raise ValueError('Reviewed probe extension changed')
++    build_info=json.loads(args.build_receipt.read_text())
++    if build_info.get('schema')!='voxshift-startup24-gated-build-v1' or build_info.get('status')!='built-no-timing' or build_info.get('dsp_lab',{}).get('source_commit')!=PIN:
++        raise ValueError('Use the completed current24 build receipt')
++    for role,library in (('reference',args.baseline),('candidate',args.candidate)):
++        project=build_info['projects'][role]
++        allowed={str((Path(project['path'])/name).resolve()):digest for name,digest in project['binaries'].items()}
++        if allowed.get(str(library.resolve(strict=True)))!=sha256(library):
++            raise ValueError('Supplied '+role+' library is outside its current24 compiled build receipt')
++    composition=build_info.get('composition');kind=build_info.get('kind')
++    if (composition,kind) not in (('simple','paired-session-startup-only'),('full','prior-full-composition-plus-startup')):
++        raise ValueError('Explicit simple/full startup24 build kind required')
+     rows = cases()
+     # Freeze source-only synthetic identities before any plugin output exists.
+     for case in rows:
+@@ -154,7 +165,7 @@
+     expected_inputs={case['id']:case['generated_synthetic_sha256'] for case in parent_input_plan['cases']}
+     if {case['id']:case['generated_synthetic_sha256'] for case in rows}!=expected_inputs:
+         raise ValueError('New source20 synthetic input bytes differ from frozen previous20 plan')
+-    value = dict(parent_input_plan=ident(args.parent_input_plan),schema='voxshift-software-alternative-callback-plan-v1', adapter=ident(OWN),
++    value = dict(parent_input_plan=ident(args.parent_input_plan),schema='voxshift-startup24-callback-plan-v1', adapter=ident(OWN),
+         package=package(), probe_source=ident(PROBE_SOURCE), probe_recipe=ident(PROBE_RECEIPT),
+         build_receipt=ident(args.build_receipt), quality_receipt=ident(args.quality_receipt),
+         libraries={'reference': ident(args.baseline), 'pin17-reference':ident(args.pin17_reference), 'candidate': ident(args.candidate)},
+@@ -163,10 +174,11 @@
+         sdk_snapshot=str(args.sdk_snapshot.resolve(strict=True)),
+         source_root=str(root), cases=rows, orders=paired_order(PAIRS),
+         rate=RATE, block=BLOCK, warmup=WARMUP, iterations=ITERATIONS, deadline_seconds=DEADLINE,
+-        artifact_contract='Root-reviewed current110Hz wrappers, both80/10 detector: paired-session/dev23 reference versus best full dev23 composition candidate; additional originalpin17 reference must be full-output exact in all20 untimed cases. SDK-O2 ordinaryA55. Build receipt is authoritative compiled/source/flag evidence.',
++        candidate_composition=composition,build_kind=kind,
++        artifact_contract=build_info['artifact_contract']+' Both use publisheddev24 and SDK-O2 ordinaryA55; the originalpin17 reference must be full-output exact againstpin24reference across all20 untimed cases.',
+         policy={'no_filtering_or_retries': True, 'comparison': 'Every case and each all/cold/measured cohort: candidate deadline-count,p99,max no greater than reference. Six paired p99/max differences also retained; no post-hoc tolerance.',
+                 'absolute': 'Candidate zero misses and max<128/44100; mean<=2ms,p99<=2.4ms. Report separately from comparative outcome.',
+-                'quality': 'All20 fresh full-output scalar/local/complete-band/quiet-HF/applicable harmonic gates use named retained source functions and unchanged public safe policy, with calibration before outputs. Pin17->pin23reference output bytes must match. All60 own preflights and independent pitch gates precede ANY timing. Every timed full output/final controls/FP metadata must equal its own preflight.',
++                'quality': 'All20 fresh full-output scalar/local/complete-band/quiet-HF/applicable harmonic gates use named retained source functions and unchanged public safe policy, with calibration before outputs. Pin17->pin24reference output bytes must match. All60 own preflights and independent pitch gates precede ANY timing. Every timed full output/final controls/FP metadata must equal its own preflight.',
+                 'conditional_stop': 'After all60 untimed preflights pass, finish sixAB/BA pairs for each case. Stop BEFORE next case if candidate has any wall row>=deadline, any cohort p99>2.4ms or max>=deadline. Retain all collected rows, timed/untimed case lists and failed conditional outcome; no retries or success claim for remaining untimed cases.',
+                 'limits': 'Static modes/controls only, no per-callback automation/preset/Link events. Twenty declared diagnostics, not exhaustive61 or worst-case bound. No observer/state/backend execution counters. Actual SDK callback observations do not count installed MPC app/audio-device underruns.'})
+     write_json(out, value); print(out)
+@@ -174,7 +186,7 @@
+ 
+ def read_plan(path):
+     value = json.loads(path.read_text())
+-    if value.get('schema') != 'voxshift-software-alternative-callback-plan-v1' or value['adapter'] != ident(OWN):
++    if value.get('schema') != 'voxshift-startup24-callback-plan-v1' or value['adapter'] != ident(OWN):
+         raise ValueError('Unexpected or changed plan/adapter')
+     if package() != value['package']: raise ValueError('Pinned interpreter changed')
+     for key in ('parent_input_plan', 'probe_source', 'probe_recipe', 'build_receipt', 'quality_receipt', 'probe', 'remote_adapter'):
+@@ -209,7 +221,7 @@
+ def run(args):
+     value=read_plan(args.plan); out=args.output.resolve();out.mkdir(parents=True,exist_ok=False)
+     if not args.quiet_window or args.target not in ('native','device'): raise ValueError('Root must name the active serial quiet window')
+-    report=dict(schema='voxshift-software-alternative-callback-result-v1',status='preflights',plan=ident(args.plan),
++    report=dict(schema='voxshift-startup24-callback-result-v1',status='preflights',plan=ident(args.plan),
+         target=args.target,quiet_window=args.quiet_window,started_unix=time.time(),observer_calibration=[],
+         scope=value['policy']['limits'],preflights={},pairs={},comparisons={},device={},temporary_cleanup='pending')
+     save=lambda:write_json(out/'summary.json',report)
+@@ -306,7 +318,7 @@
+             raise ValueError('Untimed rich220/800 output pitch gate failed; all preflights retained, no timing')
+         report['numerical_quality']=quality.summary()
+         save()
+-        if not report['numerical_quality']['pass']:raise ValueError('All20 unfitted numerical/spectral/quietHF/harmonic or pin17bridge gate failed before timing')
++        if not report['numerical_quality']['pass']:raise ValueError('All20 unfitted numerical/spectral/quietHF/harmonic or pin17-to-pin24bridge gate failed before timing')
+         report['status']='timing';report['prospective_early_stop']=None;save()
+         for case in value['cases']:
+             entries=[]
+--- before-dev24/alternative_quality.py
++++ dev24/alternative_quality.py
+@@ -1,4 +1,4 @@
+-"""Thin VoxShift numerical policy adapter; no historical cohort/policy imports.
++"""Thin VoxShift dev24 numerical policy adapter; no historical cohort/policy imports.
+ 
+ Only named function definitions from retained plugin policy SOURCE are loaded.
+ Their imports, top-level statements, historical paths, fixtures and entry points
+@@ -102,7 +102,7 @@
+         if label=='pin17-reference':
+             same=bool(np.array_equal(reference['audio'],audio)) and reference['audio'].tobytes()==audio.tobytes()
+             controls=own['normalized_controls']==reference['context']['reference_own']['normalized_controls']
+-            result={'schema':'voxshift-alternative-pin17-pin23-reference-bridge-v1','case':key,'full_output_bytes_exact':same,'accepted_controls_exact':controls,'pass':same and controls}
++            result={'schema':'voxshift-alternative-pin17-pin24-reference-bridge-v1','case':key,'full_output_bytes_exact':same,'accepted_controls_exact':controls,'pass':same and controls}
+             write_json(self.output/(key+'-pin17-bridge.json'),result);self.bridge[key]=result
+             return
+         if label!='candidate':raise ValueError('Unknown declared quality role')
+@@ -121,7 +121,7 @@
+         value={'schema':'voxshift-alternative-all-case-numerical-gate-v1','expected_cases':expected,'actual_cases':len(self.results),
+                'cases':self.results,'pin17_bridge':self.bridge,'calibration_pass':self.calibration['pass'],
+                'numeric_spectral_pass':len(self.results)==expected and all(row['pass'] for row in self.results.values()),
+-               'pin17_pin23_exact_pass':len(self.bridge)==expected and all(row['pass'] for row in self.bridge.values()),
++               'pin17_pin24_exact_pass':len(self.bridge)==expected and all(row['pass'] for row in self.bridge.values()),
+                'no_private_historical_policy_cohort_or_payload_opened':True,'named_function_sources':source_binding()}
+-        value['pass']=value['calibration_pass'] and value['numeric_spectral_pass'] and value['pin17_pin23_exact_pass']
++        value['pass']=value['calibration_pass'] and value['numeric_spectral_pass'] and value['pin17_pin24_exact_pass']
+         write_json(self.output/'summary.json',value);return value

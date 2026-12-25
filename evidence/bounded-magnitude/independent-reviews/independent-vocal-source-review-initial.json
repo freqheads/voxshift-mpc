@@ -1,0 +1,55 @@
+{
+  "schema": "voxshift-vocal25-independent-source-review-initial-v1",
+  "created_utc": "2026-12-25T01:49:02.200129+00:00",
+  "reviewer": "/root/production_promotion_audit",
+  "status": "blocked-two-source-gaps-reported-for-fix",
+  "runner": {
+    "path": "/private/tmp/voxshift-bounded-magnitude25/qualify_vocals25.py",
+    "sha256": "d6ff641494572b68588b13561c3e5986b8b420fe3072c428c90a767ca85c596f"
+  },
+  "procedure": {
+    "path": "/private/tmp/voxshift-bounded-magnitude25/VOCAL-QUALIFICATION.md",
+    "sha256": "505158ebb0aec2a2e08f81109e3027a77775a99c860c0356de594994d286baab"
+  },
+  "scope": "Source/AST inspection only. No imports/execution of runner or host; no acquisition manifest/private audio payload read, hash, decode or resolve; no compiler/CPU/device/network/Git actions.",
+  "blockers": [
+    {
+      "id": "complete-build-recipe-binding",
+      "finding": "build_binding checks only startup+magnitude subset and does not verify build source_binding receipt hash/maps/pin. Complete macro/source binding claimed in procedure is not enforced by runner.",
+      "reported_to_root": true
+    },
+    {
+      "id": "initial-capture-failure-retention",
+      "finding": "verified and Quality construction/calibration occur before guarded try, so early verification/calibration failure can escape without retained summary.",
+      "reported_to_root": true
+    }
+  ],
+  "reviewed_behavior": {
+    "safe_ast_grid": "Only DEFAULTS, PARAMETERS, GRID and undecorated control_cases selected; current nodes contain literal physical units/defaults and exact9 public Pitch/Formant combinations. No legacy vocal module import.",
+    "cohort": "Exact six development IDs in acquisition order; reserved rows never selected/resolved. selected_clips reads metadata/stat only before capture; validates local exact-copy/copy-before-read/rate/stereo/finite/frames metadata. Acquisition manifest was not opened by reviewer.",
+    "controls_reset": "Full eight physical-unit controls; Link0 then explicit controls/Link requested/readall; normalized readback formula matches host ranges. Two distinct candidate_host processes per library/case; fresh instance controls before mains-on source checked.",
+    "transport": "44.1kHz/128;4410 zero preroll + full source +44100 zero tail +0..127 alignment zeros; DSP Lab read_stereo rejects rate/channel mismatch; PCM fullscale unit conversion only, no resampling/fitted gain/delay/phase/polarity/crop/normalization.",
+    "quality": "Existing pinned adapter and named010/024 source functions; calibration before plugin outputs; baseline masks/context freeze for all54 before any candidate; full complete transport scored; natural harmonic grid explicitly N/A; numerical failures retained per case.",
+    "host": "Bound existing host, exact native binary, requested-state/control readback,0 queue,0 program,rate/block/frames,finite shape,uncompensated raw outputs. No observer/timing/state-counter claims.",
+    "privacy_cleanup": "New output roots0700; audio only inside owned DSP Lab TemporaryDirectory plus process memory; scratch context exits on success/exception; stdout status/count/location only; no upload/remote/install/audio-retain option."
+  },
+  "function_ast_sha256": {
+    "read": "26ca1108cc5d3d2efd107d6d99a5663ce4e2ca86c3f63e6052d322d52f911e97",
+    "digest": "b6bce486126ca077259403753ca857049239b0b73de79ba8f2582523e29a8231",
+    "ident": "1162d84eda07aebba5cfc174f3a4ae1755e3ad9fc38e5d67f7cfcffd5a3cb422",
+    "save": "aa6a0e701f1902f251684bca74e46f5ed25d741b4017382b36e6947dfd341d92",
+    "module": "247a81d6471b14643e0b9fd6156fa44af392b240d6a56fc1cafe44a98dd1e22b",
+    "package": "7ca35ec4113bf303ffaf044dad6ed3c8b2ef1cf44ec10dedc268fd9a63c8d70e",
+    "public_grid": "4bfbd785839ca03ebc1f3a586db69078d37d88016fcf7898fc2c9498243bc7a1",
+    "selected_clips": "5b3798d07ac486f19e1b9a1176cfea59e0dcc0e031ab70d6ca575d173db1b43b",
+    "build_binding": "4e95b1ed1a89c978c2ef5a5a38d973e9a1b213e9c312042e28217cfba2e19629",
+    "prepare": "692d32fab13bd94742461a02ffcd08271d0176520756cd6a2609aa02a0b12bf5",
+    "verified": "a888c00e411c7c139e5b9f45b283cd46b04b82ae1918f3bf826653500c9d868d",
+    "capture": "da7d05532eeecc1f45122ee0c28767c2b43a68e3ab6df77e9e63a0a0d2d5e2be",
+    "capture.transport": "7956dbc33045cd5cb7ba4e4944440504d470691ab5261a799b0aae56e4a83d54",
+    "capture.render": "9c3c7dd54a15f4824d97265af6a5c1f996f6fdb339bb10c92409ad620a16537a",
+    "main": "5a4fbbf413b0950f6e1c1529ea5b69003c233cd628746b996d2a7a346e5cbeed"
+  },
+  "audio_workspace_body_ast_sha256": "1d4f77bd77891f03a6ef0860ddf01f16828495185e8047bdc8dbd442664d6548",
+  "pending": "Capture agent owns source-only fixes. Reviewer will audit patched script and keep core measurement/quality behavior unchanged before readiness."
+}

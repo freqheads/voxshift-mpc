@@ -1,0 +1,1 @@
+def bytes_sha(audio): return hashlib.sha256(audio.tobytes()).hexdigest()

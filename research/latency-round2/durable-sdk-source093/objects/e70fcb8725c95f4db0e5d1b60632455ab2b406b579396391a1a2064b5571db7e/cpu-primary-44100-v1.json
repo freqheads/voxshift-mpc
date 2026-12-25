@@ -1,0 +1,36 @@
+{
+  "schema": "voxshift-throughput100-cpu-primary-44100-v1",
+  "frozen_utc": "2026-12-24T03:15:15.299789+00:00",
+  "reason": "Explicit user-authorized handoff: MPC standalone44100Hz, fixed128frames. Prospective new plans; preserve old48k evidence.",
+  "parent_sound_policy": {
+    "path": "/private/tmp/voxshift-throughput100/policy-v1.json",
+    "sha256": "964ee114bb4960059be361178875c4e28d1163a3d6e1b62f994aad2760c62370"
+  },
+  "sample_rate_hz": 44100,
+  "callback_frames": 128,
+  "deadline_seconds_numerator": 128,
+  "deadline_seconds_denominator": 44100,
+  "deadline_ms": 2.9024943310657596,
+  "measured_callbacks_per_run": 2048,
+  "warmup_callbacks": 242,
+  "pairs": 6,
+  "order": "AB/BA alternating; fresh process per sample",
+  "required_zero_observed_wall_overruns": true,
+  "required_max_wall_strictly_less_than_deadline": true,
+  "headroom_goal_mean_ms_at_most": 2.0,
+  "headroom_goal_p99_ms_at_most": 2.4,
+  "quality_limits_changed": false,
+  "all_raw_rows_outliers_migrations_retained": true,
+  "scope": "Actual ARM64 SDK whole-callback test; not installed MPC scheduler or physical latency. Qualification requires all predeclared workloads.",
+  "latency_separation": "No original2048-sample output queue in rolling path; callback execution time, algorithmic signal delay, pitch-acquisition response and monitor roundtrip are distinct quantities.",
+  "research_methods": [
+    "float32 histories/tables/suitable arithmetic; retain float64 sensitive accumulators and phase",
+    "bounded hardware-supported quantization in isolated optional paths",
+    "prepared/interpolated polyphase coefficients and cache/layout improvements"
+  ],
+  "exclusions": [
+    "no privateaudio on device",
+    "no codec in hotpath",
+    "no install/restart/defaultpromotion"
+  ]
+}

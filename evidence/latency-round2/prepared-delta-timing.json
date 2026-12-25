@@ -1,0 +1,569 @@
+{
+  "schema": "voxshift-latency-round2-public-timing-v1",
+  "disposition": "unselected: process CPU regression on both primary MPC cases",
+  "quality": {
+    "receipt": {
+      "path": "/private/tmp/voxshift-latency2/workers/031/FINAL-QUALITY.json",
+      "sha256": "0e3e4ef7a2f379a186c47cde43b8078169f4e6ff5f4b6e04816f37083b41395f"
+    },
+    "finite_scope": "250 paired/500 complete core captures under production and off contraction; thresholds unchanged",
+    "output_exact_pairs": 250,
+    "all10stems_exact_pairs": 250,
+    "ordinary_diagnostics_exact_pairs": 250,
+    "engine_bytes": [
+      3011824,
+      3077368
+    ],
+    "published_shared": "96a079d6a44cf8f7ab1cf1f8482159eacf6bd0eb"
+  },
+  "fixed_rate": 44100,
+  "block": 128,
+  "deadline_ms": 2.9024943310657596,
+  "no_filtering": true,
+  "claim_limits": [
+    "no default promotion",
+    "no new response/listening/physical-monitoring qualification",
+    "separate windows cannot establish cumulative gain"
+  ],
+  "aggregate_sources": [
+    {
+      "path": "/private/tmp/voxshift-latency2/root/native-deltas004/root-summary004.json",
+      "sha256": "4c4c1588ea2ff38440e2c96eb5d47f499aca6042230756e749407a2d88bfdb78"
+    },
+    {
+      "path": "/private/tmp/voxshift-latency2/root/mpc-deltas004/root-summary004.json",
+      "sha256": "490141537f47c3ddacd1dfeb2174a0c5e6480ab702d7fde699a5b23eda73b51d"
+    }
+  ],
+  "targets": {
+    "Mac": {
+      "schema": "voxshift-latency2-deltas004-aggregate-v1",
+      "target": "native-deltas004",
+      "summary": {
+        "path": "/private/tmp/voxshift-latency2/root/native-deltas004/summary.json",
+        "sha256": "a6fb8cd679eded95abfe11c213d4acf72277956f133b4e631a718529d89bbbce"
+      },
+      "script": {
+        "path": "/private/tmp/voxshift-latency2/root/summarize_deltas004.py",
+        "sha256": "c9e2f3680577c5467c820040276614e86b4b1deea559840a5f7a84c18e5e150e"
+      },
+      "binding": {
+        "path": "/private/tmp/voxshift-latency2/root/sdk_campaign004.py",
+        "sha256": "558acf4c6c8a88b77ea8c18d855aabff3dc93bf167d400eed9f8f0a587d76933"
+      },
+      "filtering": "none",
+      "physical_latency_claim": false,
+      "cases": {
+        "44100-128-harmonic65-deltas-vs-metadata": {
+          "paired_median_reduction_percent": {
+            "wall": 2.2880430038419055,
+            "cpu": 2.0533822490677087
+          },
+          "reference": {
+            "deadline_seconds": 0.0029024943310657597,
+            "observed_wall_deadline_exceedances": 1,
+            "maximum_wall_deadline_fraction": 1.5461842429687498,
+            "cpu_migrations": 0,
+            "cpu_ids": [
+              -1
+            ],
+            "filtering": "none",
+            "wall_seconds": {
+              "p50": 0.000558875,
+              "p95": 0.0006215,
+              "p99": 0.0006890884599999999,
+              "max": 0.004487791,
+              "mean": 0.0004548064848632812
+            },
+            "cpu_seconds": {
+              "p50": 0.0005589999999999762,
+              "p95": 0.0006180000000000074,
+              "p99": 0.0006621300000001365,
+              "max": 0.001398999999999928,
+              "mean": 0.00045216601562500036
+            },
+            "observed_wall_at_or_above_deadline": 1,
+            "deadline_pass": false,
+            "headroom_mean_pass": true,
+            "headroom_p99_pass": true,
+            "observed_cpu_at_or_above_deadline": 0,
+            "raw_records": [
+              {
+                "path": "/private/tmp/voxshift-latency2/root/native-deltas004/44100-128-harmonic65-deltas-vs-metadata-pair0-reference.json",
+                "sha256": "8418763835b93fa724ace080723fa9a28a1d399c5e24f9f36dadefe02fa83c60"
+              },
+              {
+                "path": "/private/tmp/voxshift-latency2/root/native-deltas004/44100-128-harmonic65-deltas-vs-metadata-pair1-reference.json",
+                "sha256": "4afda995a4ff3b7587e3c61da8411d946eb5d2c5a58b6530c735f27c8ae411a5"
+              },
+              {
+                "path": "/private/tmp/voxshift-latency2/root/native-deltas004/44100-128-harmonic65-deltas-vs-metadata-pair2-reference.json",
+                "sha256": "cdc248879dacfd232b7fbc76ef11eb29d0d58d435f19e857bcfa4a31a622ac78"
+              },
+              {
+                "path": "/private/tmp/voxshift-latency2/root/native-deltas004/44100-128-harmonic65-deltas-vs-metadata-pair3-reference.json",
+                "sha256": "d668ac026cc3ba7f07dcdf187b911ca3800a7b4d14a60de837d4656d3667df9a"
+              },
+              {
+                "path": "/private/tmp/voxshift-latency2/root/native-deltas004/44100-128-harmonic65-deltas-vs-metadata-pair4-reference.json",
+                "sha256": "b93da773decc1673e1e36be6c6035e1d7fb39250c993c581861698fe07e09b3e"
+              },
+              {
+                "path": "/private/tmp/voxshift-latency2/root/native-deltas004/44100-128-harmonic65-deltas-vs-metadata-pair5-reference.json",
+                "sha256": "6a316e5deabc649642c1008670acbb9142b435a4a8540dbae1de39f556e98a44"
+              }
+            ],
+            "callback_count": 12288
+          },
+          "candidate": {
+            "deadline_seconds": 0.0029024943310657597,
+            "observed_wall_deadline_exceedances": 0,
+            "maximum_wall_deadline_fraction": 0.595106071875,
+            "cpu_migrations": 0,
+            "cpu_ids": [
+              -1
+            ],
+            "filtering": "none",
+            "wall_seconds": {
+              "p50": 0.0005495414999999999,
+              "p95": 0.000608292,
+              "p99": 0.0006543654999999998,
+              "max": 0.001727292,
+              "mean": 0.0004437166983235677
+            },
+            "cpu_seconds": {
+              "p50": 0.0005499999999999949,
+              "p95": 0.0006069999999999964,
+              "p99": 0.0006460000000000354,
+              "max": 0.0007880000000000109,
+              "mean": 0.0004434104003906248
+            },
+            "observed_wall_at_or_above_deadline": 0,
+            "deadline_pass": true,
+            "headroom_mean_pass": true,
+            "headroom_p99_pass": true,
+            "observed_cpu_at_or_above_deadline": 0,
+            "raw_records": [
+              {
+                "path": "/private/tmp/voxshift-latency2/root/native-deltas004/44100-128-harmonic65-deltas-vs-metadata-pair0-candidate.json",
+                "sha256": "02bdca3538a630906f76eaa9f3a2e2fbce384b4064ac41e53aeef09f02630c26"
+              },
+              {
+                "path": "/private/tmp/voxshift-latency2/root/native-deltas004/44100-128-harmonic65-deltas-vs-metadata-pair1-candidate.json",
+                "sha256": "66f35f1f94d8a74f1213abeeda9a3abca8892a6e1de4238d07ef845198f67fe4"
+              },
+              {
+                "path": "/private/tmp/voxshift-latency2/root/native-deltas004/44100-128-harmonic65-deltas-vs-metadata-pair2-candidate.json",
+                "sha256": "6bb2339dee50af3f3c85429c2b3edcdea8b388beda5eea4bd583f26d5710119e"
+              },
+              {
+                "path": "/private/tmp/voxshift-latency2/root/native-deltas004/44100-128-harmonic65-deltas-vs-metadata-pair3-candidate.json",
+                "sha256": "38fd35a86449bc0fdfd25172d15352447c978cbd6768c56f3d9dd245f08f8090"
+              },
+              {
+                "path": "/private/tmp/voxshift-latency2/root/native-deltas004/44100-128-harmonic65-deltas-vs-metadata-pair4-candidate.json",
+                "sha256": "93d747cad0732c778b7e3b984e2cd3bc87ee0757d6441fe905d66ab10b841de0"
+              },
+              {
+                "path": "/private/tmp/voxshift-latency2/root/native-deltas004/44100-128-harmonic65-deltas-vs-metadata-pair5-candidate.json",
+                "sha256": "39ec325d324f224f721cd6d8e58109cd74dc262ffda6f2e10a93278de4a9cd78"
+              }
+            ],
+            "callback_count": 12288
+          }
+        },
+        "44100-128-harmonic110-deltas-vs-metadata": {
+          "paired_median_reduction_percent": {
+            "wall": -0.917455516471799,
+            "cpu": -0.814155791631288
+          },
+          "reference": {
+            "deadline_seconds": 0.0029024943310657597,
+            "observed_wall_deadline_exceedances": 0,
+            "maximum_wall_deadline_fraction": 0.549355078125,
+            "cpu_migrations": 0,
+            "cpu_ids": [
+              -1
+            ],
+            "filtering": "none",
+            "wall_seconds": {
+              "p50": 0.0003945,
+              "p95": 0.000456459,
+              "p99": 0.00048192778999999993,
+              "max": 0.0015945,
+              "mean": 0.0003439790466308594
+            },
+            "cpu_seconds": {
+              "p50": 0.0003949999999999787,
+              "p95": 0.0004559999999999842,
+              "p99": 0.0004790000000000072,
+              "max": 0.0005510000000000237,
+              "mean": 0.00034338330078125006
+            },
+            "observed_wall_at_or_above_deadline": 0,
+            "deadline_pass": true,
+            "headroom_mean_pass": true,
+            "headroom_p99_pass": true,
+            "observed_cpu_at_or_above_deadline": 0,
+            "raw_records": [
+              {
+                "path": "/private/tmp/voxshift-latency2/root/native-deltas004/44100-128-harmonic110-deltas-vs-metadata-pair0-reference.json",
+                "sha256": "42320b08818d64d5ac36bd6e73527e1c688f3b5b094f4d42aaf0e7664475b1f1"
+              },
+              {
+                "path": "/private/tmp/voxshift-latency2/root/native-deltas004/44100-128-harmonic110-deltas-vs-metadata-pair1-reference.json",
+                "sha256": "6e6d3ba49773cf6ac0175cfc1327caf66a9e81ed0557cd0684480b8605f61b54"
+              },
+              {
+                "path": "/private/tmp/voxshift-latency2/root/native-deltas004/44100-128-harmonic110-deltas-vs-metadata-pair2-reference.json",
+                "sha256": "fbddd923f3bfdf60f6838a69ba13394e151b250a64966d47acbaba4ca10756c7"
+              },
+              {
+                "path": "/private/tmp/voxshift-latency2/root/native-deltas004/44100-128-harmonic110-deltas-vs-metadata-pair3-reference.json",
+                "sha256": "831bb95b66ce08c8bd369c02538c19863a518d095c09d02431b06bbecda9d14d"
+              },
+              {
+                "path": "/private/tmp/voxshift-latency2/root/native-deltas004/44100-128-harmonic110-deltas-vs-metadata-pair4-reference.json",
+                "sha256": "725a41512156e6857d8d7a314cf798b004a05180ff3778ee1da6078e58fa4a55"
+              },
+              {
+                "path": "/private/tmp/voxshift-latency2/root/native-deltas004/44100-128-harmonic110-deltas-vs-metadata-pair5-reference.json",
+                "sha256": "3e290258de56022fd0d90dff42ce80650089c772162f1d4a4c3715acc621a52f"
+              }
+            ],
+            "callback_count": 12288
+          },
+          "candidate": {
+            "deadline_seconds": 0.0029024943310657597,
+            "observed_wall_deadline_exceedances": 0,
+            "maximum_wall_deadline_fraction": 0.5752810546875,
+            "cpu_migrations": 0,
+            "cpu_ids": [
+              -1
+            ],
+            "filtering": "none",
+            "wall_seconds": {
+              "p50": 0.0003989375,
+              "p95": 0.00046116665,
+              "p99": 0.0004964689199999999,
+              "max": 0.00166975,
+              "mean": 0.00034804882413736984
+            },
+            "cpu_seconds": {
+              "p50": 0.0003990000000000382,
+              "p95": 0.00045900000000001495,
+              "p99": 0.0004850000000000132,
+              "max": 0.0012219999999999454,
+              "mean": 0.0003470185546875001
+            },
+            "observed_wall_at_or_above_deadline": 0,
+            "deadline_pass": true,
+            "headroom_mean_pass": true,
+            "headroom_p99_pass": true,
+            "observed_cpu_at_or_above_deadline": 0,
+            "raw_records": [
+              {
+                "path": "/private/tmp/voxshift-latency2/root/native-deltas004/44100-128-harmonic110-deltas-vs-metadata-pair0-candidate.json",
+                "sha256": "af80c2d384d15ec42b1dae174dc8a4fa22ebe9f7d022dcf438a5f0ad8957b6f8"
+              },
+              {
+                "path": "/private/tmp/voxshift-latency2/root/native-deltas004/44100-128-harmonic110-deltas-vs-metadata-pair1-candidate.json",
+                "sha256": "038c573ce40a08471f995238cefa336b554aadd41e1a55a2aed8fa4ebdfa7bb0"
+              },
+              {
+                "path": "/private/tmp/voxshift-latency2/root/native-deltas004/44100-128-harmonic110-deltas-vs-metadata-pair2-candidate.json",
+                "sha256": "1cf54999960ab05b4b4a26a1c5d5d3ac16a2472d5b0c8c561deb7e473d5b1a65"
+              },
+              {
+                "path": "/private/tmp/voxshift-latency2/root/native-deltas004/44100-128-harmonic110-deltas-vs-metadata-pair3-candidate.json",
+                "sha256": "0bac34cc5c9a4c58752ca9e9ae8e1cb668ee74398fd6da5177fc392d21243c9a"
+              },
+              {
+                "path": "/private/tmp/voxshift-latency2/root/native-deltas004/44100-128-harmonic110-deltas-vs-metadata-pair4-candidate.json",
+                "sha256": "19e4db5310ba099190eaf2b6dffbe0051750e3ba3ceb8fc68a133248a71bb9bc"
+              },
+              {
+                "path": "/private/tmp/voxshift-latency2/root/native-deltas004/44100-128-harmonic110-deltas-vs-metadata-pair5-candidate.json",
+                "sha256": "f1b6a20eb574e0eb46f90eb951f8b572f8fa9b06d70139add580c4d18e188590"
+              }
+            ],
+            "callback_count": 12288
+          }
+        }
+      }
+    },
+    "MPC": {
+      "schema": "voxshift-latency2-deltas004-aggregate-v1",
+      "target": "mpc-deltas004",
+      "summary": {
+        "path": "/private/tmp/voxshift-latency2/root/mpc-deltas004/summary.json",
+        "sha256": "adc0ddb761df57acf692b404dd2128e21952344e3c8600246d597bf893085d19"
+      },
+      "script": {
+        "path": "/private/tmp/voxshift-latency2/root/summarize_deltas004.py",
+        "sha256": "c9e2f3680577c5467c820040276614e86b4b1deea559840a5f7a84c18e5e150e"
+      },
+      "binding": {
+        "path": "/private/tmp/voxshift-latency2/root/sdk_campaign004.py",
+        "sha256": "558acf4c6c8a88b77ea8c18d855aabff3dc93bf167d400eed9f8f0a587d76933"
+      },
+      "filtering": "none",
+      "physical_latency_claim": false,
+      "cases": {
+        "44100-128-harmonic65-deltas-vs-metadata": {
+          "paired_median_reduction_percent": {
+            "wall": 9.508641096887871,
+            "cpu": -0.24867519317607334
+          },
+          "reference": {
+            "deadline_seconds": 0.0029024943310657597,
+            "observed_wall_deadline_exceedances": 140,
+            "maximum_wall_deadline_fraction": 1.22840102109375,
+            "cpu_migrations": 0,
+            "cpu_ids": [
+              4,
+              5,
+              6
+            ],
+            "filtering": "none",
+            "wall_seconds": {
+              "p50": 0.002326103,
+              "p95": 0.002720446,
+              "p99": 0.0029401527899999996,
+              "max": 0.003565427,
+              "mean": 0.0019217667757975261
+            },
+            "cpu_seconds": {
+              "p50": 0.0022350419999997984,
+              "p95": 0.0023231246499998857,
+              "p99": 0.0023485000000000866,
+              "max": 0.0028737919999999306,
+              "mean": 0.0017315091595052077
+            },
+            "observed_wall_at_or_above_deadline": 140,
+            "deadline_pass": false,
+            "headroom_mean_pass": true,
+            "headroom_p99_pass": false,
+            "observed_cpu_at_or_above_deadline": 0,
+            "raw_records": [
+              {
+                "path": "/private/tmp/voxshift-latency2/root/mpc-deltas004/44100-128-harmonic65-deltas-vs-metadata-pair0-reference.json",
+                "sha256": "ae659c0a13a7fe4e92fbed0d0ecc455cfff6b83254f80f3bcbb02c80a6040005"
+              },
+              {
+                "path": "/private/tmp/voxshift-latency2/root/mpc-deltas004/44100-128-harmonic65-deltas-vs-metadata-pair1-reference.json",
+                "sha256": "31d141fa0eaa1c81b943b6c315c993c853d3ca105226ef210ccd1aadc6bd0fb5"
+              },
+              {
+                "path": "/private/tmp/voxshift-latency2/root/mpc-deltas004/44100-128-harmonic65-deltas-vs-metadata-pair2-reference.json",
+                "sha256": "61e3c6c44ee94fc0a4536d2a6cd87ce5a158d5af56de6aa15464856a3bab4f89"
+              },
+              {
+                "path": "/private/tmp/voxshift-latency2/root/mpc-deltas004/44100-128-harmonic65-deltas-vs-metadata-pair3-reference.json",
+                "sha256": "a216d8bab81454cb004a9c264c48e5e71823c35341308d8434d2d9922599d626"
+              },
+              {
+                "path": "/private/tmp/voxshift-latency2/root/mpc-deltas004/44100-128-harmonic65-deltas-vs-metadata-pair4-reference.json",
+                "sha256": "1dea0185b47431b69f786da29dcd66ea2576ddc8792d283e56a2843ef16ef7f8"
+              },
+              {
+                "path": "/private/tmp/voxshift-latency2/root/mpc-deltas004/44100-128-harmonic65-deltas-vs-metadata-pair5-reference.json",
+                "sha256": "46deceb9f5ccec50d17b0f070dbfc8c8918d6014f0f1bbfa7b62562b8f4f7ac9"
+              }
+            ],
+            "callback_count": 12288
+          },
+          "candidate": {
+            "deadline_seconds": 0.0029024943310657597,
+            "observed_wall_deadline_exceedances": 23,
+            "maximum_wall_deadline_fraction": 1.1285127984375,
+            "cpu_migrations": 1,
+            "cpu_ids": [
+              4,
+              6,
+              7
+            ],
+            "filtering": "none",
+            "wall_seconds": {
+              "p50": 0.0022877475000000003,
+              "p95": 0.002456189,
+              "p99": 0.0026533467499999966,
+              "max": 0.003275502,
+              "mean": 0.0017991220157877602
+            },
+            "cpu_seconds": {
+              "p50": 0.0022413129999999115,
+              "p95": 0.0023286659999999237,
+              "p99": 0.0023520388300001115,
+              "max": 0.00283004099999995,
+              "mean": 0.0017365166344401057
+            },
+            "observed_wall_at_or_above_deadline": 23,
+            "deadline_pass": false,
+            "headroom_mean_pass": true,
+            "headroom_p99_pass": false,
+            "observed_cpu_at_or_above_deadline": 0,
+            "raw_records": [
+              {
+                "path": "/private/tmp/voxshift-latency2/root/mpc-deltas004/44100-128-harmonic65-deltas-vs-metadata-pair0-candidate.json",
+                "sha256": "23aa7a412039259ea8f85deff609cce6f6671daa0fe89344c87abcad6833abdf"
+              },
+              {
+                "path": "/private/tmp/voxshift-latency2/root/mpc-deltas004/44100-128-harmonic65-deltas-vs-metadata-pair1-candidate.json",
+                "sha256": "76545c7510d71c4fa58a19de3f739b80aa9cd9f45f01945b4c907d9b47162e21"
+              },
+              {
+                "path": "/private/tmp/voxshift-latency2/root/mpc-deltas004/44100-128-harmonic65-deltas-vs-metadata-pair2-candidate.json",
+                "sha256": "01816fc3ce73fe3d349dde4469e5af05d7db75bd026a0244773ca2b8cf6465fb"
+              },
+              {
+                "path": "/private/tmp/voxshift-latency2/root/mpc-deltas004/44100-128-harmonic65-deltas-vs-metadata-pair3-candidate.json",
+                "sha256": "754cd3907cff7ed72720ce79025cf89acae11ddfb382a4a7988ed0569f6ecfcd"
+              },
+              {
+                "path": "/private/tmp/voxshift-latency2/root/mpc-deltas004/44100-128-harmonic65-deltas-vs-metadata-pair4-candidate.json",
+                "sha256": "21a46149fea75f9da200e74b1058eae5872b9785b9883ab8db75372dc7aa0de2"
+              },
+              {
+                "path": "/private/tmp/voxshift-latency2/root/mpc-deltas004/44100-128-harmonic65-deltas-vs-metadata-pair5-candidate.json",
+                "sha256": "ff872cbf46739eb503f4076d872e609b64c79daf8eccbb4ed7e953013ef1cb7b"
+              }
+            ],
+            "callback_count": 12288
+          }
+        },
+        "44100-128-harmonic110-deltas-vs-metadata": {
+          "paired_median_reduction_percent": {
+            "wall": -0.9054209397142188,
+            "cpu": -0.7238788333217894
+          },
+          "reference": {
+            "deadline_seconds": 0.0029024943310657597,
+            "observed_wall_deadline_exceedances": 0,
+            "maximum_wall_deadline_fraction": 0.785035125,
+            "cpu_migrations": 2,
+            "cpu_ids": [
+              4,
+              5,
+              6,
+              7
+            ],
+            "filtering": "none",
+            "wall_seconds": {
+              "p50": 0.001584083,
+              "p95": 0.001975801,
+              "p99": 0.0020417579599999996,
+              "max": 0.00227856,
+              "mean": 0.0013997598167317705
+            },
+            "cpu_seconds": {
+              "p50": 0.0015233750000001045,
+              "p95": 0.0016514160000000722,
+              "p99": 0.0016759169999999303,
+              "max": 0.0018818329999999994,
+              "mean": 0.001276697256917315
+            },
+            "observed_wall_at_or_above_deadline": 0,
+            "deadline_pass": true,
+            "headroom_mean_pass": true,
+            "headroom_p99_pass": true,
+            "observed_cpu_at_or_above_deadline": 0,
+            "raw_records": [
+              {
+                "path": "/private/tmp/voxshift-latency2/root/mpc-deltas004/44100-128-harmonic110-deltas-vs-metadata-pair0-reference.json",
+                "sha256": "8b92b67380608cf1ebbd5bd0c68fe68737be6e06cccc42259abe2aa3368d6ed0"
+              },
+              {
+                "path": "/private/tmp/voxshift-latency2/root/mpc-deltas004/44100-128-harmonic110-deltas-vs-metadata-pair1-reference.json",
+                "sha256": "f57e11f25f8076b9e93065024efc51028857b988c684c7e506e5ac83576c2c1d"
+              },
+              {
+                "path": "/private/tmp/voxshift-latency2/root/mpc-deltas004/44100-128-harmonic110-deltas-vs-metadata-pair2-reference.json",
+                "sha256": "cdf099e0323439fcbf6fbb75b2fbad45fff3eb7acc8a4a33393fc7eee7d4355e"
+              },
+              {
+                "path": "/private/tmp/voxshift-latency2/root/mpc-deltas004/44100-128-harmonic110-deltas-vs-metadata-pair3-reference.json",
+                "sha256": "cfad0f588debf65c84ec71177bbc3728380699cd27d5bcfeb8ae03c8a594a381"
+              },
+              {
+                "path": "/private/tmp/voxshift-latency2/root/mpc-deltas004/44100-128-harmonic110-deltas-vs-metadata-pair4-reference.json",
+                "sha256": "3e4877e1d7758b2e4d3a906f962a4359f8ad0565ebda2f49a72c8ace890bdb4a"
+              },
+              {
+                "path": "/private/tmp/voxshift-latency2/root/mpc-deltas004/44100-128-harmonic110-deltas-vs-metadata-pair5-reference.json",
+                "sha256": "e6dcbd859accf35737476e98e79928cd4d8008b39f29940007babdfe9de4d69e"
+              }
+            ],
+            "callback_count": 12288
+          },
+          "candidate": {
+            "deadline_seconds": 0.0029024943310657597,
+            "observed_wall_deadline_exceedances": 0,
+            "maximum_wall_deadline_fraction": 0.7884514968749999,
+            "cpu_migrations": 0,
+            "cpu_ids": [
+              4,
+              5,
+              6
+            ],
+            "filtering": "none",
+            "wall_seconds": {
+              "p50": 0.001587291,
+              "p95": 0.00198076,
+              "p99": 0.0020472989599999995,
+              "max": 0.002288476,
+              "mean": 0.001399570162516276
+            },
+            "cpu_seconds": {
+              "p50": 0.0015344575000001415,
+              "p95": 0.0016613336500000686,
+              "p99": 0.0016875841300001127,
+              "max": 0.001891167000000027,
+              "mean": 0.001286046215576173
+            },
+            "observed_wall_at_or_above_deadline": 0,
+            "deadline_pass": true,
+            "headroom_mean_pass": true,
+            "headroom_p99_pass": true,
+            "observed_cpu_at_or_above_deadline": 0,
+            "raw_records": [
+              {
+                "path": "/private/tmp/voxshift-latency2/root/mpc-deltas004/44100-128-harmonic110-deltas-vs-metadata-pair0-candidate.json",
+                "sha256": "b55ef07d93f084aaee4568e2fa339806eee1e9bea43fe762ae3babf40bf1f0b5"
+              },
+              {
+                "path": "/private/tmp/voxshift-latency2/root/mpc-deltas004/44100-128-harmonic110-deltas-vs-metadata-pair1-candidate.json",
+                "sha256": "404fce434abbcc313eefc50772a2889117d1383a322cea8e0a085e31185cef30"
+              },
+              {
+                "path": "/private/tmp/voxshift-latency2/root/mpc-deltas004/44100-128-harmonic110-deltas-vs-metadata-pair2-candidate.json",
+                "sha256": "82541fd340636a8f648e396d7f5b71e1e2668e8737be3083a11b50fe145d12db"
+              },
+              {
+                "path": "/private/tmp/voxshift-latency2/root/mpc-deltas004/44100-128-harmonic110-deltas-vs-metadata-pair3-candidate.json",
+                "sha256": "dac13efccb34759dd79d4342960a7393bedf9d8cecd84eb63a6a7b2e9cade9e3"
+              },
+              {
+                "path": "/private/tmp/voxshift-latency2/root/mpc-deltas004/44100-128-harmonic110-deltas-vs-metadata-pair4-candidate.json",
+                "sha256": "1096ae80d727f55566c53b5a5bf582feeb8d1e8a6bf0185a7ab830500a793138"
+              },
+              {
+                "path": "/private/tmp/voxshift-latency2/root/mpc-deltas004/44100-128-harmonic110-deltas-vs-metadata-pair5-candidate.json",
+                "sha256": "2e478a761e731e9523fe0a1b64e2831b309281f53f4775e1eff9c1e61014d10f"
+              }
+            ],
+            "callback_count": 12288
+          }
+        }
+      }
+    }
+  },
+  "independent_audit": {
+    "worker": "044",
+    "receipt": {
+      "path": "/private/tmp/voxshift-latency2/workers/044/result.json",
+      "sha256": "fe60acbb2b6ca3497f536454960d22ab8b08d88e4d4c426513f1ab8fbd4f36bd"
+    },
+    "status": "completed_receipts_consistent"
+  }
+}

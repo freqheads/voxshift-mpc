@@ -12,6 +12,10 @@ remaining quality/latency limits. It is not selected by a normal plugin build.
 The [renderer-selection API](renderers.md) selects Studio, a common rolling
 tracker or guided independent stereo without adding plugin parameters.
 
+The rolling-only [cycle-envelope helper API](cycle-envelope.md) specifies
+accepted capture peaks, exact original-magnitude reuse and the optional Natural
+roundoff approximation. These compile-time helpers do not alter Studio's API.
+
 ## Controls
 
 `vox::Controls` is a value snapshot. Give it finite values in these units:
@@ -207,3 +211,26 @@ runtime quality menu or a different public plugin identity. See
 [development](../DEVELOPMENT.md) before using them.
 
 Return to [API guide](../API.md).
+
+## Optional exact control-ratio reuse
+
+`VOXSHIFT_RESEARCH_CONTROL_RATIO_MEMO` is a compile-only research policy:
+`0` retains the ordinary expressions, `1` reuses `exp2` for repeated complete
+argument bits, and `2` reuses division by 12 plus `exp2` for repeated clamped
+semitone bits. The default is zero. Nonzero modes require profile3 and reject
+fast-math/finite-only builds. Both still form the clamped control input every
+sample; changed keys execute the original pure function immediately. Control
+smoothing, mode handling, Link, capture cadence and sample history stay the same.
+
+Two dedicated `ExactUnaryCache<double>` owners in DSP Lab retain Pitch/Formant
+ratios independently. Prepare calls reset, and reset clears both caches. Their
+function and context must remain stable between resets. Every processing thread
+must retain `FE_TONEAREST` and the declared FP environment throughout use; setup
+on another thread does not establish that lifetime contract. They preserve
+finite function-result bits under that contract;
+they do not reproduce skipped libm errno/exception/trap side effects. There is
+no lock, processing allocation, delayed control update or added audio queue.
+The tested engine grows by 48 bytes; this is not a host ABI/state-format change.
+See the [shared cache API](https://github.com/freqheads/dsp-lab/blob/14408a8869c6dcfd449c7cda8c153b2607a7a13a/docs/api/exact-unary-cache.md)
+for signed-zero/nonfinite behavior and ownership. Finite core preservation is
+separate from callback/response/host and production qualification.
