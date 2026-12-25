@@ -24,10 +24,23 @@ are in [the build guide](../BUILD.md#experimental-rolling-builds).
 
 The separate experimental pitch selector
 `VOXSHIFT_RESEARCH_PITCH_BACKEND=3` is guarded to common rolling/profile 3 and
-requires the matching published shared dev27 API. It adds no renderer menu or
+uses the experimental API introduced in shared dev27 and retained in the
+current dev29 pin. It adds no renderer menu or
 default choice. Neumaier batched startup 1 and legacy negative repair reject
 for this FFT tracker. See the [setup owner, diagnostics and prospective policy](../FFT_PITCH_BACKEND.md)
 before preparing a new explicitly bound trial; existing pins are not upgraded.
+
+The separate opt-in `VOXSHIFT_RESEARCH_PITCH_BACKEND=4` uses the current
+published DSP Lab `a565afbbbfeeaeebe193451c12f1a19dc6deb69a` (`1.2.0.dev29`).
+It requires common rolling, profile 3, paired FFT/read sessions 1 and
+`VOXSHIFT_RESEARCH_BATCHED_PITCH_STARTUP=1`; the public renderer entry rejects
+selector 4 with Studio or guided rolling before its include split. The exact
+shared alias is `NeumaierRollingYin<neon4SoATwoSum, deferred8, deferred8>`.
+Requested backend 4 reports arithmetic backend 2 on qualified AArch64 builds,
+separate storage and both deferred schedules; other targets use the shared
+scalar fallback 0. This adds no renderer choice, controls/state or output queue.
+Selectors 0–3 and ordinary Studio defaults remain unchanged. See the
+[alias, complete composition guards, units and validation scope](../TWOSUM_PITCH_BACKEND.md).
 
 `VOXSHIFT_PROCESSOR_SOURCE` remains a separate explicit-wrapper override for
 frozen research projects. Leaving it empty uses the canonical selected wrapper.
@@ -173,11 +186,24 @@ or replacement-source combinations fail before building. Ordinary Studio/strict
 build definitions stay unchanged. Requested-setting receipts are explicitly
 separate from actual compiler macro/dependency/class/backend verification.
 
+For selector 4, shared29 and local consumer correctness plus final Studio
+native/VST3 compatibility checks passed their declared scopes. All 60 native
+synthetic preflights and five maintained compile tests also pass; the
+[archived report](../../evidence/twosum-pitch/REPORT.md) separates those untimed
+checks from the failed ARM/device deadline gate: one cold miss after fourteen
+cases and six cases untimed. Local vocal preservation and the actual rolling
+VST3 adapter/host scope pass; broader response/listening and natural
+pitch/formant accuracy remain separate. The
+[TwoSum validation summary](../TWOSUM_PITCH_BACKEND.md#validation-scope)
+separates actual tracker/layout witnesses from Studio preservation and from
+the remaining whole-consumer gates.
+
 Zero fixed output buffering, pitch acquisition, past model support,
 transformed-feature response, callback deadline and physical monitoring latency
 are separate claims. The rolling native/VST3 functional and preservation
-checks are useful evidence, but current MPC callbacks still miss their budget
-and cold/note response and listening remain unqualified. Neither rolling
+checks are useful evidence, but earlier MPC cohorts and the selector-4 screen
+retain deadline misses. Cold/note response and listening
+remain unqualified. Neither rolling
 selection is the production default. Use [current validation scope](../VALIDATION.md#experimental-rolling-builds)
 and source-bound reports rather than inferring acceptance from an engine name
 or a zero latency field.

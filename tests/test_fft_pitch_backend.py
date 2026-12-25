@@ -1,4 +1,4 @@
-"""Compile-only consumer guards; backend3 needs an explicitly installed shared27 API.
+"""Compile-only consumer guards; backends3/4 require matching shared27/29 APIs.
 
 This module is prepared without building the unpublished integration. It uses
 the selected interpreter's DSP Lab headers and the caller's coherent compiler.
@@ -72,7 +72,7 @@ int main(){
     def test_fft_rejects_incompatible_compositions(self):
         self.require_fft_api()
         cases = (
-            ({'VOXSHIFT_RESEARCH_PITCH_BACKEND': 4}, 'VOXSHIFT_RESEARCH_PITCH_BACKEND_requires_'),
+            ({'VOXSHIFT_RESEARCH_PITCH_BACKEND': 5}, 'VOXSHIFT_RESEARCH_PITCH_BACKEND_requires_'),
             ({'VOXSHIFT_RUNTIME_PROFILE': 0}, 'requires runtime profile3'),
             ({'VOXSHIFT_STUDIO_RENDERER': 1}, 'requires the common rolling renderer'),
             ({'VOXSHIFT_GUIDED_STEREO_RENDERER': 1}, 'requires the common rolling renderer'),
@@ -86,6 +86,62 @@ int main(){
         for override, expected in cases:
             with self.subTest(override=override):
                 result = self.compile(dict(BASE, **override), source)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn(expected, result.stdout + result.stderr)
+
+    def test_deferred_soa_twosum_supported_composition(self):
+        source = '''#include "VoxShiftRenderer.h"
+#include <type_traits>
+#include <utility>
+namespace vox {
+struct RealtimeEngineTestAccess {
+  using ActualPitchTracker=decltype(std::declval<RealtimeEngine&>().pitchTracker_);
+};
+}
+using Tracker=vox::runtime_policy::PitchTracker;
+using Expected=dsp_lab::runtime::NeumaierRollingYin<
+    dsp_lab::runtime::RollingYinBackend::neon4SoATwoSum,
+    dsp_lab::runtime::RollingYinLagUpdate::deferred8,
+    dsp_lab::runtime::RollingYinStartupLagUpdate::deferred8>;
+static_assert(std::is_same<Tracker,Expected>::value,"selector4 exact shared tracker type");
+static_assert(std::is_same<vox::RealtimeEngineTestAccess::ActualPitchTracker,Expected>::value,"actual engine member uses selector4 tracker");
+static_assert(int(dsp_lab::runtime::RollingYinBackend::neon4SoATwoSum)==4,"shared29 appended enum4");
+static_assert(Tracker::requestedBackend==dsp_lab::runtime::RollingYinBackend::neon4SoATwoSum,"requested SoA TwoSum backend4");
+static_assert(int(Tracker::requestedBackend)==4,"requested backend is4");
+#if defined(__aarch64__)
+static_assert(Tracker::compiledBackend()==dsp_lab::runtime::RollingYinBackend::neon4TwoSum,"ARM compiles physical TwoSum SIMD backend");
+static_assert(int(Tracker::compiledBackend())==2,"ARM compiled backend is2");
+#else
+static_assert(Tracker::compiledBackend()==dsp_lab::runtime::RollingYinBackend::scalar,"non-ARM uses scalar fallback");
+#endif
+static_assert(Tracker::lagStoragePolicy==dsp_lab::runtime::RollingYinLagStorage::separate,"separate lag storage");
+static_assert(Tracker::lagUpdatePolicy==dsp_lab::runtime::RollingYinLagUpdate::deferred8,"deferred8 lag updates");
+static_assert(Tracker::startupLagUpdatePolicy==dsp_lab::runtime::RollingYinStartupLagUpdate::deferred8,"deferred8 startup");
+static_assert(Tracker::maximumPendingSamples==7,"at most seven pending samples");
+int main(){return 0;}
+'''
+        definitions = dict(BASE, VOXSHIFT_RESEARCH_PITCH_BACKEND=4,
+                           VOXSHIFT_RESEARCH_BATCHED_PITCH_STARTUP=1,
+                           VOXSHIFT_REALTIME_TEST_ACCESS=1)
+        result = self.compile(definitions, source)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def test_deferred_soa_twosum_rejects_incompatible_public_compositions(self):
+        definitions = dict(BASE, VOXSHIFT_RESEARCH_PITCH_BACKEND=4,
+                           VOXSHIFT_RESEARCH_BATCHED_PITCH_STARTUP=1)
+        cases = (
+            ({'VOXSHIFT_STUDIO_RENDERER': 1}, 'Candidate_runtime_profile_requires_common_tracker_rolling_renderer'),
+            ({'VOXSHIFT_GUIDED_STEREO_RENDERER': 1}, 'Candidate_runtime_profile_requires_common_tracker_rolling_renderer'),
+            *[({'VOXSHIFT_RUNTIME_PROFILE': profile}, 'Research_pitch_backend_requires_profile3_doubleFma')
+              for profile in (0, 1, 2)],
+            ({'VOXSHIFT_RESEARCH_BATCHED_PITCH_STARTUP': 0}, 'Deferred8_SoA_TwoSum_first_trial_requires_batched_startup1'),
+            ({'VOXSHIFT_RESEARCH_PAIRED_REAL_FFT': 0}, 'Research_pitch_backend_requires_paired_real_FFT_1_and_cached_read_session_1'),
+            ({'VOXSHIFT_RESEARCH_CACHED_READ_SESSION': 0}, 'Research_pitch_backend_requires_paired_real_FFT_1_and_cached_read_session_1'),
+        )
+        source = '#include "VoxShiftRenderer.h"\n'
+        for override, expected in cases:
+            with self.subTest(override=override):
+                result = self.compile(dict(definitions, **override), source)
                 self.assertNotEqual(result.returncode, 0)
                 self.assertIn(expected, result.stdout + result.stderr)
 

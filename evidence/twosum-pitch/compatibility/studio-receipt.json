@@ -1,0 +1,203 @@
+{
+  "schema": "voxshift-studio-shared29-guardfix01-native-vst3-validation-v1",
+  "status": "passed-final-guardfix01-local-Studio-scopes",
+  "created_utc": "2026-12-25T07:23:25.091174+00:00",
+  "source_root": "/private/tmp/voxshift-rolling-twosum29",
+  "toolchain": {
+    "package": "freqheads-dsp-lab",
+    "version": "1.2.0.dev29",
+    "source_commit": "a565afbbbfeeaeebe193451c12f1a19dc6deb69a"
+  },
+  "module": "/private/tmp/voxshift-twosum29-published-env/lib/python3.13/site-packages/dsp_lab/__init__.py",
+  "source_proposal": "/private/tmp/voxshift-twosum29-source/source-proposal.json",
+  "owned_exact_source_request": {
+    "path": "/private/tmp/voxshift-vst-link-ci-audit/corrected29-guardfix01/source-request.json",
+    "sha256": "e9bdd34572988542d901a25a3c178716308571715e076337ff90156d3a134700"
+  },
+  "source_fix_qualification": {
+    "reason": "Actual public-entry guard defect: selector4 with STUDIO1 compiled because RuntimePolicy was skipped. Root added pre-Studio selector4 rejection in Renderer only.",
+    "prior_phase": {
+      "receipt": "/private/tmp/voxshift-vst-link-ci-audit/corrected29-001/receipt.json",
+      "receipt_sha256": "503d359837c36476a5e2b197d0715a5eb75d5daa468d9aaa2f81f210d35d2be3",
+      "status": "Historical one-header source success; not attributed to the final guard-fixed source."
+    },
+    "source_request_sha256": "e9bdd34572988542d901a25a3c178716308571715e076337ff90156d3a134700",
+    "changed_since_prior_success": [
+      "VoxShiftRenderer.h"
+    ],
+    "before_renderer_sha256": "b7773a74d487f8e66e2099bc5a5c0382db44e4de728ca6b2070b1b71379a8d9b",
+    "after_renderer_sha256": "3f10a782c0d01f7a95fe3f3982601e72a858d7f3192b5fb9ad2672400597306a",
+    "initial_guard_failure": {
+      "path": "/private/tmp/voxshift-twosum29-consumer-validation/result-guards-traits.json",
+      "sha256": "0f49b02d28a8eb239167143da91615aa2a13d773fc8f2a71448bc7b7862b6497",
+      "owned_copy": "records/retained-initial-guard-failure.json"
+    },
+    "prior_SDK_helper_read_only": {
+      "path": "/private/tmp/voxshift-vst-link-ci-audit/corrected29-001/native-sdk/.sdk-tools/host_sim",
+      "sha256": "e8c951c29f83de0366b1aa17cb08b70b1dd1fa7e0ba5fb7ebeb0d8376a77ff05"
+    },
+    "package_requirements_tests_or_FP_flags_changed": false
+  },
+  "changed_headers_vs_db261ca_baseline": [
+    "VoxShiftRenderer.h",
+    "VoxShiftRuntimePolicy.h"
+  ],
+  "guard_regression_scope": "Capture owner separately verifies invalid selector4/Studio rejection. This phase rebuilds and verifies valid Studio against final guard-fixed source; prior one-header success remains historical.",
+  "source14": {
+    "LowLatencyVoiceEngine.h": "771515d79927050b668d94818c59777fbb9e596b559961c8e60b4c9315f2cc90",
+    "CycleEnvelopePolicy.h": "9952469ab956c39a72789e3495f76294162831ce4ac64632b28940b1cf88ea9c",
+    "VoiceAnalysisReference.h": "d1b75a7060bb8aea00e400711b677968791e0133ed6bf6dca497135ab615eed4",
+    "PitchCorrectionGuard.h": "d5cf0c7c272bc4a8669cd634a5b02131d2daa555ad011c0126994732b667fcb1",
+    "VoiceEngine.h": "fb7d542cfa2fe3ea9c6cf437b2a0a2a2c02079d84c32db24006c5d0aa6c1b788",
+    "InnovationFormantPolicy.h": "6891a454742a6e1839c7f3703004a814237007cd0e44f7116f2c536edabda033",
+    "CyclePhasePolicy.h": "5cfc1ec51d326f80acb1513ee095e704572b121ac467e24fb2a63569f35cd639",
+    "VoxShift.cpp": "fb6bcaa1684e6c576197c3e26675cc5869de1b5a501b2052f36e094cdee31dc9",
+    "VoxShiftRenderer.h": "3f10a782c0d01f7a95fe3f3982601e72a858d7f3192b5fb9ad2672400597306a",
+    "CycleTransformPolicy.h": "5452d5101db49e69e18d62133232a2b377e8747b62b95c02572aafbfb7cf245a",
+    "CycleResidualPhasePolicy.h": "824c85b1e440c78fb11121e10917734e864d3e6c1c7f6c42e45be9ab4bc29f77",
+    "AdaptiveVoiceTracker.h": "0a9257b88868ea6b234f91a0387dd7ae2292ff454eb3cc1b6835082b4a4e5e65",
+    "GuidedStereoRealtimeEngine.h": "f8930510c1b776ef73cfa6e2c1f47b15b9dee766832357b4d8a9a81fb9ff8dd5",
+    "VoxShiftRuntimePolicy.h": "c0e8726ea41e154b5ed1af83ecef7b51ab0895746be41f34a387e8d4afac738f"
+  },
+  "host_test_sha256": "67d32de12aa3556485e24078654c7c965bfb59f2870d8fbf6e86d9cb0483344b",
+  "source14_test_framework_scripts_parameters_state_and_both_requirements_unchanged": true,
+  "requirements_sha256": {
+    "requirements-dsp-lab.txt": "3319a02f4d8bc7dda7b5462f0f900c7162c278b39a70f3200d6abb6fb04ab9a0",
+    "requirements-build.txt": "e7fadf860bce259d15fbcd71bc9dbb27b1d4b605a5375f5a8b74b4d9703e0990"
+  },
+  "published_install_binding": "/private/tmp/voxshift-twosum29-source/published-install-binding29.json",
+  "installed_headers_exact": 59,
+  "builds": {
+    "native": "pass, dsp_lab.cpp.run_mpc_build Studio=1/guided=0",
+    "vst3": "pass, fresh CMake Studio ON/guided OFF/strict",
+    "adapter": "build and CTest 1/1 pass",
+    "compiler_wrapper": "/private/tmp/dsp-lab-magnitude25-tools/c++",
+    "compiler_wrapper_sha256": "574f93aa61978c73f9c66819cf2fe47c38c776068091edcc34271a49ae7aed88",
+    "actual_compiler_by_language": "records/actual-compilers.json",
+    "objective_cpp_actual_compiler": [
+      "/private/tmp/dsp-lab-magnitude25-tools/c++"
+    ],
+    "ninja": "/private/tmp/voxshift-twosum29-published-env/bin/ninja",
+    "ninja_resolved": "/private/tmp/voxshift-vst-link-env27/bin/ninja",
+    "ninja_sha256": "78db38d68dde4904f4a7a9cae2dfd0ef47f5f00e2ec88462b0f24d85ac610586",
+    "juce_commit": "29396c22c93392d6738e021b83196283d6e4d850",
+    "arithmetic": "Original SDK O2/default contraction; desktop existing O2/fno-fast-math preserved, no contraction override or LTO introduced.",
+    "SDK_view": "/private/tmp/voxshift-vst-link-ci-audit/corrected29-guardfix01/native-sdk",
+    "SDK_cache": "Preserved prior helper copied read-only into new owned cache; exact source/framework/helper identities recorded; helper not rebuilt and no prior-cache writes.",
+    "SDK_source_hashes": "records/source-binding-before.json",
+    "owned_host_sim": {
+      "path": "/private/tmp/voxshift-vst-link-ci-audit/corrected29-guardfix01/native-sdk/.sdk-tools/host_sim",
+      "sha256": "e8c951c29f83de0366b1aa17cb08b70b1dd1fa7e0ba5fb7ebeb0d8376a77ff05"
+    },
+    "diagnostics": "All compiler/configure/link/inspection warnings retained in first-execution logs; no source or FP-policy fixes."
+  },
+  "actual_host": {
+    "command_exit": 0,
+    "json_status": "passed",
+    "methods": 6,
+    "static_cases": 81,
+    "skips": [],
+    "errors": 0,
+    "failures": 0,
+    "summary": "/private/tmp/voxshift-vst-link-ci-audit/corrected29-guardfix01/host-view/measurements/vst3-host/20261225T072148.577507Z/summary.json",
+    "summary_sha256": "9ce31398d408c339b7a869cd7d935e098de71c19bbc9e35c520e1ed339d807c5",
+    "provider": "Pedalboard 0.9.26",
+    "gui_access": "Authorized exec_command require_escalated native-editor event loop",
+    "test_path_overrides": "Owned artifact paths/report view only; six test bodies, fixtures, normalized Float/control order unchanged."
+  },
+  "native27_vs_native29": {
+    "exact_cases": 81,
+    "complete_bytes_compared": 28277424,
+    "rates": [
+      44100,
+      48000,
+      96000
+    ],
+    "blocks": [
+      37,
+      128,
+      511
+    ],
+    "settings": 9,
+    "separate_fresh_worker_per_library": true,
+    "fitting": "none",
+    "accepted_normalized_and_native_readbacks_exact": true,
+    "retained27_input_output_control_binding_cases": 81,
+    "report": "records/native-parity-result.json"
+  },
+  "exports": {
+    "native": {
+      "public_c_names_equal": true,
+      "public_c_names": [
+        "_VSTPluginMain",
+        "_main_macho"
+      ],
+      "public_cpp_count": 0,
+      "internal_cpp_weak_count": 0,
+      "internal_cpp_weak_delta": {
+        "removed": [],
+        "added": []
+      }
+    },
+    "vst3": {
+      "public_c_names_equal": true,
+      "public_c_names": [
+        "_GetPluginFactory",
+        "_bundleEntry",
+        "_bundleExit"
+      ],
+      "public_cpp_count": 0,
+      "internal_cpp_weak_count": 88,
+      "internal_cpp_weak_delta": {
+        "removed": [],
+        "added": []
+      }
+    }
+  },
+  "parameter_dump": {
+    "equal_parsed_json": true,
+    "shared27_sha256": "a579fb4ff48a8c03bee62263b416da973b13f3aa44f83609477bccf3210c11bf",
+    "shared29_sha256": "a579fb4ff48a8c03bee62263b416da973b13f3aa44f83609477bccf3210c11bf"
+  },
+  "dependency_closure": {
+    "files_hashed": 4315,
+    "native_preprocessor_dependencies": 856,
+    "actual_ninja_dependencies": 4311,
+    "compiled_DSP_headers": 5,
+    "compiled_DSP_headers_from_fresh_published29_environment_only": true,
+    "report": "records/dependency-closure.json"
+  },
+  "candidate_artifacts": {
+    "native": {
+      "path": "/private/tmp/voxshift-vst-link-ci-audit/corrected29-guardfix01/native-project/build/native/voxshift.dylib",
+      "sha256": "bce62dc4dd41c5dc7906d32e59f7094026820c25e52975821e28357b6e6fa9cf"
+    },
+    "vst3": {
+      "path": "/private/tmp/voxshift-vst-link-ci-audit/corrected29-guardfix01/cmake-build/VoxShift_artefacts/Release/VST3/VoxShift.vst3",
+      "binary_sha256": "dac11c4922fda8517796d5d43a3cad809e9ea1fe00cd89306706290c75d4f401"
+    },
+    "retained_for_pending_quality": true,
+    "reference_native": {
+      "path": "/private/tmp/voxshift-vst-link-ci-audit/corrected27-001/native-project/build/native/voxshift.dylib",
+      "sha256": "e2877f28a3b6bbe28041f775231fd247a9e1a54e3f4fae9b4630952a1c366951"
+    },
+    "reference_packages": "Published environment and shared29 package artifacts remain retained/unchanged."
+  },
+  "failures": [],
+  "favorable_reruns": 0,
+  "preparation": "records/source-fix-qualification.json and records/sdk-helper-reuse.json; new exact-source qualification after actual guard defect, no package/requirements/test/FP policy change.",
+  "evidence": {
+    "commands": "/private/tmp/voxshift-vst-link-ci-audit/corrected29-guardfix01/records",
+    "log_index": "/private/tmp/voxshift-vst-link-ci-audit/corrected29-guardfix01/records/log-index.json",
+    "log_index_sha256": "cc49d9b8f8a574565ae2c3309994eaa775848da33bad63b3421ec73462cb4084",
+    "cmake_state": "/private/tmp/voxshift-vst-link-ci-audit/corrected29-guardfix01/records/cmake-state.tar.gz",
+    "cmake_state_sha256": "26336bbddf578b47fc4025260f934519762fb096f02c855deb076dd0c45d2e1b",
+    "cleanup": "/private/tmp/voxshift-vst-link-ci-audit/corrected29-guardfix01/records/cleanup-results.json"
+  },
+  "limits": [
+    "Local historical Studio compatibility only; this does not qualify the new rolling selector4 path, complete quality or CPU/deadline/device/listening acceptance.",
+    "Studio retains declared 2048-sample latency; low-delay rolling admission is separate.",
+    "Public C names plus actual native/VST3 behavior checked; internal C++ weak names reported separately without a universal C++ ABI promise.",
+    "No source14, host-test, requirements, installed-package, Git, device, deployment, install or restart edits by this task; no private vocals used."
+  ]
+}

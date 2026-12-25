@@ -1,0 +1,21 @@
+# Independent qualification29 source review
+
+No blocking source finding. The frozen qualification29 bundle is eligible for root-owned bounded research builds and native qualification. Separate root ARM authorization, native evidence review and the actual source-bound ARM member witness remain mandatory before a device callback plan. This review grants no empirical correctness, timing, CPU, listening, physical-delay or production admission.
+
+The reviewed source manifest is `/private/tmp/voxshift-twosum29-qualification/preparation-manifest29.json`, SHA256 `dcef16630e5004f08fe46206024fe3a43be2bfead7d95b73ee8713a998240e56`. All 25 declared files match before and after review. The independent report is [audit.json](/private/tmp/voxshift-twosum29-qualification-independent-source-review/audit.json), SHA256 `1aeb305a4364cc764085f7c610b9e9c58d29662a33d6b1f008dae4a03e800313`.
+
+Verified independently with standard-library file, JSON, hash and AST inspection:
+
+- Published noneditable shared29 pin `a565afbbbfeeaeebe193451c12f1a19dc6deb69a`, all 59 installed headers, both exact14 source maps and the final two-header guardfix01 proposal.
+- Fresh original17-source COMMON5/shared29 reference and actual final14/shared29 candidate; all 27 full26 definitions retained with only selector2→4 and startup1 retained. Neither rejected render28 flag is present. Existing SDK `-O2`/Cortex-A55 and default contraction policies remain.
+- Complete `run`, raw callback validation, process/result admission and whole quality-adapter ASTs match frozen28 after the individually enumerated version/schema/metadata labels. Nested `execute` is exact without normalization. All comparison-driver numeric literals are preserved, including 44100/128/242/2048/6.
+- Original20 input/control metadata, public010/024 named quality-function text hashes and the safe arithmetic policy are exact. No historical output, quality or timing lookup was read.
+- Every target retains all60 original-order own preflights, four observer controls,12 independent stereo25-cent pitch gates,20 unchanged unfitted scalar/local/complete-band/quiet-HF/applicable-harmonic cases and the exact target-matched old17→fresh29 reference bridge before timing.
+- Every timed complete output/control/format/clock/FP OWN receipt must equal its preflight. All cold/warmup/measured callback rows are retained. Six alternating pairs finish before the unchanged prospective per-case stop; failed/stopped cohorts cannot receive positive timing admission. Native remains untimed and explicitly carries no CPU admission.
+- Completed consumer guard/default/member and Studio owner receipts are hash-bound and reused. The unchanged routing fixture remains a separate functional stage. Final `engine29.cpp` is the completed fixture SHA256 `cc800d58d80b6480aea5385d6041c69840edf04dc43ba4bd4878c270b7510e28`.
+- The root ARM authorization binds the exact source manifest and fresh native admission. Both ARM selector2/4 witnesses compile the exact frozen fixture against current14 and the full definitions. Actual aarch64, transferred hashes, compiled1/2, storage/update/startup1, maximum pending7, finite model output, zero C++ tick/reset allocations and observed member/engine size/alignment equality gate any device plan.
+- Exact-owned remote cleanup and scoped local generated-audio cleanup gate admission. Historical preparers fail before imports. No capture, install, restart or deployment mechanism was added.
+
+The reviewer imported or executed no qualification recipe and generated no input arrays, builds, library loads, captures or timings. Root separately began its own execution during this review; those generated execution outputs were not opened. The first auditor invocation stopped on an overly strict source-only directory-membership assumption; the auditor was corrected outside the qualification tree to bind only the declared frozen files. No qualification source was changed or qualification stage repeated.
+
+All reported shared28 GCC/default-contraction and prior ARM callback failures remain separate retained evidence. This source review does not establish per-lag SIMD use, universal ABI equality, installed MPC app underruns, automation/state/natural-material/listening acceptance or physical monitoring delay.

@@ -1,20 +1,5 @@
 // VoxShift build composition; reusable implementations remain in DSP Lab. SPDX-License-Identifier: MIT
 #pragma once
-// FINITE_RENDER28_BEGIN runtime_flag
-// Two independent render-plan trials; ordinary builds reference neither API.
-#ifndef VOXSHIFT_RESEARCH_FINITE_RENDER_FFT
-#define VOXSHIFT_RESEARCH_FINITE_RENDER_FFT 0
-#endif
-#ifndef VOXSHIFT_RESEARCH_RENDER_FFT_BANK
-#define VOXSHIFT_RESEARCH_RENDER_FFT_BANK 0
-#endif
-#if (VOXSHIFT_RESEARCH_FINITE_RENDER_FFT != 0 && VOXSHIFT_RESEARCH_FINITE_RENDER_FFT != 1) || (VOXSHIFT_RESEARCH_RENDER_FFT_BANK != 0 && VOXSHIFT_RESEARCH_RENDER_FFT_BANK != 1)
-#error Render_FFT_policy_flags_require_0_or_1
-#endif
-#if VOXSHIFT_RESEARCH_FINITE_RENDER_FFT && VOXSHIFT_RESEARCH_RENDER_FFT_BANK
-#error Render_FFT_policies_are_mutually_exclusive_until_separately_qualified
-#endif
-// FINITE_RENDER28_END runtime_flag
 // Optional bounded complex magnitude for the Natural envelope composition.
 // The shared helper retains literal hypot outside its explicitly normal domain.
 #ifndef VOXSHIFT_RESEARCH_BOUNDED_COMPLEX_MAGNITUDE
@@ -107,8 +92,8 @@
 #ifndef VOXSHIFT_RESEARCH_PITCH_BACKEND
 #define VOXSHIFT_RESEARCH_PITCH_BACKEND 0
 #endif
-#if VOXSHIFT_RESEARCH_PITCH_BACKEND != 0 && VOXSHIFT_RESEARCH_PITCH_BACKEND != 1 && VOXSHIFT_RESEARCH_PITCH_BACKEND != 2 && VOXSHIFT_RESEARCH_PITCH_BACKEND != 3
-#error VOXSHIFT_RESEARCH_PITCH_BACKEND_requires_0_ordinary_1_eagerTwoSum_2_deferred8SoA_or_3_experimentalFFT
+#if VOXSHIFT_RESEARCH_PITCH_BACKEND != 0 && VOXSHIFT_RESEARCH_PITCH_BACKEND != 1 && VOXSHIFT_RESEARCH_PITCH_BACKEND != 2 && VOXSHIFT_RESEARCH_PITCH_BACKEND != 3 && VOXSHIFT_RESEARCH_PITCH_BACKEND != 4
+#error VOXSHIFT_RESEARCH_PITCH_BACKEND_requires_0_ordinary_1_eagerTwoSum_2_deferred8SoA_3_experimentalFFT_or_4_deferred8SoATwoSum
 #endif
 #if VOXSHIFT_RESEARCH_PITCH_BACKEND
 #if VOXSHIFT_RUNTIME_PROFILE != 3
@@ -157,19 +142,11 @@
     (VOXSHIFT_RUNTIME_PROFILE < 2 || VOXSHIFT_RESEARCH_PITCH_BACKEND == 1)
 #error Batched_pitch_startup_requires_a_deferred8_runtime_tracker
 #endif
-// FINITE_RENDER28_BEGIN runtime_composition
-#if VOXSHIFT_RESEARCH_FINITE_RENDER_FFT || VOXSHIFT_RESEARCH_RENDER_FFT_BANK
-#if VOXSHIFT_RUNTIME_PROFILE != 3 || VOXSHIFT_RESEARCH_PITCH_BACKEND != 2 || VOXSHIFT_RESEARCH_BATCHED_PITCH_STARTUP != 1
-#error Render_FFT_first_trials_require_profile3_backend2_startup1
+// TWOSUM29_BEGIN composition
+#if VOXSHIFT_RESEARCH_PITCH_BACKEND == 4 && !VOXSHIFT_RESEARCH_BATCHED_PITCH_STARTUP
+#error Deferred8_SoA_TwoSum_first_trial_requires_batched_startup1
 #endif
-#if !defined(VOXSHIFT_STUDIO_RENDERER) || VOXSHIFT_STUDIO_RENDERER != 0 || \
-    !defined(VOXSHIFT_GUIDED_STEREO_RENDERER) || VOXSHIFT_GUIDED_STEREO_RENDERER != 0 || \
-    !defined(VOXSHIFT_RESEARCH_PAIRED_REAL_FFT) || VOXSHIFT_RESEARCH_PAIRED_REAL_FFT != 1 || \
-    !defined(VOXSHIFT_RESEARCH_CACHED_READ_SESSION) || VOXSHIFT_RESEARCH_CACHED_READ_SESSION != 1
-#error Render_FFT_policies_require_common_paired1_session1
-#endif
-#endif
-// FINITE_RENDER28_END runtime_composition
+// TWOSUM29_END composition
 #if VOXSHIFT_RUNTIME_PROFILE != 0
 #if !defined(VOXSHIFT_STUDIO_RENDERER) || VOXSHIFT_STUDIO_RENDERER || !defined(VOXSHIFT_GUIDED_STEREO_RENDERER) || VOXSHIFT_GUIDED_STEREO_RENDERER
 #error Candidate_runtime_profile_requires_common_tracker_rolling_renderer
@@ -207,6 +184,12 @@ using PitchTracker=dsp_lab::runtime::NeumaierRollingYin<dsp_lab::runtime::Rollin
 #else
 using PitchTracker=dsp_lab::runtime::NeumaierRollingYin<dsp_lab::runtime::RollingYinBackend::neon4SoA,dsp_lab::runtime::RollingYinLagUpdate::deferred8>;
 #endif
+// TWOSUM29_BEGIN shared_alias
+#elif VOXSHIFT_RESEARCH_PITCH_BACKEND == 4
+static_assert(int(dsp_lab::runtime::RollingYinBackend::neon4SoATwoSum)==4,
+              "Deferred8 SoA TwoSum requires matching immutable DSP Lab29 API");
+using PitchTracker=dsp_lab::runtime::NeumaierRollingYin<dsp_lab::runtime::RollingYinBackend::neon4SoATwoSum,dsp_lab::runtime::RollingYinLagUpdate::deferred8,dsp_lab::runtime::RollingYinStartupLagUpdate::deferred8>;
+// TWOSUM29_END shared_alias
 #elif VOXSHIFT_RESEARCH_PITCH_BACKEND == 3
 // Only setup/lifetime and explicit VoxShift trial policy live here. The shared
 // FFT tracker owns history, curve construction, resolution and input handling.
@@ -316,6 +299,14 @@ static_assert(PitchTracker::compiledBackend()==dsp_lab::runtime::RollingYinBacke
 static_assert(PitchTracker::compiledBackend()==dsp_lab::runtime::RollingYinBackend::neon4,"ARM SoA physical tracker backend mismatch");
 static_assert(PitchTracker::requestedBackend==dsp_lab::runtime::RollingYinBackend::neon4SoA,"SoA tracker request mismatch");
 static_assert(PitchTracker::lagStoragePolicy==dsp_lab::runtime::RollingYinLagStorage::separate,"SoA tracker storage mismatch");
+// TWOSUM29_BEGIN actual_arm_backend
+#elif VOXSHIFT_RESEARCH_PITCH_BACKEND == 4
+static_assert(PitchTracker::compiledBackend()==dsp_lab::runtime::RollingYinBackend::neon4TwoSum,"ARM deferred8 SoA TwoSum arithmetic mismatch");
+static_assert(PitchTracker::requestedBackend==dsp_lab::runtime::RollingYinBackend::neon4SoATwoSum,"Deferred8 SoA TwoSum request mismatch");
+static_assert(PitchTracker::lagStoragePolicy==dsp_lab::runtime::RollingYinLagStorage::separate,"Deferred8 SoA TwoSum storage mismatch");
+static_assert(PitchTracker::lagUpdatePolicy==dsp_lab::runtime::RollingYinLagUpdate::deferred8,"Deferred8 SoA TwoSum update mismatch");
+static_assert(PitchTracker::startupLagUpdatePolicy==dsp_lab::runtime::RollingYinStartupLagUpdate::deferred8,"Deferred8 SoA TwoSum startup mismatch");
+// TWOSUM29_END actual_arm_backend
 #elif VOXSHIFT_RESEARCH_PITCH_BACKEND == 3
 // The FFT owner has no Neumaier backend/storage/startup traits. Its actual
 // transform paths, fallback and error/status evidence need separate validation.

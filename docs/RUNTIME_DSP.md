@@ -13,31 +13,45 @@ blocks come from the pinned [FreqHeads DSP Lab](DSP_LAB.md) headers.
 | Saturation | `rationalDrive` | Local asymmetric transfer settings and input sanitation. |
 | DC rejection | `dcBlock` | Local 10 Hz pole and channel history. |
 | Dry alignment | `exchangeDelay` | Separate channel rings and 2,048-sample alignment. |
-| Optional rolling pitch analysis | `RollingYin`, `FirF64`, `biquadTransposed`, `DelayLine<double>` | Guard and rolling profiles own their analysis coefficients, cadence, trust/novelty policy and evidence clocks. |
+| Optional rolling pitch analysis | `RollingYin`, `NeumaierRollingYin`, `FirF64`, `biquadTransposed`, `DelayLine<double>` | Guard and rolling profiles own their analysis coefficients, cadence, trust/novelty policy and evidence clocks. |
 
 The [engine API](api/engine.md) documents controls, lifecycle and buffer rules.
-The [DSP Lab runtime reference](https://github.com/freqheads/dsp-lab/blob/6fd999b8fa89183fc27d8815918e4b2e60a3b5ca/docs/RUNTIME_DSP.md)
+The [DSP Lab runtime reference](https://github.com/freqheads/dsp-lab/blob/a565afbbbfeeaeebe193451c12f1a19dc6deb69a/docs/RUNTIME_DSP.md)
 describes each shared block's arithmetic, ownership and preconditions.
 
 Both current requirements select DSP Lab commit
-`6fd999b8fa89183fc27d8815918e4b2e60a3b5ca` (`1.2.0.dev28`). Its optional
-TwoSum and SoA pitch mechanisms are shared; VoxShift's capture/target helper
-contracts and acceptance remain local. See the
+`a565afbbbfeeaeebe193451c12f1a19dc6deb69a` (`1.2.0.dev29`). The explicit
+[pitch selector 4](TWOSUM_PITCH_BACKEND.md) composes shared separate-storage
+TwoSum with deferred8 updates and deferred8 startup. Selector 0 and ordinary
+Studio remain the defaults; selectors 0–3 retain their existing policies.
+VoxShift's capture/target helper contracts and acceptance remain local. See the
 [cycle-envelope API](api/cycle-envelope.md) and
-[current backend composition](ROLLING100_PITCH_BACKENDS073.md#current-published-composition).
-On macOS, shared package validation covers 237 Python tests (234 passed, three optional
-external-header skips), 67 CMake tests, 81 native example invocations and fresh
-wheel/sdist resource checks. The additive finite and per-size prepared FFT APIs
-are separate opt-ins; original prepared arithmetic and default paired source
-projection are retained. See the [shared validation receipt](https://github.com/freqheads/dsp-lab/blob/6fd999b8fa89183fc27d8815918e4b2e60a3b5ca/docs/validation/render-fft28-validation.json)
-and [consumer render-plan policy](RENDER_FFT_POLICIES.md). These shared results
-do not qualify a complete plugin's callback or sound. Historical studies below
-retain their original pin, environment and measurement scope.
+[current backend composition](ROLLING100_PITCH_BACKENDS073.md#current-published-composition-dev29).
+The source-bound macOS shared validation records 233 Python tests (three
+optional external-header skips), 65 CMake tests, 77 native example invocations
+and fresh wheel/sdist checks. See the [shared validation receipt](https://github.com/freqheads/dsp-lab/blob/a565afbbbfeeaeebe193451c12f1a19dc6deb69a/docs/validation/neumaier-soa-twosum29-validation.json).
+Consumer correctness and final Studio native/VST3 compatibility also passed
+their declared local scopes. All 60 native synthetic preflights and five
+maintained compile tests now pass; the [archived report](../evidence/twosum-pitch/REPORT.md)
+and [independent audit](../evidence/twosum-pitch/native-review/native-audit.json)
+retain the 20 quality cases, 12 stereo pitch gates, 20 exact reference bridges
+and 137,400 untimed callback rows. All 60 MPC preflights and the separate
+54-case local vocal preservation cohort also pass. The full27 rolling VST3
+passes its adapter and six-method actual-host scope. The MPC callback screen
+retained one cold 3.921559 ms wall / 3.914750 ms CPU miss after fourteen cases,
+leaving six untimed; complete CPU/deadline admission remains false. Broader
+response/listening and natural pitch/formant accuracy remain separate. Those scopes are separated in the
+[selector guide](TWOSUM_PITCH_BACKEND.md#validation-scope).
 
-Both new render-plan trials passed their complete native/MPC preflights but
-failed cold callback timing; shared GCC default-contraction checks also failed.
-See the [rejected render trials](../evidence/render-fft-runs/REPORT.md). Neither
-policy is admitted for a production/default upgrade.
+The checked finite and per-size prepared-plan FFT additions from dev28 were
+removed after failed qualification. Their original
+[`6fd999b8fa89183fc27d8815918e4b2e60a3b5ca` API](https://github.com/freqheads/dsp-lab/blob/6fd999b8fa89183fc27d8815918e4b2e60a3b5ca/docs/RUNTIME_DSP.md),
+[consumer trial policy](RENDER_FFT_POLICIES.md) and
+[rejected render trials](../evidence/render-fft-runs/REPORT.md) remain historical
+records. Native/MPC preflights passed for those trials, but cold callback timing
+and shared GCC default-contraction checks failed. They are absent from the
+current shared API and are not admitted for a default upgrade. Historical
+studies below retain their original pin, environment and measurement scope.
 
 The [startup batching study](../evidence/rolling-startup/REPORT.md) keeps the
 original 80 Hz–10 kHz detector and confirmed 110 Hz rendering gate. The proposed
@@ -65,6 +79,17 @@ one cold miss after twelve timed cases; eight cases remained untimed. Numerical
 preservation and zero measured-cohort misses do not remove that cold failure.
 
 ## Build dependency
+
+The opt-in [deferred SoA TwoSum integration](TWOSUM_PITCH_BACKEND.md) uses
+`VOXSHIFT_RESEARCH_PITCH_BACKEND=4`, profile 3, common rolling, paired real FFT,
+cached read sessions and batched pitch startup 1. Its public renderer guard
+rejects Studio and guided rolling. It changes only the selected paired lag
+residual policy relative to selector 2 with the same deferred8/startup8
+composition; filters, tracker configuration, controls, state, capture and
+publication cadence remain unchanged. The shared request is ordinal 4, with
+compiled arithmetic backend 2 on qualified AArch64 builds and scalar fallback
+0 on other targets. This receipt does not prove per-lag SIMD execution or CPU
+benefit.
 
 The [experimental FFT pitch integration](FFT_PITCH_BACKEND.md)
 appends consumer selector `VOXSHIFT_RESEARCH_PITCH_BACKEND=3`; selector 0 remains
@@ -182,7 +207,9 @@ does not remove source/model age or prove universal sub-2 ms transformed output.
 Natural-vocal quality and unvoiced Formant processing are not qualified. Keep
 Studio's preservation oracle and the experimental qualification reports
 separate; do not apply Studio equality claims to this behavior-changing path.
-Current MPC callback measurements still fail their deadline. Native/VST3
+Earlier MPC callback cohorts retain their deadline failures; the selector-4
+[screen](../evidence/twosum-pitch/REPORT.md) also retained one cold miss and six
+untimed cases. Native/VST3
 compatibility and exact preservation of earlier rolling vocal output do not
 qualify CPU headroom, cold transformed response or listening. See
 [validation status](VALIDATION.md#experimental-rolling-builds).

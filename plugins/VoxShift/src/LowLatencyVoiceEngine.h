@@ -1251,20 +1251,6 @@ class RealtimeEngine {
         lastGuidance_={};guidanceAccepted_=guidanceRejected_=guidanceLocalDecisions_=0;guidanceUsed_=false;guidanceCloseDisagreementSamples_=0;
     }
     RealtimeStems stems()const noexcept{return stems_;}
-// FINITE_RENDER28_BEGIN engine_suspended_statistics
-#if VOXSHIFT_RESEARCH_FINITE_RENDER_FFT
-    // Suspended/serialized only; no per-sample observer or local counter copy.
-    auto suspendedFiniteRenderFftStatistics()const noexcept{
-        return adaptiveTransform_.suspendedFiniteRenderFftStatistics();
-    }
-#endif
-#if VOXSHIFT_RESEARCH_RENDER_FFT_BANK
-    // Suspended/serialized only: forward the shared bank's truthful size counts.
-    auto suspendedRenderFftBankStatistics()const noexcept{
-        return adaptiveTransform_.suspendedRenderFftBankStatistics();
-    }
-#endif
-// FINITE_RENDER28_END engine_suspended_statistics
     RealtimeObservation observation()const noexcept{return observation_;}
     // Detached setup-policy snapshot; query only at a suspended boundary.
     RealtimeSettings settings()const noexcept{return settings_;}

@@ -1,5 +1,10 @@
 # Worker073 optional pitch backend composition
 
+The draft and revision sections below retain their original source/pin scope.
+For the current dev29 selector 4, see
+[the published composition](#current-published-composition-dev29) and the
+[TwoSum backend guide](TWOSUM_PITCH_BACKEND.md).
+
 The original source-only draft changes `plugins/VoxShift/src/VoxShiftRuntimePolicy.h`.
 Generic arrays, arithmetic and tracker mechanics remain in DSP Lab. Apply from
 `/private/tmp/voxshift-latency-round2` only after checking the preimage hashes in
@@ -75,9 +80,11 @@ The exact shared header is
 `29673245a53cd6b9dd87a694230f569e0a258388833fb3dd9147afead32c0f94`.
 This source review is not compilation, API execution or consumer qualification.
 
-## Current published composition
+<a id="current-published-composition"></a>
 
-Both current requirements select `14408a8869c6dcfd449c7cda8c153b2607a7a13a`
+## Historical published composition (dev23)
+
+At this study checkpoint, both requirements selected `14408a8869c6dcfd449c7cda8c153b2607a7a13a`
 (`1.2.0.dev23`), which provides all declared modes. The corrected policy tested in this study
 has SHA-256 `756eb8c531e316d8d20e4e5bb7763c78567f2d4c39eb8a529cc25d3b5cf0595b`;
 the published pitch header remains `29673245a53cd6b9dd87a694230f569e0a258388833fb3dd9147afead32c0f94`.
@@ -100,7 +107,7 @@ of the tested build, not an ABI guarantee. The new envelope helper contracts are
 in the [API reference](api/cycle-envelope.md). Native/VST3 controls/state, listening,
 physical delay and the inherited response/deadline failures retain separate gates.
 
-## Prospective consumer selector 3: FFT YIN
+## Historical consumer selector 3 proposal: FFT YIN
 
 The source-only [FFT pitch integration](FFT_PITCH_BACKEND.md) appends selector 3
 without changing the historical 0/1/2 bodies or default 0. It is a different
@@ -112,3 +119,46 @@ other full26 render definitions. Its diagnostic numerical/work policy is
 W-scaled literal repair budget and uncertified-curve opt-in. A matching
 immutable shared dev27 API is required before building. No requirement pin,
 parameter/state/default choice or compiled/quality/timing admission is changed.
+
+## Current published composition (dev29)
+
+Both current requirements select
+`a565afbbbfeeaeebe193451c12f1a19dc6deb69a` (`1.2.0.dev29`). Consumer selector
+`VOXSHIFT_RESEARCH_PITCH_BACKEND=4` selects the appended shared
+`neon4SoATwoSum=4` request with separate binary64 high/low lag storage,
+`RollingYinLagUpdate::deferred8` and
+`RollingYinStartupLagUpdate::deferred8`. It reuses the existing TwoSum helper;
+the old shared `neon4TwoSum=2` request still requires eager updates.
+
+| Consumer selector | Current shared selection | Schedule |
+| --- | --- | --- |
+| 0 or undefined | Existing profile-dependent tracker | Existing policy; default unchanged. |
+| 1 | `neon4TwoSum=2`, interleaved | Eager; changes the profile-3 update policy. |
+| 2 | `neon4SoA=3`, ordinary Neumaier | Deferred8; startup follows the existing startup switch. |
+| 3 | Experimental FFT setup owner | Separate algorithm; Neumaier startup 1 is rejected. |
+| 4 | `neon4SoATwoSum=4`, separate storage | Explicit deferred8/startup8; consumer startup 0 is rejected. |
+
+Selector 4 requires profile 3, common rolling, paired real FFT 1 and cached
+read sessions 1. The public renderer entry rejects Studio/guided selections;
+other composition and unsafe-FP guards remain. It adds no control, state field,
+filter, history reduction, publication tick or callback-end flush. The active
+adaptive tracker and legacy tracker retain the same selected alias. On
+qualified AArch64 builds, requested backend 4 reports compiled arithmetic 2
+plus separate storage; non-AArch64 uses the established scalar fallback 0.
+See the [exact alias, requirements and observations](TWOSUM_PITCH_BACKEND.md).
+
+Shared29 package/component checks, consumer source/guard/lifecycle fixtures and
+final Studio native/VST3 compatibility passed their declared local scopes.
+The [native synthetic report](../evidence/twosum-pitch/REPORT.md) now records all
+60 preflights passing, including 20 quality cases, 12 stereo pitch gates and
+20 exact reference bridges; the independent audit covers 137,400 untimed rows.
+Five maintained compile tests, the 54-case local vocal preservation cohort
+and actual rolling VST3 adapter/host scope also pass. The MPC screen retained
+one cold wall/CPU miss after fourteen cases, leaving six untimed and complete
+CPU/deadline admission false. Broader response/listening and natural
+pitch/formant accuracy remain separate; historical failures stay retained. Ordinary
+Studio and pitch selector 0 remain the defaults. The rejected finite/bank FFT
+additions from dev28 are absent from this pin; their
+[failed trial record](../evidence/render-fft-runs/REPORT.md) and
+[original immutable API](https://github.com/freqheads/dsp-lab/blob/6fd999b8fa89183fc27d8815918e4b2e60a3b5ca/docs/RUNTIME_DSP.md)
+retain their original scope.

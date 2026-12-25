@@ -1,0 +1,74 @@
+diff --git a/plugins/VoxShift/src/VoxShiftRenderer.h b/plugins/VoxShift/src/VoxShiftRenderer.h
+index 3edaed9..8f2a30e 100644
+--- a/plugins/VoxShift/src/VoxShiftRenderer.h
++++ b/plugins/VoxShift/src/VoxShiftRenderer.h
+@@ -26,6 +26,14 @@
+ #error "Experimental FFT pitch backend requires runtime profile3"
+ #endif
+ #endif
++// TWOSUM29_RENDERER_BEGIN common_entry_guard
++// Reject an opt-in that the Studio include branch would otherwise skip.
++#if defined(VOXSHIFT_RESEARCH_PITCH_BACKEND) && VOXSHIFT_RESEARCH_PITCH_BACKEND == 4
++#if VOXSHIFT_STUDIO_RENDERER || VOXSHIFT_GUIDED_STEREO_RENDERER
++#error Candidate_runtime_profile_requires_common_tracker_rolling_renderer
++#endif
++#endif
++// TWOSUM29_RENDERER_END common_entry_guard
+ #if !VOXSHIFT_STUDIO_RENDERER && defined(VOXSHIFT_EXPERIMENTAL_FORMANT) && VOXSHIFT_EXPERIMENTAL_FORMANT != 0
+ #error "Studio formant research models require VOXSHIFT_STUDIO_RENDERER=1"
+ #endif
+diff --git a/plugins/VoxShift/src/VoxShiftRuntimePolicy.h b/plugins/VoxShift/src/VoxShiftRuntimePolicy.h
+index e489ee3..aae41c5 100644
+--- a/plugins/VoxShift/src/VoxShiftRuntimePolicy.h
++++ b/plugins/VoxShift/src/VoxShiftRuntimePolicy.h
+@@ -92,8 +92,8 @@
+ #ifndef VOXSHIFT_RESEARCH_PITCH_BACKEND
+ #define VOXSHIFT_RESEARCH_PITCH_BACKEND 0
+ #endif
+-#if VOXSHIFT_RESEARCH_PITCH_BACKEND != 0 && VOXSHIFT_RESEARCH_PITCH_BACKEND != 1 && VOXSHIFT_RESEARCH_PITCH_BACKEND != 2 && VOXSHIFT_RESEARCH_PITCH_BACKEND != 3
+-#error VOXSHIFT_RESEARCH_PITCH_BACKEND_requires_0_ordinary_1_eagerTwoSum_2_deferred8SoA_or_3_experimentalFFT
++#if VOXSHIFT_RESEARCH_PITCH_BACKEND != 0 && VOXSHIFT_RESEARCH_PITCH_BACKEND != 1 && VOXSHIFT_RESEARCH_PITCH_BACKEND != 2 && VOXSHIFT_RESEARCH_PITCH_BACKEND != 3 && VOXSHIFT_RESEARCH_PITCH_BACKEND != 4
++#error VOXSHIFT_RESEARCH_PITCH_BACKEND_requires_0_ordinary_1_eagerTwoSum_2_deferred8SoA_3_experimentalFFT_or_4_deferred8SoATwoSum
+ #endif
+ #if VOXSHIFT_RESEARCH_PITCH_BACKEND
+ #if VOXSHIFT_RUNTIME_PROFILE != 3
+@@ -142,6 +142,11 @@
+     (VOXSHIFT_RUNTIME_PROFILE < 2 || VOXSHIFT_RESEARCH_PITCH_BACKEND == 1)
+ #error Batched_pitch_startup_requires_a_deferred8_runtime_tracker
+ #endif
++// TWOSUM29_BEGIN composition
++#if VOXSHIFT_RESEARCH_PITCH_BACKEND == 4 && !VOXSHIFT_RESEARCH_BATCHED_PITCH_STARTUP
++#error Deferred8_SoA_TwoSum_first_trial_requires_batched_startup1
++#endif
++// TWOSUM29_END composition
+ #if VOXSHIFT_RUNTIME_PROFILE != 0
+ #if !defined(VOXSHIFT_STUDIO_RENDERER) || VOXSHIFT_STUDIO_RENDERER || !defined(VOXSHIFT_GUIDED_STEREO_RENDERER) || VOXSHIFT_GUIDED_STEREO_RENDERER
+ #error Candidate_runtime_profile_requires_common_tracker_rolling_renderer
+@@ -179,6 +184,12 @@ using PitchTracker=dsp_lab::runtime::NeumaierRollingYin<dsp_lab::runtime::Rollin
+ #else
+ using PitchTracker=dsp_lab::runtime::NeumaierRollingYin<dsp_lab::runtime::RollingYinBackend::neon4SoA,dsp_lab::runtime::RollingYinLagUpdate::deferred8>;
+ #endif
++// TWOSUM29_BEGIN shared_alias
++#elif VOXSHIFT_RESEARCH_PITCH_BACKEND == 4
++static_assert(int(dsp_lab::runtime::RollingYinBackend::neon4SoATwoSum)==4,
++              "Deferred8 SoA TwoSum requires matching immutable DSP Lab29 API");
++using PitchTracker=dsp_lab::runtime::NeumaierRollingYin<dsp_lab::runtime::RollingYinBackend::neon4SoATwoSum,dsp_lab::runtime::RollingYinLagUpdate::deferred8,dsp_lab::runtime::RollingYinStartupLagUpdate::deferred8>;
++// TWOSUM29_END shared_alias
+ #elif VOXSHIFT_RESEARCH_PITCH_BACKEND == 3
+ // Only setup/lifetime and explicit VoxShift trial policy live here. The shared
+ // FFT tracker owns history, curve construction, resolution and input handling.
+@@ -288,6 +299,14 @@ static_assert(PitchTracker::compiledBackend()==dsp_lab::runtime::RollingYinBacke
+ static_assert(PitchTracker::compiledBackend()==dsp_lab::runtime::RollingYinBackend::neon4,"ARM SoA physical tracker backend mismatch");
+ static_assert(PitchTracker::requestedBackend==dsp_lab::runtime::RollingYinBackend::neon4SoA,"SoA tracker request mismatch");
+ static_assert(PitchTracker::lagStoragePolicy==dsp_lab::runtime::RollingYinLagStorage::separate,"SoA tracker storage mismatch");
++// TWOSUM29_BEGIN actual_arm_backend
++#elif VOXSHIFT_RESEARCH_PITCH_BACKEND == 4
++static_assert(PitchTracker::compiledBackend()==dsp_lab::runtime::RollingYinBackend::neon4TwoSum,"ARM deferred8 SoA TwoSum arithmetic mismatch");
++static_assert(PitchTracker::requestedBackend==dsp_lab::runtime::RollingYinBackend::neon4SoATwoSum,"Deferred8 SoA TwoSum request mismatch");
++static_assert(PitchTracker::lagStoragePolicy==dsp_lab::runtime::RollingYinLagStorage::separate,"Deferred8 SoA TwoSum storage mismatch");
++static_assert(PitchTracker::lagUpdatePolicy==dsp_lab::runtime::RollingYinLagUpdate::deferred8,"Deferred8 SoA TwoSum update mismatch");
++static_assert(PitchTracker::startupLagUpdatePolicy==dsp_lab::runtime::RollingYinStartupLagUpdate::deferred8,"Deferred8 SoA TwoSum startup mismatch");
++// TWOSUM29_END actual_arm_backend
+ #elif VOXSHIFT_RESEARCH_PITCH_BACKEND == 3
+ // The FFT owner has no Neumaier backend/storage/startup traits. Its actual
+ // transform paths, fallback and error/status evidence need separate validation.

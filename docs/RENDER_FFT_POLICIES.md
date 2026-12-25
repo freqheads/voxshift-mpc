@@ -1,5 +1,13 @@
 # Optional render FFT plan policies
 
+This is the historical dev28 study. Both policies failed qualification and
+were removed from the current consumer and shared dev29 pin. The flags, APIs
+and test filenames below describe the immutable
+[dev28 consumer snapshot](https://github.com/freqheads/voxshift-mpc/tree/d30195e499e843f816aba2f721e18a1a74b5959f)
+and its original shared dependency. Use the [current runtime guide](RUNTIME_DSP.md)
+for present build choices; retain the [failed results](../evidence/render-fft-runs/REPORT.md)
+when comparing future candidates.
+
 Two separate opt-ins default to0:
 
 | Flag | Adaptive render plan | Suspended shared counters |

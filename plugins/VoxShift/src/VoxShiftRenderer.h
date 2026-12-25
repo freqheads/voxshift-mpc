@@ -26,6 +26,14 @@
 #error "Experimental FFT pitch backend requires runtime profile3"
 #endif
 #endif
+// TWOSUM29_RENDERER_BEGIN common_entry_guard
+// Reject an opt-in that the Studio include branch would otherwise skip.
+#if defined(VOXSHIFT_RESEARCH_PITCH_BACKEND) && VOXSHIFT_RESEARCH_PITCH_BACKEND == 4
+#if VOXSHIFT_STUDIO_RENDERER || VOXSHIFT_GUIDED_STEREO_RENDERER
+#error Candidate_runtime_profile_requires_common_tracker_rolling_renderer
+#endif
+#endif
+// TWOSUM29_RENDERER_END common_entry_guard
 #if !VOXSHIFT_STUDIO_RENDERER && defined(VOXSHIFT_EXPERIMENTAL_FORMANT) && VOXSHIFT_EXPERIMENTAL_FORMANT != 0
 #error "Studio formant research models require VOXSHIFT_STUDIO_RENDERER=1"
 #endif
