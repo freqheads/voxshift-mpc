@@ -1,0 +1,365 @@
+--- 01/source/instrumented/src/LowLatencyVoiceEngine.h
++++ 02-normalized/source/instrumented/src/LowLatencyVoiceEngine.h
+@@ -106,9 +106,14 @@
+ // COLD_STAGE01_BEGIN profile_session
+ #include "cold_stage01_abi.hpp"
+ #include <dsp_lab/runtime_profile.hpp>
++#include <new>
+ namespace voxshift_cold_stage01 {
+-// One callback producer and one serialized post-callback drainer; fixture only.
+-inline dsp_lab::profile::Session<6,1,4096> session{};
++using Session=dsp_lab::profile::Session<6,1,4096>;
++// All globals are trivial pointer/integer/POD storage. No Session object or smart-pointer destructor.
++// Host initializes before any audio and releases before close; no audio call is legal after release.
++inline Session* session=nullptr;
++inline std::uint64_t ownerAllocations=0,ownerReleases=0,ownerAllocationFailures=0,lifecycleErrors=0;
++inline Snapshot lastSnapshot{};
+ }
+ // COLD_STAGE01_END profile_session
+ 
+@@ -663,7 +668,7 @@
+ #endif
+     bool tuneTarget(Generation& generation,double P,double F)noexcept{
+ // COLD_STAGE01_BEGIN tune
+-        auto coldStage01_tune=voxshift_cold_stage01::session.audio(1,std::uint32_t(rate_));
++        auto coldStage01_tune=voxshift_cold_stage01::session->audio(1,std::uint32_t(rate_));
+         coldStage01_tune.context(4, {0.});
+ // COLD_STAGE01_END tune
+ #if VOXSHIFT_RESEARCH_PAIRED_REAL_FFT && VOXSHIFT_RUNTIME_PROFILE != 0
+@@ -761,7 +766,7 @@
+     }
+     bool captureCycle(double P,double F)noexcept{
+ // COLD_STAGE01_BEGIN capture
+-        auto coldStage01_capture=voxshift_cold_stage01::session.audio(1,std::uint32_t(rate_));
++        auto coldStage01_capture=voxshift_cold_stage01::session->audio(1,std::uint32_t(rate_));
+         coldStage01_capture.context(3, {0.});
+ // COLD_STAGE01_END capture
+         const double period=rate_/hz_;
+@@ -808,7 +813,7 @@
+ #endif
+ #if VOXSHIFT_RUNTIME_PROFILE != 0
+ // COLD_STAGE01_BEGIN prefill
+-        auto coldStage01_prefill=voxshift_cold_stage01::session.audio(1,std::uint32_t(rate_));
++        auto coldStage01_prefill=voxshift_cold_stage01::session->audio(1,std::uint32_t(rate_));
+         coldStage01_prefill.context(5, {0.});
+ // COLD_STAGE01_END prefill
+         // Same coordinates, guards and channel histories. The shared API is
+@@ -1317,14 +1322,14 @@
+     void tick(float left,float right,float& outLeft,float& outRight,const Controls& controls,
+               const RealtimePitchGuidance* external=nullptr,bool analysisOnly=false)noexcept{
+ // COLD_STAGE01_BEGIN tick
+-        auto coldStage01_tick=voxshift_cold_stage01::session.audio(1,std::uint32_t(rate_));
++        auto coldStage01_tick=voxshift_cold_stage01::session->audio(1,std::uint32_t(rate_));
+         coldStage01_tick.context(0, {0.});
+ // COLD_STAGE01_END tick
+         const double input[2]={std::isfinite(left)?std::clamp(double(left),-8.,8.):0.,
+                                std::isfinite(right)?std::clamp(double(right),-8.,8.):0.};
+         ++observation_.samples;
+ // COLD_STAGE01_BEGIN analysis
+-        auto coldStage01_analysis=voxshift_cold_stage01::session.audio(1,std::uint32_t(rate_));
++        auto coldStage01_analysis=voxshift_cold_stage01::session->audio(1,std::uint32_t(rate_));
+         coldStage01_analysis.context(1, {0.});
+ // COLD_STAGE01_END analysis
+         dsp_lab::runtime::RollingYinResult estimate;
+@@ -1527,7 +1532,7 @@
+ #endif
+ #if VOXSHIFT_RUNTIME_PROFILE >= 3
+ // COLD_STAGE01_BEGIN cache
+-        auto coldStage01_cache=voxshift_cold_stage01::session.audio(1,std::uint32_t(rate_));
++        auto coldStage01_cache=voxshift_cold_stage01::session->audio(1,std::uint32_t(rate_));
+         coldStage01_cache.context(2, {0.});
+ // COLD_STAGE01_END cache
+         if(!analysisOnly)(void)cachedSource_.pushAfterWrite(sourceHistories());
+--- 01/source/instrumented/src/VoxShift.cpp
++++ 02-normalized/source/instrumented/src/VoxShift.cpp
+@@ -459,18 +459,39 @@
+ MPC_PLUGIN_ENTRY(VoxShift)
+ 
+ // COLD_STAGE01_BEGIN drain_export
+-// Caller MUST serialize this function after processReplacing has returned.
+-// No callback may drain/read statistics; no configure/service/finish/I/O here.
++// Serialized POST-callback export only. The first valid pre-audio read allocates once.
++// nullptr/0 releases once while this DSO remains loaded; a later POD read is terminal-only.
+ extern "C" __attribute__((visibility("default"))) int voxshiftColdStage01Drain(
+         voxshift_cold_stage01::Snapshot* output,std::uint32_t bytes)noexcept{
+     using namespace voxshift_cold_stage01;
+-    if(!output||bytes!=sizeof(Snapshot))return 0;
+-    session.drain();Snapshot result{};
+-    result.dropped=session.droppedRecords();result.invalid=session.invalidRecords();
++    if(!output&&bytes==0){
++        if(!session||ownerAllocations!=1||ownerReleases!=0){++lifecycleErrors;return 0;}
++        Session* retired=session;session=nullptr;
++        delete retired;++ownerReleases;
++        return session==nullptr&&ownerAllocations==1&&ownerReleases==1?1:0;
++    }
++    if(!output||bytes!=sizeof(Snapshot)){++lifecycleErrors;return 0;}
++    const auto lifecycle=[](Snapshot& value,std::uint32_t terminal)noexcept{
++        value.ownerAllocations=ownerAllocations;value.ownerReleases=ownerReleases;
++        value.ownerAllocationFailures=ownerAllocationFailures;value.lifecycleErrors=lifecycleErrors;
++        value.ownerLive=session?1u:0u;value.terminalRead=terminal;
++    };
++    if(ownerReleases){
++        // Never reallocate, drain, read or otherwise dereference the released Session.
++        Snapshot result=lastSnapshot;lifecycle(result,1);*output=result;return 1;
++    }
++    if(!session){
++        session=new(std::nothrow) Session;
++        if(!session){++ownerAllocationFailures;return 0;}
++        ++ownerAllocations;
++    }
++    session->drain();Snapshot result{};
++    result.version=abiVersion;result.bytes=sizeof(Snapshot);result.contexts=contextCount;
++    result.dropped=session->droppedRecords();result.invalid=session->invalidRecords();
+     for(unsigned i=0;i<contextCount;++i){
+-        const auto& value=session.stats(dsp_lab::profile::Role::audioCallback,i);
++        const auto& value=session->stats(dsp_lab::profile::Role::audioCallback,i);
+         result.stage[i]={value.samples,value.wallNs,value.cpuNs,value.wallSamples,value.cpuSamples};
+     }
+-    *output=result;return 1;
++    lifecycle(result,0);lastSnapshot=result;*output=result;return 1;
+ }
+ // COLD_STAGE01_END drain_export
+--- 01/cold_stage01_abi.hpp
++++ 02-normalized/cold_stage01_abi.hpp
+@@ -1,16 +1,19 @@
+-// Fixture-only cold-stage01 ABI. No clocks, queue, statistics or audio algorithm here.
++// Fixture-only cold-stage01 POD ABI; explicit owner lifecycle, no clock/queue implementation.
+ #pragma once
+ #include <cstdint>
+ #include <type_traits>
+ namespace voxshift_cold_stage01 {
+-inline constexpr std::uint32_t abiVersion=1,contextCount=6;
++inline constexpr std::uint32_t abiVersion=2,contextCount=6;
+ inline constexpr const char* stageNames[6]={"entire_tick","analysis_pitch_observation","cache_push","capture_cycle","tune_target","source_prefill"};
+-struct Stage {std::uint64_t calls=0,wallNs=0,cpuNs=0,wallSamples=0,cpuSamples=0;};
++struct Stage {std::uint64_t calls,wallNs,cpuNs,wallSamples,cpuSamples;};
+ struct Snapshot {
+-    std::uint32_t version=abiVersion,bytes=sizeof(Snapshot),contexts=contextCount,reserved=0;
+-    std::uint64_t dropped=0,invalid=0;
+-    Stage stage[6]{};
++    std::uint32_t version,bytes,contexts,reserved;
++    std::uint64_t dropped,invalid;
++    std::uint64_t ownerAllocations,ownerReleases,ownerAllocationFailures,lifecycleErrors;
++    std::uint32_t ownerLive,terminalRead;
++    Stage stage[6];
+ };
+-static_assert(std::is_standard_layout<Snapshot>::value&&std::is_trivially_copyable<Snapshot>::value,"POD ABI required");
++static_assert(std::is_standard_layout<Snapshot>::value&&std::is_trivial<Snapshot>::value&&
++              std::is_trivially_copyable<Snapshot>::value&&std::is_trivially_destructible<Snapshot>::value,"Trivial POD ABI required");
+ using Drain=int(*)(Snapshot*,std::uint32_t);
+ }
+--- 01/alternative_telemetry_probe_cold_stage01.cpp
++++ 02-normalized/alternative_telemetry_probe_cold_stage01.cpp
+@@ -20,13 +20,25 @@
+         std::fprintf(file,"%s[%llu,%llu,%llu,%llu,%llu]",i?",":"",static_cast<unsigned long long>(s.calls),
+             static_cast<unsigned long long>(s.wallNs),static_cast<unsigned long long>(s.cpuNs),
+             static_cast<unsigned long long>(s.wallSamples),static_cast<unsigned long long>(s.cpuSamples));}
+-    std::fprintf(file,"]}");
++    std::fprintf(file,"],\"owner_allocations\":%llu,\"owner_releases\":%llu,\"owner_allocation_failures\":%llu,\"lifecycle_errors\":%llu,\"owner_live\":%u,\"terminal_read\":%u}",
++        static_cast<unsigned long long>(value.ownerAllocations),static_cast<unsigned long long>(value.ownerReleases),
++        static_cast<unsigned long long>(value.ownerAllocationFailures),static_cast<unsigned long long>(value.lifecycleErrors),
++        value.ownerLive,value.terminalRead);
+ }
+ void readColdStage01(voxshift_cold_stage01::Drain drain,voxshift_cold_stage01::Snapshot& value){
+     if(drain(&value,sizeof(value))!=1||value.version!=voxshift_cold_stage01::abiVersion||
+        value.bytes!=sizeof(value)||value.contexts!=voxshift_cold_stage01::contextCount)
+         throw std::runtime_error("Invalid cold-stage01 POD ABI");
+ }
++struct ColdStage01Owner {
++    voxshift_cold_stage01::Drain drain;
++    bool armed=true;
++    explicit ColdStage01Owner(voxshift_cold_stage01::Drain value)noexcept:drain(value){}
++    ColdStage01Owner(const ColdStage01Owner&)=delete;
++    ColdStage01Owner& operator=(const ColdStage01Owner&)=delete;
++    ~ColdStage01Owner()noexcept{if(armed)(void)drain(nullptr,0);}
++    int release()noexcept{const int result=drain(nullptr,0);if(result==1)armed=false;return result;}
++};
+ int currentCpu(){
+ #if defined(__linux__)
+     return sched_getcpu();
+@@ -94,6 +106,7 @@
+             throw std::runtime_error("Expected actual zero-queue rolling plugin");
+         const auto stageDrain=reinterpret_cast<voxshift_cold_stage01::Drain>(dlsym(plugin.lib.handle,"voxshiftColdStage01Drain"));
+         if(!stageDrain)throw std::runtime_error("Missing fixture cold-stage01 export");
++        ColdStage01Owner stageOwner(stageDrain);
+         readColdStage01(stageDrain,stageInitial);
+         const auto fpPreloop=fpSnapshot();
+         for(std::size_t n=0;n<callbacks;++n){
+@@ -115,10 +128,19 @@
+         }
+         const auto fpPostloop=fpSnapshot();
+         std::array<float,8> actual{};for(int i=0;i<8;++i)actual[std::size_t(i)]=getParam(plugin.e,i);
+-        const int latency=plugin.e->initialDelay;mpcClose(plugin);
++        const int latency=plugin.e->initialDelay;
++        const int stageReleaseAck=stageOwner.release();
++        if(stageReleaseAck!=1)throw std::runtime_error("cold-stage01 release was not acknowledged");
++        voxshift_cold_stage01::Snapshot stageReleased{};
++        readColdStage01(stageDrain,stageReleased);
++        if(stageReleased.ownerAllocations!=1||stageReleased.ownerReleases!=1||stageReleased.ownerLive!=0||
++           stageReleased.ownerAllocationFailures||stageReleased.lifecycleErrors||stageReleased.terminalRead!=1)
++            throw std::runtime_error("cold-stage01 terminal lifecycle failed");
++        // No processReplacing call or live Session access is legal after release.
++        mpcClose(plugin);
+         for(float v:output)if(!std::isfinite(v))throw std::runtime_error("Nonfinite native output");
+         FILE* metadata=std::fopen(argv[4],"wb");if(!metadata)throw std::runtime_error("Cannot write metadata");
+-        std::fprintf(metadata,"{\"schema\":\"voxshift-software-alternative-static-controls-telemetry-v1\",\"rate\":%d,\"block\":%d,\"frames\":%zu,\"latency_samples\":%d,\"timed\":%s,\"clock\":\"%s\",\"normalized_controls\":[",
++        std::fprintf(metadata,"{\"schema\":\"voxshift-cold-stage01-static-controls-telemetry-v2\",\"rate\":%d,\"block\":%d,\"frames\":%zu,\"latency_samples\":%d,\"timed\":%s,\"clock\":\"%s\",\"normalized_controls\":[",
+             rate,block,frames,latency,timed?"true":"false",dsp_lab::benchmark::process_cpu_clock_name());
+         for(std::size_t i=0;i<actual.size();++i)std::fprintf(metadata,"%s%.9g",i?",":"",double(actual[i]));
+         std::fprintf(metadata,"],\"callbacks\":[");
+@@ -130,7 +152,9 @@
+         std::fprintf(metadata,"],\"initial\":");writeColdStage01(metadata,stageInitial);
+         std::fprintf(metadata,",\"after_each_callback\":[");
+         for(std::size_t n=0;n<stageRows.size();++n){if(n)std::fprintf(metadata,",");writeColdStage01(metadata,stageRows[n]);}
+-        std::fprintf(metadata,"]},\"fp_environment\":{");
++        std::fprintf(metadata,"],\"release_ack\":%d,\"released_before_mpc_close\":true,\"released\":",stageReleaseAck);
++        writeColdStage01(metadata,stageReleased);
++        std::fprintf(metadata,"},\"fp_environment\":{");
+         writeFpSnapshot(metadata,"setup_before_load",fpSetup,false);
+         writeFpSnapshot(metadata,"preloop_after_prepare",fpPreloop,true);
+         writeFpSnapshot(metadata,"postloop_before_controls_and_close",fpPostloop,true);
+--- 01/validate_cold_stage01.py
++++ 02-normalized/validate_cold_stage01.py
+@@ -36,8 +36,17 @@
+     checks['diagnostic_labels']=data['diagnostic_only'] is True and data['production_cpu_admission'] is False
+     checks['stage_rows']=len(rows)==plan['callback_count']
+     checks['empty_initial_stage_counts']=all(stage[0]==0 for stage in initial['stages'])
+-    checks['stage_records_complete']=all(value['version']==1 and value['contexts']==6 and value['dropped']==value['invalid']==0
++    checks['stage_records_complete']=all(value['version']==2 and value['contexts']==6 and value['dropped']==value['invalid']==0
+         and len(value['stages'])==6 and all(len(stage)==5 and stage[0]==stage[3]==stage[4] for stage in value['stages']) for value in [initial,*rows])
++    checks['fresh_probe_schema']=diag.get('schema')=='voxshift-cold-stage01-static-controls-telemetry-v2'
++    checks['owner_live_once_before_release']=all(value['owner_allocations']==1 and value['owner_releases']==0
++        and value['owner_live']==1 and value['terminal_read']==0 and value['owner_allocation_failures']==value['lifecycle_errors']==0
++        for value in [initial,*rows])
++    terminal=data['released']
++    checks['release_ack_and_terminal_owner']=data['release_ack']==1 and data['released_before_mpc_close'] is True and (
++        terminal['version']==2 and terminal['owner_allocations']==terminal['owner_releases']==1 and terminal['owner_live']==0
++        and terminal['terminal_read']==1 and terminal['owner_allocation_failures']==terminal['lifecycle_errors']==0)
++    checks['terminal_snapshot_unchanged_stage_data']=bool(rows) and terminal['stages']==rows[-1]['stages'] and terminal['dropped']==terminal['invalid']==0
+     checks['monotonic_cumulatives']=all(all(after>=before for current,previous in zip(row['stages'],prior['stages'])
+         for after,before in zip(current,previous)) for prior,row in zip([initial,*rows],rows))
+     checks['tick_analysis_cache_calls']=all(all(row['stages'][stage][0]==128*(index+1) for stage in (0,1,2)) for index,row in enumerate(rows))
+--- 01/execute_cold_stage01.py
++++ 02-normalized/execute_cold_stage01.py
+@@ -120,6 +120,35 @@
+     return result
+ 
+ 
++def native_evidence(path,bindings,prefix_hash,device_window):
++    summary=ident(path);value=json.loads(Path(path).read_text())
++    required={composition+'-'+role for composition in COMPOSITIONS for role in ROLES}
++    if (value.get('schema')!='voxshift-cold-stage01-execution-result-v1' or value.get('target')!='native'
++            or value.get('status')!='completed_diagnostic_all_partner_identity_pass'
++            or value.get('all_partner_identity_pass') is not True or set(value.get('captures',{}))!=required
++            or value['cohort_bindings']!=bindings or value['input_sha256']!=prefix_hash
++            or set(value.get('identity_commands',{}))!=set(COMPOSITIONS)
++            or set(value.get('identity_reports',{}))!=set(COMPOSITIONS)):
++        raise ValueError('Matching passing ABI2 native diagnostic and command receipts required')
++    if device_window==value['quiet_window']:raise ValueError('Device needs a fresh root quiet-window name')
++    proof={'summary':summary,'identity_reports':value['identity_reports'],
++           'identity_commands':value['identity_commands'],'capture_records':{}}
++    for composition in COMPOSITIONS:
++        command_id=value['identity_commands'][composition];gate_id=value['identity_reports'][composition]
++        verify_artifacts(command_id);verify_artifacts(gate_id)
++        command=json.loads(Path(command_id['path']).read_text());gate=json.loads(Path(gate_id['path']).read_text())
++        if (command.get('returncode')!=0 or command.get('validator')!=bindings['validator']
++                or command.get('gate')!=gate_id or gate.get('pass') is not True
++                or gate.get('schema')!='voxshift-cold-stage01-output-identity-gate-v1'
++                or gate.get('composition')!=composition):
++            raise ValueError('Native validator requires BOTH returncode0 and matching JSONpass/command binding')
++    for name,entry in value['captures'].items():
++        if entry.get('status')!='captured' or entry.get('returncode')!=0:
++            raise ValueError('Every native partner process must exit successfully')
++        verify_artifacts(entry['record']);proof['capture_records'][name]=entry['record']
++    return proof
++
++
+ def plan(args):
+     if args.output.exists():raise FileExistsError(args.output)
+     if not args.quiet_window:raise ValueError('Root must name the target serial window')
+@@ -128,21 +157,14 @@
+     data,case=load_module(HERE/'case_cold_stage01.py','cold_stage01_source_plan').selected_input()
+     if data.shape!=(16384,2) or not np.isfinite(data).all():raise ValueError('Fixed source prefix differs')
+     prefix_hash=hashlib.sha256(data.astype('<f4').tobytes()).hexdigest()
+-    native=None
++    native=None;native_proof=None
+     if args.target=='device':
+-        if args.native_summary is None:raise ValueError('Passing native four-partner diagnostic is mandatory before device plan')
+-        native=ident(args.native_summary);value=json.loads(args.native_summary.read_text())
+-        if (value.get('target')!='native' or value.get('status')!='completed_diagnostic_all_partner_identity_pass'
+-                or value.get('all_partner_identity_pass') is not True or len(value.get('captures',{}))!=4
+-                or value['cohort_bindings']!=bindings or value['input_sha256']!=prefix_hash):
+-            raise ValueError('Matching passing native diagnostic required')
+-        if args.quiet_window==value['quiet_window']:raise ValueError('Device plan needs a fresh root quiet-window name')
+-        for item in value['identity_reports'].values():
+-            verify_artifacts(item)
+-            if json.loads(Path(item['path']).read_text()).get('pass') is not True:raise ValueError('Native partner identity gate failed')
++        if args.native_summary is None:raise ValueError('Passing fresh ABI2 native diagnostic is mandatory')
++        native_proof=native_evidence(args.native_summary,bindings,prefix_hash,args.quiet_window)
++        native=native_proof['summary']
+     entries=entries_for(bindings,args.target,case)
+     value={'schema':'voxshift-cold-stage01-execution-plan-v1','target':args.target,'quiet_window':args.quiet_window,
+-        'cohort_bindings':bindings,'native_prerequisite':native,'case':case,'input_sha256':prefix_hash,
++        'cohort_bindings':bindings,'native_prerequisite':native,'native_proof':native_proof,'case':case,'input_sha256':prefix_hash,
+         'rate':44100,'block':128,'callbacks':128,'frames':16384,'entries':entries,
+         'remote_adapter':ident(args.remote_adapter),'sdk_snapshot':str(args.sdk_snapshot.resolve(strict=True)),
+         'remote_source':ident(args.sdk_snapshot/'sdk/scripts/mpc_remote.py'),
+@@ -164,7 +186,12 @@
+             value['entries']!=entries_for(value['cohort_bindings'],value['target'],value['case']) or
+             value['host']!=('192.168.1.20' if value['target']=='device' else None)):
+         raise ValueError('Prospective target, prefix, commands or partner order changed')
+-    if value['target']=='device' and value['native_prerequisite'] is None:raise ValueError('Native prerequisite missing')
++    if value['target']=='device':
++        if value['native_prerequisite'] is None:raise ValueError('Native prerequisite missing')
++        expected=native_evidence(value['native_prerequisite']['path'],value['cohort_bindings'],value['input_sha256'],value['quiet_window'])
++        if expected!=value['native_proof']:raise ValueError('Native summary/validator-command evidence changed')
++    elif value.get('native_proof') is not None:
++        raise ValueError('Unexpected native prerequisite for native plan')
+     return value
+ 
+ 
+@@ -174,7 +201,7 @@
+     out=args.output.resolve();out.mkdir(parents=True,exist_ok=False)
+     report={'schema':'voxshift-cold-stage01-execution-result-v1','status':'starting','target':value['target'],
+         'quiet_window':args.quiet_window,'plan':ident(args.plan),'cohort_bindings':value['cohort_bindings'],
+-        'input_sha256':value['input_sha256'],'started_unix':time.time(),'captures':{},'identity_reports':{},
++        'input_sha256':value['input_sha256'],'started_unix':time.time(),'captures':{},'identity_reports':{},'identity_commands':{},'identity_outcomes':{},
+         'device':{},'cleanup':'pending','diagnostic_only':True,'production_cpu_admission':False,
+         'stage_interpretation_performed':False,'all_partner_identity_pass':False}
+     report['run_invocation']=[sys.executable,*sys.argv]
+@@ -235,7 +262,7 @@
+                     write_json(retained,{'argv':argv,'library':entry['library'],'probe':entry['probe'],
+                         'input_sha256':value['input_sha256'],'output_sha256':hashlib.sha256(raw).hexdigest(),
+                         'output_bytes':len(raw),'metadata':observed,'diagnostic_only':True,'production_cpu_admission':False})
+-                    report['captures'][entry['id']].update(status='captured',record=ident(retained),output_sha256=hashlib.sha256(raw).hexdigest());save()
++                    report['captures'][entry['id']].update(status='captured',returncode=0,record=ident(retained),output_sha256=hashlib.sha256(raw).hexdigest());save()
+                     outputs[entry['role']]=audio;metadata_files[entry['role']]=metadata
+                 gate=out/(composition+'-output-identity.json')
+                 command=[sys.executable,str(HERE/'validate_cold_stage01.py'),'--composition',composition,
+@@ -243,11 +270,22 @@
+                     '--plain-metadata',str(metadata_files['uninstrumented']),'--instrumented-metadata',str(metadata_files['instrumented']),
+                     '--output',str(gate)]
+                 checked=subprocess.run(command,text=True,capture_output=True,timeout=60)
+-                write_json(out/(composition+'-identity-command.json'),{'argv':command,'returncode':checked.returncode,'stdout':checked.stdout,'stderr':checked.stderr})
++                command_path=out/(composition+'-identity-command.json')
++                write_json(command_path,{'argv':command,'returncode':checked.returncode,'stdout':checked.stdout,'stderr':checked.stderr,
++                    'validator':value['cohort_bindings']['validator'],'gate':ident(gate) if gate.is_file() else None})
++                report['identity_commands'][composition]=ident(command_path);save()
+                 if not gate.is_file():raise RuntimeError('Partner output gate did not produce a retained result')
+-                report['identity_reports'][composition]=ident(gate);save()
+-                # No cost interpretation. Keep both prospective composition captures even if one identity gate fails.
+-            report['all_partner_identity_pass']=all(json.loads(Path(item['path']).read_text())['pass'] for item in report['identity_reports'].values()) and len(report['captures'])==4
++                gate_result=json.loads(gate.read_text())
++                report['identity_reports'][composition]=ident(gate)
++                report['identity_outcomes'][composition]={'validator_returncode':checked.returncode,
++                    'json_gate_pass':gate_result.get('pass') is True,
++                    'pass':checked.returncode==0 and gate_result.get('pass') is True}
++                save()
++                # No interpretation or retries; preserve both prospective composition captures on an identity failure.
++            report['all_partner_identity_pass']=(set(report['identity_outcomes'])==set(COMPOSITIONS)
++                and all(item['pass'] for item in report['identity_outcomes'].values())
++                and len(report['captures'])==4
++                and all(item.get('returncode')==0 and item.get('status')=='captured' for item in report['captures'].values()))
+             report['status']='completed_diagnostic_all_partner_identity_pass' if report['all_partner_identity_pass'] else 'failed_partner_identity_retained'
+             save()
+         read_plan(args.plan)

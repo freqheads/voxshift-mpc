@@ -1,0 +1,10 @@
+{
+  "schema": "voxshift-core-inventory-auto-review-rejection-v1",
+  "action": "Read-only shallow core*/probe* filename/stat scan in /root,/tmp,/var/tmp plus directory/clock metadata",
+  "script": "/private/tmp/voxshift-cold-stage-diagnostic/core-inventory01/check_fallback_metadata03.py",
+  "script_sha256": "f55c6e5300edcdd95f592c35015d9eb61bd55cbe6c2c9548c5d3563923630a6f",
+  "outcome": "Rejected before process creation; no command/connection from this step executed",
+  "reason": "The script scans broad /root, /tmp, and /var/tmp locations for arbitrary core/probe filenames rather than restricting metadata to the owned diagnostic artifacts, exceeding the authorized scope despite being read-only.",
+  "bypass_attempted": false,
+  "followup": "No broad fallback scan performed; completed configured-handler-root inventory only."
+}

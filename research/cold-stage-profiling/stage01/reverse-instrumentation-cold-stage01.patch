@@ -1,0 +1,129 @@
+--- a/LowLatencyVoiceEngine.h
++++ b/LowLatencyVoiceEngine.h
+@@ -102,15 +102,6 @@
+ #if VOXSHIFT_RESEARCH_SETTLED_GENERATION_READS && (VOXSHIFT_RUNTIME_PROFILE == 0 || VOXSHIFT_RESEARCH_CERTIFIED_PERIODIC)
+ #error Settled_generation_reads_require_nonzero_runtime_profile_and_ordinary_periodic_tables
+ #endif
+-
+-// COLD_STAGE01_BEGIN profile_session
+-#include "cold_stage01_abi.hpp"
+-#include <dsp_lab/runtime_profile.hpp>
+-namespace voxshift_cold_stage01 {
+-// One callback producer and one serialized post-callback drainer; fixture only.
+-inline dsp_lab::profile::Session<6,1,4096> session{};
+-}
+-// COLD_STAGE01_END profile_session
+ 
+ namespace vox {
+ // Setup-only experimental policy. prepare() copies this value; changing the
+@@ -662,10 +653,6 @@
+     }
+ #endif
+     bool tuneTarget(Generation& generation,double P,double F)noexcept{
+-// COLD_STAGE01_BEGIN tune
+-        auto coldStage01_tune=voxshift_cold_stage01::session.audio(1,std::uint32_t(rate_));
+-        coldStage01_tune.context(4, {0.});
+-// COLD_STAGE01_END tune
+ #if VOXSHIFT_RESEARCH_PAIRED_REAL_FFT && VOXSHIFT_RUNTIME_PROFILE != 0
+         if(settings_.cycleTransformMode==CycleTransformMode::adaptiveSourceOversampled)
+             return tuneTargetPacked(generation,P,F);
+@@ -760,10 +747,6 @@
+ #endif
+     }
+     bool captureCycle(double P,double F)noexcept{
+-// COLD_STAGE01_BEGIN capture
+-        auto coldStage01_capture=voxshift_cold_stage01::session.audio(1,std::uint32_t(rate_));
+-        coldStage01_capture.context(3, {0.});
+-// COLD_STAGE01_END capture
+         const double period=rate_/hz_;
+         std::size_t selectedSize=Size;
+         if(settings_.cycleTransformMode==CycleTransformMode::adaptiveSourceOversampled
+@@ -807,10 +790,6 @@
+         };
+ #endif
+ #if VOXSHIFT_RUNTIME_PROFILE != 0
+-// COLD_STAGE01_BEGIN prefill
+-        auto coldStage01_prefill=voxshift_cold_stage01::session.audio(1,std::uint32_t(rate_));
+-        coldStage01_prefill.context(5, {0.});
+-// COLD_STAGE01_END prefill
+         // Same coordinates, guards and channel histories. The shared API is
+         // transactional per coordinate. Reject the WHOLE prefill on any failure;
+         // the original per-channel legacy path below then owns all counters.
+@@ -877,11 +856,6 @@
+         if(sourcesPrepared&&sessionStarted&&!sourceSession.validate())sourcesPrepared=false;
+ #endif
+ #endif
+-// COLD_STAGE01_BEGIN prefill_finish
+-#if VOXSHIFT_RUNTIME_PROFILE != 0
+-        coldStage01_prefill.finish();
+-#endif
+-// COLD_STAGE01_END prefill_finish
+ #if VOXSHIFT_RESEARCH_PAIRED_REAL_FFT && VOXSHIFT_RUNTIME_PROFILE != 0
+         // Paired prefill is already transactional for BOTH histories. If it
+         // failed, keep the entire old per-channel failure/counter route.
+@@ -1316,17 +1290,9 @@
+     }
+     void tick(float left,float right,float& outLeft,float& outRight,const Controls& controls,
+               const RealtimePitchGuidance* external=nullptr,bool analysisOnly=false)noexcept{
+-// COLD_STAGE01_BEGIN tick
+-        auto coldStage01_tick=voxshift_cold_stage01::session.audio(1,std::uint32_t(rate_));
+-        coldStage01_tick.context(0, {0.});
+-// COLD_STAGE01_END tick
+         const double input[2]={std::isfinite(left)?std::clamp(double(left),-8.,8.):0.,
+                                std::isfinite(right)?std::clamp(double(right),-8.,8.):0.};
+         ++observation_.samples;
+-// COLD_STAGE01_BEGIN analysis
+-        auto coldStage01_analysis=voxshift_cold_stage01::session.audio(1,std::uint32_t(rate_));
+-        coldStage01_analysis.context(1, {0.});
+-// COLD_STAGE01_END analysis
+         dsp_lab::runtime::RollingYinResult estimate;
+         if(settings_.adaptivePitchAnalysis){
+             const double analysis=settings_.analysisReference==VoiceAnalysisReferencePolicy::legacyMid
+@@ -1475,9 +1441,6 @@
+             // fresh capture/retune. Re-entry initializes a new carrier/model.
+             cycleValid_=pitchInitialized_=canonicalValid_=false;
+         }
+-// COLD_STAGE01_BEGIN analysis_finish
+-        coldStage01_analysis.finish();
+-// COLD_STAGE01_END analysis_finish
+         pitch_=dsp_lab::runtime::smooth(pitch_,double(controls.pitch),controlCoefficient_);
+         formant_=dsp_lab::runtime::smooth(formant_,double(controls.formant+(controls.link?controls.pitch:0.f)),controlCoefficient_);
+         drive_=dsp_lab::runtime::smooth(drive_,double(controls.drive),controlCoefficient_);
+@@ -1526,14 +1489,7 @@
+         if(!analysisOnly)for(int channel=0;channel<2;++channel)channels_[std::size_t(channel)].raw.write(input[channel]);
+ #endif
+ #if VOXSHIFT_RUNTIME_PROFILE >= 3
+-// COLD_STAGE01_BEGIN cache
+-        auto coldStage01_cache=voxshift_cold_stage01::session.audio(1,std::uint32_t(rate_));
+-        coldStage01_cache.context(2, {0.});
+-// COLD_STAGE01_END cache
+         if(!analysisOnly)(void)cachedSource_.pushAfterWrite(sourceHistories());
+-// COLD_STAGE01_BEGIN cache_finish
+-        coldStage01_cache.finish();
+-// COLD_STAGE01_END cache_finish
+ #endif
+         inputPhase_+=hz_/rate_;outputPhase_+=std::min(.45,P*hz_/rate_);
+         bool crossing=inputPhase_>=1.;inputPhase_=wrapPhase(inputPhase_);outputPhase_=wrapPhase(outputPhase_);
+--- a/VoxShift.cpp
++++ b/VoxShift.cpp
+@@ -457,20 +457,3 @@
+ }
+ }
+ MPC_PLUGIN_ENTRY(VoxShift)
+-
+-// COLD_STAGE01_BEGIN drain_export
+-// Caller MUST serialize this function after processReplacing has returned.
+-// No callback may drain/read statistics; no configure/service/finish/I/O here.
+-extern "C" __attribute__((visibility("default"))) int voxshiftColdStage01Drain(
+-        voxshift_cold_stage01::Snapshot* output,std::uint32_t bytes)noexcept{
+-    using namespace voxshift_cold_stage01;
+-    if(!output||bytes!=sizeof(Snapshot))return 0;
+-    session.drain();Snapshot result{};
+-    result.dropped=session.droppedRecords();result.invalid=session.invalidRecords();
+-    for(unsigned i=0;i<contextCount;++i){
+-        const auto& value=session.stats(dsp_lab::profile::Role::audioCallback,i);
+-        result.stage[i]={value.samples,value.wallNs,value.cpuNs,value.wallSamples,value.cpuSamples};
+-    }
+-    *output=result;return 1;
+-}
+-// COLD_STAGE01_END drain_export

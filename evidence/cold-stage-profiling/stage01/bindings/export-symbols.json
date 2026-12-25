@@ -1,0 +1,140 @@
+{
+  "schema": "voxshift-coldstage01-readonly-nm-inspection-v1",
+  "scope": "nm inspection only; no library load or VSTPluginMain/process execution",
+  "records": [
+    {
+      "project": "full26-uninstrumented",
+      "target": "native",
+      "argv": [
+        "/usr/bin/nm",
+        "-gU",
+        "/private/tmp/voxshift-cold-stage-diagnostic/projects/full26/uninstrumented/build/native/voxshift.dylib"
+      ],
+      "binary_sha256": "645e423e4c425de1e8d8e60d951cfceb748cd47a165d0470e57bdbde80a7b618",
+      "returncode": 0,
+      "stdout": "00000000000005d8 T _VSTPluginMain\n0000000000000718 T _main_macho\n",
+      "stderr": ""
+    },
+    {
+      "project": "full26-instrumented",
+      "target": "arm64",
+      "argv": [
+        "/usr/bin/nm",
+        "-gU",
+        "/private/tmp/voxshift-cold-stage-diagnostic/projects/full26/instrumented/build/FreqHeads - VST - VoxShift/VST/voxshift-arm64.so"
+      ],
+      "binary_sha256": "78ebe88a02438fc45bd9676f28f25a9a6277f2a99dc953cc4979a768979c2c5e",
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "/private/tmp/voxshift-cold-stage-diagnostic/projects/full26/instrumented/build/FreqHeads - VST - VoxShift/VST/voxshift-arm64.so: no symbols\n"
+    },
+    {
+      "project": "full26-instrumented",
+      "target": "native",
+      "argv": [
+        "/usr/bin/nm",
+        "-gU",
+        "/private/tmp/voxshift-cold-stage-diagnostic/projects/full26/instrumented/build/native/voxshift.dylib"
+      ],
+      "binary_sha256": "c1db3bb5d5bdcc77fb734a1e8b8f6ba3720dbd3f756a7f76649c8f4da2823892",
+      "returncode": 0,
+      "stdout": "0000000000000700 T _VSTPluginMain\n0000000000000840 T _main_macho\n0000000000000844 T _voxshiftColdStage01Drain\n",
+      "stderr": ""
+    },
+    {
+      "project": "fft27-uninstrumented",
+      "target": "native",
+      "argv": [
+        "/usr/bin/nm",
+        "-gU",
+        "/private/tmp/voxshift-cold-stage-diagnostic/projects/fft27/uninstrumented/build/native/voxshift.dylib"
+      ],
+      "binary_sha256": "b7796b565956174455fa5fd46d178386f6edddde77268afaa4858d52ba9da38c",
+      "returncode": 0,
+      "stdout": "00000000000005d8 T _VSTPluginMain\n0000000000000718 T _main_macho\n",
+      "stderr": ""
+    },
+    {
+      "project": "fft27-instrumented",
+      "target": "arm64",
+      "argv": [
+        "/usr/bin/nm",
+        "-gU",
+        "/private/tmp/voxshift-cold-stage-diagnostic/projects/fft27/instrumented/build/FreqHeads - VST - VoxShift/VST/voxshift-arm64.so"
+      ],
+      "binary_sha256": "28729ac4075a00f6d44d6ad2cd9c8687c371cd03d41c4b1dcf224cd98579bc66",
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "/private/tmp/voxshift-cold-stage-diagnostic/projects/fft27/instrumented/build/FreqHeads - VST - VoxShift/VST/voxshift-arm64.so: no symbols\n"
+    },
+    {
+      "project": "fft27-instrumented",
+      "target": "native",
+      "argv": [
+        "/usr/bin/nm",
+        "-gU",
+        "/private/tmp/voxshift-cold-stage-diagnostic/projects/fft27/instrumented/build/native/voxshift.dylib"
+      ],
+      "binary_sha256": "6702fda0e250740f4392001316d1b82adce3fc8267779e154310d3a25c95fb61",
+      "returncode": 0,
+      "stdout": "0000000000000700 T _VSTPluginMain\n0000000000000840 T _main_macho\n0000000000000844 T _voxshiftColdStage01Drain\n",
+      "stderr": ""
+    },
+    {
+      "project": "full26-uninstrumented",
+      "target": "arm64-dynamic",
+      "argv": [
+        "/usr/bin/nm",
+        "-D",
+        "--defined-only",
+        "/private/tmp/voxshift-cold-stage-diagnostic/projects/full26/uninstrumented/build/FreqHeads - VST - VoxShift/VST/voxshift-arm64.so"
+      ],
+      "binary_sha256": "5e833785d0b09bb5530da317f7c7776c4cdfe4de5236cb03faa705db18d2fe95",
+      "returncode": 0,
+      "stdout": "000000000002cd70 T VSTPluginMain\n",
+      "stderr": ""
+    },
+    {
+      "project": "full26-instrumented",
+      "target": "arm64-dynamic",
+      "argv": [
+        "/usr/bin/nm",
+        "-D",
+        "--defined-only",
+        "/private/tmp/voxshift-cold-stage-diagnostic/projects/full26/instrumented/build/FreqHeads - VST - VoxShift/VST/voxshift-arm64.so"
+      ],
+      "binary_sha256": "78ebe88a02438fc45bd9676f28f25a9a6277f2a99dc953cc4979a768979c2c5e",
+      "returncode": 0,
+      "stdout": "000000000002ddc0 T VSTPluginMain\n000000000002f620 T voxshiftColdStage01Drain\n",
+      "stderr": ""
+    },
+    {
+      "project": "fft27-uninstrumented",
+      "target": "arm64-dynamic",
+      "argv": [
+        "/usr/bin/nm",
+        "-D",
+        "--defined-only",
+        "/private/tmp/voxshift-cold-stage-diagnostic/projects/fft27/uninstrumented/build/FreqHeads - VST - VoxShift/VST/voxshift-arm64.so"
+      ],
+      "binary_sha256": "3ca6029f90ff6c3cbc4fe635be457411e6e2f0768a2fed862e16ed27363431b0",
+      "returncode": 0,
+      "stdout": "000000000002cd30 T VSTPluginMain\n",
+      "stderr": ""
+    },
+    {
+      "project": "fft27-instrumented",
+      "target": "arm64-dynamic",
+      "argv": [
+        "/usr/bin/nm",
+        "-D",
+        "--defined-only",
+        "/private/tmp/voxshift-cold-stage-diagnostic/projects/fft27/instrumented/build/FreqHeads - VST - VoxShift/VST/voxshift-arm64.so"
+      ],
+      "binary_sha256": "28729ac4075a00f6d44d6ad2cd9c8687c371cd03d41c4b1dcf224cd98579bc66",
+      "returncode": 0,
+      "stdout": "000000000002dd70 T VSTPluginMain\n000000000002f5d0 T voxshiftColdStage01Drain\n",
+      "stderr": ""
+    }
+  ]
+}

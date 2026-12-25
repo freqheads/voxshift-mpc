@@ -1,0 +1,79 @@
+{
+  "schema": "voxshift-cold-stage01-source-review-v1",
+  "status": "source_only_root_review_pending",
+  "reverse_patch_applied_in_memory": {
+    "passed": true,
+    "restored_files": {
+      "LowLatencyVoiceEngine.h": "771515d79927050b668d94818c59777fbb9e596b559961c8e60b4c9315f2cc90",
+      "VoxShift.cpp": "fb6bcaa1684e6c576197c3e26675cc5869de1b5a501b2052f36e094cdee31dc9"
+    },
+    "all14_original_source_bytes_match": true
+  },
+  "engine_shape": "No members added; only reversible function-scope hooks and namespace-global inline shared Session",
+  "six_scopes": true,
+  "shared_profile_header": {
+    "path": "/private/tmp/voxshift-fft-published27-env/lib/python3.13/site-packages/dsp_lab/include/dsp_lab/runtime_profile.hpp",
+    "sha256": "98930cba8b6442f8414cd3d3466c42e280b0ba014966de4dddaef2856ec5f658",
+    "session": "dsp_lab::profile::Session<6,1,4096>",
+    "clock": "dsp_lab::profile::ThreadClock",
+    "worker_boundary": "Only exported post-callback Session::drain() and Session::stats(); never Session::configure/service/finish. AudioScope::finish enqueues only and is intentionally used inside the callback."
+  },
+  "original_probe_preservation": {
+    "native13_identity_and_control_setup_text_exact": true,
+    "control_subtree_sha256": "7e67bb77f4bd54d244d596e884f5608597db6836693513e1f1ce0d4b6964510e",
+    "entire_original_callback_lambda_timer_and_cpu_endpoint_subtree_text_exact": true,
+    "clock_subtree_sha256": "5254dbcf8c4d72bb7550a541e66fa9b4888cf09f7593a28682b71800ccc4b451",
+    "drain_after_subtree": true,
+    "vectors_allocated_before_load": true
+  },
+  "probe_patch_scope": [
+    "Include POD ABI",
+    "POD-only snapshot formatting/ABI checks",
+    "Preallocated cumulative rows",
+    "dlsym existing SDK Library.handle after preparation",
+    "Initial safe snapshot after prepare",
+    "Post-callback snapshot after timer and CPU endpoints",
+    "Diagnostic metadata fields; original callback columns retained"
+  ],
+  "nested_overlap": "Inclusive stages; never sum or treat diagnostic clock overhead as production timing",
+  "sdk_export_maps": {
+    "uninstrumented": "Byte-exact original exports.map",
+    "instrumented": "Adds only voxshiftColdStage01Drain; all SDK sources linked unchanged"
+  },
+  "python_source_parses": {
+    "build_cold_stage01.py": {
+      "syntax_parsed_only": true,
+      "sha256": "a057df1fb547463d99f134e995780b4d5404f73eca3e48ba053f7194badb84e4"
+    },
+    "build_probe_cold_stage01.py": {
+      "syntax_parsed_only": true,
+      "sha256": "cbc45488d4ce710c27ba5bd6ab7039ed559257c8422d03ca7b891937703c2a74"
+    },
+    "case_cold_stage01.py": {
+      "syntax_parsed_only": true,
+      "sha256": "4c73635c812d425768ea1846c1025791e40be58bf0b7682453be71c612638925"
+    },
+    "validate_cold_stage01.py": {
+      "syntax_parsed_only": true,
+      "sha256": "c7b465e1f2d3940ac594efe4c1d46e37b6bd3ed79a7f8d018df8861c3ca66931"
+    }
+  },
+  "scope": {
+    "consumer_source_only": true,
+    "campaign_modules_imported_or_executed": false,
+    "CXX_compiles_or_builds": false,
+    "source_generator_or_audio_read": false,
+    "network_or_device": false,
+    "private_paths_opened": false,
+    "maintained_files_changed": false,
+    "original27_evidence_changed": false,
+    "child_agents_spawned": false
+  },
+  "pending": [
+    "Root source/ABI/export/recipe review and quiet-window END",
+    "Compile native and ARM partners/probe with exact receipts",
+    "Original input full-hash validation and128-callback prefix capture using existing host/remote",
+    "Each composition exact uninstrumented/instrumented output/control gate",
+    "Zero dropped/invalid and complete thread/wall clocks before cost interpretation"
+  ]
+}

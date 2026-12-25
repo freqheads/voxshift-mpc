@@ -1,0 +1,52 @@
+{
+  "schema": "voxshift-cold-stage01-process-failure-diagnostic-v1",
+  "prior_failure_sha256": "49e70958d359856d6a2a8dd1c59415f7f01a267ed7be7fc6558d4020ec95d2d0",
+  "entry": {
+    "id": "full26-instrumented",
+    "composition": "full26",
+    "role": "instrumented",
+    "probe": {
+      "path": "/private/tmp/voxshift-cold-stage-diagnostic/probe-cold-stage01-arm64",
+      "sha256": "222a6f25f5e5082eb12abb628076f929edf7370304d7f11f82afe6c933086bb2"
+    },
+    "library": {
+      "path": "/private/tmp/voxshift-cold-stage-diagnostic/projects/full26/instrumented/build/FreqHeads - VST - VoxShift/VST/voxshift-arm64.so",
+      "sha256": "78ebe88a02438fc45bd9676f28f25a9a6277f2a99dc953cc4979a768979c2c5e"
+    },
+    "argv_template": [
+      "/private/tmp/voxshift-cold-stage-diagnostic/probe-cold-stage01-arm64",
+      "/private/tmp/voxshift-cold-stage-diagnostic/projects/full26/instrumented/build/FreqHeads - VST - VoxShift/VST/voxshift-arm64.so",
+      "44100",
+      "128",
+      "OWNED_METADATA_JSON",
+      "12",
+      "-12",
+      "1",
+      "0",
+      "0",
+      "100",
+      "0",
+      "0",
+      "0"
+    ]
+  },
+  "input_sha256": "3694c220622d732d7cec346840710a86a35379b1d0d92e7748d98b6da4fe323b",
+  "diagnostic_only": true,
+  "cost_interpretation": false,
+  "production_cpu_admission": false,
+  "started_unix": 1798174170.004468,
+  "wrapped_command": "/tmp/voxshift-cold-failure01.5HQSMb/probe /tmp/voxshift-cold-failure01.5HQSMb/plugin.so 44100 128 /tmp/voxshift-cold-failure01.5HQSMb/metadata.json 12 -12 1 0 0 100 0 0 0 2>/tmp/voxshift-cold-failure01.5HQSMb/process-stderr.txt; voxshift_cold_child_rc=$?; printf '%s\n' \"$voxshift_cold_child_rc\" >/tmp/voxshift-cold-failure01.5HQSMb/process-status.txt; exit 0",
+  "ssh_status": 0,
+  "ssh_stderr": "",
+  "returned_bytes": 131072,
+  "returned_sha256": "d7fa1eccc4ec9f9bb9c3b950e1382ef35aa8e6010d39e3af253932842c12749e",
+  "child_status": "139",
+  "child_stderr": "Segmentation fault (core dumped)\n",
+  "metadata_read": {
+    "status": 0,
+    "stderr": ""
+  },
+  "metadata_sha256": "15fef494f2f40b66b6f86fd46c505529fd4569d3baabc782f67d748c221c4d89",
+  "cleanup": "Exact owned failure-diagnostic files and empty directory removed; no audio retained",
+  "ended_unix": 1798174171.256541
+}

@@ -1,0 +1,121 @@
+{
+  "schema": "voxshift-owned-diagnostic-core-inventory-v1",
+  "created_utc": "2026-12-25T04:57:37.755812+00:00",
+  "reviewer": "/root/production_promotion_audit",
+  "status": "completed-limited-configured-handler-root-inventory-no-owned-candidates",
+  "transport": "Existing SDK VerifiedRemote with original strict known-host policy; no raw SSH invocation by inventory",
+  "remote_adapter": {
+    "path": "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/comparison/rolling100_arm_functional.py",
+    "sha256": "62d5558da388f7668645a8d2bba8805e86bd42fdeb8edc36a624ec76142b7bd0"
+  },
+  "remote_source": {
+    "path": "/private/tmp/voxshift-latency2/root/sdk-build014/freeze/sdk/scripts/mpc_remote.py",
+    "sha256": "4b5d18be800538e7abe1acf46e17fbb1879cf43f97e933ad23bdea606f55aa5e"
+  },
+  "scope": "Helper executable metadata/strings and exact configured handler paths. No dump payload, unrelated coredump/log/metadata body or private audio opened.",
+  "handler": {
+    "path": "/usr/bin/az01-coredump",
+    "stat": "path=/usr/bin/az01-coredump dev=65024 ino=584 size=67568 blocks=40 mtime=1795971889 ctime=1796050921 mode=81ed uid=0 gid=0",
+    "format_evidence": [
+      "/data/coredumps",
+      "/data/coredumps.enabled",
+      "/usr/lib/az01-coredump/choose-dump-directory",
+      "%s.%04d-%02d-%02dT%02d%02d%02dZ",
+      "%s.core.zst",
+      "%s.metadata",
+      "PID=%d",
+      "comm=%s",
+      "signal=%d",
+      "timestamp=%lld"
+    ],
+    "inference_limit": "Strings identify likely path/gate/format, not complete executable controlflow. Missing marker is consistent with disabled dump persistence but does not alone prove where every possible code path writes."
+  },
+  "failure_windows": [
+    {
+      "source": "/private/tmp/voxshift-cold-stage-diagnostic/device-run01/summary.json",
+      "sha256": "49e70958d359856d6a2a8dd1c59415f7f01a267ed7be7fc6558d4020ec95d2d0",
+      "started_unix": 1798173959.420773,
+      "ended_unix": 1798173962.589015,
+      "started_utc": "2026-12-25T04:45:59.420773+00:00",
+      "ended_utc": "2026-12-25T04:46:02.589015+00:00",
+      "expected_probe_basename": "probe-instrumented",
+      "comm_observation": "Filename expectation only; terminated process comm was not directly observed. Kernel comm may be truncated.",
+      "status": "failed_retained",
+      "evidence": "Initial instrumented process transport failure; only uninstrumented capture completed in summary."
+    },
+    {
+      "source": "/private/tmp/voxshift-cold-stage-diagnostic/failure-details01/result.json",
+      "sha256": "8558b8572ff3309fab9011047cc2a41ae6f4d8d4c2b69bea652ba0dcec5ad7fd",
+      "started_unix": 1798174170.004468,
+      "ended_unix": 1798174171.256541,
+      "started_utc": "2026-12-25T04:49:30.004468+00:00",
+      "ended_utc": "2026-12-25T04:49:31.256541+00:00",
+      "expected_probe_basename": "probe",
+      "comm_observation": "Wrapped child argv basename probe; terminated process comm not read from a core/metadata file.",
+      "child_status": "139",
+      "child_stderr": "Segmentation fault (core dumped)\n",
+      "returned_bytes": 131072,
+      "evidence": "Outer wrapper observed child139 after full131072returned bytes and metadata; no additional probe execution by inventory."
+    }
+  ],
+  "exact_paths_observed_absent": [
+    "/data/coredumps",
+    "/data/coredumps.enabled",
+    "/usr/lib/az01-coredump/choose-dump-directory"
+  ],
+  "configured_root_probe_prefix_scan": {
+    "command": "find /data/coredumps -maxdepth 1 -type f -name 'probe*' -exec stat -c 'path=%n dev=%d ino=%i size=%s blocks=%b mtime=%Y ctime=%Z mode=%f uid=%u gid=%g type=%F' {} +",
+    "returncode": 1,
+    "stderr": "find: /data/coredumps: No such file or directory",
+    "result": "Configured root absent; no probe-prefixed candidate file metadata returned."
+  },
+  "owned_candidate_paths": [],
+  "owned_candidate_stat_ids": [],
+  "owned_candidate_bytes_observed": 0,
+  "matching_comm_and_failure_times": [],
+  "deletion_recommendation": {
+    "action": "Delete nothing. No verified owned diagnostic dump candidate was found in the configured location.",
+    "deletion_performed": false,
+    "bytes_deleted": 0,
+    "owner_verification_required_for_any_future_candidate": true,
+    "not_authorized": "No device settings/install/restart/build, additional capture, crash generation, unrelated file content reads or dump deletion performed."
+  },
+  "coverage_limits": [
+    "No exhaustive device-wide dump absence claim. Alternate locations and contents remain unsearched.",
+    "The handler default directory, enable marker and directory-choice helper were all absent in exact-path stat reads. readlink -f printed /data/coredumps despite nonexistence and is not treated as existence evidence.",
+    "Shell text (core dumped) does not establish a persisted file.",
+    "Automatic approval review rejected a broader shallow fallback metadata scan of /root,/tmp,/var/tmp as exceeding owned-artifact scope. That action did not run and was not bypassed.",
+    "Initial sandbox network denial was retained; approved elevated executions used the same SDK VerifiedRemote solely for authorized read-only handler/path inspection.",
+    "No source archive or original experiment evidence was modified."
+  ],
+  "records": {
+    "discover_handler01.py": {
+      "path": "/private/tmp/voxshift-cold-stage-diagnostic/core-inventory01/discover_handler01.py",
+      "sha256": "58cc3314d38d0b3b851cee9abb3370fc7d0e564af8977c5eb6fa866825b7a00c"
+    },
+    "handler-discovery01-sandbox-attempt001.json": {
+      "path": "/private/tmp/voxshift-cold-stage-diagnostic/core-inventory01/handler-discovery01-sandbox-attempt001.json",
+      "sha256": "fa70a0cfd4fbefd800f74b2b8925c3e62be3b277b8730d8bfcda57667901602c"
+    },
+    "handler-discovery01.json": {
+      "path": "/private/tmp/voxshift-cold-stage-diagnostic/core-inventory01/handler-discovery01.json",
+      "sha256": "76602e5c79b5a8eea2de6f8c77d0c6d64b79efc0e9369075de5850d84b96c747"
+    },
+    "discover_directories02.py": {
+      "path": "/private/tmp/voxshift-cold-stage-diagnostic/core-inventory01/discover_directories02.py",
+      "sha256": "1a27cc10a1973f4dac9632c1a1e9cbd75218e40c78535dfdb57a654404d49719"
+    },
+    "directory-discovery02.json": {
+      "path": "/private/tmp/voxshift-cold-stage-diagnostic/core-inventory01/directory-discovery02.json",
+      "sha256": "debbf5de6646fe34d19e497c23b679571370a53f30f7628e82f97f373e891d57"
+    },
+    "check_fallback_metadata03.py": {
+      "path": "/private/tmp/voxshift-cold-stage-diagnostic/core-inventory01/check_fallback_metadata03.py",
+      "sha256": "f55c6e5300edcdd95f592c35015d9eb61bd55cbe6c2c9548c5d3563923630a6f"
+    },
+    "fallback-metadata03-auto-review-rejection.json": {
+      "path": "/private/tmp/voxshift-cold-stage-diagnostic/core-inventory01/fallback-metadata03-auto-review-rejection.json",
+      "sha256": "3700dfe25f96e68b74ac64826f0a09a8c789de528eb1302b899bb46e87a22f68"
+    }
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "schema": "voxshift-cold-stage02-readonly-local-symbol-inspection-v1",
+  "scope": "Existing nm only; no library load, VSTPluginMain or processing",
+  "records": [
+    {
+      "artifact": "full26-uninstrumented-arm64",
+      "argv": [
+        "/usr/bin/nm",
+        "-D",
+        "--defined-only",
+        "/private/tmp/voxshift-cold-stage02/projects/full26/uninstrumented/build/FreqHeads - VST - VoxShift/VST/voxshift-arm64.so"
+      ],
+      "returncode": 0,
+      "stdout": "000000000002cd70 T VSTPluginMain\n",
+      "stderr": "",
+      "binary_sha256": "5e833785d0b09bb5530da317f7c7776c4cdfe4de5236cb03faa705db18d2fe95"
+    },
+    {
+      "artifact": "full26-uninstrumented-native",
+      "argv": [
+        "/usr/bin/nm",
+        "-gU",
+        "/private/tmp/voxshift-cold-stage02/projects/full26/uninstrumented/build/native/voxshift.dylib"
+      ],
+      "returncode": 0,
+      "stdout": "00000000000005d0 T _VSTPluginMain\n0000000000000710 T _main_macho\n",
+      "stderr": "",
+      "binary_sha256": "ef5be13a488ad956117e8d720d47d8795a5e2085998345a4fa892c6606ba62e7"
+    },
+    {
+      "artifact": "full26-instrumented-arm64",
+      "argv": [
+        "/usr/bin/nm",
+        "-D",
+        "--defined-only",
+        "/private/tmp/voxshift-cold-stage02/projects/full26/instrumented/build/FreqHeads - VST - VoxShift/VST/voxshift-arm64.so"
+      ],
+      "returncode": 0,
+      "stdout": "000000000002cf80 T VSTPluginMain\n000000000002e7e0 T voxshiftColdStage02Drain\n",
+      "stderr": "",
+      "binary_sha256": "bd1ae61cce1d3d99abbdc4e64a233ad8b5e23dd9d32d8785a6deee449eb5f5cb"
+    },
+    {
+      "artifact": "full26-instrumented-native",
+      "argv": [
+        "/usr/bin/nm",
+        "-gU",
+        "/private/tmp/voxshift-cold-stage02/projects/full26/instrumented/build/native/voxshift.dylib"
+      ],
+      "returncode": 0,
+      "stdout": "0000000000000668 T _VSTPluginMain\n00000000000007a8 T _main_macho\n00000000000007ac T _voxshiftColdStage02Drain\n",
+      "stderr": "",
+      "binary_sha256": "34603070127b5e9cf587c42c825766acae2699439402203147ed8240a4190564"
+    },
+    {
+      "artifact": "fft27-uninstrumented-arm64",
+      "argv": [
+        "/usr/bin/nm",
+        "-D",
+        "--defined-only",
+        "/private/tmp/voxshift-cold-stage02/projects/fft27/uninstrumented/build/FreqHeads - VST - VoxShift/VST/voxshift-arm64.so"
+      ],
+      "returncode": 0,
+      "stdout": "000000000002cd30 T VSTPluginMain\n",
+      "stderr": "",
+      "binary_sha256": "3ca6029f90ff6c3cbc4fe635be457411e6e2f0768a2fed862e16ed27363431b0"
+    },
+    {
+      "artifact": "fft27-uninstrumented-native",
+      "argv": [
+        "/usr/bin/nm",
+        "-gU",
+        "/private/tmp/voxshift-cold-stage02/projects/fft27/uninstrumented/build/native/voxshift.dylib"
+      ],
+      "returncode": 0,
+      "stdout": "00000000000005d0 T _VSTPluginMain\n0000000000000710 T _main_macho\n",
+      "stderr": "",
+      "binary_sha256": "01f5415bdc3489c53329c2863fb921d1167d3e00bddcb03bcc1efe9929307e26"
+    },
+    {
+      "artifact": "fft27-instrumented-arm64",
+      "argv": [
+        "/usr/bin/nm",
+        "-D",
+        "--defined-only",
+        "/private/tmp/voxshift-cold-stage02/projects/fft27/instrumented/build/FreqHeads - VST - VoxShift/VST/voxshift-arm64.so"
+      ],
+      "returncode": 0,
+      "stdout": "000000000002cf40 T VSTPluginMain\n000000000002e7a0 T voxshiftColdStage02Drain\n",
+      "stderr": "",
+      "binary_sha256": "b88150e3e7c1a32ea7cc8892e63f7244fc4051e39d58f415711e1b9173503014"
+    },
+    {
+      "artifact": "fft27-instrumented-native",
+      "argv": [
+        "/usr/bin/nm",
+        "-gU",
+        "/private/tmp/voxshift-cold-stage02/projects/fft27/instrumented/build/native/voxshift.dylib"
+      ],
+      "returncode": 0,
+      "stdout": "0000000000000668 T _VSTPluginMain\n00000000000007a8 T _main_macho\n00000000000007ac T _voxshiftColdStage02Drain\n",
+      "stderr": "",
+      "binary_sha256": "f93869407f392667ca79a4d64d95517fb25a66cea31b44ead2064c03dcfccba0"
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+--- /private/tmp/voxshift-fft-pitch27/alternative_telemetry_probe.cpp
++++ alternative_telemetry_probe_cold_stage01.cpp
+@@ -4,6 +4,7 @@
+ #include "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/scripts/host-sim/host_sim.cpp"
+ #undef main
+ #include <dsp_lab/benchmark.hpp>
++#include "cold_stage01_abi.hpp"
+ #include <array>
+ #include <cfenv>
+ #include <cstdint>
+@@ -12,6 +13,20 @@
+ #endif
+ 
+ namespace {
++void writeColdStage01(FILE* file,const voxshift_cold_stage01::Snapshot& value){
++    std::fprintf(file,"{\"version\":%u,\"bytes\":%u,\"contexts\":%u,\"dropped\":%llu,\"invalid\":%llu,\"stages\":[",value.version,value.bytes,value.contexts,
++        static_cast<unsigned long long>(value.dropped),static_cast<unsigned long long>(value.invalid));
++    for(unsigned i=0;i<voxshift_cold_stage01::contextCount;++i){const auto& s=value.stage[i];
++        std::fprintf(file,"%s[%llu,%llu,%llu,%llu,%llu]",i?",":"",static_cast<unsigned long long>(s.calls),
++            static_cast<unsigned long long>(s.wallNs),static_cast<unsigned long long>(s.cpuNs),
++            static_cast<unsigned long long>(s.wallSamples),static_cast<unsigned long long>(s.cpuSamples));}
++    std::fprintf(file,"]}");
++}
++void readColdStage01(voxshift_cold_stage01::Drain drain,voxshift_cold_stage01::Snapshot& value){
++    if(drain(&value,sizeof(value))!=1||value.version!=voxshift_cold_stage01::abiVersion||
++       value.bytes!=sizeof(value)||value.contexts!=voxshift_cold_stage01::contextCount)
++        throw std::runtime_error("Invalid cold-stage01 POD ABI");
++}
+ int currentCpu(){
+ #if defined(__linux__)
+     return sched_getcpu();
+@@ -58,6 +73,8 @@
+         for(auto& c:inputBlock)c.resize(std::size_t(block));for(auto& c:outputBlock)c.resize(std::size_t(block));
+         std::vector<dsp_lab::benchmark::BatchTiming> rows(callbacks);
+         std::vector<std::array<int,2>> cpuBoundaries(callbacks,std::array<int,2>{-1,-1});
++        std::vector<voxshift_cold_stage01::Snapshot> stageRows(callbacks);
++        voxshift_cold_stage01::Snapshot stageInitial{};
+         const auto fpSetup=fpSnapshot();
+         Report report;report.print=false;Plug plugin;plugin.path=argv[1];
+         g.sampleRate=rate;g.blockSize=block;g.playing=true;
+@@ -75,6 +92,9 @@
+         mpcPrepare(plugin,rate,block);
+         if(plugin.e->initialDelay!=0||disp(plugin.e,effVendorSpecific,0x56784c74,0)!=0)
+             throw std::runtime_error("Expected actual zero-queue rolling plugin");
++        const auto stageDrain=reinterpret_cast<voxshift_cold_stage01::Drain>(dlsym(plugin.lib.handle,"voxshiftColdStage01Drain"));
++        if(!stageDrain)throw std::runtime_error("Missing fixture cold-stage01 export");
++        readColdStage01(stageDrain,stageInitial);
+         const auto fpPreloop=fpSnapshot();
+         for(std::size_t n=0;n<callbacks;++n){
+             for(int i=0;i<block;++i)for(int c=0;c<2;++c)
+@@ -87,6 +107,8 @@
+                 rows[n]=dsp_lab::benchmark::measure_batch(callback,0,1);
+                 cpuBoundaries[n][1]=currentCpu();
+             }else callback();
++            // Timer and CPU endpoint sampling have ENDED before this drain.
++            readColdStage01(stageDrain,stageRows[n]);
+             for(int i=0;i<block;++i)for(int c=0;c<2;++c)
+                 output[2*(n*std::size_t(block)+std::size_t(i))+std::size_t(c)]=outputBlock[std::size_t(c)][std::size_t(i)];
+             g.samplePos+=block;
+@@ -103,7 +125,12 @@
+         for(std::size_t n=0;n<rows.size();++n)std::fprintf(metadata,"%s[%.17g,%.17g,%d,%d]",n?",":"",rows[n].wallSeconds,rows[n].cpuSeconds,cpuBoundaries[n][0],cpuBoundaries[n][1]);
+         std::fprintf(metadata,"],\"cpu_boundaries\":[");
+         for(std::size_t n=0;n<cpuBoundaries.size();++n)std::fprintf(metadata,"%s[%d,%d]",n?",":"",cpuBoundaries[n][0],cpuBoundaries[n][1]);
+-        std::fprintf(metadata,"],\"fp_environment\":{");
++        std::fprintf(metadata,"],\"cold_stage01\":{\"diagnostic_only\":true,\"production_cpu_admission\":false,\"stage_columns\":[\"cumulative_calls\",\"cumulative_wall_ns\",\"cumulative_thread_cpu_ns\",\"wall_valid_samples\",\"cpu_valid_samples\"],\"stage_names\":[");
++        for(unsigned i=0;i<voxshift_cold_stage01::contextCount;++i)std::fprintf(metadata,"%s\"%s\"",i?",":"",voxshift_cold_stage01::stageNames[i]);
++        std::fprintf(metadata,"],\"initial\":");writeColdStage01(metadata,stageInitial);
++        std::fprintf(metadata,",\"after_each_callback\":[");
++        for(std::size_t n=0;n<stageRows.size();++n){if(n)std::fprintf(metadata,",");writeColdStage01(metadata,stageRows[n]);}
++        std::fprintf(metadata,"]},\"fp_environment\":{");
+         writeFpSnapshot(metadata,"setup_before_load",fpSetup,false);
+         writeFpSnapshot(metadata,"preloop_after_prepare",fpPreloop,true);
+         writeFpSnapshot(metadata,"postloop_before_controls_and_close",fpPostloop,true);

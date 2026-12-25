@@ -1,0 +1,64 @@
+{
+  "schema": "voxshift-cold-stage02-probe-build-v1",
+  "dsp_lab": {
+    "package": "freqheads-dsp-lab",
+    "version": "1.2.0.dev27",
+    "source_commit": "000e7576c145216fbe9337f85f4b565112726754"
+  },
+  "source_sha256": "657bda07ba92822632aa05e308d0c850a372763a2aed08375cdb1ffee6d7bb2d",
+  "abi_sha256": "60df194acafbf70ce6ce6305ce35a7ef9776bc4fefe6ddb556ed05a53cb68600",
+  "builds": {
+    "native": {
+      "argv": [
+        "c++",
+        "-isystem",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+        "-std=c++17",
+        "-O2",
+        "-I/private/tmp/voxshift-fft-published27-env/lib/python3.13/site-packages/dsp_lab/include",
+        "-I/private/tmp/voxshift-cold-stage02",
+        "-MD",
+        "-MF",
+        "/private/tmp/voxshift-cold-stage02/probe-cold-stage02-native.d",
+        "/private/tmp/voxshift-cold-stage02/alternative_telemetry_probe_cold_stage02.cpp",
+        "-o",
+        "/private/tmp/voxshift-cold-stage02/probe-cold-stage02-native"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "path": "/private/tmp/voxshift-cold-stage02/probe-cold-stage02-native",
+      "sha256": "8fa28c578cbde26b424af4bd36f74c2b70bcd8a07d3e6958bcc79c76cfe3aa7a",
+      "bytes": 206696
+    },
+    "arm64": {
+      "argv": [
+        "/private/tmp/voxshift-fft-published27-env/bin/python",
+        "-m",
+        "ziglang",
+        "c++",
+        "-target",
+        "aarch64-linux-gnu.2.31",
+        "-mcpu=cortex_a55",
+        "-std=c++17",
+        "-O2",
+        "-I/private/tmp/voxshift-fft-published27-env/lib/python3.13/site-packages/dsp_lab/include",
+        "-I/private/tmp/voxshift-cold-stage02",
+        "-MD",
+        "-MF",
+        "/private/tmp/voxshift-cold-stage02/probe-cold-stage02-arm64.d",
+        "/private/tmp/voxshift-cold-stage02/alternative_telemetry_probe_cold_stage02.cpp",
+        "-o",
+        "/private/tmp/voxshift-cold-stage02/probe-cold-stage02-arm64"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "path": "/private/tmp/voxshift-cold-stage02/probe-cold-stage02-arm64",
+      "sha256": "f90475850499ffac8475d41ab24f585e5fe0146712075128e01acb5b01d8d223",
+      "bytes": 2654504
+    }
+  },
+  "diagnostic_only": true,
+  "production_cpu_admission": false
+}

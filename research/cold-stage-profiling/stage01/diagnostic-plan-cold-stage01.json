@@ -1,0 +1,62 @@
+{
+  "schema": "voxshift-cold-stage01-prospective-source-plan-v1",
+  "status": "source_only_unbuilt_unexecuted_root_review_and_quiet_end_required",
+  "shared_pin": "000e7576c145216fbe9337f85f4b565112726754",
+  "rate": 44100,
+  "block": 128,
+  "callback_count": 128,
+  "frames": 16384,
+  "case": {
+    "id": "rich-110.5-p+12",
+    "hz": 110.5,
+    "fixture": "rich",
+    "pitch": 12,
+    "formant": -12,
+    "mode": 0,
+    "drive": 0,
+    "mix": 100,
+    "bypass": 0,
+    "link": 0,
+    "output": 0,
+    "generated_synthetic_sha256": "fd91bd08c9a957cb74a0594004ded5ae83deb0d5b049a87a185d03a2da5ca7d8"
+  },
+  "source_recipe": {
+    "path": "/private/tmp/voxshift-fft-pitch27/compare_fft_pitch27.py",
+    "sha256": "480b319a3c50bcde906f2c5a565736788c8b0b61b9fa55b9036fe83d4ebd0a71",
+    "reuse": [
+      "source",
+      "cases"
+    ],
+    "rule": "Generate the complete original frozen source20 recipe for the selected case, verify its frozen full-source digest, then consume only the first16384 frames. No shortened history/window/config or new source recipe."
+  },
+  "parent_input_plan": {
+    "path": "/private/tmp/voxshift-pitch-band-cpu/device-plan.json",
+    "sha256": "fd77858177a44328bc25cd73fa0595483fab924a26584fabf3180db3c85ddeb8"
+  },
+  "compositions": [
+    "full26",
+    "fft27"
+  ],
+  "roles": [
+    "uninstrumented_existing_probe",
+    "instrumented_stage_probe"
+  ],
+  "pairing_scope": "Each instrumented composition must equal its own fresh exact uninstrumented composition full returned float32 output and accepted controls before interpreting costs. No cross-algorithm exactness assumption.",
+  "required_before_cost_interpretation": [
+    "Both complete-prefix outputs finite and byte-identical at offset0; no gain/offset/normalization/fitting",
+    "Same13 native IDs, identity, controls, rate/block/frames and reported zero queue",
+    "Zero dropped/invalid stage records; ABI/schema valid and cumulative clocks/calls monotonic",
+    "All four partner binaries and exact probe/source/compiler/header receipts bound",
+    "Root review and current quiet-window END before builds/runs"
+  ],
+  "scope": "First128 cold callbacks of rich110.5up diagnose cost only, not a reduced acceptance cohort, favorable retry or CPU admission. All failed27 evidence remains unchanged.",
+  "production_deadline_qualification": false,
+  "stage_overlap": {
+    "entire_tick": "Inclusive of all nested stages and their clock/enqueue overhead; excludes outer plugin/SDK work.",
+    "analysis_pitch_observation": "Inclusive from estimate declaration through local/external evidence, pitch update and render eligibility, before control smoothing.",
+    "cache_push": "Guard plus pushAfterWrite only, excludes raw history writes.",
+    "capture_cycle": "Inclusive whole function, all early returns, including prefill and tuneTarget child.",
+    "tune_target": "Whole function, includes packed delegation; may occur inside capture or retuneChangedTables.",
+    "source_prefill": "Inside capture; complete tentative shared/cache/session prefill plus session validation, before source forward FFT; fallback per-channel source reads are outside this child and remain inside capture."
+  }
+}

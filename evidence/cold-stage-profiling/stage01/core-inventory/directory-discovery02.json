@@ -1,0 +1,32 @@
+{
+  "schema": "voxshift-owned-core-inventory-directory-discovery-v1",
+  "started_utc": "2026-12-25T04:54:51.110338+00:00",
+  "scope": "Read-only handler configuration strings and probe-prefixed pathname/stat metadata only. No dump, unrelated log/metadata or audio content opened; no mutations.",
+  "commands": [
+    {
+      "command": "stat -c 'path=%n dev=%d ino=%i size=%s blocks=%b mtime=%Y ctime=%Z mode=%f uid=%u gid=%g type=%F' /data/coredumps /data/coredumps.enabled /usr/lib/az01-coredump/choose-dump-directory",
+      "returncode": 1,
+      "stdout": "",
+      "stderr": "stat: can't stat '/data/coredumps': No such file or directory\nstat: can't stat '/data/coredumps.enabled': No such file or directory\nstat: can't stat '/usr/lib/az01-coredump/choose-dump-directory': No such file or directory"
+    },
+    {
+      "command": "readlink -f /data/coredumps",
+      "returncode": 0,
+      "stdout": "/data/coredumps\n",
+      "stderr": ""
+    },
+    {
+      "command": "strings /usr/lib/az01-coredump/choose-dump-directory",
+      "returncode": 1,
+      "stdout": "",
+      "stderr": "strings: /usr/lib/az01-coredump/choose-dump-directory: No such file or directory"
+    },
+    {
+      "command": "find /data/coredumps -maxdepth 1 -type f -name 'probe*' -exec stat -c 'path=%n dev=%d ino=%i size=%s blocks=%b mtime=%Y ctime=%Z mode=%f uid=%u gid=%g type=%F' {} +",
+      "returncode": 1,
+      "stdout": "",
+      "stderr": "find: /data/coredumps: No such file or directory"
+    }
+  ],
+  "ended_utc": "2026-12-25T04:54:51.736730+00:00"
+}
