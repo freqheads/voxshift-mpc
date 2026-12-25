@@ -73,7 +73,7 @@ python -m dsp_lab cpp --include-dir
 The resulting directory contains the FFT, smoothing, drive, filter and delay
 headers used by the engine. See [runtime integration](RUNTIME_DSP.md), the
 [engine API](api/engine.md) and the shared
-[runtime reference](https://github.com/freqheads/dsp-lab/blob/6dc91ba3e5f86f51a395425db09dfcb7249752be/docs/RUNTIME_DSP.md).
+[runtime reference](https://github.com/freqheads/dsp-lab/blob/000e7576c145216fbe9337f85f4b565112726754/docs/RUNTIME_DSP.md).
 Compiled plugins embed this code and have no Python package dependency at run time.
 
 ## Validate audio and adapters
@@ -84,8 +84,8 @@ is not a VST3 bundle, and a VST3 host does not load it as one.
 
 The [validation API guide](api/validation.md) documents native float32 rendering,
 source-preservation checks, browser checks and CPU tools. The shared
-[API reference](https://github.com/freqheads/dsp-lab/blob/6dc91ba3e5f86f51a395425db09dfcb7249752be/docs/API.md)
-and [usage guide](https://github.com/freqheads/dsp-lab/blob/6dc91ba3e5f86f51a395425db09dfcb7249752be/docs/USAGE.md)
+[API reference](https://github.com/freqheads/dsp-lab/blob/000e7576c145216fbe9337f85f4b565112726754/docs/API.md)
+and [usage guide](https://github.com/freqheads/dsp-lab/blob/000e7576c145216fbe9337f85f4b565112726754/docs/USAGE.md)
 describe generic hosting, I/O and measurement calls.
 
 Define the objective before measuring: functional behavior, exact-output
@@ -110,7 +110,7 @@ python -m dsp_lab browser-check \
 This needs Node.js 22 or later and an installed Chrome/Chromium. Choose a fresh
 output directory. A browser preview checks its own renderer and interactions;
 it does not replace actual MPC touch/display verification. See the shared
-[browser API](https://github.com/freqheads/dsp-lab/blob/6dc91ba3e5f86f51a395425db09dfcb7249752be/docs/api/browser.md).
+[browser API](https://github.com/freqheads/dsp-lab/blob/000e7576c145216fbe9337f85f4b565112726754/docs/api/browser.md).
 
 ## Keep generated audio local
 
@@ -127,7 +127,7 @@ python -m dsp_lab check-no-audio --repo .
 Historical acquisition records live in the [research archive](../research/README.md).
 They retain their original revisions and are not instructions for the current
 plugin. To improve the shared tools, follow DSP Lab's
-[contributor guide](https://github.com/freqheads/dsp-lab/blob/6dc91ba3e5f86f51a395425db09dfcb7249752be/docs/DEVELOPING.md),
+[contributor guide](https://github.com/freqheads/dsp-lab/blob/000e7576c145216fbe9337f85f4b565112726754/docs/DEVELOPING.md),
 run its affected tests and distribution build, then verify the actual consumer
 before updating the pin. Never infer real host/device success from a test double.
 

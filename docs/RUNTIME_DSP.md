@@ -16,17 +16,18 @@ blocks come from the pinned [FreqHeads DSP Lab](DSP_LAB.md) headers.
 | Optional rolling pitch analysis | `RollingYin`, `FirF64`, `biquadTransposed`, `DelayLine<double>` | Guard and rolling profiles own their analysis coefficients, cadence, trust/novelty policy and evidence clocks. |
 
 The [engine API](api/engine.md) documents controls, lifecycle and buffer rules.
-The [DSP Lab runtime reference](https://github.com/freqheads/dsp-lab/blob/6dc91ba3e5f86f51a395425db09dfcb7249752be/docs/RUNTIME_DSP.md)
+The [DSP Lab runtime reference](https://github.com/freqheads/dsp-lab/blob/000e7576c145216fbe9337f85f4b565112726754/docs/RUNTIME_DSP.md)
 describes each shared block's arithmetic, ownership and preconditions.
 
 Both current requirements select DSP Lab commit
-`6dc91ba3e5f86f51a395425db09dfcb7249752be` (`1.2.0.dev26`). Its optional
+`000e7576c145216fbe9337f85f4b565112726754` (`1.2.0.dev27`). Its optional
 TwoSum and SoA pitch mechanisms are shared; VoxShift's capture/target helper
 contracts and acceptance remain local. See the
 [cycle-envelope API](api/cycle-envelope.md) and
 [current backend composition](ROLLING100_PITCH_BACKENDS073.md#current-published-composition).
-Package validation covers 226 Python tests (223 passed, three expected
-external-header skips) and 59 CMake tests. That shared result does not qualify
+Package validation covers 229 Python tests (226 passed, three expected
+external-header skips) and 63 CMake tests. The additive experimental FFT-YIN API
+also passed fresh-wheel header/example checks and Linux x86 compile-only checks. That shared result does not qualify
 a complete plugin's callback or sound. Historical studies below retain their
 original pin and measurement scope.
 
@@ -56,6 +57,22 @@ one cold miss after twelve timed cases; eight cases remained untimed. Numerical
 preservation and zero measured-cohort misses do not remove that cold failure.
 
 ## Build dependency
+
+The [experimental FFT pitch integration](FFT_PITCH_BACKEND.md)
+appends consumer selector `VOXSHIFT_RESEARCH_PITCH_BACKEND=3`; selector 0 remains
+the default and 0/1/2 bodies remain. It requires a matching immutable shared dev27
+API, common rolling/profile 3 and Neumaier startup 0, and rejects legacy negative
+repair. Its setup owner derives rate geometry through the shared helper and
+retains double analysis. The [frozen trial policy](validation/fft-pitch-trial-policy.json)
+sets diagnostic uncertified-curve use and explicit algorithm/work guards,
+including 16384 literal pairs/query at W704 and `ceil(16384*W/704)` elsewhere.
+Those values do not change frozen consumer quality gates. The matching dev27
+pin is published and freshly installed with all 59 headers verified. The
+native/ARM SDK builds, lifecycle checks and native/MPC full-output preflights
+passed. Backend3 hardware timing failed with three cold misses
+(maximum 8.285034 ms) after two timed cases; 18 cases remain untimed. Default
+profiles are unchanged. See the [complete failed trial](../evidence/fft-pitch-runs/REPORT.md)
+for raw-miss excerpts, quality receipts and remaining untimed cases.
 
 Both requirements files select the same immutable DSP Lab commit. Build tools
 obtain the include directory from that installed package, or CMake resolves

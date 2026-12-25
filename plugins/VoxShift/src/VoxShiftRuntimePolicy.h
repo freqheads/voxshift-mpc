@@ -92,12 +92,15 @@
 #ifndef VOXSHIFT_RESEARCH_PITCH_BACKEND
 #define VOXSHIFT_RESEARCH_PITCH_BACKEND 0
 #endif
-#if VOXSHIFT_RESEARCH_PITCH_BACKEND != 0 && VOXSHIFT_RESEARCH_PITCH_BACKEND != 1 && VOXSHIFT_RESEARCH_PITCH_BACKEND != 2
-#error VOXSHIFT_RESEARCH_PITCH_BACKEND_requires_0_ordinary_1_eagerTwoSum_or_2_deferred8SoA
+#if VOXSHIFT_RESEARCH_PITCH_BACKEND != 0 && VOXSHIFT_RESEARCH_PITCH_BACKEND != 1 && VOXSHIFT_RESEARCH_PITCH_BACKEND != 2 && VOXSHIFT_RESEARCH_PITCH_BACKEND != 3
+#error VOXSHIFT_RESEARCH_PITCH_BACKEND_requires_0_ordinary_1_eagerTwoSum_2_deferred8SoA_or_3_experimentalFFT
 #endif
 #if VOXSHIFT_RESEARCH_PITCH_BACKEND
 #if VOXSHIFT_RUNTIME_PROFILE != 3
 #error Research_pitch_backend_requires_profile3_doubleFma
+#endif
+#if VOXSHIFT_RESEARCH_PITCH_BACKEND == 3 && VOXSHIFT_RESEARCH_NEGATIVE_DIFFERENCE_REPAIR
+#error FFT_pitch_backend_cannot_use_Neumaier_negative_difference_repair
 #endif
 #if !defined(VOXSHIFT_RESEARCH_PAIRED_REAL_FFT) || VOXSHIFT_RESEARCH_PAIRED_REAL_FFT != 1 || \
     !defined(VOXSHIFT_RESEARCH_CACHED_READ_SESSION) || VOXSHIFT_RESEARCH_CACHED_READ_SESSION != 1
@@ -132,6 +135,9 @@
 #if VOXSHIFT_RESEARCH_BATCHED_PITCH_STARTUP != 0 && VOXSHIFT_RESEARCH_BATCHED_PITCH_STARTUP != 1
 #error VOXSHIFT_RESEARCH_BATCHED_PITCH_STARTUP_requires_0_or_1
 #endif
+#if VOXSHIFT_RESEARCH_PITCH_BACKEND == 3 && VOXSHIFT_RESEARCH_BATCHED_PITCH_STARTUP
+#error FFT_pitch_backend_requires_batched_Neumaier_startup_0
+#endif
 #if VOXSHIFT_RESEARCH_BATCHED_PITCH_STARTUP && \
     (VOXSHIFT_RUNTIME_PROFILE < 2 || VOXSHIFT_RESEARCH_PITCH_BACKEND == 1)
 #error Batched_pitch_startup_requires_a_deferred8_runtime_tracker
@@ -141,6 +147,13 @@
 #error Candidate_runtime_profile_requires_common_tracker_rolling_renderer
 #endif
 #include <dsp_lab/runtime_pitch_neumaier.hpp>
+#if VOXSHIFT_RESEARCH_PITCH_BACKEND == 3
+#include <dsp_lab/runtime_fft_yin.hpp>
+#include <cstdint>
+#include <limits>
+#include <memory>
+#include <stdexcept>
+#endif
 #include <dsp_lab/runtime_resampling_float.hpp>
 #include <dsp_lab/runtime_certified_history.hpp>
 #if VOXSHIFT_RUNTIME_PROFILE >= 3
@@ -150,7 +163,7 @@
 #endif
 #endif
 namespace vox { namespace runtime_policy {
-#if VOXSHIFT_RESEARCH_PITCH_BACKEND
+#if VOXSHIFT_RESEARCH_PITCH_BACKEND == 1 || VOXSHIFT_RESEARCH_PITCH_BACKEND == 2
 // Bind the appended shared enum contract without touching ordinary builds.
 static_assert(int(dsp_lab::runtime::RollingYinBackend::scalar)==0 &&
               int(dsp_lab::runtime::RollingYinBackend::neon4)==1 &&
@@ -166,6 +179,64 @@ using PitchTracker=dsp_lab::runtime::NeumaierRollingYin<dsp_lab::runtime::Rollin
 #else
 using PitchTracker=dsp_lab::runtime::NeumaierRollingYin<dsp_lab::runtime::RollingYinBackend::neon4SoA,dsp_lab::runtime::RollingYinLagUpdate::deferred8>;
 #endif
+#elif VOXSHIFT_RESEARCH_PITCH_BACKEND == 3
+// Only setup/lifetime and explicit VoxShift trial policy live here. The shared
+// FFT tracker owns history, curve construction, resolution and input handling.
+// This is an alternate algorithm, not a Neumaier SIMD/storage specialization.
+class FftPitchSetupOwner {
+public:
+    using Shared=dsp_lab::runtime::experimental::FftYinTracker<8192,8192,4096,
+        dsp_lab::runtime::experimental::DoubleNeumaierSum>;
+    void prepare(const dsp_lab::runtime::RollingYinConfig& config){
+        using namespace dsp_lab::runtime::experimental;
+        FftYinOptions base;
+        base.curve.inputMagnitudeBound=1024.;
+        base.curve.centering=FftYinCentering::newestSample;
+        base.curve.pairedMagnitudeRatio=16777216.;
+        base.curve.pairDecline=FftYinPairDeclineAction::independentTransforms;
+        base.curve.literalPolicy=FftYinLiteralPolicy::suspiciousLags;
+        // Caller work policy: exactly 16384 pairs/query at the 44.1 kHz W704
+        // target; scale the same per-window allowance at other valid rates.
+        constexpr std::uint64_t targetBudget=16384,targetWindow=704;
+        if(config.windowSamples>(std::numeric_limits<std::uint64_t>::max()-(targetWindow-1))/targetBudget)
+            throw std::length_error("FFT pitch literal work budget overflow");
+        base.curve.literalPairBudget=(targetBudget*std::uint64_t(config.windowSamples)+targetWindow-1)/targetWindow;
+        base.curve.nearZeroAbsolute=1.e-12;
+        base.curve.nearZeroRelativeEnergy=1.e-12;
+        base.uncertified=FftYinUncertifiedCurveUse::diagnosticOptIn;
+        FftYinOptions options;
+        if(!configureFftYinOptions<8192,8192,4096>(config,base,options))
+            throw std::invalid_argument("Unsupported experimental FFT pitch setup");
+        // Allocate and prepare before publishing. Invalid/failed setup leaves
+        // the prior prepared owner intact; destruction/free occurs only here.
+        auto next=std::make_unique<Shared>(options);
+        next->prepare(config);
+        tracker_.swap(next);
+    }
+    void reset()noexcept{if(tracker_)tracker_->reset();}
+    bool prepared()const noexcept{return tracker_&&tracker_->prepared();}
+    bool ready()const noexcept{return tracker_&&tracker_->ready();}
+    dsp_lab::runtime::RollingYinResult push(double sample)noexcept{
+        return tracker_?tracker_->push(sample):unpreparedResult_;
+    }
+    const dsp_lab::runtime::RollingYinResult& result()const noexcept{
+        return tracker_?tracker_->result():unpreparedResult_;
+    }
+    std::size_t minimumLag()const noexcept{return tracker_?tracker_->minimumLag():0;}
+    std::size_t maximumLag()const noexcept{return tracker_?tracker_->maximumLag():0;}
+    std::size_t requiredHistorySamples()const noexcept{return tracker_?tracker_->requiredHistorySamples():0;}
+    double normalizedDifferenceAtLag(std::size_t lag)const noexcept{
+        return tracker_?tracker_->normalizedDifferenceAtLag(lag):std::numeric_limits<double>::quiet_NaN();
+    }
+    // Validation only: caller must suspend processing and serialize queries.
+    // Borrowed owner/options/raw error/status evidence must not outlive this
+    // setup owner or cross reprepare. Never log/query it on another audio thread.
+    const Shared* suspendedFftTracker()const noexcept{return tracker_.get();}
+private:
+    std::unique_ptr<Shared> tracker_;
+    dsp_lab::runtime::RollingYinResult unpreparedResult_{};
+};
+using PitchTracker=FftPitchSetupOwner;
 #else
 #if VOXSHIFT_RUNTIME_PROFILE == 1
 using PitchTracker=dsp_lab::runtime::NeumaierRollingYin<dsp_lab::runtime::RollingYinBackend::neon4,dsp_lab::runtime::RollingYinLagUpdate::eager>;
@@ -217,6 +288,9 @@ static_assert(PitchTracker::compiledBackend()==dsp_lab::runtime::RollingYinBacke
 static_assert(PitchTracker::compiledBackend()==dsp_lab::runtime::RollingYinBackend::neon4,"ARM SoA physical tracker backend mismatch");
 static_assert(PitchTracker::requestedBackend==dsp_lab::runtime::RollingYinBackend::neon4SoA,"SoA tracker request mismatch");
 static_assert(PitchTracker::lagStoragePolicy==dsp_lab::runtime::RollingYinLagStorage::separate,"SoA tracker storage mismatch");
+#elif VOXSHIFT_RESEARCH_PITCH_BACKEND == 3
+// The FFT owner has no Neumaier backend/storage/startup traits. Its actual
+// transform paths, fallback and error/status evidence need separate validation.
 #else
 static_assert(PitchTracker::compiledBackend()==dsp_lab::runtime::RollingYinBackend::neon4,"ARM tracker backend mismatch");
 #endif

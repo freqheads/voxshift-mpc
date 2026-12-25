@@ -1,0 +1,747 @@
+{
+  "schema": "voxshift-fft27-independent-device-artifact-delta-review-v1",
+  "scope": "Read-only source, artifact bytes, dependency and retained receipt audit only; no binary execution, recipes, builds, network or device access.",
+  "device_plan": {
+    "path": "/private/tmp/voxshift-fft-pitch27/device-plan27.json",
+    "sha256": "834bdbc38114280c6ed1629ab4668143ed84bad0967237156cbc60ab624d4607"
+  },
+  "native_plan": {
+    "path": "/private/tmp/voxshift-fft-pitch27/native-plan27.json",
+    "sha256": "72e83a300604656ad2978e4ae0e9e6f72f2745864e66f19ac93903fa8b6ac389"
+  },
+  "native_device_delta": [
+    "/libraries/candidate/path",
+    "/libraries/candidate/sha256",
+    "/libraries/pin17-reference/path",
+    "/libraries/pin17-reference/sha256",
+    "/libraries/reference/path",
+    "/libraries/reference/sha256",
+    "/probe/path",
+    "/probe/sha256"
+  ],
+  "artifacts": {
+    "reference": {
+      "path": "/private/tmp/voxshift-fft-pitch27/projects27/full/reference/build/FreqHeads - VST - VoxShift/VST/voxshift-arm64.so",
+      "sha256": "d98210c816f53d5a580a753d9b08efae49ed1aa2f353e1e7369900fee417446b",
+      "bytes": 411208,
+      "elf_type": 3,
+      "machine": 183,
+      "dependency": {
+        "path": "/private/tmp/voxshift-fft-pitch27/full-reference27-arm64.d",
+        "sha256": "4920bb88607bd6ecd75c577c2a86d454e575e089f6e6e66e24ae39af8462645b",
+        "shared_header_count": 17
+      }
+    },
+    "pin17-reference": {
+      "path": "/private/tmp/voxshift-pitch-band-cpu/projects/reference/build/FreqHeads - VST - VoxShift/VST/voxshift-arm64.so",
+      "sha256": "fb8829976a25c3b412080be246dc1da57f07f3113e22d820770ab3f2a3992456",
+      "bytes": 411144,
+      "elf_type": 3,
+      "machine": 183
+    },
+    "candidate": {
+      "path": "/private/tmp/voxshift-fft-pitch27/projects27/full/candidate/build/FreqHeads - VST - VoxShift/VST/voxshift-arm64.so",
+      "sha256": "3ca6029f90ff6c3cbc4fe635be457411e6e2f0768a2fed862e16ed27363431b0",
+      "bytes": 419320,
+      "elf_type": 3,
+      "machine": 183,
+      "dependency": {
+        "path": "/private/tmp/voxshift-fft-pitch27/full-candidate27-arm64.d",
+        "sha256": "7c9fe76cd91bec5461328940719cf2fac4b47aff5f976756eba64470f8dbcaf9",
+        "shared_header_count": 26
+      }
+    },
+    "probe": {
+      "path": "/private/tmp/voxshift-fft-pitch27/probe27-arm64",
+      "sha256": "c9d1ca472e21500b283ce0e622e3f8ab4961bb05fb0fc1b25a10e185bad67239",
+      "bytes": 2624464,
+      "elf_type": 2,
+      "machine": 183
+    }
+  },
+  "checks": [
+    {
+      "name": "exact_native_to_device_delta",
+      "passed": true,
+      "detail": [
+        "/libraries/candidate/path",
+        "/libraries/candidate/sha256",
+        "/libraries/pin17-reference/path",
+        "/libraries/pin17-reference/sha256",
+        "/libraries/reference/path",
+        "/libraries/reference/sha256",
+        "/probe/path",
+        "/probe/sha256"
+      ]
+    },
+    {
+      "name": "device_artifact_hash:reference",
+      "passed": true,
+      "detail": {
+        "path": "/private/tmp/voxshift-fft-pitch27/projects27/full/reference/build/FreqHeads - VST - VoxShift/VST/voxshift-arm64.so",
+        "actual": "d98210c816f53d5a580a753d9b08efae49ed1aa2f353e1e7369900fee417446b",
+        "expected": "d98210c816f53d5a580a753d9b08efae49ed1aa2f353e1e7369900fee417446b"
+      }
+    },
+    {
+      "name": "device_elf64_little_endian_aarch64:reference",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "device_artifact_hash:pin17-reference",
+      "passed": true,
+      "detail": {
+        "path": "/private/tmp/voxshift-pitch-band-cpu/projects/reference/build/FreqHeads - VST - VoxShift/VST/voxshift-arm64.so",
+        "actual": "fb8829976a25c3b412080be246dc1da57f07f3113e22d820770ab3f2a3992456",
+        "expected": "fb8829976a25c3b412080be246dc1da57f07f3113e22d820770ab3f2a3992456"
+      }
+    },
+    {
+      "name": "device_elf64_little_endian_aarch64:pin17-reference",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "device_artifact_hash:candidate",
+      "passed": true,
+      "detail": {
+        "path": "/private/tmp/voxshift-fft-pitch27/projects27/full/candidate/build/FreqHeads - VST - VoxShift/VST/voxshift-arm64.so",
+        "actual": "3ca6029f90ff6c3cbc4fe635be457411e6e2f0768a2fed862e16ed27363431b0",
+        "expected": "3ca6029f90ff6c3cbc4fe635be457411e6e2f0768a2fed862e16ed27363431b0"
+      }
+    },
+    {
+      "name": "device_elf64_little_endian_aarch64:candidate",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "device_artifact_hash:probe",
+      "passed": true,
+      "detail": {
+        "path": "/private/tmp/voxshift-fft-pitch27/probe27-arm64",
+        "actual": "c9d1ca472e21500b283ce0e622e3f8ab4961bb05fb0fc1b25a10e185bad67239",
+        "expected": "c9d1ca472e21500b283ce0e622e3f8ab4961bb05fb0fc1b25a10e185bad67239"
+      }
+    },
+    {
+      "name": "device_elf64_little_endian_aarch64:probe",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "plan_matches_build:reference",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "log_hash:reference",
+      "passed": true,
+      "detail": {
+        "path": "/private/tmp/voxshift-fft-pitch27/full-reference-build27.log",
+        "actual": "74ecd586661c44d3c997b351ca106b6f6fd88f83d33205a12fd1eb5f7b8295b5",
+        "expected": "74ecd586661c44d3c997b351ca106b6f6fd88f83d33205a12fd1eb5f7b8295b5"
+      }
+    },
+    {
+      "name": "one_arm_command:reference",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "sdk_a55_ordinary_o2:reference",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "all_declared_defines:reference",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "dev27_include:reference",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "dep_has_shared_headers:reference",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "dep_shared_hash:reference:runtime_pitch_neumaier.hpp",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "dep_shared_hash:reference:runtime_pitch.hpp",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "dep_shared_hash:reference:runtime_resampling_float.hpp",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "dep_shared_hash:reference:runtime_resampling.hpp",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "dep_shared_hash:reference:runtime_delay.hpp",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "dep_shared_hash:reference:runtime_certified_history.hpp",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "dep_shared_hash:reference:runtime_certified_periodic.hpp",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "dep_shared_hash:reference:runtime_resampling_coordinates.hpp",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "dep_shared_hash:reference:runtime_cached_chebyshev_history.hpp",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "dep_shared_hash:reference:runtime_fft.hpp",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "dep_shared_hash:reference:runtime_dynamics.hpp",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "dep_shared_hash:reference:runtime_smoothing.hpp",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "dep_shared_hash:reference:runtime_filters.hpp",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "dep_shared_hash:reference:runtime_spline.hpp",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "dep_shared_hash:reference:runtime_prepared_fft.hpp",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "dep_shared_hash:reference:runtime_paired_real_fft.hpp",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "dep_shared_hash:reference:runtime_period_hints.hpp",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "dep_contains_own_source:reference",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "dep_contains_bound_framework:reference",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "source_hash:reference:AdaptiveVoiceTracker.h",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "source_hash:reference:CycleEnvelopePolicy.h",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "source_hash:reference:CyclePhasePolicy.h",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "source_hash:reference:CycleResidualPhasePolicy.h",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "source_hash:reference:CycleTransformPolicy.h",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "source_hash:reference:GuidedStereoRealtimeEngine.h",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "source_hash:reference:InnovationFormantPolicy.h",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "source_hash:reference:LowLatencyVoiceEngine.h",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "source_hash:reference:PitchCorrectionGuard.h",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "source_hash:reference:VoiceAnalysisReference.h",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "source_hash:reference:VoiceEngine.h",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "source_hash:reference:VoxShift.cpp",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "source_hash:reference:VoxShiftRenderer.h",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "source_hash:reference:VoxShiftRuntimePolicy.h",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "plan_matches_build:candidate",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "log_hash:candidate",
+      "passed": true,
+      "detail": {
+        "path": "/private/tmp/voxshift-fft-pitch27/full-candidate-build27.log",
+        "actual": "1af17017f9cea6d4253cbdc8c20ab3faaf6d6e42db8ad509b3e58fb7a31d860c",
+        "expected": "1af17017f9cea6d4253cbdc8c20ab3faaf6d6e42db8ad509b3e58fb7a31d860c"
+      }
+    },
+    {
+      "name": "one_arm_command:candidate",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "sdk_a55_ordinary_o2:candidate",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "all_declared_defines:candidate",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "dev27_include:candidate",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "dep_has_shared_headers:candidate",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "dep_shared_hash:candidate:runtime_pitch_neumaier.hpp",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "dep_shared_hash:candidate:runtime_pitch.hpp",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "dep_shared_hash:candidate:runtime_fft_yin.hpp",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "dep_shared_hash:candidate:runtime_fft_yin_curve.hpp",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "dep_shared_hash:candidate:runtime_paired_real_fft.hpp",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "dep_shared_hash:candidate:runtime_prepared_fft.hpp",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "dep_shared_hash:candidate:runtime_compensated_sum.hpp",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "dep_shared_hash:candidate:runtime_yin_curve_resolver.hpp",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "dep_shared_hash:candidate:runtime_resampling_float.hpp",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "dep_shared_hash:candidate:runtime_resampling.hpp",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "dep_shared_hash:candidate:runtime_delay.hpp",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "dep_shared_hash:candidate:runtime_certified_history.hpp",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "dep_shared_hash:candidate:runtime_certified_periodic.hpp",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "dep_shared_hash:candidate:runtime_resampling_coordinates.hpp",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "dep_shared_hash:candidate:runtime_cached_chebyshev_history.hpp",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "dep_shared_hash:candidate:runtime_cached_power9_history.hpp",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "dep_shared_hash:candidate:runtime_power9_fir.hpp",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "dep_shared_hash:candidate:runtime_fft.hpp",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "dep_shared_hash:candidate:runtime_dynamics.hpp",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "dep_shared_hash:candidate:runtime_smoothing.hpp",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "dep_shared_hash:candidate:runtime_filters.hpp",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "dep_shared_hash:candidate:runtime_spline.hpp",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "dep_shared_hash:candidate:runtime_bounded_hypot.hpp",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "dep_shared_hash:candidate:runtime_bounded_exp.hpp",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "dep_shared_hash:candidate:runtime_period_hints.hpp",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "dep_shared_hash:candidate:runtime_exact_unary_cache.hpp",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "dep_contains_own_source:candidate",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "dep_contains_bound_framework:candidate",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "source_hash:candidate:AdaptiveVoiceTracker.h",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "source_hash:candidate:CycleEnvelopePolicy.h",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "source_hash:candidate:CyclePhasePolicy.h",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "source_hash:candidate:CycleResidualPhasePolicy.h",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "source_hash:candidate:CycleTransformPolicy.h",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "source_hash:candidate:GuidedStereoRealtimeEngine.h",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "source_hash:candidate:InnovationFormantPolicy.h",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "source_hash:candidate:LowLatencyVoiceEngine.h",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "source_hash:candidate:PitchCorrectionGuard.h",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "source_hash:candidate:VoiceAnalysisReference.h",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "source_hash:candidate:VoiceEngine.h",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "source_hash:candidate:VoxShift.cpp",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "source_hash:candidate:VoxShiftRenderer.h",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "source_hash:candidate:VoxShiftRuntimePolicy.h",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "pin17_plan_matches_original_receipt",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "same_original17_source_map",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "pin17_receipt_binding",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "pin17_build_log_hash",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "pin17_one_arm_command",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "pin17_same_a55_o2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "pin17_common5",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "probe_receipt_bound_to_plan",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "probe_a55_ordinary_o2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "probe_bound_source",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "probe_same_package",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "probe_source_receipt_hash",
+      "passed": true,
+      "detail": {
+        "path": "/private/tmp/voxshift-fft-pitch27/telemetry-probe-source27.json",
+        "actual": "fb4ad06d175e214b84a97d683047bec17f1ac59bbfdff66deeb2799b42851d47",
+        "expected": "fb4ad06d175e214b84a97d683047bec17f1ac59bbfdff66deeb2799b42851d47"
+      }
+    },
+    {
+      "name": "probe_dep_own_source",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "probe_dep_shared_only_expected",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "probe_dep_shared_hash:benchmark.hpp",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "bound_receipt_hash:adapter",
+      "passed": true,
+      "detail": {
+        "path": "/private/tmp/voxshift-fft-pitch27/compare_fft_pitch27.py",
+        "actual": "480b319a3c50bcde906f2c5a565736788c8b0b61b9fa55b9036fe83d4ebd0a71",
+        "expected": "480b319a3c50bcde906f2c5a565736788c8b0b61b9fa55b9036fe83d4ebd0a71"
+      }
+    },
+    {
+      "name": "bound_receipt_hash:probe_source",
+      "passed": true,
+      "detail": {
+        "path": "/private/tmp/voxshift-fft-pitch27/alternative_telemetry_probe.cpp",
+        "actual": "1e812c80cc56c9891d12c355d6b0d3121f84693f5f57297a5cdd696aad133f21",
+        "expected": "1e812c80cc56c9891d12c355d6b0d3121f84693f5f57297a5cdd696aad133f21"
+      }
+    },
+    {
+      "name": "bound_receipt_hash:probe_recipe",
+      "passed": true,
+      "detail": {
+        "path": "/private/tmp/voxshift-fft-pitch27/telemetry-probe-source27.json",
+        "actual": "fb4ad06d175e214b84a97d683047bec17f1ac59bbfdff66deeb2799b42851d47",
+        "expected": "fb4ad06d175e214b84a97d683047bec17f1ac59bbfdff66deeb2799b42851d47"
+      }
+    },
+    {
+      "name": "bound_receipt_hash:build_receipt",
+      "passed": true,
+      "detail": {
+        "path": "/private/tmp/voxshift-fft-pitch27/build27-full.json",
+        "actual": "67e8f894910ed4b645f17fd79f2ecabf4509ea86ec9a06513bc681f51c08e491",
+        "expected": "67e8f894910ed4b645f17fd79f2ecabf4509ea86ec9a06513bc681f51c08e491"
+      }
+    },
+    {
+      "name": "bound_receipt_hash:quality_receipt",
+      "passed": true,
+      "detail": {
+        "path": "/private/tmp/voxshift-fft-pitch27/source-functional27-full.json",
+        "actual": "46100c5bc6999db910ed48ab382cb2fd9e3a2f1a055cd328524cf450f48c34b6",
+        "expected": "46100c5bc6999db910ed48ab382cb2fd9e3a2f1a055cd328524cf450f48c34b6"
+      }
+    },
+    {
+      "name": "bound_receipt_hash:quality_adapter",
+      "passed": true,
+      "detail": {
+        "path": "/private/tmp/voxshift-fft-pitch27/alternative_quality27.py",
+        "actual": "bbb2e5436a5c29cbddcc646b5109a967e9bcdee73619061ee4e97d2cd0e1cdfb",
+        "expected": "bbb2e5436a5c29cbddcc646b5109a967e9bcdee73619061ee4e97d2cd0e1cdfb"
+      }
+    },
+    {
+      "name": "bound_receipt_hash:remote_adapter",
+      "passed": true,
+      "detail": {
+        "path": "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/comparison/rolling100_arm_functional.py",
+        "actual": "62d5558da388f7668645a8d2bba8805e86bd42fdeb8edc36a624ec76142b7bd0",
+        "expected": "62d5558da388f7668645a8d2bba8805e86bd42fdeb8edc36a624ec76142b7bd0"
+      }
+    },
+    {
+      "name": "bound_receipt_hash:parent_input_plan",
+      "passed": true,
+      "detail": {
+        "path": "/private/tmp/voxshift-pitch-band-cpu/device-plan.json",
+        "actual": "fd77858177a44328bc25cd73fa0595483fab924a26584fabf3180db3c85ddeb8",
+        "expected": "fd77858177a44328bc25cd73fa0595483fab924a26584fabf3180db3c85ddeb8"
+      }
+    }
+  ],
+  "check_count": 121,
+  "failure_count": 0,
+  "target_binding_blockers": [],
+  "device_execution_admitted": false,
+  "limits": [
+    "Target and artifact identities do not establish runtime quality, deadline/headroom or production acceptance.",
+    "Device must complete all60 own preflights and exact original17 ARM bridge plus all applicable gates before any timing; native receipts do not replace device gates.",
+    "Parent owns timing admission, owner-probe completion and all execution."
+  ]
+}

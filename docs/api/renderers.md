@@ -22,6 +22,13 @@ require Studio. Use separate CMake build directories and separately named
 native artifacts when comparing selections. Complete commands and dependencies
 are in [the build guide](../BUILD.md#experimental-rolling-builds).
 
+The separate experimental pitch selector
+`VOXSHIFT_RESEARCH_PITCH_BACKEND=3` is guarded to common rolling/profile 3 and
+requires the matching published shared dev27 API. It adds no renderer menu or
+default choice. Neumaier batched startup 1 and legacy negative repair reject
+for this FFT tracker. See the [setup owner, diagnostics and prospective policy](../FFT_PITCH_BACKEND.md)
+before preparing a new explicitly bound trial; existing pins are not upgraded.
+
 `VOXSHIFT_PROCESSOR_SOURCE` remains a separate explicit-wrapper override for
 frozen research projects. Leaving it empty uses the canonical selected wrapper.
 See [desktop builds](../../desktop/README.md#experimental-processor-builds).

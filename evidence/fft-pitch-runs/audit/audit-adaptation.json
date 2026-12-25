@@ -1,0 +1,96 @@
+{
+  "schema": "voxshift27-raw-audit-source-adaptation-v1",
+  "created_utc": "2026-12-25T04:20:56.366832+00:00",
+  "state": "prepared-not-executed-awaiting-owner-END",
+  "quiet_hold_observed": true,
+  "source": {
+    "path": "/private/tmp/voxshift-fft-pitch27/device27-001/audit/audit_raw.py",
+    "sha256": "58ee8af80838a2ddc43057fd2f680d19962e3658adb93d70aae2da441148d1bc"
+  },
+  "adapted_from": {
+    "path": "/private/tmp/voxshift-span-startup26/device26-001/audit/audit_raw.py",
+    "sha256": "9f3b9d6f906ffc7a126864a09a5c376841de602099552993c926b289d76610f5"
+  },
+  "summary_read_only_binding": {
+    "path": "/private/tmp/voxshift-fft-pitch27/device27-001/summary.json",
+    "sha256": "1a47b3bc48219b81eaf43b1f8f1d56b33eb652f8d21f14d57a4941af994d852c"
+  },
+  "checks": [
+    {
+      "name": "syntax_parse",
+      "passed": true
+    },
+    {
+      "name": "unchanged_AST_check",
+      "passed": true
+    },
+    {
+      "name": "unchanged_AST_same",
+      "passed": true
+    },
+    {
+      "name": "unchanged_AST_load",
+      "passed": true
+    },
+    {
+      "name": "unchanged_AST_stats",
+      "passed": true
+    },
+    {
+      "name": "unchanged_AST_split",
+      "passed": true
+    },
+    {
+      "name": "unchanged_AST_describe",
+      "passed": true
+    },
+    {
+      "name": "unchanged_AST_telemetry",
+      "passed": true
+    },
+    {
+      "name": "guard_precedes_NumPy_and_receipt_reads",
+      "passed": true
+    },
+    {
+      "name": "exact27_identity_review_bound",
+      "passed": true
+    },
+    {
+      "name": "exact27_ARM_review_bound",
+      "passed": true
+    },
+    {
+      "name": "no_old_span_plan_access",
+      "passed": true
+    },
+    {
+      "name": "new_outcome_totals_declared",
+      "passed": true
+    },
+    {
+      "name": "inclusive_miss_rule_retained",
+      "passed": true
+    }
+  ],
+  "failed_checks": [],
+  "changes": [
+    "dev27 identity/quality/source receipts replace dev26 bindings",
+    "2timed cases,24timed+60preflight files,54960timed+137400untimed rows;18cases unmeasured",
+    "prior25span/candidate equality gate removed because27is a new FFT algorithm; same-library timedOWN equality remains",
+    "exact bound ARM64 image headers and remote role/probe argv assertions",
+    "quiet-hold-ended guard before any NumPy/receipt/raw read"
+  ],
+  "not_performed": [
+    "raw pair/preflight JSON read",
+    "raw timing aggregation",
+    "audit execution",
+    "audio/render/build/network/device action"
+  ],
+  "run_after_owner_END": [
+    "/private/tmp/voxshift-fft-published27-env/bin/python",
+    "/private/tmp/voxshift-fft-pitch27/device27-001/audit/audit_raw.py",
+    "--quiet-hold-ended"
+  ],
+  "independent_source_peer_review": "device27_artifact_delta found no source adaptation blockers; source only"
+}

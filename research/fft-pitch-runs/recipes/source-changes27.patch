@@ -1,0 +1,573 @@
+--- /private/tmp/voxshift-bounded-magnitude25/build_magnitude25.py
++++ /private/tmp/voxshift-fft-pitch27/build_fft_pitch27.py
+@@ -1,8 +1,8 @@
+-"""Build the full startup25 plus bounded-Natural-magnitude composition.
++"""Build the explicit dev27 experimental FFT-pitch composition.
+ 
+-The current candidate adds one opt-in magnitude policy to the full24 candidate;
+-all earlier recipes and artifacts stay immutable. Root binds a fresh shared Git
+-pin and source receipt before execution. Only full is accepted by this driver.
++Source-only recipe: root binds the immutable published27 pin before execution.
++Original17-source COMMON5 reference and current14 candidate use the unchanged
++dev25 SDK/production compiler policies; all outputs are separate.
+ """
+ from pathlib import Path
+ import argparse
+@@ -17,7 +17,7 @@
+ ROOT=Path('/private/tmp/voxshift-rolling-startup')
+ OUT=Path(__file__).resolve().parent
+ PREVIOUS=Path('/private/tmp/voxshift-pitch-band-cpu')
+-PIN='b4796fbdd031515a6bb59392d12bafedd94d8603'
++PIN='PENDING_IMMUTABLE_PIN27'
+ COMMON=['VOXSHIFT_STUDIO_RENDERER=0','VOXSHIFT_GUIDED_STEREO_RENDERER=0',
+         'VOXSHIFT_RUNTIME_PROFILE=3','VOXSHIFT_RESEARCH_PAIRED_REAL_FFT=1',
+         'VOXSHIFT_RESEARCH_CACHED_READ_SESSION=1']
+@@ -28,48 +28,49 @@
+     parser.add_argument('--composition',choices=('full',),default='full')
+     args=parser.parse_args();composition=args.composition
+     package=toolchain()
+-    assert package['source_commit']==PIN and not package.get('editable_install')
+-    definitions_path=OUT/('composition-definitions25-'+composition+'.json')
++    assert not PIN.startswith('PENDING_') and package['source_commit']==PIN and not package.get('editable_install')
++    definitions_path=OUT/('composition-definitions27-'+composition+'.json')
+     selected=json.loads(definitions_path.read_text())
+     definitions={'reference':list(COMMON),'candidate':[f'{k}={v}' for k,v in selected.items()]}
+-    assert selected['VOXSHIFT_RESEARCH_BATCHED_PITCH_STARTUP']==1
++    assert len(selected)==27 and selected['VOXSHIFT_RESEARCH_PITCH_BACKEND']==3
++    assert selected['VOXSHIFT_RESEARCH_BATCHED_PITCH_STARTUP']==0
+     assert selected['VOXSHIFT_RESEARCH_BOUNDED_COMPLEX_MAGNITUDE']==1
+-    if composition=='simple':
+-        assert set(definitions['candidate'])==set(COMMON+['VOXSHIFT_RESEARCH_BATCHED_PITCH_STARTUP=1'])
+-    else:
+-        assert {key:value for key,value in selected.items() if key not in ('VOXSHIFT_RESEARCH_BATCHED_PITCH_STARTUP','VOXSHIFT_RESEARCH_BOUNDED_COMPLEX_MAGNITUDE')}==json.loads((OUT/'composition-definitions.json').read_text())
+-    binding_path=OUT/'source-binding25.json';binding=json.loads(binding_path.read_text())
++    binding_path=OUT/'source-binding27.json';binding=json.loads(binding_path.read_text())
++    assert binding['schema']=='voxshift-startup27-fft-pitch-source-binding-v1' and binding['shared_pin']==PIN and binding['dsp_lab']==package
++    policy_path=OUT/'fft-pitch-trial-policy27.json';policy=json.loads(policy_path.read_text())
++    assert selected==policy['compile_definitions']==binding['compositions']['full']['definitions']
++    assert binding['candidate_backend']['policy_source']=={'path':str(policy_path),'sha256':sha256(policy_path)}
++    assert binding['candidate_backend']['configured_guard_policy']==policy['algorithm_guard_policy']
+     sources={'reference':PREVIOUS/'projects/reference/src','candidate':ROOT/'plugins/VoxShift/src'}
+     for label,source in sources.items():
+         actual={p.name:sha256(p) for p in source.iterdir() if p.is_file()}
+         assert len(actual)==14 and actual==binding['source_files'][label],label+' source changed before build'
+-    receipt=OUT/('build25-'+composition+'.json');assert not receipt.exists()
+-    kind='paired-session-startup-only' if composition=='simple' else 'prior-full-startup-plus-bounded-magnitude'
+-    contract=('Old17-source paired-session reference versus current14-source paired-session+batched-startup candidate; backend0, all other optional research defaults0.' if composition=='simple' else
+-              'Old17-source paired-session reference versus current14-source prior full optional composition+batched-startup+bounded-Natural-magnitude candidate; explicit fallback only.')
+-    record={'schema':'voxshift-startup25-gated-build-v1','status':'building','kind':kind,'composition':composition,
+-        'artifact_contract':contract,'dsp_lab':package,
++    receipt=OUT/('build27-'+composition+'.json');assert not receipt.exists()
++    kind='prior-full-composition-with-experimental-fft-pitch'
++    contract='Original17-source COMMON5 paired-session reference freshly built with shared27 versus current14-source full27 experimental FFT-pitch backend3 candidate; batched startup0; explicit diagnostic opt-in only.'
++    record={'schema':'voxshift-startup27-gated-build-v1','status':'building','kind':kind,'composition':composition,
++        'artifact_contract':contract,'dsp_lab':package,'candidate_backend':binding['candidate_backend'],
+         'prior_reference_build':{'path':str(PREVIOUS/'build.json'),'sha256':sha256(PREVIOUS/'build.json')},
+         'source_binding':{'path':str(binding_path),'sha256':sha256(binding_path)},
+         'definitions_file':{'path':str(definitions_path),'sha256':sha256(definitions_path)},
+         'shared_headers':{p.name:sha256(p) for p in sorted((get_include()/'dsp_lab').glob('*.hpp'))},
+         'definitions':definitions,'projects':{},'preparer_sha256':sha256(Path(__file__))}
+-    assert len(record['shared_headers'])==55,'Published24 header closure changed'
+-    os.environ['ZIG_GLOBAL_CACHE_DIR']=str(OUT/('zig25-'+composition+'-global'))
+-    os.environ['ZIG_LOCAL_CACHE_DIR']=str(OUT/('zig25-'+composition+'-local'))
++    assert len(record['shared_headers'])==59 and record['shared_headers']==binding['shared_headers'],'Published27 header closure changed'
++    os.environ['ZIG_GLOBAL_CACHE_DIR']=str(OUT/('zig27-'+composition+'-global'))
++    os.environ['ZIG_LOCAL_CACHE_DIR']=str(OUT/('zig27-'+composition+'-local'))
+     for label in ('reference','candidate'):
+-        project=OUT/'projects25'/composition/label;project.mkdir(parents=True,exist_ok=False)
++        project=OUT/'projects27'/composition/label;project.mkdir(parents=True,exist_ok=False)
+         shutil.copytree(sources[label],project/'src')
+         shutil.copyfile(ROOT/'plugins/VoxShift/plugin.json',project/'plugin.json')
+         record['projects'][label]={'path':str(project),'source_headers':{p.name:sha256(p) for p in sorted((project/'src').glob('*')) if p.is_file()}}
+         assert record['projects'][label]['source_headers']==binding['source_files'][label]
+         write_json(receipt,record)
+-        log_path=OUT/(composition+'-'+label+'-build25.log')
++        log_path=OUT/(composition+'-'+label+'-build27.log')
+         with log_path.open('w') as log,contextlib.redirect_stdout(log),contextlib.redirect_stderr(log):
+             result=run_mpc_build(ROOT,[str(project),'--target','arm64','--toolchain','zig',
+                 '--native-toolchain','system','--zig',sys.executable,'--no-presets','--no-ui','--no-validate','--verbose'],
+                 extra_flags=['-D'+value for value in definitions[label]],
+-                target_flags={target:['-MD','-MF',str(OUT/(composition+'-'+label+'24-'+target+'.d'))] for target in ('native','arm64')})
++                target_flags={target:['-MD','-MF',str(OUT/(composition+'-'+label+'27-'+target+'.d'))] for target in ('native','arm64')})
+         assert result==0,result
+         binaries=[p for p in (project/'build').rglob('*') if p.is_file() and p.suffix in ('.dylib','.so')]
+         record['projects'][label]['binaries']={str(p.relative_to(project)):sha256(p) for p in sorted(binaries)}
+--- /private/tmp/voxshift-bounded-magnitude25/source_functional25.py
++++ /private/tmp/voxshift-fft-pitch27/source_functional27.py
+@@ -1,4 +1,4 @@
+-"""Run the unchanged actual-engine routing fixture for one startup25 composition.
++"""Run the unchanged actual-engine routing fixture for one startup27 composition.
+ 
+ Root executes this after the matching fresh build. No numerical/response gate is
+ relaxed; complete cross equality remains separately reported.
+@@ -10,30 +10,30 @@
+ from dsp_lab.cpp import compare_programs,get_include
+ from dsp_lab.provenance import sha256,toolchain,write_json
+ 
+-PIN='b4796fbdd031515a6bb59392d12bafedd94d8603'
++PIN='PENDING_IMMUTABLE_PIN27'
+ ROOT=Path('/private/tmp/voxshift-rolling-startup')
+ OUT=Path(__file__).resolve().parent
+ 
+ 
+ def main():
+     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--composition',choices=('full',),default='full');args=p.parse_args()
+-    package=toolchain();assert package['source_commit']==PIN and not package.get('editable_install')
+-    receipt=OUT/('build25-'+args.composition+'.json');record=json.loads(receipt.read_text())
++    package=toolchain();assert not PIN.startswith('PENDING_') and package['source_commit']==PIN and not package.get('editable_install')
++    receipt=OUT/('build27-'+args.composition+'.json');record=json.loads(receipt.read_text())
+     assert record['status']=='built-no-timing' and record['composition']==args.composition and record['dsp_lab']==package
+     for label,entry in record['projects'].items():
+         source_dir=Path(entry['path'])/'src'
+         assert {q.name:sha256(q) for q in source_dir.iterdir() if q.is_file()}==entry['source_headers']
+-    output=OUT/('source-functional25-'+args.composition+'.json');assert not output.exists()
++    output=OUT/('source-functional27-'+args.composition+'.json');assert not output.exists()
+     sdk=Path(subprocess.check_output(['xcrun','--show-sdk-path'],text=True).strip())
+     flags=['-std=c++17','-O2','-Wall','-Wextra','-pedantic','-isystem',str(sdk/'usr/include/c++/v1'),'-DVOXSHIFT_REALTIME_TEST_ACCESS=1']
+     source=ROOT/'tests/rolling110_gate_probe.cpp'
+     ref=Path(record['projects']['reference']['path'])/'src';cand=Path(record['projects']['candidate']['path'])/'src'
+     result=compare_programs(source,[ref,get_include()],[cand,get_include()],
+-        flags=flags+['-D'+value for value in record['definitions']['reference']]+['-MD','-MF',str(OUT/('functional25-'+args.composition+'-reference.d'))],
+-        candidate_flags=flags+['-D'+value for value in record['definitions']['candidate']]+['-MD','-MF',str(OUT/('functional25-'+args.composition+'-candidate.d'))],timeout=240)
++        flags=flags+['-D'+value for value in record['definitions']['reference']]+['-MD','-MF',str(OUT/('functional27-'+args.composition+'-reference.d'))],
++        candidate_flags=flags+['-D'+value for value in record['definitions']['candidate']]+['-MD','-MF',str(OUT/('functional27-'+args.composition+'-candidate.d'))],timeout=240)
+     for row in result['variants']:
+         rows=[json.loads(line) for line in row['stderr'].splitlines()];row['functional']=rows[-1];row['static_cases']=rows[:-1]
+-    report={'schema':'voxshift-startup25-confirmed110-functional-v1','dsp_lab':package,'composition':args.composition,'kind':record['kind'],
++    report={'schema':'voxshift-startup27-confirmed110-functional-v1','dsp_lab':package,'composition':args.composition,'kind':record['kind'],
+         'build_receipt':{'path':str(receipt),'sha256':sha256(receipt)},'probe':{'path':str(source),'sha256':sha256(source)},
+         'objective':'Unchanged actual-engine confirmed110 route, zeroqueue/fullband fallback, release, lifecycle and downstream controls.',
+         'limits':'Complete cross-output equality descriptive; fresh all20 numerical/quiet-HF/applicable harmonic SDK gates remain mandatory. No timing, hostedMPC, listening or default admission.',
+--- /private/tmp/voxshift-bounded-magnitude25/build_telemetry_probe25.py
++++ /private/tmp/voxshift-fft-pitch27/build_telemetry_probe27.py
+@@ -1,4 +1,4 @@
+-"""Compile unchanged telemetry fixture with published25 clocks; new outputs only."""
++"""Compile unchanged telemetry fixture with published27 clocks; new outputs only."""
+ from pathlib import Path
+ import os
+ import subprocess
+@@ -6,29 +6,29 @@
+ from dsp_lab.cpp import get_include
+ from dsp_lab.provenance import sha256,toolchain,write_json
+ 
+-PIN='b4796fbdd031515a6bb59392d12bafedd94d8603'
++PIN='PENDING_IMMUTABLE_PIN27'
+ OUT=Path(__file__).resolve().parent
+ 
+ 
+ def main():
+-    package=toolchain();assert package['source_commit']==PIN and not package.get('editable_install')
+-    source=OUT/'alternative_telemetry_probe.cpp';source_receipt=OUT/'telemetry-probe-source25.json'
++    package=toolchain();assert not PIN.startswith('PENDING_') and package['source_commit']==PIN and not package.get('editable_install')
++    source=OUT/'alternative_telemetry_probe.cpp';source_receipt=OUT/'telemetry-probe-source27.json'
+     import json
+     expected=json.loads(source_receipt.read_text());assert sha256(source)==expected['derived']['sha256']
+-    receipt=OUT/'probe-build25.json';assert not receipt.exists()
++    receipt=OUT/'probe-build27.json';assert not receipt.exists()
+     sdk=Path(subprocess.check_output(['xcrun','--show-sdk-path'],text=True).strip())
+-    record={'schema':'voxshift-startup25-telemetry-probe-build-v1','dsp_lab':package,'source_sha256':sha256(source),
++    record={'schema':'voxshift-startup27-telemetry-probe-build-v1','dsp_lab':package,'source_sha256':sha256(source),
+             'source_receipt':{'path':str(source_receipt),'sha256':sha256(source_receipt)},'builds':{}}
+-    os.environ['ZIG_GLOBAL_CACHE_DIR']=str(OUT/'zig25-probe-global');os.environ['ZIG_LOCAL_CACHE_DIR']=str(OUT/'zig25-probe-local')
++    os.environ['ZIG_GLOBAL_CACHE_DIR']=str(OUT/'zig27-probe-global');os.environ['ZIG_LOCAL_CACHE_DIR']=str(OUT/'zig27-probe-local')
+     for target in ('native','arm64'):
+         command=(['c++','-isystem',str(sdk/'usr/include/c++/v1')] if target=='native' else
+                  [sys.executable,'-m','ziglang','c++','-target','aarch64-linux-gnu.2.31','-mcpu=cortex_a55'])
+-        binary=OUT/('probe25-'+target)
+-        command+=['-std=c++17','-O2','-I'+str(get_include()),'-MD','-MF',str(OUT/('probe25-'+target+'.d')),str(source),'-o',str(binary)]
++        binary=OUT/('probe27-'+target)
++        command+=['-std=c++17','-O2','-I'+str(get_include()),'-MD','-MF',str(OUT/('probe27-'+target+'.d')),str(source),'-o',str(binary)]
+         ran=subprocess.run(command,text=True,capture_output=True,timeout=180)
+         row=record['builds'][target]={'argv':command,'returncode':ran.returncode,'stdout':ran.stdout,'stderr':ran.stderr}
+         if binary.is_file():row.update(path=str(binary),sha256=sha256(binary),bytes=binary.stat().st_size)
+-        write_json(receipt,record);assert ran.returncode==0,row;print(target,'probe25 built',flush=True)
++        write_json(receipt,record);assert ran.returncode==0,row;print(target,'probe27 built',flush=True)
+ 
+ 
+ if __name__=='__main__':main()
+--- /private/tmp/voxshift-bounded-magnitude25/compare_magnitude25.py
++++ /private/tmp/voxshift-fft-pitch27/compare_fft_pitch27.py
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env python3
+-"""Separate full-startup25 bounded-magnitude priority screen over the existing SDK/DSP Lab host.
++"""Separate dev27 experimental FFT-pitch priority screen over the existing SDK/DSP Lab host.
+ 
+ No compiler, installer, app restart, scheduling or recording support. Root supplies
+ fresh matched SDK binaries/receipt. All device execution is through existing
+@@ -24,14 +24,14 @@
+ from dsp_lab.signals import time_axis, tone, stereo, normal_noise, log_sweep
+ from dsp_lab.workspace import audio_workspace
+ 
+-PIN = 'b4796fbdd031515a6bb59392d12bafedd94d8603'
++PIN = 'PENDING_IMMUTABLE_PIN27'
+ RATE, BLOCK, WARMUP, ITERATIONS, PAIRS = 44100, 128, 242, 2048, 6
+ FRAMES = (WARMUP + ITERATIONS) * BLOCK
+ DEADLINE = BLOCK / RATE
+ OWN = Path(__file__).resolve()
+ PROBE_SOURCE = OWN.parent / 'alternative_telemetry_probe.cpp'
+-PROBE_RECEIPT = OWN.parent / 'telemetry-probe-source25.json'
+-QUALITY_ADAPTER = OWN.parent / 'alternative_quality25.py'
++PROBE_RECEIPT = OWN.parent / 'telemetry-probe-source27.json'
++QUALITY_ADAPTER = OWN.parent / 'alternative_quality27.py'
+ DEFAULT_REMOTE_ADAPTER = Path('/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/comparison/rolling100_arm_functional.py')
+ DEFAULT_SDK = Path('/private/tmp/voxshift-latency2/root/sdk-build014/freeze')
+ 
+@@ -115,9 +115,9 @@
+ 
+ 
+ def timing_case_order():
+-    # New full-candidate plan: prior failed case first, then recovery/robot
+-    # stresses. All original20 IDs remain exactly once; preflights stay original.
+-    priority=('rich-110.5-p+12','rich-110.5-p-12','recovery110.5-p+12','recovery220-p-12','rich220-hf-robot-drive100')
++    # Prospective FFT candidate order: rich220 down first, followed by
++    # both rich110.5 directions and recovery/robot stresses. All original20 IDs remain exactly once; preflights stay original.
++    priority=('rich-220-p-12','rich-110.5-p+12','rich-110.5-p-12','recovery110.5-p+12','recovery220-p-12','rich220-hf-robot-drive100')
+     original=[case['id'] for case in cases()]
+     result=[*priority,*[case_id for case_id in original if case_id not in priority]]
+     if len(result)!=20 or len(set(result))!=20 or set(result)!=set(original):
+@@ -145,8 +145,8 @@
+ 
+ def package():
+     result = toolchain()
+-    if result.get('source_commit') != PIN or result.get('editable_install'):
+-        raise ValueError('Use the fresh noneditable pinned DSP Lab dev25 interpreter')
++    if PIN.startswith('PENDING_') or result.get('source_commit') != PIN or result.get('editable_install'):
++        raise ValueError('Use the fresh noneditable pinned DSP Lab dev27 interpreter')
+     return result
+ 
+ 
+@@ -158,16 +158,26 @@
+     if sha256(PROBE_SOURCE) != probe_recipe['derived']['sha256']:
+         raise ValueError('Reviewed probe extension changed')
+     build_info=json.loads(args.build_receipt.read_text())
+-    if build_info.get('schema')!='voxshift-startup25-gated-build-v1' or build_info.get('status')!='built-no-timing' or build_info.get('dsp_lab',{}).get('source_commit')!=PIN:
+-        raise ValueError('Use the completed current25 build receipt')
++    if build_info.get('schema')!='voxshift-startup27-gated-build-v1' or build_info.get('status')!='built-no-timing' or build_info.get('dsp_lab',{}).get('source_commit')!=PIN:
++        raise ValueError('Use the completed current27 build receipt')
+     for role,library in (('reference',args.baseline),('candidate',args.candidate)):
+         project=build_info['projects'][role]
+         allowed={str((Path(project['path'])/name).resolve()):digest for name,digest in project['binaries'].items()}
+         if allowed.get(str(library.resolve(strict=True)))!=sha256(library):
+-            raise ValueError('Supplied '+role+' library is outside its current25 compiled build receipt')
++            raise ValueError('Supplied '+role+' library is outside its current27 compiled build receipt')
++    binding_receipt=build_info['source_binding']
++    if ident(binding_receipt['path'])!=binding_receipt:
++        raise ValueError('Built source binding changed')
++    frozen_quality=json.loads(Path(binding_receipt['path']).read_text())['quality_source_bindings']
++    if quality_module().source_binding()!=frozen_quality:
++        raise ValueError('Named quality functions/policy differ from frozen dev25 gates')
+     composition=build_info.get('composition');kind=build_info.get('kind')
+-    if (composition,kind)!=('full','prior-full-startup-plus-bounded-magnitude'):
+-        raise ValueError('This separate priority screen requires build25-full composition')
++    if (composition,kind)!=('full','prior-full-composition-with-experimental-fft-pitch'):
++        raise ValueError('This separate priority screen requires build27-full composition')
++    policy_path=OWN.parent/'fft-pitch-trial-policy27.json'
++    backend=build_info['candidate_backend']
++    if backend['policy_source']!=ident(policy_path) or backend['configured_guard_policy']!=json.loads(policy_path.read_text())['algorithm_guard_policy'] or backend['consumer_pitch_backend']!=3 or backend['batched_pitch_startup']!=0 or backend['approximation_error_certified'] is not False:
++        raise ValueError('Configured experimental FFT policy binding changed')
+     rows = cases()
+     # Freeze source-only synthetic identities before any plugin output exists.
+     for case in rows:
+@@ -177,7 +187,7 @@
+     expected_inputs={case['id']:case['generated_synthetic_sha256'] for case in parent_input_plan['cases']}
+     if {case['id']:case['generated_synthetic_sha256'] for case in rows}!=expected_inputs:
+         raise ValueError('New source20 synthetic input bytes differ from frozen previous20 plan')
+-    value = dict(parent_input_plan=ident(args.parent_input_plan),schema='voxshift-startup25-full-priority-callback-plan-v1', adapter=ident(OWN),
++    value = dict(parent_input_plan=ident(args.parent_input_plan),schema='voxshift-startup27-full-priority-callback-plan-v1', adapter=ident(OWN),
+         package=package(), probe_source=ident(PROBE_SOURCE), probe_recipe=ident(PROBE_RECEIPT),
+         build_receipt=ident(args.build_receipt), quality_receipt=ident(args.quality_receipt),
+         libraries={'reference': ident(args.baseline), 'pin17-reference':ident(args.pin17_reference), 'candidate': ident(args.candidate)},
+@@ -186,11 +196,11 @@
+         sdk_snapshot=str(args.sdk_snapshot.resolve(strict=True)),
+         source_root=str(root), cases=rows, orders=paired_order(PAIRS), timing_case_order=timing_case_order(),
+         rate=RATE, block=BLOCK, warmup=WARMUP, iterations=ITERATIONS, deadline_seconds=DEADLINE,
+-        candidate_composition=composition,build_kind=kind,
+-        artifact_contract=build_info['artifact_contract']+' Both use publisheddev25 and SDK-O2 ordinaryA55; the originalpin17 reference must be full-output exact againstpin25reference across all20 untimed cases.',
+-        policy={'priority_screen': 'New full candidate/new plan, prospectively prioritizing the prior full-candidate failure rich-110.5-p+12, then the simple-candidate failure rich-110.5-p-12, then two recovery and robot stresses. All20 cases remain; all60 preflights use original order; paired orders and thresholds are unchanged. No case exclusion, retry or retrospective change to simple history.', 'no_filtering_or_retries': True, 'comparison': 'Every case and each all/cold/measured cohort: candidate deadline-count,p99,max no greater than reference. Six paired p99/max differences also retained; no post-hoc tolerance.',
++        candidate_composition=composition,build_kind=kind,candidate_backend=backend,
++        artifact_contract=build_info['artifact_contract']+' Both use published dev27 and unchanged SDK -O2 Cortex-A55 policy; the matching original17 binary must be full-output exact against the freshly built shared27 original17-source reference across all20 untimed cases.',
++        policy={'priority_screen': 'New experimental FFT candidate/new plan, prospectively prioritizing rich-220-p-12, rich-110.5-p+12, rich-110.5-p-12, recovery110.5 up, recovery220 down and robot stress, then each remaining original ID once in original order. All20 cases remain; all60 preflights use original order; paired orders and thresholds are unchanged. No case exclusion or retry.', 'no_filtering_or_retries': True, 'comparison': 'Every case and each all/cold/measured cohort: candidate deadline-count,p99,max no greater than reference. Six paired p99/max differences also retained; no post-hoc tolerance.',
+                 'absolute': 'Candidate zero misses and max<128/44100; mean<=2ms,p99<=2.4ms. Report separately from comparative outcome.',
+-                'quality': 'All20 fresh full-output scalar/local/complete-band/quiet-HF/applicable harmonic gates use named retained source functions and unchanged public safe policy, with calibration before outputs. Pin17->pin25reference output bytes must match. All60 own preflights and independent pitch gates precede ANY timing. Every timed full output/final controls/FP metadata must equal its own preflight.',
++                'quality': 'All20 fresh full-output scalar/local/complete-band/quiet-HF/applicable harmonic gates use named retained source functions and unchanged public safe policy, with calibration before outputs. Pin17->pin27reference output bytes must match. All60 own preflights and independent pitch gates precede ANY timing. Every timed full output/final controls/FP metadata must equal its own preflight.',
+                 'conditional_stop': 'After all60 untimed preflights pass, finish sixAB/BA pairs for each case. Stop BEFORE next case if candidate has any wall row>=deadline, any cohort p99>2.4ms or max>=deadline. Retain all collected rows, timed/untimed case lists and failed conditional outcome; no retries or success claim for remaining untimed cases.',
+                 'limits': 'Static modes/controls only, no per-callback automation/preset/Link events. Twenty declared diagnostics, not exhaustive61 or worst-case bound. No observer/state/backend execution counters. Actual SDK callback observations do not count installed MPC app/audio-device underruns.'})
+     write_json(out, value); print(out)
+@@ -198,13 +208,16 @@
+ 
+ def read_plan(path):
+     value = json.loads(path.read_text())
+-    if value.get('schema') != 'voxshift-startup25-full-priority-callback-plan-v1' or value['adapter'] != ident(OWN):
++    if value.get('schema') != 'voxshift-startup27-full-priority-callback-plan-v1' or value['adapter'] != ident(OWN):
+         raise ValueError('Unexpected or changed plan/adapter')
+     if package() != value['package']: raise ValueError('Pinned interpreter changed')
+-    if value.get('candidate_composition')!='full' or value.get('build_kind')!='prior-full-startup-plus-bounded-magnitude':
++    if value.get('candidate_composition')!='full' or value.get('build_kind')!='prior-full-composition-with-experimental-fft-pitch':
+         raise ValueError('Full-candidate priority plan required')
+     if value.get('timing_case_order')!=timing_case_order():
+         raise ValueError('Fixed prospective full-candidate timing order changed')
++    policy_path=OWN.parent/'fft-pitch-trial-policy27.json'
++    if value['candidate_backend']['policy_source']!=ident(policy_path) or value['candidate_backend']!=json.loads(Path(value['build_receipt']['path']).read_text())['candidate_backend']:
++        raise ValueError('Experimental FFT provenance changed')
+     for key in ('parent_input_plan', 'probe_source', 'probe_recipe', 'build_receipt', 'quality_receipt', 'probe', 'remote_adapter'):
+         if ident(value[key]['path']) != value[key]: raise ValueError('Bound artifact changed: '+key)
+     for item in value['libraries'].values():
+@@ -235,11 +248,17 @@
+ 
+ 
+ def run(args):
++    if args.preflights_only and args.target!='native':
++        raise ValueError('--preflights-only is native-only; it is not a reduced device cohort')
+     value=read_plan(args.plan); out=args.output.resolve();out.mkdir(parents=True,exist_ok=False)
+     if not args.quiet_window or args.target not in ('native','device'): raise ValueError('Root must name the active serial quiet window')
+-    report=dict(schema='voxshift-startup25-full-priority-callback-result-v1',status='preflights',plan=ident(args.plan),
++    report=dict(schema='voxshift-startup27-full-priority-callback-result-v1',status='preflights',plan=ident(args.plan),
+         target=args.target,quiet_window=args.quiet_window,started_unix=time.time(),observer_calibration=[],
+         scope=value['policy']['limits'],preflights={},pairs={},comparisons={},device={},temporary_cleanup='pending')
++    report['candidate_backend']=value['candidate_backend']
++    report['preflights_only']=args.preflights_only
++    report['timing_started']=False
++    report['cpu_admission']=False
+     report['timing_case_order']=value['timing_case_order']
+     report['preflight_case_order']=[case['id'] for case in value['cases']]
+     report['recorded_timing_case_starts']=[]
+@@ -337,50 +356,60 @@
+             raise ValueError('Untimed rich220/800 output pitch gate failed; all preflights retained, no timing')
+         report['numerical_quality']=quality.summary()
+         save()
+-        if not report['numerical_quality']['pass']:raise ValueError('All20 unfitted numerical/spectral/quietHF/harmonic or pin17-to-pin25bridge gate failed before timing')
+-        report['status']='timing';report['prospective_early_stop']=None;save()
+-        timing_cases={case['id']:case for case in value['cases']}
+-        for case_id in value['timing_case_order']:
+-            case=timing_cases[case_id]
+-            report['recorded_timing_case_starts'].append(case_id);save()
+-            entries=[]
+-            for index,order in enumerate(value['orders']):
+-                pair={'order':order,'callback_summary':{}}
+-                for label in order:
+-                    record,own=execute(case,label,True,f'{case["id"]}-pair{index}-{label}')
+-                    if own!=report['preflights'][case['id']][label]['own']:raise ValueError('Timed own full-output/control identity failed')
+-                    rows=record['callbacks']
+-                    measured=np.asarray(rows[WARMUP:],dtype=float)
+-                    pair[label]=dict(wall_seconds=float(measured[:,0].sum()),cpu_seconds=float(measured[:,1].sum()),iterations=ITERATIONS,warmup_iterations=WARMUP)
+-                    pair['callback_summary'][label]=describe(rows)
+-                entries.append(pair);report['pairs'][case['id']]=summarize_pairs(entries);save()
+-            # Preserve boundaries when aggregating warmup and measured cohorts.
+-            cohort_stats={}
+-            for label in ('reference','candidate'):
+-                data=[np.asarray(json.loads((out/f'{case["id"]}-pair{i}-{label}.json').read_text())['metadata']['callbacks']) for i in range(PAIRS)]
+-                combined={'all_callbacks_including_cold':np.concatenate(data),'warmup':np.concatenate([r[:WARMUP] for r in data]),'measured':np.concatenate([r[WARMUP:] for r in data])}
+-                cohort_stats[label]={}
+-                for cohort,arr in combined.items():
+-                    cohort_stats[label][cohort]={clock:{'mean':float(arr[:,j].mean()),'p99':float(np.percentile(arr[:,j],99,method='linear')),'max':float(arr[:,j].max()),'misses_ge_deadline':int(np.count_nonzero(arr[:,j]>=DEADLINE))} for j,clock in enumerate(('wall','cpu'))}
+-            gates={}
+-            for cohort in ('all_callbacks_including_cold','warmup','measured'):
+-                a,b=(cohort_stats[label][cohort]['wall'] for label in ('reference','candidate'))
+-                gates[cohort]={'deadline_count_no_worse':b['misses_ge_deadline']<=a['misses_ge_deadline'],'p99_no_worse':b['p99']<=a['p99'],'maximum_no_worse':b['max']<=a['max'],
+-                    'absolute_zero_misses':b['misses_ge_deadline']==0,'absolute_max_below_deadline':b['max']<DEADLINE,'mean_headroom':b['mean']<=.002,'p99_headroom':b['p99']<=.0024}
+-            report['comparisons'][case['id']]={'cohorts':cohort_stats,'gates':gates}
++        if not report['numerical_quality']['pass']:raise ValueError('All20 unfitted numerical/spectral/quietHF/harmonic or pin17-to-pin27bridge gate failed before timing')
++        report['all_declared_preflights_completed']=sum(len(rows) for rows in report['preflights'].values())==60
++        if not report['all_declared_preflights_completed']:
++            raise ValueError('All 60 own preflights are mandatory')
++        if args.preflights_only:
++            report.update(status='completed_native_preflights_only_no_timing_no_cpu_admission',
++                          no_timing_or_cpu_admission=True,all_declared_cases_timed=False,
++                          absolute_headroom_pass=None,comparative_no_increase_observed=None)
+             save()
+-            failing={cohort:metrics['wall'] for cohort,metrics in cohort_stats['candidate'].items()
+-                     if metrics['wall']['misses_ge_deadline']>0 or metrics['wall']['p99']>.0024 or metrics['wall']['max']>=DEADLINE}
+-            if failing:
+-                report['prospective_early_stop']={'after_complete_case':case['id'],'completed_pairs':PAIRS,'candidate_failed_cohorts':failing,
+-                    'rule':value['policy']['conditional_stop'],'remaining_cases_not_timed':[case_id for case_id in value['timing_case_order'] if case_id not in report['comparisons']]}
+-                save();break
+-        report['all_declared_cases_timed']=len(report['comparisons'])==len(value['cases'])
+-        report['deadline_count_no_increase_observed_among_timed_cases']=all(g['deadline_count_no_worse'] for c in report['comparisons'].values() for g in c['gates'].values())
+-        report['deadline_count_no_increase_observed']=report['all_declared_cases_timed'] and report['deadline_count_no_increase_observed_among_timed_cases']
+-        report['comparative_no_increase_observed']=report['all_declared_cases_timed'] and all(g[k] for c in report['comparisons'].values() for g in c['gates'].values() for k in ('deadline_count_no_worse','p99_no_worse','maximum_no_worse'))
+-        report['absolute_headroom_pass']=report['all_declared_cases_timed'] and all(g[k] for c in report['comparisons'].values() for g in c['gates'].values() for k in ('absolute_zero_misses','absolute_max_below_deadline','mean_headroom','p99_headroom'))
+-        report['status']='stopped_by_prospective_case_gate' if report['prospective_early_stop'] else 'completed_descriptive_callback_comparison';save()
++        else:
++            report['timing_started']=True
++            report['status']='timing';report['prospective_early_stop']=None;save()
++            timing_cases={case['id']:case for case in value['cases']}
++            for case_id in value['timing_case_order']:
++                case=timing_cases[case_id]
++                report['recorded_timing_case_starts'].append(case_id);save()
++                entries=[]
++                for index,order in enumerate(value['orders']):
++                    pair={'order':order,'callback_summary':{}}
++                    for label in order:
++                        record,own=execute(case,label,True,f'{case["id"]}-pair{index}-{label}')
++                        if own!=report['preflights'][case['id']][label]['own']:raise ValueError('Timed own full-output/control identity failed')
++                        rows=record['callbacks']
++                        measured=np.asarray(rows[WARMUP:],dtype=float)
++                        pair[label]=dict(wall_seconds=float(measured[:,0].sum()),cpu_seconds=float(measured[:,1].sum()),iterations=ITERATIONS,warmup_iterations=WARMUP)
++                        pair['callback_summary'][label]=describe(rows)
++                    entries.append(pair);report['pairs'][case['id']]=summarize_pairs(entries);save()
++                # Preserve boundaries when aggregating warmup and measured cohorts.
++                cohort_stats={}
++                for label in ('reference','candidate'):
++                    data=[np.asarray(json.loads((out/f'{case["id"]}-pair{i}-{label}.json').read_text())['metadata']['callbacks']) for i in range(PAIRS)]
++                    combined={'all_callbacks_including_cold':np.concatenate(data),'warmup':np.concatenate([r[:WARMUP] for r in data]),'measured':np.concatenate([r[WARMUP:] for r in data])}
++                    cohort_stats[label]={}
++                    for cohort,arr in combined.items():
++                        cohort_stats[label][cohort]={clock:{'mean':float(arr[:,j].mean()),'p99':float(np.percentile(arr[:,j],99,method='linear')),'max':float(arr[:,j].max()),'misses_ge_deadline':int(np.count_nonzero(arr[:,j]>=DEADLINE))} for j,clock in enumerate(('wall','cpu'))}
++                gates={}
++                for cohort in ('all_callbacks_including_cold','warmup','measured'):
++                    a,b=(cohort_stats[label][cohort]['wall'] for label in ('reference','candidate'))
++                    gates[cohort]={'deadline_count_no_worse':b['misses_ge_deadline']<=a['misses_ge_deadline'],'p99_no_worse':b['p99']<=a['p99'],'maximum_no_worse':b['max']<=a['max'],
++                        'absolute_zero_misses':b['misses_ge_deadline']==0,'absolute_max_below_deadline':b['max']<DEADLINE,'mean_headroom':b['mean']<=.002,'p99_headroom':b['p99']<=.0024}
++                report['comparisons'][case['id']]={'cohorts':cohort_stats,'gates':gates}
++                save()
++                failing={cohort:metrics['wall'] for cohort,metrics in cohort_stats['candidate'].items()
++                         if metrics['wall']['misses_ge_deadline']>0 or metrics['wall']['p99']>.0024 or metrics['wall']['max']>=DEADLINE}
++                if failing:
++                    report['prospective_early_stop']={'after_complete_case':case['id'],'completed_pairs':PAIRS,'candidate_failed_cohorts':failing,
++                        'rule':value['policy']['conditional_stop'],'remaining_cases_not_timed':[case_id for case_id in value['timing_case_order'] if case_id not in report['comparisons']]}
++                    save();break
++            report['all_declared_cases_timed']=len(report['comparisons'])==len(value['cases'])
++            report['deadline_count_no_increase_observed_among_timed_cases']=all(g['deadline_count_no_worse'] for c in report['comparisons'].values() for g in c['gates'].values())
++            report['deadline_count_no_increase_observed']=report['all_declared_cases_timed'] and report['deadline_count_no_increase_observed_among_timed_cases']
++            report['comparative_no_increase_observed']=report['all_declared_cases_timed'] and all(g[k] for c in report['comparisons'].values() for g in c['gates'].values() for k in ('deadline_count_no_worse','p99_no_worse','maximum_no_worse'))
++            report['absolute_headroom_pass']=report['all_declared_cases_timed'] and all(g[k] for c in report['comparisons'].values() for g in c['gates'].values() for k in ('absolute_zero_misses','absolute_max_below_deadline','mean_headroom','p99_headroom'))
++            report['status']='stopped_by_prospective_case_gate' if report['prospective_early_stop'] else 'completed_descriptive_callback_comparison';save()
+     except Exception as error:
+         report.update(status='failed_retained',error=repr(error));save();raise
+     finally:
+@@ -404,7 +433,7 @@
+     s=sub.add_parser('plan')
+     for name in ('baseline','candidate','pin17-reference','probe','build-receipt','quality-receipt','root','output'):s.add_argument('--'+name,type=Path,required=True)
+     s.add_argument('--parent-input-plan',type=Path,default=Path('/private/tmp/voxshift-pitch-band-cpu/device-plan.json'));s.add_argument('--remote-adapter',type=Path,default=DEFAULT_REMOTE_ADAPTER);s.add_argument('--sdk-snapshot',type=Path,default=DEFAULT_SDK);s.set_defaults(func=plan)
+-    s=sub.add_parser('run');s.add_argument('--plan',type=Path,required=True);s.add_argument('--target',choices=('native','device'),required=True);s.add_argument('--quiet-window',required=True);s.add_argument('--output',type=Path,required=True);s.set_defaults(func=run)
++    s=sub.add_parser('run');s.add_argument('--plan',type=Path,required=True);s.add_argument('--target',choices=('native','device'),required=True);s.add_argument('--quiet-window',required=True);s.add_argument('--preflights-only',action='store_true',help='Native only: all 60 own quality/pitch/bridge preflights; no timing or CPU admission');s.add_argument('--output',type=Path,required=True);s.set_defaults(func=run)
+     args=p.parse_args();args.func(args)
+ 
+ if __name__=='__main__':main()
+--- /private/tmp/voxshift-bounded-magnitude25/alternative_quality25.py
++++ /private/tmp/voxshift-fft-pitch27/alternative_quality27.py
+@@ -1,4 +1,4 @@
+-"""Thin VoxShift dev25 numerical policy adapter; no historical cohort/policy imports.
++"""Thin VoxShift dev27 numerical policy adapter; no historical cohort/policy imports.
+ 
+ Only named function definitions from retained plugin policy SOURCE are loaded.
+ Their imports, top-level statements, historical paths, fixtures and entry points
+@@ -102,7 +102,7 @@
+         if label=='pin17-reference':
+             same=bool(np.array_equal(reference['audio'],audio)) and reference['audio'].tobytes()==audio.tobytes()
+             controls=own['normalized_controls']==reference['context']['reference_own']['normalized_controls']
+-            result={'schema':'voxshift-alternative-pin17-pin25-reference-bridge-v1','case':key,'full_output_bytes_exact':same,'accepted_controls_exact':controls,'pass':same and controls}
++            result={'schema':'voxshift-alternative-pin17-pin27-reference-bridge-v1','case':key,'full_output_bytes_exact':same,'accepted_controls_exact':controls,'pass':same and controls}
+             write_json(self.output/(key+'-pin17-bridge.json'),result);self.bridge[key]=result
+             return
+         if label!='candidate':raise ValueError('Unknown declared quality role')
+@@ -121,7 +121,7 @@
+         value={'schema':'voxshift-alternative-all-case-numerical-gate-v1','expected_cases':expected,'actual_cases':len(self.results),
+                'cases':self.results,'pin17_bridge':self.bridge,'calibration_pass':self.calibration['pass'],
+                'numeric_spectral_pass':len(self.results)==expected and all(row['pass'] for row in self.results.values()),
+-               'pin17_pin25_exact_pass':len(self.bridge)==expected and all(row['pass'] for row in self.bridge.values()),
++               'pin17_pin27_exact_pass':len(self.bridge)==expected and all(row['pass'] for row in self.bridge.values()),
+                'no_private_historical_policy_cohort_or_payload_opened':True,'named_function_sources':source_binding()}
+-        value['pass']=value['calibration_pass'] and value['numeric_spectral_pass'] and value['pin17_pin25_exact_pass']
++        value['pass']=value['calibration_pass'] and value['numeric_spectral_pass'] and value['pin17_pin27_exact_pass']
+         write_json(self.output/'summary.json',value);return value
+--- /private/tmp/voxshift-bounded-magnitude25/qualify_vocals25.py
++++ /private/tmp/voxshift-fft-pitch27/qualify_vocals27.py
+@@ -15,12 +15,12 @@
+ import os
+ import sys
+ 
+-PIN='b4796fbdd031515a6bb59392d12bafedd94d8603'
++PIN='PENDING_IMMUTABLE_PIN27'
+ HERE=Path(__file__).resolve().parent
+ ROOT=Path('/private/tmp/voxshift-rolling-startup')
+ MANIFEST=Path('/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/measurements/pitch-guard-inputs/clip-manifest.json')
+-COMPOSITION=HERE/'composition-definitions25-full.json'
+-SOURCE_BINDING=HERE/'source-binding25.json'
++COMPOSITION=HERE/'composition-definitions27-full.json'
++SOURCE_BINDING=HERE/'source-binding27.json'
+ COMMON=['VOXSHIFT_STUDIO_RENDERER=0','VOXSHIFT_GUIDED_STEREO_RENDERER=0',
+         'VOXSHIFT_RUNTIME_PROFILE=3','VOXSHIFT_RESEARCH_PAIRED_REAL_FFT=1',
+         'VOXSHIFT_RESEARCH_CACHED_READ_SESSION=1']
+@@ -89,21 +89,21 @@
+     from dsp_lab.cpp import get_include
+     build=read(path);installed=package()
+     if build.get('status')!='built-no-timing' or build.get('composition')!='full' or build.get('dsp_lab')!=installed:
+-        raise ValueError('Require matching completed full-composition pin25 build')
++        raise ValueError('Require matching completed full-composition pin27 build')
+     if build['definitions_file']!=ident(COMPOSITION) or build['source_binding']!=ident(SOURCE_BINDING):
+         raise ValueError('Build composition/source receipt changed')
+     selected=read(COMPOSITION);binding=read(SOURCE_BINDING)
+     if (not isinstance(selected,dict) or len(selected)!=27 or any(type(value) is not int for value in selected.values())
+             or build['definitions']!={'reference':COMMON,'candidate':[f'{key}={value}' for key,value in selected.items()]}):
+         raise ValueError('Require exact full27 candidate and COMMON reference definitions')
+-    if (binding.get('schema')!='voxshift-startup25-bounded-magnitude-source-binding-v1'
++    if (binding.get('schema')!='voxshift-startup27-fft-pitch-source-binding-v1'
+             or binding.get('shared_pin')!=PIN or binding.get('dsp_lab')!=installed
+             or binding['compositions']['full']['definitions']!=selected
+             or binding['compositions']['full'].get('explicit_candidate_only') is not True):
+         raise ValueError('Source receipt pin/package/full composition differs')
+     shared={p.name:digest(p) for p in (get_include()/'dsp_lab').glob('*.hpp')}
+-    if len(shared)!=55 or build['shared_headers']!=shared or binding['shared_headers']!=shared:
+-        raise ValueError('Require exact installed/build/source-receipt shared55 header closure')
++    if len(shared)!=59 or build['shared_headers']!=shared or binding['shared_headers']!=shared:
++        raise ValueError('Require exact installed/build/source-receipt shared59 header closure')
+     if (set(binding['source_roots'])!={'reference','candidate'} or set(binding['source_files'])!={'reference','candidate'}
+             or set(build['projects'])!={'reference','candidate'}):
+         raise ValueError('Require exactly reference/candidate source maps')
+@@ -126,9 +126,9 @@
+ def prepare(args):
+     if sys.platform!='darwin':raise ValueError('Local Mac-only workflow')
+     package();build,libraries=build_binding(args.build)
+-    cases,parameters,sources=public_grid();quality=module(HERE/'alternative_quality25.py','vocal25_quality_prepare')
+-    value={'schema':'voxshift-private-vocal25-freeze-v1','status':'prepared-no-audio-access','package':package(),
+-           'runner':ident(__file__),'build':ident(args.build),'composition_recipe':ident(COMPOSITION),'quality_adapter':ident(HERE/'alternative_quality25.py'),
++    cases,parameters,sources=public_grid();quality=module(HERE/'alternative_quality27.py','vocal27_quality_prepare')
++    value={'schema':'voxshift-private-vocal27-freeze-v1','status':'prepared-no-audio-access','package':package(),
++           'runner':ident(__file__),'build':ident(args.build),'composition_recipe':ident(COMPOSITION),'quality_adapter':ident(HERE/'alternative_quality27.py'),
+            'quality_source_bindings':quality.source_binding(),'manifest':ident(MANIFEST),'libraries':libraries,
+            'consumer_definitions':build['definitions'],'source_binding':build['source_binding'],
+            'public_sources':sources,'cases':cases,'parameters':parameters,'clips':selected_clips(),
+@@ -146,7 +146,7 @@
+ 
+ def verified(path):
+     value=read(path)
+-    if value.get('schema')!='voxshift-private-vocal25-freeze-v1' or value['runner']!=ident(__file__) or value['package']!=package():
++    if value.get('schema')!='voxshift-private-vocal27-freeze-v1' or value['runner']!=ident(__file__) or value['package']!=package():
+         raise ValueError('Frozen runner/package changed')
+     for key in ('build','quality_adapter','manifest','composition_recipe','source_binding'):
+         if value[key]!=ident(value[key]['path']):raise ValueError('Frozen '+key+' changed')
+@@ -157,13 +157,13 @@
+     cases,parameters,sources=public_grid()
+     if libraries!=value['libraries'] or cases!=value['cases'] or parameters!=value['parameters'] or sources!=value['public_sources'] or selected_clips()!=value['clips']:
+         raise ValueError('Frozen inputs/controls/sources changed')
+-    quality=module(HERE/'alternative_quality25.py','vocal25_quality_verify')
++    quality=module(HERE/'alternative_quality27.py','vocal27_quality_verify')
+     if quality.source_binding()!=value['quality_source_bindings']:raise ValueError('Numeric/spectral policy changed')
+     return value
+ 
+ def capture(args):
+     out=args.output.absolute();summary=out/'summary.json';scratch=None;output_created=False
+-    report={'schema':'voxshift-private-vocal25-preservation-v1','status':'initializing',
++    report={'schema':'voxshift-private-vocal27-preservation-v1','status':'initializing',
+             'requested_freeze':os.fspath(args.freeze),'private_local':True,'expected_cases':54,
+             'cases':[],'calibration_pass':None,'audio_retained':False,'pass':False}
+     def run():
+@@ -177,7 +177,7 @@
+         freeze=verified(args.freeze)
+         report.update(status='calibrating-policy',freeze=ident(args.freeze),limits=freeze['limits'])
+         save(summary,report)
+-        quality_module=module(HERE/'alternative_quality25.py','vocal25_quality_capture')
++        quality_module=module(HERE/'alternative_quality27.py','vocal27_quality_capture')
+         q=quality_module.Quality(out/'calibration',RATE,freeze['quality_source_bindings'])
+         report.update(status='reference-contexts',calibration_pass=q.calibration['pass'])
+         save(summary,report)
+@@ -298,7 +298,7 @@
+ 
+ def main():
+     p=argparse.ArgumentParser(description=__doc__);commands=p.add_subparsers(dest='command',required=True)
+-    a=commands.add_parser('prepare');a.add_argument('--build',type=Path,default=HERE/'build25-full.json');a.add_argument('--output',type=Path,required=True);a.set_defaults(func=prepare)
++    a=commands.add_parser('prepare');a.add_argument('--build',type=Path,default=HERE/'build27-full.json');a.add_argument('--output',type=Path,required=True);a.set_defaults(func=prepare)
+     a=commands.add_parser('capture');a.add_argument('--freeze',type=Path,required=True);a.add_argument('--output',type=Path,required=True);a.set_defaults(func=capture)
+     args=p.parse_args();return args.func(args)
+ if __name__=='__main__':raise SystemExit(main())

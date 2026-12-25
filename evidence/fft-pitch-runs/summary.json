@@ -1,0 +1,169 @@
+{
+  "schema": "voxshift-failed-fft27-archive-summary-v1",
+  "shared_pin": "000e7576c145216fbe9337f85f4b565112726754",
+  "status": "stopped_by_prospective_case_gate",
+  "candidate_backend": {
+    "identity": "experimental FFT YIN algorithm",
+    "consumer_pitch_backend": 3,
+    "batched_pitch_startup": 0,
+    "shared_namespace": "dsp_lab::runtime::experimental",
+    "tracker": "FftYinTracker<8192,8192,4096,DoubleNeumaierSum>",
+    "setup_helper": "configureFftYinOptions<8192,8192,4096>(RollingYinConfig,basePolicy,out)",
+    "configured_guard_policy": {
+      "analysis_input": "Original double filtered analysis; no narrowing, rescaling or new filter",
+      "inputMagnitudeBound": 1024.0,
+      "centering": "FftYinCentering::newestSample",
+      "pairedMagnitudeRatio": 16777216.0,
+      "pairDecline": "FftYinPairDeclineAction::independentTransforms (same FFT length)",
+      "literalPolicy": "FftYinLiteralPolicy::suspiciousLags",
+      "literalPairBudget": {
+        "target_W704": 16384,
+        "formula": "ceil(16384 * windowSamples / 704)",
+        "checked_setup_integer_arithmetic": true,
+        "per_query": true,
+        "not_audio_quality_threshold": true
+      },
+      "nearZeroAbsolute": 1e-12,
+      "nearZeroRelativeEnergy": 1e-12,
+      "uncertified": "FftYinUncertifiedCurveUse::diagnosticOptIn",
+      "approximationErrorCertified": false
+    },
+    "approximation_error_certified": false,
+    "status": "uncertified diagnostic opt-in; no quality, timing or production admission",
+    "provenance_scope": "Source-configured policy; generic telemetry does not expose suspended raw FFT diagnostics",
+    "policy_source": {
+      "path": "/private/tmp/voxshift-fft-pitch27/fft-pitch-trial-policy27.json",
+      "sha256": "9199dcf8311806231873feedac3c71258980ab3b52f3b49e39e648611f899012"
+    }
+  },
+  "candidate_is_approximation": true,
+  "original_summary": {
+    "path": "/private/tmp/voxshift-fft-pitch27/device27-001/summary.json",
+    "sha256": "1a47b3bc48219b81eaf43b1f8f1d56b33eb652f8d21f14d57a4941af994d852c",
+    "bytes": 197835
+  },
+  "scope": "Static modes/controls only, no per-callback automation/preset/Link events. Twenty declared diagnostics, not exhaustive61 or worst-case bound. No observer/state/backend execution counters. Actual SDK callback observations do not count installed MPC app/audio-device underruns.",
+  "timed_cases": [
+    "rich-220-p-12",
+    "rich-110.5-p+12"
+  ],
+  "untimed_cases": [
+    "rich-110.5-p-12",
+    "recovery110.5-p+12",
+    "recovery220-p-12",
+    "rich220-hf-robot-drive100",
+    "rich-65-p-12",
+    "rich-65-p+12",
+    "rich-90-p-12",
+    "rich-90-p+12",
+    "rich-109.5-p-12",
+    "rich-109.5-p+12",
+    "rich-220-p+12",
+    "rich-800-p-12",
+    "rich-800-p+12",
+    "boundary110.5-hf-quantize-drive100",
+    "rich-noise220",
+    "hf-only12k20k-robot-drive100",
+    "opposite220-quantize-drive100",
+    "one-sided110.5-transients-robot-drive100"
+  ],
+  "prospective_early_stop": {
+    "after_complete_case": "rich-110.5-p+12",
+    "completed_pairs": 6,
+    "candidate_failed_cohorts": {
+      "all_callbacks_including_cold": {
+        "mean": 0.002078387820815138,
+        "p99": 0.00238783151,
+        "max": 0.008285034,
+        "misses_ge_deadline": 3
+      },
+      "warmup": {
+        "mean": 0.0020171054848484847,
+        "p99": 0.00241167275,
+        "max": 0.008285034,
+        "misses_ge_deadline": 3
+      }
+    },
+    "rule": "After all60 untimed preflights pass, finish sixAB/BA pairs for each case. Stop BEFORE next case if candidate has any wall row>=deadline, any cohort p99>2.4ms or max>=deadline. Retain all collected rows, timed/untimed case lists and failed conditional outcome; no retries or success claim for remaining untimed cases.",
+    "remaining_cases_not_timed": [
+      "rich-110.5-p-12",
+      "recovery110.5-p+12",
+      "recovery220-p-12",
+      "rich220-hf-robot-drive100",
+      "rich-65-p-12",
+      "rich-65-p+12",
+      "rich-90-p-12",
+      "rich-90-p+12",
+      "rich-109.5-p-12",
+      "rich-109.5-p+12",
+      "rich-220-p+12",
+      "rich-800-p-12",
+      "rich-800-p+12",
+      "boundary110.5-hf-quantize-drive100",
+      "rich-noise220",
+      "hf-only12k20k-robot-drive100",
+      "opposite220-quantize-drive100",
+      "one-sided110.5-transients-robot-drive100"
+    ]
+  },
+  "candidate_cold_misses": [
+    {
+      "case_id": "rich-110.5-p+12",
+      "pair_index": 0,
+      "label": "candidate",
+      "absolute_callback_index_0": 11,
+      "sample_start_0": 1408,
+      "wall_ms": 8.056944999999999,
+      "cpu_ms": 7.798874999999997,
+      "cpu_before": 0,
+      "cpu_after": 6,
+      "wall_miss": true,
+      "cpu_miss": true,
+      "raw_file": "rich-110.5-p+12-pair0-candidate.json"
+    },
+    {
+      "case_id": "rich-110.5-p+12",
+      "pair_index": 4,
+      "label": "candidate",
+      "absolute_callback_index_0": 11,
+      "sample_start_0": 1408,
+      "wall_ms": 8.285034,
+      "cpu_ms": 8.287416999999998,
+      "cpu_before": 0,
+      "cpu_after": 0,
+      "wall_miss": true,
+      "cpu_miss": true,
+      "raw_file": "rich-110.5-p+12-pair4-candidate.json"
+    },
+    {
+      "case_id": "rich-110.5-p+12",
+      "pair_index": 4,
+      "label": "candidate",
+      "absolute_callback_index_0": 12,
+      "sample_start_0": 1536,
+      "wall_ms": 7.868231,
+      "cpu_ms": 7.850208000000005,
+      "cpu_before": 0,
+      "cpu_after": 0,
+      "wall_miss": true,
+      "cpu_miss": true,
+      "raw_file": "rich-110.5-p+12-pair4-candidate.json"
+    }
+  ],
+  "all_declared_cases_timed": false,
+  "absolute_headroom_pass": false,
+  "native_all60_preflights": true,
+  "device_all60_preflights": true,
+  "native20_scalar_quality_pass": true,
+  "device20_scalar_quality_pass": true,
+  "reference17_to27_bridge_pass": true,
+  "independent_audit_checks": 2630,
+  "timed_records": 24,
+  "all_timed_rows": 54960,
+  "full_per_case_pair_cohort_stats": "per-case-callbacks.json",
+  "no_admission_for_18_untimed_cases": true,
+  "no_scheduling_cause_inferred": true,
+  "no_candidate_exactness_or_span_preservation_claim": true,
+  "temporary_cleanup": "Exact owned binaries/metadata and empty remote directory removed",
+  "nothing_deleted_by_archive": true
+}

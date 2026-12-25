@@ -99,3 +99,16 @@ no callback timing or absolute response admission. Engine sizes are observations
 of the tested build, not an ABI guarantee. The new envelope helper contracts are
 in the [API reference](api/cycle-envelope.md). Native/VST3 controls/state, listening,
 physical delay and the inherited response/deadline failures retain separate gates.
+
+## Prospective consumer selector 3: FFT YIN
+
+The source-only [FFT pitch integration](FFT_PITCH_BACKEND.md) appends selector 3
+without changing the historical 0/1/2 bodies or default 0. It is a different
+shared experimental algorithm, with no Neumaier backend/storage/startup traits.
+Common rolling/profile 3 is required; batched Neumaier startup 1 and legacy
+negative repair are rejected. The trial uses backend3/startup 0 and retains the
+other full26 render definitions. Its diagnostic numerical/work policy is
+[frozen explicitly](validation/fft-pitch-trial-policy.json), including the
+W-scaled literal repair budget and uncertified-curve opt-in. A matching
+immutable shared dev27 API is required before building. No requirement pin,
+parameter/state/default choice or compiled/quality/timing admission is changed.

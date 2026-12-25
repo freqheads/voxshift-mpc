@@ -1,0 +1,91 @@
+{
+  "schema": "voxshift-fft-pitch-prospective-trial-v1",
+  "status": "source_preparation_only_no_build_no_admission",
+  "baseline_commit_coordinator_reported": "f7a6746",
+  "baseline_policy_source_sha256": "d5f6a7decb9c9d10efecf458839844ccab13834804d596d7251f89bce3f70c7c",
+  "baseline_definitions": {
+    "path": "research/bounded-magnitude/recipes/composition-definitions25-full.json",
+    "sha256": "22affae4591f5744a2eae5c0e8d1c747589fdf103f110fa70e50b3c060860c4f"
+  },
+  "compile_definitions": {
+    "VOXSHIFT_RESEARCH_SKIP_NON_R4_METADATA": 1,
+    "VOXSHIFT_RESEARCH_ENVELOPE_MAGNITUDE_CACHE": 1,
+    "VOXSHIFT_RESEARCH_SETTLED_GENERATION_READS": 0,
+    "VOXSHIFT_RESEARCH_INTERVAL_CAPTURE_ONLY": 0,
+    "VOXSHIFT_RESEARCH_NEGATIVE_DIFFERENCE_REPAIR": 0,
+    "VOXSHIFT_RESEARCH_PREPARED_FLOAT_DELTAS": 0,
+    "VOXSHIFT_RESEARCH_PAIRED_CACHE_EVALUATION": 0,
+    "VOXSHIFT_RESEARCH_POWER_CACHE_EVALUATION": 2,
+    "VOXSHIFT_RESEARCH_CACHE_OWNS_GEOMETRY": 1,
+    "VOXSHIFT_RESEARCH_ENVELOPE_INTERIOR_WEIGHTS": 1,
+    "VOXSHIFT_RESEARCH_PITCH_BACKEND": 3,
+    "VOXSHIFT_RESEARCH_CAPTURE_ENVELOPE_PEAK_REUSE": 1,
+    "VOXSHIFT_RESEARCH_TARGET_MAGNITUDE_REUSE": 1,
+    "VOXSHIFT_RESEARCH_NATURAL_SOURCE_MAGNITUDE": 1,
+    "VOXSHIFT_RESEARCH_COMPACT_RNE_SPLINE_FACTORS": 1,
+    "VOXSHIFT_RESEARCH_NATURAL_SINGLE_DIVIDE": 1,
+    "VOXSHIFT_RESEARCH_BOUNDED_NATURAL_EXP": 1,
+    "VOXSHIFT_RESEARCH_CONTROL_RATIO_MEMO": 1,
+    "VOXSHIFT_STUDIO_RENDERER": 0,
+    "VOXSHIFT_GUIDED_STEREO_RENDERER": 0,
+    "VOXSHIFT_RUNTIME_PROFILE": 3,
+    "VOXSHIFT_RESEARCH_PAIRED_REAL_FFT": 1,
+    "VOXSHIFT_RESEARCH_CACHED_READ_SESSION": 1,
+    "VOXSHIFT_RESEARCH_BINARY_SOURCE_PRODUCT": 0,
+    "VOXSHIFT_RESEARCH_CERTIFIED_PERIODIC": 0,
+    "VOXSHIFT_RESEARCH_BATCHED_PITCH_STARTUP": 0,
+    "VOXSHIFT_RESEARCH_BOUNDED_COMPLEX_MAGNITUDE": 1
+  },
+  "changed_from_full26": {
+    "VOXSHIFT_RESEARCH_PITCH_BACKEND": [
+      2,
+      3
+    ],
+    "VOXSHIFT_RESEARCH_BATCHED_PITCH_STARTUP": [
+      1,
+      0
+    ]
+  },
+  "shared_api": {
+    "required_version": "1.2.0.dev27 or matching later immutable revision",
+    "published_commit": "pending; no requirements files changed",
+    "namespace": "dsp_lab::runtime::experimental",
+    "header": "dsp_lab/runtime_fft_yin.hpp",
+    "tracker": "FftYinTracker<8192,8192,4096,DoubleNeumaierSum>",
+    "setup_helper": "configureFftYinOptions<8192,8192,4096>(RollingYinConfig,basePolicy,out)"
+  },
+  "algorithm_guard_policy": {
+    "analysis_input": "Original double filtered analysis; no narrowing, rescaling or new filter",
+    "inputMagnitudeBound": 1024.0,
+    "centering": "FftYinCentering::newestSample",
+    "pairedMagnitudeRatio": 16777216.0,
+    "pairDecline": "FftYinPairDeclineAction::independentTransforms (same FFT length)",
+    "literalPolicy": "FftYinLiteralPolicy::suspiciousLags",
+    "literalPairBudget": {
+      "target_W704": 16384,
+      "formula": "ceil(16384 * windowSamples / 704)",
+      "checked_setup_integer_arithmetic": true,
+      "per_query": true,
+      "not_audio_quality_threshold": true
+    },
+    "nearZeroAbsolute": 1e-12,
+    "nearZeroRelativeEnergy": 1e-12,
+    "uncertified": "FftYinUncertifiedCurveUse::diagnosticOptIn",
+    "approximationErrorCertified": false
+  },
+  "geometry_contract": "Pass the existing RollingYinConfig through the shared helper. Existing 65\u20131000Hz search, rate-dependent physical W, first-ready/history requirement, estimate cadence and confirmed110Hz render gate remain. The helper derives FFT padding/capacities; it does not choose VoxShift window/threshold policy.",
+  "lifecycle": "Allocate/prepare a fresh unique owner transactionally outside processing. Swap only after successful shared prepare. reset() calls existing owner reset and never frees/allocates. Serialized suspended const borrow only for raw/options diagnostics.",
+  "diagnostic_receipts_required": [
+    "Configured options and derived geometry/cadence/work budget",
+    "Raw observation/status, updated/historyReady/rejectedInput/query clock",
+    "Approximation-error uncertified status; original/centered energy and RMS; centering value",
+    "Imaginary residual, suspicious/unresolved/raw-negative lag counts and literal/transform work",
+    "Effective/raw FFT lag differences and flags; resolver result/voicing/pitch"
+  ],
+  "scope_limits": [
+    "FFT YIN is an alternate algorithm, not a Neumaier storage/backend trait or exact rolling-sum identity.",
+    "Diagnostic opt-in permits uncertified numerical curves; it is not an accuracy certificate or production admission.",
+    "No changes to consumer source/gain alignment, histories, windows, tables, cadence, filters, search, routing or frozen scalar/spectral/pitch quality gates. The explicitly frozen nearzero values are algorithm diagnostics, not new consumer acceptance tolerances.",
+    "No build until immutable matching shared27 is published. Full quality, cold44100/128 timing, natural vocal/listening and response gates remain pending."
+  ]
+}

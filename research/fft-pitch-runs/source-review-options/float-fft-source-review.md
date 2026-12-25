@@ -1,0 +1,43 @@
+# Float32 FFT with double FFT-YIN state: source review
+
+**This is a concrete new approximation worth a separately frozen experiment, with no demonstrated speed or quality result.** No actual float FFT-YIN trial was found in the reviewed public maintained latency/throughput ledgers or shared FFT-YIN guide. Published27 hardcodes double complex buffers, plan and paired kernel (`runtime_fft_yin_curve.hpp:98–100`). Keep the same full-rate input, W = 704, lastLag = 679, history = 1383, N = 2048 and cadence = 29 at 44.1 kHz, and every configured dev27 guard, budget and quality limit.
+
+## Prior results are different experiments
+
+The public [guarded paired-float study](/private/tmp/voxshift-rolling-startup/research/throughput100/guarded-paired-float.md) changed only **CycleTransformPolicy renderer transforms**, not FFT-YIN. Its mode 1 passed finite synthetic gates but regressed complete MPC CPU by 9.1479% at 65 Hz and 6.1129% at 110 Hz. It used extra scans/staging, ratio 4, a 2^-20 minimum channel peak, normal-conversion checks and inverse-bin guards; mode 2 was never captured/timed. Do not import its guards or speed expectations into this new candidate. It is evidence that conversions, scanning and fallback can defeat smaller buffers.
+
+The public latency [ledger](/private/tmp/voxshift-rolling-startup/evidence/latency-round2/agent-ledger.json) also lists prepared float deltas 006, mixed-precision **rolling lag update** 048 and compensated mixed-precision pitch 051. Those entries do not establish an FFT-correlation trial. [Analysis decimation096](/private/tmp/voxshift-rolling-startup/docs/ROLLING100_ANALYSIS_DECIMATION096.md) changed the detector feed and failed filter/pitch gates; float history/cache storage is another separate path. No private worker source or payload was opened to extend this bounded coverage claim.
+
+## Precision boundary to freeze
+
+| Keep binary64 | Change to binary32 |
+| --- | --- |
+| `push(double)`, original filtered samples, ring history and snapshot | `recent_`, `complete_`, `work_` complex FFT buffers |
+| Newest-sample center and **double subtraction before one narrowing conversion** | Existing `PreparedRadix2FFT<MaxFft,float>` roots/butterflies/scaling |
+| Original/centered window energies, per-push rolling energy, rounded-square/Neumaier order | Existing `PairedRealFFT<MaxFft,float>`, conjugate spectral product and inverse |
+| Original-double literal delta-square repairs, raw/effective double difference arrays | Correlation/imaginary values promoted back to double after inverse |
+| Double CMNDF cumulative sum, interpolation, frequency/confidence/RMS and downstream state | No other narrowing |
+
+This computes FFT correlation from rounded centered samples while energies still describe original double samples. That mismatch is part of the declared approximation, not an implementation detail to hide. Do not narrow raw history first, recompute energy from rounded samples, or replace Neumaier. Existing float plan preparation uses float argument/twiddle arithmetic; reuse and document that concrete policy rather than silently adding double-generated/float-stored twiddles to the same experiment.
+
+Three capacity 8192 complex buffers plus the plan’s 4096 complex roots would fall from 448 KiB to 224 KiB of element storage. At logical N = 2048, their touched prefixes are 112 KiB versus 56 KiB. History, energies, normalized curves, reversal indices and other state remain double/unchanged. These source-derived storage counts exclude alignment/other owner fields; they are not measured working-set or CPU gains. ARM float lanes may offer more throughput, but actual complex lowering/vectorization and all conversion costs must be measured in the complete callback.
+
+## Bounds and numerical risks
+
+- **Overflow:** original input bound 1024 and newest-sample centering imply centered magnitude at most 2048. The current float paired primitive checks finite components against `FLT_MAX/(16*N)` (about 1.04e34 at N = 2048), so this input domain has ample range headroom. A crude `N*(N*2048)^2` inverse-growth estimate is about 3.6e16, still far below FLT_MAX; this is range headroom, not a rounding-error certificate. General shared configuration validation must use the selected FFT scalar's range and account for the possible 2× centering magnitude, rather than retaining only DBL_MAX checks. All supported-rate geometries/capacities need the same analysis.
+- **Paired ratio:** frozen `pairedMagnitudeRatio=2^24` is exactly representable as float, and the float primitive compares its **post-conversion** maxima. That permits a separation near binary32's entire significand span. It is not a float accuracy guard. A weak nonzero recent window beside stronger older history can lose correlation detail even though the ratio test passes. Exact zero-channel handling remains; nonzero values rounded/flushed to zero must not be misreported as exact original-double silence.
+- **Tiny values/FZ:** finite double-to-float conversion can underflow or produce subnormals long before double underflow. The unchanged SDK FZ scope can then erase float values/intermediates. Paired finite/max checks alone do not reject these losses. Preserve double history/readiness and original RMS; report actual numerical availability, not fabricated input rejection or readiness resets. Do not silently add a double fallback/extra tiny-value policy to the first candidate.
+- **Cancellation:** `D=(double E0+double Etau)-2*double(float correlation)` can have much larger residual error near a true minimum. Binary32 unit roundoff is about 5.96e-8; the frozen absolute/relative 1e-12 screens are not a float error bound. Positive residual errors above those screens may remain unflagged, while negative residuals trigger original-double literal repair. More than 23 suspicious lags at W = 704 exceeds the unchanged 16384-pair budget and declines the whole curve; never partially repair or increase the budget after seeing results.
+- **Normalization cannot recover lost detail:** double CMNDF stabilizes its own accumulation, but altered raw prefixes can move competing troughs, confidence, interpolation and voicing. Repairing selected negative/small lags does not certify the rest. Keep `approximationErrorCertified=false` and diagnostic opt-in. No clipping negatives, wider near-zero tolerance or pitch-centered observer search is justified.
+
+Preserve ratio 2^24, independent-transform fallback at the same N/float plan, both 1e-12 screens, suspicious-lag literal policy and checked W-scaled budget. A tighter float pairing ratio or double precision fallback might be another explicit policy later; it is not the unchanged-policy candidate requested here.
+
+## Minimal shared extension
+
+Append a supported `FftScalar=double` template parameter to both `CausalFftDifferenceCurve` and `FftYinTracker`, after the existing accumulator, and thread an optional matching scalar through `configureFftYinOptions`. Existing four-argument/default users retain double. Parameterize only the complex/plan/paired types and conversion boundaries; reuse the existing float/double prepared and paired kernels. Keep double accumulator/resolver interfaces and consumer sound policy local. No copied FFT/YIN mechanism or plugin-name switch belongs in VoxShift.
+
+Preparation must transactionally validate scalar-specific ranges and effective ratio conversion; the frozen 2^24 ratio converts exactly. Expose truthful transform precision/cast boundary in provenance/options diagnostics while retaining all existing raw values, actual float imaginary residual, flags, work counts, clocks and double original energies. Preserve no-allocation push/reset and suspended owner lifecycle. Shared default-double parity is a compatibility gate; **new float raw curves/output are not required to equal the double candidate exactly**.
+
+A future candidate needs unchanged 20 unfitted scalar/local/band/quiet-HF/applicable harmonic and 12 independent pitch gates, all 60 preflights/OWN checks and exact original17 → fresh-reference bridge before timing. Retain quiet tails, stereo/recovery, ratio/budget/underflow failures, actual production contraction/FZ semantics and the full 44.1 kHz/128 cold-inclusive six-pair callback gate/stop. Float-vs-double raw diagnostics are explanatory evidence; no revised tolerance, reduced cohort or average-only CPU admission. Natural 54, response and listening remain separate requirements.
+
+Scope: published27 maintained source and public ledgers only, plus this memo. No implementation, compile, code-generation probe, timing, network/device, private manifest/audio or original 070/094/060 worker access. No performance or quality claim.
