@@ -1,0 +1,58 @@
+{
+  "schema": "voxshift30-independent-arm-directory-correction-source-review-v1",
+  "verdict": "GO_refrozen_sources_for_fresh_readiness_short_native_stages_then_native80_after_root_END",
+  "blocking_findings": [],
+  "new_manifest": {
+    "path": "/private/tmp/voxshift-interleave30-qualification/execution-manifest30.json",
+    "sha256": "03971119808dae50efb4d911c4ac9639d12fff9f4b8d9edae6ba1f8434669f6b"
+  },
+  "new_compare": {
+    "path": "/private/tmp/voxshift-interleave30-qualification/compare_interleave30.py",
+    "sha256": "c2418cf73ee24db59e0f0ad57e04fd1c7c86c6329619a286fc2bfc7886b4abca"
+  },
+  "archive_index": {
+    "path": "/private/tmp/voxshift-interleave30-qualification/history/pre-arm-b8dd/archive-index30.json",
+    "sha256": "8ce3e9eb379036cea87fa0840547621372bc11a76dcad8065f2c94aefefd86ad"
+  },
+  "fix_report": {
+    "path": "/private/tmp/voxshift-interleave30-qualification/arm-directory-fix30.json",
+    "sha256": "788c1eb6a799d46d9d838f65a437091d31513396e1ff3f3b40bd35e4a270ff3b"
+  },
+  "checks": {
+    "exact_only_source_change_created_validate_then_assign": true,
+    "rejected_output_leaves_cleanup_directory_None": true,
+    "all16_archive_copies_match_original_SHA_and_size": true,
+    "archived_original_paths_and_identity_fields_preserved": true,
+    "exact7_old_generated_outputs_absent": true,
+    "no_new_READY_created": true,
+    "old_new_manifest_changed_only_compare_and_validation_source_hashes_plus_lineage_metadata": true,
+    "protected_build_source_tool_header_dependency_maps_equal": true,
+    "original56_actual_file_hashes_unchanged": true,
+    "no_native80_or_ARM_admission_artifacts_present": true
+  },
+  "historical_native_receipts": {
+    "native-witness": {
+      "process_sha256": "14e18da8f82471aeee64a0e057f1b188c2d87a4ff8c919d1dceeced0b2a17c63",
+      "artifact_sha256": "e732f0c0ac239786a6270f51d7a0e168429e227106c34c13ee0ed32b7a63cd58",
+      "returncode": 0,
+      "finalized_after_cleanup": true,
+      "bound_to_old_READY": true
+    },
+    "functional": {
+      "process_sha256": "94e461d44ec37d684622d6fae5aea1468637d421272f8698d271be54cda0a8fa",
+      "artifact_sha256": "3389c727ae9d9b7750f3faf26984de28ffbdc4b4bcda5ce1b9d04a0b5e36aac6",
+      "returncode": 0,
+      "finalized_after_cleanup": true,
+      "bound_to_old_READY": true
+    }
+  },
+  "compatibility_limits": [
+    "Archived native witness/functional passes remain evidence for original b8dd manifest and bd096 READY only. Embedded absolute paths remain original observed paths; archive index maps them to exact preserved bytes and does not make copies replayable in place.",
+    "New manifest039711 changes READY identity. Unchanged ready()/process()/witness_receipt()/functional_receipt() require exact identities and cannot admit old runtime receipts as new passes. Do not relabel hashes, rewrite archived JSON or reuse old runtime status under the new binding.",
+    "Build/SDK/probe/witness artifacts, build-process receipts and compiled dependency/header closures can be reused because their protected identity maps and original56 sources are unchanged.",
+    "Root next source-ready steps: after explicit Mac END, create fresh readiness, run native witness and functional stages once under new binding, validate actual outputs/cleanup, then make a fresh native plan and full80 capture. This review performs none of those actions.",
+    "The ARM ownership source blocker is closed. Actual ARM execution still requires finalized native80 admission and separately bound root authorization/ARM witness; this GO creates no authorization.",
+    "No other previously reviewed quality/pitch/timing arithmetic or stopping gate changed. This is source readiness, not execution, quality, callback or production admission."
+  ],
+  "performed": "Standard-library JSON/hash/AST/text-diff checks only. No recipe imports or execution, arrays/inputs, builds/renders/timing/device/Git/network/pin/environment actions or frozen-source edits by reviewer."
+}
