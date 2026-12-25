@@ -16,20 +16,28 @@ blocks come from the pinned [FreqHeads DSP Lab](DSP_LAB.md) headers.
 | Optional rolling pitch analysis | `RollingYin`, `FirF64`, `biquadTransposed`, `DelayLine<double>` | Guard and rolling profiles own their analysis coefficients, cadence, trust/novelty policy and evidence clocks. |
 
 The [engine API](api/engine.md) documents controls, lifecycle and buffer rules.
-The [DSP Lab runtime reference](https://github.com/freqheads/dsp-lab/blob/000e7576c145216fbe9337f85f4b565112726754/docs/RUNTIME_DSP.md)
+The [DSP Lab runtime reference](https://github.com/freqheads/dsp-lab/blob/6fd999b8fa89183fc27d8815918e4b2e60a3b5ca/docs/RUNTIME_DSP.md)
 describes each shared block's arithmetic, ownership and preconditions.
 
 Both current requirements select DSP Lab commit
-`000e7576c145216fbe9337f85f4b565112726754` (`1.2.0.dev27`). Its optional
+`6fd999b8fa89183fc27d8815918e4b2e60a3b5ca` (`1.2.0.dev28`). Its optional
 TwoSum and SoA pitch mechanisms are shared; VoxShift's capture/target helper
 contracts and acceptance remain local. See the
 [cycle-envelope API](api/cycle-envelope.md) and
 [current backend composition](ROLLING100_PITCH_BACKENDS073.md#current-published-composition).
-Package validation covers 229 Python tests (226 passed, three expected
-external-header skips) and 63 CMake tests. The additive experimental FFT-YIN API
-also passed fresh-wheel header/example checks and Linux x86 compile-only checks. That shared result does not qualify
-a complete plugin's callback or sound. Historical studies below retain their
-original pin and measurement scope.
+On macOS, shared package validation covers 237 Python tests (234 passed, three optional
+external-header skips), 67 CMake tests, 81 native example invocations and fresh
+wheel/sdist resource checks. The additive finite and per-size prepared FFT APIs
+are separate opt-ins; original prepared arithmetic and default paired source
+projection are retained. See the [shared validation receipt](https://github.com/freqheads/dsp-lab/blob/6fd999b8fa89183fc27d8815918e4b2e60a3b5ca/docs/validation/render-fft28-validation.json)
+and [consumer render-plan policy](RENDER_FFT_POLICIES.md). These shared results
+do not qualify a complete plugin's callback or sound. Historical studies below
+retain their original pin, environment and measurement scope.
+
+Both new render-plan trials passed their complete native/MPC preflights but
+failed cold callback timing; shared GCC default-contraction checks also failed.
+See the [rejected render trials](../evidence/render-fft-runs/REPORT.md). Neither
+policy is admitted for a production/default upgrade.
 
 The [startup batching study](../evidence/rolling-startup/REPORT.md) keeps the
 original 80 Hz–10 kHz detector and confirmed 110 Hz rendering gate. The proposed
@@ -60,14 +68,14 @@ preservation and zero measured-cohort misses do not remove that cold failure.
 
 The [experimental FFT pitch integration](FFT_PITCH_BACKEND.md)
 appends consumer selector `VOXSHIFT_RESEARCH_PITCH_BACKEND=3`; selector 0 remains
-the default and 0/1/2 bodies remain. It requires a matching immutable shared dev27
-API, common rolling/profile 3 and Neumaier startup 0, and rejects legacy negative
+the default and 0/1/2 bodies remain. Its API was introduced in shared dev27. The consumer requires
+common rolling/profile 3 and Neumaier startup 0, and rejects legacy negative
 repair. Its setup owner derives rate geometry through the shared helper and
 retains double analysis. The [frozen trial policy](validation/fft-pitch-trial-policy.json)
 sets diagnostic uncertified-curve use and explicit algorithm/work guards,
 including 16384 literal pairs/query at W704 and `ceil(16384*W/704)` elsewhere.
-Those values do not change frozen consumer quality gates. The matching dev27
-pin is published and freshly installed with all 59 headers verified. The
+Those values do not change frozen consumer quality gates. The frozen dev27 trial
+used its published pin with all 59 installed headers verified. The
 native/ARM SDK builds, lifecycle checks and native/MPC full-output preflights
 passed. Backend3 hardware timing failed with three cold misses
 (maximum 8.285034 ms) after two timed cases; 18 cases remain untimed. Default

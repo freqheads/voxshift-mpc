@@ -1,0 +1,654 @@
+--- a/docs/RENDER_FFT_POLICIES.md
++++ /dev/null
+@@ -1,42 +0,0 @@
+-# Optional render FFT plan policies
+-
+-Two separate opt-ins default to0:
+-
+-| Flag | Adaptive render plan | Suspended shared counters |
+-| --- | --- | --- |
+-| `VOXSHIFT_RESEARCH_FINITE_RENDER_FFT=1` | `FinitePreparedRadix2FFT<8192,double>` | `finiteRuns`, `fallbackRuns`, `rejectedCalls` |
+-| `VOXSHIFT_RESEARCH_RENDER_FFT_BANK=1` | `PreparedRadix2FFTBank<64,8192,double>` | `runsBySize` in ascending64..8192 order, `rejectedCalls` |
+-
+-Enabling both is rejected until separately qualified. The [prospective policy](validation/render-fft-trial-policy.json) freezes distinct `finite_only` and `bank_only` rows. Each retains all27 prior full26 definitions, backend2/startup1, plus explicit values for both new flags: exactly one1 and one0. No other research option is enabled implicitly.
+-
+-Only `CycleTransformPolicy`'s adaptive plan type and its exact paired-plan type change. The default branch retains the literal original prepared member and paired calls. The ordinary fixed `Radix2FFT`, size selection, common2048/N scaling, pair ratio, fallback call order and caller arguments stay unchanged. Pitch tracking, histories, cadence, analysis filters, routing, gain, controls, state, programs and UI are untouched. This is render-plan research, not another pitch algorithm.
+-
+-## Shared boundary and setup
+-
+-Finite mode includes `<dsp_lab/runtime_finite_prepared_fft.hpp>`. Its checked arithmetic selection, nonmutating decline and original prepared fallback remain wholly shared. Bank mode includes `<dsp_lab/runtime_prepared_fft_bank.hpp>`. It reuses ordinary shared FFT arithmetic/tables through a bank of actual logical-size plans prepared outside processing. It exposes no finite/fallback traits. The consumer copies neither butterflies, guard logic nor table-generation mechanisms.
+-
+-Both opt-ins pass their selected `AdaptivePlan` to `PairedRealFFT<8192,double,AdaptivePlan>`. Existing setup still calls `prepare(8192)` outside processing. Shared bank setup prepares the supported children; transforms select their logical-size plan through the shared prefix API. Fixed-mode calls stay on the original fixed FFT and do not count as adaptive-plan runs.
+-
+-Compilation requires common rolling, profile3, paired renderFFT1, cached session1 and the narrow first-trial backend2/startup1 composition. Invalid flag values, both enabled, and unsafe FP assumptions reject. Preserve production SDK O2, Cortex-A55 ISA, existing contraction and scoped FZ behavior; do not combine this comparison with fast-math, LTO, PGO or a tuning change.
+-
+-Matching shared dev28 is required. `PENDING_IMMUTABLE_PIN28` remains intentional in the prospective record; source preparation changes no requirements or installed package. Root must publish/review, freshly install and bind the exact shared revision before an opt-in build. A skipped test against older headers is not qualification.
+-
+-For an explicit isolated SDK trial, read the selected policy row's complete `compile_definitions` and pass its `-Dname=value` tokens through existing `dsp_lab.cpp.run_mpc_build(..., extra_flags=...)`. Keep the original release optimization/target arguments and fresh owned build/dependency/cache paths. Do not append an optimization override, infer flags from a UI/build alias, or combine the two rows. Root owns the actual build receipt, immutable shared binding and executions.
+-
+-## Truthful suspended statistics
+-
+-Under finite mode, `CycleTransformPolicy::suspendedFiniteRenderFftStatistics()` returns its actual shared adaptive finite-plan statistics by value. Under bank mode, `suspendedRenderFftBankStatistics()` returns the shared bank's actual per-size run counters by value. `RealtimeEngine` forwards the corresponding snapshot. Off mode exposes neither getter. All access must be suspended and serialized with processing/setup/reset.
+-
+-There is no per-sample observer, logging, I/O or separate consumer counter structure. The shared plan owns its real counters, so an opt-in can change the owning engine size; record that truthfully. Shared preparation clears its counters; ordinary engine reset retains the prepared plan/counters. The getters do not describe the unchanged fixed FFT or pretend that bank runs are finite/fallback events.
+-
+-## Prepared source checks
+-
+-`tests/test_render_fft_policies.py` prepares poison-header checks for default/explicit off isolation, exact shared plan/getter type checks for each mode, and rejection of unsupported/mutually enabled compositions. It follows existing CXX/CXXFLAGS and DSP Lab include discovery without hardcoded SDK headers.
+-
+-`tests/render_fft_policy_probe.cpp` reuses the existing lifecycle allocation interception. Each declared rich220 actual-engine route must build model/target tables and emit finite output. Finite mode additionally requires actual engine `finiteRuns>0`; bank mode requires actual engine `runsBySize` sum>0. Counter getters are read after processing, with no fabricated off-mode observations.
+-
+-A separate direct consumer-policy witness supplies one huge finite coefficient at N64. Finite mode must record an actual shared fallback and finite original-route output. Bank mode must record exactly one actual N64 run, with no finite/fallback claim. Both require zero C++ allocation/free during transform processing and reset. This direct plan witness does not assert an audio-domain engine fallback.
+-
+-Each policy's functional comparison retains its own original-plan reference output. Cross-output equality is descriptive at this stage. These checks do not replace original20 unfitted scalar/local/band/quiet-HF/applicable harmonic checks,12 independent pitch gates, all60 preflights/OWN identities or the exact old17→fresh-reference bridge. The complete cold44100/128 six-pair timing cohort retains inclusive misses, mean≤2ms/p99≤2.4ms and the original prospective stop. Natural54, response, stereo/automation/state, listening and physical monitoring remain separate requirements.
+-
+-No build, test, capture, listening, hardware or speed result is claimed by this guide. Macro0 source projection is source evidence; root still owns actual preprocessing, compiled default/API/layout/symbol/body/output compatibility and all opt-in functional/quality/timing execution.
+--- a/docs/validation/render-fft-trial-policy.json
++++ /dev/null
+@@ -1,160 +0,0 @@
+-{
+-  "schema": "voxshift-render-fft-prospective-policies-v1",
+-  "status": "source_only_unbuilt_untested_pending_immutable28",
+-  "baseline": {
+-    "consumer_commit_coordinator_reported": "db261ca",
+-    "shared27_pin": "000e7576c145216fbe9337f85f4b565112726754",
+-    "definitions": {
+-      "path": "/private/tmp/voxshift-rolling-startup/evidence/cache-span-runs/bindings/source-binding26.json",
+-      "sha256": "c8271cdbe6a41d115e0b2b3607bf640cbff68756a3860f042009a680359baa71",
+-      "json_pointer": "/compositions/full/definitions"
+-    },
+-    "source14_freeze": {
+-      "path": "/private/tmp/voxshift-finite-render28/baseline-source14.json",
+-      "sha256": "01183afc607d1cde737d55225421170c59066c968cea0effc83a299482e1ac1b"
+-    },
+-    "source14": {
+-      "AdaptiveVoiceTracker.h": "0a9257b88868ea6b234f91a0387dd7ae2292ff454eb3cc1b6835082b4a4e5e65",
+-      "CycleEnvelopePolicy.h": "9952469ab956c39a72789e3495f76294162831ce4ac64632b28940b1cf88ea9c",
+-      "CyclePhasePolicy.h": "5cfc1ec51d326f80acb1513ee095e704572b121ac467e24fb2a63569f35cd639",
+-      "CycleResidualPhasePolicy.h": "824c85b1e440c78fb11121e10917734e864d3e6c1c7f6c42e45be9ab4bc29f77",
+-      "CycleTransformPolicy.h": "5452d5101db49e69e18d62133232a2b377e8747b62b95c02572aafbfb7cf245a",
+-      "GuidedStereoRealtimeEngine.h": "f8930510c1b776ef73cfa6e2c1f47b15b9dee766832357b4d8a9a81fb9ff8dd5",
+-      "InnovationFormantPolicy.h": "6891a454742a6e1839c7f3703004a814237007cd0e44f7116f2c536edabda033",
+-      "LowLatencyVoiceEngine.h": "771515d79927050b668d94818c59777fbb9e596b559961c8e60b4c9315f2cc90",
+-      "PitchCorrectionGuard.h": "d5cf0c7c272bc4a8669cd634a5b02131d2daa555ad011c0126994732b667fcb1",
+-      "VoiceAnalysisReference.h": "d1b75a7060bb8aea00e400711b677968791e0133ed6bf6dca497135ab615eed4",
+-      "VoiceEngine.h": "fb7d542cfa2fe3ea9c6cf437b2a0a2a2c02079d84c32db24006c5d0aa6c1b788",
+-      "VoxShift.cpp": "fb6bcaa1684e6c576197c3e26675cc5869de1b5a501b2052f36e094cdee31dc9",
+-      "VoxShiftRenderer.h": "b7773a74d487f8e66e2099bc5a5c0382db44e4de728ca6b2070b1b71379a8d9b",
+-      "VoxShiftRuntimePolicy.h": "42a26cacbea9548941917e83432ce052f354fb8ec0599836777199f9254addcf"
+-    }
+-  },
+-  "target": {
+-    "rate": 44100,
+-    "callback_frames": 128,
+-    "compiler_policy": "unchanged production SDK -O2 Cortex-A55, contraction and scoped FZ semantics; no fast-math/finite-only/LTO/PGO/tune changes"
+-  },
+-  "source_functional_witnesses": [
+-    "Actual configured RealtimeEngine adaptive plan finiteRuns>0 after declared voice processing",
+-    "Direct consumer CycleTransformPolicy finite out-of-domain input causes actual shared fallbackRuns increment, finite output and no processing allocation; this is not an engine audio-domain fallback claim",
+-    "Both-optins0 old source14 projections byte-exact; no finite header/type/getter reference after preprocessing branch selection",
+-    "Bank actual engine runsBySize sum>0 and directN64 run count increment; no finite/fallback traits claimed for bank"
+-  ],
+-  "mandatory_future_gates": [
+-    "Root confirms maintained source hold ended before patch application",
+-    "Matching immutable published28 pin and fresh noneditable installed header closure; no pin changed by source preparation",
+-    "Default/off original source/API/layout/symbol/binary and full output compatibility",
+-    "Compiler guard rejection matrix and actual source functional usage/fallback/allocation witnesses",
+-    "Original20 inputs/controls, all60 preflights, unchanged20 unfitted numeric/local/band/quiet-HF/applicable harmonic and12 independent pitch gates, exact old17-to-fresh-reference bridge and OWN identity",
+-    "Complete cold44100/128 six alternating pairs with inclusive deadline, mean<=2ms/p99<=2.4ms and original prospective stop; no favorable retry or shortened cohort",
+-    "Natural54, response, stereo/automation/state/listening and physical-delay limits remain separate"
+-  ],
+-  "claims": {
+-    "built_or_tested": false,
+-    "quality_or_CPU_admission": false,
+-    "default_or_pin_upgraded": false
+-  },
+-  "shared_api": {
+-    "required_version": "1.2.0.dev28",
+-    "immutable_pin": "PENDING_IMMUTABLE_PIN28",
+-    "paired": "dsp_lab::runtime::PairedRealFFT<8192,double,AdaptivePlan>",
+-    "finite": {
+-      "header": "dsp_lab/runtime_finite_prepared_fft.hpp",
+-      "plan": "dsp_lab::runtime::FinitePreparedRadix2FFT<8192,double>",
+-      "statistics": [
+-        "finiteRuns",
+-        "fallbackRuns",
+-        "rejectedCalls"
+-      ]
+-    },
+-    "bank": {
+-      "header": "dsp_lab/runtime_prepared_fft_bank.hpp",
+-      "plan": "dsp_lab::runtime::PreparedRadix2FFTBank<64,8192,double>",
+-      "statistics": [
+-        "runsBySize (ascending64..8192; length planCount())",
+-        "rejectedCalls"
+-      ],
+-      "preparedPlanCount": "Actual shared setup receipt; no consumer fake counters"
+-    },
+-    "access": "All processing/statistics access serialized; consumer getters suspended by value only"
+-  },
+-  "trials": {
+-    "finite_only": {
+-      "compile_definitions": {
+-        "VOXSHIFT_RESEARCH_SKIP_NON_R4_METADATA": 1,
+-        "VOXSHIFT_RESEARCH_ENVELOPE_MAGNITUDE_CACHE": 1,
+-        "VOXSHIFT_RESEARCH_SETTLED_GENERATION_READS": 0,
+-        "VOXSHIFT_RESEARCH_INTERVAL_CAPTURE_ONLY": 0,
+-        "VOXSHIFT_RESEARCH_NEGATIVE_DIFFERENCE_REPAIR": 0,
+-        "VOXSHIFT_RESEARCH_PREPARED_FLOAT_DELTAS": 0,
+-        "VOXSHIFT_RESEARCH_PAIRED_CACHE_EVALUATION": 0,
+-        "VOXSHIFT_RESEARCH_POWER_CACHE_EVALUATION": 2,
+-        "VOXSHIFT_RESEARCH_CACHE_OWNS_GEOMETRY": 1,
+-        "VOXSHIFT_RESEARCH_ENVELOPE_INTERIOR_WEIGHTS": 1,
+-        "VOXSHIFT_RESEARCH_PITCH_BACKEND": 2,
+-        "VOXSHIFT_RESEARCH_CAPTURE_ENVELOPE_PEAK_REUSE": 1,
+-        "VOXSHIFT_RESEARCH_TARGET_MAGNITUDE_REUSE": 1,
+-        "VOXSHIFT_RESEARCH_NATURAL_SOURCE_MAGNITUDE": 1,
+-        "VOXSHIFT_RESEARCH_COMPACT_RNE_SPLINE_FACTORS": 1,
+-        "VOXSHIFT_RESEARCH_NATURAL_SINGLE_DIVIDE": 1,
+-        "VOXSHIFT_RESEARCH_BOUNDED_NATURAL_EXP": 1,
+-        "VOXSHIFT_RESEARCH_CONTROL_RATIO_MEMO": 1,
+-        "VOXSHIFT_STUDIO_RENDERER": 0,
+-        "VOXSHIFT_GUIDED_STEREO_RENDERER": 0,
+-        "VOXSHIFT_RUNTIME_PROFILE": 3,
+-        "VOXSHIFT_RESEARCH_PAIRED_REAL_FFT": 1,
+-        "VOXSHIFT_RESEARCH_CACHED_READ_SESSION": 1,
+-        "VOXSHIFT_RESEARCH_BINARY_SOURCE_PRODUCT": 0,
+-        "VOXSHIFT_RESEARCH_CERTIFIED_PERIODIC": 0,
+-        "VOXSHIFT_RESEARCH_BATCHED_PITCH_STARTUP": 1,
+-        "VOXSHIFT_RESEARCH_BOUNDED_COMPLEX_MAGNITUDE": 1,
+-        "VOXSHIFT_RESEARCH_FINITE_RENDER_FFT": 1,
+-        "VOXSHIFT_RESEARCH_RENDER_FFT_BANK": 0
+-      },
+-      "only_active_new_opt_in": "VOXSHIFT_RESEARCH_FINITE_RENDER_FFT",
+-      "statistics_getter": "suspendedFiniteRenderFftStatistics"
+-    },
+-    "bank_only": {
+-      "compile_definitions": {
+-        "VOXSHIFT_RESEARCH_SKIP_NON_R4_METADATA": 1,
+-        "VOXSHIFT_RESEARCH_ENVELOPE_MAGNITUDE_CACHE": 1,
+-        "VOXSHIFT_RESEARCH_SETTLED_GENERATION_READS": 0,
+-        "VOXSHIFT_RESEARCH_INTERVAL_CAPTURE_ONLY": 0,
+-        "VOXSHIFT_RESEARCH_NEGATIVE_DIFFERENCE_REPAIR": 0,
+-        "VOXSHIFT_RESEARCH_PREPARED_FLOAT_DELTAS": 0,
+-        "VOXSHIFT_RESEARCH_PAIRED_CACHE_EVALUATION": 0,
+-        "VOXSHIFT_RESEARCH_POWER_CACHE_EVALUATION": 2,
+-        "VOXSHIFT_RESEARCH_CACHE_OWNS_GEOMETRY": 1,
+-        "VOXSHIFT_RESEARCH_ENVELOPE_INTERIOR_WEIGHTS": 1,
+-        "VOXSHIFT_RESEARCH_PITCH_BACKEND": 2,
+-        "VOXSHIFT_RESEARCH_CAPTURE_ENVELOPE_PEAK_REUSE": 1,
+-        "VOXSHIFT_RESEARCH_TARGET_MAGNITUDE_REUSE": 1,
+-        "VOXSHIFT_RESEARCH_NATURAL_SOURCE_MAGNITUDE": 1,
+-        "VOXSHIFT_RESEARCH_COMPACT_RNE_SPLINE_FACTORS": 1,
+-        "VOXSHIFT_RESEARCH_NATURAL_SINGLE_DIVIDE": 1,
+-        "VOXSHIFT_RESEARCH_BOUNDED_NATURAL_EXP": 1,
+-        "VOXSHIFT_RESEARCH_CONTROL_RATIO_MEMO": 1,
+-        "VOXSHIFT_STUDIO_RENDERER": 0,
+-        "VOXSHIFT_GUIDED_STEREO_RENDERER": 0,
+-        "VOXSHIFT_RUNTIME_PROFILE": 3,
+-        "VOXSHIFT_RESEARCH_PAIRED_REAL_FFT": 1,
+-        "VOXSHIFT_RESEARCH_CACHED_READ_SESSION": 1,
+-        "VOXSHIFT_RESEARCH_BINARY_SOURCE_PRODUCT": 0,
+-        "VOXSHIFT_RESEARCH_CERTIFIED_PERIODIC": 0,
+-        "VOXSHIFT_RESEARCH_BATCHED_PITCH_STARTUP": 1,
+-        "VOXSHIFT_RESEARCH_BOUNDED_COMPLEX_MAGNITUDE": 1,
+-        "VOXSHIFT_RESEARCH_FINITE_RENDER_FFT": 0,
+-        "VOXSHIFT_RESEARCH_RENDER_FFT_BANK": 1
+-      },
+-      "only_active_new_opt_in": "VOXSHIFT_RESEARCH_RENDER_FFT_BANK",
+-      "statistics_getter": "suspendedRenderFftBankStatistics"
+-    }
+-  },
+-  "defaults": {
+-    "VOXSHIFT_RESEARCH_FINITE_RENDER_FFT": 0,
+-    "VOXSHIFT_RESEARCH_RENDER_FFT_BANK": 0
+-  },
+-  "both_enabled": "Compile-time rejected; no combined trial qualified",
+-  "selection": "Only the adaptive render plan type and exact paired PlanType change. Bank reuses ordinary shared FFT math/table mechanisms; finite wrapper uses shared guarded selection/fallback. Fixed Radix2FFT, sizes/scales, pitch/history/cadence/filter/route/controls/state stay unchanged."
+-}
+--- a/plugins/VoxShift/src/CycleTransformPolicy.h
++++ b/plugins/VoxShift/src/CycleTransformPolicy.h
+@@ -6,41 +6,6 @@
+ #include <cmath>
+ #include <complex>
+ #include <cstddef>
+-// FINITE_RENDER28_BEGIN finite_include
+-#ifndef VOXSHIFT_RESEARCH_FINITE_RENDER_FFT
+-#define VOXSHIFT_RESEARCH_FINITE_RENDER_FFT 0
+-#endif
+-#ifndef VOXSHIFT_RESEARCH_RENDER_FFT_BANK
+-#define VOXSHIFT_RESEARCH_RENDER_FFT_BANK 0
+-#endif
+-#if (VOXSHIFT_RESEARCH_FINITE_RENDER_FFT != 0 && VOXSHIFT_RESEARCH_FINITE_RENDER_FFT != 1) || (VOXSHIFT_RESEARCH_RENDER_FFT_BANK != 0 && VOXSHIFT_RESEARCH_RENDER_FFT_BANK != 1)
+-#error Render_FFT_policy_flags_require_0_or_1
+-#endif
+-#if VOXSHIFT_RESEARCH_FINITE_RENDER_FFT && VOXSHIFT_RESEARCH_RENDER_FFT_BANK
+-#error Render_FFT_policies_are_mutually_exclusive_until_separately_qualified
+-#endif
+-#if VOXSHIFT_RESEARCH_FINITE_RENDER_FFT || VOXSHIFT_RESEARCH_RENDER_FFT_BANK
+-#if !defined(VOXSHIFT_STUDIO_RENDERER) || VOXSHIFT_STUDIO_RENDERER != 0 || \
+-    !defined(VOXSHIFT_GUIDED_STEREO_RENDERER) || VOXSHIFT_GUIDED_STEREO_RENDERER != 0 || \
+-    !defined(VOXSHIFT_RUNTIME_PROFILE) || VOXSHIFT_RUNTIME_PROFILE != 3 || \
+-    !defined(VOXSHIFT_RESEARCH_PAIRED_REAL_FFT) || VOXSHIFT_RESEARCH_PAIRED_REAL_FFT != 1 || \
+-    !defined(VOXSHIFT_RESEARCH_CACHED_READ_SESSION) || VOXSHIFT_RESEARCH_CACHED_READ_SESSION != 1
+-#error Render_FFT_policies_require_common_profile3_paired1_session1
+-#endif
+-#if !defined(VOXSHIFT_RESEARCH_PITCH_BACKEND) || VOXSHIFT_RESEARCH_PITCH_BACKEND != 2 || \
+-    !defined(VOXSHIFT_RESEARCH_BATCHED_PITCH_STARTUP) || VOXSHIFT_RESEARCH_BATCHED_PITCH_STARTUP != 1
+-#error Render_FFT_first_trials_require_backend2_startup1
+-#endif
+-#if defined(__FAST_MATH__) || (defined(__FINITE_MATH_ONLY__) && __FINITE_MATH_ONLY__ > 0)
+-#error Render_FFT_policies_require_ordinary_FP_semantics
+-#endif
+-#endif
+-#if VOXSHIFT_RESEARCH_FINITE_RENDER_FFT
+-#include <dsp_lab/runtime_finite_prepared_fft.hpp>
+-#elif VOXSHIFT_RESEARCH_RENDER_FFT_BANK
+-#include <dsp_lab/runtime_prepared_fft_bank.hpp>
+-#endif
+-// FINITE_RENDER28_END finite_include
+ 
+ #ifndef VOXSHIFT_RESEARCH_PAIRED_REAL_FFT
+ #define VOXSHIFT_RESEARCH_PAIRED_REAL_FFT 0
+@@ -64,16 +29,6 @@
+     static constexpr double minimumSampleRate = 8000., maximumSampleRate = 192000.;
+     static constexpr double minimumSourceHz = 65., maximumSourceHz = 1000.;
+     using MaxArray = std::array<Complex, maximumSize>;
+-// FINITE_RENDER28_BEGIN finite_plan_alias
+-#if VOXSHIFT_RESEARCH_FINITE_RENDER_FFT
+-    using AdaptivePlan = dsp_lab::runtime::FinitePreparedRadix2FFT<maximumSize,double>;
+-#elif VOXSHIFT_RESEARCH_RENDER_FFT_BANK
+-    using AdaptivePlan = dsp_lab::runtime::PreparedRadix2FFTBank<minimumSize,maximumSize,double>;
+-#endif
+-#if VOXSHIFT_RESEARCH_FINITE_RENDER_FFT || VOXSHIFT_RESEARCH_RENDER_FFT_BANK
+-    using AdaptivePaired = dsp_lab::runtime::PairedRealFFT<maximumSize,double,AdaptivePlan>;
+-#endif
+-// FINITE_RENDER28_END finite_plan_alias
+ 
+     // Size selection does not change a plan or any generation. Invalid input
+     // preserves output. Fixed mode deliberately retains N2048, including its
+@@ -102,18 +57,10 @@
+         return true;
+     }
+ 
+-// FINITE_RENDER28_BEGIN bank_setup_comment
+-#if VOXSHIFT_RESEARCH_RENDER_FFT_BANK
+-    // Setup only: the shared bank prepares its supported logical-size children
+-    // here. Processing selects an already prepared child through runPrefix.
+-    // Invalid mode preserves previous preparation; serialize all use.
+-#else
+     // Setup only; serialize against all transforms. Fixed-plan construction
+     // prepares its tables; adaptive setup prepares ONE maximum-size shared
+     // plan. Audio-time N changes use prefixes, never table regeneration.
+     // No allocation occurs. Invalid mode preserves the previous preparation.
+-#endif
+-// FINITE_RENDER28_END bank_setup_comment
+     bool prepare(CycleTransformMode mode = CycleTransformMode::fixed2048) noexcept {
+         if (!validMode(mode)) return false;
+         if (mode == CycleTransformMode::adaptiveSourceOversampled &&
+@@ -169,13 +116,7 @@
+     bool forwardRealPair(MaxArray& left,MaxArray& right,std::size_t n) noexcept {
+         if(mode_!=CycleTransformMode::adaptiveSourceOversampled||
+            !validRun(left.data(),left.size(),right.data(),right.size(),n))return false;
+-// FINITE_RENDER28_BEGIN paired_forward
+-#if VOXSHIFT_RESEARCH_FINITE_RENDER_FFT || VOXSHIFT_RESEARCH_RENDER_FFT_BANK
+-        if(!AdaptivePaired::forward(
+-#else
+         if(!dsp_lab::runtime::PairedRealFFT<maximumSize,double>::forward(
+-#endif
+-// FINITE_RENDER28_END paired_forward
+             adaptive_,left.data(),right.data(),maximumSize,left.data(),right.data(),
+             adaptiveScratch_.data(),maximumSize,n,16777216.))return false;
+         if(n!=commonSize){const double scale=double(commonSize)/double(n);
+@@ -185,29 +126,13 @@
+     bool inverseRealPair(MaxArray& left,MaxArray& right,std::size_t n) noexcept {
+         if(mode_!=CycleTransformMode::adaptiveSourceOversampled||
+            !validRun(left.data(),left.size(),right.data(),right.size(),n))return false;
+-// FINITE_RENDER28_BEGIN paired_inverse
+-#if VOXSHIFT_RESEARCH_FINITE_RENDER_FFT || VOXSHIFT_RESEARCH_RENDER_FFT_BANK
+-        return AdaptivePaired::inverse(
+-#else
+         return dsp_lab::runtime::PairedRealFFT<maximumSize,double>::inverse(
+-#endif
+-// FINITE_RENDER28_END paired_inverse
+             adaptive_,left.data(),right.data(),maximumSize,left.data(),right.data(),
+             adaptiveScratch_.data(),maximumSize,n,16777216.,
+             n==commonSize?1.:double(n)/double(commonSize));
+     }
+ #endif
+ 
+-// FINITE_RENDER28_BEGIN suspended_statistics
+-#if VOXSHIFT_RESEARCH_FINITE_RENDER_FFT
+-    // Suspended/serialized only: actual shared finite-plan statistics by value.
+-    auto suspendedFiniteRenderFftStatistics() const noexcept { return adaptive_.statistics(); }
+-#endif
+-#if VOXSHIFT_RESEARCH_RENDER_FFT_BANK
+-    // Ascending logical sizes 64..8192; these are actual shared per-size counts.
+-    auto suspendedRenderFftBankStatistics() const noexcept { return adaptive_.statistics(); }
+-#endif
+-// FINITE_RENDER28_END suspended_statistics
+ private:
+     static bool validMode(CycleTransformMode mode) noexcept {
+         return mode == CycleTransformMode::fixed2048 || mode == CycleTransformMode::adaptiveSourceOversampled;
+@@ -252,13 +177,7 @@
+     }
+ 
+     dsp_lab::runtime::Radix2FFT<int(commonSize), double> fixed_;
+-// FINITE_RENDER28_BEGIN adaptive_member
+-#if VOXSHIFT_RESEARCH_FINITE_RENDER_FFT || VOXSHIFT_RESEARCH_RENDER_FFT_BANK
+-    AdaptivePlan adaptive_;
+-#else
+     dsp_lab::runtime::PreparedRadix2FFT<maximumSize, double> adaptive_;
+-#endif
+-// FINITE_RENDER28_END adaptive_member
+     std::array<Complex, commonSize> fixedScratch_{};
+     MaxArray adaptiveScratch_{};
+     CycleTransformMode mode_ = CycleTransformMode::fixed2048;
+--- a/plugins/VoxShift/src/LowLatencyVoiceEngine.h
++++ b/plugins/VoxShift/src/LowLatencyVoiceEngine.h
+@@ -1251,20 +1251,6 @@
+         lastGuidance_={};guidanceAccepted_=guidanceRejected_=guidanceLocalDecisions_=0;guidanceUsed_=false;guidanceCloseDisagreementSamples_=0;
+     }
+     RealtimeStems stems()const noexcept{return stems_;}
+-// FINITE_RENDER28_BEGIN engine_suspended_statistics
+-#if VOXSHIFT_RESEARCH_FINITE_RENDER_FFT
+-    // Suspended/serialized only; no per-sample observer or local counter copy.
+-    auto suspendedFiniteRenderFftStatistics()const noexcept{
+-        return adaptiveTransform_.suspendedFiniteRenderFftStatistics();
+-    }
+-#endif
+-#if VOXSHIFT_RESEARCH_RENDER_FFT_BANK
+-    // Suspended/serialized only: forward the shared bank's truthful size counts.
+-    auto suspendedRenderFftBankStatistics()const noexcept{
+-        return adaptiveTransform_.suspendedRenderFftBankStatistics();
+-    }
+-#endif
+-// FINITE_RENDER28_END engine_suspended_statistics
+     RealtimeObservation observation()const noexcept{return observation_;}
+     // Detached setup-policy snapshot; query only at a suspended boundary.
+     RealtimeSettings settings()const noexcept{return settings_;}
+--- a/plugins/VoxShift/src/VoxShiftRuntimePolicy.h
++++ b/plugins/VoxShift/src/VoxShiftRuntimePolicy.h
+@@ -1,20 +1,5 @@
+ // VoxShift build composition; reusable implementations remain in DSP Lab. SPDX-License-Identifier: MIT
+ #pragma once
+-// FINITE_RENDER28_BEGIN runtime_flag
+-// Two independent render-plan trials; ordinary builds reference neither API.
+-#ifndef VOXSHIFT_RESEARCH_FINITE_RENDER_FFT
+-#define VOXSHIFT_RESEARCH_FINITE_RENDER_FFT 0
+-#endif
+-#ifndef VOXSHIFT_RESEARCH_RENDER_FFT_BANK
+-#define VOXSHIFT_RESEARCH_RENDER_FFT_BANK 0
+-#endif
+-#if (VOXSHIFT_RESEARCH_FINITE_RENDER_FFT != 0 && VOXSHIFT_RESEARCH_FINITE_RENDER_FFT != 1) || (VOXSHIFT_RESEARCH_RENDER_FFT_BANK != 0 && VOXSHIFT_RESEARCH_RENDER_FFT_BANK != 1)
+-#error Render_FFT_policy_flags_require_0_or_1
+-#endif
+-#if VOXSHIFT_RESEARCH_FINITE_RENDER_FFT && VOXSHIFT_RESEARCH_RENDER_FFT_BANK
+-#error Render_FFT_policies_are_mutually_exclusive_until_separately_qualified
+-#endif
+-// FINITE_RENDER28_END runtime_flag
+ // Optional bounded complex magnitude for the Natural envelope composition.
+ // The shared helper retains literal hypot outside its explicitly normal domain.
+ #ifndef VOXSHIFT_RESEARCH_BOUNDED_COMPLEX_MAGNITUDE
+@@ -157,19 +142,6 @@
+     (VOXSHIFT_RUNTIME_PROFILE < 2 || VOXSHIFT_RESEARCH_PITCH_BACKEND == 1)
+ #error Batched_pitch_startup_requires_a_deferred8_runtime_tracker
+ #endif
+-// FINITE_RENDER28_BEGIN runtime_composition
+-#if VOXSHIFT_RESEARCH_FINITE_RENDER_FFT || VOXSHIFT_RESEARCH_RENDER_FFT_BANK
+-#if VOXSHIFT_RUNTIME_PROFILE != 3 || VOXSHIFT_RESEARCH_PITCH_BACKEND != 2 || VOXSHIFT_RESEARCH_BATCHED_PITCH_STARTUP != 1
+-#error Render_FFT_first_trials_require_profile3_backend2_startup1
+-#endif
+-#if !defined(VOXSHIFT_STUDIO_RENDERER) || VOXSHIFT_STUDIO_RENDERER != 0 || \
+-    !defined(VOXSHIFT_GUIDED_STEREO_RENDERER) || VOXSHIFT_GUIDED_STEREO_RENDERER != 0 || \
+-    !defined(VOXSHIFT_RESEARCH_PAIRED_REAL_FFT) || VOXSHIFT_RESEARCH_PAIRED_REAL_FFT != 1 || \
+-    !defined(VOXSHIFT_RESEARCH_CACHED_READ_SESSION) || VOXSHIFT_RESEARCH_CACHED_READ_SESSION != 1
+-#error Render_FFT_policies_require_common_paired1_session1
+-#endif
+-#endif
+-// FINITE_RENDER28_END runtime_composition
+ #if VOXSHIFT_RUNTIME_PROFILE != 0
+ #if !defined(VOXSHIFT_STUDIO_RENDERER) || VOXSHIFT_STUDIO_RENDERER || !defined(VOXSHIFT_GUIDED_STEREO_RENDERER) || VOXSHIFT_GUIDED_STEREO_RENDERER
+ #error Candidate_runtime_profile_requires_common_tracker_rolling_renderer
+--- a/tests/render_fft_policy_probe.cpp
++++ /dev/null
+@@ -1,111 +0,0 @@
+-// Source-only two-policy functional witness; root owns compilation/execution.
+-// Reuse existing plugin lifecycle allocation interception, not another host.
+-#define main voxshift_finite28_unused_lifecycle_main
+-#include "realtime_lifecycle_probe.cpp"
+-#undef main
+-#include "VoxShiftRenderer.h"
+-#include <iostream>
+-
+-namespace {
+-bool finite28Passed=true;
+-void finite28Check(bool value,const char* message){
+-    if(!value){finite28Passed=false;std::cerr<<"FAIL finite-render28: "<<message<<'\n';}
+-}
+-// Plugin-owned source recipe matches the existing routing probe's rich220 form.
+-std::array<float,2> finite28Input(std::size_t sample){
+-    constexpr double tau=6.283185307179586476925286766559;
+-    const double phase=tau*220.*double(sample)/44100.;
+-    return {{float(.18*std::sin(phase+.31)+.06*std::sin(3.*phase+.17)),
+-             float(.126*std::sin(phase+.31)+.042*std::sin(3.*phase+.17))}};
+-}
+-void finite28Emit(float value){if(std::fwrite(&value,sizeof value,1,stdout)!=1)std::exit(3);}
+-}
+-
+-int main(){
+-    auto engine=std::make_unique<vox::RealtimeEngine>();
+-    auto settings=voxshift_detail::rollingSettings();
+-    engine->prepare(44100.f,settings);
+-    vox::Controls c;c.pitch=12;c.formant=-12;
+-    reset(*engine,c);
+-    for(std::size_t sample=0;sample<11025;++sample){
+-        const auto input=finite28Input(sample);float left=0,right=0;
+-        {RtScope scope(RtKind::tick);engine->tick(input[0],input[1],left,right,c);}
+-        finite28Check(std::isfinite(left)&&std::isfinite(right),"finite actual-engine output");
+-        finite28Emit(left);finite28Emit(right);
+-    }
+-    const auto observation=engine->observation();
+-    finite28Check(engine->latencySamples()==0&&observation.modelUpdates>0&&observation.targetTableUpdates>0,
+-                  "actual adaptive render/capture route executes with zero queue");
+-#if VOXSHIFT_RESEARCH_FINITE_RENDER_FFT
+-    const auto enginePlan=engine->suspendedFiniteRenderFftStatistics();
+-    finite28Check(enginePlan.finiteRuns>0,"actual engine adaptive plan finite path executes");
+-    finite28Check(enginePlan.rejectedCalls==0,"ordinary engine plan has no rejected calls");
+-    reset(*engine,c);
+-    const auto afterReset=engine->suspendedFiniteRenderFftStatistics();
+-    finite28Check(afterReset.finiteRuns==enginePlan.finiteRuns&&afterReset.fallbackRuns==enginePlan.fallbackRuns&&
+-                  afterReset.rejectedCalls==enginePlan.rejectedCalls,"engine reset keeps prepared plan and actual counters");
+-#endif
+-
+-#if VOXSHIFT_RESEARCH_RENDER_FFT_BANK
+-    const auto engineBank=engine->suspendedRenderFftBankStatistics();
+-    std::uint64_t engineBankRuns=0;for(auto count:engineBank.runsBySize)engineBankRuns+=count;
+-    finite28Check(engineBank.runsBySize.size()==8&&engineBankRuns>0&&engineBank.rejectedCalls==0,"actual engine shared bank runs execute");
+-    reset(*engine,c);
+-    const auto bankAfterReset=engine->suspendedRenderFftBankStatistics();
+-    finite28Check(bankAfterReset.runsBySize==engineBank.runsBySize&&bankAfterReset.rejectedCalls==engineBank.rejectedCalls,
+-                  "engine reset retains actual bank counters");
+-#endif
+-
+-    // Exercise the direct consumer plan separately from its audio-domain witness.
+-    // This finite value is deliberately far outside the shared finite guard at N64,
+-    // while the original FFT and common-scale factor remain finite for one coefficient.
+-    auto policy=std::make_unique<vox::CycleTransformPolicy>();
+-    auto values=std::make_unique<vox::CycleTransformPolicy::MaxArray>();
+-    finite28Check(policy->prepare(vox::CycleTransformMode::adaptiveSourceOversampled),"prepare direct plan witness");
+-    values->fill({});(*values)[63]={std::numeric_limits<double>::max()/4096.,0.};
+-#if VOXSHIFT_RESEARCH_FINITE_RENDER_FFT
+-    const auto fallbackBefore=policy->suspendedFiniteRenderFftStatistics();
+-#endif
+-#if VOXSHIFT_RESEARCH_RENDER_FFT_BANK
+-    const auto bankBefore=policy->suspendedRenderFftBankStatistics();
+-#endif
+-    bool accepted=false;
+-    {RtScope scope(RtKind::tick);accepted=policy->forwardCommon(*values,64);}
+-    finite28Check(accepted,"finite out-of-domain input uses original accepted transform");
+-    for(std::size_t i=0;i<64;++i)finite28Check(std::isfinite((*values)[i].real())&&std::isfinite((*values)[i].imag()),"direct plan output stays finite");
+-#if VOXSHIFT_RESEARCH_FINITE_RENDER_FFT
+-    const auto fallbackPlan=policy->suspendedFiniteRenderFftStatistics();
+-    finite28Check(fallbackPlan.fallbackRuns==fallbackBefore.fallbackRuns+1&&
+-                  fallbackPlan.finiteRuns==fallbackBefore.finiteRuns&&fallbackPlan.rejectedCalls==fallbackBefore.rejectedCalls,
+-                  "actual consumer adaptive plan records shared fallback, not a fabricated observation");
+-#endif
+-#if VOXSHIFT_RESEARCH_RENDER_FFT_BANK
+-    const auto directBank=policy->suspendedRenderFftBankStatistics();
+-    finite28Check(directBank.runsBySize[0]==bankBefore.runsBySize[0]+1&&directBank.rejectedCalls==bankBefore.rejectedCalls,
+-                  "directN64 records an actual bank run, not a finite/fallback claim");
+-    for(std::size_t i=1;i<directBank.runsBySize.size();++i)
+-        finite28Check(directBank.runsBySize[i]==bankBefore.runsBySize[i],"direct bank witness touches only N64");
+-#endif
+-    finite28Check(allocation[1]==0&&deallocation[1]==0&&allocation[2]==0&&deallocation[2]==0,
+-                  "no C++ allocations/frees during processing or reset");
+-    std::cerr<<"{\"schema\":\"voxshift-render-fft28-functional-v1\",\"passed\":"<<(finite28Passed?"true":"false")
+-             <<",\"finite_feature\":"<<(VOXSHIFT_RESEARCH_FINITE_RENDER_FFT?"true":"false")
+-             <<",\"bank_feature\":"<<(VOXSHIFT_RESEARCH_RENDER_FFT_BANK?"true":"false")
+-             <<",\"model_updates\":"<<observation.modelUpdates<<",\"target_updates\":"<<observation.targetTableUpdates
+-             <<",\"tick_allocations\":"<<allocation[1]<<",\"tick_frees\":"<<deallocation[1]
+-             <<",\"reset_allocations\":"<<allocation[2]<<",\"reset_frees\":"<<deallocation[2];
+-#if VOXSHIFT_RESEARCH_FINITE_RENDER_FFT
+-    std::cerr<<",\"engine_adaptive_plan\":{\"finiteRuns\":"<<enginePlan.finiteRuns<<",\"fallbackRuns\":"<<enginePlan.fallbackRuns
+-             <<",\"rejectedCalls\":"<<enginePlan.rejectedCalls<<"},\"direct_policy_fallback_plan\":{\"finiteRuns\":"<<fallbackPlan.finiteRuns
+-             <<",\"fallbackRuns\":"<<fallbackPlan.fallbackRuns<<",\"rejectedCalls\":"<<fallbackPlan.rejectedCalls<<'}';
+-#endif
+-#if VOXSHIFT_RESEARCH_RENDER_FFT_BANK
+-    std::cerr<<",\"engine_bank\":{\"runsBySize\":[";
+-    for(std::size_t i=0;i<engineBank.runsBySize.size();++i)std::cerr<<(i?",":"")<<engineBank.runsBySize[i];
+-    std::cerr<<"],\"rejectedCalls\":"<<engineBank.rejectedCalls<<"},\"direct_bank\":{\"runsBySize\":[";
+-    for(std::size_t i=0;i<directBank.runsBySize.size();++i)std::cerr<<(i?",":"")<<directBank.runsBySize[i];
+-    std::cerr<<"],\"rejectedCalls\":"<<directBank.rejectedCalls<<'}';
+-#endif
+-    std::cerr<<"}\n";
+-    return finite28Passed?0:1;
+-}
+--- a/tests/test_render_fft_policies.py
++++ /dev/null
+@@ -1,125 +0,0 @@
+-"""Prepared source only: root runs guards/functional witness with matching shared28.
+-
+-No package/pin or compiler policy is changed. A skipped shared API is no evidence
+-of qualification. Existing CXX/CXXFLAGS provide the coherent native SDK headers.
+-"""
+-import json
+-import os
+-from pathlib import Path
+-import shlex
+-import shutil
+-import subprocess
+-import tempfile
+-import unittest
+-
+-from dsp_lab.cpp import compare_programs,get_include
+-
+-ROOT=Path(__file__).resolve().parents[1]
+-SOURCE=ROOT/'plugins/VoxShift/src'
+-POLICY=ROOT/'docs/validation/render-fft-trial-policy.json'
+-TRIALS={name:value['compile_definitions'] for name,value in json.loads(POLICY.read_text())['trials'].items()}
+-BASE=TRIALS['finite_only']
+-
+-
+-@unittest.skipUnless(shutil.which(os.environ.get('CXX','c++')),'C++17 compiler unavailable')
+-class RenderFftPolicyTests(unittest.TestCase):
+-    def compile(self,definitions,source,extra_flags=(),first_include=None):
+-        command=[os.environ.get('CXX','c++'),'-std=c++17','-O2','-Wall','-Wextra','-Werror','-pedantic',
+-            *shlex.split(os.environ.get('CXXFLAGS','')),'-I'+str(SOURCE)]
+-        if first_include is not None:command+=['-I'+str(first_include)]
+-        command+=['-I'+str(get_include()),*['-D'+key+'='+str(value) for key,value in definitions.items()],
+-                  *extra_flags,'-fsyntax-only','-x','c++','-']
+-        return subprocess.run(command,input=source,capture_output=True,text=True,timeout=120)
+-
+-    def require_api(self,trial):
+-        header='runtime_finite_prepared_fft.hpp' if trial=='finite_only' else 'runtime_prepared_fft_bank.hpp'
+-        if not (get_include()/('dsp_lab/'+header)).is_file():
+-            self.skipTest('Matching explicitly installed shared28 API required; no implicit pin upgrade')
+-
+-    def test_default_and_explicit_off_need_no_finite_api(self):
+-        source='''#include "CycleTransformPolicy.h"
+-#include "LowLatencyVoiceEngine.h"
+-#include <type_traits>
+-#include <utility>
+-template<class T,class=void>struct HasFinite:std::false_type{};
+-template<class T,class=void>struct HasBank:std::false_type{};
+-template<class T>struct HasBank<T,std::void_t<decltype(std::declval<const T&>().suspendedRenderFftBankStatistics())>>:std::true_type{};
+-template<class T>struct HasFinite<T,std::void_t<decltype(std::declval<const T&>().suspendedFiniteRenderFftStatistics())>>:std::true_type{};
+-static_assert(VOXSHIFT_RESEARCH_FINITE_RENDER_FFT==0&&VOXSHIFT_RESEARCH_RENDER_FFT_BANK==0,"both default off");
+-static_assert(!HasFinite<vox::CycleTransformPolicy>::value&&!HasFinite<vox::RealtimeEngine>::value&&!HasBank<vox::CycleTransformPolicy>::value&&!HasBank<vox::RealtimeEngine>::value,"no off-path statistics APIs");
+-int main(){vox::CycleTransformPolicy p;return p.prepared();}
+-'''
+-        with tempfile.TemporaryDirectory(prefix='voxshift-finite28-off-') as temporary:
+-            poison=Path(temporary)/'dsp_lab';poison.mkdir()
+-            for name in ('runtime_finite_prepared_fft.hpp','runtime_prepared_fft_bank.hpp'):
+-                (poison/name).write_text('#error Off_path_must_not_include_new_plan_API\n')
+-            for explicit in (False,True):
+-                definitions=dict(BASE,VOXSHIFT_RESEARCH_FINITE_RENDER_FFT=0,VOXSHIFT_RESEARCH_RENDER_FFT_BANK=0)
+-                if not explicit:
+-                    del definitions['VOXSHIFT_RESEARCH_FINITE_RENDER_FFT'];del definitions['VOXSHIFT_RESEARCH_RENDER_FFT_BANK']
+-                with self.subTest(explicit=explicit):
+-                    result=self.compile(definitions,source,first_include=Path(temporary))
+-                    self.assertEqual(result.returncode,0,result.stdout+result.stderr)
+-
+-    def test_opt_in_uses_shared_plan_and_by_value_suspended_stats(self):
+-        self.require_api('finite_only')
+-        self.require_api('bank_only')
+-        source='''#include "LowLatencyVoiceEngine.h"
+-#include <type_traits>
+-#include <utility>
+-#if VOXSHIFT_RESEARCH_FINITE_RENDER_FFT
+-using Shared=dsp_lab::runtime::FinitePreparedRadix2FFT<8192,double>;
+-#define POLICY_GETTER suspendedFiniteRenderFftStatistics
+-#else
+-using Shared=dsp_lab::runtime::PreparedRadix2FFTBank<64,8192,double>;
+-#define POLICY_GETTER suspendedRenderFftBankStatistics
+-#endif
+-static_assert(std::is_same<vox::CycleTransformPolicy::AdaptivePlan,Shared>::value,"shared plan");
+-static_assert(std::is_same<decltype(std::declval<const vox::CycleTransformPolicy&>().POLICY_GETTER()),decltype(std::declval<const Shared&>().statistics())>::value,"actual by-value plan stats");
+-static_assert(std::is_same<decltype(std::declval<const vox::RealtimeEngine&>().POLICY_GETTER()),decltype(std::declval<const Shared&>().statistics())>::value,"forward actual plan stats");
+-int main(){vox::CycleTransformPolicy p;auto s=p.POLICY_GETTER();return int(s.rejectedCalls);}
+-'''
+-        for trial,definitions in TRIALS.items():
+-            with self.subTest(trial=trial):
+-                result=self.compile(definitions,source)
+-                self.assertEqual(result.returncode,0,result.stdout+result.stderr)
+-
+-    def test_rejects_unsupported_trial_compositions(self):
+-        self.require_api('finite_only')
+-        self.require_api('bank_only')
+-        for override in (
+-            {'VOXSHIFT_RESEARCH_FINITE_RENDER_FFT':2},{'VOXSHIFT_RESEARCH_RENDER_FFT_BANK':2},
+-            {'VOXSHIFT_RESEARCH_RENDER_FFT_BANK':1},
+-            {'VOXSHIFT_STUDIO_RENDERER':1},{'VOXSHIFT_GUIDED_STEREO_RENDERER':1},
+-            {'VOXSHIFT_RUNTIME_PROFILE':2},{'VOXSHIFT_RUNTIME_PROFILE':4},
+-            {'VOXSHIFT_RESEARCH_PAIRED_REAL_FFT':0},{'VOXSHIFT_RESEARCH_CACHED_READ_SESSION':0},
+-            {'VOXSHIFT_RESEARCH_PITCH_BACKEND':0},{'VOXSHIFT_RESEARCH_PITCH_BACKEND':1},
+-            {'VOXSHIFT_RESEARCH_PITCH_BACKEND':3,'VOXSHIFT_RESEARCH_BATCHED_PITCH_STARTUP':0},
+-            {'VOXSHIFT_RESEARCH_BATCHED_PITCH_STARTUP':0},
+-        ):
+-            with self.subTest(override=override):
+-                result=self.compile(dict(BASE,**override),'#include "VoxShiftRuntimePolicy.h"\n#include "CycleTransformPolicy.h"\n')
+-                self.assertNotEqual(result.returncode,0)
+-                self.assertIn('Render_FFT',result.stdout+result.stderr)
+-        result=self.compile(BASE,'#include "CycleTransformPolicy.h"\n',extra_flags=('-ffast-math',))
+-        self.assertNotEqual(result.returncode,0)
+-        self.assertIn('Render_FFT_policies_require_ordinary_FP_semantics',result.stdout+result.stderr)
+-
+-    def test_actual_engine_usage_fallback_and_processing_allocation_witness(self):
+-        self.require_api('finite_only')
+-        self.require_api('bank_only')
+-        flags=['-std=c++17','-O2','-Wall','-Wextra','-pedantic',*shlex.split(os.environ.get('CXXFLAGS',''))]
+-        reference=dict(BASE,VOXSHIFT_RESEARCH_FINITE_RENDER_FFT=0,VOXSHIFT_RESEARCH_RENDER_FFT_BANK=0)
+-        for trial,definitions in TRIALS.items():
+-            with self.subTest(trial=trial):
+-                result=compare_programs(ROOT/'tests/render_fft_policy_probe.cpp',[SOURCE,get_include()],[SOURCE,get_include()],
+-                    compiler=os.environ.get('CXX','c++'),flags=flags+['-D'+key+'='+str(value) for key,value in reference.items()],
+-                    candidate_flags=flags+['-D'+key+'='+str(value) for key,value in definitions.items()],timeout=240)
+-                for row in result['variants']:
+-                    report=json.loads(row['stderr'].splitlines()[-1])
+-                    self.assertTrue(report['passed'],row['stderr'])
+-                # Cross-output bytes remain descriptive; frozen20 quality/pitch/callback gates are separate.
+-
+-
+-
+-if __name__=='__main__':unittest.main()

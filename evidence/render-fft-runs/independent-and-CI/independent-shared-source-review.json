@@ -1,0 +1,85 @@
+{
+  "schema": "dsp-lab-render28-independent-source-review-v1",
+  "status": "source-reviewed-no-runtime-validation",
+  "reviewer": "/root/production_capture_hotpath",
+  "shared_source": {
+    "/private/tmp/dsp-lab-rolling-startup/src/dsp_lab/include/dsp_lab/runtime_prepared_fft.hpp": {
+      "sha256": "0eec3a73aa6f1e2f7820a07137be9f222e9afd5756a6d2013e56eb6e27f532ee",
+      "bytes": 10379
+    },
+    "/private/tmp/dsp-lab-rolling-startup/src/dsp_lab/include/dsp_lab/runtime_finite_prepared_fft.hpp": {
+      "sha256": "42ad1798c008098318935e2a8e4c6f7a29704b45ddfaeb83f0a16cb463931e0a",
+      "bytes": 3765
+    },
+    "/private/tmp/dsp-lab-rolling-startup/src/dsp_lab/include/dsp_lab/runtime_prepared_fft_bank.hpp": {
+      "sha256": "7d7de34a3412059448a552250213f5470459f8ddc4bcda1a8b8d86f300b37bfa",
+      "bytes": 6800
+    },
+    "/private/tmp/dsp-lab-rolling-startup/src/dsp_lab/include/dsp_lab/runtime_paired_real_fft.hpp": {
+      "sha256": "34ab99658367ae4806a1964dd8e990f738fb211019b358ef1e4729f98751fa0b",
+      "bytes": 6554
+    }
+  },
+  "source_checks": {
+    "original_prepared_runPrefix_body_literal": true,
+    "runPrefix_body_sha256": "442fff96a8b684d7b387202f7578512191fae5dd970591e2d2e20b4f703289e7",
+    "Paired_default_source_projection_literal": true,
+    "Paired_projection_sha256": "13a117e5b7719828f826c1f6b54cf68e6c727c2f78c2e83ba04160009f5f78f0"
+  },
+  "consumer_default_source_projection": {
+    "CycleTransformPolicy.h": {
+      "current_sha256": "50fe400ce9bf8f8763d3b6ec767eb9b2701cb4afe5e45f06a174dad8cd0d1649",
+      "default_marker_projection_sha256": "5452d5101db49e69e18d62133232a2b377e8747b62b95c02572aafbfb7cf245a",
+      "baseline_sha256": "5452d5101db49e69e18d62133232a2b377e8747b62b95c02572aafbfb7cf245a",
+      "projected_bytes_equal_db261": true
+    },
+    "LowLatencyVoiceEngine.h": {
+      "current_sha256": "86749ab496b44d6f574f4152f6d996df6863c01a8cdcc26fb98e7a7f3d644dfb",
+      "default_marker_projection_sha256": "771515d79927050b668d94818c59777fbb9e596b559961c8e60b4c9315f2cc90",
+      "baseline_sha256": "771515d79927050b668d94818c59777fbb9e596b559961c8e60b4c9315f2cc90",
+      "projected_bytes_equal_db261": true
+    },
+    "VoxShiftRuntimePolicy.h": {
+      "current_sha256": "f54fc8eb38e24bc5aa9c3e05058fef4f8aa9e97cf483bde322c379259dba5121",
+      "default_marker_projection_sha256": "42a26cacbea9548941917e83432ce052f354fb8ec0599836777199f9254addcf",
+      "baseline_sha256": "42a26cacbea9548941917e83432ce052f354fb8ec0599836777199f9254addcf",
+      "projected_bytes_equal_db261": true
+    }
+  },
+  "builds_tests_compiler_or_recipe_imports": false,
+  "source_or_host_patch_applied": false,
+  "prohibited_worker_paths_read": false,
+  "findings": [
+    {
+      "severity": "compatibility-caveat",
+      "area": "C++ symbol identity",
+      "location": "runtime_paired_real_fft.hpp:16",
+      "message": "Adding a third class-template argument changes PairedRealFFT specialization/mangled-symbol identity even under its default. Literal method-body projection and unchanged Plan alias do not prove universal old C++ weak-template symbol-set equality. Public C plugin IDs/signatures are unchanged by these files; root must scope/inspect actual default/off symbols."
+    },
+    {
+      "severity": "qualification-hold",
+      "area": "strict equivalence",
+      "location": "runtime_prepared_fft.hpp:111",
+      "message": "Finite component arithmetic is an explicit numerical policy, not universally bitwise identical std::complex arithmetic. Guard proves bounded finite intermediates, not contraction/signed-zero/FP-flag identity. Bank child specialization also changes compilation context. Retain strict complete-consumer gates and failures."
+    },
+    {
+      "severity": "documentation-observation",
+      "area": "counter scope",
+      "location": "runtime_paired_real_fft.hpp:35,79",
+      "message": "A completed underlying FFT increments plan counters even if paired output checks later decline and caller fallback runs. These are real FFT-call counts, not paired-transform success counts; existing shared documentation correctly states per-call scope."
+    }
+  ],
+  "blocking_source_defects_found": [],
+  "review_limits": [
+    "Read-only source/API review. No build, compiler, C++ test, host, target, timing, package, network or device work.",
+    "Guards are reviewed under documented actual object extents, ordinary FP semantics and serialized setup/processing/statistics access.",
+    "Source-body/projection equality does not establish generated-code, binary-symbol, sample-bit, whole-consumer or target performance equality."
+  ],
+  "shared_header_hashes_unchanged_at_review_end": true,
+  "reviewed_API_documents": {
+    "/private/tmp/dsp-lab-rolling-startup/docs/api/finite-prepared-fft.md": "12aac36ed66adfed8f9cb83c153717ea375239ead81d1f475c4ae47db82572f3",
+    "/private/tmp/dsp-lab-rolling-startup/docs/api/prepared-fft-bank.md": "c694da7df9f7f2c158fef2456c9751c923a86e0e31ac835fc08b06e735b74944",
+    "/private/tmp/dsp-lab-rolling-startup/docs/api/prepared-fft.md": "dcb0d47e1a8facb6e7ab945b1e7866446e377e13d8f5de921abd166e16b7eb3a",
+    "/private/tmp/dsp-lab-rolling-startup/docs/RUNTIME_DSP.md": "092a5253cf0c3ac5230e4ce642f76506bef827eff5b156ad5b07e5b4cb68a648"
+  }
+}

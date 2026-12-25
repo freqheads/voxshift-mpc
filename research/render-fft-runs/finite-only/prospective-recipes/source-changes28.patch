@@ -1,0 +1,186 @@
+--- foundation27/compare_fft_pitch27.py
++++ /private/tmp/voxshift-finite-render28/studies/finite-only/compare_render_fft28.py
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env python3
+-"""Separate dev27 experimental FFT-pitch priority screen over the existing SDK/DSP Lab host.
++"""Separate dev28 adaptive render-plan priority screen over the existing SDK/DSP Lab host.
+ 
+ No compiler, installer, app restart, scheduling or recording support. Root supplies
+ fresh matched SDK binaries/receipt. All device execution is through existing
+@@ -23,15 +23,16 @@
+ from dsp_lab.provenance import sha256, toolchain, write_json
+ from dsp_lab.signals import time_axis, tone, stereo, normal_noise, log_sweep
+ from dsp_lab.workspace import audio_workspace
+-
+-PIN = '000e7576c145216fbe9337f85f4b565112726754'
++from study28_policy import STUDY,bound
++
++PIN = 'PENDING_IMMUTABLE_PIN28'
+ RATE, BLOCK, WARMUP, ITERATIONS, PAIRS = 44100, 128, 242, 2048, 6
+ FRAMES = (WARMUP + ITERATIONS) * BLOCK
+ DEADLINE = BLOCK / RATE
+ OWN = Path(__file__).resolve()
+ PROBE_SOURCE = OWN.parent / 'alternative_telemetry_probe.cpp'
+-PROBE_RECEIPT = OWN.parent / 'telemetry-probe-source27.json'
+-QUALITY_ADAPTER = OWN.parent / 'alternative_quality27.py'
++PROBE_RECEIPT = OWN.parent / 'telemetry-probe-source28.json'
++QUALITY_ADAPTER = OWN.parent / 'alternative_quality28.py'
+ DEFAULT_REMOTE_ADAPTER = Path('/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/comparison/rolling100_arm_functional.py')
+ DEFAULT_SDK = Path('/private/tmp/voxshift-latency2/root/sdk-build014/freeze')
+ 
+@@ -115,7 +116,7 @@
+ 
+ 
+ def timing_case_order():
+-    # Prospective FFT candidate order: rich220 down first, followed by
++    # Retained prospective timing order: rich220 down first, followed by
+     # both rich110.5 directions and recovery/robot stresses. All original20 IDs remain exactly once; preflights stay original.
+     priority=('rich-220-p-12','rich-110.5-p+12','rich-110.5-p-12','recovery110.5-p+12','recovery220-p-12','rich220-hf-robot-drive100')
+     original=[case['id'] for case in cases()]
+@@ -144,9 +145,10 @@
+ 
+ 
+ def package():
++    bound()
+     result = toolchain()
+     if PIN.startswith('PENDING_') or result.get('source_commit') != PIN or result.get('editable_install'):
+-        raise ValueError('Use the fresh noneditable pinned DSP Lab dev27 interpreter')
++        raise ValueError('Use the fresh noneditable pinned DSP Lab dev28 interpreter')
+     return result
+ 
+ 
+@@ -158,13 +160,13 @@
+     if sha256(PROBE_SOURCE) != probe_recipe['derived']['sha256']:
+         raise ValueError('Reviewed probe extension changed')
+     build_info=json.loads(args.build_receipt.read_text())
+-    if build_info.get('schema')!='voxshift-startup27-gated-build-v1' or build_info.get('status')!='built-no-timing' or build_info.get('dsp_lab',{}).get('source_commit')!=PIN:
+-        raise ValueError('Use the completed current27 build receipt')
++    if build_info.get('schema')!='voxshift-render-fft28-gated-build-v1' or build_info.get('status')!='built-no-timing' or build_info.get('dsp_lab',{}).get('source_commit')!=PIN:
++        raise ValueError('Use the completed current28 build receipt')
+     for role,library in (('reference',args.baseline),('candidate',args.candidate)):
+         project=build_info['projects'][role]
+         allowed={str((Path(project['path'])/name).resolve()):digest for name,digest in project['binaries'].items()}
+         if allowed.get(str(library.resolve(strict=True)))!=sha256(library):
+-            raise ValueError('Supplied '+role+' library is outside its current27 compiled build receipt')
++            raise ValueError('Supplied '+role+' library is outside its current28 compiled build receipt')
+     binding_receipt=build_info['source_binding']
+     if ident(binding_receipt['path'])!=binding_receipt:
+         raise ValueError('Built source binding changed')
+@@ -172,12 +174,28 @@
+     if quality_module().source_binding()!=frozen_quality:
+         raise ValueError('Named quality functions/policy differ from frozen dev25 gates')
+     composition=build_info.get('composition');kind=build_info.get('kind')
+-    if (composition,kind)!=('full','prior-full-composition-with-experimental-fft-pitch'):
+-        raise ValueError('This separate priority screen requires build27-full composition')
+-    policy_path=OWN.parent/'fft-pitch-trial-policy27.json'
+-    backend=build_info['candidate_backend']
+-    if backend['policy_source']!=ident(policy_path) or backend['configured_guard_policy']!=json.loads(policy_path.read_text())['algorithm_guard_policy'] or backend['consumer_pitch_backend']!=3 or backend['batched_pitch_startup']!=0 or backend['approximation_error_certified'] is not False:
+-        raise ValueError('Configured experimental FFT policy binding changed')
++    binding,_=bound()
++    if (composition,kind)!=('full','prior-full26-backend2-startup1-with-'+STUDY) or build_info['study']!=STUDY:
++        raise ValueError('Separate study28 exact29 composition required')
++    policy_path=OWN.parent/'render-fft-trial-policy28.json'
++    backend=build_info['candidate_render_plan']
++    if backend!=binding['candidate_render_plan'] or backend['policy_source']!=ident(policy_path):
++        raise ValueError('Render-plan policy binding changed')
++    functional=json.loads(args.quality_receipt.read_text())
++    if functional.get('schema')!='voxshift-render-fft28-routing-usage-functional-v1' or functional.get('passed') is not True or functional.get('study')!=STUDY or functional.get('build_receipt')!=ident(args.build_receipt):
++        raise ValueError('Matching actual-engine routing/usage functional receipt required')
++    old=json.loads(Path(build_info['prior_reference_build']['path']).read_text())['projects']['reference']
++    suffix='build/native/voxshift.dylib' if args.target_identity=='native' else 'build/FreqHeads - VST - VoxShift/VST/voxshift-arm64.so'
++    expected_old=(Path(old['path'])/suffix).resolve(strict=True)
++    if args.pin17_reference.resolve(strict=True)!=expected_old or sha256(expected_old)!=old['binaries'][suffix]:
++        raise ValueError('Original17 library must match this native/device target and frozen old17 build')
++    for role,library in (('reference',args.baseline),('candidate',args.candidate)):
++        expected=(Path(build_info['projects'][role]['path'])/suffix).resolve(strict=True)
++        if library.resolve(strict=True)!=expected:raise ValueError('Wrong target library for '+role)
++    probe_build=json.loads((OWN.parent/'probe-build28.json').read_text())
++    probe_target='native' if args.target_identity=='native' else 'arm64'
++    if probe_build.get('dsp_lab')!=package() or probe_build['builds'][probe_target].get('returncode')!=0 or ident(args.probe)!={key:probe_build['builds'][probe_target][key] for key in ('path','sha256')}:
++        raise ValueError('Matching built target telemetry probe required')
+     rows = cases()
+     # Freeze source-only synthetic identities before any plugin output exists.
+     for case in rows:
+@@ -187,7 +205,7 @@
+     expected_inputs={case['id']:case['generated_synthetic_sha256'] for case in parent_input_plan['cases']}
+     if {case['id']:case['generated_synthetic_sha256'] for case in rows}!=expected_inputs:
+         raise ValueError('New source20 synthetic input bytes differ from frozen previous20 plan')
+-    value = dict(parent_input_plan=ident(args.parent_input_plan),schema='voxshift-startup27-full-priority-callback-plan-v1', adapter=ident(OWN),
++    value = dict(parent_input_plan=ident(args.parent_input_plan),schema='voxshift-render-fft28-full-priority-callback-plan-v1', adapter=ident(OWN),
+         package=package(), probe_source=ident(PROBE_SOURCE), probe_recipe=ident(PROBE_RECEIPT),
+         build_receipt=ident(args.build_receipt), quality_receipt=ident(args.quality_receipt),
+         libraries={'reference': ident(args.baseline), 'pin17-reference':ident(args.pin17_reference), 'candidate': ident(args.candidate)},
+@@ -196,28 +214,28 @@
+         sdk_snapshot=str(args.sdk_snapshot.resolve(strict=True)),
+         source_root=str(root), cases=rows, orders=paired_order(PAIRS), timing_case_order=timing_case_order(),
+         rate=RATE, block=BLOCK, warmup=WARMUP, iterations=ITERATIONS, deadline_seconds=DEADLINE,
+-        candidate_composition=composition,build_kind=kind,candidate_backend=backend,
+-        artifact_contract=build_info['artifact_contract']+' Both use published dev27 and unchanged SDK -O2 Cortex-A55 policy; the matching original17 binary must be full-output exact against the freshly built shared27 original17-source reference across all20 untimed cases.',
+-        policy={'priority_screen': 'New experimental FFT candidate/new plan, prospectively prioritizing rich-220-p-12, rich-110.5-p+12, rich-110.5-p-12, recovery110.5 up, recovery220 down and robot stress, then each remaining original ID once in original order. All20 cases remain; all60 preflights use original order; paired orders and thresholds are unchanged. No case exclusion or retry.', 'no_filtering_or_retries': True, 'comparison': 'Every case and each all/cold/measured cohort: candidate deadline-count,p99,max no greater than reference. Six paired p99/max differences also retained; no post-hoc tolerance.',
++        candidate_composition=composition,build_kind=kind,candidate_render_plan=backend,study=STUDY,target_identity=args.target_identity,
++        artifact_contract=build_info['artifact_contract']+' Both use published dev28 and unchanged SDK -O2 Cortex-A55 policy; the matching original17 binary must be full-output exact against the freshly built shared28 original17-source reference across all20 untimed cases.',
++        policy={'priority_screen': 'Separate adaptive render-plan candidate/new plan, prospectively prioritizing rich-220-p-12, rich-110.5-p+12, rich-110.5-p-12, recovery110.5 up, recovery220 down and robot stress, then each remaining original ID once in original order. All20 cases remain; all60 preflights use original order; paired orders and thresholds are unchanged. No case exclusion or retry.', 'no_filtering_or_retries': True, 'comparison': 'Every case and each all/cold/measured cohort: candidate deadline-count,p99,max no greater than reference. Six paired p99/max differences also retained; no post-hoc tolerance.',
+                 'absolute': 'Candidate zero misses and max<128/44100; mean<=2ms,p99<=2.4ms. Report separately from comparative outcome.',
+-                'quality': 'All20 fresh full-output scalar/local/complete-band/quiet-HF/applicable harmonic gates use named retained source functions and unchanged public safe policy, with calibration before outputs. Pin17->pin27reference output bytes must match. All60 own preflights and independent pitch gates precede ANY timing. Every timed full output/final controls/FP metadata must equal its own preflight.',
++                'quality': 'All20 fresh full-output scalar/local/complete-band/quiet-HF/applicable harmonic gates use named retained source functions and unchanged public safe policy, with calibration before outputs. Pin17->pin28reference output bytes must match. All60 own preflights and independent pitch gates precede ANY timing. Every timed full output/final controls/FP metadata must equal its own preflight.',
+                 'conditional_stop': 'After all60 untimed preflights pass, finish sixAB/BA pairs for each case. Stop BEFORE next case if candidate has any wall row>=deadline, any cohort p99>2.4ms or max>=deadline. Retain all collected rows, timed/untimed case lists and failed conditional outcome; no retries or success claim for remaining untimed cases.',
+-                'limits': 'Static modes/controls only, no per-callback automation/preset/Link events. Twenty declared diagnostics, not exhaustive61 or worst-case bound. No observer/state/backend execution counters. Actual SDK callback observations do not count installed MPC app/audio-device underruns.'})
++                'limits': 'Static modes/controls only, no per-callback automation/preset/Link events. Twenty declared diagnostics, not exhaustive61 or worst-case bound. Callback fixture has no suspended per-plan counters; the separate functional witness binds actual shared usage/fallback/allocation evidence. Actual SDK callback observations do not count installed MPC app/audio-device underruns.'})
+     write_json(out, value); print(out)
+ 
+ 
+ def read_plan(path):
+     value = json.loads(path.read_text())
+-    if value.get('schema') != 'voxshift-startup27-full-priority-callback-plan-v1' or value['adapter'] != ident(OWN):
++    if value.get('schema') != 'voxshift-render-fft28-full-priority-callback-plan-v1' or value['adapter'] != ident(OWN):
+         raise ValueError('Unexpected or changed plan/adapter')
+     if package() != value['package']: raise ValueError('Pinned interpreter changed')
+-    if value.get('candidate_composition')!='full' or value.get('build_kind')!='prior-full-composition-with-experimental-fft-pitch':
++    if value.get('candidate_composition')!='full' or value.get('build_kind')!='prior-full26-backend2-startup1-with-'+STUDY or value.get('study')!=STUDY:
+         raise ValueError('Full-candidate priority plan required')
+     if value.get('timing_case_order')!=timing_case_order():
+         raise ValueError('Fixed prospective full-candidate timing order changed')
+-    policy_path=OWN.parent/'fft-pitch-trial-policy27.json'
+-    if value['candidate_backend']['policy_source']!=ident(policy_path) or value['candidate_backend']!=json.loads(Path(value['build_receipt']['path']).read_text())['candidate_backend']:
+-        raise ValueError('Experimental FFT provenance changed')
++    policy_path=OWN.parent/'render-fft-trial-policy28.json'
++    if value['candidate_render_plan']['policy_source']!=ident(policy_path) or value['candidate_render_plan']!=json.loads(Path(value['build_receipt']['path']).read_text())['candidate_render_plan']:
++        raise ValueError('Adaptive render-plan provenance changed')
+     for key in ('parent_input_plan', 'probe_source', 'probe_recipe', 'build_receipt', 'quality_receipt', 'probe', 'remote_adapter'):
+         if ident(value[key]['path']) != value[key]: raise ValueError('Bound artifact changed: '+key)
+     for item in value['libraries'].values():
+@@ -250,12 +268,14 @@
+ def run(args):
+     if args.preflights_only and args.target!='native':
+         raise ValueError('--preflights-only is native-only; it is not a reduced device cohort')
+-    value=read_plan(args.plan); out=args.output.resolve();out.mkdir(parents=True,exist_ok=False)
++    value=read_plan(args.plan)
++    if value['target_identity']!=args.target:raise ValueError('Native/device plans are separate and target-bound')
++    out=args.output.resolve();out.mkdir(parents=True,exist_ok=False)
+     if not args.quiet_window or args.target not in ('native','device'): raise ValueError('Root must name the active serial quiet window')
+-    report=dict(schema='voxshift-startup27-full-priority-callback-result-v1',status='preflights',plan=ident(args.plan),
++    report=dict(schema='voxshift-render-fft28-full-priority-callback-result-v1',status='preflights',plan=ident(args.plan),
+         target=args.target,quiet_window=args.quiet_window,started_unix=time.time(),observer_calibration=[],
+         scope=value['policy']['limits'],preflights={},pairs={},comparisons={},device={},temporary_cleanup='pending')
+-    report['candidate_backend']=value['candidate_backend']
++    report['candidate_render_plan']=value['candidate_render_plan']
+     report['preflights_only']=args.preflights_only
+     report['timing_started']=False
+     report['cpu_admission']=False
+@@ -356,7 +376,7 @@
+             raise ValueError('Untimed rich220/800 output pitch gate failed; all preflights retained, no timing')
+         report['numerical_quality']=quality.summary()
+         save()
+-        if not report['numerical_quality']['pass']:raise ValueError('All20 unfitted numerical/spectral/quietHF/harmonic or pin17-to-pin27bridge gate failed before timing')
++        if not report['numerical_quality']['pass']:raise ValueError('All20 unfitted numerical/spectral/quietHF/harmonic or pin17-to-pin28bridge gate failed before timing')
+         report['all_declared_preflights_completed']=sum(len(rows) for rows in report['preflights'].values())==60
+         if not report['all_declared_preflights_completed']:
+             raise ValueError('All 60 own preflights are mandatory')
+@@ -432,6 +452,7 @@
+     p=argparse.ArgumentParser(description=__doc__);sub=p.add_subparsers(dest='command',required=True)
+     s=sub.add_parser('plan')
+     for name in ('baseline','candidate','pin17-reference','probe','build-receipt','quality-receipt','root','output'):s.add_argument('--'+name,type=Path,required=True)
++    s.add_argument('--target-identity',choices=('native','device'),required=True)
+     s.add_argument('--parent-input-plan',type=Path,default=Path('/private/tmp/voxshift-pitch-band-cpu/device-plan.json'));s.add_argument('--remote-adapter',type=Path,default=DEFAULT_REMOTE_ADAPTER);s.add_argument('--sdk-snapshot',type=Path,default=DEFAULT_SDK);s.set_defaults(func=plan)
+     s=sub.add_parser('run');s.add_argument('--plan',type=Path,required=True);s.add_argument('--target',choices=('native','device'),required=True);s.add_argument('--quiet-window',required=True);s.add_argument('--preflights-only',action='store_true',help='Native only: all 60 own quality/pitch/bridge preflights; no timing or CPU admission');s.add_argument('--output',type=Path,required=True);s.set_defaults(func=run)
+     args=p.parse_args();args.func(args)

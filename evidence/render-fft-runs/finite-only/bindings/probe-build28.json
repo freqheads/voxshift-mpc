@@ -1,0 +1,63 @@
+{
+  "schema": "voxshift-startup28-telemetry-probe-build-v1",
+  "dsp_lab": {
+    "package": "freqheads-dsp-lab",
+    "version": "1.2.0.dev28",
+    "source_commit": "6fd999b8fa89183fc27d8815918e4b2e60a3b5ca"
+  },
+  "source_sha256": "1e812c80cc56c9891d12c355d6b0d3121f84693f5f57297a5cdd696aad133f21",
+  "source_receipt": {
+    "path": "/private/tmp/voxshift-finite-render28/studies/finite-only/telemetry-probe-source28.json",
+    "sha256": "2cb77932bc9b9f8cc4fb4bab3616abfe7eef5659bea7f18e91401984eb04b2a7"
+  },
+  "builds": {
+    "native": {
+      "argv": [
+        "c++",
+        "-isystem",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+        "-std=c++17",
+        "-O2",
+        "-I/private/tmp/voxshift-render28-published-env/lib/python3.13/site-packages/dsp_lab/include",
+        "-MD",
+        "-MF",
+        "/private/tmp/voxshift-finite-render28/studies/finite-only/probe28-native.d",
+        "/private/tmp/voxshift-finite-render28/studies/finite-only/alternative_telemetry_probe.cpp",
+        "-o",
+        "/private/tmp/voxshift-finite-render28/studies/finite-only/probe28-native"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "path": "/private/tmp/voxshift-finite-render28/studies/finite-only/probe28-native",
+      "sha256": "1e025a3086a15dc2f84a54577155676a4fe5a4eef18dd2d0f918588c970419a1",
+      "bytes": 206576
+    },
+    "arm64": {
+      "argv": [
+        "/private/tmp/voxshift-render28-published-env/bin/python",
+        "-m",
+        "ziglang",
+        "c++",
+        "-target",
+        "aarch64-linux-gnu.2.31",
+        "-mcpu=cortex_a55",
+        "-std=c++17",
+        "-O2",
+        "-I/private/tmp/voxshift-render28-published-env/lib/python3.13/site-packages/dsp_lab/include",
+        "-MD",
+        "-MF",
+        "/private/tmp/voxshift-finite-render28/studies/finite-only/probe28-arm64.d",
+        "/private/tmp/voxshift-finite-render28/studies/finite-only/alternative_telemetry_probe.cpp",
+        "-o",
+        "/private/tmp/voxshift-finite-render28/studies/finite-only/probe28-arm64"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "path": "/private/tmp/voxshift-finite-render28/studies/finite-only/probe28-arm64",
+      "sha256": "b302f889d2271f668ae3040ffde14c2e5e6cd9fab087a52444be45d62c8890ae",
+      "bytes": 2626976
+    }
+  }
+}

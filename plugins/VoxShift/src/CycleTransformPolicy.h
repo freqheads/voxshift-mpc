@@ -6,6 +6,41 @@
 #include <cmath>
 #include <complex>
 #include <cstddef>
+// FINITE_RENDER28_BEGIN finite_include
+#ifndef VOXSHIFT_RESEARCH_FINITE_RENDER_FFT
+#define VOXSHIFT_RESEARCH_FINITE_RENDER_FFT 0
+#endif
+#ifndef VOXSHIFT_RESEARCH_RENDER_FFT_BANK
+#define VOXSHIFT_RESEARCH_RENDER_FFT_BANK 0
+#endif
+#if (VOXSHIFT_RESEARCH_FINITE_RENDER_FFT != 0 && VOXSHIFT_RESEARCH_FINITE_RENDER_FFT != 1) || (VOXSHIFT_RESEARCH_RENDER_FFT_BANK != 0 && VOXSHIFT_RESEARCH_RENDER_FFT_BANK != 1)
+#error Render_FFT_policy_flags_require_0_or_1
+#endif
+#if VOXSHIFT_RESEARCH_FINITE_RENDER_FFT && VOXSHIFT_RESEARCH_RENDER_FFT_BANK
+#error Render_FFT_policies_are_mutually_exclusive_until_separately_qualified
+#endif
+#if VOXSHIFT_RESEARCH_FINITE_RENDER_FFT || VOXSHIFT_RESEARCH_RENDER_FFT_BANK
+#if !defined(VOXSHIFT_STUDIO_RENDERER) || VOXSHIFT_STUDIO_RENDERER != 0 || \
+    !defined(VOXSHIFT_GUIDED_STEREO_RENDERER) || VOXSHIFT_GUIDED_STEREO_RENDERER != 0 || \
+    !defined(VOXSHIFT_RUNTIME_PROFILE) || VOXSHIFT_RUNTIME_PROFILE != 3 || \
+    !defined(VOXSHIFT_RESEARCH_PAIRED_REAL_FFT) || VOXSHIFT_RESEARCH_PAIRED_REAL_FFT != 1 || \
+    !defined(VOXSHIFT_RESEARCH_CACHED_READ_SESSION) || VOXSHIFT_RESEARCH_CACHED_READ_SESSION != 1
+#error Render_FFT_policies_require_common_profile3_paired1_session1
+#endif
+#if !defined(VOXSHIFT_RESEARCH_PITCH_BACKEND) || VOXSHIFT_RESEARCH_PITCH_BACKEND != 2 || \
+    !defined(VOXSHIFT_RESEARCH_BATCHED_PITCH_STARTUP) || VOXSHIFT_RESEARCH_BATCHED_PITCH_STARTUP != 1
+#error Render_FFT_first_trials_require_backend2_startup1
+#endif
+#if defined(__FAST_MATH__) || (defined(__FINITE_MATH_ONLY__) && __FINITE_MATH_ONLY__ > 0)
+#error Render_FFT_policies_require_ordinary_FP_semantics
+#endif
+#endif
+#if VOXSHIFT_RESEARCH_FINITE_RENDER_FFT
+#include <dsp_lab/runtime_finite_prepared_fft.hpp>
+#elif VOXSHIFT_RESEARCH_RENDER_FFT_BANK
+#include <dsp_lab/runtime_prepared_fft_bank.hpp>
+#endif
+// FINITE_RENDER28_END finite_include
 
 #ifndef VOXSHIFT_RESEARCH_PAIRED_REAL_FFT
 #define VOXSHIFT_RESEARCH_PAIRED_REAL_FFT 0
@@ -29,6 +64,16 @@ public:
     static constexpr double minimumSampleRate = 8000., maximumSampleRate = 192000.;
     static constexpr double minimumSourceHz = 65., maximumSourceHz = 1000.;
     using MaxArray = std::array<Complex, maximumSize>;
+// FINITE_RENDER28_BEGIN finite_plan_alias
+#if VOXSHIFT_RESEARCH_FINITE_RENDER_FFT
+    using AdaptivePlan = dsp_lab::runtime::FinitePreparedRadix2FFT<maximumSize,double>;
+#elif VOXSHIFT_RESEARCH_RENDER_FFT_BANK
+    using AdaptivePlan = dsp_lab::runtime::PreparedRadix2FFTBank<minimumSize,maximumSize,double>;
+#endif
+#if VOXSHIFT_RESEARCH_FINITE_RENDER_FFT || VOXSHIFT_RESEARCH_RENDER_FFT_BANK
+    using AdaptivePaired = dsp_lab::runtime::PairedRealFFT<maximumSize,double,AdaptivePlan>;
+#endif
+// FINITE_RENDER28_END finite_plan_alias
 
     // Size selection does not change a plan or any generation. Invalid input
     // preserves output. Fixed mode deliberately retains N2048, including its
@@ -57,10 +102,18 @@ public:
         return true;
     }
 
+// FINITE_RENDER28_BEGIN bank_setup_comment
+#if VOXSHIFT_RESEARCH_RENDER_FFT_BANK
+    // Setup only: the shared bank prepares its supported logical-size children
+    // here. Processing selects an already prepared child through runPrefix.
+    // Invalid mode preserves previous preparation; serialize all use.
+#else
     // Setup only; serialize against all transforms. Fixed-plan construction
     // prepares its tables; adaptive setup prepares ONE maximum-size shared
     // plan. Audio-time N changes use prefixes, never table regeneration.
     // No allocation occurs. Invalid mode preserves the previous preparation.
+#endif
+// FINITE_RENDER28_END bank_setup_comment
     bool prepare(CycleTransformMode mode = CycleTransformMode::fixed2048) noexcept {
         if (!validMode(mode)) return false;
         if (mode == CycleTransformMode::adaptiveSourceOversampled &&
@@ -116,7 +169,13 @@ public:
     bool forwardRealPair(MaxArray& left,MaxArray& right,std::size_t n) noexcept {
         if(mode_!=CycleTransformMode::adaptiveSourceOversampled||
            !validRun(left.data(),left.size(),right.data(),right.size(),n))return false;
+// FINITE_RENDER28_BEGIN paired_forward
+#if VOXSHIFT_RESEARCH_FINITE_RENDER_FFT || VOXSHIFT_RESEARCH_RENDER_FFT_BANK
+        if(!AdaptivePaired::forward(
+#else
         if(!dsp_lab::runtime::PairedRealFFT<maximumSize,double>::forward(
+#endif
+// FINITE_RENDER28_END paired_forward
             adaptive_,left.data(),right.data(),maximumSize,left.data(),right.data(),
             adaptiveScratch_.data(),maximumSize,n,16777216.))return false;
         if(n!=commonSize){const double scale=double(commonSize)/double(n);
@@ -126,13 +185,29 @@ public:
     bool inverseRealPair(MaxArray& left,MaxArray& right,std::size_t n) noexcept {
         if(mode_!=CycleTransformMode::adaptiveSourceOversampled||
            !validRun(left.data(),left.size(),right.data(),right.size(),n))return false;
+// FINITE_RENDER28_BEGIN paired_inverse
+#if VOXSHIFT_RESEARCH_FINITE_RENDER_FFT || VOXSHIFT_RESEARCH_RENDER_FFT_BANK
+        return AdaptivePaired::inverse(
+#else
         return dsp_lab::runtime::PairedRealFFT<maximumSize,double>::inverse(
+#endif
+// FINITE_RENDER28_END paired_inverse
             adaptive_,left.data(),right.data(),maximumSize,left.data(),right.data(),
             adaptiveScratch_.data(),maximumSize,n,16777216.,
             n==commonSize?1.:double(n)/double(commonSize));
     }
 #endif
 
+// FINITE_RENDER28_BEGIN suspended_statistics
+#if VOXSHIFT_RESEARCH_FINITE_RENDER_FFT
+    // Suspended/serialized only: actual shared finite-plan statistics by value.
+    auto suspendedFiniteRenderFftStatistics() const noexcept { return adaptive_.statistics(); }
+#endif
+#if VOXSHIFT_RESEARCH_RENDER_FFT_BANK
+    // Ascending logical sizes 64..8192; these are actual shared per-size counts.
+    auto suspendedRenderFftBankStatistics() const noexcept { return adaptive_.statistics(); }
+#endif
+// FINITE_RENDER28_END suspended_statistics
 private:
     static bool validMode(CycleTransformMode mode) noexcept {
         return mode == CycleTransformMode::fixed2048 || mode == CycleTransformMode::adaptiveSourceOversampled;
@@ -177,7 +252,13 @@ private:
     }
 
     dsp_lab::runtime::Radix2FFT<int(commonSize), double> fixed_;
+// FINITE_RENDER28_BEGIN adaptive_member
+#if VOXSHIFT_RESEARCH_FINITE_RENDER_FFT || VOXSHIFT_RESEARCH_RENDER_FFT_BANK
+    AdaptivePlan adaptive_;
+#else
     dsp_lab::runtime::PreparedRadix2FFT<maximumSize, double> adaptive_;
+#endif
+// FINITE_RENDER28_END adaptive_member
     std::array<Complex, commonSize> fixedScratch_{};
     MaxArray adaptiveScratch_{};
     CycleTransformMode mode_ = CycleTransformMode::fixed2048;

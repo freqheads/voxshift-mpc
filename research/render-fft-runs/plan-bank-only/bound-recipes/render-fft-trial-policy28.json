@@ -1,0 +1,160 @@
+{
+  "schema": "voxshift-render-fft-prospective-policies-v1",
+  "status": "source_only_unbuilt_untested_pending_immutable28",
+  "baseline": {
+    "consumer_commit_coordinator_reported": "db261ca",
+    "shared27_pin": "000e7576c145216fbe9337f85f4b565112726754",
+    "definitions": {
+      "path": "/private/tmp/voxshift-rolling-startup/evidence/cache-span-runs/bindings/source-binding26.json",
+      "sha256": "c8271cdbe6a41d115e0b2b3607bf640cbff68756a3860f042009a680359baa71",
+      "json_pointer": "/compositions/full/definitions"
+    },
+    "source14_freeze": {
+      "path": "/private/tmp/voxshift-finite-render28/baseline-source14.json",
+      "sha256": "01183afc607d1cde737d55225421170c59066c968cea0effc83a299482e1ac1b"
+    },
+    "source14": {
+      "AdaptiveVoiceTracker.h": "0a9257b88868ea6b234f91a0387dd7ae2292ff454eb3cc1b6835082b4a4e5e65",
+      "CycleEnvelopePolicy.h": "9952469ab956c39a72789e3495f76294162831ce4ac64632b28940b1cf88ea9c",
+      "CyclePhasePolicy.h": "5cfc1ec51d326f80acb1513ee095e704572b121ac467e24fb2a63569f35cd639",
+      "CycleResidualPhasePolicy.h": "824c85b1e440c78fb11121e10917734e864d3e6c1c7f6c42e45be9ab4bc29f77",
+      "CycleTransformPolicy.h": "5452d5101db49e69e18d62133232a2b377e8747b62b95c02572aafbfb7cf245a",
+      "GuidedStereoRealtimeEngine.h": "f8930510c1b776ef73cfa6e2c1f47b15b9dee766832357b4d8a9a81fb9ff8dd5",
+      "InnovationFormantPolicy.h": "6891a454742a6e1839c7f3703004a814237007cd0e44f7116f2c536edabda033",
+      "LowLatencyVoiceEngine.h": "771515d79927050b668d94818c59777fbb9e596b559961c8e60b4c9315f2cc90",
+      "PitchCorrectionGuard.h": "d5cf0c7c272bc4a8669cd634a5b02131d2daa555ad011c0126994732b667fcb1",
+      "VoiceAnalysisReference.h": "d1b75a7060bb8aea00e400711b677968791e0133ed6bf6dca497135ab615eed4",
+      "VoiceEngine.h": "fb7d542cfa2fe3ea9c6cf437b2a0a2a2c02079d84c32db24006c5d0aa6c1b788",
+      "VoxShift.cpp": "fb6bcaa1684e6c576197c3e26675cc5869de1b5a501b2052f36e094cdee31dc9",
+      "VoxShiftRenderer.h": "b7773a74d487f8e66e2099bc5a5c0382db44e4de728ca6b2070b1b71379a8d9b",
+      "VoxShiftRuntimePolicy.h": "42a26cacbea9548941917e83432ce052f354fb8ec0599836777199f9254addcf"
+    }
+  },
+  "target": {
+    "rate": 44100,
+    "callback_frames": 128,
+    "compiler_policy": "unchanged production SDK -O2 Cortex-A55, contraction and scoped FZ semantics; no fast-math/finite-only/LTO/PGO/tune changes"
+  },
+  "source_functional_witnesses": [
+    "Actual configured RealtimeEngine adaptive plan finiteRuns>0 after declared voice processing",
+    "Direct consumer CycleTransformPolicy finite out-of-domain input causes actual shared fallbackRuns increment, finite output and no processing allocation; this is not an engine audio-domain fallback claim",
+    "Both-optins0 old source14 projections byte-exact; no finite header/type/getter reference after preprocessing branch selection",
+    "Bank actual engine runsBySize sum>0 and directN64 run count increment; no finite/fallback traits claimed for bank"
+  ],
+  "mandatory_future_gates": [
+    "Root confirms maintained source hold ended before patch application",
+    "Matching immutable published28 pin and fresh noneditable installed header closure; no pin changed by source preparation",
+    "Default/off original source/API/layout/symbol/binary and full output compatibility",
+    "Compiler guard rejection matrix and actual source functional usage/fallback/allocation witnesses",
+    "Original20 inputs/controls, all60 preflights, unchanged20 unfitted numeric/local/band/quiet-HF/applicable harmonic and12 independent pitch gates, exact old17-to-fresh-reference bridge and OWN identity",
+    "Complete cold44100/128 six alternating pairs with inclusive deadline, mean<=2ms/p99<=2.4ms and original prospective stop; no favorable retry or shortened cohort",
+    "Natural54, response, stereo/automation/state/listening and physical-delay limits remain separate"
+  ],
+  "claims": {
+    "built_or_tested": false,
+    "quality_or_CPU_admission": false,
+    "default_or_pin_upgraded": false
+  },
+  "shared_api": {
+    "required_version": "1.2.0.dev28",
+    "immutable_pin": "6fd999b8fa89183fc27d8815918e4b2e60a3b5ca",
+    "paired": "dsp_lab::runtime::PairedRealFFT<8192,double,AdaptivePlan>",
+    "finite": {
+      "header": "dsp_lab/runtime_finite_prepared_fft.hpp",
+      "plan": "dsp_lab::runtime::FinitePreparedRadix2FFT<8192,double>",
+      "statistics": [
+        "finiteRuns",
+        "fallbackRuns",
+        "rejectedCalls"
+      ]
+    },
+    "bank": {
+      "header": "dsp_lab/runtime_prepared_fft_bank.hpp",
+      "plan": "dsp_lab::runtime::PreparedRadix2FFTBank<64,8192,double>",
+      "statistics": [
+        "runsBySize (ascending64..8192; length planCount())",
+        "rejectedCalls"
+      ],
+      "preparedPlanCount": "Actual shared setup receipt; no consumer fake counters"
+    },
+    "access": "All processing/statistics access serialized; consumer getters suspended by value only"
+  },
+  "trials": {
+    "finite_only": {
+      "compile_definitions": {
+        "VOXSHIFT_RESEARCH_SKIP_NON_R4_METADATA": 1,
+        "VOXSHIFT_RESEARCH_ENVELOPE_MAGNITUDE_CACHE": 1,
+        "VOXSHIFT_RESEARCH_SETTLED_GENERATION_READS": 0,
+        "VOXSHIFT_RESEARCH_INTERVAL_CAPTURE_ONLY": 0,
+        "VOXSHIFT_RESEARCH_NEGATIVE_DIFFERENCE_REPAIR": 0,
+        "VOXSHIFT_RESEARCH_PREPARED_FLOAT_DELTAS": 0,
+        "VOXSHIFT_RESEARCH_PAIRED_CACHE_EVALUATION": 0,
+        "VOXSHIFT_RESEARCH_POWER_CACHE_EVALUATION": 2,
+        "VOXSHIFT_RESEARCH_CACHE_OWNS_GEOMETRY": 1,
+        "VOXSHIFT_RESEARCH_ENVELOPE_INTERIOR_WEIGHTS": 1,
+        "VOXSHIFT_RESEARCH_PITCH_BACKEND": 2,
+        "VOXSHIFT_RESEARCH_CAPTURE_ENVELOPE_PEAK_REUSE": 1,
+        "VOXSHIFT_RESEARCH_TARGET_MAGNITUDE_REUSE": 1,
+        "VOXSHIFT_RESEARCH_NATURAL_SOURCE_MAGNITUDE": 1,
+        "VOXSHIFT_RESEARCH_COMPACT_RNE_SPLINE_FACTORS": 1,
+        "VOXSHIFT_RESEARCH_NATURAL_SINGLE_DIVIDE": 1,
+        "VOXSHIFT_RESEARCH_BOUNDED_NATURAL_EXP": 1,
+        "VOXSHIFT_RESEARCH_CONTROL_RATIO_MEMO": 1,
+        "VOXSHIFT_STUDIO_RENDERER": 0,
+        "VOXSHIFT_GUIDED_STEREO_RENDERER": 0,
+        "VOXSHIFT_RUNTIME_PROFILE": 3,
+        "VOXSHIFT_RESEARCH_PAIRED_REAL_FFT": 1,
+        "VOXSHIFT_RESEARCH_CACHED_READ_SESSION": 1,
+        "VOXSHIFT_RESEARCH_BINARY_SOURCE_PRODUCT": 0,
+        "VOXSHIFT_RESEARCH_CERTIFIED_PERIODIC": 0,
+        "VOXSHIFT_RESEARCH_BATCHED_PITCH_STARTUP": 1,
+        "VOXSHIFT_RESEARCH_BOUNDED_COMPLEX_MAGNITUDE": 1,
+        "VOXSHIFT_RESEARCH_FINITE_RENDER_FFT": 1,
+        "VOXSHIFT_RESEARCH_RENDER_FFT_BANK": 0
+      },
+      "only_active_new_opt_in": "VOXSHIFT_RESEARCH_FINITE_RENDER_FFT",
+      "statistics_getter": "suspendedFiniteRenderFftStatistics"
+    },
+    "bank_only": {
+      "compile_definitions": {
+        "VOXSHIFT_RESEARCH_SKIP_NON_R4_METADATA": 1,
+        "VOXSHIFT_RESEARCH_ENVELOPE_MAGNITUDE_CACHE": 1,
+        "VOXSHIFT_RESEARCH_SETTLED_GENERATION_READS": 0,
+        "VOXSHIFT_RESEARCH_INTERVAL_CAPTURE_ONLY": 0,
+        "VOXSHIFT_RESEARCH_NEGATIVE_DIFFERENCE_REPAIR": 0,
+        "VOXSHIFT_RESEARCH_PREPARED_FLOAT_DELTAS": 0,
+        "VOXSHIFT_RESEARCH_PAIRED_CACHE_EVALUATION": 0,
+        "VOXSHIFT_RESEARCH_POWER_CACHE_EVALUATION": 2,
+        "VOXSHIFT_RESEARCH_CACHE_OWNS_GEOMETRY": 1,
+        "VOXSHIFT_RESEARCH_ENVELOPE_INTERIOR_WEIGHTS": 1,
+        "VOXSHIFT_RESEARCH_PITCH_BACKEND": 2,
+        "VOXSHIFT_RESEARCH_CAPTURE_ENVELOPE_PEAK_REUSE": 1,
+        "VOXSHIFT_RESEARCH_TARGET_MAGNITUDE_REUSE": 1,
+        "VOXSHIFT_RESEARCH_NATURAL_SOURCE_MAGNITUDE": 1,
+        "VOXSHIFT_RESEARCH_COMPACT_RNE_SPLINE_FACTORS": 1,
+        "VOXSHIFT_RESEARCH_NATURAL_SINGLE_DIVIDE": 1,
+        "VOXSHIFT_RESEARCH_BOUNDED_NATURAL_EXP": 1,
+        "VOXSHIFT_RESEARCH_CONTROL_RATIO_MEMO": 1,
+        "VOXSHIFT_STUDIO_RENDERER": 0,
+        "VOXSHIFT_GUIDED_STEREO_RENDERER": 0,
+        "VOXSHIFT_RUNTIME_PROFILE": 3,
+        "VOXSHIFT_RESEARCH_PAIRED_REAL_FFT": 1,
+        "VOXSHIFT_RESEARCH_CACHED_READ_SESSION": 1,
+        "VOXSHIFT_RESEARCH_BINARY_SOURCE_PRODUCT": 0,
+        "VOXSHIFT_RESEARCH_CERTIFIED_PERIODIC": 0,
+        "VOXSHIFT_RESEARCH_BATCHED_PITCH_STARTUP": 1,
+        "VOXSHIFT_RESEARCH_BOUNDED_COMPLEX_MAGNITUDE": 1,
+        "VOXSHIFT_RESEARCH_FINITE_RENDER_FFT": 0,
+        "VOXSHIFT_RESEARCH_RENDER_FFT_BANK": 1
+      },
+      "only_active_new_opt_in": "VOXSHIFT_RESEARCH_RENDER_FFT_BANK",
+      "statistics_getter": "suspendedRenderFftBankStatistics"
+    }
+  },
+  "defaults": {
+    "VOXSHIFT_RESEARCH_FINITE_RENDER_FFT": 0,
+    "VOXSHIFT_RESEARCH_RENDER_FFT_BANK": 0
+  },
+  "both_enabled": "Compile-time rejected; no combined trial qualified",
+  "selection": "Only the adaptive render plan type and exact paired PlanType change. Bank reuses ordinary shared FFT math/table mechanisms; finite wrapper uses shared guarded selection/fallback. Fixed Radix2FFT, sizes/scales, pitch/history/cadence/filter/route/controls/state stay unchanged."
+}
