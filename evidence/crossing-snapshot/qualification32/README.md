@@ -28,5 +28,13 @@ signal preservation does not establish natural-vocal sound, transformed
 response, listening or installed-host readiness. No default promotion,
 installation or restart occurred.
 
+[Completed scratch cleanup](scratch-cleanup32.json) removed 124 owned disposable
+files (106,843,546 bytes), including device untimed arrays, dense quality grids
+and redundant dependency logs, after export and independent verification. All
+native signal JSONs remain active bindings for the prepared local vocal study;
+source, raw timing and comparison artifacts remain. The completed device study
+is retired rather than prepared for a retry. Original export reports retain
+their historical cleanup wording; this receipt records the later deletion.
+
 The previous replay study and its failed deadline observation remain in
 [qualification30](../../interleaved-pitch/qualification30/README.md).
