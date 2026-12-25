@@ -1,0 +1,45 @@
+{
+  "status": "prospective_source_only_unexecuted_hold_until_explicit_END",
+  "runtime": {
+    "pin": "8a2b8359943843c3a99485769f4d340724faedc1",
+    "version": "1.2.0.dev30",
+    "python": "/private/tmp/voxshift-interleave30-published-env/bin/python",
+    "include": "/private/tmp/voxshift-interleave30-published-env/lib/python3.13/site-packages/dsp_lab/include",
+    "expected_header_count": 59,
+    "binding": {"path": "/private/tmp/voxshift-interleave30-qualification/source-binding30.json", "sha256": "bc200cae4573881c6d98d7febe8a534365e2d5b4cf5ed23be33ae774b0d870ba"}
+  },
+  "reused_builder": {"path": "/private/tmp/voxshift-interleave30-qualification/build_sdk30.py", "sha256": "cb1e3b5596a3cea90257cd8cf69164d97ac1aee527f81ce3e3f5eb942376d27f"},
+  "actual_build30": {"path": "/private/tmp/voxshift-interleave30-qualification/build30.json", "sha256": "1be5b75279f311f4fa01ad0374466ef2eb3ca9f937cb72e8769f5178ea29983e"},
+  "execution_manifest30": {"path": "/private/tmp/voxshift-interleave30-qualification/execution-manifest30.json", "sha256": "03971119808dae50efb4d911c4ac9639d12fff9f4b8d9edae6ba1f8434669f6b"},
+  "reused_probe30": {"receipt_from": "execution_manifest30.build_receipts.probe-production", "native_role": "probe-native", "ARM_role": "probe-arm64", "action": "reuse actual source-bound production ABI2 probe binaries unchanged; no rebuild or execution in this preparation"},
+  "snapshot32": {
+    "baseline_source14": "/private/tmp/voxshift-interleave30-qualification/source/current/src",
+    "candidate_source14": "source/candidate32/src",
+    "changed_file": "AdaptiveVoiceTracker.h",
+    "header_source": "/private/tmp/voxshift-crossing-snapshot32/candidate/AdaptiveVoiceTracker.h",
+    "header_sha256": "477d71f6583f80dc83e3689e32accc0454686e9e6d937bb30eb3030d35a8781f",
+    "patch": {"path": "/private/tmp/voxshift-crossing-snapshot32/crossing-result-snapshot32.patch", "sha256": "4ecd82753c3d720cb8cad739626d9a410d2a6817d7a3dbc2b60844e2557b1783"},
+    "whole_engine_summary": {"path": "/private/tmp/voxshift-crossing-snapshot32/whole-engine32-001/group-summary32.json", "sha256": "53eb28cf02691fcb81f9ef0deccdd8f5534206e1e999a263cb6e1503ea8b3f3b"},
+    "new_definition": "VOXSHIFT_RESEARCH_CROSSING_RESULT_SNAPSHOT=1",
+    "expected_definition_count": 28,
+    "tested_header_comment_edited": false
+  },
+  "roles": {
+    "baseline30": {"receipt_role": "candidate", "source_role": "current", "definition_role": "candidate", "selector": 5, "snapshot": 0, "action": "reuse_actual_build30_native_and_ARM_libraries"},
+    "candidate32": {"source_role": "current_plus_immutable_snapshot32", "selector": 5, "snapshot": 1, "action": "build_new_candidate_only"},
+    "quality_reference30": {"receipt_role": "quality_reference", "source_role": "original17", "definition_role": "quality_reference", "snapshot": 0, "action": "reuse_actual_published30_COMMON5_libraries"},
+    "historical17_anchor": {"path": "/private/tmp/voxshift-pitch-band-cpu/build.json", "sha256": "69e22453cadad9cd679e668654036752e536d475bd636bc42332ca965eaf7d87", "receipt_role": "reference", "source_role": "original17", "definition_role": "COMMON5", "runtime_pin": "a9406cb434876ba8ab3d977e418b573e49b562d4", "action": "retain_historical_identity_only_no_header_or_binary_substitution"}
+  },
+  "native_contract_source": {
+    "unchanged_file": "VoxShift.cpp",
+    "sha256": "fb6bcaa1684e6c576197c3e26675cc5869de1b5a501b2052f36e094cdee31dc9",
+    "parameter_ids": ["output", "pitch", "formant", "link", "mode", "drive", "mix", "bypass", "meter_left", "meter_right", "preset", "clip_left", "clip_right"],
+    "programs": ["Neutral", "Deep House", "High Double", "Dark Formant", "Hard Tune", "Robot C5", "Linked Tape"],
+    "engine_size": 3012384,
+    "engine_alignment": 8,
+    "state": "Original saveExtraState/loadExtraState source unchanged; actual roundtrip not established by source or metadata dump.",
+    "metadata_dump_id_limit": "SDK dump id:null cannot establish actual native parameter ID strings."
+  },
+  "future_capture_tooling": {"ArtifactSnapshot31": "separate_not_selected_or_imported", "pin": null, "compiled_runtime_dependency_change": false},
+  "preparation_verification": "Known public source/build hash values were read from existing receipts. New source is not imported/compiled/tested and large compiler/library/header rehash is deferred until root-authorized END. Future recipes validate bound identities before building."
+}

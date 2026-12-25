@@ -1,0 +1,141 @@
+--- prebinding/common.py
++++ format-build-release/common.py
+@@ -21,10 +21,10 @@
+ PIN='8a2b8359943843c3a99485769f4d340724faedc1'
+ HOST_SHA='67d32de12aa3556485e24078654c7c965bfb59f2870d8fbf6e86d9cb0483344b'
+ COMMON5={'VOXSHIFT_STUDIO_RENDERER','VOXSHIFT_GUIDED_STEREO_RENDERER','VOXSHIFT_RUNTIME_PROFILE','VOXSHIFT_RESEARCH_PAIRED_REAL_FFT','VOXSHIFT_RESEARCH_CACHED_READ_SESSION'}
+-# Root fills completed Native80 identities and reviews/releases this source
+-# after CPU admission, then freezes this exact public-input hash. No guessed
+-# qualification evidence or implicit fallback may make this preparation runnable.
+-PUBLIC_BINDING_SHA=None
++# Root released this independent format BUILD after reviewing completed Native80.
++# CPU admission remains a separate pending decision; no CPU/default result is
++# inferred by this exact format-input hash or by successful compilation.
++PUBLIC_BINDING_SHA='eff7c6b15e338d49508162f1c33e9c94a0aae8ed2f0ce4feeba837cb45e6ae68'
+ 
+ 
+ def identity(path):return {'path':str(Path(path).resolve()),'sha256':sha(path)}
+--- prebinding/public-binding32.json
++++ format-build-release/public-binding32.json
+@@ -1,6 +1,6 @@
+ {
+   "schema": "voxshift-snapshot32-vst3-public-input-binding-v1",
+-  "status": "prepared_source_only_native80_and_root_freeze_pending",
++  "status": "bound_completed_inputs_for_root_review",
+   "root": "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin",
+   "sdk32_root": "/private/tmp/voxshift-snapshot32-sdk-preparation",
+   "native32_qualification_root": "/private/tmp/voxshift-snapshot32-qualification",
+@@ -243,14 +243,38 @@
+     "sha256": "8709e2c20dc4d5495c5cb469d43d1c2498b5b54c5fa4e094f0c60c1ef2fb6ad1"
+   },
+   "native80_receipts": {
+-    "admission": null,
+-    "process": null,
+-    "summary": null,
+-    "plan": null,
+-    "member_witness": null,
+-    "execution_binding": null,
+-    "execution_manifest": null,
+-    "source_binding": null
++    "admission": {
++      "path": "/private/tmp/voxshift-snapshot32-qualification/native-admission32.json",
++      "sha256": "298e1ba216f3ef295d7d57380d5630c2481e522a1717a8d67647b138b1a6ea78"
++    },
++    "process": {
++      "path": "/private/tmp/voxshift-snapshot32-qualification/process-native-preflights32.json",
++      "sha256": "bd0605a5cf328582facd5c8135a0663a4337d488af013449c62ed48916b6ec67"
++    },
++    "summary": {
++      "path": "/private/tmp/voxshift-snapshot32-qualification/native-quality32/summary.json",
++      "sha256": "c864d3c05b17f8076481d9c4d1fcde71d962f93d6ff8c1f64a1ef45683be1dca"
++    },
++    "plan": {
++      "path": "/private/tmp/voxshift-snapshot32-qualification/native-plan32.json",
++      "sha256": "edfa766b2e470417460c1e5706ffc003e758589e344ddb0ec1b996771617e3ff"
++    },
++    "member_witness": {
++      "path": "/private/tmp/voxshift-snapshot32-qualification/native-witness32.json",
++      "sha256": "20ef6eb7a24285c2e6d792ae349dae2beaf9cee9d48fcc9e57955498caace8e5"
++    },
++    "execution_binding": {
++      "path": "/private/tmp/voxshift-snapshot32-qualification/execution-binding32.json",
++      "sha256": "152cfd7f744a93782995a75f6843047ccbdedb2762122e4b7c3c929f9a729013"
++    },
++    "execution_manifest": {
++      "path": "/private/tmp/voxshift-snapshot32-qualification/execution-manifest32.json",
++      "sha256": "7eb753e2aa84723510f0a464e5d7991cecad6bd97ad3b28b7b08032df194c9ef"
++    },
++    "source_binding": {
++      "path": "/private/tmp/voxshift-snapshot32-qualification/source-binding32.json",
++      "sha256": "b6bd53228a92aeb9d9ab6b885db4bad085361ab72476f34316f083723d22f553"
++    }
+   },
+   "completed30_format_method_origin": {
+     "receipt": {
+@@ -367,11 +391,27 @@
+     "exact_host_rows": 42,
+     "same_state_Link_reset_order_cleanup_and_production_FP": true
+   },
+-  "execution_performed_by_preparer": false,
+   "pending_inputs": [
+-    "completed actual new32 Native80 receipt identities; active files not read during preparation",
+-    "root review/release after CPU admission",
+-    "final public-input hash and source manifest rebind before any build"
++    "root review of actual format build receipt before run_checks/host/UI/finalize",
++    "separate CPU/default acceptance remains pending and is not a format-build prerequisite"
+   ],
+-  "no_new_device_or_CPU_prerequisite_added_to_format_tests": true
++  "no_new_device_or_CPU_prerequisite_added_to_format_tests": true,
++  "prepared_before_any_format_execution": true,
++  "native80_independent_metadata_audit": {
++    "path": "/private/tmp/voxshift-snapshot32-native-audit/audit.json",
++    "sha256": "16573fbb2dcef17eaf6802ad5b9cd5299f98fea0129fe0518516adf0562b932e"
++  },
++  "root_execution_authorization": {
++    "scope": "EARLY_INDEPENDENT_FORMAT_BUILD_ONLY",
++    "cpu_admission": "pending_separate_root_decision",
++    "allowed_entry": "build.py",
++    "prohibited_until_actual_build_receipt_root_review": [
++      "run_checks.py",
++      "host_worker.py",
++      "finalize.py",
++      "host/UI execution"
++    ],
++    "source": "Explicit parent /root task authorizing early format build during device-only CPU interval",
++    "no_install_device_private_audio_or_canonical_mutation": true
++  }
+ }
+--- prebinding/README.md
++++ format-build-release/README.md
+@@ -1,23 +1,17 @@
+-# Prospective snapshot32 VST3/native format qualification
++# Snapshot32 format build: Native80 bound, CPU admission pending
+ 
+-Source preparation only. No recipe was imported or executed, no tests/build/host/UI/desktop/install/network operation ran, and no large artifact was hashed. The active32 Native80 sources/config/bindings/evidence were not read or changed. All work is in this new root; completed30 source, binaries and receipts remain immutable origins.
++Root reviewed the completed snapshot32 Native80 metadata and independently passing audit, then explicitly authorized the early independent format build during the device-only timing interval. This is a format-only source gate. CPU/default admission remains pending; a successful build supplies no callback timing, physical-delay, listening, installed-app or production acceptance.
+ 
+-The actual canonical source14 now matches SDK32 candidate32 source14, including AdaptiveVoiceTracker.h477d71f6583f80dc83e3689e32accc0454686e9e6d937bb30eb3030d35a8781f. Root identifies canonical HEAD as4ff. The exact source-byte map is bound without guessing a full Git commit. Only AdaptiveVoiceTracker.h differs among the61 bound canonical source/license files since completed30. This is a new32 source identity; the old30 format passes are neither relabeled nor counted as32 results.
++The exact eight finalized native admission/process/summary/plan/member/execution/source identities are in public-binding32.json. Its frozen SHA-256 is eff7c6b15e338d49508162f1c33e9c94a0aae8ed2f0ce4feeba837cb45e6ae68, embedded as the sole executable-value change in common.py. The original source-only preparation, review, public binding and documentation are preserved byte-for-byte under prebinding-preparation32/. binding-release32.json records the literal-only AST comparison and unchanged reviewed build/host/finalize sources.
+ 
+-The prospective build uses the actual full28 SDK32 definition map: backend5/startup1 plus VOXSHIFT_RESEARCH_CROSSING_RESULT_SNAPSHOT=1. Existing CMake paired-session/StudioOFF/GuidedOFF supplies COMMON5 and the actual remaining23 definitions are passed through the existing CXX/OBJCXX flag interface. No new CMake option, compiler/FP/contraction/denormal/LTO override, host framework or DSP helper is introduced.
++The candidate is the actual SDK32 current source14/full28 backend5/startup1/snapshot1 composition. Only AdaptiveVoiceTracker.h differs from completed30 source14. The existing published30 environment and provider pin 8a2b8359943843c3a99485769f4d340724faedc1, 59 headers, compiler wrapper, JUCE revision, COMMON5 plus23 definition mapping and SDK32 O2 native oracle remain bound. Desktop production optimization and floating-point settings remain unchanged. Capture-tools31 is not selected by this format workflow. Old30 results remain immutable origins.
+ 
+-The native oracle is the existing actual SDK32 candidate32 O2 library. Its authoritative binary identity comes from completed build32.json; this preparer did not read/hash the native binary. The native dependency file and original build log are taken from that actual receipt, not guessed filenames. Published30 runtime/provider8a2b8359943843c3a99485769f4d340724faedc1, the existing published30 environment,59 headers, compiler wrapper, JUCE commit and native/VST3 identity sources remain the same. Capture-tools31 is not selected for this format workflow.
+-
+-build.py/run_checks.py/host_worker.py/finalize.py preserve completed30's actual mechanisms and assertions. run_checks.py is byte-identical. Host method bodies and the six-method wrapper remain unchanged apart from32 labels. The stale historical five-test helper return is still recorded as false and unaccepted; the real six-method result is mandatory. Existing native13 IDs, eight audio controls, seven programs, state/Link/mono/editor/lifecycle behavior,27 static cases and complete unfitted output comparisons stay under the original C++/host tests. Finalize retains actual dependency/compile-command/FP/codesign/license proof and cleanup of only this root's owned build scratch.
+-
+-public-binding32.json intentionally has pending new32 Native80 identity slots. common.py has PUBLIC_BINDING_SHA=None and fails before a build starts. After Native80 completes and root reviews after CPU admission, root must fill only the actual completed32 admission/process/summary/plan/member/execution/source identities, set status to bound_completed_inputs_for_root_review, freeze its exact hash in common.py, and refresh the source preparation manifest. No device/CPU prerequisite or result is invented by the format tests; root's execution release remains separate. No active output was opened to prefill or guess these values.
+-
+-Future sequential entry commands for root review, only after final input binding and explicit execution release:
++Only this entry is released now:
+ 
+ ```sh
+ /private/tmp/voxshift-interleave30-published-env/bin/python -B /private/tmp/voxshift-snapshot32-vst3-qualification/build.py
+-/private/tmp/voxshift-interleave30-published-env/bin/python -B /private/tmp/voxshift-snapshot32-vst3-qualification/run_checks.py
+-/private/tmp/voxshift-interleave30-published-env/bin/python -B /private/tmp/voxshift-snapshot32-vst3-qualification/finalize.py
+ ```
+ 
+-These commands are not executed or authorized by this document. The prospective format receipt makes no CPU/callback deadline, natural/listening/physical delay, MPC scheduling, default promotion, install or release claim. No generated new32 VST3/native format evidence exists yet.
++The actual outer process args/exit/log and owned temporary-workspace cleanup will be recorded in build-process32.json. The reviewed build records actual CMake configure/build args and exits, compile commands and observed full28 definitions, original native dependencies/log, source binding and artifact hashes. Raw CMake dependency/build state stays in this root for the pending review and subsequent authorized format checks. Final dependency-closure verification and compiler-scratch cleanup belong to the separately gated finalize stage.
++
++Stop after build and root review its actual receipt. run_checks.py, host_worker.py and finalize.py remain unreleased; no adapter test, exported-host method, editor/UI check or final format acceptance is claimed yet. There is no install, restart, device, private-audio, network, Git or canonical edit authorization in this build release.

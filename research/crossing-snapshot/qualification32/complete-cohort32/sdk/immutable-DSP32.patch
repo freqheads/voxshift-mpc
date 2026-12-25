@@ -1,0 +1,57 @@
+--- a/plugins/VoxShift/src/AdaptiveVoiceTracker.h
++++ b/plugins/VoxShift/src/AdaptiveVoiceTracker.h
+@@ -12,6 +12,17 @@
+ #include <cstdint>
+ #include <limits>
+ #include <stdexcept>
++
++// Consumer-only snapshot experiment. The literal original copy remains default.
++#ifndef VOXSHIFT_RESEARCH_CROSSING_RESULT_SNAPSHOT
++#define VOXSHIFT_RESEARCH_CROSSING_RESULT_SNAPSHOT 0
++#endif
++#if VOXSHIFT_RESEARCH_CROSSING_RESULT_SNAPSHOT != 0 && VOXSHIFT_RESEARCH_CROSSING_RESULT_SNAPSHOT != 1
++#error VOXSHIFT_RESEARCH_CROSSING_RESULT_SNAPSHOT_requires_0_or_1
++#endif
++#if VOXSHIFT_RESEARCH_CROSSING_RESULT_SNAPSHOT && (VOXSHIFT_RUNTIME_PROFILE != 3 || VOXSHIFT_RESEARCH_PITCH_BACKEND != 5)
++#error Crossing_result_snapshot_first_trial_requires_current30_profile3_selector5
++#endif
+ 
+ namespace vox {
+ 
+@@ -156,6 +167,10 @@
+         negativeDifferenceRepairStatistics_ = {};
+ #endif
+         result_ = {}; previousYinHz_ = 0.; stable_ = 0;
++#if VOXSHIFT_RESEARCH_CROSSING_RESULT_SNAPSHOT
++        // A reset always synchronizes the complete crossing snapshot.
++        result_.crossings = crossings_.result();
++#endif
+         crossingEvidenceSample_ = 0;
+         result_.fullRangeRequiredHistorySamples = fullRange_.requiredHistorySamples();
+         result_.fullRangeWindowSamples = window_;
+@@ -172,7 +187,25 @@
+         }
+         const auto previousSelected = result_.selected;
+         ++result_.samplesSeen;
++#if VOXSHIFT_RESEARCH_CROSSING_RESULT_SNAPSHOT
++        const auto& crossing = crossings_.push(filteredMonoAnalysis);
++        // Pinned CrossingPeriodHints changes other result fields only on an
++        // updated evidence event or reset. Keep full synchronization on those
++        // events, the first post-reset tick and either clock discontinuity.
++        // samplesSeen was incremented above, so subtraction cannot underflow.
++        if (crossing.updated || crossing.crossingDetected ||
++            result_.crossings.samplesSeen == 0 ||
++            crossing.samplesSeen != result_.samplesSeen ||
++            result_.crossings.samplesSeen != result_.samplesSeen - 1) {
++            result_.crossings = crossing;
++        } else {
++            result_.crossings.updated = crossing.updated;
++            result_.crossings.crossingDetected = crossing.crossingDetected;
++            result_.crossings.samplesSeen = crossing.samplesSeen;
++        }
++#else
+         result_.crossings = crossings_.push(filteredMonoAnalysis);
++#endif
+         result_.fullRange = fullRange_.push(filteredMonoAnalysis);
+ #if VOXSHIFT_RESEARCH_NEGATIVE_DIFFERENCE_REPAIR
+         // Only the current ordinary estimate's numerical rejection is eligible.

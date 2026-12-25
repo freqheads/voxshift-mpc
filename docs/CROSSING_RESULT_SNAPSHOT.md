@@ -40,10 +40,47 @@ same published shared headers. Its complete metadata dump matches the baseline:
 13 parameters and seven programs. That dump does not establish parameter ID
 strings or saved-state behavior.
 
-Fresh SDK signal, state/Link, member and MPC callback qualification remain
-separate gates for this candidate. The previous replay candidate's deadline
-failure remains in the [qualification record](INTERLEAVED_PITCH_REPLAY.md).
-This experiment has no production-default or hardware-performance admission.
+Fresh qualification also passed 80 native and 80 MPC ARM signal captures over
+20 declared cases, with exact baseline-to-candidate complete outputs. Native
+and actual ARM witnesses preserve output and eight internal stems with both
+production and disabled contraction. The native pitch observer's largest
+error was 0.243 cents against the unchanged 25-cent limit. These synthetic
+checks preserve the tested source's behavior; they do not establish natural
+vocal or listening acceptance.
+
+The actual VST3 checks passed all 200 compiled adapter cohorts, 8,624 linked
+gestures, 8,192 exact callbacks and 4,276 editor gestures. All six exported-host
+methods passed. These checks used the actual SDK32 native oracle and the
+published runtime30 headers; the separately pinned tools31 package supplied
+capture infrastructure.
+
+## MPC callback result: failed
+
+At 44.1 kHz and 128 frames, the callback deadline is **2.902494 ms**. The first
+timed case, a 220 Hz source with Pitch −12 and Formant +12, completed its six
+alternating pairs before triggering the declared stop rule:
+
+| Complete-callback wall time | Baseline30 | Snapshot32 |
+| --- | ---: | ---: |
+| Mean, including startup | 1.053989 ms | 1.036823 ms |
+| p99, including startup | 1.185545 ms | 1.187117 ms |
+| Maximum, including startup | 4.331665 ms | 4.178827 ms |
+| Deadline misses | 5 | **2** |
+| Maximum after warmup | 1.278994 ms | 1.285120 ms |
+
+The candidate overruns occurred in callbacks 11 and 12, at 3.891236 and
+4.178827 ms. Both also exceeded the budget on the recorded CPU clock. Startup
+is part of acceptance, so zero post-warmup misses do not qualify this build.
+The other 19 timing cases remain untimed. Neither the small mean difference
+nor the lower miss count establishes an accepted CPU improvement.
+
+The outer process exited successfully after stopping and cleaning up; that is
+not CPU admission. The failed cohort is retained without a retry. Earlier
+fixed-core diagnostics also contain cold overruns, so migration is not an
+established cause. The previous replay failure remains in the
+[qualification record](INTERLEAVED_PITCH_REPLAY.md). This experiment has no
+production-default or hardware-performance admission; Studio remains the
+ordinary default. No plugin was installed or MPC application restarted.
 
 Output buffering, pitch acquisition, transformed response, callback execution
 and physical monitoring latency are separate measurements. This change targets

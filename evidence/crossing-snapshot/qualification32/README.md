@@ -1,6 +1,6 @@
 # Crossing snapshot: retained qualification
 
-This records the native and static-code checks for the opt-in
+This records the qualification stages for the opt-in
 [crossing-result snapshot](../../../docs/CROSSING_RESULT_SNAPSHOT.md).
 The tested `AdaptiveVoiceTracker.h` SHA256 is
 `477d71f6583f80dc83e3689e32accc0454686e9e6d937bb30eb3030d35a8781f`.
@@ -17,10 +17,16 @@ Compiled shared headers come from DSP Lab
   plugin-specific fixtures and commands, preserved without rewriting their
   identities or historical paths.
 
-Reports describe their own completed stages. Later SDK compilation does not
-retroactively change a report's original scope. Fresh SDK/member/signal,
-callback, wrapper/state and production-default admission are separate checks;
-these native results alone do not grant them.
+The completed SDK/member/signal, VST3 and failed CPU stages are retained in
+[complete-cohort32](complete-cohort32). The actual MPC callback study stopped
+after its first six-pair case: Snapshot32 had two startup deadline misses and a
+4.178827 ms maximum against a 2.902494 ms budget. Nineteen timing cases remain
+untimed. Successful process cleanup is not CPU admission.
+
+Each report retains its original source and completed-stage scope. Complete
+signal preservation does not establish natural-vocal sound, transformed
+response, listening or installed-host readiness. No default promotion,
+installation or restart occurred.
 
 The previous replay study and its failed deadline observation remain in
 [qualification30](../../interleaved-pitch/qualification30/README.md).

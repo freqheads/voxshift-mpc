@@ -1,0 +1,1982 @@
+--- frozen30/interleave30_policy.py
++++ snapshot32/snapshot32_policy.py
+@@ -1,132 +1,674 @@
+-"""VoxShift interleave30 source/artifact roles and unchanged admission policy.
+-
+-This is a consumer policy adapter to the retained29/25 recipes and DSP Lab.
+-The original minimal freeze is immutable; this stage has its own source freeze.
++"""Explicit VoxShift snapshot32 policy; runtime30 and capture tooling are distinct.
++
++Every operation creates and closes one shared ArtifactSnapshot. Helpers receive
++the same context and parsed prerequisite records. No qualification runs on import.
+ """
+ from pathlib import Path
++from contextlib import contextmanager
++from importlib import metadata
++import ast
++import hashlib
+ import json
+ import math
++import re
++import shlex
+ import sys
+-from dsp_lab.cpp import get_include
+-from dsp_lab.provenance import sha256, toolchain
+-
+-OUT = Path(__file__).resolve().parent
+-PIN = '8a2b8359943843c3a99485769f4d340724faedc1'
+-STUDY = 'current14_full27_selector4_to5_deferred8_startup1'
+-MANIFEST = OUT / 'execution-manifest30.json'
+-READY = OUT / 'execution-binding30.json'
+-
+-
+-def ident(path):
+-    path = Path(path).resolve(strict=True)
+-    return {'path': str(path), 'sha256': sha256(path)}
+-
+-
+-def match(row):
+-    if ident(row['path']) != {key: row[key] for key in ('path', 'sha256')}:
+-        raise ValueError('Bound30 source/artifact changed: ' + row['path'])
+-
+-
+-def source_map(path):
+-    return {p.name: sha256(p) for p in sorted(Path(path).iterdir()) if p.is_file()}
+-
+-
+-def bound():
+-    b = json.loads((OUT / 'source-binding30.json').read_text())
+-    m = json.loads(MANIFEST.read_text())
+-    package = toolchain()
+-    if package != b['dsp_lab'] or package.get('source_commit') != PIN or package.get('editable_install'):
++
++OUT=Path(__file__).resolve().parent
++Q30=Path('/private/tmp/voxshift-interleave30-qualification')
++SDK32=Path('/private/tmp/voxshift-snapshot32-sdk-preparation')
++RUNTIME_ENV=Path('/private/tmp/voxshift-interleave30-published-env')
++RUNTIME_PIN=PIN='8a2b8359943843c3a99485769f4d340724faedc1'
++STUDY30='current14_full27_selector4_to5_deferred8_startup1'
++STUDY='current14_runtime30_backend5_snapshot0_to1_full27_to28'
++M30=Q30/'execution-manifest30.json';R30=Q30/'execution-binding30.json'
++MANIFEST=OUT/'execution-manifest32.json';READY=OUT/'execution-binding32.json'
++SOURCE=OUT/'source-binding32.json';TOOLS=OUT/'capture-tools31.json'
++SNAPSHOT_FLAG='VOXSHIFT_RESEARCH_CROSSING_RESULT_SNAPSHOT'
++COMMON5={'VOXSHIFT_STUDIO_RENDERER':0,'VOXSHIFT_GUIDED_STEREO_RENDERER':0,
++         'VOXSHIFT_RUNTIME_PROFILE':3,'VOXSHIFT_RESEARCH_PAIRED_REAL_FFT':1,
++         'VOXSHIFT_RESEARCH_CACHED_READ_SESSION':1}
++
++
++def require_tools_config(value):
++    """Fail closed before importing a prospective or source-tree tooling API."""
++    package=value.get('package',{})
++    if (value.get('schema')!='voxshift-snapshot32-capture-tools-v1'
++            or value.get('status')!='published_bound'
++            or package.get('package')!='freqheads-dsp-lab'
++            or not isinstance(package.get('version'),str)
++            or not re.fullmatch('[0-9a-f]{40}',package.get('source_commit') or '')
++            or package.get('editable_install') or not value.get('environment')
++            or not value.get('python') or not value.get('provenance_api')
++            or not value.get('publication_evidence')):
++        raise ValueError('Final immutable published capture-tools31 identity/environment/API evidence required; pending is not ready')
++    environment=Path(value['environment'])
++    if not environment.is_absolute() or Path(value['python'])!=environment/'bin/python':
++        raise ValueError('Explicit capture tooling environment/python mismatch')
++    return value
++
++
++def digest(ctx,path):return ctx['snapshot'].sha256(path)
++def ident(ctx,path):return ctx['snapshot'].identity(path)
++def read_json(ctx,path):return ctx['snapshot'].read_json(path)
++
++
++def match(ctx,row):
++    if ident(ctx,row['path'])!={k:row[k] for k in ('path','sha256')}:
++        raise ValueError('Bound source/artifact changed: '+row['path'])
++
++
++def source_map(ctx,path):
++    # Enumerate each declared directory at this boundary; no membership cache.
++    return {p.name:digest(ctx,p) for p in sorted(Path(path).iterdir()) if p.is_file()}
++
++
++def file_identity(path):
++    """Record a completed output outside validation, without retaining a cache."""
++    from dsp_lab.provenance import sha256
++    path=Path(path).resolve(strict=True)
++    return {'path':str(path),'sha256':sha256(path)}
++
++
++def _function_hashes(path,names):
++    text=Path(path).read_text();tree=ast.parse(text)
++    found={n.name:n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name in names}
++    if set(found)!=set(names):raise ValueError('Required unchanged Python function source missing')
++    return {name:hashlib.sha256(ast.get_source_segment(text,node).encode()).hexdigest()
++            for name,node in found.items()}
++
++
++def _tools(ctx):
++    value=ctx['tools'];require_tools_config(value)
++    from dsp_lab.provenance import toolchain
++    import dsp_lab
++    package=toolchain();environment=Path(value['environment']).resolve()
++    if package!=value['package'] or Path(sys.prefix).resolve()!=environment or Path(sys.executable)!=Path(value['python']):
++        raise ValueError('Actual capture interpreter/noneditable publication differs')
++    module=Path(dsp_lab.__file__).resolve().parent
++    if not module.is_relative_to(environment):raise ValueError('Capture package is outside its bound environment')
++    # JSON first: identities below refer to the same bytes, not a second read.
++    contract=ctx['python_contract']
++    for name,expected in contract['module_sha256'].items():
++        if digest(ctx,module/(name+'.py'))!=expected:raise ValueError('Tested30 Python semantics changed: '+name)
++    provenance=module/'provenance.py'
++    if _function_hashes(provenance,contract['provenance_existing_functions'])!=contract['provenance_existing_functions']:
++        raise ValueError('Existing provenance function bodies changed')
++    if ident(ctx,provenance)!=value['provenance_api']:
++        raise ValueError('Final published ArtifactSnapshot API source differs')
++    evidence=read_json(ctx,value['publication_evidence']['path']);match(ctx,value['publication_evidence'])
++    if (evidence.get('status')!='passed_published_capture_tools'
++            or evidence.get('package')!=package or evidence.get('ArtifactSnapshot_tests_passed') is not True
++            or evidence.get('environment')!=value['environment'] or evidence.get('python')!=value['python']
++            or evidence.get('provenance_api')!=value['provenance_api']):
++        raise ValueError('Actual finalized published tooling/API-test evidence required')
++    versions={'python':'.'.join(map(str,sys.version_info[:3]))}
++    versions.update({name:metadata.version(name) for name in contract['versions'] if name!='python'})
++    if versions!=contract['versions']:raise ValueError('Tested30 input/gate dependency versions differ')
++    ctx['capture_tools']=dict(value,observed_versions=versions)
++
++
++def _runtime_install(ctx):
++    binding=ctx['binding30'];package=binding['dsp_lab']
++    if package!={'package':'freqheads-dsp-lab','version':'1.2.0.dev30','source_commit':RUNTIME_PIN}:
++        raise ValueError('Compiled runtime30 identity changed')
++    include=Path(binding['installed_include']).resolve()
++    if not include.is_relative_to(RUNTIME_ENV) or len(binding['shared_headers'])!=59:
++        raise ValueError('Explicit runtime30 installed header closure required')
++    site=include.parent.parent;direct=list(site.glob('freqheads_dsp_lab-*.dist-info/direct_url.json'))
++    if len(direct)!=1:raise ValueError('Unique installed runtime30 distribution required')
++    value=read_json(ctx,direct[0]);meta=direct[0].with_name('METADATA')
++    if value.get('vcs_info',{}).get('commit_id')!=RUNTIME_PIN or value.get('dir_info',{}).get('editable'):
++        raise ValueError('Runtime30 must retain its immutable noneditable installation')
++    text=meta.read_text()
++    if 'Version: 1.2.0.dev30\n' not in text:raise ValueError('Runtime30 distribution version differs')
++    ctx['runtime30_installation']={'direct_url':ident(ctx,direct[0]),'metadata':ident(ctx,meta),'module':ident(ctx,site/'dsp_lab/__init__.py')}
++    ctx['runtime30']=package
++
++
++def role_definitions(build30,build32):
++    """Validate actual role maps without rewriting either build receipt."""
++    full=build30['projects']['candidate']['definitions']
++    selected=build32['candidate32']['definitions']
++    if (build30['projects']['quality_reference']['definitions']!=COMMON5
++            or len(full)!=27 or full.get('VOXSHIFT_RESEARCH_PITCH_BACKEND')!=5
++            or full.get('VOXSHIFT_RESEARCH_BATCHED_PITCH_STARTUP')!=1
++            or len(selected)!=28 or selected!=dict(full,**{SNAPSHOT_FLAG:1})):
++        raise ValueError('Actual COMMON5/full27 backend5/full28 snapshot1 role definitions required')
++    return {'quality-reference':COMMON5,'reference':full,'candidate':selected}
++
++
++def backend_contract():
++    return {'reference_selector':5,'candidate_selector':5,'compiled_arithmetic':2,
++            'storage':1,'update':1,'startup':1,'maximum_pending':7,
++            'reference_replay':1,'candidate_replay':1,'reference_snapshot':0,'candidate_snapshot':1}
++
++
++def plan_contract(value):
++    expected={'rate':44100,'block':128,'warmup':242,'iterations':2048,
++              'deadline_seconds':128/44100,'candidate_composition':'full',
++              'build_kind':'current14-runtime30-full27-to-full28-only-snapshot'}
++    if any(value.get(k)!=v for k,v in expected.items()):
++        raise ValueError('Original fixed source/rate/block/warmup/measured/deadline contract required')
++    if value.get('candidate_backend')!=backend_contract():
++        raise ValueError('Both actual backend5/replay1 partners and snapshot0/1 required')
++    if value.get('orders')!=[['reference','candidate'],['candidate','reference']]*3:
++        raise ValueError('Six original alternating AB/BA pairs required')
++    if len(value.get('cases',[]))!=20 or len({r['id'] for r in value['cases']})!=20:
++        raise ValueError('All original20 cases required')
++
++
++def consumer_dependency_contract(hashes,source_root,source14,required):
++    """Bind actually consumed consumer headers to this concrete SDK role."""
++    root=Path(source_root);seen=set()
++    for path,actual in hashes.items():
++        name=Path(path).name
++        if name in source14:
++            if Path(path)!=root/name or actual!=source14[name]:
++                raise ValueError('Actual consumer dependency origin/hash differs: '+name)
++            seen.add(name)
++    if not set(required)<=seen:raise ValueError('Required actual consumer dependencies missing')
++
++
++def library_origin_contract(project,suffix,identity):
++    expected=project.get('binaries',{}).get(suffix)
++    if not expected or identity['sha256']!=expected:
++        raise ValueError('Actual DLL digest differs from originating build record')
++
++
++def plan_origin_contract(value,identity,*,expected_identity=None,expected_target=None,
++                         expected_origins=None,expected_libraries=None):
++    if expected_identity is not None and identity!=expected_identity:
++        raise ValueError('Initial complete plan identity changed between children')
++    if expected_target is not None and value.get('target_identity')!=expected_target:
++        raise ValueError('Initial target identity changed between children')
++    if expected_origins is not None and value.get('role_origins')!=expected_origins:
++        raise ValueError('Initial complete role origins changed between children')
++    if expected_libraries is not None and value.get('libraries')!=expected_libraries:
++        raise ValueError('Initial target libraries changed between children')
++
++
++def _dep_paths(text):
++    return {str(Path(p).resolve(strict=True)) for p in shlex.split(text.replace('\\\n',' ').partition(':')[2])}
++
++
++def _compile_policy(ctx,row,definitions,contraction):
++    argv=row['argv'];observed={t[2:].split('=',1)[0]:int(t.split('=',1)[1])
++        for t in argv if t.startswith('-DVOXSHIFT_') and '=' in t}
++    expected=dict(definitions)
++    # These are test-only witness selectors, not extra sound composition flags.
++    observed.pop('VOXSHIFT_REALTIME_TEST_ACCESS',None);observed.pop('VOXSHIFT_SNAPSHOT32_EXPECT_FLAG',None)
++    if observed!=expected or [t for t in argv if t.startswith('-O')]!=['-O2']:
++        raise ValueError('Actual witness composition or production optimization differs')
++    allowed=['-ffp-contract=off'] if contraction=='off' else []
++    if [t for t in argv if 'fp-contract' in t]!=allowed or any('fast-math' in t or 'denormal' in t or t in ('-Ofast','-flto') for t in argv):
++        raise ValueError('Actual production/alternate FP policy changed')
++    if row['returncode']!=0:raise ValueError('Actual witness compile did not succeed')
++
++
++def _sdk32(ctx):
++    build=ctx['build32'];before=ctx['build30'];prep=ctx['sdk_preparation']
++    if (build.get('schema')!='voxshift-snapshot32-sdk-build-v1'
++            or build.get('status')!='built_candidate_only_no_audio_no_timing'
++            or build['dsp_lab']!=ctx['runtime30'] or build['shared_headers']!=ctx['binding30']['shared_headers']
++            or build['compiler_files']!=ctx['binding30']['compiler_files'] or build['tool_versions']!=ctx['build30']['tool_versions']
++            or build['source_binding30']!=ident(ctx,Q30/'source-binding30.json')
++            or build['preparation32']!=ident(ctx,SDK32/'preparation32.json')
++            or build['baseline30']['actual_build']!=ident(ctx,Q30/'build30.json')
++            or build['baseline30']['actual_role']!='candidate' or build['baseline30']['project']!=before['projects']['candidate']
++            or build['quality_reference30']['actual_role']!='quality_reference'
++            or build['quality_reference30']['project']!=before['projects']['quality_reference']
++            or build.get('owned_compiler_cache_removed') is not True):
++        raise ValueError('Completed candidate-only SDK32 with truthful reused origins required')
++    role_definitions(before,build)
++    candidate=build['candidate32'];expected=dict(ctx['binding30']['source_files']['current'])
++    expected['AdaptiveVoiceTracker.h']=ctx['source32']['snapshot_header_sha256']
++    if (candidate['source14']!=expected or source_map(ctx,Path(candidate['path'])/'src')!=expected
++            or candidate['definitions']!=ctx['composition32'] or candidate.get('returncode')!=0
++            or len(candidate.get('binaries',{}))!=2):
++        raise ValueError('Actual candidate32 source14/full28/compile exit differs')
++    if prep['snapshot32']['header_sha256']!=expected['AdaptiveVoiceTracker.h']:
++        raise ValueError('Reviewed immutable snapshot32 header lineage differs')
++    for name in ('patch','whole_engine_summary'):match(ctx,prep['snapshot32'][name])
++    match(ctx,candidate['build_log']);match(ctx,candidate['sdk_metadata_helper']);match(ctx,build['builder'])
++    commands=[shlex.split(line.strip()[2:]) for line in Path(candidate['build_log']['path']).read_text().splitlines()
++              if line.lstrip().startswith('$ ') and '/src/VoxShift.cpp' in line]
++    if len(commands)!=2:raise ValueError('Both actual native/ARM SDK32 compile commands required')
++    for command in commands:
++        observed={t[2:].split('=',1)[0]:int(t.split('=',1)[1]) for t in command if t.startswith('-DVOXSHIFT_') and '=' in t}
++        if observed!=candidate['definitions'] or [t for t in command if t.startswith('-O')]!=['-O2'] or any('fast-math' in t or 'fp-contract' in t or 'denormal' in t or t in ('-Ofast','-flto') for t in command):
++            raise ValueError('Actual SDK32 composition/production FP command differs')
++        expected_prefix=[ctx['binding30']['native_cxx_launch']] if '-dynamiclib' in command else [str(RUNTIME_ENV/'bin/python'),'-m','ziglang','c++']
++        if command[:len(expected_prefix)]!=expected_prefix:
++            raise ValueError('Actual SDK32 compiler producer differs from runtime30')
++    for relative,expected_hash in candidate['binaries'].items():
++        if digest(ctx,Path(candidate['path'])/relative)!=expected_hash:raise ValueError('Actual candidate32 SDK binary changed')
++    if build['historical17_anchor']['identity']!=prep['roles']['historical17_anchor']:
++        raise ValueError('Historical17 anchor origin differs')
++    historical=ctx['historical17_build']
++    if (build['historical17_anchor']['actual_metadata']!=historical
++            or historical['dsp_lab']['source_commit']!=prep['roles']['historical17_anchor']['runtime_pin']
++            or historical['projects']['reference']['source_headers']!=ctx['binding30']['source_files']['original17']
++            or historical['definitions']!=[k+'='+str(v) for k,v in COMMON5.items()]):
++        raise ValueError('Actual historical17 metadata/source/COMMON5/runtime origin differs')
++    match(ctx,prep['roles']['historical17_anchor'])
++    contract=build['metadata_contract']
++    if contract['parameters']!=13 or contract['programs']!=7 or contract['complete_dump_equal'] is not True or contract['native_ID_and_state_roundtrip_proven'] is not False:
++        raise ValueError('Exact metadata dump or its native-ID/state limitation changed')
++    for key in ('baseline','candidate','unchanged_wrapper_source'):match(ctx,contract[key])
++    dependencies=set()
++    for target,flags in candidate['target_flags'].items():
++        if flags[:2]!=['-MD','-MF'] or len(flags)!=3:raise ValueError('Actual SDK dependency flags differ')
++        path=Path(flags[2]);digest(ctx,path);actual_paths=_dep_paths(path.read_text())
++        consumer_dependency_contract({p:digest(ctx,p) for p in actual_paths},
++            (Path(candidate['path'])/'src').resolve(),expected,
++            ('VoxShift.cpp','AdaptiveVoiceTracker.h','LowLatencyVoiceEngine.h','VoxShiftRuntimePolicy.h','VoxShiftRenderer.h'))
++        dependencies.update(actual_paths)
++    ctx['new_depfiles']={str(Path(flags[2]).resolve()):ident(ctx,flags[2]) for flags in candidate['target_flags'].values()}
++    witnesses={}
++    for contraction in ('production','off'):
++        path=SDK32/('witness-build32-'+contraction+'.json');value=ctx['witness_builds'][contraction]
++        names={role+'-'+target for role in ('baseline30','candidate32') for target in ('native','arm64')}
++        if (value.get('schema')!='voxshift-snapshot32-actual-member-build-v1'
++                or value.get('status')!='built_actual_member_witnesses_not_executed'
++                or value['contraction']!=contraction or value['dsp_lab']!=ctx['runtime30']
++                or value['shared_headers']!=ctx['binding30']['shared_headers']
++                or value['compiler_files']!=ctx['binding30']['compiler_files'] or value['tool_versions']!=ctx['build30']['tool_versions']
++                or value['sdk_build32']!=ident(ctx,SDK32/'build32.json')
++                or value['actual_sdk_build30']!=ident(ctx,Q30/'build30.json')
++                or set(value['builds'])!=names or value.get('owned_compiler_cache_removed') is not True):
++            raise ValueError('Completed actual source-bound snapshot32 witness builds required')
++        for key in ('source','allocation_hooks','builder'):match(ctx,value[key])
++        for name,row in value['builds'].items():
++            role=name.rsplit('-',1)[0];flag=int(role=='candidate32')
++            definitions=dict(before['projects']['candidate']['definitions'],**{SNAPSHOT_FLAG:flag})
++            if row['definitions']!=definitions or row['source14']!=(expected if flag else ctx['binding30']['source_files']['current']):
++                raise ValueError('Actual witness source/role differs')
++            _compile_policy(ctx,row,definitions,contraction);match(ctx,row['binary'])
++            prefix=[ctx['binding30']['native_cxx_launch']] if name.endswith('-native') else [str(RUNTIME_ENV/'bin/python'),'-m','ziglang','c++']
++            if row['argv'][:len(prefix)]!=prefix or '-I'+ctx['binding30']['installed_include'] not in row['argv']:
++                raise ValueError('Actual witness compiler/include producer differs from runtime30')
++            if hashlib.sha256(row['dependency_file']['text'].encode()).hexdigest()!=row['dependency_file']['sha256']:
++                raise ValueError('Retained actual witness dependency text differs')
++            actual_paths=_dep_paths(row['dependency_file']['text'])
++            project=candidate if flag else before['projects']['candidate']
++            actual_source14=expected if flag else ctx['binding30']['source_files']['current']
++            consumer_dependency_contract({p:digest(ctx,p) for p in actual_paths},
++                (Path(project['path'])/'src').resolve(),actual_source14,
++                ('AdaptiveVoiceTracker.h','LowLatencyVoiceEngine.h','VoxShiftRuntimePolicy.h','VoxShiftRenderer.h'))
++            dependencies.update(actual_paths)
++        witnesses[contraction]={'receipt':ident(ctx,path),'value':value}
++    ctx['witnesses']=witnesses
++    include=Path(ctx['binding30']['installed_include']).resolve()
++    shared={p for p in dependencies if '/dsp_lab/include/' in p}
++    if not shared or any(not Path(p).is_relative_to(include) for p in shared):
++        raise ValueError('Only explicit published30 C++ headers may be consumed')
++    for path in shared:
++        if digest(ctx,path)!=ctx['binding30']['shared_headers'][Path(path).name]:
++            raise ValueError('Actual consumed runtime30 header differs')
++    ctx['new_dependencies']={p:digest(ctx,p) for p in sorted(dependencies)}
++
++
++def _observations(ctx):
++    values=ctx['observations'];source=ctx['source32']
++    if values.get('schema')!='voxshift-snapshot32-build-observation-inputs-v1':
++        raise ValueError('Explicit32 delegated build observation input schema required')
++    sdk=values.get('sdk32');verification=values.get('sdk32_verification')
++    if not sdk or not verification:raise ValueError('Actual delegated SDK32 process and independent verification required')
++    observed=read_json(ctx,sdk['path']);match(ctx,sdk);match(ctx,verification)
++    if (observed.get('schema')!='voxshift-snapshot32-authorized-sdk-build-process-v1'
++            or observed.get('returncode')!=0 or observed.get('actual_completed_process_args')!=observed.get('argv')
++            or observed.get('run_case_returned_after_owned_workspace_cleanup') is not True
++            or observed.get('build_receipt')!=ident(ctx,SDK32/'build32.json')
++            or observed.get('dsp_lab')!=ctx['runtime30']
++            or observed.get('old_project_files_unchanged') is not True or observed.get('old_project_file_count')!=60
++            or [v for v in observed['argv'] if v!='-B']!=[str(RUNTIME_ENV/'bin/python'),str(SDK32/'build_sdk32.py')]):
++        raise ValueError('Truthful delegated actual SDK32 run_case parent required')
++    match(ctx,observed['log'])
++    for name in ('sdk32','sdk32_verification'):
++        if values[name]!=source['actual_sdk32_evidence'][name]:raise ValueError('Root supplied actual SDK32 evidence identity differs')
++    for contraction in ('production','off'):
++        key='witness-'+contraction;identity=values.get(key)
++        if not identity:raise ValueError('Actual witness compiler parent observation pending: '+key)
++        row=read_json(ctx,identity['path']);match(ctx,identity)
++        if (row.get('schema')!='voxshift-snapshot32-authorized-witness-build-process-v1'
++                or row.get('returncode')!=0 or row.get('actual_completed_process_args')!=row.get('argv')
++                or row.get('run_case_returned_after_owned_workspace_cleanup') is not True
++                or row.get('build_receipt')!=ident(ctx,SDK32/('witness-build32-'+contraction+'.json'))
++                or row.get('contraction')!=contraction or row.get('dsp_lab')!=ctx['runtime30']
++                or row.get('SDK_project_files_unchanged') is not True or row.get('SDK_project_file_count')!=80
++                or not isinstance(row.get('started_unix'),(int,float)) or not isinstance(row.get('ended_unix'),(int,float))
++                or row['ended_unix']<row['started_unix']
++                or [v for v in row['argv'] if v!='-B']!=[str(RUNTIME_ENV/'bin/python'),str(SDK32/'build_witness32.py'),'--contraction',contraction]):
++            raise ValueError('Actual delegated witness compiler parent required: '+key)
++        match(ctx,row['log'])
++    for name,expected in source['actual_delegated_evidence'].items():
++        if values.get(name)!=expected:raise ValueError('Actual delegated compile evidence identity changed: '+name)
++        match(ctx,expected)
++    for row in source['actual_build_receipts32'].values():match(ctx,row)
++
++
++def _manifest(ctx):
++    manifest=ctx['manifest'];source=ctx['source32']
++    if (manifest.get('schema')!='voxshift-snapshot32-execution-manifest-v1'
++            or manifest['study']!=STUDY or manifest['source_binding']!=ident(ctx,SOURCE)
++            or manifest['capture_tools']!=ident(ctx,TOOLS)
++            or manifest['build_observations']!=ident(ctx,OUT/'build-observations32.json')
++            or manifest['runtime30_origins']!=source['runtime30_origins']
++            or manifest['runtime30_installation']!=ctx['runtime30_installation']
++            or manifest['sdk32_build']!=ident(ctx,SDK32/'build32.json')
++            or manifest['witness_builds']!={c:v['receipt'] for c,v in ctx['witnesses'].items()}
++            or manifest['compiled_dependencies']!=ctx['new_dependencies']
++            or manifest['sdk_depfiles']!=ctx['new_depfiles']):
++        raise ValueError('Exact frozen32 source/runtime/tooling/build/dependency manifest required')
++    for row in manifest['witness_builds'].values():match(ctx,row)
++
++
++@contextmanager
++def operation(*,require_ready=True,preparing=False):
++    # Bootstrap only the fail-closed tooling selection before loading its API.
++    initial=json.loads(TOOLS.read_text());require_tools_config(initial)
++    from dsp_lab.provenance import ArtifactSnapshot
++    with ArtifactSnapshot() as snapshot:
++        ctx={'snapshot':snapshot}
++        ctx['tools']=read_json(ctx,TOOLS)
++        if ctx['tools']!=initial:raise ValueError('Tooling selection changed during bootstrap')
++        ctx['python_contract']=read_json(ctx,OUT/'tested30-python-contract.json')
++        ctx['source32']=read_json(ctx,SOURCE)
++        if ctx['source32'].get('schema')!='voxshift-snapshot32-capture-source-binding-v1' or ctx['source32'].get('compiled_runtime_pin')!=RUNTIME_PIN:
++            raise ValueError('Explicit reviewed32 source/compiled-runtime binding required')
++        for name in ('source-binding30.json','execution-manifest30.json','preparation-manifest30.json','execution-binding30.json','build30.json'):
++            key={'source-binding30.json':'binding30','execution-manifest30.json':'manifest30',
++                 'preparation-manifest30.json':'preparation30','execution-binding30.json':'ready30','build30.json':'build30'}[name]
++            ctx[key]=read_json(ctx,Q30/name)
++        ctx['sdk_preparation']=read_json(ctx,SDK32/'preparation32.json')
++        ctx['build32']=read_json(ctx,SDK32/'build32.json')
++        ctx['composition32']=read_json(ctx,SDK32/'composition32-candidate.json')
++        ctx['observations']=read_json(ctx,OUT/'build-observations32.json')
++        ctx['witness_builds']={c:read_json(ctx,SDK32/('witness-build32-'+c+'.json')) for c in ('production','off')}
++        ctx['quality_plan']=read_json(ctx,Q30/'quality-plan30.json')
++        ctx['policy32']=read_json(ctx,OUT/'policy32.json')
++        ctx['old_build_receipts']={key:(ctx['build30'] if Path(row['path'])==Q30/'build30.json' else read_json(ctx,row['path'])) for key,row in ctx['manifest30']['build_receipts'].items()}
++        ctx['old_build_observations']={key:read_json(ctx,row['path']) for key,row in ctx['manifest30']['build_process_observations'].items()}
++        ctx['whole_engine32']=read_json(ctx,ctx['sdk_preparation']['snapshot32']['whole_engine_summary']['path'])
++        ctx['historical17_build']=read_json(ctx,ctx['sdk_preparation']['roles']['historical17_anchor']['path'])
++        ctx['retained30']={name:read_json(ctx,Q30/name) for name in ('source-functional30.json','process-functional30.json','native-witness30.json','process-native-witness30.json','native-admission30.json','process-native-preflights30.json')}
++        _tools(ctx);_runtime_install(ctx)
++        for row in ctx['source32']['runtime30_origins'].values():match(ctx,row)
++        for name,expected in ctx['source32']['local_source_files'].items():
++            if digest(ctx,OUT/name)!=expected:raise ValueError('Reviewed32 adapter source changed: '+name)
++        runtime30_bound(ctx);runtime30_build_artifacts(ctx);runtime30_ready(ctx)
++        ctx['runtime30_functional']=runtime30_functional_receipt(ctx)
++        ctx['runtime30_native_witness']=runtime30_witness_receipt(ctx,'native')
++        runtime30_native80(ctx)
++        _sdk32(ctx);_observations(ctx)
++        if not preparing:
++            ctx['manifest']=read_json(ctx,MANIFEST);_manifest(ctx)
++            if require_ready:
++                ctx['ready']=read_json(ctx,READY);ready(ctx)
++        yield ctx
++
++
++def bound(ctx):return ctx['binding30'],ctx['runtime30']
++def build_artifacts(ctx):return ctx['build32']
++
++
++def ready(ctx):
++    row=ctx['ready'];manifest=ctx['manifest']
++    if (row.get('schema')!='voxshift-snapshot32-execution-binding-v1' or row.get('study')!=STUDY
++            or row['execution_manifest']!=ident(ctx,MANIFEST) or row['source_binding']!=ident(ctx,SOURCE)
++            or row['compiled_runtime']!=ctx['runtime30'] or row['capture_tools']!=ctx['tools']['package']
++            or row['sdk_build32']!=ident(ctx,SDK32/'build32.json')
++            or row['role_origins']!=role_origins(ctx) or row['witness_builds']!=manifest['witness_builds']
++            or row['remote_adapter']!=ctx['ready30']['remote_adapter']
++            or row['transport_sdk_snapshot']!=ctx['ready30']['transport_sdk_snapshot']
++            or row['quality_source_bindings']!=ctx['quality_plan']['frozen_named_quality_source_bindings']):
++        raise ValueError('Exact32 runtime/tooling/source/role readiness required')
++    return row
++
++
++def role_origins(ctx):
++    old=ctx['build30'];new=ctx['build32'];anchor=ctx['sdk_preparation']['roles']['historical17_anchor']
++    return {'quality-reference':{'receipt':ident(ctx,Q30/'build30.json'),'role':'quality_reference','project':old['projects']['quality_reference']},
++            'reference':{'receipt':ident(ctx,Q30/'build30.json'),'role':'candidate','project':old['projects']['candidate']},
++            'candidate':{'receipt':ident(ctx,SDK32/'build32.json'),'role':'candidate32','project':new['candidate32']},
++            'pin17-reference':{'receipt':{k:anchor[k] for k in ('path','sha256')},'role':'reference','project':new['historical17_anchor']['actual_metadata']['projects']['reference']}}
++
++
++def libraries(ctx,target):
++    suffix='build/native/voxshift.dylib' if target=='native' else 'build/FreqHeads - VST - VoxShift/VST/voxshift-arm64.so'
++    result={}
++    for label,row in role_origins(ctx).items():
++        identity=ident(ctx,Path(row['project']['path'])/suffix)
++        library_origin_contract(row['project'],suffix,identity)
++        result[label]=identity
++    return result
++
++
++def process(ctx,stage):
++    path=OUT/('process-'+stage+'32.json');row=read_json(ctx,path)
++    if (row.get('schema')!='voxshift-snapshot32-process-exit-v1' or row.get('study')!=STUDY
++            or row.get('stage')!=stage or row.get('returncode')!=0
++            or row.get('execution_binding')!=ident(ctx,READY)
++            or row.get('compiled_runtime')!=ctx['runtime30'] or row.get('capture_tools')!=ctx['tools']['package']
++            or row.get('finalized_after_run_case_cleanup') is not True
++            or row.get('actual_completed_process_args')!=row.get('argv')
++            or not isinstance(row.get('started_unix'),(int,float))
++            or not isinstance(row.get('ended_unix'),(int,float)) or row['ended_unix']<row['started_unix']):
++        raise ValueError('Actual32 completed process args/exit/lifetime/cleanup required: '+stage)
++    match(ctx,row['log']);match(ctx,row['artifact']);return row
++
++
++def check_engine(value,flag,target):
++    expected=(5,5,2,1,1,1,7,1,1)
++    actual=tuple(value.get(k) for k in ('selector','requested','compiled','storage','update','startup','maximum_pending','replay_requested','replay_compiled'))
++    if (target not in ('native','device') or value.get('schema')!='voxshift32-actual-engine-witness-v1'
++            or value.get('passed') is not True or actual!=expected
++            or value.get('snapshot_flag')!=flag or value.get('expected_snapshot_flag')!=flag
++            or value.get('rate')!=44100 or value.get('frames')!=11025
++            or value.get('floats_per_frame')!=10 or value.get('output_and_eight_stems_bytes')!=441000
++            or value.get('latency_samples')!=0 or value.get('finite_output') is not True
++            or value.get('adaptive_active') is not True
++            or any(value.get(k)!=11025 for k in ('adaptive_samples','crossing_samples','yin_samples'))
++            or not value.get('yin_estimate_sample',0)>0
++            or any(not value.get(k,0)>0 for k in ('pitch_updates','model_updates','target_updates'))):
++        raise ValueError('Actual32 selected tracker/adaptive activity/flag/full-stem contract differs')
++    if any(value.get(k)!=0 for k in ('tick_allocations','tick_frees','reset_allocations','reset_frees','model_failures','filter_failures','future_reads','stale_reads')):
++        raise ValueError('Actual processing/reset/allocation/read/model gate failed')
++    if (value.get('RealtimeEngine_size')!=3012384 or value.get('RealtimeEngine_align')!=8
++            or not all(math.isfinite(value[k]) for k in ('model_gain_l','model_gain_r'))
++            or value.get('forced_allocation_control')):
++        raise ValueError('Actual32 layout/model/positive-control gate failed')
++
++
++def witness_builds(ctx):return ctx['witnesses']
++
++
++def witness_receipt(ctx,target,authorization=None):
++    name='native-witness' if target=='native' else 'arm-witness';path=OUT/(name+'32.json')
++    row=read_json(ctx,path)  # JSON-first before process validates its identity.
++    parent=process(ctx,name)
++    expected=[ctx['tools']['python'],str(OUT/'run_witness32.py'),'--target',target]
++    if authorization is not None:expected+=['--root-authorization',authorization['path']]
++    if (row.get('schema')!='voxshift-snapshot32-actual-member-witness-v1'
++            or row.get('status')!='passed_actual_source_bound_member_witness' or row.get('passed') is not True
++            or row.get('target')!=target or row.get('compiled_runtime')!=ctx['runtime30']
++            or row.get('capture_tools')!=ctx['tools']['package'] or row.get('execution_binding')!=ident(ctx,READY)
++            or row.get('source_binding')!=ident(ctx,SOURCE) or row.get('sdk_build')!=ident(ctx,SDK32/'build32.json')
++            or row.get('witness_source')!=ident(ctx,SDK32/'fixtures/engine32.cpp')
++            or row.get('runner')!=ident(ctx,OUT/'run_witness32.py') or row.get('authorization')!=authorization
++            or row.get('cleanup_passed') is not True or row.get('finalized_after_cleanup') is not True
++            or parent['argv']!=expected or parent['artifact']!=ident(ctx,path)):
++        raise ValueError('Actual source-bound32 witness/parent/origin/cleanup required')
++    if target=='device' and row.get('architecture')!='aarch64':raise ValueError('Actual ARM32-study witness required')
++    if set(row['runs'])!={c+'-'+str(f) for c in ('production','off') for f in (0,1)} or set(row['comparisons'])!={'production','off'}:
++        raise ValueError('Both production/off and snapshot0/1 actual witnesses required')
++    for key,run in row['runs'].items():
++        contraction,flag_text=key.rsplit('-',1);flag=int(flag_text)
++        build_key=('candidate32' if flag else 'baseline30')+('-native' if target=='native' else '-arm64')
++        if run.get('returncode')!=0 or run.get('output_bytes')!=441000 or run.get('build_key')!=build_key or run['binary']!=ctx['witnesses'][contraction]['value']['builds'][build_key]['binary']:
++            raise ValueError('Actual32 witness child/binary/full stream differs')
++        check_engine(run['functional'],flag,target)
++        if target=='native' and (run.get('argv')!=[run['binary']['path']] or run.get('actual_argv')!=run['argv']):
++            raise ValueError('Actual native witness CompletedProcess argv differs')
++    for value in row['comparisons'].values():
++        if not all(value.get(k) is True for k in ('array_equal','full_output_bytes_exact','finite_output_eight_stem_shape','layout_exact','passed')):
++            raise ValueError('Complete ten-float production/off witness equality required')
++    return ident(ctx,path)
++
++
++def functional_sources(ctx):
++    value=ctx['whole_engine32']
++    match(ctx,ctx['sdk_preparation']['snapshot32']['whole_engine_summary'])
++    if (value.get('status')!='passed_bounded_whole_engine_and_lifecycle_group' or value.get('passed') is not True
++            or value.get('all_original_rates_partitions_methods_thresholds_retained') is not True
++            or value.get('method_runs')!=48 or value.get('normal_lifecycle_captures')!=234
++            or len(value.get('lifecycle_cohorts',[]))!=6 or len(value.get('lifecycle_cross_source_matches',[]))!=4
++            or not all(r.get('all_passed') is True and r.get('zero_tick_reset_allocations') is True and r.get('sources_and_cleanup_verified') is True for r in value['lifecycle_cohorts'])
++            or not all(r.get('exact_hash_maps_equal') is True and r.get('complete_capture_metadata_output_trace_secondary_hash_matches')==39 for r in value['lifecycle_cross_source_matches'])):
++        raise ValueError('Existing source-bound32 whole-engine/lifecycle lineage differs')
++    match(ctx,value['eight_stem_receipt'])
++    return {'runtime30_functional':ctx['runtime30_functional'],
++            'snapshot32_whole_engine':ctx['sdk_preparation']['snapshot32']['whole_engine_summary']}
++
++
++def functional_receipt(ctx):
++    path=OUT/'source-functional32.json';row=read_json(ctx,path);parent=process(ctx,'functional')
++    expected=functional_sources(ctx)
++    if (row.get('schema')!='voxshift-snapshot32-functional-lineage-v1' or row.get('study')!=STUDY
++            or row.get('passed') is not True or row.get('origins')!=expected
++            or row.get('execution_binding')!=ident(ctx,READY)
++            or parent['artifact']!=ident(ctx,path)
++            or parent['argv']!=[ctx['tools']['python'],str(OUT/'source_functional32.py')]):
++        raise ValueError('Actual32 functional-lineage verification parent required')
++    return ident(ctx,path)
++
++
++def arm_authorization(ctx,identity,native_witness):
++    auth=read_json(ctx,identity['path']);match(ctx,identity)
++    if (auth.get('schema')!='voxshift-snapshot32-root-arm-research-execution-v1'
++            or auth.get('approved') is not True or auth['execution_binding']!=ident(ctx,READY)
++            or auth['source_manifest']!=ident(ctx,MANIFEST)):
++        raise ValueError('Separate root32 actual-artifact ARM authorization required')
++    admission=read_json(ctx,auth['native_admission']['path']);match(ctx,auth['native_admission'])
++    parent=process(ctx,'native-preflights')
++    if (admission.get('schema')!='voxshift-snapshot32-admission-v1' or admission.get('study')!=STUDY
++            or admission.get('target')!='native' or admission.get('full80_quality_pitch_bridge_gate_pass') is not True
++            or admission.get('complete_ARM_callback_gate_pass') is not False
++            or admission.get('source_process')!=ident(ctx,OUT/'process-native-preflights32.json')
++            or admission.get('summary')!=parent['artifact'] or admission.get('native_member_witness')!=native_witness):
++        raise ValueError('Completed new-study native80 admission required before ARM32-study execution')
++    folder=Path(admission['summary']['path']).parent;match(ctx,admission['summary'])
++    if parent['evidence_files']!={str(p.relative_to(folder)):digest(ctx,p) for p in sorted(folder.rglob('*.json')) if p.is_file()}:
++        raise ValueError('Complete native32 raw evidence membership/digests changed')
++    return auth
++
++
++def prerequisites(ctx,target,authorization=None):
++    quality=functional_receipt(ctx);native=witness_receipt(ctx,'native');device=None
++    if target=='device':
++        if not authorization:raise ValueError('Exact root32 ARM authorization required')
++        arm_authorization(ctx,authorization,native);device=witness_receipt(ctx,'device',authorization)
++    return {'quality':quality,'native_witness':native,'arm_witness':device}
++
++
++# Exact original30 assertion bodies, with explicit context/runtime paths only.
++def runtime30_bound(ctx):
++    b = ctx['binding30']
++    m = ctx['manifest30']
++    package = ctx['runtime30']
++    if package != b['dsp_lab'] or package.get('source_commit') != RUNTIME_PIN or package.get('editable_install'):
+         raise ValueError('Fresh noneditable immutable published30 interpreter required')
+-    if m['preparation_manifest'] != ident(OUT / 'preparation-manifest30.json') or m['source_binding'] != ident(OUT / 'source-binding30.json'):
++    if m['preparation_manifest'] != ident(ctx, Q30 / 'preparation-manifest30.json') or m['source_binding'] != ident(ctx, Q30 / 'source-binding30.json'):
+         raise ValueError('Original immutable minimal preparation changed')
+-    for name, digest in json.loads((OUT / 'preparation-manifest30.json').read_text())['files'].items():
+-        if sha256(OUT / name) != digest:
++    for name, expected_digest in ctx['preparation30']['files'].items():
++        if digest(ctx, Q30 / name) != expected_digest:
+             raise ValueError('Frozen minimal source changed: ' + name)
+-    for name, digest in m['files'].items():
+-        if sha256(OUT / name) != digest:
++    for name, expected_digest in m['files'].items():
++        if digest(ctx, Q30 / name) != expected_digest:
+             raise ValueError('Frozen execution source changed: ' + name)
+-    if get_include().resolve() != Path(b['installed_include']).resolve() or source_map(get_include() / 'dsp_lab') != b['shared_headers'] or len(b['shared_headers']) != 59:
++    if Path(ctx['binding30']['installed_include']).resolve() != Path(b['installed_include']).resolve() or source_map(ctx, Path(ctx['binding30']['installed_include']) / 'dsp_lab') != b['shared_headers'] or len(b['shared_headers']) != 59:
+         raise ValueError('Actual installed59-header closure changed')
+     for role, root in b['source_roots'].items():
+-        if source_map(root) != b['source_files'][role] or len(b['source_files'][role]) != 14:
++        if source_map(ctx, root) != b['source_files'][role] or len(b['source_files'][role]) != 14:
+             raise ValueError('Frozen source14 changed: ' + role)
+     for name, target in b['sdk_source_links'].items():
+-        if (OUT / name).resolve(strict=True) != Path(target).resolve(strict=True):
++        if (Q30 / name).resolve(strict=True) != Path(target).resolve(strict=True):
+             raise ValueError('Frozen SDK source link changed: ' + name)
+     for row in (*b['external_source_files'].values(), *b['compiler_files'].values(), *m['external_sources'].values()):
+-        match(row)
+-    if source_map(Path(m['previous29_include']) / 'dsp_lab') != m['previous29_shared_headers']:
++        match(ctx, row)
++    if source_map(ctx, Path(m['previous29_include']) / 'dsp_lab') != m['previous29_shared_headers']:
+         raise ValueError('Retained published29 reference header closure changed')
+     for row in m['build_receipts'].values():
+-        match(row)
+-    for path, digest in m['compiled_dependencies']['files'].items():
+-        if sha256(Path(path)) != digest:
++        match(ctx, row)
++    for path, expected_digest in m['compiled_dependencies']['files'].items():
++        if digest(ctx, Path(path)) != expected_digest:
+             raise ValueError('Actual compiled dependency changed: ' + path)
+     for row in m['compiled_dependencies']['depfiles'].values():
+-        match(row)
++        match(ctx, row)
+     full4 = b['definitions']['timing_reference']
+     if len(full4) != 27 or full4['VOXSHIFT_RESEARCH_PITCH_BACKEND'] != 4 or full4['VOXSHIFT_RESEARCH_BATCHED_PITCH_STARTUP'] != 1 or b['definitions']['candidate'] != dict(full4, VOXSHIFT_RESEARCH_PITCH_BACKEND=5):
+         raise ValueError('Current full27 may differ only by selector4-to5')
+     return b, package
+ 
+ 
+-def build_artifacts():
+-    b, package = bound()
+-    manifest = json.loads(MANIFEST.read_text())
+-    build = json.loads((OUT / 'build30.json').read_text())
+-    if build.get('schema') != 'voxshift-interleave30-sdk-build-v1' or build.get('status') != 'built-standard-sdk-no-audio-no-timing' or build['dsp_lab'] != package or build['source_binding'] != ident(OUT / 'source-binding30.json') or build['preparation_manifest'] != ident(OUT / 'preparation-manifest30.json') or set(build['projects']) != {'quality_reference', 'timing_reference', 'candidate'}:
++def runtime30_build_artifacts(ctx):
++    b, package = ctx['binding30'], ctx['runtime30']
++    manifest = ctx['manifest30']
++    build = ctx['build30']
++    if build.get('schema') != 'voxshift-interleave30-sdk-build-v1' or build.get('status') != 'built-standard-sdk-no-audio-no-timing' or build['dsp_lab'] != package or build['source_binding'] != ident(ctx, Q30 / 'source-binding30.json') or build['preparation_manifest'] != ident(ctx, Q30 / 'preparation-manifest30.json') or set(build['projects']) != {'quality_reference', 'timing_reference', 'candidate'}:
+         raise ValueError('Finalized matching three-role SDK build required')
+     for role, row in build['projects'].items():
+         source = b['roles'][role]['source']
+-        if row['returncode'] != 0 or row['source14'] != b['source_files'][source] or source_map(Path(row['path']) / 'src') != row['source14'] or row['definitions'] != b['definitions'][role] or len(row['binaries']) != 2:
++        if row['returncode'] != 0 or row['source14'] != b['source_files'][source] or source_map(ctx, Path(row['path']) / 'src') != row['source14'] or row['definitions'] != b['definitions'][role] or len(row['binaries']) != 2:
+             raise ValueError('Built source14/definitions/exit differs: ' + role)
+-        match(row['build_log'])
+-        for path, digest in row['binaries'].items():
+-            if sha256(Path(row['path']) / path) != digest:
++        match(ctx, row['build_log'])
++        for path, expected_digest in row['binaries'].items():
++            if digest(ctx, Path(row['path']) / path) != expected_digest:
+                 raise ValueError('Actual built SDK library changed')
+     for key, expected in (('probe-production', ('probe', 'production', {'probe-native', 'probe-arm64'})), ('witness-production', ('witness', 'production', {'timing_reference-native', 'timing_reference-arm64', 'candidate-native', 'candidate-arm64'})), ('witness-off', ('witness', 'off', {'timing_reference-native', 'timing_reference-arm64', 'candidate-native', 'candidate-arm64'}))):
+-        data = json.loads(Path(manifest['build_receipts'][key]['path']).read_text())
++        data = ctx['old_build_receipts'][key]
+         kind, contraction, names = expected
+-        if data.get('schema') != 'voxshift-interleave30-probe-witness-build-v1' or data.get('status') != 'built-not-executed' or (data['kind'], data['contraction']) != (kind, contraction) or data['dsp_lab'] != package or data['source_binding'] != ident(OUT / 'source-binding30.json') or data['sdk_build'] != ident(OUT / 'build30.json') or set(data['builds']) != names:
++        if data.get('schema') != 'voxshift-interleave30-probe-witness-build-v1' or data.get('status') != 'built-not-executed' or (data['kind'], data['contraction']) != (kind, contraction) or data['dsp_lab'] != package or data['source_binding'] != ident(ctx, Q30 / 'source-binding30.json') or data['sdk_build'] != ident(ctx, Q30 / 'build30.json') or set(data['builds']) != names:
+             raise ValueError('Finalized matching probe/witness builds required')
+-        match(data['source'])
++        match(ctx, data['source'])
+         for row in data['builds'].values():
+             if row['returncode'] != 0:
+                 raise ValueError('Actual probe/witness compile exit failed')
+-            match(row['binary'])
++            match(ctx, row['binary'])
+     for key, row in manifest['build_process_observations'].items():
+-        match(row)
+-        observed = json.loads(Path(row['path']).read_text())
+-        if observed.get('schema') != 'voxshift-interleave30-root-tool-exit-observation-v1' or observed.get('actual_external_tool_exit_zero') is not True or observed['tool'] != 'exec_command' or observed['tool_result']['exit_code'] != 0 or observed['source_manifest'] != ident(OUT / 'preparation-manifest30.json') or observed['artifact'] != manifest['build_receipts'][key]:
++        observed = ctx['old_build_observations'][key]
++        match(ctx, row)
++        if observed.get('schema') != 'voxshift-interleave30-root-tool-exit-observation-v1' or observed.get('actual_external_tool_exit_zero') is not True or observed['tool'] != 'exec_command' or observed['tool_result']['exit_code'] != 0 or observed['source_manifest'] != ident(ctx, Q30 / 'preparation-manifest30.json') or observed['artifact'] != manifest['build_receipts'][key]:
+             raise ValueError('Truthful finalized root build tool-exit observation required')
+-        match(observed['script']); match(observed['tool_output_transcription'])
++        match(ctx, observed['script']); match(ctx, observed['tool_output_transcription'])
+     return build
+ 
+ 
+-def ready():
+-    b, package = bound()
+-    row = json.loads(READY.read_text())
+-    if row.get('schema') != 'voxshift-interleave30-execution-binding-v1' or row.get('study') != STUDY or row.get('execution_manifest') != ident(MANIFEST) or row.get('preparation_manifest') != ident(OUT / 'preparation-manifest30.json') or row.get('source_binding') != ident(OUT / 'source-binding30.json') or row.get('dsp_lab') != package:
++def runtime30_ready(ctx):
++    b, package = ctx['binding30'], ctx['runtime30']
++    row = ctx['ready30']
++    if row.get('schema') != 'voxshift-interleave30-execution-binding-v1' or row.get('study') != STUDY30 or row.get('execution_manifest') != ident(ctx, M30) or row.get('preparation_manifest') != ident(ctx, Q30 / 'preparation-manifest30.json') or row.get('source_binding') != ident(ctx, Q30 / 'source-binding30.json') or row.get('dsp_lab') != package:
+         raise ValueError('Reviewed exact-source30 execution binding required')
+-    manifest = json.loads(MANIFEST.read_text())
++    manifest = ctx['manifest30']
+     if row['build_receipts'] != manifest['build_receipts'] or row['build_process_observations'] != manifest['build_process_observations'] or row['remote_adapter'] != manifest['external_sources']['remote_adapter'] or row['transport_sdk_snapshot'] != str(Path(b['sdk_snapshot']).parent):
+         raise ValueError('Bound execution role/build/transport identity changed')
+     return row
+ 
+ 
+-def process(stage):
+-    ready()
+-    path = OUT / ('process-' + stage + '30.json')
+-    row = json.loads(path.read_text())
+-    if row.get('schema') != 'voxshift-interleave30-process-exit-v1' or row.get('study') != STUDY or row.get('stage') != stage or row.get('returncode') != 0 or row.get('execution_binding') != ident(READY) or row.get('finalized_after_run_case_cleanup') is not True:
++def runtime30_process(ctx, stage):
++    # The exact old readiness record was already checked in this boundary.
++    path = Q30 / ('process-' + stage + '30.json')
++    row = ctx['retained30'][path.name]
++    if row.get('schema') != 'voxshift-interleave30-process-exit-v1' or row.get('study') != STUDY30 or row.get('stage') != stage or row.get('returncode') != 0 or row.get('execution_binding') != ident(ctx, R30) or row.get('finalized_after_run_case_cleanup') is not True:
+         raise ValueError('Finalized actual run_case exit-zero required: ' + stage)
+     if not isinstance(row.get('started_unix'), (int, float)) or not isinstance(row.get('ended_unix'), (int, float)) or row['ended_unix'] < row['started_unix'] or row.get('actual_completed_process_args') != row.get('argv'):
+         raise ValueError('Actual parent process argv/lifetime missing: ' + stage)
+-    match(row['log']); match(row['artifact'])
++    match(ctx, row['log']); match(ctx, row['artifact'])
+     return row
+ 
+ 
+-def check_engine(value, selector, target):
++def runtime30_check_engine(ctx, value, selector, target):
+     expected = (selector, selector, 2, 1, 1, 1, 7, int(selector == 5), int(selector == 5))
+     actual = tuple(value.get(k) for k in ('selector', 'requested', 'compiled', 'storage', 'update', 'startup', 'maximum_pending', 'replay_requested', 'replay_compiled'))
+     if target not in ('native', 'device') or value.get('schema') != 'voxshift30-actual-engine-witness-v1' or value.get('passed') is not True or actual != expected:
+@@ -139,16 +681,16 @@
+         raise ValueError('Actual model gain or positive allocation control invalid')
+ 
+ 
+-def witness_receipt(target, authorization=None):
++def runtime30_witness_receipt(ctx, target, authorization=None):
+     name = 'native-witness' if target == 'native' else 'arm-witness'
+-    path = OUT / (name + '30.json')
+-    row = json.loads(path.read_text())
+-    parent = process(name)
+-    binding, package = bound()
+-    expected_argv = [sys.executable, str(OUT / 'run_witness30.py'), '--target', target]
++    path = Q30 / (name + '30.json')
++    row = ctx['retained30'][path.name]
++    parent = runtime30_process(ctx, name)
++    binding, package = ctx['binding30'], ctx['runtime30']
++    expected_argv = [str(RUNTIME_ENV/'bin/python'), str(Q30 / 'run_witness30.py'), '--target', target]
+     if authorization is not None:
+         expected_argv += ['--root-authorization', authorization['path']]
+-    if row.get('schema') != 'voxshift-interleave30-actual-member-witness-v1' or row.get('status') != 'passed_actual_source_bound_member_witness' or row.get('passed') is not True or row.get('target') != target or row.get('execution_binding') != ident(READY) or parent['artifact'] != ident(path) or parent['argv'] != expected_argv or row.get('authorization') != authorization or row.get('cleanup_passed') is not True or row.get('finalized_after_cleanup') is not True or row.get('dsp_lab') != package or row.get('source_binding') != ident(OUT / 'source-binding30.json') or row.get('sdk_build') != ident(OUT / 'build30.json') or row.get('witness_source') != ident(OUT / 'fixtures/engine30.cpp') or row.get('runner') != ident(OUT / 'run_witness30.py'):
++    if row.get('schema') != 'voxshift-interleave30-actual-member-witness-v1' or row.get('status') != 'passed_actual_source_bound_member_witness' or row.get('passed') is not True or row.get('target') != target or row.get('execution_binding') != ident(ctx, R30) or parent['artifact'] != ident(ctx, path) or parent['argv'] != expected_argv or row.get('authorization') != authorization or row.get('cleanup_passed') is not True or row.get('finalized_after_cleanup') is not True or row.get('dsp_lab') != package or row.get('source_binding') != ident(ctx, Q30 / 'source-binding30.json') or row.get('sdk_build') != ident(ctx, Q30 / 'build30.json') or row.get('witness_source') != ident(ctx, Q30 / 'fixtures/engine30.cpp') or row.get('runner') != ident(ctx, Q30 / 'run_witness30.py'):
+         raise ValueError('Completed actual source-bound member witness required')
+     if target == 'device' and row.get('architecture') != 'aarch64':
+         raise ValueError('Actual ARM member witness required')
+@@ -157,53 +699,48 @@
+     for key, run in row['runs'].items():
+         if run['returncode'] != 0 or run['output_bytes'] != 11025 * 2 * 4:
+             raise ValueError('Actual complete witness child exit-zero required')
+-        check_engine(run['functional'], int(key.rsplit('-', 1)[1]), target)
++        runtime30_check_engine(ctx, run['functional'], int(key.rsplit('-', 1)[1]), target)
+         contraction, selector = key.rsplit('-', 1)
+-        build_path = OUT / ('witness-build30-' + contraction + '.json')
+-        build = json.loads(build_path.read_text())
++        build_path = Q30 / ('witness-build30-' + contraction + '.json')
++        build = ctx['old_build_receipts']['witness-'+contraction]
+         build_key = ('timing_reference' if selector == '4' else 'candidate') + ('-native' if target == 'native' else '-arm64')
+-        if row['builds'][contraction] != ident(build_path) or run['binary'] != build['builds'][build_key]['binary'] or run.get('build_key') != build_key:
++        if row['builds'][contraction] != ident(ctx, build_path) or run['binary'] != build['builds'][build_key]['binary'] or run.get('build_key') != build_key:
+             raise ValueError('Actual member process target/build role differs')
+         if target == 'native' and (run.get('argv') != [run['binary']['path']] or run.get('actual_argv') != run['argv']):
+             raise ValueError('Actual native witness CompletedProcess argv differs')
+     for comparison in row['comparisons'].values():
+         if not all(comparison.get(k) is True for k in ('array_equal', 'full_output_bytes_exact', 'finite_stereo_shape', 'layout_exact', 'passed')):
+             raise ValueError('Actual complete witness streams/layout differ')
+-    return ident(path)
+-
+-
+-def arm_authorization(identity):
+-    match(identity)
+-    auth = json.loads(Path(identity['path']).read_text())
+-    if auth.get('schema') != 'voxshift-interleave30-root-arm-research-execution-v1' or auth.get('approved') is not True or auth.get('execution_binding') != ident(READY) or auth.get('source_manifest') != ident(MANIFEST):
+-        raise ValueError('Separate exact root ARM authorization required')
+-    match(auth['native_admission'])
+-    admission = json.loads(Path(auth['native_admission']['path']).read_text())
+-    parent = process('native-preflights')
+-    if admission.get('schema') != 'voxshift-interleave30-admission-v1' or admission.get('study') != STUDY or admission.get('target') != 'native' or admission.get('full80_quality_pitch_bridge_gate_pass') is not True or admission.get('complete_ARM_callback_gate_pass') is not False or admission.get('source_process') != ident(OUT / 'process-native-preflights30.json') or admission.get('summary') != parent['artifact']:
+-        raise ValueError('Finalized fresh native80 admission required before ARM')
+-    match(admission['summary']); witness_receipt('native')
+-    folder = Path(admission['summary']['path']).parent
+-    if parent['evidence_files'] != {str(p.relative_to(folder)): sha256(p) for p in sorted(folder.rglob('*.json')) if p.is_file()}:
+-        raise ValueError('Finalized native raw evidence set changed before ARM authorization')
+-    return auth
+-
+-
+-def arm_witness_receipt(authorization):
+-    arm_authorization(authorization)
+-    return witness_receipt('device', authorization)
+-
+-
+-def functional_receipt():
+-    parent = process('functional')
+-    path = OUT / 'source-functional30.json'
+-    row = json.loads(path.read_text())
++    return ident(ctx, path)
++
++
++def runtime30_functional_receipt(ctx):
++    path = Q30 / 'source-functional30.json'
++    row = ctx['retained30'][path.name]
++    parent = runtime30_process(ctx, 'functional')
+     names = {c + '-' + b for c in ('production', 'off') for b in ('previous29-to-current4', 'current4-to-candidate5')}
+-    if parent['artifact'] != ident(path) or parent['argv'] != [sys.executable, str(OUT / 'source_functional30.py')] or row.get('schema') != 'voxshift-interleave30-routing-functional-v1' or row.get('study') != STUDY or row.get('status') != 'passed_complete_production_off_stream_bridges' or row.get('passed') is not True or row.get('execution_binding') != ident(READY) or row.get('sdk_build') != ident(OUT / 'build30.json') or set(row['comparisons']) != names:
++    if parent['artifact'] != ident(ctx, path) or parent['argv'] != [str(RUNTIME_ENV/'bin/python'), str(Q30 / 'source_functional30.py')] or row.get('schema') != 'voxshift-interleave30-routing-functional-v1' or row.get('study') != STUDY30 or row.get('status') != 'passed_complete_production_off_stream_bridges' or row.get('passed') is not True or row.get('execution_binding') != ident(ctx, R30) or row.get('sdk_build') != ident(ctx, Q30 / 'build30.json') or set(row['comparisons']) != names:
+         raise ValueError('Actual complete old29/current4/current5 source stream bridges required')
+     for item in row['comparisons'].values():
+         if item.get('passed') is not True or item.get('all_compile_and_run_exits_zero') is not True or item.get('helper_workspace_closed') is not True or item['comparison'].get('equal') is not True or len(item['comparison']['variants']) != 2:
+             raise ValueError('Exact complete routing comparison failed')
+         if not all(v['functional'].get('passed') is True and v.get('actual_compile_exit_zero_via_check_true') is True and v.get('actual_run_exit_zero_via_check_true') is True for v in item['comparison']['variants']):
+             raise ValueError('Every actual routing child exit/assertion must pass')
+-    return ident(path)
++    return ident(ctx, path)
++
++
++def runtime30_native80(ctx):
++    """Preserve the reused baseline's original native evidence, without relabeling."""
++    path=Q30/'native-admission30.json';admission=ctx['retained30'][path.name]
++    parent=runtime30_process(ctx,'native-preflights')
++    if (admission.get('schema')!='voxshift-interleave30-admission-v1'
++            or admission.get('study')!=STUDY30 or admission.get('target')!='native'
++            or admission.get('full80_quality_pitch_bridge_gate_pass') is not True
++            or admission.get('complete_ARM_callback_gate_pass') is not False
++            or admission.get('source_process')!=ident(ctx,Q30/'process-native-preflights30.json')
++            or admission.get('summary')!=parent['artifact']
++            or admission.get('native_member_witness')!=ctx['runtime30_native_witness']):
++        raise ValueError('Original completed native30 baseline80 evidence differs')
++    folder=Path(admission['summary']['path']).parent
++    if parent['evidence_files']!={str(p.relative_to(folder)):digest(ctx,p) for p in sorted(folder.rglob('*.json')) if p.is_file()}:
++        raise ValueError('Original native30 raw evidence membership/digests changed')
+--- frozen30/compare_interleave30.py
++++ snapshot32/compare_snapshot32.py
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env python3
+-"""Interleave30 full-stream qualification and unchanged priority screen over the existing SDK/DSP Lab host.
++"""Snapshot32 full-stream qualification and unchanged priority screen over the existing SDK/DSP Lab host.
+ 
+ No compiler, installer, app restart, scheduling or recording support. Root supplies
+ fresh matched SDK binaries/receipt. All device execution is through existing
+@@ -22,18 +22,20 @@
+ from dsp_lab.benchmark import paired_order, summarize_pairs, validate_sample
+ from dsp_lab.hosts import render_float32
+ from dsp_lab.pitch import yin_f0
+-from dsp_lab.provenance import sha256, toolchain, write_json
++from dsp_lab.provenance import sha256, write_json
+ from dsp_lab.signals import time_axis, tone, stereo, normal_noise, log_sweep
+ from dsp_lab.workspace import audio_workspace
+-from interleave30_policy import OUT,STUDY,READY,ready,bound,build_artifacts,functional_receipt,witness_receipt,arm_authorization,arm_witness_receipt
++from snapshot32_policy import (OUT,Q30,SDK32,STUDY,READY,SOURCE,TOOLS,operation,ready,
++    prerequisites,libraries,role_origins,backend_contract,plan_contract,plan_origin_contract,read_json,
++    ident as bound_ident,file_identity)
+ 
+ PIN = '8a2b8359943843c3a99485769f4d340724faedc1'
+ RATE, BLOCK, WARMUP, ITERATIONS, PAIRS = 44100, 128, 242, 2048, 6
+ FRAMES = (WARMUP + ITERATIONS) * BLOCK
+ DEADLINE = BLOCK / RATE
+ OWN = Path(__file__).resolve()
+-PROBE_SOURCE = OWN.parent / 'alternative_telemetry_probe.cpp'
+-PROBE_RECEIPT = OWN.parent / 'probe-build30-production.json'
++PROBE_SOURCE = Q30 / 'alternative_telemetry_probe.cpp'
++PROBE_RECEIPT = Q30 / 'probe-build30-production.json'
+ QUALITY_ADAPTER = OWN.parent / 'alternative_quality30.py'
+ DEFAULT_REMOTE_ADAPTER = Path('/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/comparison/rolling100_arm_functional.py')
+ DEFAULT_SDK = Path('/private/tmp/voxshift-latency2/root/sdk-build014/freeze')
+@@ -146,123 +148,95 @@
+             'fitting':'none','channels':channels,'passed':all(row['passed'] for row in channels)}
+ 
+ 
+-def package():
+-    _, result = bound()
+-    return result
+-
+-
+ def plan(args):
+-    execution = ready()
+-    binding, _ = bound()
+-    build_info = build_artifacts()
+-    quality_receipt = functional_receipt()
+-    native_witness = witness_receipt('native')
+-    out = args.output.resolve()
+-    if out.exists():
+-        raise FileExistsError(out)
+-    authorization = None
+-    arm_member = None
+-    if args.target_identity == 'device':
+-        if not args.root_authorization:
+-            raise ValueError('Separate root ARM authorization required')
+-        authorization = ident(args.root_authorization)
+-        arm_authorization(authorization)
+-        arm_member = arm_witness_receipt(authorization)
+-    elif args.root_authorization:
+-        raise ValueError('Native planning does not consume ARM authorization')
+-    suffix = 'build/native/voxshift.dylib' if args.target_identity == 'native' else 'build/FreqHeads - VST - VoxShift/VST/voxshift-arm64.so'
+-    roles = {'quality-reference': 'quality_reference', 'reference': 'timing_reference', 'candidate': 'candidate'}
+-    libraries = {label: ident(Path(build_info['projects'][role]['path']) / suffix) for label, role in roles.items()}
+-    old_receipt = binding['preservation']['original17_build']
+-    old_build = json.loads(Path(old_receipt['path']).read_text())['projects']['reference']
+-    old = Path(old_build['path']) / suffix
+-    if sha256(old) != old_build['binaries'][suffix]:
+-        raise ValueError('Target-matched original17 COMMON5 reference binary changed')
+-    libraries['pin17-reference'] = ident(old)
+-    probe_target = 'native' if args.target_identity == 'native' else 'arm64'
+-    probe_build = json.loads(PROBE_RECEIPT.read_text())
+-    probe = probe_build['builds']['probe-' + probe_target]['binary']
+-    expected_quality = json.loads((OUT / 'quality-plan30.json').read_text())['frozen_named_quality_source_bindings']
+-    if quality_module().source_binding() != expected_quality:
+-        raise ValueError('Named quality functions/policy differ from frozen25/29')
+-    rows = cases()
+-    for case in rows:
+-        case['generated_synthetic_sha256'] = hashlib.sha256(source(case).tobytes()).hexdigest()
+-    frozen = json.loads((OUT / 'quality-plan30.json').read_text())['inputs']['cases']
+-    if rows != frozen:
+-        raise ValueError('Original20 full-source input/control identities changed')
+-    value = dict(schema='voxshift-interleave30-full-priority-callback-plan-v1', study=STUDY,
+-        adapter=ident(OWN), execution_binding=ident(READY), package=package(),
+-        parent_input_plan=ident(args.parent_input_plan), build_receipt=ident(OUT / 'build30.json'),
+-        quality_receipt=quality_receipt, native_member_witness=native_witness,
+-        libraries=libraries, probe=probe, probe_source=ident(PROBE_SOURCE), probe_recipe=ident(PROBE_RECEIPT),
+-        quality_adapter=ident(QUALITY_ADAPTER), quality_source_binding=expected_quality,
+-        remote_adapter=execution['remote_adapter'], sdk_snapshot=execution['transport_sdk_snapshot'],
+-        cases=rows, orders=paired_order(PAIRS), timing_case_order=timing_case_order(),
+-        rate=RATE, block=BLOCK, warmup=WARMUP, iterations=ITERATIONS, deadline_seconds=DEADLINE,
+-        candidate_composition='full', build_kind='current14-full27-only-selector4-to5',
+-        candidate_backend={'reference_selector':4,'candidate_selector':5,'compiled_arithmetic':2,'storage':1,'update':1,'startup':1,'maximum_pending':7,'reference_replay':0,'candidate_replay':1},
+-        target_identity=args.target_identity, root_arm_authorization=authorization, arm_member_witness=arm_member,
+-        role_policy={'quality-reference':'Fresh original17 COMMON5 numerical reference', 'pin17-reference':'Frozen target-matched original17 COMMON5 exact reference bridge', 'reference':'Fresh current14 full27 selector4 exact SDK bridge and timing baseline', 'candidate':'Same current14 full27 selector5'},
+-        artifact_contract='Fresh SDK three-role native/ARM DSOs from published30, unchanged production compiler and FP policy. Fresh COMMON5 remains the numerical reference. All20 old17/fresh COMMON5 streams and all20 current4/candidate5 streams must compare complete arrays and bytes before owned workspace cleanup.',
+-        policy={'priority_screen':'Original20 prospective priority order and six alternating AB/BA pairs unchanged. All60 primary COMMON5/frozen17/candidate quality preflights plus20 current4 exact-bridge captures precede any timing. No case exclusion or retry.',
+-                'no_filtering_or_retries':True,
+-                'comparison':'Every case and each all/cold/measured cohort: candidate deadline-count,p99,max no greater than current4 reference. Six paired p99/max differences also retained; no post-hoc tolerance.',
+-                'absolute':'Candidate zero misses and max<128/44100; mean<=2ms,p99<=2.4ms. Report separately from comparative outcome.',
+-                'quality':'All20 fresh full-output scalar/local/complete-band/quiet-HF/applicable harmonic gates use unchanged named functions and safe policy, calibrated before outputs. All60 original role preflights,12 independent stereo pitch checks and20 additional current4 exact complete SDK bridges precede ANY timing. Timed full output/final controls/FP metadata equal its own preflight.',
+-                'conditional_stop':'After all80 untimed preflights pass, finish sixAB/BA pairs for each case. Stop BEFORE next case if candidate has any wall row>=deadline, any cohort p99>2.4ms or max>=deadline. Retain all rows and untimed cases; no retry. Mean remains admission-only.',
+-                'limits':'Static modes/controls only, no per-callback automation/preset/Link events. Twenty declared diagnostics, not exhaustive61 or worst-case bound. Witness declares actual member/type/layout/allocation and replay traits; it is not a dynamic per-lag SIMD counter. No installed MPC app scheduler, listening, production/default or physical-delay claim.'})
+-    parent = json.loads(args.parent_input_plan.read_text())
+-    if parent['cases'] != rows:
+-        raise ValueError('Matching retained original20 parent plan required')
+-    write_json(out, value)
+-    print(out)
+-
+-
+-def read_plan(path):
+-    execution=ready()
+-    value = json.loads(path.read_text())
+-    if value.get('schema') != 'voxshift-interleave30-full-priority-callback-plan-v1' or value.get('adapter') != ident(OWN) or value.get('execution_binding') != ident(READY) or value.get('study') != STUDY or value.get('package') != package():
+-        raise ValueError('Unchanged source/pin30 execution plan required')
+-    if value.get('candidate_composition') != 'full' or value.get('build_kind') != 'current14-full27-only-selector4-to5' or value.get('timing_case_order') != timing_case_order():
+-        raise ValueError('Full27 composition and original prospective timing order required')
+-    if value['quality_receipt'] != functional_receipt() or value['native_member_witness'] != witness_receipt('native'):
+-        raise ValueError('Actual finalized native stream/member gates changed')
+-    if value['target_identity'] == 'device':
+-        arm_authorization(value['root_arm_authorization'])
+-        if arm_witness_receipt(value['root_arm_authorization']) != value['arm_member_witness']:
+-            raise ValueError('Actual finalized ARM member gate changed')
++    if args.output.exists():raise FileExistsError(args.output)
++    with operation() as ctx:
++        execution=ready(ctx)
++        authorization=bound_ident(ctx,args.root_authorization) if args.root_authorization else None
++        if args.target_identity=='native' and authorization:raise ValueError('Native planning cannot consume ARM authorization')
++        gates=prerequisites(ctx,args.target_identity,authorization)
++        target_libraries=libraries(ctx,args.target_identity)
++        expected_quality=ctx['quality_plan']['frozen_named_quality_source_bindings']
++        if quality_module().source_binding()!=expected_quality:raise ValueError('Unchanged named quality functions/policy required')
++        rows=cases()
++        for case in rows:case['generated_synthetic_sha256']=hashlib.sha256(source(case).tobytes()).hexdigest()
++        if rows!=ctx['quality_plan']['inputs']['cases']:raise ValueError('Original20 full-source input/control identities changed')
++        parent=read_json(ctx,args.parent_input_plan)
++        if parent['cases']!=rows or bound_ident(ctx,args.parent_input_plan)!=ctx['quality_plan']['inputs']['parent']:
++            raise ValueError('Original immutable parent input plan required')
++        target='native' if args.target_identity=='native' else 'arm64'
++        probe=ctx['old_build_receipts']['probe-production']['builds']['probe-'+target]['binary']
++        value=dict(schema='voxshift-snapshot32-full-priority-callback-plan-v1',study=STUDY,
++            adapter=bound_ident(ctx,OWN),execution_binding=bound_ident(ctx,READY),source_binding=bound_ident(ctx,SOURCE),
++            compiled_runtime=ctx['runtime30'],capture_tools=ctx['tools']['package'],capture_tools_binding=bound_ident(ctx,TOOLS),
++            parent_input_plan=bound_ident(ctx,args.parent_input_plan),build_receipt=bound_ident(ctx,SDK32/'build32.json'),
++            role_origins=role_origins(ctx),quality_receipt=gates['quality'],native_member_witness=gates['native_witness'],
++            libraries=target_libraries,probe=probe,probe_source=bound_ident(ctx,PROBE_SOURCE),probe_recipe=bound_ident(ctx,PROBE_RECEIPT),
++            quality_adapter=bound_ident(ctx,QUALITY_ADAPTER),quality_source_binding=expected_quality,
++            remote_adapter=execution['remote_adapter'],sdk_snapshot=execution['transport_sdk_snapshot'],
++            cases=rows,orders=[list(order) for order in paired_order(PAIRS)],timing_case_order=timing_case_order(),
++            rate=RATE,block=BLOCK,warmup=WARMUP,iterations=ITERATIONS,deadline_seconds=DEADLINE,
++            candidate_composition='full',build_kind='current14-runtime30-full27-to-full28-only-snapshot',
++            candidate_backend=backend_contract(),target_identity=args.target_identity,
++            root_arm_authorization=authorization,arm_member_witness=gates['arm_witness'],
++            role_policy={'quality-reference':'Reused actual30 original17-source COMMON5 numerical reference',
++                         'pin17-reference':'Original frozen17 target-matched COMMON5 exact anchor',
++                         'reference':'Reused actual30 current14 full27 backend5 baseline, implicit snapshot0',
++                         'candidate':'Only new SDK32 current14 full28 backend5 snapshot1; same published30 runtime'},
++            artifact_contract='Explicit existing30 DLL origins plus only the new candidate32 SDK role. Compiled source/header/compiler/SDK closure remains published30; capture-tools31 is separately bound for provenance/Python semantics only.',
++            policy=ctx['policy32'])
++        plan_contract(value)
++    write_json(args.output.resolve(),value)
++    print(args.output.resolve())
++
++
++def validate_plan(ctx,path,value=None):
++    value=read_json(ctx,path) if value is None else value  # JSON-first; identities below reuse these exact bytes.
++    if (value.get('schema')!='voxshift-snapshot32-full-priority-callback-plan-v1' or value.get('study')!=STUDY
++            or value.get('adapter')!=bound_ident(ctx,OWN) or value.get('execution_binding')!=bound_ident(ctx,READY)
++            or value.get('source_binding')!=bound_ident(ctx,SOURCE) or value.get('compiled_runtime')!=ctx['runtime30']
++            or value.get('capture_tools')!=ctx['tools']['package'] or value.get('capture_tools_binding')!=bound_ident(ctx,TOOLS)):
++        raise ValueError('Separate exact32 runtime/tooling/source/plan identity required')
++    plan_contract(value)
++    if value.get('target_identity') not in ('native','device'):raise ValueError('Explicit target plan required')
++    gates=prerequisites(ctx,value['target_identity'],value['root_arm_authorization'])
++    if value['quality_receipt']!=gates['quality'] or value['native_member_witness']!=gates['native_witness'] or value['arm_member_witness']!=gates['arm_witness']:
++        raise ValueError('Actual completed32 functional/member prerequisites changed')
++    if value['target_identity']=='native' and value['root_arm_authorization'] is not None:raise ValueError('Native plan cannot consume ARM authorization')
+     for key in ('parent_input_plan','build_receipt','probe_source','probe_recipe','probe','remote_adapter','quality_adapter'):
+-        if ident(value[key]['path']) != value[key]:
+-            raise ValueError('Bound plan artifact changed: ' + key)
+-    for row in value['libraries'].values():
+-        if ident(row['path']) != row:
+-            raise ValueError('Bound target library changed')
+-    built=build_artifacts()
+-    binding,_=bound()
+-    suffix='build/native/voxshift.dylib' if value['target_identity']=='native' else 'build/FreqHeads - VST - VoxShift/VST/voxshift-arm64.so'
+-    expected_libraries={label:ident(Path(built['projects'][role]['path'])/suffix) for label,role in (('quality-reference','quality_reference'),('reference','timing_reference'),('candidate','candidate'))}
+-    old=json.loads(Path(binding['preservation']['original17_build']['path']).read_text())['projects']['reference']
+-    expected_libraries['pin17-reference']=ident(Path(old['path'])/suffix)
+-    if value['libraries']!=expected_libraries:
+-        raise ValueError('Exact target-matched COMMON5/current4/candidate5/frozen17 role mapping required')
+-    expected_backend={'reference_selector':4,'candidate_selector':5,'compiled_arithmetic':2,'storage':1,'update':1,'startup':1,'maximum_pending':7,'reference_replay':0,'candidate_replay':1}
+-    expected_probe=json.loads(PROBE_RECEIPT.read_text())['builds']['probe-'+('native' if value['target_identity']=='native' else 'arm64')]['binary']
+-    if value['candidate_backend']!=expected_backend or value['probe']!=expected_probe or value['build_receipt']!=ident(OUT/'build30.json') or value['remote_adapter']!=execution['remote_adapter'] or value['sdk_snapshot']!=execution['transport_sdk_snapshot']:
+-        raise ValueError('Exact backend/probe/build/transport target binding required')
+-    frozen_parent=json.loads((OUT/'quality-plan30.json').read_text())['inputs']['parent']
+-    if value['parent_input_plan']!=frozen_parent:
+-        raise ValueError('Original immutable input-plan provenance required')
+-    if any(value[k]!=v for k,v in {'rate':RATE,'block':BLOCK,'warmup':WARMUP,'iterations':ITERATIONS,'deadline_seconds':DEADLINE}.items()):
+-        raise ValueError('Original fixed rate/block/warmup/measured/deadline required')
+-    if set(value['libraries']) != {'quality-reference','pin17-reference','reference','candidate'} or quality_module().source_binding() != value['quality_source_binding']:
+-        raise ValueError('Original COMMON5 quality and current4 timing roles changed')
+-    if value['orders'] != [list(order) for order in paired_order(PAIRS)] or value['orders'] != [['reference','candidate'],['candidate','reference']]*3:
+-        raise ValueError('Six frozen alternating pairs required')
+-    expected = json.loads((OUT / 'quality-plan30.json').read_text())['inputs']['cases']
+-    if value['cases'] != expected or [{k:v for k,v in row.items() if k != 'generated_synthetic_sha256'} for row in value['cases']] != cases():
+-        raise ValueError('Original20 complete input/control identities changed')
++        if bound_ident(ctx,value[key]['path'])!=value[key]:raise ValueError('Bound plan artifact changed: '+key)
++    expected_libraries=libraries(ctx,value['target_identity'])
++    if value['libraries']!=expected_libraries or value['role_origins']!=role_origins(ctx):
++        raise ValueError('Exact four actual artifact origins/target libraries required')
++    target='native' if value['target_identity']=='native' else 'arm64'
++    expected_probe=ctx['old_build_receipts']['probe-production']['builds']['probe-'+target]['binary']
++    execution=ready(ctx)
++    if (value['probe']!=expected_probe or value['build_receipt']!=bound_ident(ctx,SDK32/'build32.json')
++            or value['remote_adapter']!=execution['remote_adapter'] or value['sdk_snapshot']!=execution['transport_sdk_snapshot']):
++        raise ValueError('Actual production30 probe/runtime32 candidate/verified transport binding differs')
++    if value['parent_input_plan']!=ctx['quality_plan']['inputs']['parent']:
++        raise ValueError('Original immutable parent input-plan identity changed')
++    expected_quality=ctx['quality_plan']['frozen_named_quality_source_bindings']
++    if value['quality_source_binding']!=expected_quality or quality_module().source_binding()!=expected_quality:
++        raise ValueError('Frozen named quality functions/policy changed')
++    if (value['cases']!=ctx['quality_plan']['inputs']['cases']
++            or [{k:v for k,v in row.items() if k!='generated_synthetic_sha256'} for row in value['cases']]!=cases()
++            or value['timing_case_order']!=timing_case_order() or value['policy']!=ctx['policy32']):
++        raise ValueError('Original20 complete source/control/order/acceptance policy changed')
+     return value
++
++
++def read_plan(path,*,expected_identity=None,expected_target=None,expected_origins=None,
++              expected_libraries=None,return_identity=False):
++    # Exactly one fresh complete closure per existing setup/execute boundary.
++    with operation() as ctx:
++        value=read_json(ctx,path);identity=bound_ident(ctx,path)
++        plan_origin_contract(value,identity,expected_identity=expected_identity,expected_target=expected_target,
++                             expected_origins=expected_origins,expected_libraries=expected_libraries)
++        value=validate_plan(ctx,path,value=value)
++    return (value,identity) if return_identity else value
++
++
+ 
+ 
+ def describe(rows):
+@@ -284,14 +258,16 @@
+ def run(args):
+     if args.preflights_only and args.target!='native':
+         raise ValueError('--preflights-only is native-only; it is not a reduced device cohort')
+-    value=read_plan(args.plan)
++    value,plan_identity=read_plan(args.plan,expected_target=args.target,return_identity=True)
+     if value['target_identity']!=args.target:raise ValueError('Native/device plans are separate and target-bound')
+     out=args.output.resolve();out.mkdir(parents=True,exist_ok=False)
+     if not args.quiet_window or args.target not in ('native','device'): raise ValueError('Root must name the active serial quiet window')
+-    report=dict(schema='voxshift-interleave30-full-priority-callback-result-v1',status='preflights',plan=ident(args.plan),
++    report=dict(schema='voxshift-snapshot32-full-priority-callback-result-v1',status='preflights',plan=plan_identity,
+         target=args.target,quiet_window=args.quiet_window,started_unix=time.time(),observer_calibration=[],
+         scope=value['policy']['limits'],preflights={},pairs={},comparisons={},device={},temporary_cleanup='pending')
+     report['candidate_backend']=value['candidate_backend']
++    report['compiled_runtime']=value['compiled_runtime']
++    report['capture_tools']=value['capture_tools']
+     report['preflights_only']=args.preflights_only
+     report['timing_started']=False
+     report['cpu_admission']=False
+@@ -302,7 +278,7 @@
+     remote=None;directory=None
+     probe=value['probe']['path'];libraries={k:v['path'] for k,v in value['libraries'].items()}
+     owned=[];workspace_paths=[];cleanup_error=None
+-    report['current4_to5_bridges']={}
++    report['baseline30_to32_bridges']={}
+     report['case_cleanup']={}
+     def text(command):
+         rc,stdout,stderr=remote.text(command,timeout=60)
+@@ -342,7 +318,9 @@
+         if not all(row['passed'] for row in report['observer_calibration']):
+             raise ValueError('Independent pitch observer calibration failed before captures')
+         def execute(case,label,timed,tag,scratch_override=None,retain=False):
+-            read_plan(args.plan)
++            current=read_plan(args.plan,expected_identity=plan_identity,expected_target=args.target,
++                              expected_origins=value['role_origins'],expected_libraries=value['libraries'])
++            if current!=value:raise ValueError('Initial complete render plan changed between children')
+             data=source(case)
+             if hashlib.sha256(data.tobytes()).hexdigest()!=case['generated_synthetic_sha256']:raise ValueError('Generated diagnostic changed')
+             scope=contextlib.nullcontext(scratch_override) if scratch_override is not None else audio_workspace()
+@@ -399,7 +377,7 @@
+                 if not timed and label!='reference':quality.accept(case,'reference' if label=='quality-reference' else label,data,output_audio,own)
+                 write_json(out/(tag+'.json'),dict(argv=argv,child_process=child,status='passed_child_and_metadata_gates',output_scope='Only generated synthetic float32; complete case arrays/bytes compared before workspace cleanup, then discarded',own=own,metadata=record))
+                 return (record,own,output_audio,raw) if retain else (record,own)
+-        # Original60 preserve COMMON5/frozen17/candidate order. Add20 current4
++        # Original60 preserve COMMON5/frozen17/candidate order. Add20 baseline30
+         # captures without changing the numerical reference or12 pitch checks.
+         for case in value['cases']:
+             cid=case['id'];report['preflights'][cid]={}
+@@ -417,14 +395,14 @@
+                 controls=own['normalized_controls']==candidate_own['normalized_controls']
+                 metadata_keys=('schema','rate','block','frames','latency_samples','timed','clock','normalized_controls','fp_environment')
+                 metadata_exact=all(record[k]==candidate_record[k] for k in metadata_keys)
+-                bridge={'schema':'voxshift-interleave30-current4-candidate5-sdk-bridge-v1','case':cid,
++                bridge={'schema':'voxshift-snapshot32-baseline30-candidate32-sdk-bridge-v1','case':cid,
+                         'array_equal':arrays,'full_output_bytes_exact':full_bytes,'accepted_controls_exact':controls,
+                         'relevant_metadata_exact':metadata_exact,'compared_before_case_workspace_cleanup':True,
+                         'reference_own':own,'candidate_own':candidate_own,'frames':FRAMES,'channels':2,
+                         'pass':bool(arrays and full_bytes and controls and metadata_exact)}
+-                write_json(out/(cid+'-current4-candidate5-bridge.json'),bridge)
+-                report['current4_to5_bridges'][cid]=bridge
+-                if not bridge['pass']:raise ValueError('Complete current4/candidate5 SDK arrays/bytes/control/FP bridge failed')
++                write_json(out/(cid+'-baseline30-candidate32-bridge.json'),bridge)
++                report['baseline30_to32_bridges'][cid]=bridge
++                if not bridge['pass']:raise ValueError('Complete baseline30/candidate32 SDK arrays/bytes/control/FP bridge failed')
+                 del candidate_audio,candidate_raw,candidate_record,candidate_own,output_audio,raw
+             report['case_cleanup'][cid]={'workspace':str(case_scratch),'removed':not Path(case_scratch).exists()}
+             if not report['case_cleanup'][cid]['removed']:raise RuntimeError('Case audio workspace cleanup failed')
+@@ -439,10 +417,10 @@
+         if not report['numerical_quality']['pass']:raise ValueError('All20 unchanged numerical/spectral/quietHF/harmonic or original17/fresh COMMON5 gate failed before timing')
+         report['all_declared_preflights_completed']=sum(len(rows) for rows in report['preflights'].values())==80
+         if not report['all_declared_preflights_completed']:
+-            raise ValueError('Original60 plus20 current4 own preflights are mandatory')
+-        report['preflight_counts']={'primary_quality_roles':60,'additional_current4':20,'total':80,'independent_stereo_pitch_checks':len(pitch_gates)}
+-        report['all20_current4_candidate5_full_stream_bridges_pass']=len(report['current4_to5_bridges'])==20 and all(row['pass'] for row in report['current4_to5_bridges'].values())
+-        if not report['all20_current4_candidate5_full_stream_bridges_pass']:raise ValueError('All20 full SDK4-to5 bridges are mandatory')
++            raise ValueError('Original60 plus20 baseline30 own preflights are mandatory')
++        report['preflight_counts']={'primary_quality_roles':60,'additional_baseline30':20,'total':80,'independent_stereo_pitch_checks':len(pitch_gates)}
++        report['all20_baseline30_candidate32_full_stream_bridges_pass']=len(report['baseline30_to32_bridges'])==20 and all(row['pass'] for row in report['baseline30_to32_bridges'].values())
++        if not report['all20_baseline30_candidate32_full_stream_bridges_pass']:raise ValueError('All20 full SDK4-to5 bridges are mandatory')
+         if args.preflights_only:
+             report.update(status='completed_native_preflights_only_no_timing_no_cpu_admission',
+                           no_timing_or_cpu_admission=True,all_declared_cases_timed=False,
+--- frozen30/run_witness30.py
++++ snapshot32/run_witness32.py
+@@ -1,7 +1,7 @@
+ """Root-reviewed native/ARM actual-member and complete witness-stream checks.
+ 
+ Reuse DSP Lab run_case and the existing verified SDK remote adapter. Run only
+-the four bound production/off selector4/5 witnesses; no callback timing,
++the four bound production/off snapshot0/1 witnesses; no callback timing,
+ installation/restart, external audio, or new host/transport mechanism.
+ """
+ from pathlib import Path
+@@ -18,41 +18,20 @@
+ import numpy as np
+ from dsp_lab.provenance import write_json
+ from dsp_lab.workspace import run_case
+-from interleave30_policy import (
+-    OUT, STUDY, READY, ready, bound, ident, match, check_engine, arm_authorization,
++from snapshot32_policy import (
++    OUT,SDK32,SOURCE,STUDY,READY,operation,ready,bound,check_engine,
++    arm_authorization,witness_receipt,witness_builds as checked_witness_builds,
++    ident as bound_ident,file_identity,
+ )
+ 
+ 
+ OWN = Path(__file__).resolve()
+ CONTRACTIONS = ('production', 'off')
+-SELECTORS = ((4, 'timing_reference'), (5, 'candidate'))
++SELECTORS = ((0, 'baseline30'), (1, 'candidate32'))
+ LAYOUT_KEYS = ('actual_member_tracker_size', 'actual_member_tracker_align',
+                'RealtimeEngine_size', 'RealtimeEngine_align')
+ 
+ 
+-def witness_builds(package):
+-    """Validate the existing source-bound build receipts without compiling."""
+-    expected = {role + '-' + target for _, role in SELECTORS for target in ('native', 'arm64')}
+-    builds = {}
+-    for contraction in CONTRACTIONS:
+-        path = OUT / ('witness-build30-' + contraction + '.json')
+-        value = json.loads(path.read_text())
+-        if (value.get('schema') != 'voxshift-interleave30-probe-witness-build-v1'
+-                or value.get('status') != 'built-not-executed'
+-                or value.get('kind') != 'witness'
+-                or value.get('contraction') != contraction
+-                or value.get('dsp_lab') != package
+-                or value.get('source_binding') != ident(OUT / 'source-binding30.json')
+-                or value.get('sdk_build') != ident(OUT / 'build30.json')
+-                or value.get('source') != ident(OUT / 'fixtures/engine30.cpp')
+-                or set(value.get('builds', {})) != expected):
+-            raise ValueError('Matching fresh source-bound ' + contraction + ' witness build required')
+-        for row in value['builds'].values():
+-            if row.get('returncode') != 0:
+-                raise ValueError('An actual witness compilation failed')
+-            match(row['binary'])
+-        builds[contraction] = {'receipt': ident(path), 'value': value}
+-    return builds
+ 
+ 
+ def main():
+@@ -65,30 +44,29 @@
+     if args.target == 'native' and args.root_authorization is not None:
+         parser.error('--root-authorization is device-only')
+ 
+-    execution = ready()
+-    binding, package = bound()
+-    execution_identity = ident(READY)
+-    source_identity = ident(OUT / 'source-binding30.json')
+-    authorization = None
+-    if args.target == 'device':
+-        authorization = ident(args.root_authorization)
+-        arm_authorization(authorization)
+-    builds = witness_builds(package)
+-    output = OUT / ('native-witness30.json' if args.target == 'native' else 'arm-witness30.json')
++    with operation() as ctx:
++        execution=ready(ctx);binding,package=bound(ctx)
++        capture_tools=ctx['tools']['package']
++        execution_identity=bound_ident(ctx,READY);source_identity=bound_ident(ctx,SOURCE)
++        authorization=bound_ident(ctx,args.root_authorization) if args.root_authorization else None
++        if args.target=='device':
++            native=witness_receipt(ctx,'native');arm_authorization(ctx,authorization,native)
++        builds=checked_witness_builds(ctx)
++    output = OUT / ('native-witness32.json' if args.target == 'native' else 'arm-witness32.json')
+     if output.exists():
+         raise FileExistsError(output)
+     report = {
+-        'schema': 'voxshift-interleave30-actual-member-witness-v1',
++        'schema': 'voxshift-snapshot32-actual-member-witness-v1',
+         'study': STUDY, 'target': args.target, 'status': 'running', 'passed': False,
+-        'dsp_lab': package, 'source_binding': source_identity,
+-        'execution_binding': execution_identity, 'runner': ident(OWN),
+-        'sdk_build': ident(OUT / 'build30.json'),
++        'compiled_runtime': package, 'capture_tools': capture_tools, 'source_binding': source_identity,
++        'execution_binding': execution_identity, 'runner': file_identity(OWN),
++        'sdk_build': file_identity(SDK32 / 'build32.json'),
+         'builds': {key: value['receipt'] for key, value in builds.items()},
+-        'witness_source': ident(OUT / 'fixtures/engine30.cpp'),
++        'witness_source': file_identity(SDK32 / 'fixtures/engine32.cpp'),
+         'authorization': authorization, 'coordinator_argv': list(sys.argv),
+         'started_unix': time.time(), 'runs': {}, 'comparisons': {},
+         'cleanup': 'pending', 'cleanup_passed': False, 'finalized_after_cleanup': False,
+-        'scope': 'Actual selected member/backend/replay/layout/finite model and zero C++ tick/reset allocation '
++        'scope': 'Legacy engine tracker layout is statically inspected; real adaptive activity and its fullRange policy are source-bound. Actual snapshot/backend/replay/layout/finite model and zero C++ tick/reset allocation '
+                  'plus complete production/off witness-stream equality only. No dynamic per-lag SIMD '
+                  'execution counter, callback/throughput result, installed-app, listening or default admission.',
+     }
+@@ -100,13 +78,17 @@
+     native_scope_error = False
+ 
+     def unchanged():
+-        if ready() != execution or ident(READY) != execution_identity:
+-            raise ValueError('Execution binding changed during witness stage')
+-        current_binding, current_package = bound()
+-        if current_binding != binding or current_package != package or ident(OUT / 'source-binding30.json') != source_identity:
+-            raise ValueError('Source/package binding changed during witness stage')
+-        for build in builds.values():
+-            match(build['receipt'])
++        # One fresh operation at each original witness boundary, closed before the child.
++        with operation() as ctx:
++            if ready(ctx)!=execution or bound_ident(ctx,READY)!=execution_identity:
++                raise ValueError('Execution binding changed during witness stage')
++            current_binding,current_package=bound(ctx)
++            if current_binding!=binding or current_package!=package or bound_ident(ctx,SOURCE)!=source_identity:
++                raise ValueError('Runtime/source binding changed during witness stage')
++            if {c:v['receipt'] for c,v in checked_witness_builds(ctx).items()}!={c:v['receipt'] for c,v in builds.items()}:
++                raise ValueError('Actual32 compiled witnesses changed')
++            if args.target=='device':
++                native=witness_receipt(ctx,'native');arm_authorization(ctx,authorization,native)
+ 
+     def text(command):
+         rc, stdout, stderr = remote.text(command, timeout=60)
+@@ -118,7 +100,7 @@
+         if args.target == 'device':
+             unchanged()
+             adapter = execution['remote_adapter']
+-            match(adapter)
++
+             spec = importlib.util.spec_from_file_location('voxshift30_existing_verified_sdk', adapter['path'])
+             policy = importlib.util.module_from_spec(spec)
+             spec.loader.exec_module(policy)
+@@ -130,21 +112,21 @@
+             report['architecture'] = text('uname -m').strip()
+             if report['architecture'] != 'aarch64':
+                 raise ValueError('Actual MPC ARM64 required')
+-            created = text('mktemp -d /tmp/voxshift-interleave30-witness.XXXXXX').strip()
+-            if not created.startswith('/tmp/voxshift-interleave30-witness.') or any(c.isspace() for c in created):
++            created = text('mktemp -d /tmp/voxshift-snapshot32-witness.XXXXXX').strip()
++            if not created.startswith('/tmp/voxshift-snapshot32-witness.') or any(c.isspace() for c in created):
+                 raise ValueError('Bad exact-owned remote directory')
+             directory = created
+-            owned = [directory + '/' + contraction + '-selector' + str(selector)
+-                     for contraction in CONTRACTIONS for selector, _ in SELECTORS]
++            owned = [directory + '/' + contraction + '-flag' + str(flag)
++                     for contraction in CONTRACTIONS for flag, _ in SELECTORS]
+             # Register every exact owned binary before even a partial upload.
+             payload = io.BytesIO()
+             expected_hashes = {}
+             with tarfile.open(fileobj=payload, mode='w') as archive:
+                 for contraction in CONTRACTIONS:
+-                    for selector, role in SELECTORS:
++                    for flag, role in SELECTORS:
+                         row = builds[contraction]['value']['builds'][role + '-arm64']['binary']
+-                        match(row)
+-                        name = contraction + '-selector' + str(selector)
++
++                        name = contraction + '-flag' + str(flag)
+                         archive.add(row['path'], arcname=name)
+                         expected_hashes[name] = row['sha256']
+             rc, _, stderr = remote.run('tar -xf - -C ' + shlex.quote(directory),
+@@ -162,12 +144,12 @@
+         for contraction in CONTRACTIONS:
+             streams = {}
+             try:
+-                for selector, role in SELECTORS:
++                for flag, role in SELECTORS:
+                     unchanged()
+-                    run_key = contraction + '-' + str(selector)
++                    run_key = contraction + '-' + str(flag)
+                     build_key = role + ('-native' if args.target == 'native' else '-arm64')
+                     binary = builds[contraction]['value']['builds'][build_key]['binary']
+-                    match(binary)
++
+                     if args.target == 'native':
+                         argv = [binary['path']]
+                         try:
+@@ -187,51 +169,51 @@
+                                  'stderr': stderr, 'stderr_sha256': hashlib.sha256(stderr_bytes).hexdigest(),
+                                  'transport': 'dsp_lab.workspace.run_case'}
+                     else:
+-                        argv = [directory + '/' + contraction + '-selector' + str(selector)]
++                        argv = [directory + '/' + contraction + '-flag' + str(flag)]
+                         command = shlex.join(argv)
+                         rc, raw, stderr = remote.run(command, stdin=b'', timeout=240)
+                         entry = {'argv': argv, 'remote_command': command, 'returncode': rc,
+                                  'stderr': stderr, 'transport': 'existing verified SDK Remote.run'}
+                     entry.update(binary=binary, build_key=build_key,
+                                  output_bytes=len(raw), output_sha256=hashlib.sha256(raw).hexdigest(),
+-                                 output_scope='Internally generated rich220 stereo float32 witness; '
++                                 output_scope='Internally generated rich220 stereo plus eight-stem float32 witness; '
+                                               'retained in memory only through the same-contraction pair check')
+                     report['runs'][run_key] = entry
+                     write_json(output, report)
+                     if rc != 0:
+-                        raise ValueError('Actual witness process failed: ' + contraction + '/' + str(selector))
++                        raise ValueError('Actual witness process failed: ' + contraction + '/' + str(flag))
+                     if args.target == 'native' and actual_argv != argv:
+                         raise ValueError('Actual native witness argv differs')
+                     entry['functional'] = json.loads(stderr.splitlines()[-1])
+-                    check_engine(entry['functional'], selector, args.target)
+-                    if len(raw) != 11025 * 2 * 4:
+-                        raise ValueError('Complete 11025-frame stereo float32 witness stream required')
+-                    audio = np.frombuffer(raw, dtype='<f4').reshape(11025, 2)
++                    check_engine(entry['functional'], flag, args.target)
++                    if len(raw) != 11025 * 10 * 4:
++                        raise ValueError('Complete 11025-frame ten-float output/eight-stem witness stream required')
++                    audio = np.frombuffer(raw, dtype='<f4').reshape(11025, 10)
+                     if not np.isfinite(audio).all():
+                         raise ValueError('Witness output is not completely finite')
+-                    streams[selector] = (raw, audio)
+-                    entry['finite_shape'] = [11025, 2]
++                    streams[flag] = (raw, audio)
++                    entry['finite_shape'] = [11025, 10]
+                     write_json(output, report)
+-                a = report['runs'][contraction + '-4']['functional']
+-                c = report['runs'][contraction + '-5']['functional']
+-                layout = {key: {'reference4': a[key], 'candidate5': c[key], 'exact': a[key] == c[key]}
++                a = report['runs'][contraction + '-0']['functional']
++                c = report['runs'][contraction + '-1']['functional']
++                layout = {key: {'baseline30': a[key], 'candidate32': c[key], 'exact': a[key] == c[key]}
+                           for key in LAYOUT_KEYS}
+-                arrays_equal = bool(np.array_equal(streams[4][1], streams[5][1]))
+-                bytes_equal = streams[4][0] == streams[5][0]
++                arrays_equal = bool(np.array_equal(streams[0][1], streams[1][1]))
++                bytes_equal = streams[0][0] == streams[1][0]
+                 layout_exact = all(row['exact'] for row in layout.values())
+                 comparison = {'array_equal': arrays_equal, 'full_output_bytes_exact': bytes_equal,
+-                              'finite_stereo_shape': True, 'layout_exact': layout_exact, 'layout': layout,
++                              'finite_output_eight_stem_shape': True, 'layout_exact': layout_exact, 'layout': layout,
+                               'passed': arrays_equal and bytes_equal and layout_exact}
+                 report['comparisons'][contraction] = comparison
+                 write_json(output, report)
+                 if not comparison['passed']:
+-                    raise ValueError('Actual selector4/5 complete witness stream or layout differs: ' + contraction)
++                    raise ValueError('Actual snapshot0/1 complete witness stream or layout differs: ' + contraction)
+             finally:
+                 streams.clear()
+                 raw = audio = None
+-        if (set(report['runs']) != {mode + '-' + str(selector) for mode in CONTRACTIONS for selector, _ in SELECTORS}
++        if (set(report['runs']) != {mode + '-' + str(flag) for mode in CONTRACTIONS for flag, _ in SELECTORS}
+                 or len(report['comparisons']) != 2):
+-            raise ValueError('All four production/off selector4/5 witnesses are required')
++            raise ValueError('All four production/off snapshot0/1 witnesses are required')
+         unchanged()
+     except BaseException as error:
+         failure = error
+--- frozen30/admit_interleave30.py
++++ snapshot32/admit_snapshot32.py
+@@ -1,4 +1,4 @@
+-"""Source-bound interleave30 qualification using DSP Lab run_case and29 gates.
++"""Source-bound snapshot32 qualification using DSP Lab run_case and29 gates.
+ 
+ Builds are already complete and retain authoritative root tool observations.
+ Later witness/quality parents retain their actual CompletedProcess args/exit,
+@@ -8,75 +8,78 @@
+ import argparse,json,math,sys,time
+ from dsp_lab.provenance import sha256,write_json
+ from dsp_lab.workspace import run_case
+-from interleave30_policy import (PIN,OUT,STUDY,MANIFEST,READY,bound,ready,ident,match,
+-    build_artifacts,process,functional_receipt,witness_receipt,arm_authorization,arm_witness_receipt)
++from snapshot32_policy import (PIN,OUT,Q30,SDK32,STUDY,MANIFEST,READY,SOURCE,TOOLS,
++    operation,bound,ready,role_origins,process,prerequisites,witness_receipt,
++    arm_authorization,read_json,digest,ident as bound_ident,file_identity as ident)
++
+ RATE,BLOCK,WARMUP,ITERATIONS,PAIRS=44100,128,242,2048,6
+ FRAMES=(WARMUP+ITERATIONS)*BLOCK
+ DEADLINE=BLOCK/RATE
+ 
+ 
+ def readiness(args):
+-    binding,package=bound();build_artifacts()
+-    manifest=json.loads(MANIFEST.read_text())
+-    from alternative_quality30 import source_binding
+-    expected=json.loads((OUT/'quality-plan30.json').read_text())['frozen_named_quality_source_bindings']
+-    if source_binding()!=expected:raise ValueError('Unchanged named quality functions/policy required')
+     if READY.exists():raise FileExistsError(READY)
+-    value={'schema':'voxshift-interleave30-execution-binding-v1','study':STUDY,
+-           'dsp_lab':package,'execution_manifest':ident(MANIFEST),
+-           'preparation_manifest':ident(OUT/'preparation-manifest30.json'),
+-           'source_binding':ident(OUT/'source-binding30.json'),
+-           'build_receipts':manifest['build_receipts'],
+-           'build_process_observations':manifest['build_process_observations'],
+-           'remote_adapter':manifest['external_sources']['remote_adapter'],
+-           'transport_sdk_snapshot':str(Path(binding['sdk_snapshot']).parent),
+-           'quality_source_bindings':expected,'created_unix':time.time(),
+-           'scope':'Source/build/installed-package readiness only; no witness, audio, timing or CPU admission.'}
++    with operation(require_ready=False) as ctx:
++        from alternative_quality30 import source_binding
++        expected=ctx['quality_plan']['frozen_named_quality_source_bindings']
++        if source_binding()!=expected:raise ValueError('Unchanged named quality functions/policy required')
++        old=ctx['ready30']
++        value={'schema':'voxshift-snapshot32-execution-binding-v1','study':STUDY,
++            'compiled_runtime':ctx['runtime30'],'capture_tools':ctx['tools']['package'],
++            'execution_manifest':bound_ident(ctx,MANIFEST),'source_binding':bound_ident(ctx,SOURCE),
++            'sdk_build32':bound_ident(ctx,SDK32/'build32.json'),'role_origins':role_origins(ctx),
++            'witness_builds':ctx['manifest']['witness_builds'],
++            'remote_adapter':old['remote_adapter'],'transport_sdk_snapshot':old['transport_sdk_snapshot'],
++            'quality_source_bindings':expected,'created_unix':time.time(),
++            'scope':'Exact source/runtime/tooling/build readiness only; no new witness, output, callback or admission result.'}
+     write_json(READY,value);print(READY)
+ 
+ 
+ def stage(args):
+-    ready();name=args.stage
+-    receipt=OUT/('process-'+name+'30.json');log=OUT/('process-'+name+'30.log')
++    name=args.stage
++    receipt=OUT/('process-'+name+'32.json');log=OUT/('process-'+name+'32.log')
+     if receipt.exists() or log.exists():raise FileExistsError('Fresh stage only; no overwrite/retry')
+-    if name=='functional':
+-        command=[sys.executable,str(OUT/'source_functional30.py')];artifact=OUT/'source-functional30.json'
+-    elif name in ('native-witness','arm-witness'):
+-        target='native' if name=='native-witness' else 'device'
+-        command=[sys.executable,str(OUT/'run_witness30.py'),'--target',target]
+-        artifact=OUT/('native-witness30.json' if target=='native' else 'arm-witness30.json')
+-        if target=='device':
+-            if not args.root_authorization:raise ValueError('Separate root ARM authorization required')
+-            authorization=ident(args.root_authorization);arm_authorization(authorization)
+-            command+=['--root-authorization',authorization['path']]
+-        elif args.root_authorization:raise ValueError('Native witness cannot consume ARM authorization')
+-    else:
+-        functional_receipt();witness_receipt('native')
+-        if not args.plan or not args.output or not args.quiet_window:raise ValueError('Target plan/fresh output/root-owned quiet-window name required')
+-        target='native' if name=='native-preflights' else 'device'
+-        if target=='device':
+-            if not args.root_authorization:raise ValueError('Separate root ARM authorization required')
+-            authorization=ident(args.root_authorization);arm_authorization(authorization);arm_witness_receipt(authorization)
+-        if args.output.exists():raise FileExistsError(args.output)
+-        command=[sys.executable,str(OUT/'compare_interleave30.py'),'run','--plan',str(args.plan.resolve(strict=True)),'--target',target,'--quiet-window',args.quiet_window,'--output',str(args.output.resolve())]
+-        if target=='native':command+=['--preflights-only']
+-        artifact=args.output.resolve()/'summary.json'
++    with operation() as ctx:
++        ready(ctx);runtime=ctx['runtime30'];tools=ctx['tools']['package']
++        authorization=bound_ident(ctx,args.root_authorization) if args.root_authorization else None
++        if name=='functional':
++            if authorization:raise ValueError('Functional lineage verification does not consume device authority')
++            command=[sys.executable,str(OUT/'source_functional32.py')];artifact=OUT/'source-functional32.json'
++        elif name in ('native-witness','arm-witness'):
++            target='native' if name=='native-witness' else 'device'
++            command=[sys.executable,str(OUT/'run_witness32.py'),'--target',target]
++            artifact=OUT/('native-witness32.json' if target=='native' else 'arm-witness32.json')
++            if target=='device':
++                if not authorization:raise ValueError('Separate root32 ARM authorization required')
++                native=witness_receipt(ctx,'native');arm_authorization(ctx,authorization,native)
++                command+=['--root-authorization',authorization['path']]
++            elif authorization:raise ValueError('Native witness cannot consume ARM authorization')
++        else:
++            if not args.plan or not args.output or not args.quiet_window:
++                raise ValueError('Target plan/fresh output/root-owned quiet-window name required')
++            target='native' if name=='native-preflights' else 'device'
++            prerequisites(ctx,target,authorization)
++            if target=='native' and authorization:raise ValueError('Native preflights cannot consume ARM authorization')
++            if args.output.exists():raise FileExistsError(args.output)
++            command=[sys.executable,str(OUT/'compare_snapshot32.py'),'run','--plan',str(args.plan.resolve(strict=True)),
++                     '--target',target,'--quiet-window',args.quiet_window,'--output',str(args.output.resolve())]
++            if target=='native':command+=['--preflights-only']
++            artifact=args.output.resolve()/'summary.json'
++        execution=bound_ident(ctx,READY)
+     if artifact.exists():raise FileExistsError(artifact)
+-    row={'schema':'voxshift-interleave30-process-exit-v1','study':STUDY,'stage':name,
+-         'execution_binding':ident(READY),'argv':command,'actual_completed_process_args':None,
++    row={'schema':'voxshift-snapshot32-process-exit-v1','study':STUDY,'stage':name,
++         'compiled_runtime':runtime,'capture_tools':tools,
++         'execution_binding':execution,'argv':command,'actual_completed_process_args':None,
+          'started_unix':time.time(),'returncode':None,'artifact':None,'evidence_files':{},
+          'log':None,'finalized_after_run_case_cleanup':False,
+-         'provenance':'Actual DSP Lab run_case CompletedProcess after its audio_workspace closes; outer stage is separate from earlier root tool-observed build exits.'}
++         'provenance':'Actual DSP Lab run_case CompletedProcess after its owned workspace closes; compiled runtime30 and capture tooling are separate identities.'}
+     write_json(receipt,row)
+     try:
+-        with log.open('w') as stream:
+-            result=run_case(command,stdout=stream,stderr=stream)
+-        row['returncode']=result.returncode
+-        row['actual_completed_process_args']=list(result.args)
++        with log.open('w') as stream:result=run_case(command,stdout=stream,stderr=stream)
++        row['returncode']=result.returncode;row['actual_completed_process_args']=list(result.args)
+         row['finalized_after_run_case_cleanup']=True
+     except BaseException as error:
+-        row['error']=repr(error)
+-        raise
++        row['error']=repr(error);raise
+     finally:
+         row['ended_unix']=time.time()
+         if log.is_file():row['log']=ident(log)
+@@ -86,8 +89,10 @@
+                 row['evidence_files']={str(p.relative_to(artifact.parent)):sha256(p) for p in sorted(artifact.parent.rglob('*.json')) if p.is_file()}
+         write_json(receipt,row)
+     print(receipt)
+-    if row['actual_completed_process_args']!=command:raise ValueError('Actual parent argv differs')
++    if row['actual_completed_process_args']!=command:raise ValueError('Actual completed parent argv differs')
+     if row['returncode']!=0:raise SystemExit(row['returncode'] if row['returncode']>0 else 1)
++
++
+ 
+ 
+ def callbacks(record,case,timed,target,own):
+@@ -120,96 +125,111 @@
+ 
+ def result_admission(args):
+     import numpy as np
+-    ready();build_artifacts();functional_receipt();witness_receipt('native')
+-    stage_name='native-preflights' if args.target=='native' else 'device';proc=process(stage_name)
+-    path=Path(proc['artifact']['path']);folder=path.parent;report=json.loads(path.read_text())
+-    if proc['evidence_files']!={str(p.relative_to(folder)):sha256(p) for p in sorted(folder.rglob('*.json')) if p.is_file()}:raise ValueError('Bound raw JSON evidence set changed')
+-    plan_path=Path(report['plan']['path']);plan=json.loads(plan_path.read_text())
+-    from compare_interleave30 import read_plan
+-    read_plan(plan_path)
+-    if report['plan']!=ident(plan_path) or plan.get('target_identity')!=args.target or plan.get('study')!=STUDY or report.get('target')!=args.target:raise ValueError('Separate target/study plan mismatch')
+-    expected_argv=[sys.executable,str(OUT/'compare_interleave30.py'),'run','--plan',str(plan_path),'--target',args.target,'--quiet-window',report['quiet_window'],'--output',str(folder)]
+-    if args.target=='native':expected_argv+=['--preflights-only']
+-    if proc['argv']!=expected_argv:raise ValueError('Actual command does not match the full declared target stage')
+-    if report.get('candidate_backend')!=plan['candidate_backend']:raise ValueError('Result render-plan identity changed')
+-    cases=plan['cases'];ids=[case['id'] for case in cases]
+-    if len(ids)!=20 or len(set(ids))!=20 or report.get('preflight_case_order')!=ids or set(report['preflights'])!=set(ids):raise ValueError('All original20 preflights required')
+-    expected_inputs=json.loads((OUT/'quality-plan30.json').read_text())['inputs']['cases']
+-    if cases!=expected_inputs:raise ValueError('Original20 input/control metadata differs')
+-    if not report.get('all_declared_preflights_completed') or not report.get('all_untimed_output_pitch_gates_pass'):raise ValueError('Original60 plus20 current4 preflight/pitch gate incomplete')
+-    if len(report.get('observer_calibration',[]))!=4 or not all(v['passed'] for v in report['observer_calibration']):raise ValueError('Independent observer calibration failed')
+-    pitches=[]
+-    for case in cases:
+-        cid=case['id'];variants=report['preflights'][cid]
+-        if set(variants)!={'quality-reference','pin17-reference','candidate','reference'}:raise ValueError('Original three quality roles plus current4 timing reference required')
+-        for label,item in variants.items():
+-            raw=json.loads((folder/(cid+'-'+label+'-preflight.json')).read_text())
+-            if raw['own']!=item['own']:raise ValueError('Summary/raw preflight OWN differs')
+-            probe_child(raw,args.target)
+-            callbacks(raw['metadata'],case,False,args.target,raw['own'])
+-            if item['unfitted_output_pitch']!=raw['metadata'].get('unfitted_output_pitch'):raise ValueError('Raw independent pitch observation differs')
+-            if item['unfitted_output_pitch'] is not None:pitches.append(item['unfitted_output_pitch'])
+-    if len(pitches)!=12 or not all(p['passed'] and p['cents_limit']==25. and len(p['channels'])==2 and all(c['passed'] and c['error_cents'] is not None and math.isfinite(c['error_cents']) and abs(c['error_cents'])<=25. for c in p['channels']) for p in pitches):raise ValueError('Twelve independent stereo output-pitch gates required')
+-    quality=report['numerical_quality']
+-    binding,_=bound()
+-    if quality.get('named_function_sources')!=json.loads((OUT/'quality-plan30.json').read_text())['frozen_named_quality_source_bindings']:raise ValueError('Quality functions/policy differ from frozen25')
+-    if quality!=json.loads((folder/'numerical-quality/summary.json').read_text()) or not quality['pass'] or quality['actual_cases']!=20 or not quality['calibration_pass'] or not quality['numeric_spectral_pass'] or not quality['pin17_pin30_exact_pass'] or set(quality['cases'])!=set(ids) or set(quality['pin17_bridge'])!=set(ids):raise ValueError('Full unchanged quality/calibration/original17 bridge cohort required')
+-    for cid in ids:
+-        q=quality['cases'][cid]
+-        if ident(q['path'])!={k:q[k] for k in ('path','sha256')}:raise ValueError('Quality evidence changed')
+-        row=json.loads(Path(q['path']).read_text())
+-        if not q['pass'] or not row['pass'] or not row['numeric']['pass'] or not row['spectral']['pass']:raise ValueError('Scalar/local/band/quietHF/harmonic gate failed')
+-        bridge=quality['pin17_bridge'][cid]
+-        if not bridge['pass'] or not bridge['full_output_bytes_exact'] or not bridge['accepted_controls_exact']:raise ValueError('Original17 exact bridge failed')
+-    expected_counts={'primary_quality_roles':60,'additional_current4':20,'total':80,'independent_stereo_pitch_checks':12}
+-    if report.get('preflight_counts')!=expected_counts or sum(len(rows) for rows in report['preflights'].values())!=80:
+-        raise ValueError('Explicit unchanged60/12 plus additional20 count required')
+-    if not report.get('all20_current4_candidate5_full_stream_bridges_pass') or set(report.get('current4_to5_bridges',{}))!=set(ids):
+-        raise ValueError('All20 complete current4/candidate5 SDK bridge receipts required')
+-    for cid in ids:
+-        bridge=report['current4_to5_bridges'][cid]
+-        if bridge!=json.loads((folder/(cid+'-current4-candidate5-bridge.json')).read_text()):raise ValueError('Raw complete SDK bridge differs')
+-        if not all(bridge.get(k) is True for k in ('array_equal','full_output_bytes_exact','accepted_controls_exact','relevant_metadata_exact','compared_before_case_workspace_cleanup','pass')):
+-            raise ValueError('Actual before-cleanup full SDK array/byte/control/FP comparison required')
+-        if bridge['reference_own']!=report['preflights'][cid]['reference']['own'] or bridge['candidate_own']!=report['preflights'][cid]['candidate']['own'] or bridge['reference_own']!=bridge['candidate_own']:
+-            raise ValueError('Current4/candidate5 bridge partner identities differ')
+-    if set(report.get('case_cleanup',{}))!=set(ids) or not all(row.get('removed') is True for row in report['case_cleanup'].values()) or report.get('all_local_audio_workspaces_removed') is not True or report.get('cleanup_passed') is not True or report.get('finalized_after_cleanup') is not True:
+-        raise ValueError('All exact case workspaces and final cleanup must complete')
+-    cleanup=report.get('temporary_cleanup','')
+-    if cleanup not in ('DSP Lab audio_workspace scopes closed; no generated audio retained','Exact owned binaries/metadata and empty remote directory removed'):raise ValueError('Actual cleanup did not complete')
+-    if args.target=='device':
+-        arm_authorization(plan['root_arm_authorization']);arm_witness_receipt(plan['root_arm_authorization'])
+-    timing_pass=False
+-    if args.target=='native':
+-        if report.get('status')!='completed_native_preflights_only_no_timing_no_cpu_admission' or not report.get('preflights_only') or report.get('timing_started') or report.get('pairs') or report.get('comparisons') or report.get('recorded_timing_case_starts') or report.get('cpu_admission') or not report.get('no_timing_or_cpu_admission') or report.get('all_declared_cases_timed'):raise ValueError('Native preflights must retain explicit no-timing/no-CPU status')
+-    else:
+-        if report.get('status')!='completed_descriptive_callback_comparison' or report.get('preflights_only') or not report.get('timing_started') or not report.get('all_declared_cases_timed') or report.get('prospective_early_stop') or set(report['comparisons'])!=set(ids) or set(report['pairs'])!=set(ids) or report.get('recorded_timing_case_starts')!=plan['timing_case_order']:raise ValueError('Incomplete/stopped device cohort cannot receive timing or CPU admission')
+-        if report['device'].get('architecture','').strip()!='aarch64':raise ValueError('Actual ARM device evidence required')
++    with operation() as ctx:
++        stage_name='native-preflights' if args.target=='native' else 'device'
++        parent_record=read_json(ctx,OUT/('process-'+stage_name+'32.json'))
++        path=Path(parent_record['artifact']['path']);folder=path.parent
++        report=read_json(ctx,path)
++        plan_path=Path(report['plan']['path']);plan=read_json(ctx,plan_path)
++        from compare_snapshot32 import validate_plan
++        plan=validate_plan(ctx,plan_path,value=plan)
++        proc=process(ctx,stage_name)
++        ids=[case['id'] for case in plan['cases']]
++        labels=('quality-reference','pin17-reference','candidate','reference')
++        preflight_records={(cid,label):read_json(ctx,folder/(cid+'-'+label+'-preflight.json')) for cid in ids for label in labels}
++        quality_summary=read_json(ctx,folder/'numerical-quality/summary.json')
++        quality_records={cid:read_json(ctx,quality_summary['cases'][cid]['path']) for cid in ids}
++        bridge_records={cid:read_json(ctx,folder/(cid+'-baseline30-candidate32-bridge.json')) for cid in ids}
++        timed_records={(cid,index,label):read_json(ctx,folder/f'{cid}-pair{index}-{label}.json')
++                       for cid in ids for index,order in enumerate(plan['orders']) for label in order} if args.target=='device' else {}
++        if proc['evidence_files']!={str(p.relative_to(folder)):digest(ctx,p) for p in sorted(folder.rglob('*.json')) if p.is_file()}:
++            raise ValueError('Bound raw JSON evidence membership/digests changed')
++        if report['plan']!=bound_ident(ctx,plan_path) or plan.get('target_identity')!=args.target or plan.get('study')!=STUDY or report.get('target')!=args.target:raise ValueError('Separate target/study plan mismatch')
++        expected_argv=[sys.executable,str(OUT/'compare_snapshot32.py'),'run','--plan',str(plan_path),'--target',args.target,'--quiet-window',report['quiet_window'],'--output',str(folder)]
++        if args.target=='native':expected_argv+=['--preflights-only']
++        if proc['argv']!=expected_argv:raise ValueError('Actual command does not match the full declared target stage')
++        if report.get('candidate_backend')!=plan['candidate_backend']:raise ValueError('Result render-plan identity changed')
++        if report.get('compiled_runtime')!=ctx['runtime30'] or report.get('capture_tools')!=ctx['tools']['package']:
++            raise ValueError('Result runtime/tooling provenance domains changed')
++        cases=plan['cases'];ids=[case['id'] for case in cases]
++        if len(ids)!=20 or len(set(ids))!=20 or report.get('preflight_case_order')!=ids or set(report['preflights'])!=set(ids):raise ValueError('All original20 preflights required')
++        expected_inputs=ctx['quality_plan']['inputs']['cases']
++        if cases!=expected_inputs:raise ValueError('Original20 input/control metadata differs')
++        if not report.get('all_declared_preflights_completed') or not report.get('all_untimed_output_pitch_gates_pass'):raise ValueError('Original60 plus20 baseline30 preflight/pitch gate incomplete')
++        if len(report.get('observer_calibration',[]))!=4 or not all(v['passed'] for v in report['observer_calibration']):raise ValueError('Independent observer calibration failed')
++        pitches=[]
+         for case in cases:
+-            cid=case['id'];collected={label:[] for label in ('reference','candidate')}
+-            for index,order in enumerate(plan['orders']):
+-                for label in order:
+-                    raw=json.loads((folder/f'{cid}-pair{index}-{label}.json').read_text())
+-                    if raw['own']!=report['preflights'][cid][label]['own']:raise ValueError('Timed OWN full-output/control/FP identity failed')
+-                    probe_child(raw,args.target)
+-                    collected[label].append(callbacks(raw['metadata'],case,True,args.target,raw['own']))
+-            if len(plan['orders'])!=PAIRS or plan['orders']!=[['reference','candidate'],['candidate','reference']]*3:raise ValueError('Six frozen alternating pairs required')
+-            actual={}
+-            for label,data in collected.items():
+-                if len(data)!=6:raise ValueError('Incomplete six-pair case')
+-                cohorts={'all_callbacks_including_cold':np.concatenate(data),'warmup':np.concatenate([r[:WARMUP] for r in data]),'measured':np.concatenate([r[WARMUP:] for r in data])}
+-                actual[label]={cohort:{clock:{'mean':float(arr[:,j].mean()),'p99':float(np.percentile(arr[:,j],99,method='linear')),'max':float(arr[:,j].max()),'misses_ge_deadline':int(np.count_nonzero(arr[:,j]>=DEADLINE))} for j,clock in enumerate(('wall','cpu'))} for cohort,arr in cohorts.items()}
+-            if actual!=report['comparisons'][cid]['cohorts']:raise ValueError('Raw cold/warmup/measured callback summaries differ')
+-            for cohort in ('all_callbacks_including_cold','warmup','measured'):
+-                a,b=(actual[label][cohort]['wall'] for label in ('reference','candidate'))
+-                if not (b['misses_ge_deadline']==0 and b['max']<DEADLINE and b['mean']<=.002 and b['p99']<=.0024 and b['misses_ge_deadline']<=a['misses_ge_deadline'] and b['p99']<=a['p99'] and b['max']<=a['max']):raise ValueError('Unchanged absolute/comparative callback gate failed')
+-        if not report.get('absolute_headroom_pass') or not report.get('comparative_no_increase_observed'):raise ValueError('Final complete callback gates failed')
+-        timing_pass=True
+-    output=args.output.resolve()
+-    if output.exists():raise FileExistsError(output)
+-    if output.is_relative_to(folder):raise ValueError('Admission output must be outside the immutable evidence folder')
+-    value={'schema':'voxshift-interleave30-admission-v1','study':STUDY,'target':args.target,'source_process':ident(OUT/('process-'+stage_name+'30.json')),'summary':ident(path),'native_member_witness':witness_receipt('native'),'full80_quality_pitch_bridge_gate_pass':True,'complete_ARM_callback_gate_pass':timing_pass,'CPU_admission_for_declared_synthetic_standalone_callback_cohort_only':timing_pass,'production_or_listening_or_physical_delay_admission':False,'limits':'No installed MPC app scheduler, automation, state, natural54, listening, physical monitoring delay or production/default promotion claim.'}
+-    write_json(output,value);print(output)
++            cid=case['id'];variants=report['preflights'][cid]
++            if set(variants)!={'quality-reference','pin17-reference','candidate','reference'}:raise ValueError('Original three quality roles plus baseline30 timing reference required')
++            for label,item in variants.items():
++                raw=preflight_records[(cid,label)]
++                if raw['own']!=item['own']:raise ValueError('Summary/raw preflight OWN differs')
++                probe_child(raw,args.target)
++                callbacks(raw['metadata'],case,False,args.target,raw['own'])
++                if item['unfitted_output_pitch']!=raw['metadata'].get('unfitted_output_pitch'):raise ValueError('Raw independent pitch observation differs')
++                if item['unfitted_output_pitch'] is not None:pitches.append(item['unfitted_output_pitch'])
++        if len(pitches)!=12 or not all(p['passed'] and p['cents_limit']==25. and len(p['channels'])==2 and all(c['passed'] and c['error_cents'] is not None and math.isfinite(c['error_cents']) and abs(c['error_cents'])<=25. for c in p['channels']) for p in pitches):raise ValueError('Twelve independent stereo output-pitch gates required')
++        quality=report['numerical_quality']
++        binding,_=bound(ctx)
++        if quality.get('named_function_sources')!=ctx['quality_plan']['frozen_named_quality_source_bindings']:raise ValueError('Quality functions/policy differ from frozen25')
++        if quality!=quality_summary or not quality['pass'] or quality['actual_cases']!=20 or not quality['calibration_pass'] or not quality['numeric_spectral_pass'] or not quality['pin17_pin30_exact_pass'] or set(quality['cases'])!=set(ids) or set(quality['pin17_bridge'])!=set(ids):raise ValueError('Full unchanged quality/calibration/original17 bridge cohort required')
++        for cid in ids:
++            q=quality['cases'][cid]
++            if bound_ident(ctx,q['path'])!={k:q[k] for k in ('path','sha256')}:raise ValueError('Quality evidence changed')
++            row=quality_records[cid]
++            if not q['pass'] or not row['pass'] or not row['numeric']['pass'] or not row['spectral']['pass']:raise ValueError('Scalar/local/band/quietHF/harmonic gate failed')
++            bridge=quality['pin17_bridge'][cid]
++            if not bridge['pass'] or not bridge['full_output_bytes_exact'] or not bridge['accepted_controls_exact']:raise ValueError('Original17 exact bridge failed')
++        expected_counts={'primary_quality_roles':60,'additional_baseline30':20,'total':80,'independent_stereo_pitch_checks':12}
++        if report.get('preflight_counts')!=expected_counts or sum(len(rows) for rows in report['preflights'].values())!=80:
++            raise ValueError('Explicit unchanged60/12 plus additional20 count required')
++        if not report.get('all20_baseline30_candidate32_full_stream_bridges_pass') or set(report.get('baseline30_to32_bridges',{}))!=set(ids):
++            raise ValueError('All20 complete baseline30/candidate32 SDK bridge receipts required')
++        for cid in ids:
++            bridge=report['baseline30_to32_bridges'][cid]
++            if bridge!=bridge_records[cid]:raise ValueError('Raw complete SDK bridge differs')
++            if not all(bridge.get(k) is True for k in ('array_equal','full_output_bytes_exact','accepted_controls_exact','relevant_metadata_exact','compared_before_case_workspace_cleanup','pass')):
++                raise ValueError('Actual before-cleanup full SDK array/byte/control/FP comparison required')
++            if bridge['reference_own']!=report['preflights'][cid]['reference']['own'] or bridge['candidate_own']!=report['preflights'][cid]['candidate']['own'] or bridge['reference_own']!=bridge['candidate_own']:
++                raise ValueError('Current4/candidate32 bridge partner identities differ')
++        if set(report.get('case_cleanup',{}))!=set(ids) or not all(row.get('removed') is True for row in report['case_cleanup'].values()) or report.get('all_local_audio_workspaces_removed') is not True or report.get('cleanup_passed') is not True or report.get('finalized_after_cleanup') is not True:
++            raise ValueError('All exact case workspaces and final cleanup must complete')
++        cleanup=report.get('temporary_cleanup','')
++        if cleanup not in ('DSP Lab audio_workspace scopes closed; no generated audio retained','Exact owned binaries/metadata and empty remote directory removed'):raise ValueError('Actual cleanup did not complete')
++        if args.target=='device':
++            pass  # Exact authorization/witness records were checked by validate_plan in this context.
++        timing_pass=False
++        if args.target=='native':
++            if report.get('status')!='completed_native_preflights_only_no_timing_no_cpu_admission' or not report.get('preflights_only') or report.get('timing_started') or report.get('pairs') or report.get('comparisons') or report.get('recorded_timing_case_starts') or report.get('cpu_admission') or not report.get('no_timing_or_cpu_admission') or report.get('all_declared_cases_timed'):raise ValueError('Native preflights must retain explicit no-timing/no-CPU status')
++        else:
++            if report.get('status')!='completed_descriptive_callback_comparison' or report.get('preflights_only') or not report.get('timing_started') or not report.get('all_declared_cases_timed') or report.get('prospective_early_stop') or set(report['comparisons'])!=set(ids) or set(report['pairs'])!=set(ids) or report.get('recorded_timing_case_starts')!=plan['timing_case_order']:raise ValueError('Incomplete/stopped device cohort cannot receive timing or CPU admission')
++            if report['device'].get('architecture','').strip()!='aarch64':raise ValueError('Actual ARM device evidence required')
++            for case in cases:
++                cid=case['id'];collected={label:[] for label in ('reference','candidate')}
++                for index,order in enumerate(plan['orders']):
++                    for label in order:
++                        raw=timed_records[(cid,index,label)]
++                        if raw['own']!=report['preflights'][cid][label]['own']:raise ValueError('Timed OWN full-output/control/FP identity failed')
++                        probe_child(raw,args.target)
++                        collected[label].append(callbacks(raw['metadata'],case,True,args.target,raw['own']))
++                if len(plan['orders'])!=PAIRS or plan['orders']!=[['reference','candidate'],['candidate','reference']]*3:raise ValueError('Six frozen alternating pairs required')
++                actual={}
++                for label,data in collected.items():
++                    if len(data)!=6:raise ValueError('Incomplete six-pair case')
++                    cohorts={'all_callbacks_including_cold':np.concatenate(data),'warmup':np.concatenate([r[:WARMUP] for r in data]),'measured':np.concatenate([r[WARMUP:] for r in data])}
++                    actual[label]={cohort:{clock:{'mean':float(arr[:,j].mean()),'p99':float(np.percentile(arr[:,j],99,method='linear')),'max':float(arr[:,j].max()),'misses_ge_deadline':int(np.count_nonzero(arr[:,j]>=DEADLINE))} for j,clock in enumerate(('wall','cpu'))} for cohort,arr in cohorts.items()}
++                if actual!=report['comparisons'][cid]['cohorts']:raise ValueError('Raw cold/warmup/measured callback summaries differ')
++                for cohort in ('all_callbacks_including_cold','warmup','measured'):
++                    a,b=(actual[label][cohort]['wall'] for label in ('reference','candidate'))
++                    if not (b['misses_ge_deadline']==0 and b['max']<DEADLINE and b['mean']<=.002 and b['p99']<=.0024 and b['misses_ge_deadline']<=a['misses_ge_deadline'] and b['p99']<=a['p99'] and b['max']<=a['max']):raise ValueError('Unchanged absolute/comparative callback gate failed')
++            if not report.get('absolute_headroom_pass') or not report.get('comparative_no_increase_observed'):raise ValueError('Final complete callback gates failed')
++            timing_pass=True
++        output=args.output.resolve()
++        if output.exists():raise FileExistsError(output)
++        if output.is_relative_to(folder):raise ValueError('Admission output must be outside the immutable evidence folder')
++        value={'schema':'voxshift-snapshot32-admission-v1','study':STUDY,'target':args.target,'source_process':bound_ident(ctx,OUT/('process-'+stage_name+'32.json')),'summary':bound_ident(ctx,path),'compiled_runtime':ctx['runtime30'],'capture_tools':ctx['tools']['package'],'native_member_witness':plan['native_member_witness'],'full80_quality_pitch_bridge_gate_pass':True,'complete_ARM_callback_gate_pass':timing_pass,'CPU_admission_for_declared_synthetic_standalone_callback_cohort_only':timing_pass,'production_or_listening_or_physical_delay_admission':False,'limits':'No installed MPC app scheduler, automation, state, natural54, listening, physical monitoring delay or production/default promotion claim.'}
++        write_json(output,value);print(output)
++
+ 
+ 
+ def main():
+--- /dev/null
++++ snapshot32/prepare_execution32.py
+@@ -0,0 +1,31 @@
++"""Freeze actual32 capture inputs only after tooling and every build parent exist.
++
++No compiler, host, device or test execution. Missing/pending publication, builds
++or actual parent observations fail before any execution manifest is written.
++"""
++import time
++from dsp_lab.provenance import write_json
++from snapshot32_policy import (OUT,Q30,SDK32,STUDY,SOURCE,TOOLS,MANIFEST,
++    operation,ident,role_origins)
++
++
++def main():
++    if MANIFEST.exists():raise FileExistsError(MANIFEST)
++    with operation(require_ready=False,preparing=True) as ctx:
++        value={'schema':'voxshift-snapshot32-execution-manifest-v1','study':STUDY,
++            'source_binding':ident(ctx,SOURCE),'capture_tools':ident(ctx,TOOLS),
++            'tested30_python_contract':ident(ctx,OUT/'tested30-python-contract.json'),
++            'build_observations':ident(ctx,OUT/'build-observations32.json'),
++            'compiled_runtime':ctx['runtime30'],'capture_tools_package':ctx['tools']['package'],
++            'runtime30_origins':ctx['source32']['runtime30_origins'],
++            'runtime30_installation':ctx['runtime30_installation'],
++            'sdk32_preparation':ident(ctx,SDK32/'preparation32.json'),
++            'sdk32_build':ident(ctx,SDK32/'build32.json'),'role_origins':role_origins(ctx),
++            'witness_builds':{c:v['receipt'] for c,v in ctx['witnesses'].items()},
++            'compiled_dependencies':ctx['new_dependencies'],'sdk_depfiles':ctx['new_depfiles'],
++            'created_unix':time.time(),
++            'scope':'Actual immutable source/runtime/tooling/build readiness inputs only; no execution, witness, output, callback or admission result.'}
++    write_json(MANIFEST,value);print(MANIFEST)
++
++
++if __name__=='__main__':main()
+--- /dev/null
++++ snapshot32/source_functional32.py
+@@ -0,0 +1,22 @@
++"""Bind existing actual source-functional evidence without rerunning or relabeling it.
++
++The new actual SDK32 member witness is a separate mandatory later stage. This
++entrypoint validates existing30 routing and immutable32 whole-engine lineage;
++it does not compile, render, claim new comparisons or replace that new witness.
++"""
++from dsp_lab.provenance import write_json
++from snapshot32_policy import OUT,STUDY,READY,operation,ident,functional_sources
++
++
++def main():
++    output=OUT/'source-functional32.json'
++    if output.exists():raise FileExistsError(output)
++    with operation() as ctx:
++        origins=functional_sources(ctx)
++        value={'schema':'voxshift-snapshot32-functional-lineage-v1','study':STUDY,
++               'passed':True,'execution_binding':ident(ctx,READY),'origins':origins,
++               'scope':'Validation of unchanged existing actual30 routing and reviewed32 whole-engine/lifecycle records only; no old receipt relabel, new comparison, compile or render. Fresh actual SDK32 witness remains mandatory.'}
++    write_json(output,value);print(output)
++
++
++if __name__=='__main__':main()
+--- /dev/null
++++ snapshot32/test_policy32.py
+@@ -0,0 +1,130 @@
++"""Tiny offline policy/source-preservation tests. Prepared, NOT RUN by the author.
++
++Only this consumer policy module and standard library are imported by these
++tests. They never create an ArtifactSnapshot, import DSP Lab, run a recipe,
++load a plugin, read audio, compile, render or access a device.
++"""
++from pathlib import Path
++import ast
++import copy
++import importlib.util
++import json
++import unittest
++
++HERE=Path(__file__).resolve().parent
++spec=importlib.util.spec_from_file_location('snapshot32_offline_policy',HERE/'snapshot32_policy.py')
++policy=importlib.util.module_from_spec(spec);spec.loader.exec_module(policy)
++
++
++class Policy32(unittest.TestCase):
++    def test_pending_tooling_cannot_be_ready(self):
++        value=json.loads((HERE/'capture-tools31.json').read_text())
++        value['status']='pending_publication'
++        with self.assertRaisesRegex(ValueError,'Final immutable published'):
++            policy.require_tools_config(value)
++        value['status']='published_bound'
++        value['package']['source_commit']=None
++        with self.assertRaises(ValueError):policy.require_tools_config(value)
++
++    def test_incremental_reference_is_backend5_and_quality_is_COMMON5(self):
++        selected=json.loads((HERE/'composition32-candidate.json').read_text())
++        full={k:v for k,v in selected.items() if k!=policy.SNAPSHOT_FLAG}
++        old={'projects':{'candidate':{'definitions':full},'quality_reference':{'definitions':policy.COMMON5}}}
++        new={'candidate32':{'definitions':selected}}
++        policy.role_definitions(old,new)
++        broken=copy.deepcopy(old);broken['projects']['candidate']['definitions']['VOXSHIFT_RESEARCH_PITCH_BACKEND']=4
++        with self.assertRaises(ValueError):policy.role_definitions(broken,new)
++        broken=copy.deepcopy(old);broken['projects']['quality_reference']['definitions']=full
++        with self.assertRaises(ValueError):policy.role_definitions(broken,new)
++        broken=copy.deepcopy(new);broken['candidate32']['definitions'][policy.SNAPSHOT_FLAG]=0
++        with self.assertRaises(ValueError):policy.role_definitions(old,broken)
++
++    def test_full_original_timing_plan_contract(self):
++        value={'rate':44100,'block':128,'warmup':242,'iterations':2048,'deadline_seconds':128/44100,
++               'candidate_composition':'full','build_kind':'current14-runtime30-full27-to-full28-only-snapshot',
++               'candidate_backend':policy.backend_contract(),
++               'orders':[['reference','candidate'],['candidate','reference']]*3,
++               'cases':[{'id':str(i)} for i in range(20)]}
++        policy.plan_contract(value)
++        for key,bad in [('rate',48000),('block',256),('warmup',0),('iterations',1024),('deadline_seconds',.003)]:
++            with self.subTest(field=key):
++                changed=copy.deepcopy(value);changed[key]=bad
++                with self.assertRaises(ValueError):policy.plan_contract(changed)
++        changed=copy.deepcopy(value);changed['orders']=changed['orders'][:2]
++        with self.assertRaises(ValueError):policy.plan_contract(changed)
++        changed=copy.deepcopy(value);changed['candidate_backend']['reference_replay']=0
++        with self.assertRaises(ValueError):policy.plan_contract(changed)
++
++    def test_actual_consumer_headers_cannot_use_the_other_role(self):
++        names=('AdaptiveVoiceTracker.h','LowLatencyVoiceEngine.h','VoxShiftRuntimePolicy.h','VoxShiftRenderer.h')
++        expected={name:'a'*64 for name in names}
++        root=Path('/fixture/candidate32/src')
++        actual={str(root/name):expected[name] for name in names}
++        policy.consumer_dependency_contract(actual,root,expected,names)
++        wrong=dict(actual);wrong['/fixture/baseline30/src/AdaptiveVoiceTracker.h']=wrong.pop(str(root/names[0]))
++        with self.assertRaisesRegex(ValueError,'origin/hash'):policy.consumer_dependency_contract(wrong,root,expected,names)
++        wrong=dict(actual);wrong[str(root/names[0])]='b'*64
++        with self.assertRaisesRegex(ValueError,'origin/hash'):policy.consumer_dependency_contract(wrong,root,expected,names)
++        wrong=dict(actual);wrong.pop(str(root/names[0]))
++        with self.assertRaisesRegex(ValueError,'missing'):policy.consumer_dependency_contract(wrong,root,expected,names)
++
++    def test_replaced_valid_plan_cannot_change_retained_launch_authority(self):
++        value={'target_identity':'device','role_origins':{'reference':'actual30','candidate':'actual32'},
++               'libraries':{'reference':'target30','candidate':'target32'}}
++        identity={'path':'/fixture/plan32.json','sha256':'a'*64}
++        expected={'expected_identity':identity,'expected_target':'device',
++                  'expected_origins':value['role_origins'],'expected_libraries':value['libraries']}
++        policy.plan_origin_contract(value,identity,**expected)
++        native=dict(value,target_identity='native')
++        with self.assertRaises(ValueError):policy.plan_origin_contract(native,dict(identity,sha256='b'*64),**expected)
++        with self.assertRaises(ValueError):policy.plan_origin_contract(native,identity,**expected)
++        with self.assertRaises(ValueError):policy.plan_origin_contract(dict(value,role_origins={}),identity,**expected)
++        with self.assertRaises(ValueError):policy.plan_origin_contract(dict(value,libraries={}),identity,**expected)
++        tree=ast.parse((HERE/'compare_snapshot32.py').read_text())
++        run=next(n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name=='run')
++        execute=next(n for n in ast.walk(run) if isinstance(n,ast.FunctionDef) and n.name=='execute')
++        calls=[n for n in ast.walk(execute) if isinstance(n,ast.Call) and isinstance(n.func,ast.Name) and n.func.id=='read_plan']
++        self.assertEqual(len(calls),1)
++        self.assertEqual({k.arg for k in calls[0].keywords},{'expected_identity','expected_target','expected_origins','expected_libraries'})
++
++    def test_historical_DLL_digest_is_checked_against_its_origin_record(self):
++        suffix='build/native/voxshift.dylib';project={'binaries':{suffix:'a'*64}}
++        policy.library_origin_contract(project,suffix,{'sha256':'a'*64})
++        with self.assertRaisesRegex(ValueError,'originating build'):
++            policy.library_origin_contract(project,suffix,{'sha256':'b'*64})
++
++    def test_new_witness_width_flag_real_activity_and_RT_gates(self):
++        value={'schema':'voxshift32-actual-engine-witness-v1','passed':True,
++               'selector':5,'requested':5,'compiled':2,'storage':1,'update':1,'startup':1,
++               'maximum_pending':7,'replay_requested':1,'replay_compiled':1,
++               'snapshot_flag':1,'expected_snapshot_flag':1,'rate':44100,'frames':11025,
++               'floats_per_frame':10,'output_and_eight_stems_bytes':441000,'latency_samples':0,
++               'finite_output':True,'adaptive_active':True,'adaptive_samples':11025,
++               'crossing_samples':11025,'yin_samples':11025,'yin_estimate_sample':100,
++               'pitch_updates':1,'model_updates':1,'target_updates':1,
++               'tick_allocations':0,'tick_frees':0,'reset_allocations':0,'reset_frees':0,
++               'model_failures':0,'filter_failures':0,'future_reads':0,'stale_reads':0,
++               'RealtimeEngine_size':3012384,'RealtimeEngine_align':8,
++               'model_gain_l':1.,'model_gain_r':1.,'forced_allocation_control':False}
++        policy.check_engine(value,1,'native')
++        for key,bad in [('floats_per_frame',2),('output_and_eight_stems_bytes',88200),
++                        ('snapshot_flag',0),('adaptive_active',False),('tick_allocations',1),
++                        ('reset_frees',1),('future_reads',1),('latency_samples',2048)]:
++            with self.subTest(field=key):
++                changed=dict(value);changed[key]=bad
++                with self.assertRaises(ValueError):policy.check_engine(changed,1,'native')
++
++    def test_numeric_input_callback_and_percentile_functions_are_unchanged(self):
++        original=Path('/private/tmp/voxshift-interleave30-qualification')
++        pairs=[('compare_interleave30.py','compare_snapshot32.py',
++                ('source','cases','timing_case_order','observe_pitch','pitch_check','describe')),
++               ('admit_interleave30.py','admit_snapshot32.py',('callbacks','probe_child'))]
++        for before,after,names in pairs:
++            left=ast.parse((original/before).read_text());right=ast.parse((HERE/after).read_text())
++            old={n.name:ast.dump(n,include_attributes=False) for n in left.body if isinstance(n,ast.FunctionDef)}
++            new={n.name:ast.dump(n,include_attributes=False) for n in right.body if isinstance(n,ast.FunctionDef)}
++            for name in names:
++                with self.subTest(function=name):self.assertEqual(old[name],new[name])
++
++
++if __name__=='__main__':unittest.main()
