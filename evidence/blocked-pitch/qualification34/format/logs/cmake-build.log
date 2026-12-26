@@ -1,0 +1,855 @@
+[0/2] Re-checking globbed directories...
+[1/42] Building CXX object CMakeFiles/VoxShift.dir/Users/cnolet/Documents/New_project_2/FATSTACK-build/JUCE/modules/juce_audio_processors/juce_audio_processors.mm.o
+[2/42] Building CXX object CMakeFiles/VoxShift.dir/PluginProcessor.cpp.o
+In file included from /private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/PluginProcessor.cpp:4:
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../framework/mpc_plugin.h:227:25: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+  227 |                 if (max == min) return 0.0f;
+      |                     ~~~ ^  ~~~
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../framework/mpc_plugin.h:505:60: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+  505 |         auto put = [this](int i, float plain) { if (get(i) != plain) { set(i, plain); notifyHostParameterChanged(i); } };
+      |                                                     ~~~~~~ ^  ~~~~~
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../framework/mpc_plugin.h:716:32: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+  716 |             if (get(mpe_.lock) != lock) { set(mpe_.lock, lock); notifyHostParameterChanged(mpe_.lock); }
+      |                 ~~~~~~~~~~~~~~ ^  ~~~~
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../framework/mpc_plugin.h:743:38: warning: implicit conversion changes signedness: 'const char' to 'unsigned char' [-Wsign-conversion]
+  743 |                 for (unsigned char c : v)
+      |                                    ~ ^
+In file included from /private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/PluginProcessor.cpp:16:
+In file included from /private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoxShift.cpp:4:
+In file included from /private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoxShiftRenderer.h:61:
+In file included from /private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/LowLatencyVoiceEngine.h:4:
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:54:65: warning: implicit conversion from 'int' to 'float' may lose precision [-Wimplicit-int-float-conversion]
+   54 |         const int hi=std::min(250,int(std::ceil(sr_/(decimation_*65)))+1),lo=std::max(2,int(sr_/(decimation_*1000)));
+      |                                                    ~ ~~~~~~~~~~~^~~
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:54:109: warning: implicit conversion from 'int' to 'float' may lose precision [-Wimplicit-int-float-conversion]
+   54 |         const int hi=std::min(250,int(std::ceil(sr_/(decimation_*65)))+1),lo=std::max(2,int(sr_/(decimation_*1000)));
+      |                                                                                                ~ ~~~~~~~~~~~^~~~~
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:56:54: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+   56 |         for(int j=0;j<256;++j){float v=ring_[(pos_+j)%512];energy+=v*v;}
+      |                                        ~~~~~ ~~~~~~~~^~~~
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:60:92: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+   60 |             float d=0;for(int j=0;j<256;++j){float e=ring_[(pos_+j)%512]-ring_[(pos_+j+lag)%512];d+=e*e;}
+      |                                                                          ~~~~~ ~~~~~~~~~~~~^~~~
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:60:68: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+   60 |             float d=0;for(int j=0;j<256;++j){float e=ring_[(pos_+j)%512]-ring_[(pos_+j+lag)%512];d+=e*e;}
+      |                                                      ~~~~~ ~~~~~~~~^~~~
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:61:26: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+   61 |             sum+=d;diff_[lag]=sum>1.e-20f?d*lag/sum:1;
+      |                    ~~~~~ ^~~
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:61:45: warning: implicit conversion from 'int' to 'float' may lose precision [-Wimplicit-int-float-conversion]
+   61 |             sum+=d;diff_[lag]=sum>1.e-20f?d*lag/sum:1;
+      |                                            ~^~~
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:64:46: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+   64 |         for(int lag=lo;lag<hi;++lag)if(diff_[lag]<0.15f){
+      |                                        ~~~~~ ^~~
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:65:39: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+   65 |             while(lag+1<=hi&&diff_[lag+1]<diff_[lag])++lag;
+      |                              ~~~~~ ~~~^~
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:65:49: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+   65 |             while(lag+1<=hi&&diff_[lag+1]<diff_[lag])++lag;
+      |                                           ~~~~~ ^~~
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:70:75: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+   70 |         if(best>1&&best<hi){float d=diff_[best-1]-2*diff_[best]+diff_[best+1];
+      |                                                                 ~~~~~ ~~~~^~
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:70:59: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+   70 |         if(best>1&&best<hi){float d=diff_[best-1]-2*diff_[best]+diff_[best+1];
+      |                                                     ~~~~~ ^~~~
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:70:47: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+   70 |         if(best>1&&best<hi){float d=diff_[best-1]-2*diff_[best]+diff_[best+1];
+      |                                     ~~~~~ ~~~~^~
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:71:78: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+   71 |             if(std::fabs(d)>1.e-9f)delta=bound(0.5f*(diff_[best-1]-diff_[best+1])/d,-0.5f,0.5f);}
+      |                                                                    ~~~~~ ~~~~^~
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:71:64: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+   71 |             if(std::fabs(d)>1.e-9f)delta=bound(0.5f*(diff_[best-1]-diff_[best+1])/d,-0.5f,0.5f);}
+      |                                                      ~~~~~ ~~~~^~
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:72:30: warning: implicit conversion from 'int' to 'float' may lose precision [-Wimplicit-int-float-conversion]
+   72 |         hz=sr_/(decimation_*(best+delta));voiced=true;
+      |                              ^~~~~
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:72:17: warning: implicit conversion from 'int' to 'float' may lose precision [-Wimplicit-int-float-conversion]
+   72 |         hz=sr_/(decimation_*(best+delta));voiced=true;
+      |                 ^~~~~~~~~~~~
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:81:27: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+   81 |         decimate_=0;ring_[pos_]=c_;pos_=(pos_+1)%512;
+      |                     ~~~~~ ^~~~
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:231:82: warning: implicit conversion from 'int' to 'float' may lose precision [-Wimplicit-int-float-conversion]
+  231 |         x=bound(x,0,B-1);int i=int(x);return a[i]+(a[std::min(i+1,B-1)]-a[i])*(x-i);
+      |                                                                                 ~^
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:231:75: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+  231 |         x=bound(x,0,B-1);int i=int(x);return a[i]+(a[std::min(i+1,B-1)]-a[i])*(x-i);
+      |                                                                         ~ ^
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:231:54: warning: implicit conversion changes signedness: 'const int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+  231 |         x=bound(x,0,B-1);int i=int(x);return a[i]+(a[std::min(i+1,B-1)]-a[i])*(x-i);
+      |                                                    ~ ^~~~~~~~~~~~~~~~~
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:231:48: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+  231 |         x=bound(x,0,B-1);int i=int(x);return a[i]+(a[std::min(i+1,B-1)]-a[i])*(x-i);
+      |                                              ~ ^
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:234:50: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+  234 |         float sum=0;for(int k=0;k<B;++k){sum+=in[k];prefix[k]=sum;}
+      |                                               ~~ ^
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:234:60: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+  234 |         float sum=0;for(int k=0;k<B;++k){sum+=in[k];prefix[k]=sum;}
+      |                                                     ~~~~~~ ^
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:235:76: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+  235 |         for(int k=0;k<B;++k){int a=std::max(0,k-r),b=std::min(B-1,k+r);out[k]=(prefix[b]-(a?prefix[a-1]:0))/(b-a+1);}
+      |                                                                        ~~~ ^
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:235:113: warning: implicit conversion from 'int' to 'value_type' (aka 'float') may lose precision [-Wimplicit-int-float-conversion]
+  235 |         for(int k=0;k<B;++k){int a=std::max(0,k-r),b=std::min(B-1,k+r);out[k]=(prefix[b]-(a?prefix[a-1]:0))/(b-a+1);}
+      |                                                                                                            ~ ~~~^~
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:235:101: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+  235 |         for(int k=0;k<B;++k){int a=std::max(0,k-r),b=std::min(B-1,k+r);out[k]=(prefix[b]-(a?prefix[a-1]:0))/(b-a+1);}
+      |                                                                                             ~~~~~~ ~^~
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:235:87: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+  235 |         for(int k=0;k<B;++k){int a=std::max(0,k-r),b=std::min(B-1,k+r);out[k]=(prefix[b]-(a?prefix[a-1]:0))/(b-a+1);}
+      |                                                                                ~~~~~~ ^
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:318:73: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+  318 |             for(int j=0;j<N;++j)s.spectrum[j]={s.input[(pos_+j)%N]*win_[j],0};
+      |                                                                    ~~~~ ^
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:318:64: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+  318 |             for(int j=0;j<N;++j)s.spectrum[j]={s.input[(pos_+j)%N]*win_[j],0};
+      |                                                ~       ~~~~~~~~^~
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:318:44: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+  318 |             for(int j=0;j<N;++j)s.spectrum[j]={s.input[(pos_+j)%N]*win_[j],0};
+      |                                 ~          ^
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:321:36: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+  321 |                 if(!identity)s.mag[k]=std::abs(s.spectrum[k]);
+      |                              ~     ^
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:321:59: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+  321 |                 if(!identity)s.mag[k]=std::abs(s.spectrum[k]);
+      |                                                ~          ^
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:322:25: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+  322 |                 s.angle[k]=std::arg(s.spectrum[k]);
+      |                 ~       ^
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:322:48: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+  322 |                 s.angle[k]=std::arg(s.spectrum[k]);
+      |                                     ~          ^
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:323:37: warning: implicit conversion from 'int' to 'float' may lose precision [-Wimplicit-int-float-conversion]
+  323 |                 float expected=2*pi*k*H/N;s.freq[k]=(expected+wrap(s.angle[k]-s.last[k]-expected))/H;s.last[k]=s.angle[k];
+      |                                    ~^
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:323:50: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+  323 |                 float expected=2*pi*k*H/N;s.freq[k]=(expected+wrap(s.angle[k]-s.last[k]-expected))/H;s.last[k]=s.angle[k];
+      |                                           ~      ^
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:323:86: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+  323 |                 float expected=2*pi*k*H/N;s.freq[k]=(expected+wrap(s.angle[k]-s.last[k]-expected))/H;s.last[k]=s.angle[k];
+      |                                                                               ~      ^
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:323:76: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+  323 |                 float expected=2*pi*k*H/N;s.freq[k]=(expected+wrap(s.angle[k]-s.last[k]-expected))/H;s.last[k]=s.angle[k];
+      |                                                                    ~       ^
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:323:109: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+  323 |                 float expected=2*pi*k*H/N;s.freq[k]=(expected+wrap(s.angle[k]-s.last[k]-expected))/H;s.last[k]=s.angle[k];
+      |                                                                                                      ~      ^
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:323:120: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+  323 |                 float expected=2*pi*k*H/N;s.freq[k]=(expected+wrap(s.angle[k]-s.last[k]-expected))/H;s.last[k]=s.angle[k];
+      |                                                                                                                ~       ^
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:330:80: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+  330 |                 for(int k=0;k<B;++k){if(k>0&&k<B-1&&s.mag[k]>s.mag[k-1]&&s.mag[k]>=s.mag[k+1])last=k;s.peak[k]=last;}
+      |                                                                          ~     ^
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:330:91: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+  330 |                 for(int k=0;k<B;++k){if(k>0&&k<B-1&&s.mag[k]>s.mag[k-1]&&s.mag[k]>=s.mag[k+1])last=k;s.peak[k]=last;}
+      |                                                                                    ~     ~^~
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:330:59: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+  330 |                 for(int k=0;k<B;++k){if(k>0&&k<B-1&&s.mag[k]>s.mag[k-1]&&s.mag[k]>=s.mag[k+1])last=k;s.peak[k]=last;}
+      |                                                     ~     ^
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:330:69: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+  330 |                 for(int k=0;k<B;++k){if(k>0&&k<B-1&&s.mag[k]>s.mag[k-1]&&s.mag[k]>=s.mag[k+1])last=k;s.peak[k]=last;}
+      |                                                              ~     ~^~
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:330:109: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+  330 |                 for(int k=0;k<B;++k){if(k>0&&k<B-1&&s.mag[k]>s.mag[k-1]&&s.mag[k]>=s.mag[k+1])last=k;s.peak[k]=last;}
+      |                                                                                                      ~      ^
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:335:63: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+  335 |                     if(k>0&&k<B-1&&s.mag[k]>s.mag[k-1]&&s.mag[k]>=s.mag[k+1])next=k;
+      |                                                         ~     ^
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:335:74: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+  335 |                     if(k>0&&k<B-1&&s.mag[k]>s.mag[k-1]&&s.mag[k]>=s.mag[k+1])next=k;
+      |                                                                   ~     ~^~
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:335:42: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+  335 |                     if(k>0&&k<B-1&&s.mag[k]>s.mag[k-1]&&s.mag[k]>=s.mag[k+1])next=k;
+      |                                    ~     ^
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:335:52: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+  335 |                     if(k>0&&k<B-1&&s.mag[k]>s.mag[k-1]&&s.mag[k]>=s.mag[k+1])next=k;
+      |                                             ~     ~^~
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:336:40: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+  336 |                     if(next-k<k-s.peak[k])s.peak[k]=next;
+      |                                 ~      ^
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:336:50: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+  336 |                     if(next-k<k-s.peak[k])s.peak[k]=next;
+      |                                           ~      ^
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:338:25: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+  338 |                 s.phase[k]=first_?s.angle[k]:wrap(s.phase[k]+s.freq[k]*ratio*H);
+      |                 ~       ^
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:338:43: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+  338 |                 s.phase[k]=first_?s.angle[k]:wrap(s.phase[k]+s.freq[k]*ratio*H);
+      |                                   ~       ^
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:338:69: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+  338 |                 s.phase[k]=first_?s.angle[k]:wrap(s.phase[k]+s.freq[k]*ratio*H);
+      |                                                              ~      ^
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:338:59: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+  338 |                 s.phase[k]=first_?s.angle[k]:wrap(s.phase[k]+s.freq[k]*ratio*H);
+      |                                                   ~       ^
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:346:32: warning: implicit conversion from 'int' to 'float' may lose precision [-Wimplicit-int-float-conversion]
+  346 |                     float dest=k*ratio;if(dest>=B-1)break;
+      |                                ^~
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:347:88: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+  347 |                     float correction=bound(sample(s.env,dest/fr)/std::max(1.e-5f,s.env[k]),0.05f,20);
+      |                                                                                  ~     ^
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:348:43: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+  348 |                     float amplitude=s.mag[k]*correction;int peak=s.peak[k];float phase=s.phase[peak]+s.angle[k]-s.angle[peak];
+      |                                     ~     ^
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:348:73: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+  348 |                     float amplitude=s.mag[k]*correction;int peak=s.peak[k];float phase=s.phase[peak]+s.angle[k]-s.angle[peak];
+      |                                                                  ~      ^
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:348:121: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+  348 |                     float amplitude=s.mag[k]*correction;int peak=s.peak[k];float phase=s.phase[peak]+s.angle[k]-s.angle[peak];
+      |                                                                                                                 ~       ^~~~
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:348:110: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+  348 |                     float amplitude=s.mag[k]*correction;int peak=s.peak[k];float phase=s.phase[peak]+s.angle[k]-s.angle[peak];
+      |                                                                                                      ~       ^
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:348:96: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+  348 |                     float amplitude=s.mag[k]*correction;int peak=s.peak[k];float phase=s.phase[peak]+s.angle[k]-s.angle[peak];
+      |                                                                                        ~       ^~~~
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:349:125: warning: implicit conversion from 'int' to 'float' may lose precision [-Wimplicit-int-float-conversion]
+  349 |                     std::complex<float> z(amplitude*std::cos(phase),amplitude*std::sin(phase));int j=int(dest);float f=dest-j;
+      |                                                                                                                            ~^
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:350:29: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+  350 |                     s.synth[j]+=z*(1-f);s.synth[j+1]+=z*f;
+      |                     ~       ^
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:350:50: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+  350 |                     s.synth[j]+=z*(1-f);s.synth[j+1]+=z*f;
+      |                                         ~       ~^~
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:352:140: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+  352 |                 s.synth[0]={s.synth[0].real(),0};s.synth[N/2]={s.synth[N/2].real(),0};for(int k=1;k<N/2;++k)s.synth[N-k]=std::conj(s.synth[k]);
+      |                                                                                                                                    ~       ^
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:352:118: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+  352 |                 s.synth[0]={s.synth[0].real(),0};s.synth[N/2]={s.synth[N/2].real(),0};for(int k=1;k<N/2;++k)s.synth[N-k]=std::conj(s.synth[k]);
+      |                                                                                                             ~       ~^~
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:375:50: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+  375 |             for(int j=0;j<N;++j)s.ola[(outPos_+j)%(N*2)]+=s.synth[j].real()*win_[j]/3;
+      |                                 ~     ~~~~~~~~~~~^~~~~~
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:375:82: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+  375 |             for(int j=0;j<N;++j)s.ola[(outPos_+j)%(N*2)]+=s.synth[j].real()*win_[j]/3;
+      |                                                                             ~~~~ ^
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:375:67: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+  375 |             for(int j=0;j<N;++j)s.ola[(outPos_+j)%(N*2)]+=s.synth[j].real()*win_[j]/3;
+      |                                                           ~       ^
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:387:34: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+  387 |         for(int j=0;j<N;++j)win_[j]=0.5f-0.5f*std::cos(2*pi*j/N);
+      |                             ~~~~ ^
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:387:61: warning: implicit conversion from 'int' to 'float' may lose precision [-Wimplicit-int-float-conversion]
+  387 |         for(int j=0;j<N;++j)win_[j]=0.5f-0.5f*std::cos(2*pi*j/N);
+      |                                                            ~^
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:455:45: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+  455 |         for(int ch=0;ch<2;++ch){auto& s=ch_[ch];float dry=dsp_lab::runtime::exchangeDelay(s.dry,std::size_t(pos_),in[ch]);s.input[pos_]=in[ch];
+      |                                         ~~~ ^~
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:455:131: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+  455 |         for(int ch=0;ch<2;++ch){auto& s=ch_[ch];float dry=dsp_lab::runtime::exchangeDelay(s.dry,std::size_t(pos_),in[ch]);s.input[pos_]=in[ch];
+      |                                                                                                                           ~       ^~~~
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:456:29: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+  456 |             float wet=s.ola[outPos_];s.ola[outPos_]=0;
+      |                       ~     ^~~~~~~
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:456:44: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+  456 |             float wet=s.ola[outPos_];s.ola[outPos_]=0;
+      |                                      ~     ^~~~~~~
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:494:48: warning: implicit conversion changes signedness: 'const int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+  494 |             const float dry=ch_[channel].input[current];
+      |                             ~~~                ^~~~~~~
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:494:33: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+  494 |             const float dry=ch_[channel].input[current];
+      |                             ~~~ ^~~~~~~
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:497:98: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+  497 |             const float dc=dsp_lab::runtime::dcBlock(driven,immediateDcX_[channel],immediateDcY_[channel],dcCoef_);
+      |                                                                                    ~~~~~~~~~~~~~ ^~~~~~~
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:497:75: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+  497 |             const float dc=dsp_lab::runtime::dcBlock(driven,immediateDcX_[channel],immediateDcY_[channel],dcCoef_);
+      |                                                             ~~~~~~~~~~~~~ ^~~~~~~
+In file included from /private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/PluginProcessor.cpp:16:
+In file included from /private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoxShift.cpp:4:
+In file included from /private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoxShiftRenderer.h:61:
+In file included from /private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/LowLatencyVoiceEngine.h:5:
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/CycleEnvelopePolicy.h:440:23: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+  440 |                 if (P == F || magnitude == 0.) value = source;
+      |                     ~ ^  ~
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/CycleEnvelopePolicy.h:532:23: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+  532 |                 if (P == F || magnitude == 0.) value = source;
+      |                     ~ ^  ~
+In file included from /private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/PluginProcessor.cpp:16:
+In file included from /private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoxShift.cpp:4:
+In file included from /private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoxShiftRenderer.h:61:
+In file included from /private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/LowLatencyVoiceEngine.h:9:
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/AdaptiveVoiceTracker.h:281:42: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+  281 |             previousSelected.frequencyHz != result_.selected.frequencyHz;
+      |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~ ^  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/PluginProcessor.cpp:16:
+In file included from /private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoxShift.cpp:4:
+In file included from /private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoxShiftRenderer.h:61:
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/LowLatencyVoiceEngine.h:230:40: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+  230 |     static_assert(SignificantAmplitude == ExtendedCycleEnvelopePolicy::r4FloorRatio,
+      |                   ~~~~~~~~~~~~~~~~~~~~ ^  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/LowLatencyVoiceEngine.h:1359:39: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+ 1359 |                 &&external->sampleRate==rate_&&std::isfinite(external->sourceHz)
+      |                   ~~~~~~~~~~~~~~~~~~~~^ ~~~~~
+In file included from /private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/PluginProcessor.cpp:16:
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoxShift.cpp:185:21: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+  185 |         if(requested==previous){couplingUpdate_.store(false,std::memory_order_release);return;}
+      |            ~~~~~~~~~^ ~~~~~~~~
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/PluginProcessor.cpp:42:24: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+   42 |         if (normalized == native.getNormalised(nativeIndex)) return;
+      |             ~~~~~~~~~~ ^  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/PluginProcessor.cpp:176:61: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+  176 |         if (version == "3" && values[3] >= .5f && values[1] != values[2]) return;
+      |                                                   ~~~~~~~~~ ^  ~~~~~~~~~
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/PluginProcessor.cpp:245:62: warning: implicit conversion from 'int' to 'float' may lose precision [-Wimplicit-int-float-conversion]
+  245 |         const juce::Point<float> centre(x + width * .5f, y + height * .5f);
+      |                                                              ^~~~~~ ~
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/PluginProcessor.cpp:245:58: warning: implicit conversion from 'int' to 'float' may lose precision [-Wimplicit-int-float-conversion]
+  245 |         const juce::Point<float> centre(x + width * .5f, y + height * .5f);
+      |                                                          ^ ~
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/PluginProcessor.cpp:245:45: warning: implicit conversion from 'int' to 'float' may lose precision [-Wimplicit-int-float-conversion]
+  245 |         const juce::Point<float> centre(x + width * .5f, y + height * .5f);
+      |                                             ^~~~~ ~
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/PluginProcessor.cpp:245:41: warning: implicit conversion from 'int' to 'float' may lose precision [-Wimplicit-int-float-conversion]
+  245 |         const juce::Point<float> centre(x + width * .5f, y + height * .5f);
+      |                                         ^ ~
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/PluginProcessor.cpp:248:37: warning: implicit conversion from 'int' to 'float' may lose precision [-Wimplicit-int-float-conversion]
+  248 |             const float a = start + tick * (end - start) / 20;
+      |                                     ^~~~ ~
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/PluginProcessor.cpp:375:24: warning: non-static data member 'processor' of 'VoxShiftEditor' shadows member inherited from type 'AudioProcessorEditor' [-Wshadow-field]
+  375 |     VoxShiftProcessor& processor;
+      |                        ^
+/Users/cnolet/Documents/New project 2/FATSTACK-build/JUCE/modules/juce_audio_processors/processors/juce_AudioProcessorEditor.h:68:21: note: declared here
+   68 |     AudioProcessor& processor;
+      |                     ^
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/PluginProcessor.cpp:316:26: warning: implicit conversion from 'int' to 'float' may lose precision [-Wimplicit-int-float-conversion]
+  316 |         const float sx = getWidth() / 1000.0f, sy = getHeight() / 500.0f;
+      |                          ^~~~~~~~~~ ~
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/PluginProcessor.cpp:316:53: warning: implicit conversion from 'int' to 'float' may lose precision [-Wimplicit-int-float-conversion]
+  316 |         const float sx = getWidth() / 1000.0f, sy = getHeight() / 500.0f;
+      |                                                     ^~~~~~~~~~~ ~
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/PluginProcessor.cpp:336:68: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+  336 |             const juce::String label=processor.linkedEngineOffset()!=0 ? "LEGACY FORMANT TARGET  " : "LINKED FORMANT TARGET  ";
+      |                                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^ ~
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/PluginProcessor.cpp:351:26: warning: implicit conversion from 'int' to 'float' may lose precision [-Wimplicit-int-float-conversion]
+  351 |         const float sx = getWidth() / 1000.0f, sy = getHeight() / 500.0f;
+      |                          ^~~~~~~~~~ ~
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/PluginProcessor.cpp:351:53: warning: implicit conversion from 'int' to 'float' may lose precision [-Wimplicit-int-float-conversion]
+  351 |         const float sx = getWidth() / 1000.0f, sy = getHeight() / 500.0f;
+      |                                                     ^~~~~~~~~~~ ~
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/PluginProcessor.cpp:352:192: warning: implicit conversion from 'int' to 'float' may lose precision [-Wimplicit-int-float-conversion]
+  352 |         auto bounds = [sx, sy](int x, int y, int width, int height) { return juce::Rectangle<int>(juce::roundToInt(x*sx), juce::roundToInt(y*sy), juce::roundToInt(width*sx), juce::roundToInt(height*sy)); };
+      |                                                                                                                                                                                                ^~~~~~~
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/PluginProcessor.cpp:352:164: warning: implicit conversion from 'int' to 'float' may lose precision [-Wimplicit-int-float-conversion]
+  352 |         auto bounds = [sx, sy](int x, int y, int width, int height) { return juce::Rectangle<int>(juce::roundToInt(x*sx), juce::roundToInt(y*sy), juce::roundToInt(width*sx), juce::roundToInt(height*sy)); };
+      |                                                                                                                                                                    ^~~~~~
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/PluginProcessor.cpp:352:140: warning: implicit conversion from 'int' to 'float' may lose precision [-Wimplicit-int-float-conversion]
+  352 |         auto bounds = [sx, sy](int x, int y, int width, int height) { return juce::Rectangle<int>(juce::roundToInt(x*sx), juce::roundToInt(y*sy), juce::roundToInt(width*sx), juce::roundToInt(height*sy)); };
+      |                                                                                                                                            ^~
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/PluginProcessor.cpp:352:116: warning: implicit conversion from 'int' to 'float' may lose precision [-Wimplicit-int-float-conversion]
+  352 |         auto bounds = [sx, sy](int x, int y, int width, int height) { return juce::Rectangle<int>(juce::roundToInt(x*sx), juce::roundToInt(y*sy), juce::roundToInt(width*sx), juce::roundToInt(height*sy)); };
+      |                                                                                                                    ^~
+In file included from /private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/PluginProcessor.cpp:16:
+In file included from /private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoxShift.cpp:4:
+In file included from /private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoxShiftRenderer.h:61:
+In file included from /private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/LowLatencyVoiceEngine.h:5:
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/CycleEnvelopePolicy.h:532:23: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+  532 |                 if (P == F || magnitude == 0.) value = source;
+      |                     ~ ^  ~
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/LowLatencyVoiceEngine.h:603:42: note: in instantiation of member function 'vox::BasicCycleEnvelopePolicy<4095>::targetCoefficientWithOriginalMagnitude' requested here
+  603 |                 }else if(!model.envelope.targetCoefficientWithOriginalMagnitude(model.spectrum[std::size_t(h)],magnitude,h,P,F,value))return false;
+      |                                          ^
+109 warnings generated.
+[3/42] Building CXX object CMakeFiles/VoxShift.dir/Users/cnolet/Documents/New_project_2/FATSTACK-build/JUCE/modules/juce_gui_extra/juce_gui_extra.mm.o
+[4/42] Building CXX object CMakeFiles/VoxShift.dir/Users/cnolet/Documents/New_project_2/FATSTACK-build/JUCE/modules/juce_graphics/juce_graphics_Harfbuzz.cpp.o
+[5/42] Building C object CMakeFiles/VoxShift.dir/Users/cnolet/Documents/New_project_2/FATSTACK-build/JUCE/modules/juce_graphics/juce_graphics_Sheenbidi.c.o
+[6/42] Building CXX object CMakeFiles/VoxShift.dir/Users/cnolet/Documents/New_project_2/FATSTACK-build/JUCE/modules/juce_gui_basics/juce_gui_basics.mm.o
+[7/42] Building CXX object CMakeFiles/VoxShift.dir/Users/cnolet/Documents/New_project_2/FATSTACK-build/JUCE/modules/juce_events/juce_events.mm.o
+[8/42] Building CXX object CMakeFiles/VoxShift.dir/Users/cnolet/Documents/New_project_2/FATSTACK-build/JUCE/modules/juce_core/juce_core_CompilationTime.cpp.o
+[9/42] Building CXX object CMakeFiles/VoxShift.dir/Users/cnolet/Documents/New_project_2/FATSTACK-build/JUCE/modules/juce_core/juce_core.mm.o
+[10/42] Building CXX object CMakeFiles/VoxShift.dir/Users/cnolet/Documents/New_project_2/FATSTACK-build/JUCE/modules/juce_data_structures/juce_data_structures.mm.o
+[11/42] Building CXX object CMakeFiles/VoxShift.dir/Users/cnolet/Documents/New_project_2/FATSTACK-build/JUCE/modules/juce_audio_processors_headless/juce_audio_processors_headless_ara.cpp.o
+[12/42] Building CXX object CMakeFiles/VoxShift.dir/Users/cnolet/Documents/New_project_2/FATSTACK-build/JUCE/modules/juce_audio_processors_headless/juce_audio_processors_headless_lv2_libs.cpp.o
+[13/42] Building CXX object CMakeFiles/VoxShift.dir/Users/cnolet/Documents/New_project_2/FATSTACK-build/JUCE/modules/juce_graphics/juce_graphics.mm.o
+[14/42] Building CXX object CMakeFiles/VoxShift.dir/Users/cnolet/Documents/New_project_2/FATSTACK-build/JUCE/modules/juce_audio_processors_headless/juce_audio_processors_headless.mm.o
+[15/42] Building CXX object CMakeFiles/VoxShift.dir/Users/cnolet/Documents/New_project_2/FATSTACK-build/JUCE/modules/juce_audio_basics/juce_audio_basics.mm.o
+[16/42] Building CXX object CMakeFiles/VoxShift.dir/Users/cnolet/Documents/New_project_2/FATSTACK-build/JUCE/modules/juce_audio_utils/juce_audio_utils.mm.o
+[17/42] Building CXX object CMakeFiles/VoxShift.dir/Users/cnolet/Documents/New_project_2/FATSTACK-build/JUCE/modules/juce_audio_formats/juce_audio_formats.mm.o
+[18/42] Building CXX object CMakeFiles/VoxShift.dir/Users/cnolet/Documents/New_project_2/FATSTACK-build/JUCE/modules/juce_audio_devices/juce_audio_devices.mm.o
+[19/42] Linking CXX static library VoxShift_artefacts/Release/libVoxShift_SharedCode.a
+[20/42] Copying OS X Content VoxShift_artefacts/Release/VST3/VoxShift.vst3/Contents/Resources/Content/DSP-Lab-LICENSE.txt
+[21/42] Copying OS X Content VoxShift_artefacts/Release/VST3/VoxShift.vst3/Contents/Resources/Content/JUCE-LICENSE.md
+[22/42] Copying OS X Content VoxShift_artefacts/Release/VST3/VoxShift.vst3/Contents/Resources/Content/THIRD_PARTY_NOTICES.md
+[23/42] Copying OS X Content VoxShift_artefacts/Release/VST3/VoxShift.vst3/Contents/Resources/Content/VoxShift-LICENSE.txt
+[24/42] Copying OS X Content VoxShift_artefacts/Release/VST3/VoxShift.vst3/Contents/Resources/Content/VoxShift-MPC-SDK-LICENSE.txt
+[25/42] Building CXX object CMakeFiles/VoxShift_vst3_helper.dir/Users/cnolet/Documents/New_project_2/FATSTACK-build/JUCE/modules/juce_audio_plugin_client/VST3/juce_VST3ManifestHelper.mm.o
+In file included from /Users/cnolet/Documents/New project 2/FATSTACK-build/JUCE/modules/juce_audio_plugin_client/VST3/juce_VST3ManifestHelper.mm:35:
+In file included from /Users/cnolet/Documents/New project 2/FATSTACK-build/JUCE/modules/juce_audio_plugin_client/VST3/juce_VST3ManifestHelper.cpp:47:
+In file included from /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/functional:601:
+In file included from /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/vector:363:
+In file included from /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/locale:203:
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__locale_dir/wstring_convert.h:179:1: warning: 'wstring_convert<std::codecvt_utf8_utf16<char16_t>, char16_t>' is deprecated [-Wdeprecated-declarations]
+  179 | wstring_convert<_Codecvt, _Elem, _WideAlloc, _ByteAlloc>::to_bytes(const _Elem* __frm, const _Elem* __frm_end) {
+      | ^
+/Users/cnolet/Documents/New project 2/FATSTACK-build/JUCE/modules/juce_audio_processors_headless/format_types/VST3_SDK/public.sdk/source/common/commonstringconvert.cpp:72:22: note: in instantiation of member function 'std::wstring_convert<std::codecvt_utf8_utf16<char16_t>, char16_t>::to_bytes' requested here
+   72 |         return converter ().to_bytes (reinterpret_cast<const UTF16Type*> (str.data ()),
+      |                             ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__locale_dir/wstring_convert.h:34:7: note: 'wstring_convert<std::codecvt_utf8_utf16<char16_t>, char16_t>' has been explicitly marked deprecated here
+   34 | class _LIBCPP_DEPRECATED_IN_CXX17 wstring_convert {
+      |       ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__config:540:41: note: expanded from macro '_LIBCPP_DEPRECATED_IN_CXX17'
+  540 | #    define _LIBCPP_DEPRECATED_IN_CXX17 _LIBCPP_DEPRECATED
+      |                                         ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__config:504:49: note: expanded from macro '_LIBCPP_DEPRECATED'
+  504 | #      define _LIBCPP_DEPRECATED __attribute__((__deprecated__))
+      |                                                 ^
+1 warning generated.
+[26/42] Linking CXX executable VoxShift_vst3_helper
+[27/42] Generating VoxShift_artefacts/JuceLibraryCode/VoxShift_VST3/PkgInfo
+[28/42] Building CXX object CMakeFiles/VoxShift_VST3.dir/Users/cnolet/Documents/New_project_2/FATSTACK-build/JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_AAX_utils.cpp.o
+[29/42] Building CXX object CMakeFiles/VoxShift_VST3.dir/Users/cnolet/Documents/New_project_2/FATSTACK-build/JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_ARA.cpp.o
+[30/42] Building CXX object CMakeFiles/VoxShift_VST3.dir/Users/cnolet/Documents/New_project_2/FATSTACK-build/JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_Standalone.cpp.o
+[31/42] Building CXX object CMakeFiles/VoxShift_VST3.dir/Users/cnolet/Documents/New_project_2/FATSTACK-build/JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_Unity.cpp.o
+[32/42] Building CXX object CMakeFiles/VoxShift_VST3.dir/Users/cnolet/Documents/New_project_2/FATSTACK-build/JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_AAX.mm.o
+[33/42] Building CXX object CMakeFiles/VoxShift_VST3.dir/Users/cnolet/Documents/New_project_2/FATSTACK-build/JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_AU_1.mm.o
+[34/42] Building CXX object CMakeFiles/VoxShift_VST3.dir/Users/cnolet/Documents/New_project_2/FATSTACK-build/JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_AU_2.mm.o
+[35/42] Building CXX object CMakeFiles/VoxShift_VST3.dir/Users/cnolet/Documents/New_project_2/FATSTACK-build/JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_AUv3.mm.o
+[36/42] Building CXX object CMakeFiles/VoxShift_VST3.dir/Users/cnolet/Documents/New_project_2/FATSTACK-build/JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_LV2.mm.o
+[37/42] Building CXX object CMakeFiles/VoxShift_VST3.dir/Users/cnolet/Documents/New_project_2/FATSTACK-build/JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_VST2.mm.o
+[38/42] Building CXX object CMakeFiles/VoxShiftAdapterTests.dir/AdapterTests.cpp.o
+In file included from <built-in>:551:
+<command line>:16:9: warning: 'JUCE_STANDALONE_APPLICATION' macro redefined [-Wmacro-redefined]
+   16 | #define JUCE_STANDALONE_APPLICATION JucePlugin_Build_Standalone
+      |         ^
+<command line>:15:9: note: previous definition is here
+   15 | #define JUCE_STANDALONE_APPLICATION 1
+      |         ^
+In file included from /private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/AdapterTests.cpp:4:
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../framework/mpc_plugin.h:227:25: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+  227 |                 if (max == min) return 0.0f;
+      |                     ~~~ ^  ~~~
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../framework/mpc_plugin.h:505:60: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+  505 |         auto put = [this](int i, float plain) { if (get(i) != plain) { set(i, plain); notifyHostParameterChanged(i); } };
+      |                                                     ~~~~~~ ^  ~~~~~
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../framework/mpc_plugin.h:716:32: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+  716 |             if (get(mpe_.lock) != lock) { set(mpe_.lock, lock); notifyHostParameterChanged(mpe_.lock); }
+      |                 ~~~~~~~~~~~~~~ ^  ~~~~
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../framework/mpc_plugin.h:743:38: warning: implicit conversion changes signedness: 'const char' to 'unsigned char' [-Wsign-conversion]
+  743 |                 for (unsigned char c : v)
+      |                                    ~ ^
+In file included from /private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/AdapterTests.cpp:29:
+In file included from /private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoxShift.cpp:4:
+In file included from /private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoxShiftRenderer.h:61:
+In file included from /private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/LowLatencyVoiceEngine.h:4:
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:54:65: warning: implicit conversion from 'int' to 'float' may lose precision [-Wimplicit-int-float-conversion]
+   54 |         const int hi=std::min(250,int(std::ceil(sr_/(decimation_*65)))+1),lo=std::max(2,int(sr_/(decimation_*1000)));
+      |                                                    ~ ~~~~~~~~~~~^~~
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:54:109: warning: implicit conversion from 'int' to 'float' may lose precision [-Wimplicit-int-float-conversion]
+   54 |         const int hi=std::min(250,int(std::ceil(sr_/(decimation_*65)))+1),lo=std::max(2,int(sr_/(decimation_*1000)));
+      |                                                                                                ~ ~~~~~~~~~~~^~~~~
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:56:54: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+   56 |         for(int j=0;j<256;++j){float v=ring_[(pos_+j)%512];energy+=v*v;}
+      |                                        ~~~~~ ~~~~~~~~^~~~
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:60:92: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+   60 |             float d=0;for(int j=0;j<256;++j){float e=ring_[(pos_+j)%512]-ring_[(pos_+j+lag)%512];d+=e*e;}
+      |                                                                          ~~~~~ ~~~~~~~~~~~~^~~~
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:60:68: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+   60 |             float d=0;for(int j=0;j<256;++j){float e=ring_[(pos_+j)%512]-ring_[(pos_+j+lag)%512];d+=e*e;}
+      |                                                      ~~~~~ ~~~~~~~~^~~~
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:61:26: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+   61 |             sum+=d;diff_[lag]=sum>1.e-20f?d*lag/sum:1;
+      |                    ~~~~~ ^~~
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:61:45: warning: implicit conversion from 'int' to 'float' may lose precision [-Wimplicit-int-float-conversion]
+   61 |             sum+=d;diff_[lag]=sum>1.e-20f?d*lag/sum:1;
+      |                                            ~^~~
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:64:46: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+   64 |         for(int lag=lo;lag<hi;++lag)if(diff_[lag]<0.15f){
+      |                                        ~~~~~ ^~~
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:65:39: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+   65 |             while(lag+1<=hi&&diff_[lag+1]<diff_[lag])++lag;
+      |                              ~~~~~ ~~~^~
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:65:49: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+   65 |             while(lag+1<=hi&&diff_[lag+1]<diff_[lag])++lag;
+      |                                           ~~~~~ ^~~
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:70:75: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+   70 |         if(best>1&&best<hi){float d=diff_[best-1]-2*diff_[best]+diff_[best+1];
+      |                                                                 ~~~~~ ~~~~^~
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:70:59: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+   70 |         if(best>1&&best<hi){float d=diff_[best-1]-2*diff_[best]+diff_[best+1];
+      |                                                     ~~~~~ ^~~~
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:70:47: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+   70 |         if(best>1&&best<hi){float d=diff_[best-1]-2*diff_[best]+diff_[best+1];
+      |                                     ~~~~~ ~~~~^~
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:71:78: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+   71 |             if(std::fabs(d)>1.e-9f)delta=bound(0.5f*(diff_[best-1]-diff_[best+1])/d,-0.5f,0.5f);}
+      |                                                                    ~~~~~ ~~~~^~
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:71:64: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+   71 |             if(std::fabs(d)>1.e-9f)delta=bound(0.5f*(diff_[best-1]-diff_[best+1])/d,-0.5f,0.5f);}
+      |                                                      ~~~~~ ~~~~^~
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:72:30: warning: implicit conversion from 'int' to 'float' may lose precision [-Wimplicit-int-float-conversion]
+   72 |         hz=sr_/(decimation_*(best+delta));voiced=true;
+      |                              ^~~~~
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:72:17: warning: implicit conversion from 'int' to 'float' may lose precision [-Wimplicit-int-float-conversion]
+   72 |         hz=sr_/(decimation_*(best+delta));voiced=true;
+      |                 ^~~~~~~~~~~~
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:81:27: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+   81 |         decimate_=0;ring_[pos_]=c_;pos_=(pos_+1)%512;
+      |                     ~~~~~ ^~~~
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:231:82: warning: implicit conversion from 'int' to 'float' may lose precision [-Wimplicit-int-float-conversion]
+  231 |         x=bound(x,0,B-1);int i=int(x);return a[i]+(a[std::min(i+1,B-1)]-a[i])*(x-i);
+      |                                                                                 ~^
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:231:75: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+  231 |         x=bound(x,0,B-1);int i=int(x);return a[i]+(a[std::min(i+1,B-1)]-a[i])*(x-i);
+      |                                                                         ~ ^
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:231:54: warning: implicit conversion changes signedness: 'const int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+  231 |         x=bound(x,0,B-1);int i=int(x);return a[i]+(a[std::min(i+1,B-1)]-a[i])*(x-i);
+      |                                                    ~ ^~~~~~~~~~~~~~~~~
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:231:48: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+  231 |         x=bound(x,0,B-1);int i=int(x);return a[i]+(a[std::min(i+1,B-1)]-a[i])*(x-i);
+      |                                              ~ ^
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:234:50: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+  234 |         float sum=0;for(int k=0;k<B;++k){sum+=in[k];prefix[k]=sum;}
+      |                                               ~~ ^
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:234:60: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+  234 |         float sum=0;for(int k=0;k<B;++k){sum+=in[k];prefix[k]=sum;}
+      |                                                     ~~~~~~ ^
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:235:76: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+  235 |         for(int k=0;k<B;++k){int a=std::max(0,k-r),b=std::min(B-1,k+r);out[k]=(prefix[b]-(a?prefix[a-1]:0))/(b-a+1);}
+      |                                                                        ~~~ ^
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:235:113: warning: implicit conversion from 'int' to 'value_type' (aka 'float') may lose precision [-Wimplicit-int-float-conversion]
+  235 |         for(int k=0;k<B;++k){int a=std::max(0,k-r),b=std::min(B-1,k+r);out[k]=(prefix[b]-(a?prefix[a-1]:0))/(b-a+1);}
+      |                                                                                                            ~ ~~~^~
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:235:101: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+  235 |         for(int k=0;k<B;++k){int a=std::max(0,k-r),b=std::min(B-1,k+r);out[k]=(prefix[b]-(a?prefix[a-1]:0))/(b-a+1);}
+      |                                                                                             ~~~~~~ ~^~
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:235:87: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+  235 |         for(int k=0;k<B;++k){int a=std::max(0,k-r),b=std::min(B-1,k+r);out[k]=(prefix[b]-(a?prefix[a-1]:0))/(b-a+1);}
+      |                                                                                ~~~~~~ ^
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:318:73: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+  318 |             for(int j=0;j<N;++j)s.spectrum[j]={s.input[(pos_+j)%N]*win_[j],0};
+      |                                                                    ~~~~ ^
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:318:64: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+  318 |             for(int j=0;j<N;++j)s.spectrum[j]={s.input[(pos_+j)%N]*win_[j],0};
+      |                                                ~       ~~~~~~~~^~
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:318:44: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+  318 |             for(int j=0;j<N;++j)s.spectrum[j]={s.input[(pos_+j)%N]*win_[j],0};
+      |                                 ~          ^
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:321:36: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+  321 |                 if(!identity)s.mag[k]=std::abs(s.spectrum[k]);
+      |                              ~     ^
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:321:59: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+  321 |                 if(!identity)s.mag[k]=std::abs(s.spectrum[k]);
+      |                                                ~          ^
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:322:25: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+  322 |                 s.angle[k]=std::arg(s.spectrum[k]);
+      |                 ~       ^
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:322:48: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+  322 |                 s.angle[k]=std::arg(s.spectrum[k]);
+      |                                     ~          ^
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:323:37: warning: implicit conversion from 'int' to 'float' may lose precision [-Wimplicit-int-float-conversion]
+  323 |                 float expected=2*pi*k*H/N;s.freq[k]=(expected+wrap(s.angle[k]-s.last[k]-expected))/H;s.last[k]=s.angle[k];
+      |                                    ~^
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:323:50: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+  323 |                 float expected=2*pi*k*H/N;s.freq[k]=(expected+wrap(s.angle[k]-s.last[k]-expected))/H;s.last[k]=s.angle[k];
+      |                                           ~      ^
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:323:86: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+  323 |                 float expected=2*pi*k*H/N;s.freq[k]=(expected+wrap(s.angle[k]-s.last[k]-expected))/H;s.last[k]=s.angle[k];
+      |                                                                               ~      ^
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:323:76: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+  323 |                 float expected=2*pi*k*H/N;s.freq[k]=(expected+wrap(s.angle[k]-s.last[k]-expected))/H;s.last[k]=s.angle[k];
+      |                                                                    ~       ^
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:323:109: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+  323 |                 float expected=2*pi*k*H/N;s.freq[k]=(expected+wrap(s.angle[k]-s.last[k]-expected))/H;s.last[k]=s.angle[k];
+      |                                                                                                      ~      ^
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:323:120: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+  323 |                 float expected=2*pi*k*H/N;s.freq[k]=(expected+wrap(s.angle[k]-s.last[k]-expected))/H;s.last[k]=s.angle[k];
+      |                                                                                                                ~       ^
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:330:80: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+  330 |                 for(int k=0;k<B;++k){if(k>0&&k<B-1&&s.mag[k]>s.mag[k-1]&&s.mag[k]>=s.mag[k+1])last=k;s.peak[k]=last;}
+      |                                                                          ~     ^
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:330:91: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+  330 |                 for(int k=0;k<B;++k){if(k>0&&k<B-1&&s.mag[k]>s.mag[k-1]&&s.mag[k]>=s.mag[k+1])last=k;s.peak[k]=last;}
+      |                                                                                    ~     ~^~
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:330:59: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+  330 |                 for(int k=0;k<B;++k){if(k>0&&k<B-1&&s.mag[k]>s.mag[k-1]&&s.mag[k]>=s.mag[k+1])last=k;s.peak[k]=last;}
+      |                                                     ~     ^
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:330:69: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+  330 |                 for(int k=0;k<B;++k){if(k>0&&k<B-1&&s.mag[k]>s.mag[k-1]&&s.mag[k]>=s.mag[k+1])last=k;s.peak[k]=last;}
+      |                                                              ~     ~^~
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:330:109: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+  330 |                 for(int k=0;k<B;++k){if(k>0&&k<B-1&&s.mag[k]>s.mag[k-1]&&s.mag[k]>=s.mag[k+1])last=k;s.peak[k]=last;}
+      |                                                                                                      ~      ^
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:335:63: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+  335 |                     if(k>0&&k<B-1&&s.mag[k]>s.mag[k-1]&&s.mag[k]>=s.mag[k+1])next=k;
+      |                                                         ~     ^
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:335:74: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+  335 |                     if(k>0&&k<B-1&&s.mag[k]>s.mag[k-1]&&s.mag[k]>=s.mag[k+1])next=k;
+      |                                                                   ~     ~^~
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:335:42: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+  335 |                     if(k>0&&k<B-1&&s.mag[k]>s.mag[k-1]&&s.mag[k]>=s.mag[k+1])next=k;
+      |                                    ~     ^
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:335:52: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+  335 |                     if(k>0&&k<B-1&&s.mag[k]>s.mag[k-1]&&s.mag[k]>=s.mag[k+1])next=k;
+      |                                             ~     ~^~
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:336:40: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+  336 |                     if(next-k<k-s.peak[k])s.peak[k]=next;
+      |                                 ~      ^
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:336:50: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+  336 |                     if(next-k<k-s.peak[k])s.peak[k]=next;
+      |                                           ~      ^
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:338:25: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+  338 |                 s.phase[k]=first_?s.angle[k]:wrap(s.phase[k]+s.freq[k]*ratio*H);
+      |                 ~       ^
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:338:43: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+  338 |                 s.phase[k]=first_?s.angle[k]:wrap(s.phase[k]+s.freq[k]*ratio*H);
+      |                                   ~       ^
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:338:69: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+  338 |                 s.phase[k]=first_?s.angle[k]:wrap(s.phase[k]+s.freq[k]*ratio*H);
+      |                                                              ~      ^
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:338:59: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+  338 |                 s.phase[k]=first_?s.angle[k]:wrap(s.phase[k]+s.freq[k]*ratio*H);
+      |                                                   ~       ^
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:346:32: warning: implicit conversion from 'int' to 'float' may lose precision [-Wimplicit-int-float-conversion]
+  346 |                     float dest=k*ratio;if(dest>=B-1)break;
+      |                                ^~
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:347:88: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+  347 |                     float correction=bound(sample(s.env,dest/fr)/std::max(1.e-5f,s.env[k]),0.05f,20);
+      |                                                                                  ~     ^
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:348:43: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+  348 |                     float amplitude=s.mag[k]*correction;int peak=s.peak[k];float phase=s.phase[peak]+s.angle[k]-s.angle[peak];
+      |                                     ~     ^
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:348:73: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+  348 |                     float amplitude=s.mag[k]*correction;int peak=s.peak[k];float phase=s.phase[peak]+s.angle[k]-s.angle[peak];
+      |                                                                  ~      ^
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:348:121: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+  348 |                     float amplitude=s.mag[k]*correction;int peak=s.peak[k];float phase=s.phase[peak]+s.angle[k]-s.angle[peak];
+      |                                                                                                                 ~       ^~~~
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:348:110: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+  348 |                     float amplitude=s.mag[k]*correction;int peak=s.peak[k];float phase=s.phase[peak]+s.angle[k]-s.angle[peak];
+      |                                                                                                      ~       ^
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:348:96: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+  348 |                     float amplitude=s.mag[k]*correction;int peak=s.peak[k];float phase=s.phase[peak]+s.angle[k]-s.angle[peak];
+      |                                                                                        ~       ^~~~
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:349:125: warning: implicit conversion from 'int' to 'float' may lose precision [-Wimplicit-int-float-conversion]
+  349 |                     std::complex<float> z(amplitude*std::cos(phase),amplitude*std::sin(phase));int j=int(dest);float f=dest-j;
+      |                                                                                                                            ~^
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:350:29: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+  350 |                     s.synth[j]+=z*(1-f);s.synth[j+1]+=z*f;
+      |                     ~       ^
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:350:50: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+  350 |                     s.synth[j]+=z*(1-f);s.synth[j+1]+=z*f;
+      |                                         ~       ~^~
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:352:140: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+  352 |                 s.synth[0]={s.synth[0].real(),0};s.synth[N/2]={s.synth[N/2].real(),0};for(int k=1;k<N/2;++k)s.synth[N-k]=std::conj(s.synth[k]);
+      |                                                                                                                                    ~       ^
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:352:118: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+  352 |                 s.synth[0]={s.synth[0].real(),0};s.synth[N/2]={s.synth[N/2].real(),0};for(int k=1;k<N/2;++k)s.synth[N-k]=std::conj(s.synth[k]);
+      |                                                                                                             ~       ~^~
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:375:50: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+  375 |             for(int j=0;j<N;++j)s.ola[(outPos_+j)%(N*2)]+=s.synth[j].real()*win_[j]/3;
+      |                                 ~     ~~~~~~~~~~~^~~~~~
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:375:82: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+  375 |             for(int j=0;j<N;++j)s.ola[(outPos_+j)%(N*2)]+=s.synth[j].real()*win_[j]/3;
+      |                                                                             ~~~~ ^
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:375:67: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+  375 |             for(int j=0;j<N;++j)s.ola[(outPos_+j)%(N*2)]+=s.synth[j].real()*win_[j]/3;
+      |                                                           ~       ^
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:387:34: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+  387 |         for(int j=0;j<N;++j)win_[j]=0.5f-0.5f*std::cos(2*pi*j/N);
+      |                             ~~~~ ^
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:387:61: warning: implicit conversion from 'int' to 'float' may lose precision [-Wimplicit-int-float-conversion]
+  387 |         for(int j=0;j<N;++j)win_[j]=0.5f-0.5f*std::cos(2*pi*j/N);
+      |                                                            ~^
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:455:45: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+  455 |         for(int ch=0;ch<2;++ch){auto& s=ch_[ch];float dry=dsp_lab::runtime::exchangeDelay(s.dry,std::size_t(pos_),in[ch]);s.input[pos_]=in[ch];
+      |                                         ~~~ ^~
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:455:131: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+  455 |         for(int ch=0;ch<2;++ch){auto& s=ch_[ch];float dry=dsp_lab::runtime::exchangeDelay(s.dry,std::size_t(pos_),in[ch]);s.input[pos_]=in[ch];
+      |                                                                                                                           ~       ^~~~
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:456:29: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+  456 |             float wet=s.ola[outPos_];s.ola[outPos_]=0;
+      |                       ~     ^~~~~~~
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:456:44: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+  456 |             float wet=s.ola[outPos_];s.ola[outPos_]=0;
+      |                                      ~     ^~~~~~~
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:494:48: warning: implicit conversion changes signedness: 'const int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+  494 |             const float dry=ch_[channel].input[current];
+      |                             ~~~                ^~~~~~~
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:494:33: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+  494 |             const float dry=ch_[channel].input[current];
+      |                             ~~~ ^~~~~~~
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:497:98: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+  497 |             const float dc=dsp_lab::runtime::dcBlock(driven,immediateDcX_[channel],immediateDcY_[channel],dcCoef_);
+      |                                                                                    ~~~~~~~~~~~~~ ^~~~~~~
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoiceEngine.h:497:75: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+  497 |             const float dc=dsp_lab::runtime::dcBlock(driven,immediateDcX_[channel],immediateDcY_[channel],dcCoef_);
+      |                                                             ~~~~~~~~~~~~~ ^~~~~~~
+In file included from /private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/AdapterTests.cpp:29:
+In file included from /private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoxShift.cpp:4:
+In file included from /private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoxShiftRenderer.h:61:
+In file included from /private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/LowLatencyVoiceEngine.h:5:
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/CycleEnvelopePolicy.h:440:23: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+  440 |                 if (P == F || magnitude == 0.) value = source;
+      |                     ~ ^  ~
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/CycleEnvelopePolicy.h:532:23: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+  532 |                 if (P == F || magnitude == 0.) value = source;
+      |                     ~ ^  ~
+In file included from /private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/AdapterTests.cpp:29:
+In file included from /private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoxShift.cpp:4:
+In file included from /private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoxShiftRenderer.h:61:
+In file included from /private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/LowLatencyVoiceEngine.h:9:
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/AdaptiveVoiceTracker.h:281:42: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+  281 |             previousSelected.frequencyHz != result_.selected.frequencyHz;
+      |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~ ^  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/AdapterTests.cpp:29:
+In file included from /private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoxShift.cpp:4:
+In file included from /private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoxShiftRenderer.h:61:
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/LowLatencyVoiceEngine.h:230:40: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+  230 |     static_assert(SignificantAmplitude == ExtendedCycleEnvelopePolicy::r4FloorRatio,
+      |                   ~~~~~~~~~~~~~~~~~~~~ ^  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/LowLatencyVoiceEngine.h:1359:39: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+ 1359 |                 &&external->sampleRate==rate_&&std::isfinite(external->sourceHz)
+      |                   ~~~~~~~~~~~~~~~~~~~~^ ~~~~~
+In file included from /private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/AdapterTests.cpp:29:
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoxShift.cpp:185:21: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+  185 |         if(requested==previous){couplingUpdate_.store(false,std::memory_order_release);return;}
+      |            ~~~~~~~~~^ ~~~~~~~~
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/AdapterTests.cpp:121:40: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+  121 |         require(loaded.getNormalised(2)==loaded.getNormalised(1),"Legacy linked knobs are not equal");
+      |                 ~~~~~~~~~~~~~~~~~~~~~~~^ ~~~~~~~~~~~~~~~~~~~~~~~
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/AdapterTests.cpp:122:44: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+  122 |         require(loaded.linkedEngineOffset()==oldFormant,"Legacy exact engine offset lost");
+      |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~^ ~~~~~~~~~~
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/AdapterTests.cpp:126:44: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+  126 |         require(loaded.linkedEngineOffset()==oldFormant,"Repeated Link-on delivery discarded legacy overflow");
+      |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~^ ~~~~~~~~~~
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/AdapterTests.cpp:131:42: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+  131 |         require(restored.getNormalised(1)==loaded.getNormalised(1)&&restored.getNormalised(2)==loaded.getNormalised(2)
+      |                 ~~~~~~~~~~~~~~~~~~~~~~~~~^ ~~~~~~~~~~~~~~~~~~~~~~~
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/AdapterTests.cpp:131:94: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+  131 |         require(restored.getNormalised(1)==loaded.getNormalised(1)&&restored.getNormalised(2)==loaded.getNormalised(2)
+      |                                                                     ~~~~~~~~~~~~~~~~~~~~~~~~~^ ~~~~~~~~~~~~~~~~~~~~~~~
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/AdapterTests.cpp:132:44: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+  132 |             &&restored.linkedEngineOffset()==oldFormant,"Current native state lost migrated target");
+      |               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^ ~~~~~~~~~~
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/AdapterTests.cpp:157:44: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+  157 |             &&restored.linkedEngineOffset()==0&&restored.linkedFormantTarget()==9,
+      |               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^ ~
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/AdapterTests.cpp:157:79: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+  157 |             &&restored.linkedEngineOffset()==0&&restored.linkedFormantTarget()==9,
+      |                                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^ ~
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/AdapterTests.cpp:166:45: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+  166 |         require(toggled.linkedEngineOffset()==0&&toggled.getNormalised(1)==before&&toggled.getNormalised(2)==before,
+      |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^ ~
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/AdapterTests.cpp:166:74: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+  166 |         require(toggled.linkedEngineOffset()==0&&toggled.getNormalised(1)==before&&toggled.getNormalised(2)==before,
+      |                                                  ~~~~~~~~~~~~~~~~~~~~~~~~^ ~~~~~~
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/AdapterTests.cpp:166:108: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+  166 |         require(toggled.linkedEngineOffset()==0&&toggled.getNormalised(1)==before&&toggled.getNormalised(2)==before,
+      |                                                                                    ~~~~~~~~~~~~~~~~~~~~~~~~^ ~~~~~~
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/AdapterTests.cpp:169:41: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+  169 |         require(toggled.getNormalised(1)==before&&toggled.getNormalised(2)==before&&toggled.linkedEngineOffset()==0,
+      |                 ~~~~~~~~~~~~~~~~~~~~~~~~^ ~~~~~~
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/AdapterTests.cpp:169:75: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+  169 |         require(toggled.getNormalised(1)==before&&toggled.getNormalised(2)==before&&toggled.linkedEngineOffset()==0,
+      |                                                   ~~~~~~~~~~~~~~~~~~~~~~~~^ ~~~~~~
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/AdapterTests.cpp:169:113: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+  169 |         require(toggled.getNormalised(1)==before&&toggled.getNormalised(2)==before&&toggled.linkedEngineOffset()==0,
+      |                                                                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^ ~
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/AdapterTests.cpp:194:67: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+  194 |                 require(processor->getParameters()[i]->getValue() == native.getNormalised(i), "Factory values differ");
+      |                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ ^  ~~~~~~~~~~~~~~~~~~~~~~~
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/AdapterTests.cpp:214:81: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+  214 |             require(processor->getParameters()[static_cast<int>(i)]->getValue() == saved[i], "State lost an edited Float control");
+      |                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ ^  ~~~~~~~~
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/AdapterTests.cpp:218:81: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+  218 |             require(processor->getParameters()[static_cast<int>(i)]->getValue() == saved[i], "Invalid state partially changed controls");
+      |                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ ^  ~~~~~~~~
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/AdapterTests.cpp:229:85: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+  229 |                 require(processor->getParameters()[static_cast<int>(i)]->getValue() == saved[i],
+      |                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ ^  ~~~~~~~~
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/AdapterTests.cpp:313:34: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+  313 |             require(normalized(1)==pitch && normalized(2)==formant,"Linked visible pair/readback differs");
+      |                     ~~~~~~~~~~~~~^ ~~~~~
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/AdapterTests.cpp:313:58: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+  313 |             require(normalized(1)==pitch && normalized(2)==formant,"Linked visible pair/readback differs");
+      |                                             ~~~~~~~~~~~~~^ ~~~~~~~
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/AdapterTests.cpp:343:53: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+  343 |                 require(rapidNative.getNormalised(1)==requested&&rapidNative.getNormalised(2)==requested,
+      |                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^ ~~~~~~~~~
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/AdapterTests.cpp:343:94: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+  343 |                 require(rapidNative.getNormalised(1)==requested&&rapidNative.getNormalised(2)==requested,
+      |                                                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^ ~~~~~~~~~
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/AdapterTests.cpp:346:57: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+  346 |                 require(rapidNative.linkedEngineOffset()==0,"Rapid linked gesture retained an engine offset");
+      |                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^ ~
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/AdapterTests.cpp:405:30: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+  405 |         require(normalized(7)==0,"Temporary host bypass changed saved Bypass control");
+      |                 ~~~~~~~~~~~~~^ ~
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/AdapterTests.cpp:407:30: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+  407 |         require(normalized(7)==0,"Temporary host bypass latched on after normal processing");
+      |                 ~~~~~~~~~~~~~^ ~
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/AdapterTests.cpp:409:30: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+  409 |         require(normalized(7)==1,"Temporary host bypass lost configured user Bypass");
+      |                 ~~~~~~~~~~~~~^ ~
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/AdapterTests.cpp:423:34: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+  423 |             require(normalized(7)==0,"Host bypass audio pass changed persistent Bypass");
+      |                     ~~~~~~~~~~~~~^ ~
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/AdapterTests.cpp:472:117: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+  472 |             require(currentXml->getIntAttribute("version")==3&&float(currentXml->getDoubleAttribute("linkedOffset"))==offset,"Legacy VST3 linked offset not saved in schema3");
+      |                                                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^ ~~~~~~
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/AdapterTests.cpp:480:64: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+  480 |             require(adopted->getDoubleAttribute("linkedOffset")==0,"Linked Pitch gesture retained legacy VST3 offset");
+      |                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^ ~
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/AdapterTests.cpp:484:64: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+  484 |             require(adopted->getDoubleAttribute("linkedOffset")==0,"Linked Formant gesture retained legacy VST3 offset");
+      |                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^ ~
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/AdapterTests.cpp:526:46: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+  526 |         require(visibleSliders[0]->getValue()==6&&visibleSliders[1]->getValue()==6,"Link enable did not visibly snap Formant to Pitch");
+      |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^ ~
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/AdapterTests.cpp:526:80: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+  526 |         require(visibleSliders[0]->getValue()==6&&visibleSliders[1]->getValue()==6,"Link enable did not visibly snap Formant to Pitch");
+      |                                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^ ~
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/AdapterTests.cpp:529:46: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+  529 |         require(visibleSliders[0]->getValue()==12&&visibleSliders[1]->getValue()==12,"Pitch gesture did not move both visible knobs to maximum");
+      |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^ ~~
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/AdapterTests.cpp:529:81: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+  529 |         require(visibleSliders[0]->getValue()==12&&visibleSliders[1]->getValue()==12,"Pitch gesture did not move both visible knobs to maximum");
+      |                                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^ ~~
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/AdapterTests.cpp:532:46: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+  532 |         require(visibleSliders[0]->getValue()==3&&visibleSliders[1]->getValue()==3,"Formant gesture did not move both visible knobs");
+      |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^ ~
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/AdapterTests.cpp:532:80: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+  532 |         require(visibleSliders[0]->getValue()==3&&visibleSliders[1]->getValue()==3,"Formant gesture did not move both visible knobs");
+      |                                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^ ~
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/AdapterTests.cpp:537:38: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+  537 |                 require(normalized(1)==normalized(2),"Rapid editor gesture left unequal canonical controls");
+      |                         ~~~~~~~~~~~~~^ ~~~~~~~~~~~~~
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/AdapterTests.cpp:541:54: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+  541 |                 require(visibleSliders[0]->getValue()==accepted&&visibleSliders[1]->getValue()==accepted,
+      |                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^ ~~~~~~~~
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/AdapterTests.cpp:541:95: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+  541 |                 require(visibleSliders[0]->getValue()==accepted&&visibleSliders[1]->getValue()==accepted,
+      |                                                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^ ~~~~~~~~
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/AdapterTests.cpp:565:63: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+  565 |             require(processor->getParameters()[4]->getValue() == mode * .5f, "Mode click did not reach audio control");
+      |                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ ^  ~~~~~~~~~~
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/AdapterTests.cpp:565:66: warning: implicit conversion from 'int' to 'float' may lose precision [-Wimplicit-int-float-conversion]
+  565 |             require(processor->getParameters()[4]->getValue() == mode * .5f, "Mode click did not reach audio control");
+      |                                                                  ^~~~ ~
+In file included from /private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/AdapterTests.cpp:29:
+In file included from /private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoxShift.cpp:4:
+In file included from /private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/VoxShiftRenderer.h:61:
+In file included from /private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/LowLatencyVoiceEngine.h:5:
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/CycleEnvelopePolicy.h:532:23: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+  532 |                 if (P == F || magnitude == 0.) value = source;
+      |                     ~ ^  ~
+/private/tmp/voxshift-blocked34-vst3-qualification/source/desktop/../plugins/VoxShift/src/LowLatencyVoiceEngine.h:603:42: note: in instantiation of member function 'vox::BasicCycleEnvelopePolicy<4095>::targetCoefficientWithOriginalMagnitude' requested here
+  603 |                 }else if(!model.envelope.targetCoefficientWithOriginalMagnitude(model.spectrum[std::size_t(h)],magnitude,h,P,F,value))return false;
+      |                                          ^
+134 warnings generated.
+[39/42] Linking CXX executable VoxShiftAdapterTests_artefacts/Release/VoxShiftAdapterTests
+[40/42] Building CXX object CMakeFiles/VoxShift_VST3.dir/Users/cnolet/Documents/New_project_2/FATSTACK-build/JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_VST3.mm.o
+[41/42] Linking CXX CFBundle shared module VoxShift_artefacts/Release/VST3/VoxShift.vst3/Contents/MacOS/VoxShift
+/private/tmp/voxshift-blocked34-vst3-qualification/cmake-build/VoxShift_artefacts/Release/VST3/VoxShift.vst3: code has no resources but signature indicates they must be present
+-- Replacing invalid signature with ad-hoc signature
+/private/tmp/voxshift-blocked34-vst3-qualification/cmake-build/VoxShift_artefacts/Release/VST3/VoxShift.vst3: replacing existing signature
+removing moduleinfo.json
+creating /private/tmp/voxshift-blocked34-vst3-qualification/cmake-build/VoxShift_artefacts/Release/VST3/VoxShift.vst3
+/private/tmp/voxshift-blocked34-vst3-qualification/cmake-build/VoxShift_artefacts/Release/VST3/VoxShift.vst3: replacing existing signature

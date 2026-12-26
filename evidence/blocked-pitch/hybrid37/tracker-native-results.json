@@ -1,0 +1,150 @@
+{
+  "schema": "voxshift-hybrid37-tracker-native-v1",
+  "scope": "Focused native detector correctness only; no full-engine quality, performance, device or promotion claim.",
+  "cases": [
+    {
+      "contraction": "on",
+      "build": {
+        "argv": [
+          "clang++",
+          "-isystem",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+          "-std=c++17",
+          "-O2",
+          "-Wall",
+          "-Wextra",
+          "-pthread",
+          "-DVOXSHIFT_RESEARCH_SKIP_NON_R4_METADATA=1",
+          "-DVOXSHIFT_RESEARCH_ENVELOPE_MAGNITUDE_CACHE=1",
+          "-DVOXSHIFT_RESEARCH_SETTLED_GENERATION_READS=0",
+          "-DVOXSHIFT_RESEARCH_INTERVAL_CAPTURE_ONLY=0",
+          "-DVOXSHIFT_RESEARCH_NEGATIVE_DIFFERENCE_REPAIR=0",
+          "-DVOXSHIFT_RESEARCH_PREPARED_FLOAT_DELTAS=0",
+          "-DVOXSHIFT_RESEARCH_PAIRED_CACHE_EVALUATION=0",
+          "-DVOXSHIFT_RESEARCH_POWER_CACHE_EVALUATION=2",
+          "-DVOXSHIFT_RESEARCH_CACHE_OWNS_GEOMETRY=1",
+          "-DVOXSHIFT_RESEARCH_ENVELOPE_INTERIOR_WEIGHTS=1",
+          "-DVOXSHIFT_RESEARCH_PITCH_BACKEND=6",
+          "-DVOXSHIFT_RESEARCH_CAPTURE_ENVELOPE_PEAK_REUSE=1",
+          "-DVOXSHIFT_RESEARCH_TARGET_MAGNITUDE_REUSE=1",
+          "-DVOXSHIFT_RESEARCH_NATURAL_SOURCE_MAGNITUDE=1",
+          "-DVOXSHIFT_RESEARCH_COMPACT_RNE_SPLINE_FACTORS=1",
+          "-DVOXSHIFT_RESEARCH_NATURAL_SINGLE_DIVIDE=1",
+          "-DVOXSHIFT_RESEARCH_BOUNDED_NATURAL_EXP=1",
+          "-DVOXSHIFT_RESEARCH_CONTROL_RATIO_MEMO=1",
+          "-DVOXSHIFT_STUDIO_RENDERER=0",
+          "-DVOXSHIFT_GUIDED_STEREO_RENDERER=0",
+          "-DVOXSHIFT_RUNTIME_PROFILE=3",
+          "-DVOXSHIFT_RESEARCH_PAIRED_REAL_FFT=1",
+          "-DVOXSHIFT_RESEARCH_CACHED_READ_SESSION=1",
+          "-DVOXSHIFT_RESEARCH_BINARY_SOURCE_PRODUCT=0",
+          "-DVOXSHIFT_RESEARCH_CERTIFIED_PERIODIC=0",
+          "-DVOXSHIFT_RESEARCH_BATCHED_PITCH_STARTUP=1",
+          "-DVOXSHIFT_RESEARCH_BOUNDED_COMPLEX_MAGNITUDE=1",
+          "-DVOXSHIFT_RESEARCH_CROSSING_RESULT_SNAPSHOT=1",
+          "-I/private/tmp/voxshift-budget36/dsp-lab/src/dsp_lab/include",
+          "-I/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/plugins/VoxShift/src",
+          "-I/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/framework",
+          "-ffp-contract=on",
+          "tests/hybrid_voice_tracker_probe.cpp",
+          "-o",
+          "/private/tmp/voxshift-hybrid37/tracker-on"
+        ],
+        "exit": 0
+      },
+      "check": {
+        "schema": "voxshift-hybrid37-tracker-check-v1",
+        "pass": true,
+        "exact_same_sample_snapshots": 100000,
+        "exact_batched_events": 2835,
+        "freshness_boundaries": true,
+        "high_f0_crossings": true,
+        "epoch_gap_invalid_reset": true,
+        "actual_worker_fp": true,
+        "callback_new": 0,
+        "performance_run": false
+      },
+      "binary_sha256": "5b30fddab35a7ede9cd99d8e75ab5a7bd8644793aabcc91920d9a4aa8e50db46"
+    },
+    {
+      "contraction": "off",
+      "build": {
+        "argv": [
+          "clang++",
+          "-isystem",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+          "-std=c++17",
+          "-O2",
+          "-Wall",
+          "-Wextra",
+          "-pthread",
+          "-DVOXSHIFT_RESEARCH_SKIP_NON_R4_METADATA=1",
+          "-DVOXSHIFT_RESEARCH_ENVELOPE_MAGNITUDE_CACHE=1",
+          "-DVOXSHIFT_RESEARCH_SETTLED_GENERATION_READS=0",
+          "-DVOXSHIFT_RESEARCH_INTERVAL_CAPTURE_ONLY=0",
+          "-DVOXSHIFT_RESEARCH_NEGATIVE_DIFFERENCE_REPAIR=0",
+          "-DVOXSHIFT_RESEARCH_PREPARED_FLOAT_DELTAS=0",
+          "-DVOXSHIFT_RESEARCH_PAIRED_CACHE_EVALUATION=0",
+          "-DVOXSHIFT_RESEARCH_POWER_CACHE_EVALUATION=2",
+          "-DVOXSHIFT_RESEARCH_CACHE_OWNS_GEOMETRY=1",
+          "-DVOXSHIFT_RESEARCH_ENVELOPE_INTERIOR_WEIGHTS=1",
+          "-DVOXSHIFT_RESEARCH_PITCH_BACKEND=6",
+          "-DVOXSHIFT_RESEARCH_CAPTURE_ENVELOPE_PEAK_REUSE=1",
+          "-DVOXSHIFT_RESEARCH_TARGET_MAGNITUDE_REUSE=1",
+          "-DVOXSHIFT_RESEARCH_NATURAL_SOURCE_MAGNITUDE=1",
+          "-DVOXSHIFT_RESEARCH_COMPACT_RNE_SPLINE_FACTORS=1",
+          "-DVOXSHIFT_RESEARCH_NATURAL_SINGLE_DIVIDE=1",
+          "-DVOXSHIFT_RESEARCH_BOUNDED_NATURAL_EXP=1",
+          "-DVOXSHIFT_RESEARCH_CONTROL_RATIO_MEMO=1",
+          "-DVOXSHIFT_STUDIO_RENDERER=0",
+          "-DVOXSHIFT_GUIDED_STEREO_RENDERER=0",
+          "-DVOXSHIFT_RUNTIME_PROFILE=3",
+          "-DVOXSHIFT_RESEARCH_PAIRED_REAL_FFT=1",
+          "-DVOXSHIFT_RESEARCH_CACHED_READ_SESSION=1",
+          "-DVOXSHIFT_RESEARCH_BINARY_SOURCE_PRODUCT=0",
+          "-DVOXSHIFT_RESEARCH_CERTIFIED_PERIODIC=0",
+          "-DVOXSHIFT_RESEARCH_BATCHED_PITCH_STARTUP=1",
+          "-DVOXSHIFT_RESEARCH_BOUNDED_COMPLEX_MAGNITUDE=1",
+          "-DVOXSHIFT_RESEARCH_CROSSING_RESULT_SNAPSHOT=1",
+          "-I/private/tmp/voxshift-budget36/dsp-lab/src/dsp_lab/include",
+          "-I/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/plugins/VoxShift/src",
+          "-I/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/framework",
+          "-ffp-contract=off",
+          "tests/hybrid_voice_tracker_probe.cpp",
+          "-o",
+          "/private/tmp/voxshift-hybrid37/tracker-off"
+        ],
+        "exit": 0
+      },
+      "check": {
+        "schema": "voxshift-hybrid37-tracker-check-v1",
+        "pass": true,
+        "exact_same_sample_snapshots": 100000,
+        "exact_batched_events": 2835,
+        "freshness_boundaries": true,
+        "high_f0_crossings": true,
+        "epoch_gap_invalid_reset": true,
+        "actual_worker_fp": true,
+        "callback_new": 0,
+        "performance_run": false
+      },
+      "binary_sha256": "2c3f92d8f14f005e5effe9a262e3765bab77e35f4b1ec3b44ff83907eb985514"
+    }
+  ],
+  "sources": {
+    "plugins/VoxShift/src/HybridVoiceTracker.h": "b22c516202b70077b3bca5082dde0325a9332404db6bde25e94061c5be4d06b0",
+    "tests/hybrid_voice_tracker_probe.cpp": "79e2f0471631152f002500e85c859ed4c7229ece5ceb7c8b1a16b0e935f13cce"
+  },
+  "cleanup": [
+    {
+      "path": "/private/tmp/voxshift-hybrid37/tracker-on",
+      "removed": true,
+      "reason": "completed owned focused correctness binary; reproducible from retained argv/source"
+    },
+    {
+      "path": "/private/tmp/voxshift-hybrid37/tracker-off",
+      "removed": true,
+      "reason": "completed owned focused correctness binary; reproducible from retained argv/source"
+    }
+  ]
+}

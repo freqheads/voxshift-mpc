@@ -1,0 +1,48 @@
+{
+  "schema": "voxshift-prepared37-predeclared-diagnostic-acceptance-v1",
+  "plan": {
+    "path": "/private/tmp/voxshift-hybrid37/prepared-device37/pilot-plan36.json",
+    "sha256": "58d037731328eaa388eeaa3ceac8a47371b33f390234510f53fade5006aa9e78"
+  },
+  "rate": 44100,
+  "block": 128,
+  "exact_budget_seconds": 0.0029024943310657597,
+  "maximum_callback_fraction": 0.8,
+  "maximum_callback_seconds": 0.0023219954648526077,
+  "wall_cost_misses_required": 0,
+  "all_requested_cases_required": true,
+  "all_own_output_control_FP_pairs_required": true,
+  "all_cross_role_complete_output_hashes_required": true,
+  "cross_role_controls_and_FP_required": true,
+  "startup_excluded": false,
+  "fit": "none",
+  "role_order": [
+    "reference37",
+    "prepared37"
+  ],
+  "cases": [
+    "primary-continuous20",
+    "primary-silence60",
+    "secondary-continuous20",
+    "secondary-silence60",
+    "supplementary-65-continuous20"
+  ],
+  "original_case_ids": [
+    "primary-continuous20",
+    "primary-silence60",
+    "secondary-continuous20",
+    "secondary-silence60"
+  ],
+  "supplementary_case_ids": [
+    "supplementary-65-continuous20"
+  ],
+  "original_paced_callbacks_per_role": 57886,
+  "supplementary_paced_callbacks_per_role": 6891,
+  "paced_callbacks_per_role": 64777,
+  "cells": 10,
+  "captures": 20,
+  "performance_scoring_order": "Validate all original own pairs and all cross-role complete-output/control/FP gates before evaluating any performance eligibility.",
+  "callback_gate": "Zero misses and maximum at most80percentof128/44100, with all startup/silence/reentry callbacks retained.",
+  "scope": "Finite original four-case plus prospective65Hzsupplement standalone SDK diagnostic only; not complete workload, actual-app/xrun, listening, physical-delay or default qualification.",
+  "cpu_placement": "Record all endpoint CPU IDs; unequal placement prevents causal speedup attribution. No affinity/priority/governor change."
+}

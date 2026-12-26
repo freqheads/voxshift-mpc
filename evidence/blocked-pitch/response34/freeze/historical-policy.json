@@ -1,0 +1,188 @@
+{
+  "schema": "voxshift-rolling100-feature-response-policy-v2",
+  "objective": "Agent058 prospective source-origin R4 paired-input response: preserve original051 eight cases and recognizer; add explicitly declared P=F cases to separate envelope remapping from source-cycle/model response. No promotion.",
+  "sample_rate": 48000,
+  "frames": 48000,
+  "block": 128,
+  "in_place": false,
+  "cases": [
+    {
+      "source_hz": 110,
+      "tag_harmonic": 9,
+      "pitch_st": -12,
+      "formant_st": 0
+    },
+    {
+      "source_hz": 110,
+      "tag_harmonic": 9,
+      "pitch_st": 12,
+      "formant_st": 0
+    },
+    {
+      "source_hz": 220,
+      "tag_harmonic": 5,
+      "pitch_st": -12,
+      "formant_st": 0
+    },
+    {
+      "source_hz": 220,
+      "tag_harmonic": 5,
+      "pitch_st": 12,
+      "formant_st": 0
+    },
+    {
+      "source_hz": 800,
+      "tag_harmonic": 3,
+      "pitch_st": -12,
+      "formant_st": 0
+    },
+    {
+      "source_hz": 800,
+      "tag_harmonic": 3,
+      "pitch_st": 12,
+      "formant_st": 0
+    },
+    {
+      "source_hz": 110,
+      "tag_harmonic": 9,
+      "pitch_st": 12,
+      "formant_st": -12
+    },
+    {
+      "source_hz": 110,
+      "tag_harmonic": 9,
+      "pitch_st": 12,
+      "formant_st": 12
+    },
+    {
+      "source_hz": 65,
+      "tag_harmonic": 13,
+      "pitch_st": -12,
+      "formant_st": -12
+    },
+    {
+      "source_hz": 65,
+      "tag_harmonic": 13,
+      "pitch_st": 12,
+      "formant_st": 12
+    },
+    {
+      "source_hz": 110,
+      "tag_harmonic": 9,
+      "pitch_st": -12,
+      "formant_st": -12
+    },
+    {
+      "source_hz": 220,
+      "tag_harmonic": 5,
+      "pitch_st": -12,
+      "formant_st": -12
+    },
+    {
+      "source_hz": 220,
+      "tag_harmonic": 5,
+      "pitch_st": 12,
+      "formant_st": 12
+    },
+    {
+      "source_hz": 800,
+      "tag_harmonic": 3,
+      "pitch_st": -12,
+      "formant_st": -12
+    },
+    {
+      "source_hz": 800,
+      "tag_harmonic": 3,
+      "pitch_st": 12,
+      "formant_st": 12
+    }
+  ],
+  "input_event": {
+    "seed": 51051,
+    "frame_draw": [
+      20000,
+      25000
+    ],
+    "tag_amplitude": 0.01,
+    "tag_duration_frames": 7200,
+    "recipe": "Existing harmonic(f0,frames48000) analytic-RMS source. Add .01*cos(2*pi*h*f0*t) only from frozen random event through event+7200; no event metadata reaches engine. Base and paired paths have exact identical prefixes. Both source paths zero from frame43200; no output normalization."
+  },
+  "observer": {
+    "api": "dsp_lab.metrics.harmonic_trajectory_projection",
+    "windows_frames": [
+      48,
+      96,
+      240,
+      480,
+      960
+    ],
+    "window": "rectangular",
+    "hop_frames": 12,
+    "last_endpoint_after_event_frames": 2880,
+    "projection_bands": "Original tag and intended P-scaled tag in one supplied common harmonic basis; supplied input truth is not passed to renderer or an independent output F0 selector.",
+    "maximum_basis_leakage": 0.25,
+    "maximum_condition_number": 10,
+    "minimum_target_amplitude": 0.001,
+    "minimum_target_to_source_amplitude_ratio": 2.0,
+    "sustained_frames": 96
+  },
+  "calibration": [
+    "Correct target-frequency tag at input event",
+    "Wrong unshifted tag at input event",
+    "All zero",
+    "Correct target-frequency tag delayed exactly480frames"
+  ],
+  "recognition": "Require full rank, Gram leakage<=.25, condition<=10, raw projected target amplitude>=.001 and at least2x source amplitude. Controls must detect intended tag, reject source/zero, and never recognize delayed tag before480frames. This is a prospective diagnostic recognizer, not a universal quality threshold.",
+  "latency": "First nonzero paired output and first>.001 difference are transport witnesses only. Report earliest target recognition endpoint, start of96frame sustained run, and later endpoint when that run is confirmed. Never backdate confirmation. Windows include actual pre-event zeros and declare their complete support.",
+  "limits": [
+    "Known high-harmonic tag response does not qualify fundamental pitch, complete spectral-envelope response, startup acquisition or arbitrary voice transitions.",
+    "Raw expected-band projection alone is not independent output pitch or proof that the entire difference is a correctly transformed tag. Candidate artifacts and other changed harmonics can enter those bands.",
+    "No gain/phase/delay/polarity fitting, output normalization, limiter or discarded failure. Formant-dependent tag amplitude has no qualified truth model; no amplitude-fidelity/settling claim.",
+    "No private recordings, native/VST3/MPC execution, CPU timing or listening. Zero queue is separate from analysis/model age and physical monitoring latency.",
+    "Equal P/F cancels the target envelope ratio algebraically for retained source carriers; this removes the remapping confound but does not prove complete tag phase/amplitude fidelity, nor remove finite-history capture, gain and blend effects. R4 retains significance and Float arithmetic."
+  ],
+  "candidate_header_sha256": "35b1834148c4a2e87a3d44b5e06a2a6619b1d2f12fd301c99280a4bfab34e76d",
+  "expected_profile": {
+    "maxCaptureIntervalMs": 1,
+    "modelGainTimeSeconds": 0.00035,
+    "minimumPitchWindowPeriods": 1,
+    "maximumFormantSemitones": 24,
+    "initializePitchFromFirstEstimate": true,
+    "invalidateModelOnUnvoiced": true,
+    "adaptivePitchAnalysis": true,
+    "allowProvisionalPitch": true,
+    "analysisReference": "stableEnergyChannel",
+    "stabilizeTargetPhase": false,
+    "scaleSourcePhaseResiduals": false,
+    "envelopeProfile": "r4SignificantLines",
+    "cycleTransformMode": "adaptiveSourceOversampled"
+  },
+  "event_source_hz_order": [
+    110,
+    220,
+    800,
+    65
+  ],
+  "cohorts": {
+    "original051_case_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "equal_pitch_formant_case_indices": [
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14
+    ]
+  }
+}

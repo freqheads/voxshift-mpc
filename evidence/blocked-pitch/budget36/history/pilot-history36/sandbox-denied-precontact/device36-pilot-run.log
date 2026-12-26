@@ -1,0 +1,19 @@
+Traceback (most recent call last):
+  File "/private/tmp/voxshift-budget36/device36.py", line 147, in <module>
+    p=argparse.ArgumentParser();p.add_argument('--release',required=True);run(p.parse_args())
+                                                                          ~~~^^^^^^^^^^^^^^^^
+  File "/private/tmp/voxshift-budget36/device36.py", line 143, in run
+    if failure:raise failure
+               ^^^^^^^^^^^^^
+  File "/private/tmp/voxshift-budget36/device36.py", line 100, in run
+    assert text('uname -m')[1].strip()=='aarch64'
+           ~~~~^^^^^^^^^^^^
+  File "/private/tmp/voxshift-budget36/device36.py", line 50, in text
+    rc,s,e=remote.text(c,timeout=min(15,remain))
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/voxshift-latency2/root/sdk-build014/freeze/sdk/scripts/mpc_remote.py", line 542, in text
+    rc, out, err = self.run(script, timeout=timeout)
+                   ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/voxshift-latency2/root/sdk-build014/freeze/sdk/scripts/mpc_remote.py", line 538, in run
+    raise SshError(classify_ssh_error(err), err)
+mpc_remote.SshError: ssh: connect to host 192.168.1.20 port 22: Operation not permitted

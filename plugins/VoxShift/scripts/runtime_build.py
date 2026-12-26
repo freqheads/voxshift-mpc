@@ -42,6 +42,11 @@ def definitions(request):
               'VOXSHIFT_RESEARCH_CACHED_READ_SESSION=' + str(request['cached_read_session'])]
     if request.get('certified_periodic'):
         values.append('VOXSHIFT_RESEARCH_CERTIFIED_PERIODIC=1')
+    if request.get('hybrid_analysis_worker'):
+        if request['renderer'] != 'rolling' or request['name'] != 'paired-session':
+            raise ValueError('Hybrid analysis requires common rolling paired-session')
+        values += ['VOXSHIFT_HYBRID_ANALYSIS_WORKER=1', 'VOXSHIFT_RESEARCH_PITCH_BACKEND=6',
+                   'VOXSHIFT_RESEARCH_BATCHED_PITCH_STARTUP=1']
     return values
 
 
@@ -56,6 +61,8 @@ def required_headers(request):
         names += ['runtime_paired_real_fft.hpp']
     if request.get('certified_periodic'):
         names += ['runtime_certified_periodic.hpp']
+    if request.get('hybrid_analysis_worker'):
+        names += ['rt_bounded_worker.hpp', 'runtime_blocked_yin.hpp']
     return names
 
 

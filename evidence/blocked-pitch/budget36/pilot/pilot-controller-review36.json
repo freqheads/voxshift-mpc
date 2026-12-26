@@ -1,0 +1,86 @@
+{
+  "schema": "voxshift36-independent-local-controller-review-v1",
+  "reviewer": "investigator070",
+  "scope": "Static local source/retained-artifact review only. No controller import/execution, builds, new experiments, grants, network or device calls.",
+  "reviewed_unix": 1798240565.479554,
+  "controller": {
+    "path": "/private/tmp/voxshift-budget36/device36.py",
+    "sha256": "4baa8b6a0b66b9b7208e36558f26bbf35e75f86079d0f1c12d84c17d4e3d2668"
+  },
+  "sealed_inputs": {
+    "pilot-plan36.json": "f0842075157420a7e0e070e948e149566cabe30bc21d45d0a37f3bf858e14ec4",
+    "pilot-prepare36.json": "8b477965c0991310ed18e4b2a22cc00a377ead6ec050a0e8547322c06033a511",
+    "pilot-probe36-arm64": "bc65de5721a817ccd74ddcdc914d43c63cefdd1d77134e50aba4e7778df51225",
+    "pilot-guard36.sh": "2cf32f40f6cebf2a55291455b21e0ee5918892d429cf9ce6f765fba3d973d5e4",
+    "pilot-acceptance36.json": "f4f33379ff0359841206812e489853c29e11d40aeb6e9d74ab94b1c90d4fda89"
+  },
+  "verdict": "conditional_local_review_complete_preflight_environment_must_be_explicit_before_root_release",
+  "counts": {
+    "cases": 4,
+    "roles": 4,
+    "cells": 16,
+    "captures": 32
+  },
+  "confirmed": [
+    {
+      "topic": "frozen scope",
+      "evidence": "device36.py:15-20,51-52; pilot-plan36.json",
+      "finding": "Release hashes controller/plan/preparation/acceptance; four sealed35 cases and four roles; each role executes unpaced then paced, with no retries."
+    },
+    {
+      "topic": "own output and controls",
+      "evidence": "device36.py:101-112; old-tools hosts.py:12-34",
+      "finding": "All source digests rechecked; finite exact-size stereo float32 transport; complete raw output bytes and complete control/FP objects must match each role own oracle. All16 cells required."
+    },
+    {
+      "topic": "metadata and startup",
+      "evidence": "device35.py:179-232; device36.py:67-83",
+      "finding": "All callback rows including startup are required, with finite complete128-frame rows, rate44100, zero reported latency, exact row order/clock identities/cadence, FP and controls gates. Original fixed probe limitation remains: rows buffered until normal completion."
+    },
+    {
+      "topic": "cancellation race",
+      "evidence": "device36.py:44-48,65-79,118-128; pilot-guard36.sh:22-74",
+      "finding": "Only gone/reused or verified exact termination resolves stop. No-PID result throws, preserving sentinel+directory through retain_remote; later launch checks sentinel after publishing identity. PID/starttime/path/cmdline-hash checks remain unchanged."
+    },
+    {
+      "topic": "evidence retention",
+      "evidence": "device36.py:67-79,118-129",
+      "finding": "Any metadata/stderr/PID retrieval or local write/parse failure marks retain_remote. Final cleanup refuses deletion, records retained directory, marks INCOMPLETE. Successful retrieval is stored before per-capture removal."
+    },
+    {
+      "topic": "bounded transport",
+      "evidence": "device36.py:17,37-40,52,62; SDK mpc_remote.py:545-555",
+      "finding": "Grant lifetime limited1500s; monotonic deadline and45s capture reserve, plus5s text/SDK-close reserve. Deadline exhaustion fails incomplete. No universal OS/network hard-deadline guarantee is established."
+    },
+    {
+      "topic": "claim limits",
+      "evidence": "device36.py:25,113; pilot-acceptance36.json",
+      "finding": "Controller completed status means complete transport/own pairs only. It does not implement acceptance selection or20percent headroom; root must separately apply all sealed acceptance criteria and retain no-winner if none pass. No actual-app/xrun/listening/default admission is claimed."
+    }
+  ],
+  "pre_release_requirements": [
+    {
+      "severity": "required_preflight",
+      "evidence": "device36.py:3-7,18-20,27-32",
+      "issue": "Running DSP Lab interpreter/module provenance is not checked by controller; sealing a preparation receipt does not bind imported render_float32/sha256/audio_workspace to old-tools7d.",
+      "resolution": "Root must record exact isolated /private/tmp/voxshift-practical35-tools-env/bin/python -I -B device36.py --release ... invocation and validate actual old-tools toolchain/module identities, or add equivalent controller checks and re-freeze."
+    },
+    {
+      "severity": "required_preflight",
+      "evidence": "device36.py:85-86; SDK mpc_remote.py:469; original device35.py:234",
+      "issue": "Original35 MPC_SSH_BIN override refusal is absent. SDK may choose environment override instead of expected SSH executable.",
+      "resolution": "Root must explicitly verify MPC_SSH_BIN unset before release/run, or restore refusal and re-freeze."
+    },
+    {
+      "severity": "recommended_source_order_fix",
+      "evidence": "device36.py:27-31",
+      "issue": "Fixture/validator/adapter modules execute before their declared SHA checks. This weakens fail-before-use provenance when a local source has changed.",
+      "resolution": "Move current plan file identity loop before dynamic loads, then re-freeze. No source was edited by reviewer."
+    }
+  ],
+  "blocking_cleanup_or_capture_logic_issue_found": false,
+  "root_release_created": false,
+  "controller_executed": false,
+  "device_calls": false,
+  "reviewed_source_unchanged_at_end": true
+}

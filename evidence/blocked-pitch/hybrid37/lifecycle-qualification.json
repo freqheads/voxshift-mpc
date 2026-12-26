@@ -1,0 +1,54 @@
+{
+  "schema": "voxshift-hybrid37-native-lifecycle-check-v1",
+  "scope": "Source adapter lifecycle and actual native AEffect factory/dispatcher/callback; no VST3 build, device, sonic or timing claim.",
+  "dsp_lab": {
+    "package": "freqheads-dsp-lab",
+    "version": "1.2.0.dev36",
+    "source_commit": "8ab2dd68f2c4a01ec5f209355d6c2ea31759b7ec"
+  },
+  "source_sha256": {
+    "plugins/VoxShift/src/VoxShift.cpp": "4b1863f41fadcc0cc48de2cae93c7a001c4f6c6fee73611e285c2d33e36cd328",
+    "desktop/PluginProcessor.cpp": "565c22444486c421eee492462e3cfe5ddee49d8419a989fc1f84bc8266174dab",
+    "tests/hybrid_native_lifecycle_probe.cpp": "c33b9fa29f4ff12e5f3af924966aeff65e456e87aa57c62210abac64573b3e2b"
+  },
+  "compiler": "/Library/Developer/CommandLineTools/usr/bin/clang++",
+  "compiler_flags": [
+    "-std=c++17",
+    "-O2",
+    "-fno-fast-math",
+    "-isystem",
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+    "-isysroot",
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+    "-Iframework",
+    "-I/private/tmp/voxshift-hybrid37/pinned-env/lib/python3.13/site-packages/dsp_lab/include",
+    "-pthread"
+  ],
+  "compiled_probe_sha256": "9c4baf5b576af59dd701fbcbf86416c297474940e7b9779b73abdaf2bdbc7ada",
+  "probe_exit": 0,
+  "default_studio_syntax_exit": 0,
+  "git_diff_check_exit": 0,
+  "probe_result": {
+    "passed": true,
+    "actual_native_factory_dispatcher_and_outer_callback": true,
+    "native_13_ids_7_programs": true,
+    "deferred_state_reset_keeps_worker": true,
+    "complete_callback_cpp_allocations": 0,
+    "unsupported_lifecycle_observed": true,
+    "timing_claim": false
+  },
+  "retained_failures": [
+    {
+      "stage": "compiler_setup",
+      "result": "System compiler did not discover cstdint; toolchain usr/include/c++/v1 also lacks cstdint. SDK usr/include/c++/v1 explicitly selected."
+    },
+    {
+      "stage": "probe_composition",
+      "result": "Initial standalone probe lacked pairedFFT/session/startup1/guided0 definitions required by selector6; added probe-only defaults, then build passed."
+    }
+  ],
+  "cleanup": {
+    "removed_owned_binary": "/private/tmp/voxshift-hybrid37/hybrid-native-lifecycle-probe",
+    "retained": "Maintained source probe and this small scalar receipt; no audio generated."
+  }
+}

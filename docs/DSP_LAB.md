@@ -26,10 +26,21 @@ Build dependencies select image support;
 development requirements add analysis and plugin hosting. The full commit,
 not only the development-version string, identifies the installed code.
 
-The current pin is `8a2b8359943843c3a99485769f4d340724faedc1`
-(`1.2.0.dev30`). It adds the optional
-[four-lag pitch replay](INTERLEAVED_PITCH_REPLAY.md) backend while preserving
-the existing deferred SoA TwoSum policies and their type identities. The
+The current pin is `3ef60db5648d3bdf6fcd728e77b0e7751f8469e3`
+(`1.2.0.dev36`). It is an additive child of the preceding `8ab2dd6` pin and
+adds optional actual-thread observation and worker-only profiling metadata
+for the [installed callback diagnostic](ROLLING_HOST38.md). The audio kernels
+and ordinary defaults are unchanged. It retains the acceleration of the optional
+[blocked rolling pitch tracker](BLOCKED_PITCH_BACKEND.md) when its complete
+history contains exact zeros. The default estimate schedule stays unchanged.
+Two optional estimate grids change publication timing and need separate sound
+and response qualification. An optional
+[bounded worker API](https://github.com/freqheads/dsp-lab/blob/3ef60db5648d3bdf6fcd728e77b0e7751f8469e3/docs/api/bounded-worker.md)
+provides nonblocking callback transport; it does not enable threaded VoxShift
+processing or promise a deadline. The blocked tracker's grouped accumulation
+still requires its own numerical qualification. This pin
+retains the [four-lag replay](INTERLEAVED_PITCH_REPLAY.md) backend, existing
+deferred SoA TwoSum policies and their type identities. The
 ordinary plugin default remains Studio. The rejected prepared FFT additions
 from dev28 are absent from this pin. Their immutable source and failed
 qualification results remain in the [research record](../evidence/render-fft-runs/REPORT.md).
@@ -81,7 +92,7 @@ python -m dsp_lab cpp --include-dir
 The resulting directory contains the FFT, smoothing, drive, filter and delay
 headers used by the engine. See [runtime integration](RUNTIME_DSP.md), the
 [engine API](api/engine.md) and the shared
-[runtime reference](https://github.com/freqheads/dsp-lab/blob/8a2b8359943843c3a99485769f4d340724faedc1/docs/RUNTIME_DSP.md).
+[runtime reference](https://github.com/freqheads/dsp-lab/blob/3ef60db5648d3bdf6fcd728e77b0e7751f8469e3/docs/RUNTIME_DSP.md).
 Compiled plugins embed this code and have no Python package dependency at run time.
 
 ## Validate audio and adapters

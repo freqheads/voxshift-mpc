@@ -1,0 +1,33 @@
+# SDK32 to blocked34 qualification — retained metadata successor
+
+This is a new source-only successor to the frozen `5cab60e5` packet. That packet and its outer-timeout/missing-dependency failures remain unchanged. Both original SDK32 raw dependency files were deliberately removed by completed cleanup32. The native bytes survive in a retained format record; the original ARM target-object basename is not recoverable from the retained dependency map. No original raw dependency file is reconstructed or claimed recovered here.
+
+Only the historical raw `.d` live-presence prerequisite changes. `historical-sdk32-dependency-declaration34.json` binds the original manifest, completed native32 admission/process, SDK32 build/verification, exact cleanup receipt and postcheck. `retired_sdk32.py` requires exactly the recorded native path/hash/86,197 bytes and ARM path/hash/134,686 bytes. The copied historical `_sdk32` helper physically rehashes the original separate 891/1,000 prerequisite maps, their unchanged complete manifest union, source14, shared59 and both SDK32 libraries. Original flags/compiler/metadata/witness/source/role/reference checks remain intact through explicit historical paths and direct unchanged helper calls. There is no module mutation or generic qualification framework.
+
+Future prepare writes `historical-sdk32-dependency-proof34.json` once, only after its read-only validation context closes. The proof records original retired identities, durable source receipts and actual physical rehash results; manifest/readiness bind that immutable proof. Later operations recompute the physical proof and require equality. This explicit proof can support a separately reviewed Natural successor without an independent workaround. It establishes historical prerequisites, not candidate34 signal or CPU acceptance.
+
+The four existing offline methods are unchanged; two focused metadata methods add negative cases for missing/unlisted cleanup entries, wrong recorded hash/size or target maps, and changed physical source/library digests. **No successor recipe has been imported or run.** Independent source review and a new authorized source-freeze binding are required before any further command. The original native80 remains unexecuted; all original signal and CPU source gates below are unchanged.
+
+This thin port preserves the completed snapshot32 synthetic study. The baseline is actual SDK32, selector5/snapshot1, compiled with published runtime30. Candidate34 is the sibling SDK build at `038ec6e69800137a1c26a685b1f687a4238d2ac36442b1e7cd5906ea8c84897b`, selector6/snapshot1, using published DSP Lab `1.2.0.dev32` commit `f3918c06f135b2a4a621f492a584627b6115c55f`. Original COMMON5/runtime30 and frozen17 quality-reference roles retain their actual identities and strict byte-exact reference bridge. `compiled_runtimes` records provenance separately for every role; capture-tools31 is an independent, unchanged Python environment.
+
+The original 20 generators/cases, priority order, observer and calibration, scalar/local/complete-band/quiet-HF/applicable harmonic limits, 12 stereo pitch checks, 44.1 kHz/128-frame contract, reset/warmup/tail behavior and 80 fresh native role captures remain required. No private audio or expanded grid is included. The quality adapter is byte-identical. Historical source/evidence is reused read-only through its frozen explicit policy closure; no historical result is relabeled as candidate34 output.
+
+Baseline32/candidate34 arithmetic is intentionally nonexact. Their complete streams must pass the existing numerical and spectral helper bodies/limits, with exact accepted controls and relevant callback/FP contract fields. Cross-role array/byte equality is descriptive. Each timed role must still match its own untimed complete output/control/FP identity. The actual-member witness separately requires its own complete ten-channel replay and raw-dry exactness. Its layout is eight stems **then** stereo: `periodicL/R, innovationL/R, wetL/R, dryL/R, left/right`. The Blocked type has an actual block size, lanes, phase/clock, listed state, layout, activity and allocation proof; legacy backend/replay/pending traits are not invented for it.
+
+`root-inputs34.json` starts pending. Root must bind the reviewed source freeze, independently checked completed native34 witness summary, checker result, driver and actual external parent. Missing/failing bindings stop preparation. The initial external witness parser failure is not witness execution or a pass. No plan, readiness or capture may borrow the old32 member result. The ARM witness interface remains explicitly blocked pending its own later review and fresh root coordination/authorization.
+
+Root authorized the tiny offline policy check (four unchanged methods plus two metadata methods), readiness/functional lineage, then the **first** full untimed native80 cohort after completed witness admission. Use `root-native-untimed-quality34-no-cpu`; preserve the first failure and stop without tuning, retries, omitted cases or removed gates. Generated arrays/audio stay in owned cleanup scopes. This authorization includes only a needed existing native telemetry-host compilation; no SDK rebuild, ARM/device/timing/network/install/default or maintained-source action is included.
+
+Review commands, in prerequisite order, use `/private/tmp/voxshift-snapshot32-tools31-env/bin/python -B`:
+
+```text
+test_policy34.py
+prepare_execution34.py
+admit_blocked34.py readiness
+admit_blocked34.py stage --stage functional
+compare_blocked34.py plan --target-identity native --parent-input-plan /private/tmp/voxshift-pitch-band-cpu/device-plan.json --output /private/tmp/voxshift-blocked34-qualification-retained/native-plan34.json
+admit_blocked34.py stage --stage native-preflights --plan /private/tmp/voxshift-blocked34-qualification-retained/native-plan34.json --quiet-window root-native-untimed-quality34-no-cpu --output /private/tmp/voxshift-blocked34-qualification-retained/native-quality34
+admit_blocked34.py admit --target native --output /private/tmp/voxshift-blocked34-qualification-retained/native-admission34.json
+```
+
+The prospective CPU source remains unchanged: six alternating pairs per case, all cold/warmup/measured rows and linear percentiles; finish the current case, then stop before the next case on any candidate wall miss, p99 above 2.4 ms or max at/above `128/44100` seconds. Mean at most 2 ms remains final admission-only. Native untimed quality establishes no CPU result. No device run is authorized here, and blocked accumulation does not shorten audio-history or pitch-acquisition delay.

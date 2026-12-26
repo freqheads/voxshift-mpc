@@ -2,6 +2,9 @@
 // Original implementation by FreqHeads. SPDX-License-Identifier: MIT
 #include "mpc_plugin.h"
 #include "VoxShiftRenderer.h"
+#if VOXSHIFT_HOST_PROFILE
+#include "VoxShiftHostProfile.h"
+#endif
 #include <chrono>
 #include <limits>
 #include <thread>
@@ -40,6 +43,21 @@ public:
     // effVendorSpecific/index='VxLt': value0 version,1 policy,2 set(opt0/1),
     // 3 applied samples,4 capability. Policy changes require suspended audio.
     static constexpr int latencyPolicyMagic=MPC_FOURCC('V','x','L','t');
+#if VOXSHIFT_HOST_PROFILE
+    static constexpr int hostProfileMagic=MPC_FOURCC('V','x','H','p');
+#endif
+#if VOXSHIFT_HYBRID_ANALYSIS_WORKER
+    enum class PitchAnalysisLifecycleStatus:unsigned {
+        notStarted,ready,suspended,callbackActive,lifecycleActive,notPrepared,
+        missingResume,configurationChanged,unsupportedConfiguration,
+        workerStartFailed,workerStopFailed,workerUnavailable,prepareInsideCallback,
+        concurrentCallback
+    };
+    // Read-only research diagnostics: value0 API version,1 ready,2 status,
+    // 3 lifetime violation publications (saturated to native signed int range).
+    // This is neither a sound parameter nor part of either saved-state format.
+    static constexpr int pitchAnalysisWorkerMagic=MPC_FOURCC('V','x','P','w');
+#endif
 private:
     enum{Output,Pitch,Formant,Link,Mode,Drive,Mix,Bypass,MeterL,MeterR,Preset,ClipL,ClipR};voxshift_detail::SelectedEngine engine_;
     std::atomic<int> latencyPolicy_{int(LatencyPolicy::FixedStudio)};
@@ -47,6 +65,41 @@ private:
     std::atomic<bool> suspended_{true},processing_{false},nativeOpened_{false},stopLatencyWorker_{false};
     std::atomic_flag publishingLatency_=ATOMIC_FLAG_INIT;
     std::thread latencyWorker_;
+#if VOXSHIFT_HOST_PROFILE
+    voxshift_detail::NativeHostProfile hostProfile_;
+    AEffectProcessProc originalProfileProcess_=nullptr,originalProfileReplacing_=nullptr;
+    bool profileEntriesAttached_=false;
+#endif
+#if VOXSHIFT_HYBRID_ANALYSIS_WORKER
+    enum class PitchAnalysisRole:unsigned{closed,idle,callback,lifecycle};
+    static_assert(std::atomic<unsigned>::is_always_lock_free,"Hybrid callback admission must remain lock-free");
+    std::atomic<unsigned> pitchAnalysisRole_{unsigned(PitchAnalysisRole::closed)};
+    std::atomic<unsigned> pitchAnalysisStatus_{unsigned(PitchAnalysisLifecycleStatus::notStarted)};
+    std::atomic<bool> pitchAnalysisActivated_{false};
+    std::atomic<unsigned> pitchAnalysisViolations_{0};
+    std::atomic<bool> pitchAnalysisViolationsOverflowed_{false};
+    // Only prepared while admission is closed, then read by its one callback.
+    double pitchAnalysisPreparedRate_=0.;
+    int pitchAnalysisPreparedBlock_=0;
+    bool pitchAnalysisPrepared_=false;
+    void failPitchAnalysis(PitchAnalysisLifecycleStatus status)noexcept{
+        // Never cleared by successful setup/stop. A later status publication
+        // cannot erase an unsupported callback/lifecycle observation.
+        if(pitchAnalysisViolations_.fetch_add(1,std::memory_order_relaxed)==std::numeric_limits<unsigned>::max())
+            pitchAnalysisViolationsOverflowed_.store(true,std::memory_order_release);
+        pitchAnalysisActivated_.store(false,std::memory_order_release);
+        pitchAnalysisStatus_.store(unsigned(status),std::memory_order_release);
+    }
+    bool claimPitchAnalysisLifecycle()noexcept{
+        unsigned expected=unsigned(PitchAnalysisRole::closed);
+        if(pitchAnalysisRole_.compare_exchange_strong(expected,unsigned(PitchAnalysisRole::lifecycle),std::memory_order_acq_rel))return true;
+        expected=unsigned(PitchAnalysisRole::idle);
+        if(pitchAnalysisRole_.compare_exchange_strong(expected,unsigned(PitchAnalysisRole::lifecycle),std::memory_order_acq_rel))return true;
+        failPitchAnalysis(expected==unsigned(PitchAnalysisRole::callback)?PitchAnalysisLifecycleStatus::callbackActive:
+            PitchAnalysisLifecycleStatus::lifecycleActive);
+        return false;
+    }
+#endif
     enum class Route{Direct,EnteringStudio,Studio};
     Route route_=Route::Studio;
     int fadePosition_=0,fadeSamples_=240,inputQuiet_=0,outputsQuiet_=0,neutralSettledAge_=0;
@@ -249,7 +302,158 @@ public:
         addProgram("Linked Tape",{-3,-5,-5,1,0,10,100,0});
         refreshLinkedControls();
     }
-    ~VoxShift()override{stopNativeLatencyWorker();}
+    ~VoxShift()override{
+#if VOXSHIFT_HOST_PROFILE
+        hostProfile_.stop();
+#endif
+#if VOXSHIFT_HYBRID_ANALYSIS_WORKER
+        // Host destruction must be serialized after every callback has returned.
+        stopPitchAnalysisWorker();
+#endif
+        stopNativeLatencyWorker();
+    }
+#if VOXSHIFT_HOST_PROFILE
+    auto hostProfileStatus()const noexcept{return hostProfile_.snapshot();}
+    // Install only capabilities the SDK already supplied. In particular its
+    // ordinarily null legacy process pointer must remain null.
+    void attachHostProfileEntries(AEffect* effect)noexcept{
+        if(!effect||profileEntriesAttached_)return;
+        originalProfileProcess_=effect->process;originalProfileReplacing_=effect->processReplacing;
+        if(originalProfileProcess_)effect->process=&VoxShift::hostProfileProcess;
+        if(originalProfileReplacing_)effect->processReplacing=&VoxShift::hostProfileReplacing;
+        profileEntriesAttached_=true;
+    }
+    static void hostProfileEntry(AEffect* effect,float** inputs,float** outputs,VstInt32 frames,bool legacy){
+        auto* plugin=static_cast<VoxShift*>(mpc::detail::self(effect));if(!plugin)return;
+        const auto delegate=legacy?plugin->originalProfileProcess_:plugin->originalProfileReplacing_;
+        if(!delegate)return;
+        voxshift_detail::NativeHostProfile::CallbackScope scope(plugin->hostProfile_,legacy,int(frames),inputs,unsigned(plugin->info().numInputs),
+            [plugin]{return plugin->sampleRate();},[plugin]{
+                voxshift_detail::NativeHostProfile::Values values{};
+                for(int i=0;i<8;++i)values[std::size_t(i)]=double(plugin->getNormalised(i));
+                return values;
+            });
+        // Includes SDK lazy prepare, pending reset, transport and output work.
+        delegate(effect,inputs,outputs,frames);
+    }
+    static void hostProfileProcess(AEffect* effect,float** inputs,float** outputs,VstInt32 frames){hostProfileEntry(effect,inputs,outputs,frames,true);}
+    static void hostProfileReplacing(AEffect* effect,float** inputs,float** outputs,VstInt32 frames){hostProfileEntry(effect,inputs,outputs,frames,false);}
+#endif
+#if VOXSHIFT_HYBRID_ANALYSIS_WORKER
+    PitchAnalysisLifecycleStatus pitchAnalysisLifecycleStatus()const noexcept{
+        return PitchAnalysisLifecycleStatus(pitchAnalysisStatus_.load(std::memory_order_acquire));
+    }
+    unsigned pitchAnalysisLifecycleViolationCount()const noexcept{
+        const unsigned count=pitchAnalysisViolations_.load(std::memory_order_relaxed);
+        return pitchAnalysisViolationsOverflowed_.load(std::memory_order_acquire)?std::numeric_limits<unsigned>::max():count;
+    }
+    bool pitchAnalysisWorkerReady()const noexcept{
+        // Live queries use only published adapter state, never a concurrently
+        // constructed/destroyed worker owner. The callback checks the engine too.
+        return pitchAnalysisActivated_.load(std::memory_order_acquire)&&
+            pitchAnalysisLifecycleStatus()==PitchAnalysisLifecycleStatus::ready;
+    }
+    // CONTROL role only, with host callbacks suspended throughout the call.
+    // Closing admission protects the queue roles; it does not authorize host
+    // destruction or concurrent lifecycle writers while a callback is live.
+    bool stopPitchAnalysisWorker()noexcept{
+        if(!claimPitchAnalysisLifecycle())return false;
+        pitchAnalysisActivated_.store(false,std::memory_order_release);
+        try{engine_.stopPitchAnalysisWorker();}
+        catch(...){
+            pitchAnalysisStatus_.store(unsigned(PitchAnalysisLifecycleStatus::workerStopFailed),std::memory_order_release);
+            pitchAnalysisRole_.store(unsigned(PitchAnalysisRole::closed),std::memory_order_release);
+            return false;
+        }
+        pitchAnalysisStatus_.store(unsigned(PitchAnalysisLifecycleStatus::suspended),std::memory_order_release);
+        pitchAnalysisRole_.store(unsigned(PitchAnalysisRole::closed),std::memory_order_release);
+        return true;
+    }
+    bool startPitchAnalysisWorker()noexcept{
+        if(!claimPitchAnalysisLifecycle())return false;
+        if(!pitchAnalysisPrepared_){
+            failPitchAnalysis(PitchAnalysisLifecycleStatus::notPrepared);
+            pitchAnalysisRole_.store(unsigned(PitchAnalysisRole::closed),std::memory_order_release);
+            return false;
+        }
+        bool started=false;
+        try{started=engine_.startPitchAnalysisWorker()&&engine_.pitchAnalysisWorkerReady();}
+        catch(...){started=false;}
+        if(!started){
+            failPitchAnalysis(PitchAnalysisLifecycleStatus::workerStartFailed);
+            // A failed start can still own prepared transport. Cleanup remains
+            // in this suspended role, never a future callback's fallback.
+            try{engine_.stopPitchAnalysisWorker();}catch(...){}
+            pitchAnalysisRole_.store(unsigned(PitchAnalysisRole::closed),std::memory_order_release);
+            return false;
+        }
+        pitchAnalysisStatus_.store(unsigned(PitchAnalysisLifecycleStatus::ready),std::memory_order_release);
+        pitchAnalysisActivated_.store(true,std::memory_order_release);
+        pitchAnalysisRole_.store(unsigned(PitchAnalysisRole::idle),std::memory_order_release);
+        return true;
+    }
+private:
+    bool beginPitchAnalysisCallbackImpl(double rate,int frames,bool nativeRate)noexcept{
+        unsigned expected=unsigned(PitchAnalysisRole::idle);
+        if(!pitchAnalysisRole_.compare_exchange_strong(expected,unsigned(PitchAnalysisRole::callback),std::memory_order_acq_rel)){
+            if(expected==unsigned(PitchAnalysisRole::callback))failPitchAnalysis(PitchAnalysisLifecycleStatus::concurrentCallback);
+            else if(expected==unsigned(PitchAnalysisRole::lifecycle))failPitchAnalysis(PitchAnalysisLifecycleStatus::lifecycleActive);
+            else if(pitchAnalysisLifecycleStatus()==PitchAnalysisLifecycleStatus::notStarted||
+                    pitchAnalysisLifecycleStatus()==PitchAnalysisLifecycleStatus::suspended)
+                failPitchAnalysis(PitchAnalysisLifecycleStatus::missingResume);
+            else failPitchAnalysis(pitchAnalysisLifecycleStatus());
+            return false;
+        }
+        // SDK source-rate storage is plain. Native callers must acquire this
+        // role before reading it, including an entry which will be rejected.
+        if(nativeRate)rate=sampleRate();
+        if(!pitchAnalysisWorkerReady()){
+            const auto status=pitchAnalysisLifecycleStatus();
+            failPitchAnalysis(status==PitchAnalysisLifecycleStatus::ready?PitchAnalysisLifecycleStatus::workerUnavailable:status);
+        }else if(rate!=pitchAnalysisPreparedRate_||frames<0||frames>pitchAnalysisPreparedBlock_){
+            failPitchAnalysis(PitchAnalysisLifecycleStatus::configurationChanged);
+        }else if(!engine_.pitchAnalysisWorkerReady()){
+            failPitchAnalysis(PitchAnalysisLifecycleStatus::workerUnavailable);
+        }else return true;
+        pitchAnalysisRole_.store(unsigned(PitchAnalysisRole::idle),std::memory_order_release);
+        return false;
+    }
+public:
+    bool beginPitchAnalysisCallback(double rate,int frames)noexcept{
+        return beginPitchAnalysisCallbackImpl(rate,frames,false);
+    }
+    void endPitchAnalysisCallback()noexcept{
+        // Include the final owned partial analysis packet in this actual host
+        // callback; no old partial chunk leaks across its delivery boundary.
+        engine_.endPitchAnalysisBlock();
+        pitchAnalysisRole_.store(unsigned(PitchAnalysisRole::idle),std::memory_order_release);
+    }
+    // Explicit failure containment only: current-time sanitized dry audio,
+    // independent of unprepared DSP, worker availability and mutable controls.
+    // Every use is an unqualified lifecycle failure, not a sonic/CPU pass.
+    static void renderUnavailablePitchAnalysis(mpc::ProcessContext& ctx)noexcept{
+        for(int i=0;i<ctx.numFrames;++i){
+            const float inputL=ctx.inputs&&ctx.numInputs>0&&ctx.inputs[0]?ctx.inputs[0][i]:0.f;
+            const float inputR=ctx.inputs&&ctx.numInputs>1&&ctx.inputs[1]?ctx.inputs[1][i]:inputL;
+            const float left=std::isfinite(inputL)?std::clamp(inputL,-8.f,8.f):0.f;
+            const float right=std::isfinite(inputR)?std::clamp(inputR,-8.f,8.f):0.f;
+            if(ctx.outputs&&ctx.numOutputs>0&&ctx.outputs[0])ctx.outputs[0][i]=left;
+            if(ctx.outputs&&ctx.numOutputs>1&&ctx.outputs[1])ctx.outputs[1][i]=right;
+        }
+    }
+    static void nativeProcessReplacing(AEffect* effect,float** inputs,float** outputs,VstInt32 frames){
+        auto* plugin=static_cast<VoxShift*>(mpc::detail::self(effect));
+        if(!plugin||frames<=0)return;
+        // This scope precedes SDK lazy prepare and its pending state reset.
+        if(!plugin->beginPitchAnalysisCallbackImpl(0.,int(frames),true)){
+            mpc::ProcessContext ctx;ctx.inputs=inputs;ctx.outputs=outputs;
+            ctx.numInputs=plugin->info().numInputs;ctx.numOutputs=plugin->info().numOutputs;ctx.numFrames=int(frames);
+            renderUnavailablePitchAnalysis(ctx);return;
+        }
+        struct Scope{VoxShift& plugin;~Scope(){plugin.endPitchAnalysisCallback();}}scope{*plugin};
+        mpc::detail::processReplacing(effect,inputs,outputs,frames);
+    }
+#endif
     static constexpr bool supportsAdaptiveLatency()noexcept{
         return voxshift_detail::HasImmediateOutput<voxshift_detail::SelectedEngine>::value;
     }
@@ -279,6 +483,35 @@ public:
     static VstIntPtr nativeDispatcher(AEffect* effect,VstInt32 opcode,VstInt32 index,VstIntPtr value,void* ptr,float opt){
         auto* plugin=static_cast<VoxShift*>(mpc::detail::self(effect));
         if(!plugin)return 0;
+#if VOXSHIFT_HOST_PROFILE
+        if(opcode==effVendorSpecific&&index==hostProfileMagic){
+            const auto s=plugin->hostProfileStatus();
+            const auto count=[](std::uint64_t v){return VstIntPtr(std::min(v,std::uint64_t(std::numeric_limits<int>::max())));};
+            switch(value){case 0:return 1;case 1:return s.active?1:0;case 2:return count(s.total);case 3:return count(s.unmeasured);
+                case 4:return count(s.recorded);case 5:return count(s.dropped);case 6:return count(s.invalid);case 7:return count(s.reportErrors);
+                case 8:return count(s.incomplete);case 9:return count(s.tidChanges);case 10:return count(s.migrations);case 11:return count(s.sessions);
+                case 12:return count(s.legacy);case 13:return count(s.replacing);case 14:return count(s.cpuClockFailures);
+                case 15:return count(s.wallClockFailures);case 16:return count(s.startFailures);case 17:return count(s.lifecycleCollisions);default:return 0;}
+        }
+#endif
+#if VOXSHIFT_HYBRID_ANALYSIS_WORKER
+        if(opcode==effVendorSpecific&&index==pitchAnalysisWorkerMagic){
+            switch(value){case 0:return 1;case 1:return plugin->pitchAnalysisWorkerReady()?1:0;
+                case 2:return int(plugin->pitchAnalysisLifecycleStatus());
+                case 3:return VstIntPtr(std::min(plugin->pitchAnalysisLifecycleViolationCount(),unsigned(std::numeric_limits<int>::max())));
+                default:return 0;}
+        }
+        if(opcode==effSetSampleRate||opcode==effSetBlockSize){
+            // These SDK fields are plain values. A running/lazy change is an
+            // unsupported host lifecycle, rejected before any base mutation.
+            if(!plugin->suspended_.load(std::memory_order_acquire)){
+                plugin->failPitchAnalysis(PitchAnalysisLifecycleStatus::configurationChanged);return 0;
+            }
+            if(!plugin->stopPitchAnalysisWorker())return 0;
+            plugin->pitchAnalysisPrepared_=false;
+            return mpc::detail::dispatcher(effect,opcode,index,value,ptr,opt);
+        }
+#endif
         if(supportsAdaptiveLatency()&&opcode==effVendorSpecific&&index==latencyPolicyMagic){
             switch(value){
                 case 0:return 1;
@@ -292,19 +525,38 @@ public:
             }
         }
         if(opcode==effOpen){
+#if VOXSHIFT_HOST_PROFILE
+            plugin->hostProfile_.start();
+#endif
             if(!plugin->nativeOpened_.exchange(true,std::memory_order_acq_rel)){
                 plugin->startNativeLatencyWorker();plugin->synchronizeLatency();
             }
         }else if(opcode==effClose){
+#if VOXSHIFT_HOST_PROFILE
+            if(!plugin->hostProfile_.stop())return 0;
+#endif
+#if VOXSHIFT_HYBRID_ANALYSIS_WORKER
+            if(!plugin->stopPitchAnalysisWorker())return 0;
+#endif
             if(!plugin->stopNativeLatencyWorker())return 0;
             plugin->nativeOpened_.store(false,std::memory_order_release);
             return mpc::detail::dispatcher(effect,opcode,index,value,ptr,opt);
         }else if(opcode==effMainsChanged){
+#if VOXSHIFT_HOST_PROFILE
+            if(value==0){if(!plugin->hostProfile_.stop())return 0;}
+            else plugin->hostProfile_.start();
+#endif
             // The documented lifecycle is quiescent/UI-side. No setters or
             // audio callbacks call the synchronous SDK latency notification.
+#if VOXSHIFT_HYBRID_ANALYSIS_WORKER
+            if(!plugin->stopPitchAnalysisWorker())return 0;
+#endif
             plugin->suspended_.store(true,std::memory_order_release);
             const auto result=mpc::detail::dispatcher(effect,opcode,index,value,ptr,opt);
             if(value!=0){
+#if VOXSHIFT_HYBRID_ANALYSIS_WORKER
+                plugin->startPitchAnalysisWorker();
+#endif
                 plugin->synchronizeLatency();
                 plugin->suspended_.store(false,std::memory_order_release);
             }
@@ -312,7 +564,18 @@ public:
         }
         return mpc::detail::dispatcher(effect,opcode,index,value,ptr,opt);
     }
-    void prepare(double sr,int)override{
+    void prepare(double sr,int maxFrames)override{
+#if VOXSHIFT_HYBRID_ANALYSIS_WORKER
+        // SDK hosts can reach this method lazily inside internalProcess().
+        // Never allocate/resize the local engine or touch thread lifecycle there.
+        if(pitchAnalysisRole_.load(std::memory_order_acquire)!=unsigned(PitchAnalysisRole::closed)){
+            failPitchAnalysis(PitchAnalysisLifecycleStatus::prepareInsideCallback);return;
+        }
+        pitchAnalysisPrepared_=false;
+        if(!std::isfinite(sr)||sr<8000.||sr>192000.||maxFrames<=0){
+            failPitchAnalysis(PitchAnalysisLifecycleStatus::unsupportedConfiguration);return;
+        }
+#endif
         voxshift_detail::prepareSelectedEngine(engine_,float(sr));
 #if !VOXSHIFT_STUDIO_RENDERER
         setLatency(engine_.latencySamples());
@@ -320,6 +583,9 @@ public:
         meterRelease_=std::exp(-1.f/(.25f*float(sr)));
         meterInterval_=std::max(1,int(std::lround(sr/30)));
         fadeSamples_=std::max(1,int(std::lround(sr*.005)));reset();
+#if VOXSHIFT_HYBRID_ANALYSIS_WORKER
+        pitchAnalysisPreparedRate_=sr;pitchAnalysisPreparedBlock_=maxFrames;pitchAnalysisPrepared_=true;
+#endif
     }
     void reset()override{
         const auto state=controls();engine_.reset(state);resetRoute(state);
@@ -399,6 +665,15 @@ public:
     void process(mpc::ProcessContext& ctx)override{processWithBypass(ctx,false);}
     // Host bypass is temporary rendering policy, never a persistent control edit.
     void processWithBypass(mpc::ProcessContext& ctx,bool forceBypass){
+#if VOXSHIFT_HYBRID_ANALYSIS_WORKER
+        if(pitchAnalysisRole_.load(std::memory_order_acquire)!=unsigned(PitchAnalysisRole::callback)||
+           !pitchAnalysisWorkerReady()){
+            if(pitchAnalysisLifecycleStatus()==PitchAnalysisLifecycleStatus::notStarted||
+               pitchAnalysisLifecycleStatus()==PitchAnalysisLifecycleStatus::suspended)
+                failPitchAnalysis(PitchAnalysisLifecycleStatus::missingResume);
+            renderUnavailablePitchAnalysis(ctx);return;
+        }
+#endif
         struct AudioScope{
             std::atomic<bool>& active;
             explicit AudioScope(std::atomic<bool>& value):active(value){active.store(true,std::memory_order_release);}
@@ -453,6 +728,12 @@ inline AEffect* createEffect(VoxShift* plugin,audioMasterCallback host){
     if(VoxShift::supportsAdaptiveLatency())plugin->selectLatencyPolicy(VoxShift::LatencyPolicy::AdaptiveNeutral);
     auto* effect=createEffect(static_cast<Plugin*>(plugin),host);
     if(effect)effect->dispatcher=&VoxShift::nativeDispatcher;
+#if VOXSHIFT_HOST_PROFILE
+    plugin->attachHostProfileEntries(effect);
+#endif
+#if VOXSHIFT_HYBRID_ANALYSIS_WORKER
+    if(effect)effect->processReplacing=&VoxShift::nativeProcessReplacing;
+#endif
     return effect;
 }
 }

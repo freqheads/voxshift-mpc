@@ -25,6 +25,45 @@ class SelectedRendererTemplate(unittest.TestCase):
                          '7222ff903a1333705e1768b510ccaa81c4fb032136b2ad279b282d20c1d09d05')
         self.assertEqual(realtime_native.research_wrapper_source(historical), historical)
 
+    def test_hybrid_macro_zero_projection_preserves_selected_wrapper(self):
+        current = (ROOT / 'plugins/VoxShift/src/VoxShift.cpp').read_text()
+        projected = realtime_native.research_macro0_wrapper_source(current)
+        self.assertEqual(hashlib.sha256(projected.encode()).hexdigest(),
+                         'fb6bcaa1684e6c576197c3e26675cc5869de1b5a501b2052f36e094cdee31dc9')
+        self.assertNotIn('VOXSHIFT_HYBRID_ANALYSIS_WORKER', projected)
+        self.assertEqual(realtime_native.research_macro0_wrapper_source(projected), projected)
+
+    def test_host_profile_projection_preserves_twelve_hybrid_sections(self):
+        current = (ROOT / 'plugins/VoxShift/src/VoxShift.cpp').read_text()
+        projected = realtime_native.research_host_macro0_wrapper_source(current)
+        self.assertEqual(hashlib.sha256(projected.encode()).hexdigest(),
+                         '4ee9a188646c415c353f5267c58114b5d2e43e3b48674fe091a28d9d59e15e1d')
+        self.assertEqual(projected.count('#if VOXSHIFT_HYBRID_ANALYSIS_WORKER\n'), 12)
+        self.assertNotIn('VOXSHIFT_HOST_PROFILE', projected)
+        self.assertEqual(realtime_native.research_host_macro0_wrapper_source(projected), projected)
+
+    def test_unknown_host_profile_revision_is_rejected(self):
+        current = (ROOT / 'plugins/VoxShift/src/VoxShift.cpp').read_text()
+        for changed in (
+                current.replace('#if VOXSHIFT_HOST_PROFILE\n', '#if VOXSHIFT_HOST_PROFILE || 1\n', 1),
+                current.replace('#include "VoxShiftHostProfile.h"', '#if UNKNOWN_HOST_PROFILE\n#include "VoxShiftHostProfile.h"', 1),
+                current + '\n// Outside the guarded host profile policy.\n'):
+            with self.subTest(change=changed[-80:]), self.assertRaises(ValueError):
+                realtime_native.research_wrapper_source(changed)
+
+    def test_unknown_hybrid_wrapper_projection_is_rejected(self):
+        current = (ROOT / 'plugins/VoxShift/src/VoxShift.cpp').read_text()
+        for changed in (
+                current.replace('#if VOXSHIFT_HYBRID_ANALYSIS_WORKER\n',
+                                '#if VOXSHIFT_HYBRID_ANALYSIS_WORKER || 1\n', 1),
+                current.replace('    enum class PitchAnalysisLifecycleStatus:unsigned {',
+                                '#if UNKNOWN_HYBRID_REVISION\n    enum class PitchAnalysisLifecycleStatus:unsigned {', 1),
+                current.replace('void prepare(double sr,int maxFrames)override{',
+                                'void prepare(double sr,int changedFrames)override{', 1),
+                current + '\n// Unknown change outside the opt-in policy.\n'):
+            with self.subTest(change=changed[-80:]), self.assertRaises(ValueError):
+                realtime_native.research_wrapper_source(changed)
+
     def test_unknown_selector_revision_is_rejected(self):
         current = (ROOT / 'plugins/VoxShift/src/VoxShift.cpp').read_text()
         for before, after in (

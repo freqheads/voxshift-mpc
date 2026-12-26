@@ -1,5 +1,6 @@
 // VoxShift build-time renderer selection. SPDX-License-Identifier: MIT
 #pragma once
+#include "VoxShiftRuntimePolicy.h"
 
 // Studio remains the default until the rolling production gates pass.
 // Explicit rolling builds use the same controls and saved-state schema.
@@ -18,6 +19,9 @@
 #if VOXSHIFT_STUDIO_RENDERER && VOXSHIFT_GUIDED_STEREO_RENDERER
 #error "Guided stereo requires VOXSHIFT_STUDIO_RENDERER=0"
 #endif
+#if VOXSHIFT_HYBRID_ANALYSIS_WORKER && (VOXSHIFT_STUDIO_RENDERER || VOXSHIFT_GUIDED_STEREO_RENDERER)
+#error "Hybrid analysis requires the common rolling renderer"
+#endif
 #if defined(VOXSHIFT_RESEARCH_PITCH_BACKEND) && VOXSHIFT_RESEARCH_PITCH_BACKEND == 3
 #if VOXSHIFT_STUDIO_RENDERER || VOXSHIFT_GUIDED_STEREO_RENDERER
 #error "Experimental FFT pitch backend requires the common rolling renderer"
@@ -34,7 +38,7 @@
 #endif
 #endif
 // TWOSUM29_RENDERER_END common_entry_guard
-#if defined(VOXSHIFT_RESEARCH_PITCH_BACKEND) && VOXSHIFT_RESEARCH_PITCH_BACKEND == 5
+#if defined(VOXSHIFT_RESEARCH_PITCH_BACKEND) && (VOXSHIFT_RESEARCH_PITCH_BACKEND == 5 || VOXSHIFT_RESEARCH_PITCH_BACKEND == 6)
 #if VOXSHIFT_STUDIO_RENDERER || VOXSHIFT_GUIDED_STEREO_RENDERER
 #error Candidate_runtime_profile_requires_common_tracker_rolling_renderer
 #endif

@@ -6,6 +6,13 @@ correctly, output stays finite and supported builds retain the expected signal
 path. Measurements describe specific inputs, builds and hosts; they do not
 predict how every recording or DAW will behave.
 
+The latest experimental [adaptive CPU follow-up](ROLLING_BUDGET36.md) completes
+100 investigator assignments and all 20 MPC output/control/FP pairs. All five
+versions still miss some standalone SDK callback deadlines; none qualifies for
+default promotion. Its exact-output changes pass the native and format checks,
+while changed estimate schedules and asynchronous pitch evidence retain
+separate sound, timing and coverage limits.
+
 ## Pitch, formant and latency
 
 This section describes the default Studio renderer. Explicit rolling builds
@@ -87,6 +94,26 @@ Both used Pedalboard 0.9.26. Local reproduction alone does not qualify the revis
 check on Python 3.12, other hosts, GUI touch or hardware.
 
 ## Experimental rolling builds
+
+The separate [practical lifecycle diagnostic](ROLLING_PRACTICAL35.md) completes
+all 30 paced ARM scenario/build combinations and their own output oracles.
+Output, control and caller-FP comparisons are exact, but the candidate has
+1,275 wall-cost misses in 75,817 callbacks and misses persist during continuous
+processing after the first 242 callbacks. These SDK process timings do not
+measure actual MPC audio underruns. A fully verified ARM64 trial is installed
+for listening; actual-app Stop/Play and audible acceptance remain pending.
+The ordinary build default remains Studio.
+
+The optional [blocked rolling tracker](BLOCKED_PITCH_BACKEND.md) is being
+qualified against the prior snapshot build. Native member, allocation and
+numerical checks and the full 80-capture native signal cohort pass their scope.
+The ARM member study, local VST3 format checks, 54 local vocal-preservation
+comparisons and all 80 MPC signal preflights also pass. MPC callback timing
+fails: five warmup misses on the first timed case, maximum 5.430950 ms, leave
+19 cases untimed. The completed native response diagnostic does not establish
+sub-5-ms transformation. The tracker changes accumulation order while retaining
+history and estimate timing, and is rejected for default promotion. Studio
+remains the default; listening and unvoiced-Formant acceptance remain open.
 
 The latest [crossing-snapshot qualification](CROSSING_RESULT_SNAPSHOT.md)
 preserves the tested baseline's complete output in 80 native and 80 MPC ARM

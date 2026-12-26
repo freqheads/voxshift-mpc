@@ -1,4 +1,4 @@
-"""Compile-only consumer guards; backends3/4/5 require matching shared27/29/30 APIs.
+"""Compile-only consumer guards; optional backends require their pinned shared APIs.
 
 Uses the selected interpreter's DSP Lab headers and the caller's coherent
 compiler. Audio, wrapper, device and callback qualification are separate.
@@ -72,7 +72,7 @@ int main(){
     def test_fft_rejects_incompatible_compositions(self):
         self.require_fft_api()
         cases = (
-            ({'VOXSHIFT_RESEARCH_PITCH_BACKEND': 6}, 'VOXSHIFT_RESEARCH_PITCH_BACKEND_requires_'),
+            ({'VOXSHIFT_RESEARCH_PITCH_BACKEND': 7}, 'VOXSHIFT_RESEARCH_PITCH_BACKEND_requires_'),
             ({'VOXSHIFT_RUNTIME_PROFILE': 0}, 'requires runtime profile3'),
             ({'VOXSHIFT_STUDIO_RENDERER': 1}, 'requires the common rolling renderer'),
             ({'VOXSHIFT_GUIDED_STEREO_RENDERER': 1}, 'requires the common rolling renderer'),

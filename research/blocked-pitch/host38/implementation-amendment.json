@@ -1,0 +1,84 @@
+{
+  "schema": "voxshift-host38-pre-capture-implementation-amendment-v1",
+  "status": "FROZEN_ADDITIVE_IMPLEMENTATION_BINDING_before_installed_Host38_capture",
+  "frozen_utc": "2026-12-26T05:06:57Z",
+  "capture_authorization": false,
+  "original_plan": {
+    "path": "research/blocked-pitch/host38/plan.json",
+    "sha256": "8cf21fa13dcaa0d17352a7f89dcbec09ac057241f420578695c6d1a9f45a3df5",
+    "preserved_without_modification": true,
+    "relationship": "The original plan labels its implementation values proposed and requires a separate actual execution binding. This additive record identifies the eleven-setting implementation; it does not replace, redate or relax the original plan."
+  },
+  "observed_native_sources": [
+    {
+      "path": "plugins/VoxShift/src/VoxShiftHostProfile.h",
+      "sha256": "356622dff8a6532ac173c196c4145d8e4603f952afcc977377459e250044616b"
+    },
+    {
+      "path": "plugins/VoxShift/src/VoxShift.cpp",
+      "sha256": "17229dbaffb742e5ac75fb6239f3a4d8367e571a8631a43d17db9a52c28a23d3"
+    },
+    {
+      "path": "plugins/VoxShift/src/VoxShiftRuntimePolicy.h",
+      "sha256": "405be469fc454243f00eeb2aeff9bff1061cf0415bc00e8de425f3e9b5158594"
+    }
+  ],
+  "actual_implementation": {
+    "native_only": true,
+    "ordinary_default_enabled": false,
+    "hybrid_worker_enabled": false,
+    "session": "dsp_lab::profile::Session<9,11,2048,dsp_lab::profile::ThreadClock>",
+    "contexts": ["entry_cpu0", "entry_cpu1", "entry_cpu2", "entry_cpu3", "entry_cpu4", "entry_cpu5", "entry_cpu6", "entry_cpu7", "entry_cpu_unknown"],
+    "setting_names": ["output_normalized", "pitch_normalized", "formant_normalized", "link_normalized", "mode_normalized", "drive_normalized", "mix_normalized", "bypass_normalized", "input_peak_l", "input_peak_r", "invalid_input_samples"],
+    "setting_change_from_proposal": "The original proposed eight normalized controls are retained. Three scalar input diagnostics are added: callback left/right absolute peaks and invalid input-sample count. There are still thirteen product parameters and seven programs; no parameter or state field is added.",
+    "signal_activity": {
+      "threshold_absolute": 1e-8,
+      "retained": "Lifetime active, quiet and invalid frame counts plus per-entry-CPU peak maxima, including the unknown context. An overall peak is derivable across those contexts rather than a separately serialized field. Counts describe input activity, not exact waveform identity, sound quality, filter settling or an automation transcript.",
+      "waveform_samples_retained": false
+    },
+    "bounded_records": 2048,
+    "distinct_callback_tid_slots": 16,
+    "tid_eviction": false,
+    "tid_overflow": "Sticky incomplete provenance; never silently replace an observed TID.",
+    "report_interval_ns": 2000000000,
+    "per_session_retained_window_files": 128,
+    "global_session_cap": null,
+    "session_accounting": "Retain every episode/session from the declared instance, including zero-callback episodes; no favorable session selection.",
+    "metadata_sidecar": {
+      "writer": "DSP Lab Session::writeSidecarJson through its existing atomic writer",
+      "filename": "SESSION_ID-metadata.jsonl",
+      "content": "One finite JSON object plus newline, atomically overwritten; not a callback row stream.",
+      "maximum_bytes_including_newline": 1048576,
+      "callback_filesystem_io": false
+    },
+    "lifetime_accounting_at_final_drain": "total_callback_invocations = recorded_callbacks_lifetime + unmeasured_callbacks_lifetime + dropped_records_lifetime + invalid_records_lifetime",
+    "provenance_accounting": "Pending/failed schedule coverage, TID transitions and unknown endpoint observations remain separate from time-unmeasured callbacks; do not double-count them in the lifetime equation.",
+    "entry_capabilities": "Wrap only originally non-null AEffect process/processReplacing pointers, retain originals, and preserve an originally null legacy process pointer.",
+    "measurement_boundary_disclosure": {
+      "included": "Entry/exit thread/CPU queries, scalar input scan, eight control loads and the complete original SDK delegate including lazy prepare/reset.",
+      "excluded_prologue": "Lifetime/entry counter increments, state claim, session lookup and rate validation before AudioScope construction.",
+      "excluded_tail": "Final clock-return tail, record enqueue/publication, callback state-release and subsequent wrapper return work.",
+      "overhead_subtracted": false,
+      "full_wrapper_admission_claim": false
+    }
+  },
+  "unchanged_policy": {
+    "sample_rate_hz": 44100,
+    "host_callback_frames": 128,
+    "callback_zero_and_all_startup_included": true,
+    "cpu_or_session_exclusions": false,
+    "callback_period_ms": 2.9024943310657596,
+    "campaign_miss_comparator": "cost >= period",
+    "session_overrun_comparator": "cost > period; inspect maximum as well as counters",
+    "campaign_maximum_with_headroom_ms": 2.321995464852608,
+    "timing_gates_changed": false,
+    "quality_gates_changed": false,
+    "privacy_policy_changed": false,
+    "lifecycle_policy_changed": false,
+    "scheduler_or_affinity_mutation": false,
+    "prepared37_failed_gate_retained": true,
+    "hybrid37_failed_quality_gate_retained": true,
+    "scope": "Observation only; no audio queue, sound/default promotion, installed-host result, deployment or restart authorization."
+  },
+  "remaining_pre_capture_binding": "The separate actual execution manifest must freeze the published shared pin, actual compiler/dependency and binary/package identities, exact synthetic file, selected drive/rollback and operator/window records. No such identity or approval is invented here."
+}

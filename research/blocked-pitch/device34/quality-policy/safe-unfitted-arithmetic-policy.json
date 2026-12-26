@@ -1,0 +1,38 @@
+{
+  "schema": "voxshift-latency2-policy-numeric-projection-v1",
+  "projection": "unfitted_arithmetic_gate ONLY; all values unchanged from historical policy",
+  "parent_policy_sha256": "964ee114bb4960059be361178875c4e28d1163a3d6e1b62f994aad2760c62370",
+  "unfitted_arithmetic_gate": {
+    "meaning": "Conservative prospective engineering bounds for small numerical change, not an audibility threshold or a sonic-equivalence claim. All applicable inequalities must pass.",
+    "definitions": "For each case and channel let r be exact-base output, c candidate output, e=c-r, R=rms(r), E=rms(e), A=max(abs(e)). RMS includes complete transport, startup, preroll and tail. Activity masks never depend on c.",
+    "whole_case_if_reference_rms_at_least": 1e-05,
+    "whole_case_max_nrms_E_over_R": 0.0031622776601683794,
+    "whole_case_min_snr_db": 50.0,
+    "whole_case_max_residual_rms_fs": 0.00031622776601683794,
+    "whole_case_max_absolute_sample_error_fs": 0.005,
+    "whole_case_max_absolute_level_delta_db": 0.05,
+    "quiet_case_if_reference_rms_below": 1e-05,
+    "quiet_case_max_residual_rms_fs": 1e-06,
+    "quiet_case_max_absolute_sample_error_fs": 1e-05,
+    "local_windows": {
+      "duration_ms": 10,
+      "hop_ms": 10,
+      "rounding": "round(Fs*0.010), start at frame zero; include final partial window with its actual support",
+      "active": "Input-channel RMS >= 10^(-50/20), OR reference-output-channel RMS >= 10^(-60/20). Freeze from input/reference only.",
+      "max_nrms": 0.01,
+      "nrms_denominator": "max(rms(reference window), 0.0001)",
+      "max_absolute_envelope_delta_db_when_reference_rms_at_least_0_001": 0.1,
+      "quiet_or_inactive": "Do not drop them: enforce whole-case peak and quiet-state/tail rules and record residual RMS/peak for every window."
+    },
+    "levels": "Record raw candidate/reference per-channel RMS, DC, peaks, samples beyond 1 FS and near-full-scale counts. Existing wet peaks above 1 FS are not automatically failures: dev14 vocals already peak up to 2.81123 FS. Require peak increase <=0.005 FS and absolute mean-DC difference <=1e-5 FS. Never add a limiter or normalize to satisfy this gate.",
+    "existing_apis": [
+      "dsp_lab.metrics.rms(audio, dtype=numpy.float64)",
+      "dsp_lab.metrics.db(value, floor=...)",
+      "dsp_lab.waveform.compare(reference_float64, candidate_float64, rate, offset=0)",
+      "dsp_lab.waveform.stats(audio)"
+    ],
+    "api_limits": "waveform.compare requires >=1024 frames; report its unfitted scalar witnesses on eligible arrays. It does not return per-channel/local NRMS or peak error and cannot itself implement this complete gate. Small exact-route witnesses require direct exact numeric comparison."
+  },
+  "no_fixture_identities_or_input_hashes": true,
+  "scope": "Existing synthetic gate numeric_report; not a full historical cohort or admission policy"
+}

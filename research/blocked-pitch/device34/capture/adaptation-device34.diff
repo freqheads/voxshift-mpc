@@ -1,0 +1,42 @@
+--- /private/tmp/voxshift-blocked34-qualification-retained/compare_blocked34.py
++++ /private/tmp/voxshift-blocked34-device-qualification/compare_blocked34.py
+@@ -25,7 +25,7 @@
+ from dsp_lab.provenance import sha256, write_json
+ from dsp_lab.signals import time_axis, tone, stereo, normal_noise, log_sweep
+ from dsp_lab.workspace import audio_workspace
+-from blocked34_policy import (OUT,Q30,SDK34,STUDY,READY,SOURCE,TOOLS,operation,ready,
++from device34_policy import (OUT,Q30,SDK34,STUDY,READY,SOURCE,TOOLS,operation,ready,
+     prerequisites,libraries,role_origins,tracker_contract,plan_contract,plan_origin_contract,read_json,
+     ident as bound_ident,file_identity)
+ 
+@@ -515,4 +515,7 @@
+     s=sub.add_parser('run');s.add_argument('--plan',type=Path,required=True);s.add_argument('--target',choices=('native','device'),required=True);s.add_argument('--quiet-window',required=True);s.add_argument('--preflights-only',action='store_true');s.add_argument('--output',type=Path,required=True);s.set_defaults(func=run)
+     args=p.parse_args();args.func(args)
+ 
+-if __name__=='__main__':main()
++if __name__=='__main__':
++    from device34_policy import cli_boundary
++    with cli_boundary('compare'):
++        main()
+--- /private/tmp/voxshift-blocked34-qualification-retained/admit_blocked34.py
++++ /private/tmp/voxshift-blocked34-device-qualification/admit_blocked34.py
+@@ -8,8 +8,8 @@
+ import argparse,json,math,sys,time
+ from dsp_lab.provenance import sha256,write_json
+ from dsp_lab.workspace import run_case
+-from blocked34_policy import (PIN,OUT,Q30,SDK34,STUDY,MANIFEST,READY,SOURCE,TOOLS,
+-    operation,bound,ready,role_origins,process,prerequisites,witness_receipt,
++from device34_policy import (PIN,OUT,Q30,SDK34,STUDY,MANIFEST,READY,SOURCE,TOOLS,
++    offline_operation as operation,bound,ready,role_origins,process,prerequisites,witness_receipt,
+     arm_authorization,read_json,digest,ident as bound_ident,file_identity as ident)
+ 
+ RATE,BLOCK,WARMUP,ITERATIONS,PAIRS=44100,128,242,2048,6
+@@ -232,4 +232,7 @@
+     s=sub.add_parser('stage');s.add_argument('--stage',choices=('functional','native-preflights','device'),required=True);s.add_argument('--plan',type=Path);s.add_argument('--output',type=Path);s.add_argument('--quiet-window');s.add_argument('--root-authorization',type=Path);s.set_defaults(func=stage)
+     s=sub.add_parser('admit');s.add_argument('--target',choices=('native','device'),required=True);s.add_argument('--output',type=Path,required=True);s.set_defaults(func=result_admission)
+     args=p.parse_args();args.func(args)
+-if __name__=='__main__':main()
++if __name__=='__main__':
++    from device34_policy import cli_boundary
++    with cli_boundary('admit'):
++        main()

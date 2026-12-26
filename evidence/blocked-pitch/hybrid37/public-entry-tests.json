@@ -1,0 +1,110 @@
+{
+  "schema": "voxshift-hybrid37-public-entry-tests-v1",
+  "scope": "Focused syntax-only optional composition and nonbuilding CLI planning contracts. No plugin build/render/device/CPU timing. Previously passing32 source/format-generator tests not repeated.",
+  "cwd": "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin",
+  "python": "/private/tmp/voxshift-hybrid37/pinned-env/bin/python",
+  "dsp_lab": {
+    "package": "freqheads-dsp-lab",
+    "version": "1.2.0.dev36",
+    "source_commit": "8ab2dd68f2c4a01ec5f209355d6c2ea31759b7ec"
+  },
+  "dsp_lab_include": "/private/tmp/voxshift-hybrid37/pinned-env/lib/python3.13/site-packages/dsp_lab/include",
+  "CXX": "/private/tmp/dsp-lab-magnitude25-tools/c++",
+  "CXX_sha256": "574f93aa61978c73f9c66819cf2fe47c38c776068091edcc34271a49ae7aed88",
+  "source_sha256_before": {
+    "tests/test_hybrid_analysis_worker.py": "a7f4628e4e0d2faa6d9c14c24264c747c9e53ede061e1fd46c4a6f8360adf3cf",
+    "tests/test_blocked_pitch_backend.py": "d466bc0476acde835facbb798d7c623acce453cd652dde79f599666346e04d48",
+    "tests/test_fft_pitch_backend.py": "92f9eb58d1dac501f04ca7e6549fa8d39931dc4c8f111a7eecf358b004c4f072",
+    "tests/test_renderer_selection.py": "7b207c6873e6a5db6b501d8f058dac012b2c0c2f6c8ea4939c2f59c73f635dd5",
+    "plugins/VoxShift/src/VoxShiftRuntimePolicy.h": "79c5263f2cd3c7794a01bee5a8e21bf3b7063a4a5234f94c7c1cc884c9e552bc",
+    "plugins/VoxShift/src/VoxShiftRenderer.h": "ac467f921214a0fe57414529b230c9e234fe537c6fb76d382d5b10ee5f56a01b",
+    "plugins/VoxShift/src/LowLatencyVoiceEngine.h": "6ef23a6b535f6d5eac7f401ab6f5f06292bea0ae5aa0281970396744119e3860",
+    "plugins/VoxShift/src/HybridVoiceTracker.h": "008b426c65b1b99974b49e732321f5ef594ca550c92e75c8f414ce610c60ca4a",
+    "plugins/VoxShift/src/VoxShift.cpp": "4ee9a188646c415c353f5267c58114b5d2e43e3b48674fe091a28d9d59e15e1d",
+    "desktop/PluginProcessor.cpp": "565c22444486c421eee492462e3cfe5ddee49d8419a989fc1f84bc8266174dab",
+    "BUILD_VOXSHIFT.py": "e6eec4790f9992d24e297397c8f4708434a4c5d60824c223e56c35054e228133",
+    "plugins/VoxShift/scripts/runtime_build.py": "23de2be2b5699fe4099d852db131e07370bdc991b4340185a4d2da5905ae0d5e",
+    "desktop/CMakeLists.txt": "2d855292c83c86af1465f350ce1e09bd8e8ea61f64d3d3a9a71ac48db4ac599f",
+    "requirements-build.txt": "d3358db0033a5bba48e9ab33175c5a09e5e2f294524de05d356e0a688d5ee508",
+    "requirements-dsp-lab.txt": "b819b462fcf05b918f71502404deefbb85ed8c2349e2010b01088276a9293e10",
+    "comparison/realtime_native.py": "0d869196fe1be5e86528125893440f4bbabc680c328ad5ea7f45d32021e22d56"
+  },
+  "runs": [
+    {
+      "argv": [
+        "/private/tmp/voxshift-hybrid37/pinned-env/bin/python",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_hybrid_analysis_worker.py",
+        "-v"
+      ],
+      "rc": 0,
+      "stdout": "",
+      "stderr": "test_build_request_and_guard_do_not_generate_or_build (test_hybrid_analysis_worker.HybridAnalysisWorkerContracts.test_build_request_and_guard_do_not_generate_or_build) ... ok\ntest_supported_and_rejected_compositions (test_hybrid_analysis_worker.HybridAnalysisWorkerContracts.test_supported_and_rejected_compositions) ... ok\n\n----------------------------------------------------------------------\nRan 2 tests in 3.694s\n\nOK\n"
+    },
+    {
+      "argv": [
+        "/private/tmp/voxshift-hybrid37/pinned-env/bin/python",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_blocked_pitch_backend.py",
+        "-v"
+      ],
+      "rc": 0,
+      "stdout": "",
+      "stderr": "test_incompatible_compositions_reject_at_the_public_entry (test_blocked_pitch_backend.BlockedPitchBackendCompileGuards.test_incompatible_compositions_reject_at_the_public_entry) ... ok\ntest_supported_common_renderer_and_exact_shared_type (test_blocked_pitch_backend.BlockedPitchBackendCompileGuards.test_supported_common_renderer_and_exact_shared_type) ... ok\n\n----------------------------------------------------------------------\nRan 2 tests in 7.985s\n\nOK\n"
+    },
+    {
+      "argv": [
+        "/private/tmp/voxshift-hybrid37/pinned-env/bin/python",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_fft_pitch_backend.py",
+        "-v"
+      ],
+      "rc": 0,
+      "stdout": "",
+      "stderr": "test_deferred_soa_twosum_rejects_incompatible_public_compositions (test_fft_pitch_backend.FftPitchBackendCompileGuards.test_deferred_soa_twosum_rejects_incompatible_public_compositions) ... ok\ntest_deferred_soa_twosum_supported_composition (test_fft_pitch_backend.FftPitchBackendCompileGuards.test_deferred_soa_twosum_supported_composition) ... ok\ntest_existing_backend_aliases_need_no_fft_api (test_fft_pitch_backend.FftPitchBackendCompileGuards.test_existing_backend_aliases_need_no_fft_api) ... ok\ntest_fft_owner_supported_composition (test_fft_pitch_backend.FftPitchBackendCompileGuards.test_fft_owner_supported_composition) ... ok\ntest_fft_rejects_incompatible_compositions (test_fft_pitch_backend.FftPitchBackendCompileGuards.test_fft_rejects_incompatible_compositions) ... ok\ntest_interleaved_twosum_rejects_unsupported_compositions (test_fft_pitch_backend.FftPitchBackendCompileGuards.test_interleaved_twosum_rejects_unsupported_compositions) ... ok\ntest_interleaved_twosum_uses_actual_engine_member (test_fft_pitch_backend.FftPitchBackendCompileGuards.test_interleaved_twosum_uses_actual_engine_member) ... ok\n\n----------------------------------------------------------------------\nRan 7 tests in 21.922s\n\nOK\n"
+    }
+  ],
+  "source_sha256_after": {
+    "tests/test_hybrid_analysis_worker.py": "a7f4628e4e0d2faa6d9c14c24264c747c9e53ede061e1fd46c4a6f8360adf3cf",
+    "tests/test_blocked_pitch_backend.py": "d466bc0476acde835facbb798d7c623acce453cd652dde79f599666346e04d48",
+    "tests/test_fft_pitch_backend.py": "92f9eb58d1dac501f04ca7e6549fa8d39931dc4c8f111a7eecf358b004c4f072",
+    "tests/test_renderer_selection.py": "7b207c6873e6a5db6b501d8f058dac012b2c0c2f6c8ea4939c2f59c73f635dd5",
+    "plugins/VoxShift/src/VoxShiftRuntimePolicy.h": "79c5263f2cd3c7794a01bee5a8e21bf3b7063a4a5234f94c7c1cc884c9e552bc",
+    "plugins/VoxShift/src/VoxShiftRenderer.h": "ac467f921214a0fe57414529b230c9e234fe537c6fb76d382d5b10ee5f56a01b",
+    "plugins/VoxShift/src/LowLatencyVoiceEngine.h": "6ef23a6b535f6d5eac7f401ab6f5f06292bea0ae5aa0281970396744119e3860",
+    "plugins/VoxShift/src/HybridVoiceTracker.h": "008b426c65b1b99974b49e732321f5ef594ca550c92e75c8f414ce610c60ca4a",
+    "plugins/VoxShift/src/VoxShift.cpp": "4ee9a188646c415c353f5267c58114b5d2e43e3b48674fe091a28d9d59e15e1d",
+    "desktop/PluginProcessor.cpp": "565c22444486c421eee492462e3cfe5ddee49d8419a989fc1f84bc8266174dab",
+    "BUILD_VOXSHIFT.py": "e6eec4790f9992d24e297397c8f4708434a4c5d60824c223e56c35054e228133",
+    "plugins/VoxShift/scripts/runtime_build.py": "23de2be2b5699fe4099d852db131e07370bdc991b4340185a4d2da5905ae0d5e",
+    "desktop/CMakeLists.txt": "2d855292c83c86af1465f350ce1e09bd8e8ea61f64d3d3a9a71ac48db4ac599f",
+    "requirements-build.txt": "d3358db0033a5bba48e9ab33175c5a09e5e2f294524de05d356e0a688d5ee508",
+    "requirements-dsp-lab.txt": "b819b462fcf05b918f71502404deefbb85ed8c2349e2010b01088276a9293e10",
+    "comparison/realtime_native.py": "0d869196fe1be5e86528125893440f4bbabc680c328ad5ea7f45d32021e22d56"
+  },
+  "sources_stable_during_tests": true,
+  "all_passed": true,
+  "cleanup": {
+    "tests_use_fsyntax_only": true,
+    "new_audio_or_binaries_created": false,
+    "new_wrapper_created": false
+  }
+}

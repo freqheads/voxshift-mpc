@@ -89,6 +89,35 @@ or changes parameter IDs. Rolling has no fixed output queue, but current CPU,
 transformed-response and listening gates do not qualify production promotion.
 Read the current reports before changing that status.
 
+The optional [blocked pitch tracker](docs/BLOCKED_PITCH_BACKEND.md) uses the
+distinct DSP Lab `BlockedRollingYin8` class through consumer selector 6. It
+deliberately changes accumulation order; do not invent old backend/replay ABI
+traits or infer lower acquisition delay from grouped bookkeeping. Preserve
+its numerical, complete-consumer and cold-inclusive callback gates.
+
+For analysis-thread experiments, use DSP Lab's optional bounded-worker and
+SPSC APIs. Keep audio rendering on the callback unless a separately measured
+queue delay is acceptable. Worker setup/start/stop/join require suspended
+callback roles; SDK prepare/reset may occur lazily inside processing and are
+not safe places to create or join a thread. Transfer owned samples and detached
+results with source indices and monotonic reset epochs, enforce result expiry,
+and report drops, gaps, coverage, age and whole-process CPU alongside callback
+cost. A shorter callback with unavailable pitch evidence is not a quality pass.
+Record CPU IDs and scheduling exposure when comparing device timings; unequal
+placement is a confound, not evidence of an algorithmic speedup. Preserve every
+miss in the declared admission gate.
+
+The optional [hybrid analysis experiment](docs/ROLLING_HYBRID37.md) keeps fast
+crossings local and transfers every full-range estimate with source clocks.
+Its same-sample test oracle matches complete output, but actual asynchronous
+delivery currently fails signal-quality gates. Do not promote it from component
+timings or exact own-run replay alone. Flush owned partial input at the real
+callback end after resets; never pad or advance its source clock. Native worker
+lifecycle diagnostics include a sticky lifetime violation count (`VxPw`, value3)
+which must be zero on a fresh qualification instance, even when readiness later
+recovers. Test-only synchronous oracle/replay paths are not asynchronous CPU
+results.
+
 Builds do not install plugins or restart applications. Follow the user's
 existing authorization for an install; stage and verify the complete package
 or VST3 bundle first. Preserve an installed version for rollback. Obtain a

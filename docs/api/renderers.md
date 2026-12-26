@@ -50,6 +50,13 @@ entry points reject it. Its exact alias, routing traits and remaining
 qualification are in [four-lag pitch replay](../INTERLEAVED_PITCH_REPLAY.md).
 This selector adds no output queue or host parameter.
 
+`VOXSHIFT_RESEARCH_PITCH_BACKEND=6` selects the distinct experimental shared
+`BlockedRollingYin8` class from dev32. It requires common rolling, profile 3,
+paired FFT/read sessions and startup 1. Crossing snapshots also admit this
+selector. Grouped accumulation deliberately changes rounding while retaining
+the complete history and estimate clocks. Use the complete qualification
+composition; this remains opt-in. See [API and acceptance scope](../BLOCKED_PITCH_BACKEND.md).
+
 `VOXSHIFT_PROCESSOR_SOURCE` remains a separate explicit-wrapper override for
 frozen research projects. Leaving it empty uses the canonical selected wrapper.
 See [desktop builds](../../desktop/README.md#experimental-processor-builds).

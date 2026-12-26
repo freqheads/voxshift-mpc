@@ -1,0 +1,2194 @@
+{
+  "schema": "voxshift-blocked34-sdk-build-v1",
+  "status": "built_candidate_only_no_audio_no_timing",
+  "before": {
+    "plan": {
+      "schema": "voxshift-blocked34-sdk-source-preparation-v1",
+      "status": "SOURCE_ONLY_PUBLISHED32_BINDING_PENDING",
+      "runtime": {
+        "version": "1.2.0.dev32",
+        "published_pin": "PENDING",
+        "expected_header_count": 60,
+        "blocked_header_sha256": "bcb803d48c1f6dbbda94a5b1de41e0a01e7dfad6a951898b67cac436deee03b3"
+      },
+      "reference_build32": {
+        "path": "/private/tmp/voxshift-snapshot32-sdk-preparation/build32.json",
+        "sha256": "a53cb3f2a6395bae5907d1115122eacdd39d24ff2f501b89f1eb07b18cedcd48"
+      },
+      "legacy_sdk_compiler_binding30": {
+        "path": "/private/tmp/voxshift-interleave30-qualification/source-binding30.json",
+        "sha256": "bc200cae4573881c6d98d7febe8a534365e2d5b4cf5ed23be33ae774b0d870ba"
+      },
+      "original_preparation32": {
+        "path": "/private/tmp/voxshift-snapshot32-sdk-preparation/preparation32.json",
+        "sha256": "4de90778dc3bb09462ba16e15e1530bc8ec194e06d6b34f94c1e9edc0712bd4a"
+      },
+      "source_origin32": {
+        "path": "/private/tmp/voxshift-snapshot32-sdk-preparation/source-check32.json",
+        "sha256": "3ae6a380f0fc0d071df5fc867f4a8b96449839a1ca646317855ea7cc4b98634a"
+      },
+      "selector_patch33": {
+        "path": "/private/tmp/dsp-lab-blocked-yin33-proposal/voxshift-selector6.patch",
+        "sha256": "34e87d1d4a129c63e6202985a929a413b39fa9107dc03bc5e19f794e8be9dcba"
+      },
+      "validated_fullconsumer33": {
+        "path": "/private/tmp/dsp-lab-blocked-yin33-proposal/fullconsumer/results/process.json",
+        "sha256": "685de8ae79164a79d803f6a4cf86607dd8062fd515ea2175844519431120f55e"
+      },
+      "baseline_source14": "/private/tmp/dsp-lab-blocked-yin33-proposal/fullconsumer/source/base",
+      "candidate_source14": "source/candidate34/src",
+      "candidate_source_origin14": "/private/tmp/dsp-lab-blocked-yin33-proposal/fullconsumer/source/candidate",
+      "baseline_composition28": "/private/tmp/voxshift-snapshot32-sdk-preparation/composition32-candidate.json",
+      "baseline_runtime30_include": "/private/tmp/voxshift-interleave30-published-env/lib/python3.13/site-packages/dsp_lab/include",
+      "plugin_json": "/private/tmp/voxshift-interleave30-qualification/plugin.json",
+      "plugin_json_sha256": "c5f8c50c8c18801787d63675d505f3b9099b677c70e9de4143363d7c8476935c",
+      "allocation_hooks": {
+        "path": "/private/tmp/voxshift-interleave30-qualification/fixtures/realtime_lifecycle_probe.cpp",
+        "sha256": "a7db20ca849779aec7f927cb1048828889a2042d21b14a334e468971380756ac"
+      },
+      "adapted_recipe_origins": {
+        "sdk_builder": {
+          "path": "/private/tmp/voxshift-snapshot32-sdk-preparation/build_sdk32.py",
+          "sha256": "e47f4934a19f2a4f45a660071358285e1c307382aedc3f163a8a68ee5fbd0627"
+        },
+        "witness_builder": {
+          "path": "/private/tmp/voxshift-snapshot32-sdk-preparation/build_witness32.py",
+          "sha256": "7f5fcb7b1f3a39a46f1f4b7eb34f56538e6fcd10e1fb7747f6ed22e8e0ca117d"
+        },
+        "witness_fixture": {
+          "path": "/private/tmp/voxshift-snapshot32-sdk-preparation/fixtures/engine32.cpp",
+          "sha256": "f30a442efbf00794b337f350eefbafe9ff043597c6df0dfeab1c5f7548b64495"
+        },
+        "private_member_pattern": {
+          "path": "/private/tmp/voxshift-crossing-cache31-consumer-qualification/fixtures/cache31_actual_access.h",
+          "sha256": "fa21b0d948c20e7209d666f46d3d50b5162c3796b749b6cb0ec38affc71d70c6"
+        }
+      },
+      "roles": {
+        "baseline32": {
+          "selector": 5,
+          "snapshot": 1,
+          "composition_count": 28,
+          "runtime": "published30",
+          "action": "reuse actual SDK32 native/ARM libraries unchanged; fresh witnesses bind that same actual SDK32 source/include role"
+        },
+        "candidate34": {
+          "selector": 6,
+          "snapshot": 1,
+          "composition_count": 28,
+          "runtime": "published32_PENDING",
+          "action": "new candidate-only SDK build, no overlay or cache31 flag; actual installed60 headers required"
+        }
+      },
+      "native_contract_source": {
+        "unchanged_file": "VoxShift.cpp",
+        "sha256": "fb6bcaa1684e6c576197c3e26675cc5869de1b5a501b2052f36e094cdee31dc9",
+        "parameter_ids": [
+          "output",
+          "pitch",
+          "formant",
+          "link",
+          "mode",
+          "drive",
+          "mix",
+          "bypass",
+          "meter_left",
+          "meter_right",
+          "preset",
+          "clip_left",
+          "clip_right"
+        ],
+        "programs": [
+          "Neutral",
+          "Deep House",
+          "High Double",
+          "Dark Formant",
+          "Hard Tune",
+          "Robot C5",
+          "Linked Tape"
+        ],
+        "state": "Original saveExtraState/loadExtraState source unchanged. Native ID/state roundtrip remains a later runtime gate; SDK id:null dump is insufficient."
+      },
+      "execution": "Requires root-created execution-release34.json binding this reviewed source freeze and an immutable published32 runtime-binding. No pending pin, null inventory, editable install, source checkout or include overlay accepted.",
+      "scope": "Prepare build/witness sources, bindings and commands only. No environment install, compiler, import/probe execution, device, timing, publication or production change."
+    },
+    "runtime_binding": {
+      "path": "/private/tmp/voxshift-blocked34-sdk-successor/runtime32-binding.json",
+      "sha256": "41e90ce51da5ae7dbee00b9d5a95933bb15ec221469d4ec0f54ed47b2ccafa94"
+    },
+    "source_freeze": {
+      "path": "/private/tmp/voxshift-blocked34-sdk-successor/source-freeze-sha256.txt",
+      "sha256": "f84bfc86ab3c278f3d080979cd0cb3a770a3dbcb2eba3e230c577386b11d18b4"
+    },
+    "package": {
+      "package": "freqheads-dsp-lab",
+      "version": "1.2.0.dev32",
+      "source_commit": "f3918c06f135b2a4a621f492a584627b6115c55f"
+    },
+    "headers60": {
+      "benchmark.hpp": "9f558d88c2a3e1f22c59384fc3153ebf6aa7445162032bb25e2660f574441a4b",
+      "rt_resource.hpp": "0984265b44f13cb159108de3265187c963b202e6daa19ea5d48ecd7500b35663",
+      "runtime.hpp": "7b56b4e3b5d327ada182240f931f60cf5cf44b00a57b11927a067621409c54fb",
+      "runtime_binary_scale_product.hpp": "79d25d6e0ce82a11174633ec75cb5c1c9db25bf27490c2978a06a469741aa090",
+      "runtime_blocked_yin.hpp": "bcb803d48c1f6dbbda94a5b1de41e0a01e7dfad6a951898b67cac436deee03b3",
+      "runtime_blocks.hpp": "f66b5151a8d81854f0f4dca42549d4ef22c7d60ce61e8a4c6d1bfdeb3054f274",
+      "runtime_bounded_exp.hpp": "7e03f3471672680fc21de1f82133d4a63f604f2f191b8448aaba99673bdcc4d3",
+      "runtime_bounded_hypot.hpp": "1704233e38b2b9e37d92478031145c161ed6a55971f9940d180adbef32d3da60",
+      "runtime_burg_lpc.hpp": "4fc4fe9781a1cea50e09149a3e213d0f0ba650023b19cf5b5790c8f9ffd30442",
+      "runtime_cached_chebyshev_history.hpp": "de781ebbf01276c17cc9dba731071fbc2e1b38f9d956624f9f8dec858ef74f73",
+      "runtime_cached_power9_history.hpp": "c07af8b1825a5b5454d238683c92c0ab7466cacfc0daa171c332dade76b495b1",
+      "runtime_certified_history.hpp": "6c76f284455c523796cf3f0efb3800be50705b97c558ae3a2b6387b5cd42bcff",
+      "runtime_certified_periodic.hpp": "a85bdb803e4a4d0936c6094fc8374c844a9bf5ddac467c1ff9b81730e3430b4d",
+      "runtime_cmsis_fir.hpp": "2a820c5ec25655f8102e450615d0784613e13bf6a8616758f2b652151221c963",
+      "runtime_cmsis_fir_f32.hpp": "3a277b5f00541ef01e6de126ae171e5dbbc0da55c1459a09220a8cd6641fd308",
+      "runtime_compensated_sum.hpp": "a11c28f30304c12392530abac118ca6be2038f2af4442c9a74b44daf1d6fb336",
+      "runtime_delay.hpp": "f316899ceb1f50aea5218088e51dc0b16f7e673bd56440083b70326f9927618e",
+      "runtime_dynamics.hpp": "4a6236ea2270d8d3efb7a0e2ca9a3331b9d6ebc6808f059201d87b0d88783726",
+      "runtime_exact_unary_cache.hpp": "7a389b9cfef51f295067e24c0c30665ac7ea811dcd8965b49930f3056f23b7b0",
+      "runtime_fft.hpp": "d5057c6d565673268d227895c7befe7b6dc361fcc87cab156c0ba432b86e81b3",
+      "runtime_fft_yin.hpp": "d68268b820b204ea0bb7190a4fdc9fdb86f9b867af3e3340de225a8bf0ec999d",
+      "runtime_fft_yin_curve.hpp": "a4dd576abb3e0f05aa8259a51853652b939ec38e855a87d649b533a2661a0b45",
+      "runtime_filters.hpp": "8b2236875fa898af216e7ef222681804b16ab59a05d8b53aeb1ccb223df8dc26",
+      "runtime_fir.hpp": "14821c2e84503493efc91d9a1ab69892a466248d8299017ac0848a0ca549f0dc",
+      "runtime_fir_f32.hpp": "3c1a1c2deac742eb0f8a5704d8998f445a480a4d12915bc46687cd63b9450937",
+      "runtime_float_quantize.hpp": "464b7bde65f2145dc54cf0c5f2a5e3f4a8b6d614ea79f7bd7a6a136fa0d7119a",
+      "runtime_fused_tdf2.hpp": "2f0e32e9470c75217ecbc3e51c07824e701b4ddf1f89550fc1502516179d069f",
+      "runtime_hermite_tanh_block.hpp": "d664ed8aa209219b811b7ca8f3f6316d2c0815c7cb427443bb9e66103bf9c666",
+      "runtime_idle.hpp": "b7e38495dfb44093fe918714c305e856c16d9487237f4bd987ff3c79baac43c1",
+      "runtime_limiter.hpp": "3933995d31e9b3f1060db6bc4a16b49eb1e33f7223dad1a05dd4304784f2f9ae",
+      "runtime_lived_unsafe_extrema.hpp": "f9d31f9861cff460a635671632aba34210fca43057a473952ac60cce6b705015",
+      "runtime_lpc.hpp": "4dcf6d8052fb2a01ededbcb5873ffb4b562e52c29ac601551e8bd850e20a56d1",
+      "runtime_lpc_conditioning.hpp": "2f7d20fbd4f4085e41395867a6f85e1c573c72bbe1bf3c1976924e57196a43ab",
+      "runtime_lti_variation_guard.hpp": "3ba3c40fad42c763ad752bfdae39c34b454845e92d358047b981e92844f4e969",
+      "runtime_monotonic_window.hpp": "8dc6eeedf929a907227ea2cc0dae56e1ddc14f78b379c0fb80c161eebcdbe4b5",
+      "runtime_pair.hpp": "99797ef7ef311d19a2d92bdc593a3e729c95941444708c64ef1ae507af343394",
+      "runtime_paired_real_fft.hpp": "13a117e5b7719828f826c1f6b54cf68e6c727c2f78c2e83ba04160009f5f78f0",
+      "runtime_period_hints.hpp": "5dcc077e719241373d8c58356f84ebb1766575167afce56517bd64184b5c7e22",
+      "runtime_pitch.hpp": "f14e39ef80b6ed0362702b4641a402b44ba116aa2ef1e91e02c7f53855a3b6ed",
+      "runtime_pitch_neumaier.hpp": "50184ad11b2b6bd6d9a0a4125cbb81d50d41a5463f4d1c113907abdc2a28782c",
+      "runtime_planar_output_view.hpp": "b47b86da0d25bdc8f6b8d04b3cf35f97b70602dbd9413d5c950815086e89f5ba",
+      "runtime_power9_fir.hpp": "5bb2398342f75bcb3f3b5342fd4419a97f933338ef7b8f77cf483aca4deb5bfd",
+      "runtime_prepared_fft.hpp": "4d4972cd5ce374cc274ab95bc16696d8dd2246394240dbd05d44f9b8c0d64d42",
+      "runtime_profile.hpp": "98930cba8b6442f8414cd3d3466c42e280b0ba014966de4dddaef2856ec5f658",
+      "runtime_reflected_mapped.hpp": "75ba25cbdb2ec10a8939faf844093a66666baaa330171ceabaac8acf4ec0103c",
+      "runtime_resampling.hpp": "46ea734b9a5cd677a23e5a5512162f36f51dcbdd7d28b48245bd0f86096a5e2f",
+      "runtime_resampling_coordinates.hpp": "5b1a8216cde16aa54fac7ad2fb15f83f58efe8f4677e3db93752f5b7787b4a5c",
+      "runtime_resampling_float.hpp": "0fa19f200a435c8b874fa95abd59b397044a2d8662b6ea187c02957d0c55d132",
+      "runtime_smoothing.hpp": "604a824ec3980adf16dd5854e87f898e5eea53d26c53f58ade0cafb61301ad13",
+      "runtime_softclip_block.hpp": "be378d34fb370b526b4d5f639d63ab8a97f9d689af2226d27b5525eb95cada7d",
+      "runtime_spline.hpp": "783c6e8a82026aada3bc75fe1cd357941f1179f5ddd7ed0f3a73400a88423ce0",
+      "runtime_tanh_lut.hpp": "c1515d259326c8b6d03d5af561101c98fd5c538adb4cd09cd6c9cf72826ff565",
+      "runtime_tanh_reduced.hpp": "e0b384c84fec05d0e3aed768a41af23b2204bb2ef6d868667e4bc886ffc950a8",
+      "runtime_tiny_state.hpp": "6679c7d17e44328104691cfbe6e850aa55148ad4eb8573fc4a84e0b26043bbee",
+      "runtime_vital.hpp": "343367d0afdc595ff68933e0d74556573bbeb655d11b56211d513fdb1aa9e81d",
+      "runtime_yin_curve_resolver.hpp": "47eb5af983473fd77fab08eab5f19918da9e789677a5ef0edc34e99a0389e24f",
+      "ui_plotter.hpp": "0f5d91aef37d0de8fdb4b956005f23647d61925b1553520ebfe5408d94f41ddf",
+      "ui_scalar_widgets.hpp": "ba9d4e97e658241d7fe669980f9e05c418f1203bad40dbe15ba9c49e1a1cf1c2",
+      "ui_spectrum.hpp": "bfc8a40f0672716e2b27c1b7914f7e9f96f11b352d934ecd91ebafbaaa6f2aa4",
+      "words.hpp": "ae1f633a277602cb2291b300171c0b476c5efa4f9b4a0ccf5cea8fb3b8663433"
+    },
+    "python_modules": {
+      "cpp": "b6198920be05552f22b932e68b1836685548f5fcd81ff3390b90d52339356cf5",
+      "provenance": "f4528223580540d48d6530c3c1c8c4239b0b75711bcc43b665599d0de9f8fb33",
+      "workspace": "236efe82024fd19a08dec5971a9119001dc709357dfb317eb1dc406c6a594718"
+    },
+    "legacy": {
+      "schema": "voxshift-interleave30-builder-source-binding-v1",
+      "status": "source_only_no_build_import_or_input_generation",
+      "created_unix": 1798194256.8798778,
+      "shared_pin": "8a2b8359943843c3a99485769f4d340724faedc1",
+      "dsp_lab": {
+        "package": "freqheads-dsp-lab",
+        "version": "1.2.0.dev30",
+        "source_commit": "8a2b8359943843c3a99485769f4d340724faedc1"
+      },
+      "installed_include": "/private/tmp/voxshift-interleave30-published-env/lib/python3.13/site-packages/dsp_lab/include",
+      "shared_headers": {
+        "benchmark.hpp": "9f558d88c2a3e1f22c59384fc3153ebf6aa7445162032bb25e2660f574441a4b",
+        "rt_resource.hpp": "0984265b44f13cb159108de3265187c963b202e6daa19ea5d48ecd7500b35663",
+        "runtime.hpp": "7b56b4e3b5d327ada182240f931f60cf5cf44b00a57b11927a067621409c54fb",
+        "runtime_binary_scale_product.hpp": "79d25d6e0ce82a11174633ec75cb5c1c9db25bf27490c2978a06a469741aa090",
+        "runtime_blocks.hpp": "f66b5151a8d81854f0f4dca42549d4ef22c7d60ce61e8a4c6d1bfdeb3054f274",
+        "runtime_bounded_exp.hpp": "7e03f3471672680fc21de1f82133d4a63f604f2f191b8448aaba99673bdcc4d3",
+        "runtime_bounded_hypot.hpp": "1704233e38b2b9e37d92478031145c161ed6a55971f9940d180adbef32d3da60",
+        "runtime_burg_lpc.hpp": "4fc4fe9781a1cea50e09149a3e213d0f0ba650023b19cf5b5790c8f9ffd30442",
+        "runtime_cached_chebyshev_history.hpp": "de781ebbf01276c17cc9dba731071fbc2e1b38f9d956624f9f8dec858ef74f73",
+        "runtime_cached_power9_history.hpp": "c07af8b1825a5b5454d238683c92c0ab7466cacfc0daa171c332dade76b495b1",
+        "runtime_certified_history.hpp": "6c76f284455c523796cf3f0efb3800be50705b97c558ae3a2b6387b5cd42bcff",
+        "runtime_certified_periodic.hpp": "a85bdb803e4a4d0936c6094fc8374c844a9bf5ddac467c1ff9b81730e3430b4d",
+        "runtime_cmsis_fir.hpp": "2a820c5ec25655f8102e450615d0784613e13bf6a8616758f2b652151221c963",
+        "runtime_cmsis_fir_f32.hpp": "3a277b5f00541ef01e6de126ae171e5dbbc0da55c1459a09220a8cd6641fd308",
+        "runtime_compensated_sum.hpp": "a11c28f30304c12392530abac118ca6be2038f2af4442c9a74b44daf1d6fb336",
+        "runtime_delay.hpp": "f316899ceb1f50aea5218088e51dc0b16f7e673bd56440083b70326f9927618e",
+        "runtime_dynamics.hpp": "4a6236ea2270d8d3efb7a0e2ca9a3331b9d6ebc6808f059201d87b0d88783726",
+        "runtime_exact_unary_cache.hpp": "7a389b9cfef51f295067e24c0c30665ac7ea811dcd8965b49930f3056f23b7b0",
+        "runtime_fft.hpp": "d5057c6d565673268d227895c7befe7b6dc361fcc87cab156c0ba432b86e81b3",
+        "runtime_fft_yin.hpp": "d68268b820b204ea0bb7190a4fdc9fdb86f9b867af3e3340de225a8bf0ec999d",
+        "runtime_fft_yin_curve.hpp": "a4dd576abb3e0f05aa8259a51853652b939ec38e855a87d649b533a2661a0b45",
+        "runtime_filters.hpp": "8b2236875fa898af216e7ef222681804b16ab59a05d8b53aeb1ccb223df8dc26",
+        "runtime_fir.hpp": "14821c2e84503493efc91d9a1ab69892a466248d8299017ac0848a0ca549f0dc",
+        "runtime_fir_f32.hpp": "3c1a1c2deac742eb0f8a5704d8998f445a480a4d12915bc46687cd63b9450937",
+        "runtime_float_quantize.hpp": "464b7bde65f2145dc54cf0c5f2a5e3f4a8b6d614ea79f7bd7a6a136fa0d7119a",
+        "runtime_fused_tdf2.hpp": "2f0e32e9470c75217ecbc3e51c07824e701b4ddf1f89550fc1502516179d069f",
+        "runtime_hermite_tanh_block.hpp": "d664ed8aa209219b811b7ca8f3f6316d2c0815c7cb427443bb9e66103bf9c666",
+        "runtime_idle.hpp": "b7e38495dfb44093fe918714c305e856c16d9487237f4bd987ff3c79baac43c1",
+        "runtime_limiter.hpp": "3933995d31e9b3f1060db6bc4a16b49eb1e33f7223dad1a05dd4304784f2f9ae",
+        "runtime_lived_unsafe_extrema.hpp": "f9d31f9861cff460a635671632aba34210fca43057a473952ac60cce6b705015",
+        "runtime_lpc.hpp": "4dcf6d8052fb2a01ededbcb5873ffb4b562e52c29ac601551e8bd850e20a56d1",
+        "runtime_lpc_conditioning.hpp": "2f7d20fbd4f4085e41395867a6f85e1c573c72bbe1bf3c1976924e57196a43ab",
+        "runtime_lti_variation_guard.hpp": "3ba3c40fad42c763ad752bfdae39c34b454845e92d358047b981e92844f4e969",
+        "runtime_monotonic_window.hpp": "8dc6eeedf929a907227ea2cc0dae56e1ddc14f78b379c0fb80c161eebcdbe4b5",
+        "runtime_pair.hpp": "99797ef7ef311d19a2d92bdc593a3e729c95941444708c64ef1ae507af343394",
+        "runtime_paired_real_fft.hpp": "13a117e5b7719828f826c1f6b54cf68e6c727c2f78c2e83ba04160009f5f78f0",
+        "runtime_period_hints.hpp": "f5789b9c6985c9503506ebba0308981fe7c0b24c1102579d720ff906c71dcacc",
+        "runtime_pitch.hpp": "f14e39ef80b6ed0362702b4641a402b44ba116aa2ef1e91e02c7f53855a3b6ed",
+        "runtime_pitch_neumaier.hpp": "50184ad11b2b6bd6d9a0a4125cbb81d50d41a5463f4d1c113907abdc2a28782c",
+        "runtime_planar_output_view.hpp": "b47b86da0d25bdc8f6b8d04b3cf35f97b70602dbd9413d5c950815086e89f5ba",
+        "runtime_power9_fir.hpp": "5bb2398342f75bcb3f3b5342fd4419a97f933338ef7b8f77cf483aca4deb5bfd",
+        "runtime_prepared_fft.hpp": "4d4972cd5ce374cc274ab95bc16696d8dd2246394240dbd05d44f9b8c0d64d42",
+        "runtime_profile.hpp": "98930cba8b6442f8414cd3d3466c42e280b0ba014966de4dddaef2856ec5f658",
+        "runtime_reflected_mapped.hpp": "75ba25cbdb2ec10a8939faf844093a66666baaa330171ceabaac8acf4ec0103c",
+        "runtime_resampling.hpp": "46ea734b9a5cd677a23e5a5512162f36f51dcbdd7d28b48245bd0f86096a5e2f",
+        "runtime_resampling_coordinates.hpp": "5b1a8216cde16aa54fac7ad2fb15f83f58efe8f4677e3db93752f5b7787b4a5c",
+        "runtime_resampling_float.hpp": "0fa19f200a435c8b874fa95abd59b397044a2d8662b6ea187c02957d0c55d132",
+        "runtime_smoothing.hpp": "604a824ec3980adf16dd5854e87f898e5eea53d26c53f58ade0cafb61301ad13",
+        "runtime_softclip_block.hpp": "be378d34fb370b526b4d5f639d63ab8a97f9d689af2226d27b5525eb95cada7d",
+        "runtime_spline.hpp": "783c6e8a82026aada3bc75fe1cd357941f1179f5ddd7ed0f3a73400a88423ce0",
+        "runtime_tanh_lut.hpp": "c1515d259326c8b6d03d5af561101c98fd5c538adb4cd09cd6c9cf72826ff565",
+        "runtime_tanh_reduced.hpp": "e0b384c84fec05d0e3aed768a41af23b2204bb2ef6d868667e4bc886ffc950a8",
+        "runtime_tiny_state.hpp": "6679c7d17e44328104691cfbe6e850aa55148ad4eb8573fc4a84e0b26043bbee",
+        "runtime_vital.hpp": "343367d0afdc595ff68933e0d74556573bbeb655d11b56211d513fdb1aa9e81d",
+        "runtime_yin_curve_resolver.hpp": "47eb5af983473fd77fab08eab5f19918da9e789677a5ef0edc34e99a0389e24f",
+        "ui_plotter.hpp": "0f5d91aef37d0de8fdb4b956005f23647d61925b1553520ebfe5408d94f41ddf",
+        "ui_scalar_widgets.hpp": "ba9d4e97e658241d7fe669980f9e05c418f1203bad40dbe15ba9c49e1a1cf1c2",
+        "ui_spectrum.hpp": "bfc8a40f0672716e2b27c1b7914f7e9f96f11b352d934ecd91ebafbaaa6f2aa4",
+        "words.hpp": "ae1f633a277602cb2291b300171c0b476c5efa4f9b4a0ccf5cea8fb3b8663433"
+      },
+      "consumer_source_anchor": "e7f89235f102f5e0f3bcca5906f7a0d31dd6ebea",
+      "source_anchor_provenance": "Exact head supplied by root after no-content-change commit; no Git action by preparer",
+      "source_roots": {
+        "current": "/private/tmp/voxshift-interleave30-qualification/source/current/src",
+        "original17": "/private/tmp/voxshift-interleave30-qualification/source/original17/src",
+        "previous29": "/private/tmp/voxshift-interleave30-qualification/source/previous29/src"
+      },
+      "source_files": {
+        "current": {
+          "AdaptiveVoiceTracker.h": "0a9257b88868ea6b234f91a0387dd7ae2292ff454eb3cc1b6835082b4a4e5e65",
+          "CycleEnvelopePolicy.h": "9952469ab956c39a72789e3495f76294162831ce4ac64632b28940b1cf88ea9c",
+          "CyclePhasePolicy.h": "5cfc1ec51d326f80acb1513ee095e704572b121ac467e24fb2a63569f35cd639",
+          "CycleResidualPhasePolicy.h": "824c85b1e440c78fb11121e10917734e864d3e6c1c7f6c42e45be9ab4bc29f77",
+          "CycleTransformPolicy.h": "5452d5101db49e69e18d62133232a2b377e8747b62b95c02572aafbfb7cf245a",
+          "GuidedStereoRealtimeEngine.h": "f8930510c1b776ef73cfa6e2c1f47b15b9dee766832357b4d8a9a81fb9ff8dd5",
+          "InnovationFormantPolicy.h": "6891a454742a6e1839c7f3703004a814237007cd0e44f7116f2c536edabda033",
+          "LowLatencyVoiceEngine.h": "771515d79927050b668d94818c59777fbb9e596b559961c8e60b4c9315f2cc90",
+          "PitchCorrectionGuard.h": "d5cf0c7c272bc4a8669cd634a5b02131d2daa555ad011c0126994732b667fcb1",
+          "VoiceAnalysisReference.h": "d1b75a7060bb8aea00e400711b677968791e0133ed6bf6dca497135ab615eed4",
+          "VoiceEngine.h": "fb7d542cfa2fe3ea9c6cf437b2a0a2a2c02079d84c32db24006c5d0aa6c1b788",
+          "VoxShift.cpp": "fb6bcaa1684e6c576197c3e26675cc5869de1b5a501b2052f36e094cdee31dc9",
+          "VoxShiftRenderer.h": "194c11e601f96bdbfa19e6048996b1f90b8cbaf06b8c5c9e3f81c701d79e96b5",
+          "VoxShiftRuntimePolicy.h": "e1f26d5b6c87ea6494a4bf29d49728abe82a45bf4932d33a14af2e6ca949a62c"
+        },
+        "original17": {
+          "AdaptiveVoiceTracker.h": "1bf92868eb70c5332e9a2a4074be2586ef7cc9e7a75ec9cad421fa426cff0d49",
+          "CycleEnvelopePolicy.h": "990a4deab0d73556944e949e218db94f145b6223cc7a435a1ff3479598012034",
+          "CyclePhasePolicy.h": "5cfc1ec51d326f80acb1513ee095e704572b121ac467e24fb2a63569f35cd639",
+          "CycleResidualPhasePolicy.h": "824c85b1e440c78fb11121e10917734e864d3e6c1c7f6c42e45be9ab4bc29f77",
+          "CycleTransformPolicy.h": "5452d5101db49e69e18d62133232a2b377e8747b62b95c02572aafbfb7cf245a",
+          "GuidedStereoRealtimeEngine.h": "f8930510c1b776ef73cfa6e2c1f47b15b9dee766832357b4d8a9a81fb9ff8dd5",
+          "InnovationFormantPolicy.h": "6891a454742a6e1839c7f3703004a814237007cd0e44f7116f2c536edabda033",
+          "LowLatencyVoiceEngine.h": "00859d28fb4114c26325ac467a734ddccbe9c778497f368734e0bf249d4b708c",
+          "PitchCorrectionGuard.h": "d5cf0c7c272bc4a8669cd634a5b02131d2daa555ad011c0126994732b667fcb1",
+          "VoiceAnalysisReference.h": "d1b75a7060bb8aea00e400711b677968791e0133ed6bf6dca497135ab615eed4",
+          "VoiceEngine.h": "fb7d542cfa2fe3ea9c6cf437b2a0a2a2c02079d84c32db24006c5d0aa6c1b788",
+          "VoxShift.cpp": "fb6bcaa1684e6c576197c3e26675cc5869de1b5a501b2052f36e094cdee31dc9",
+          "VoxShiftRenderer.h": "62998673fe99dfc6f5512d9b013c75143245e70b528b1a9ef73ace52868ab9e6",
+          "VoxShiftRuntimePolicy.h": "063abc444ab44b44da8a4ebd30a4ee72d0e7abb44622d3a9c1d896e470e13a35"
+        },
+        "previous29": {
+          "AdaptiveVoiceTracker.h": "0a9257b88868ea6b234f91a0387dd7ae2292ff454eb3cc1b6835082b4a4e5e65",
+          "CycleEnvelopePolicy.h": "9952469ab956c39a72789e3495f76294162831ce4ac64632b28940b1cf88ea9c",
+          "CyclePhasePolicy.h": "5cfc1ec51d326f80acb1513ee095e704572b121ac467e24fb2a63569f35cd639",
+          "CycleResidualPhasePolicy.h": "824c85b1e440c78fb11121e10917734e864d3e6c1c7f6c42e45be9ab4bc29f77",
+          "CycleTransformPolicy.h": "5452d5101db49e69e18d62133232a2b377e8747b62b95c02572aafbfb7cf245a",
+          "GuidedStereoRealtimeEngine.h": "f8930510c1b776ef73cfa6e2c1f47b15b9dee766832357b4d8a9a81fb9ff8dd5",
+          "InnovationFormantPolicy.h": "6891a454742a6e1839c7f3703004a814237007cd0e44f7116f2c536edabda033",
+          "LowLatencyVoiceEngine.h": "771515d79927050b668d94818c59777fbb9e596b559961c8e60b4c9315f2cc90",
+          "PitchCorrectionGuard.h": "d5cf0c7c272bc4a8669cd634a5b02131d2daa555ad011c0126994732b667fcb1",
+          "VoiceAnalysisReference.h": "d1b75a7060bb8aea00e400711b677968791e0133ed6bf6dca497135ab615eed4",
+          "VoiceEngine.h": "fb7d542cfa2fe3ea9c6cf437b2a0a2a2c02079d84c32db24006c5d0aa6c1b788",
+          "VoxShift.cpp": "fb6bcaa1684e6c576197c3e26675cc5869de1b5a501b2052f36e094cdee31dc9",
+          "VoxShiftRenderer.h": "3f10a782c0d01f7a95fe3f3982601e72a858d7f3192b5fb9ad2672400597306a",
+          "VoxShiftRuntimePolicy.h": "c0e8726ea41e154b5ed1af83ecef7b51ab0895746be41f34a387e8d4afac738f"
+        }
+      },
+      "source_origins": {
+        "current": "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/plugins/VoxShift/src",
+        "original17": "/private/tmp/voxshift-pitch-band-cpu/projects/reference/src",
+        "previous29": "/private/tmp/voxshift-rolling-twosum29/plugins/VoxShift/src"
+      },
+      "current14_changed_vs_previous29": [
+        "VoxShiftRenderer.h",
+        "VoxShiftRuntimePolicy.h"
+      ],
+      "roles": {
+        "quality_reference": {
+          "source": "original17",
+          "definitions": "composition30-original17-common5.json",
+          "selector": 0
+        },
+        "timing_reference": {
+          "source": "current",
+          "definitions": "composition30-reference4.json",
+          "selector": 4
+        },
+        "candidate": {
+          "source": "current",
+          "definitions": "composition30-candidate5.json",
+          "selector": 5
+        }
+      },
+      "definitions": {
+        "quality_reference": {
+          "VOXSHIFT_STUDIO_RENDERER": 0,
+          "VOXSHIFT_GUIDED_STEREO_RENDERER": 0,
+          "VOXSHIFT_RUNTIME_PROFILE": 3,
+          "VOXSHIFT_RESEARCH_PAIRED_REAL_FFT": 1,
+          "VOXSHIFT_RESEARCH_CACHED_READ_SESSION": 1
+        },
+        "timing_reference": {
+          "VOXSHIFT_RESEARCH_SKIP_NON_R4_METADATA": 1,
+          "VOXSHIFT_RESEARCH_ENVELOPE_MAGNITUDE_CACHE": 1,
+          "VOXSHIFT_RESEARCH_SETTLED_GENERATION_READS": 0,
+          "VOXSHIFT_RESEARCH_INTERVAL_CAPTURE_ONLY": 0,
+          "VOXSHIFT_RESEARCH_NEGATIVE_DIFFERENCE_REPAIR": 0,
+          "VOXSHIFT_RESEARCH_PREPARED_FLOAT_DELTAS": 0,
+          "VOXSHIFT_RESEARCH_PAIRED_CACHE_EVALUATION": 0,
+          "VOXSHIFT_RESEARCH_POWER_CACHE_EVALUATION": 2,
+          "VOXSHIFT_RESEARCH_CACHE_OWNS_GEOMETRY": 1,
+          "VOXSHIFT_RESEARCH_ENVELOPE_INTERIOR_WEIGHTS": 1,
+          "VOXSHIFT_RESEARCH_PITCH_BACKEND": 4,
+          "VOXSHIFT_RESEARCH_CAPTURE_ENVELOPE_PEAK_REUSE": 1,
+          "VOXSHIFT_RESEARCH_TARGET_MAGNITUDE_REUSE": 1,
+          "VOXSHIFT_RESEARCH_NATURAL_SOURCE_MAGNITUDE": 1,
+          "VOXSHIFT_RESEARCH_COMPACT_RNE_SPLINE_FACTORS": 1,
+          "VOXSHIFT_RESEARCH_NATURAL_SINGLE_DIVIDE": 1,
+          "VOXSHIFT_RESEARCH_BOUNDED_NATURAL_EXP": 1,
+          "VOXSHIFT_RESEARCH_CONTROL_RATIO_MEMO": 1,
+          "VOXSHIFT_STUDIO_RENDERER": 0,
+          "VOXSHIFT_GUIDED_STEREO_RENDERER": 0,
+          "VOXSHIFT_RUNTIME_PROFILE": 3,
+          "VOXSHIFT_RESEARCH_PAIRED_REAL_FFT": 1,
+          "VOXSHIFT_RESEARCH_CACHED_READ_SESSION": 1,
+          "VOXSHIFT_RESEARCH_BINARY_SOURCE_PRODUCT": 0,
+          "VOXSHIFT_RESEARCH_CERTIFIED_PERIODIC": 0,
+          "VOXSHIFT_RESEARCH_BATCHED_PITCH_STARTUP": 1,
+          "VOXSHIFT_RESEARCH_BOUNDED_COMPLEX_MAGNITUDE": 1
+        },
+        "candidate": {
+          "VOXSHIFT_RESEARCH_SKIP_NON_R4_METADATA": 1,
+          "VOXSHIFT_RESEARCH_ENVELOPE_MAGNITUDE_CACHE": 1,
+          "VOXSHIFT_RESEARCH_SETTLED_GENERATION_READS": 0,
+          "VOXSHIFT_RESEARCH_INTERVAL_CAPTURE_ONLY": 0,
+          "VOXSHIFT_RESEARCH_NEGATIVE_DIFFERENCE_REPAIR": 0,
+          "VOXSHIFT_RESEARCH_PREPARED_FLOAT_DELTAS": 0,
+          "VOXSHIFT_RESEARCH_PAIRED_CACHE_EVALUATION": 0,
+          "VOXSHIFT_RESEARCH_POWER_CACHE_EVALUATION": 2,
+          "VOXSHIFT_RESEARCH_CACHE_OWNS_GEOMETRY": 1,
+          "VOXSHIFT_RESEARCH_ENVELOPE_INTERIOR_WEIGHTS": 1,
+          "VOXSHIFT_RESEARCH_PITCH_BACKEND": 5,
+          "VOXSHIFT_RESEARCH_CAPTURE_ENVELOPE_PEAK_REUSE": 1,
+          "VOXSHIFT_RESEARCH_TARGET_MAGNITUDE_REUSE": 1,
+          "VOXSHIFT_RESEARCH_NATURAL_SOURCE_MAGNITUDE": 1,
+          "VOXSHIFT_RESEARCH_COMPACT_RNE_SPLINE_FACTORS": 1,
+          "VOXSHIFT_RESEARCH_NATURAL_SINGLE_DIVIDE": 1,
+          "VOXSHIFT_RESEARCH_BOUNDED_NATURAL_EXP": 1,
+          "VOXSHIFT_RESEARCH_CONTROL_RATIO_MEMO": 1,
+          "VOXSHIFT_STUDIO_RENDERER": 0,
+          "VOXSHIFT_GUIDED_STEREO_RENDERER": 0,
+          "VOXSHIFT_RUNTIME_PROFILE": 3,
+          "VOXSHIFT_RESEARCH_PAIRED_REAL_FFT": 1,
+          "VOXSHIFT_RESEARCH_CACHED_READ_SESSION": 1,
+          "VOXSHIFT_RESEARCH_BINARY_SOURCE_PRODUCT": 0,
+          "VOXSHIFT_RESEARCH_CERTIFIED_PERIODIC": 0,
+          "VOXSHIFT_RESEARCH_BATCHED_PITCH_STARTUP": 1,
+          "VOXSHIFT_RESEARCH_BOUNDED_COMPLEX_MAGNITUDE": 1
+        }
+      },
+      "sdk_snapshot": "/private/tmp/voxshift-latency2/root/sdk-build014/freeze/sdk",
+      "sdk_source_links": {
+        "sdk/quality_reference/framework": "/private/tmp/voxshift-latency2/root/sdk-build014/freeze/sdk/framework",
+        "sdk/quality_reference/VERSION": "/private/tmp/voxshift-latency2/root/sdk-build014/freeze/sdk/VERSION",
+        "sdk/quality_reference/scripts/build.py": "/private/tmp/voxshift-latency2/root/sdk-build014/freeze/sdk/scripts/build.py",
+        "sdk/quality_reference/scripts/signing.py": "/private/tmp/voxshift-latency2/root/sdk-build014/freeze/sdk/scripts/signing.py",
+        "sdk/quality_reference/scripts/presets.py": "/private/tmp/voxshift-latency2/root/sdk-build014/freeze/sdk/scripts/presets.py",
+        "sdk/quality_reference/scripts/exports.map": "/private/tmp/voxshift-latency2/root/sdk-build014/freeze/sdk/scripts/exports.map",
+        "sdk/quality_reference/scripts/host-sim": "/private/tmp/voxshift-latency2/root/sdk-build014/freeze/sdk/scripts/host-sim",
+        "sdk/timing_reference/framework": "/private/tmp/voxshift-latency2/root/sdk-build014/freeze/sdk/framework",
+        "sdk/timing_reference/VERSION": "/private/tmp/voxshift-latency2/root/sdk-build014/freeze/sdk/VERSION",
+        "sdk/timing_reference/scripts/build.py": "/private/tmp/voxshift-latency2/root/sdk-build014/freeze/sdk/scripts/build.py",
+        "sdk/timing_reference/scripts/signing.py": "/private/tmp/voxshift-latency2/root/sdk-build014/freeze/sdk/scripts/signing.py",
+        "sdk/timing_reference/scripts/presets.py": "/private/tmp/voxshift-latency2/root/sdk-build014/freeze/sdk/scripts/presets.py",
+        "sdk/timing_reference/scripts/exports.map": "/private/tmp/voxshift-latency2/root/sdk-build014/freeze/sdk/scripts/exports.map",
+        "sdk/timing_reference/scripts/host-sim": "/private/tmp/voxshift-latency2/root/sdk-build014/freeze/sdk/scripts/host-sim",
+        "sdk/candidate/framework": "/private/tmp/voxshift-latency2/root/sdk-build014/freeze/sdk/framework",
+        "sdk/candidate/VERSION": "/private/tmp/voxshift-latency2/root/sdk-build014/freeze/sdk/VERSION",
+        "sdk/candidate/scripts/build.py": "/private/tmp/voxshift-latency2/root/sdk-build014/freeze/sdk/scripts/build.py",
+        "sdk/candidate/scripts/signing.py": "/private/tmp/voxshift-latency2/root/sdk-build014/freeze/sdk/scripts/signing.py",
+        "sdk/candidate/scripts/presets.py": "/private/tmp/voxshift-latency2/root/sdk-build014/freeze/sdk/scripts/presets.py",
+        "sdk/candidate/scripts/exports.map": "/private/tmp/voxshift-latency2/root/sdk-build014/freeze/sdk/scripts/exports.map",
+        "sdk/candidate/scripts/host-sim": "/private/tmp/voxshift-latency2/root/sdk-build014/freeze/sdk/scripts/host-sim"
+      },
+      "external_source_files": {
+        "sdk/VERSION": {
+          "path": "/private/tmp/voxshift-latency2/root/sdk-build014/freeze/sdk/VERSION",
+          "sha256": "d685a2527bbe967324af22ca36b5186929548299ed12e86bbad1e5957cb43750"
+        },
+        "sdk/scripts/build.py": {
+          "path": "/private/tmp/voxshift-latency2/root/sdk-build014/freeze/sdk/scripts/build.py",
+          "sha256": "91ab80beadb45f2eb6310ad4014da6f90e0c51252a38ac25c8865bbca4517f39"
+        },
+        "sdk/scripts/signing.py": {
+          "path": "/private/tmp/voxshift-latency2/root/sdk-build014/freeze/sdk/scripts/signing.py",
+          "sha256": "58dc095be92e5a28d965207e42028ff927b9f351eceb7480b7e9639d64f538e1"
+        },
+        "sdk/scripts/presets.py": {
+          "path": "/private/tmp/voxshift-latency2/root/sdk-build014/freeze/sdk/scripts/presets.py",
+          "sha256": "7978e37feaa9a1b5f9558e74b2e9ee9039c478f897c8f06d1da6c97bf1039561"
+        },
+        "sdk/scripts/exports.map": {
+          "path": "/private/tmp/voxshift-latency2/root/sdk-build014/freeze/sdk/scripts/exports.map",
+          "sha256": "3e948c388523a918aa6a883b3ceff2be1a92884d0e277f25186c9399c1193c66"
+        },
+        "sdk/framework/dsp/adsr.h": {
+          "path": "/private/tmp/voxshift-latency2/root/sdk-build014/freeze/sdk/framework/dsp/adsr.h",
+          "sha256": "b8dbdd18891f7be01d1b3b6e229562e480a668823f666434c9c3a688286b513f"
+        },
+        "sdk/framework/dsp/biquad.h": {
+          "path": "/private/tmp/voxshift-latency2/root/sdk-build014/freeze/sdk/framework/dsp/biquad.h",
+          "sha256": "e77b8fedc0ac7ac76c1a82ec976cb570e640c693f23729e9a286e851cb0f80b8"
+        },
+        "sdk/framework/dsp/delay_line.h": {
+          "path": "/private/tmp/voxshift-latency2/root/sdk-build014/freeze/sdk/framework/dsp/delay_line.h",
+          "sha256": "66deabce3139a217b8514017b48c9d37aca39e5bef8cdc9bc9e501fdef395e07"
+        },
+        "sdk/framework/dsp/lfo.h": {
+          "path": "/private/tmp/voxshift-latency2/root/sdk-build014/freeze/sdk/framework/dsp/lfo.h",
+          "sha256": "0a2fffff6e5d6f2d4e00dcfd343e2631a826e7ea056dc6a0f7f7ef84a99dabb5"
+        },
+        "sdk/framework/dsp/math.h": {
+          "path": "/private/tmp/voxshift-latency2/root/sdk-build014/freeze/sdk/framework/dsp/math.h",
+          "sha256": "a5c991f8d680ac9c6dcb1b053f0a6f83f7efc21df53ce5633081985c7a0de8b6"
+        },
+        "sdk/framework/dsp/midi_cc.h": {
+          "path": "/private/tmp/voxshift-latency2/root/sdk-build014/freeze/sdk/framework/dsp/midi_cc.h",
+          "sha256": "77190ac55f4728d4693d3ba8b41faafadabba87ac1e33c2e777b678df3dc0f68"
+        },
+        "sdk/framework/dsp/mpe.h": {
+          "path": "/private/tmp/voxshift-latency2/root/sdk-build014/freeze/sdk/framework/dsp/mpe.h",
+          "sha256": "51a252a8ed1a3e6b4696fcde241b129d734eb471470ee063bba701155bd02d4f"
+        },
+        "sdk/framework/dsp/noise.h": {
+          "path": "/private/tmp/voxshift-latency2/root/sdk-build014/freeze/sdk/framework/dsp/noise.h",
+          "sha256": "9af2db7e09686154faaef5dab18e0582b960eb571203efa7ef8bb0376ad12c65"
+        },
+        "sdk/framework/dsp/onepole.h": {
+          "path": "/private/tmp/voxshift-latency2/root/sdk-build014/freeze/sdk/framework/dsp/onepole.h",
+          "sha256": "c71a0335d19bbe5997a4f41a45b1775f251078c7b76bf79c9e7f58921f4638bb"
+        },
+        "sdk/framework/dsp/oscillator.h": {
+          "path": "/private/tmp/voxshift-latency2/root/sdk-build014/freeze/sdk/framework/dsp/oscillator.h",
+          "sha256": "dd518a0676dc79939426ed7c263be5e3b041326f75acab6acab4f44697754477"
+        },
+        "sdk/framework/dsp/smoother.h": {
+          "path": "/private/tmp/voxshift-latency2/root/sdk-build014/freeze/sdk/framework/dsp/smoother.h",
+          "sha256": "baa9bd3cb8b69c5bfa97baf1b98dece043fa4a8ff74c1055adaa81f6c91734f9"
+        },
+        "sdk/framework/dsp/svf.h": {
+          "path": "/private/tmp/voxshift-latency2/root/sdk-build014/freeze/sdk/framework/dsp/svf.h",
+          "sha256": "bde5bb23f43f2f66dec73f95f03352160cbab36240389beb8b483a174e3f9517"
+        },
+        "sdk/framework/dsp/tempo.h": {
+          "path": "/private/tmp/voxshift-latency2/root/sdk-build014/freeze/sdk/framework/dsp/tempo.h",
+          "sha256": "1a7b993095d8d451c25273fd8ee228eda03847796faae0c7c86a2de877c760c3"
+        },
+        "sdk/framework/dsp/voice.h": {
+          "path": "/private/tmp/voxshift-latency2/root/sdk-build014/freeze/sdk/framework/dsp/voice.h",
+          "sha256": "be7662452cac4a935ffb59b08e4df243d1aa19614d26167c168f0eb759f93109"
+        },
+        "sdk/framework/dsp/wav.h": {
+          "path": "/private/tmp/voxshift-latency2/root/sdk-build014/freeze/sdk/framework/dsp/wav.h",
+          "sha256": "7d3c29749653a3ac04251f0da4bea452b0b14521ac2ed4e794942fe81dca302b"
+        },
+        "sdk/framework/mpc_mpe.h": {
+          "path": "/private/tmp/voxshift-latency2/root/sdk-build014/freeze/sdk/framework/mpc_mpe.h",
+          "sha256": "e825a42345f3fc62307c8b39d9433b30efa87c505d02f32d2e2cee69cb3e8c35"
+        },
+        "sdk/framework/mpc_plugin.h": {
+          "path": "/private/tmp/voxshift-latency2/root/sdk-build014/freeze/sdk/framework/mpc_plugin.h",
+          "sha256": "5d23a58bcb2b3b0641747835a7081c7891f8d159b07e78cd6db259fc074933fe"
+        },
+        "sdk/framework/mpc_resources.h": {
+          "path": "/private/tmp/voxshift-latency2/root/sdk-build014/freeze/sdk/framework/mpc_resources.h",
+          "sha256": "fe6e8a06d565d661bbde8c36e5bac1476f22662cc05279372950aa3864bbf19f"
+        },
+        "sdk/framework/mpc_vst2_abi.h": {
+          "path": "/private/tmp/voxshift-latency2/root/sdk-build014/freeze/sdk/framework/mpc_vst2_abi.h",
+          "sha256": "92a6dd115535ed15f355790807543b48eeda5cb78a1918422ffae205b3ec786b"
+        },
+        "sdk/scripts/host-sim/README.md": {
+          "path": "/private/tmp/voxshift-latency2/root/sdk-build014/freeze/sdk/scripts/host-sim/README.md",
+          "sha256": "b6e0d3101578506098124b461f2b379b4faa52de60115f71ebe9cc4aea649bfd"
+        },
+        "sdk/scripts/host-sim/host_sim.cpp": {
+          "path": "/private/tmp/voxshift-latency2/root/sdk-build014/freeze/sdk/scripts/host-sim/host_sim.cpp",
+          "sha256": "e6b78d1bee9b58683df2a91bcc94163d6710da9ca6789b3eb71bb9306b534346"
+        },
+        "sdk_host_helper": {
+          "path": "/private/tmp/voxshift-rolling-twosum29/.sdk-tools/host_sim",
+          "sha256": "e8c951c29f83de0366b1aa17cb08b70b1dd1fa7e0ba5fb7ebeb0d8376a77ff05"
+        },
+        "published30/cpp.py": {
+          "path": "/private/tmp/voxshift-interleave30-published-env/lib/python3.13/site-packages/dsp_lab/cpp.py",
+          "sha256": "b6198920be05552f22b932e68b1836685548f5fcd81ff3390b90d52339356cf5"
+        },
+        "published30/provenance.py": {
+          "path": "/private/tmp/voxshift-interleave30-published-env/lib/python3.13/site-packages/dsp_lab/provenance.py",
+          "sha256": "204ea53e5f69a214c022d1f48051c58108c34678778e9fb71fadfbd975a9f545"
+        },
+        "published30/workspace.py": {
+          "path": "/private/tmp/voxshift-interleave30-published-env/lib/python3.13/site-packages/dsp_lab/workspace.py",
+          "sha256": "236efe82024fd19a08dec5971a9119001dc709357dfb317eb1dc406c6a594718"
+        },
+        "published30/sdk_audio.py": {
+          "path": "/private/tmp/voxshift-interleave30-published-env/lib/python3.13/site-packages/dsp_lab/sdk_audio.py",
+          "sha256": "f9391b3cdade6b091761a232f73b6dc1ebdaa76dece3c311995eac184b19953d"
+        },
+        "published30/__init__.py": {
+          "path": "/private/tmp/voxshift-interleave30-published-env/lib/python3.13/site-packages/dsp_lab/__init__.py",
+          "sha256": "340c0bc293e46a596ac406673d12b24e2ff131e2b67b906920799659c18cde9d"
+        },
+        "published30/direct_url.json": {
+          "path": "/private/tmp/voxshift-interleave30-published-env/lib/python3.13/site-packages/freqheads_dsp_lab-1.2.0.dev30.dist-info/direct_url.json",
+          "sha256": "956fe6bcf746289665c35e66fd36f5d74499117e9c3b3ee17d0e4c80d413b725"
+        }
+      },
+      "compiler_files": {
+        "native_wrapper": {
+          "path": "/private/tmp/dsp-lab-magnitude25-tools/c++",
+          "sha256": "574f93aa61978c73f9c66819cf2fe47c38c776068091edcc34271a49ae7aed88"
+        },
+        "cxx_dispatcher": {
+          "path": "/usr/bin/c++",
+          "sha256": "61e77a2d557f8677a9da3b403c054c8b6e2d2ba5f6389bce100b55b65977df2e"
+        },
+        "clang": {
+          "path": "/Library/Developer/CommandLineTools/usr/bin/clang",
+          "sha256": "1590ac950a3d627817d09ade5cb60b2115f17a72182a3141e010b4bcc482a0c9"
+        },
+        "python": {
+          "path": "/opt/homebrew/Cellar/python@3.13/3.13.5/Frameworks/Python.framework/Versions/3.13/bin/python3.13",
+          "sha256": "a1f6d9dc20d4787a84dc2fe782094a7bac5946f49a962aa0af48a02f0e8d5bc5"
+        },
+        "zig": {
+          "path": "/private/tmp/voxshift-interleave30-published-env/lib/python3.13/site-packages/ziglang/zig",
+          "sha256": "90b31f6630e0489bc4f6fd41b70dcfde8fce434636cff15a61d57061b10a4abb"
+        },
+        "xcrun": {
+          "path": "/usr/bin/xcrun",
+          "sha256": "38c48eb1675e2476987d67850b911458d655801f418c1ed5cfd541b4199edb7d"
+        },
+        "sdk_settings": {
+          "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/SDKSettings.json",
+          "sha256": "7b93ad7e534cc4b31c6a4e39d19b5e0288acf2168c2649479a796d1cb51939fb"
+        },
+        "ziglang_init": {
+          "path": "/private/tmp/voxshift-interleave30-published-env/lib/python3.13/site-packages/ziglang/__init__.py",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "ziglang_main": {
+          "path": "/private/tmp/voxshift-interleave30-published-env/lib/python3.13/site-packages/ziglang/__main__.py",
+          "sha256": "4e02af9be4d7821602361f8920754d9939e0ffd0fc36eaae56044b8113e628d9"
+        }
+      },
+      "environment_bin": "/private/tmp/voxshift-interleave30-published-env/bin",
+      "native_cxx_launch": "/private/tmp/voxshift-interleave30-published-env/bin/c++",
+      "mac_sdk": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+      "mac_sdk_resolved": "/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk",
+      "tool_versions": {
+        "python": "3.13.5",
+        "zig": "0.13.0",
+        "native_cxx_version_stdout": "Apple clang version 21.0.0 (clang-2100.3.34.2)\nTarget: arm64-apple-darwin25.6.0\nThread model: posix\nInstalledDir: /Library/Developer/CommandLineTools/usr/bin\n",
+        "version_evidence": {
+          "path": "/private/tmp/dsp-lab-lag-interleave30/interleave30-backend5-tests-receipt.json",
+          "sha256": "57e7f0c4117f77834f309dc157289bcecf68e95f2afc85022f22bb5d6ea5bb93"
+        },
+        "existing_installed_distributions": {
+          "build": "1.6.1",
+          "freqheads-dsp-lab": "1.2.0.dev30",
+          "mido": "1.3.3",
+          "ninja": "1.13.2",
+          "numpy": "2.5.5",
+          "packaging": "26.4",
+          "pedalboard": "0.9.26",
+          "pillow": "13.0.0",
+          "pip": "25.1.1",
+          "pyproject_hooks": "1.3.3",
+          "scipy": "1.18.1",
+          "setuptools": "84.2.1",
+          "wheel": "0.48.0",
+          "ziglang": "0.13.0"
+        }
+      },
+      "fixture_provenance": {
+        "engine30_parent": {
+          "path": "/private/tmp/voxshift-rolling-twosum29/research/twosum-pitch/recipes/fixtures/engine29.cpp",
+          "sha256": "cc800d58d80b6480aea5385d6041c69840edf04dc43ba4bd4878c270b7510e28"
+        },
+        "lifecycle": {
+          "path": "/private/tmp/voxshift-rolling-twosum29/research/twosum-pitch/recipes/fixtures/realtime_lifecycle_probe.cpp",
+          "sha256": "a7db20ca849779aec7f927cb1048828889a2042d21b14a334e468971380756ac"
+        },
+        "telemetry": {
+          "path": "/private/tmp/voxshift-rolling-twosum29/research/twosum-pitch/recipes/alternative_telemetry_probe.cpp",
+          "sha256": "1e812c80cc56c9891d12c355d6b0d3121f84693f5f57297a5cdd696aad133f21"
+        },
+        "engine30_change": "Schema/name labels and post-processing replay trait output only; processing/reset/source expressions retained."
+      },
+      "preservation": {
+        "original17_binding": {
+          "path": "/private/tmp/voxshift-rolling-twosum29/research/twosum-pitch/recipes/source-binding29.json",
+          "sha256": "132b0ee64cbbce9fcbb7cf936b1aba8d1ff879bdf90e40d2c47cf661281675bd"
+        },
+        "original17_build": {
+          "path": "/private/tmp/voxshift-pitch-band-cpu/build.json",
+          "sha256": "69e22453cadad9cd679e668654036752e536d475bd636bc42332ca965eaf7d87"
+        },
+        "qualified29_sources_envs_receipts": "unchanged; previous29 source copied byte-exact for new preservation bridge only"
+      },
+      "production_policy": "Existing bound SDK O2/A55/default contraction and SDK FP/FZ semantics. No processing flag/latency/history/window/cadence change. Witness alternate-off is separate metadata-labelled control.",
+      "execution_by_preparer": false
+    },
+    "baseline_build32": {
+      "path": "/private/tmp/voxshift-snapshot32-sdk-preparation/build32.json",
+      "sha256": "a53cb3f2a6395bae5907d1115122eacdd39d24ff2f501b89f1eb07b18cedcd48"
+    },
+    "baseline32": {
+      "path": "/private/tmp/voxshift-snapshot32-sdk-preparation/projects32/candidate32",
+      "source14": {
+        "AdaptiveVoiceTracker.h": "477d71f6583f80dc83e3689e32accc0454686e9e6d937bb30eb3030d35a8781f",
+        "CycleEnvelopePolicy.h": "9952469ab956c39a72789e3495f76294162831ce4ac64632b28940b1cf88ea9c",
+        "CyclePhasePolicy.h": "5cfc1ec51d326f80acb1513ee095e704572b121ac467e24fb2a63569f35cd639",
+        "CycleResidualPhasePolicy.h": "824c85b1e440c78fb11121e10917734e864d3e6c1c7f6c42e45be9ab4bc29f77",
+        "CycleTransformPolicy.h": "5452d5101db49e69e18d62133232a2b377e8747b62b95c02572aafbfb7cf245a",
+        "GuidedStereoRealtimeEngine.h": "f8930510c1b776ef73cfa6e2c1f47b15b9dee766832357b4d8a9a81fb9ff8dd5",
+        "InnovationFormantPolicy.h": "6891a454742a6e1839c7f3703004a814237007cd0e44f7116f2c536edabda033",
+        "LowLatencyVoiceEngine.h": "771515d79927050b668d94818c59777fbb9e596b559961c8e60b4c9315f2cc90",
+        "PitchCorrectionGuard.h": "d5cf0c7c272bc4a8669cd634a5b02131d2daa555ad011c0126994732b667fcb1",
+        "VoiceAnalysisReference.h": "d1b75a7060bb8aea00e400711b677968791e0133ed6bf6dca497135ab615eed4",
+        "VoiceEngine.h": "fb7d542cfa2fe3ea9c6cf437b2a0a2a2c02079d84c32db24006c5d0aa6c1b788",
+        "VoxShift.cpp": "fb6bcaa1684e6c576197c3e26675cc5869de1b5a501b2052f36e094cdee31dc9",
+        "VoxShiftRenderer.h": "194c11e601f96bdbfa19e6048996b1f90b8cbaf06b8c5c9e3f81c701d79e96b5",
+        "VoxShiftRuntimePolicy.h": "e1f26d5b6c87ea6494a4bf29d49728abe82a45bf4932d33a14af2e6ca949a62c"
+      },
+      "definitions": {
+        "VOXSHIFT_RESEARCH_SKIP_NON_R4_METADATA": 1,
+        "VOXSHIFT_RESEARCH_ENVELOPE_MAGNITUDE_CACHE": 1,
+        "VOXSHIFT_RESEARCH_SETTLED_GENERATION_READS": 0,
+        "VOXSHIFT_RESEARCH_INTERVAL_CAPTURE_ONLY": 0,
+        "VOXSHIFT_RESEARCH_NEGATIVE_DIFFERENCE_REPAIR": 0,
+        "VOXSHIFT_RESEARCH_PREPARED_FLOAT_DELTAS": 0,
+        "VOXSHIFT_RESEARCH_PAIRED_CACHE_EVALUATION": 0,
+        "VOXSHIFT_RESEARCH_POWER_CACHE_EVALUATION": 2,
+        "VOXSHIFT_RESEARCH_CACHE_OWNS_GEOMETRY": 1,
+        "VOXSHIFT_RESEARCH_ENVELOPE_INTERIOR_WEIGHTS": 1,
+        "VOXSHIFT_RESEARCH_PITCH_BACKEND": 5,
+        "VOXSHIFT_RESEARCH_CAPTURE_ENVELOPE_PEAK_REUSE": 1,
+        "VOXSHIFT_RESEARCH_TARGET_MAGNITUDE_REUSE": 1,
+        "VOXSHIFT_RESEARCH_NATURAL_SOURCE_MAGNITUDE": 1,
+        "VOXSHIFT_RESEARCH_COMPACT_RNE_SPLINE_FACTORS": 1,
+        "VOXSHIFT_RESEARCH_NATURAL_SINGLE_DIVIDE": 1,
+        "VOXSHIFT_RESEARCH_BOUNDED_NATURAL_EXP": 1,
+        "VOXSHIFT_RESEARCH_CONTROL_RATIO_MEMO": 1,
+        "VOXSHIFT_STUDIO_RENDERER": 0,
+        "VOXSHIFT_GUIDED_STEREO_RENDERER": 0,
+        "VOXSHIFT_RUNTIME_PROFILE": 3,
+        "VOXSHIFT_RESEARCH_PAIRED_REAL_FFT": 1,
+        "VOXSHIFT_RESEARCH_CACHED_READ_SESSION": 1,
+        "VOXSHIFT_RESEARCH_BINARY_SOURCE_PRODUCT": 0,
+        "VOXSHIFT_RESEARCH_CERTIFIED_PERIODIC": 0,
+        "VOXSHIFT_RESEARCH_BATCHED_PITCH_STARTUP": 1,
+        "VOXSHIFT_RESEARCH_BOUNDED_COMPLEX_MAGNITUDE": 1,
+        "VOXSHIFT_RESEARCH_CROSSING_RESULT_SNAPSHOT": 1
+      },
+      "sdk_view": "/private/tmp/voxshift-snapshot32-sdk-preparation/sdk/candidate32",
+      "sdk_arguments": [
+        "/private/tmp/voxshift-snapshot32-sdk-preparation/projects32/candidate32",
+        "--target",
+        "arm64",
+        "--toolchain",
+        "zig",
+        "--native-toolchain",
+        "system",
+        "--zig",
+        "/private/tmp/voxshift-interleave30-published-env/bin/python",
+        "--no-presets",
+        "--no-ui",
+        "--no-validate",
+        "--verbose"
+      ],
+      "extra_flags": [
+        "-DVOXSHIFT_RESEARCH_SKIP_NON_R4_METADATA=1",
+        "-DVOXSHIFT_RESEARCH_ENVELOPE_MAGNITUDE_CACHE=1",
+        "-DVOXSHIFT_RESEARCH_SETTLED_GENERATION_READS=0",
+        "-DVOXSHIFT_RESEARCH_INTERVAL_CAPTURE_ONLY=0",
+        "-DVOXSHIFT_RESEARCH_NEGATIVE_DIFFERENCE_REPAIR=0",
+        "-DVOXSHIFT_RESEARCH_PREPARED_FLOAT_DELTAS=0",
+        "-DVOXSHIFT_RESEARCH_PAIRED_CACHE_EVALUATION=0",
+        "-DVOXSHIFT_RESEARCH_POWER_CACHE_EVALUATION=2",
+        "-DVOXSHIFT_RESEARCH_CACHE_OWNS_GEOMETRY=1",
+        "-DVOXSHIFT_RESEARCH_ENVELOPE_INTERIOR_WEIGHTS=1",
+        "-DVOXSHIFT_RESEARCH_PITCH_BACKEND=5",
+        "-DVOXSHIFT_RESEARCH_CAPTURE_ENVELOPE_PEAK_REUSE=1",
+        "-DVOXSHIFT_RESEARCH_TARGET_MAGNITUDE_REUSE=1",
+        "-DVOXSHIFT_RESEARCH_NATURAL_SOURCE_MAGNITUDE=1",
+        "-DVOXSHIFT_RESEARCH_COMPACT_RNE_SPLINE_FACTORS=1",
+        "-DVOXSHIFT_RESEARCH_NATURAL_SINGLE_DIVIDE=1",
+        "-DVOXSHIFT_RESEARCH_BOUNDED_NATURAL_EXP=1",
+        "-DVOXSHIFT_RESEARCH_CONTROL_RATIO_MEMO=1",
+        "-DVOXSHIFT_STUDIO_RENDERER=0",
+        "-DVOXSHIFT_GUIDED_STEREO_RENDERER=0",
+        "-DVOXSHIFT_RUNTIME_PROFILE=3",
+        "-DVOXSHIFT_RESEARCH_PAIRED_REAL_FFT=1",
+        "-DVOXSHIFT_RESEARCH_CACHED_READ_SESSION=1",
+        "-DVOXSHIFT_RESEARCH_BINARY_SOURCE_PRODUCT=0",
+        "-DVOXSHIFT_RESEARCH_CERTIFIED_PERIODIC=0",
+        "-DVOXSHIFT_RESEARCH_BATCHED_PITCH_STARTUP=1",
+        "-DVOXSHIFT_RESEARCH_BOUNDED_COMPLEX_MAGNITUDE=1",
+        "-DVOXSHIFT_RESEARCH_CROSSING_RESULT_SNAPSHOT=1"
+      ],
+      "target_flags": {
+        "native": [
+          "-MD",
+          "-MF",
+          "/private/tmp/voxshift-snapshot32-sdk-preparation/dependencies/candidate32-native.d"
+        ],
+        "arm64": [
+          "-MD",
+          "-MF",
+          "/private/tmp/voxshift-snapshot32-sdk-preparation/dependencies/candidate32-arm64.d"
+        ]
+      },
+      "sdk_metadata_helper": {
+        "path": "/private/tmp/voxshift-snapshot32-sdk-preparation/sdk/candidate32/.sdk-tools/host_sim",
+        "sha256": "e8c951c29f83de0366b1aa17cb08b70b1dd1fa7e0ba5fb7ebeb0d8376a77ff05"
+      },
+      "returncode": 0,
+      "build_log": {
+        "path": "/private/tmp/voxshift-snapshot32-sdk-preparation/candidate32-build.log",
+        "sha256": "81eb74832faebf3dab78911d34ec8d6435bcb0e74836eff588124f9cc187c1d2"
+      },
+      "binaries": {
+        "build/FreqHeads - VST - VoxShift/VST/voxshift-arm64.so": "4e77a789668b86fda3a11cdb88259323c5fcf7ba48cc4ef6c07c855419839524",
+        "build/native/voxshift.dylib": "ec2390e6294c7507f7c07adc5b3eb19e75bf326fc8002045b3db719cd4efd156"
+      }
+    },
+    "baseline_headers59": {
+      "benchmark.hpp": "9f558d88c2a3e1f22c59384fc3153ebf6aa7445162032bb25e2660f574441a4b",
+      "rt_resource.hpp": "0984265b44f13cb159108de3265187c963b202e6daa19ea5d48ecd7500b35663",
+      "runtime.hpp": "7b56b4e3b5d327ada182240f931f60cf5cf44b00a57b11927a067621409c54fb",
+      "runtime_binary_scale_product.hpp": "79d25d6e0ce82a11174633ec75cb5c1c9db25bf27490c2978a06a469741aa090",
+      "runtime_blocks.hpp": "f66b5151a8d81854f0f4dca42549d4ef22c7d60ce61e8a4c6d1bfdeb3054f274",
+      "runtime_bounded_exp.hpp": "7e03f3471672680fc21de1f82133d4a63f604f2f191b8448aaba99673bdcc4d3",
+      "runtime_bounded_hypot.hpp": "1704233e38b2b9e37d92478031145c161ed6a55971f9940d180adbef32d3da60",
+      "runtime_burg_lpc.hpp": "4fc4fe9781a1cea50e09149a3e213d0f0ba650023b19cf5b5790c8f9ffd30442",
+      "runtime_cached_chebyshev_history.hpp": "de781ebbf01276c17cc9dba731071fbc2e1b38f9d956624f9f8dec858ef74f73",
+      "runtime_cached_power9_history.hpp": "c07af8b1825a5b5454d238683c92c0ab7466cacfc0daa171c332dade76b495b1",
+      "runtime_certified_history.hpp": "6c76f284455c523796cf3f0efb3800be50705b97c558ae3a2b6387b5cd42bcff",
+      "runtime_certified_periodic.hpp": "a85bdb803e4a4d0936c6094fc8374c844a9bf5ddac467c1ff9b81730e3430b4d",
+      "runtime_cmsis_fir.hpp": "2a820c5ec25655f8102e450615d0784613e13bf6a8616758f2b652151221c963",
+      "runtime_cmsis_fir_f32.hpp": "3a277b5f00541ef01e6de126ae171e5dbbc0da55c1459a09220a8cd6641fd308",
+      "runtime_compensated_sum.hpp": "a11c28f30304c12392530abac118ca6be2038f2af4442c9a74b44daf1d6fb336",
+      "runtime_delay.hpp": "f316899ceb1f50aea5218088e51dc0b16f7e673bd56440083b70326f9927618e",
+      "runtime_dynamics.hpp": "4a6236ea2270d8d3efb7a0e2ca9a3331b9d6ebc6808f059201d87b0d88783726",
+      "runtime_exact_unary_cache.hpp": "7a389b9cfef51f295067e24c0c30665ac7ea811dcd8965b49930f3056f23b7b0",
+      "runtime_fft.hpp": "d5057c6d565673268d227895c7befe7b6dc361fcc87cab156c0ba432b86e81b3",
+      "runtime_fft_yin.hpp": "d68268b820b204ea0bb7190a4fdc9fdb86f9b867af3e3340de225a8bf0ec999d",
+      "runtime_fft_yin_curve.hpp": "a4dd576abb3e0f05aa8259a51853652b939ec38e855a87d649b533a2661a0b45",
+      "runtime_filters.hpp": "8b2236875fa898af216e7ef222681804b16ab59a05d8b53aeb1ccb223df8dc26",
+      "runtime_fir.hpp": "14821c2e84503493efc91d9a1ab69892a466248d8299017ac0848a0ca549f0dc",
+      "runtime_fir_f32.hpp": "3c1a1c2deac742eb0f8a5704d8998f445a480a4d12915bc46687cd63b9450937",
+      "runtime_float_quantize.hpp": "464b7bde65f2145dc54cf0c5f2a5e3f4a8b6d614ea79f7bd7a6a136fa0d7119a",
+      "runtime_fused_tdf2.hpp": "2f0e32e9470c75217ecbc3e51c07824e701b4ddf1f89550fc1502516179d069f",
+      "runtime_hermite_tanh_block.hpp": "d664ed8aa209219b811b7ca8f3f6316d2c0815c7cb427443bb9e66103bf9c666",
+      "runtime_idle.hpp": "b7e38495dfb44093fe918714c305e856c16d9487237f4bd987ff3c79baac43c1",
+      "runtime_limiter.hpp": "3933995d31e9b3f1060db6bc4a16b49eb1e33f7223dad1a05dd4304784f2f9ae",
+      "runtime_lived_unsafe_extrema.hpp": "f9d31f9861cff460a635671632aba34210fca43057a473952ac60cce6b705015",
+      "runtime_lpc.hpp": "4dcf6d8052fb2a01ededbcb5873ffb4b562e52c29ac601551e8bd850e20a56d1",
+      "runtime_lpc_conditioning.hpp": "2f7d20fbd4f4085e41395867a6f85e1c573c72bbe1bf3c1976924e57196a43ab",
+      "runtime_lti_variation_guard.hpp": "3ba3c40fad42c763ad752bfdae39c34b454845e92d358047b981e92844f4e969",
+      "runtime_monotonic_window.hpp": "8dc6eeedf929a907227ea2cc0dae56e1ddc14f78b379c0fb80c161eebcdbe4b5",
+      "runtime_pair.hpp": "99797ef7ef311d19a2d92bdc593a3e729c95941444708c64ef1ae507af343394",
+      "runtime_paired_real_fft.hpp": "13a117e5b7719828f826c1f6b54cf68e6c727c2f78c2e83ba04160009f5f78f0",
+      "runtime_period_hints.hpp": "f5789b9c6985c9503506ebba0308981fe7c0b24c1102579d720ff906c71dcacc",
+      "runtime_pitch.hpp": "f14e39ef80b6ed0362702b4641a402b44ba116aa2ef1e91e02c7f53855a3b6ed",
+      "runtime_pitch_neumaier.hpp": "50184ad11b2b6bd6d9a0a4125cbb81d50d41a5463f4d1c113907abdc2a28782c",
+      "runtime_planar_output_view.hpp": "b47b86da0d25bdc8f6b8d04b3cf35f97b70602dbd9413d5c950815086e89f5ba",
+      "runtime_power9_fir.hpp": "5bb2398342f75bcb3f3b5342fd4419a97f933338ef7b8f77cf483aca4deb5bfd",
+      "runtime_prepared_fft.hpp": "4d4972cd5ce374cc274ab95bc16696d8dd2246394240dbd05d44f9b8c0d64d42",
+      "runtime_profile.hpp": "98930cba8b6442f8414cd3d3466c42e280b0ba014966de4dddaef2856ec5f658",
+      "runtime_reflected_mapped.hpp": "75ba25cbdb2ec10a8939faf844093a66666baaa330171ceabaac8acf4ec0103c",
+      "runtime_resampling.hpp": "46ea734b9a5cd677a23e5a5512162f36f51dcbdd7d28b48245bd0f86096a5e2f",
+      "runtime_resampling_coordinates.hpp": "5b1a8216cde16aa54fac7ad2fb15f83f58efe8f4677e3db93752f5b7787b4a5c",
+      "runtime_resampling_float.hpp": "0fa19f200a435c8b874fa95abd59b397044a2d8662b6ea187c02957d0c55d132",
+      "runtime_smoothing.hpp": "604a824ec3980adf16dd5854e87f898e5eea53d26c53f58ade0cafb61301ad13",
+      "runtime_softclip_block.hpp": "be378d34fb370b526b4d5f639d63ab8a97f9d689af2226d27b5525eb95cada7d",
+      "runtime_spline.hpp": "783c6e8a82026aada3bc75fe1cd357941f1179f5ddd7ed0f3a73400a88423ce0",
+      "runtime_tanh_lut.hpp": "c1515d259326c8b6d03d5af561101c98fd5c538adb4cd09cd6c9cf72826ff565",
+      "runtime_tanh_reduced.hpp": "e0b384c84fec05d0e3aed768a41af23b2204bb2ef6d868667e4bc886ffc950a8",
+      "runtime_tiny_state.hpp": "6679c7d17e44328104691cfbe6e850aa55148ad4eb8573fc4a84e0b26043bbee",
+      "runtime_vital.hpp": "343367d0afdc595ff68933e0d74556573bbeb655d11b56211d513fdb1aa9e81d",
+      "runtime_yin_curve_resolver.hpp": "47eb5af983473fd77fab08eab5f19918da9e789677a5ef0edc34e99a0389e24f",
+      "ui_plotter.hpp": "0f5d91aef37d0de8fdb4b956005f23647d61925b1553520ebfe5408d94f41ddf",
+      "ui_scalar_widgets.hpp": "ba9d4e97e658241d7fe669980f9e05c418f1203bad40dbe15ba9c49e1a1cf1c2",
+      "ui_spectrum.hpp": "bfc8a40f0672716e2b27c1b7914f7e9f96f11b352d934ecd91ebafbaaa6f2aa4",
+      "words.hpp": "ae1f633a277602cb2291b300171c0b476c5efa4f9b4a0ccf5cea8fb3b8663433"
+    },
+    "candidate_source14": {
+      "AdaptiveVoiceTracker.h": "0505b1f1845fedd1b0953c15829816f6ef96b61c33ff98136b62326c3a14d079",
+      "CycleEnvelopePolicy.h": "9952469ab956c39a72789e3495f76294162831ce4ac64632b28940b1cf88ea9c",
+      "CyclePhasePolicy.h": "5cfc1ec51d326f80acb1513ee095e704572b121ac467e24fb2a63569f35cd639",
+      "CycleResidualPhasePolicy.h": "824c85b1e440c78fb11121e10917734e864d3e6c1c7f6c42e45be9ab4bc29f77",
+      "CycleTransformPolicy.h": "5452d5101db49e69e18d62133232a2b377e8747b62b95c02572aafbfb7cf245a",
+      "GuidedStereoRealtimeEngine.h": "f8930510c1b776ef73cfa6e2c1f47b15b9dee766832357b4d8a9a81fb9ff8dd5",
+      "InnovationFormantPolicy.h": "6891a454742a6e1839c7f3703004a814237007cd0e44f7116f2c536edabda033",
+      "LowLatencyVoiceEngine.h": "771515d79927050b668d94818c59777fbb9e596b559961c8e60b4c9315f2cc90",
+      "PitchCorrectionGuard.h": "d5cf0c7c272bc4a8669cd634a5b02131d2daa555ad011c0126994732b667fcb1",
+      "VoiceAnalysisReference.h": "d1b75a7060bb8aea00e400711b677968791e0133ed6bf6dca497135ab615eed4",
+      "VoiceEngine.h": "fb7d542cfa2fe3ea9c6cf437b2a0a2a2c02079d84c32db24006c5d0aa6c1b788",
+      "VoxShift.cpp": "fb6bcaa1684e6c576197c3e26675cc5869de1b5a501b2052f36e094cdee31dc9",
+      "VoxShiftRenderer.h": "9354e9732c1c7ae33240a564f872d23d8061ee622d0daa391fdf19b3ce57d591",
+      "VoxShiftRuntimePolicy.h": "81dbdd356ff93e81c978f5eed747c7f15e98355a2da38b77a28005b48e77c7db"
+    },
+    "definitions28": {
+      "VOXSHIFT_RESEARCH_SKIP_NON_R4_METADATA": 1,
+      "VOXSHIFT_RESEARCH_ENVELOPE_MAGNITUDE_CACHE": 1,
+      "VOXSHIFT_RESEARCH_SETTLED_GENERATION_READS": 0,
+      "VOXSHIFT_RESEARCH_INTERVAL_CAPTURE_ONLY": 0,
+      "VOXSHIFT_RESEARCH_NEGATIVE_DIFFERENCE_REPAIR": 0,
+      "VOXSHIFT_RESEARCH_PREPARED_FLOAT_DELTAS": 0,
+      "VOXSHIFT_RESEARCH_PAIRED_CACHE_EVALUATION": 0,
+      "VOXSHIFT_RESEARCH_POWER_CACHE_EVALUATION": 2,
+      "VOXSHIFT_RESEARCH_CACHE_OWNS_GEOMETRY": 1,
+      "VOXSHIFT_RESEARCH_ENVELOPE_INTERIOR_WEIGHTS": 1,
+      "VOXSHIFT_RESEARCH_PITCH_BACKEND": 6,
+      "VOXSHIFT_RESEARCH_CAPTURE_ENVELOPE_PEAK_REUSE": 1,
+      "VOXSHIFT_RESEARCH_TARGET_MAGNITUDE_REUSE": 1,
+      "VOXSHIFT_RESEARCH_NATURAL_SOURCE_MAGNITUDE": 1,
+      "VOXSHIFT_RESEARCH_COMPACT_RNE_SPLINE_FACTORS": 1,
+      "VOXSHIFT_RESEARCH_NATURAL_SINGLE_DIVIDE": 1,
+      "VOXSHIFT_RESEARCH_BOUNDED_NATURAL_EXP": 1,
+      "VOXSHIFT_RESEARCH_CONTROL_RATIO_MEMO": 1,
+      "VOXSHIFT_STUDIO_RENDERER": 0,
+      "VOXSHIFT_GUIDED_STEREO_RENDERER": 0,
+      "VOXSHIFT_RUNTIME_PROFILE": 3,
+      "VOXSHIFT_RESEARCH_PAIRED_REAL_FFT": 1,
+      "VOXSHIFT_RESEARCH_CACHED_READ_SESSION": 1,
+      "VOXSHIFT_RESEARCH_BINARY_SOURCE_PRODUCT": 0,
+      "VOXSHIFT_RESEARCH_CERTIFIED_PERIODIC": 0,
+      "VOXSHIFT_RESEARCH_BATCHED_PITCH_STARTUP": 1,
+      "VOXSHIFT_RESEARCH_BOUNDED_COMPLEX_MAGNITUDE": 1,
+      "VOXSHIFT_RESEARCH_CROSSING_RESULT_SNAPSHOT": 1
+    },
+    "tool_versions": {
+      "native_cxx": "Apple clang version 21.0.0 (clang-2100.3.34.2)\nTarget: arm64-apple-darwin25.6.0\nThread model: posix\nInstalledDir: /Library/Developer/CommandLineTools/usr/bin\n",
+      "zig": "0.13.0"
+    },
+    "zig_python_launch": "/private/tmp/voxshift-interleave30-published-env/bin/python",
+    "actual_python": {
+      "path": "/private/tmp/voxshift-blocked34-successor-env/bin/python",
+      "sha256": "a1f6d9dc20d4787a84dc2fe782094a7bac5946f49a962aa0af48a02f0e8d5bc5"
+    }
+  },
+  "builder": {
+    "path": "/private/tmp/voxshift-blocked34-sdk-successor/build_sdk34.py",
+    "sha256": "897075fa95cee895e196d165a7db3378f563ccc9fab9d3887119f2e4ab4ff5c0"
+  },
+  "baseline32": {
+    "reused_actual_library_role": true,
+    "build": {
+      "path": "/private/tmp/voxshift-snapshot32-sdk-preparation/build32.json",
+      "sha256": "a53cb3f2a6395bae5907d1115122eacdd39d24ff2f501b89f1eb07b18cedcd48"
+    },
+    "project": {
+      "path": "/private/tmp/voxshift-snapshot32-sdk-preparation/projects32/candidate32",
+      "source14": {
+        "AdaptiveVoiceTracker.h": "477d71f6583f80dc83e3689e32accc0454686e9e6d937bb30eb3030d35a8781f",
+        "CycleEnvelopePolicy.h": "9952469ab956c39a72789e3495f76294162831ce4ac64632b28940b1cf88ea9c",
+        "CyclePhasePolicy.h": "5cfc1ec51d326f80acb1513ee095e704572b121ac467e24fb2a63569f35cd639",
+        "CycleResidualPhasePolicy.h": "824c85b1e440c78fb11121e10917734e864d3e6c1c7f6c42e45be9ab4bc29f77",
+        "CycleTransformPolicy.h": "5452d5101db49e69e18d62133232a2b377e8747b62b95c02572aafbfb7cf245a",
+        "GuidedStereoRealtimeEngine.h": "f8930510c1b776ef73cfa6e2c1f47b15b9dee766832357b4d8a9a81fb9ff8dd5",
+        "InnovationFormantPolicy.h": "6891a454742a6e1839c7f3703004a814237007cd0e44f7116f2c536edabda033",
+        "LowLatencyVoiceEngine.h": "771515d79927050b668d94818c59777fbb9e596b559961c8e60b4c9315f2cc90",
+        "PitchCorrectionGuard.h": "d5cf0c7c272bc4a8669cd634a5b02131d2daa555ad011c0126994732b667fcb1",
+        "VoiceAnalysisReference.h": "d1b75a7060bb8aea00e400711b677968791e0133ed6bf6dca497135ab615eed4",
+        "VoiceEngine.h": "fb7d542cfa2fe3ea9c6cf437b2a0a2a2c02079d84c32db24006c5d0aa6c1b788",
+        "VoxShift.cpp": "fb6bcaa1684e6c576197c3e26675cc5869de1b5a501b2052f36e094cdee31dc9",
+        "VoxShiftRenderer.h": "194c11e601f96bdbfa19e6048996b1f90b8cbaf06b8c5c9e3f81c701d79e96b5",
+        "VoxShiftRuntimePolicy.h": "e1f26d5b6c87ea6494a4bf29d49728abe82a45bf4932d33a14af2e6ca949a62c"
+      },
+      "definitions": {
+        "VOXSHIFT_RESEARCH_SKIP_NON_R4_METADATA": 1,
+        "VOXSHIFT_RESEARCH_ENVELOPE_MAGNITUDE_CACHE": 1,
+        "VOXSHIFT_RESEARCH_SETTLED_GENERATION_READS": 0,
+        "VOXSHIFT_RESEARCH_INTERVAL_CAPTURE_ONLY": 0,
+        "VOXSHIFT_RESEARCH_NEGATIVE_DIFFERENCE_REPAIR": 0,
+        "VOXSHIFT_RESEARCH_PREPARED_FLOAT_DELTAS": 0,
+        "VOXSHIFT_RESEARCH_PAIRED_CACHE_EVALUATION": 0,
+        "VOXSHIFT_RESEARCH_POWER_CACHE_EVALUATION": 2,
+        "VOXSHIFT_RESEARCH_CACHE_OWNS_GEOMETRY": 1,
+        "VOXSHIFT_RESEARCH_ENVELOPE_INTERIOR_WEIGHTS": 1,
+        "VOXSHIFT_RESEARCH_PITCH_BACKEND": 5,
+        "VOXSHIFT_RESEARCH_CAPTURE_ENVELOPE_PEAK_REUSE": 1,
+        "VOXSHIFT_RESEARCH_TARGET_MAGNITUDE_REUSE": 1,
+        "VOXSHIFT_RESEARCH_NATURAL_SOURCE_MAGNITUDE": 1,
+        "VOXSHIFT_RESEARCH_COMPACT_RNE_SPLINE_FACTORS": 1,
+        "VOXSHIFT_RESEARCH_NATURAL_SINGLE_DIVIDE": 1,
+        "VOXSHIFT_RESEARCH_BOUNDED_NATURAL_EXP": 1,
+        "VOXSHIFT_RESEARCH_CONTROL_RATIO_MEMO": 1,
+        "VOXSHIFT_STUDIO_RENDERER": 0,
+        "VOXSHIFT_GUIDED_STEREO_RENDERER": 0,
+        "VOXSHIFT_RUNTIME_PROFILE": 3,
+        "VOXSHIFT_RESEARCH_PAIRED_REAL_FFT": 1,
+        "VOXSHIFT_RESEARCH_CACHED_READ_SESSION": 1,
+        "VOXSHIFT_RESEARCH_BINARY_SOURCE_PRODUCT": 0,
+        "VOXSHIFT_RESEARCH_CERTIFIED_PERIODIC": 0,
+        "VOXSHIFT_RESEARCH_BATCHED_PITCH_STARTUP": 1,
+        "VOXSHIFT_RESEARCH_BOUNDED_COMPLEX_MAGNITUDE": 1,
+        "VOXSHIFT_RESEARCH_CROSSING_RESULT_SNAPSHOT": 1
+      },
+      "sdk_view": "/private/tmp/voxshift-snapshot32-sdk-preparation/sdk/candidate32",
+      "sdk_arguments": [
+        "/private/tmp/voxshift-snapshot32-sdk-preparation/projects32/candidate32",
+        "--target",
+        "arm64",
+        "--toolchain",
+        "zig",
+        "--native-toolchain",
+        "system",
+        "--zig",
+        "/private/tmp/voxshift-interleave30-published-env/bin/python",
+        "--no-presets",
+        "--no-ui",
+        "--no-validate",
+        "--verbose"
+      ],
+      "extra_flags": [
+        "-DVOXSHIFT_RESEARCH_SKIP_NON_R4_METADATA=1",
+        "-DVOXSHIFT_RESEARCH_ENVELOPE_MAGNITUDE_CACHE=1",
+        "-DVOXSHIFT_RESEARCH_SETTLED_GENERATION_READS=0",
+        "-DVOXSHIFT_RESEARCH_INTERVAL_CAPTURE_ONLY=0",
+        "-DVOXSHIFT_RESEARCH_NEGATIVE_DIFFERENCE_REPAIR=0",
+        "-DVOXSHIFT_RESEARCH_PREPARED_FLOAT_DELTAS=0",
+        "-DVOXSHIFT_RESEARCH_PAIRED_CACHE_EVALUATION=0",
+        "-DVOXSHIFT_RESEARCH_POWER_CACHE_EVALUATION=2",
+        "-DVOXSHIFT_RESEARCH_CACHE_OWNS_GEOMETRY=1",
+        "-DVOXSHIFT_RESEARCH_ENVELOPE_INTERIOR_WEIGHTS=1",
+        "-DVOXSHIFT_RESEARCH_PITCH_BACKEND=5",
+        "-DVOXSHIFT_RESEARCH_CAPTURE_ENVELOPE_PEAK_REUSE=1",
+        "-DVOXSHIFT_RESEARCH_TARGET_MAGNITUDE_REUSE=1",
+        "-DVOXSHIFT_RESEARCH_NATURAL_SOURCE_MAGNITUDE=1",
+        "-DVOXSHIFT_RESEARCH_COMPACT_RNE_SPLINE_FACTORS=1",
+        "-DVOXSHIFT_RESEARCH_NATURAL_SINGLE_DIVIDE=1",
+        "-DVOXSHIFT_RESEARCH_BOUNDED_NATURAL_EXP=1",
+        "-DVOXSHIFT_RESEARCH_CONTROL_RATIO_MEMO=1",
+        "-DVOXSHIFT_STUDIO_RENDERER=0",
+        "-DVOXSHIFT_GUIDED_STEREO_RENDERER=0",
+        "-DVOXSHIFT_RUNTIME_PROFILE=3",
+        "-DVOXSHIFT_RESEARCH_PAIRED_REAL_FFT=1",
+        "-DVOXSHIFT_RESEARCH_CACHED_READ_SESSION=1",
+        "-DVOXSHIFT_RESEARCH_BINARY_SOURCE_PRODUCT=0",
+        "-DVOXSHIFT_RESEARCH_CERTIFIED_PERIODIC=0",
+        "-DVOXSHIFT_RESEARCH_BATCHED_PITCH_STARTUP=1",
+        "-DVOXSHIFT_RESEARCH_BOUNDED_COMPLEX_MAGNITUDE=1",
+        "-DVOXSHIFT_RESEARCH_CROSSING_RESULT_SNAPSHOT=1"
+      ],
+      "target_flags": {
+        "native": [
+          "-MD",
+          "-MF",
+          "/private/tmp/voxshift-snapshot32-sdk-preparation/dependencies/candidate32-native.d"
+        ],
+        "arm64": [
+          "-MD",
+          "-MF",
+          "/private/tmp/voxshift-snapshot32-sdk-preparation/dependencies/candidate32-arm64.d"
+        ]
+      },
+      "sdk_metadata_helper": {
+        "path": "/private/tmp/voxshift-snapshot32-sdk-preparation/sdk/candidate32/.sdk-tools/host_sim",
+        "sha256": "e8c951c29f83de0366b1aa17cb08b70b1dd1fa7e0ba5fb7ebeb0d8376a77ff05"
+      },
+      "returncode": 0,
+      "build_log": {
+        "path": "/private/tmp/voxshift-snapshot32-sdk-preparation/candidate32-build.log",
+        "sha256": "81eb74832faebf3dab78911d34ec8d6435bcb0e74836eff588124f9cc187c1d2"
+      },
+      "binaries": {
+        "build/FreqHeads - VST - VoxShift/VST/voxshift-arm64.so": "4e77a789668b86fda3a11cdb88259323c5fcf7ba48cc4ef6c07c855419839524",
+        "build/native/voxshift.dylib": "ec2390e6294c7507f7c07adc5b3eb19e75bf326fc8002045b3db719cd4efd156"
+      }
+    }
+  },
+  "candidate34": {
+    "path": "/private/tmp/voxshift-blocked34-sdk-successor/projects34/candidate34",
+    "source14": {
+      "AdaptiveVoiceTracker.h": "0505b1f1845fedd1b0953c15829816f6ef96b61c33ff98136b62326c3a14d079",
+      "CycleEnvelopePolicy.h": "9952469ab956c39a72789e3495f76294162831ce4ac64632b28940b1cf88ea9c",
+      "CyclePhasePolicy.h": "5cfc1ec51d326f80acb1513ee095e704572b121ac467e24fb2a63569f35cd639",
+      "CycleResidualPhasePolicy.h": "824c85b1e440c78fb11121e10917734e864d3e6c1c7f6c42e45be9ab4bc29f77",
+      "CycleTransformPolicy.h": "5452d5101db49e69e18d62133232a2b377e8747b62b95c02572aafbfb7cf245a",
+      "GuidedStereoRealtimeEngine.h": "f8930510c1b776ef73cfa6e2c1f47b15b9dee766832357b4d8a9a81fb9ff8dd5",
+      "InnovationFormantPolicy.h": "6891a454742a6e1839c7f3703004a814237007cd0e44f7116f2c536edabda033",
+      "LowLatencyVoiceEngine.h": "771515d79927050b668d94818c59777fbb9e596b559961c8e60b4c9315f2cc90",
+      "PitchCorrectionGuard.h": "d5cf0c7c272bc4a8669cd634a5b02131d2daa555ad011c0126994732b667fcb1",
+      "VoiceAnalysisReference.h": "d1b75a7060bb8aea00e400711b677968791e0133ed6bf6dca497135ab615eed4",
+      "VoiceEngine.h": "fb7d542cfa2fe3ea9c6cf437b2a0a2a2c02079d84c32db24006c5d0aa6c1b788",
+      "VoxShift.cpp": "fb6bcaa1684e6c576197c3e26675cc5869de1b5a501b2052f36e094cdee31dc9",
+      "VoxShiftRenderer.h": "9354e9732c1c7ae33240a564f872d23d8061ee622d0daa391fdf19b3ce57d591",
+      "VoxShiftRuntimePolicy.h": "81dbdd356ff93e81c978f5eed747c7f15e98355a2da38b77a28005b48e77c7db"
+    },
+    "definitions": {
+      "VOXSHIFT_RESEARCH_SKIP_NON_R4_METADATA": 1,
+      "VOXSHIFT_RESEARCH_ENVELOPE_MAGNITUDE_CACHE": 1,
+      "VOXSHIFT_RESEARCH_SETTLED_GENERATION_READS": 0,
+      "VOXSHIFT_RESEARCH_INTERVAL_CAPTURE_ONLY": 0,
+      "VOXSHIFT_RESEARCH_NEGATIVE_DIFFERENCE_REPAIR": 0,
+      "VOXSHIFT_RESEARCH_PREPARED_FLOAT_DELTAS": 0,
+      "VOXSHIFT_RESEARCH_PAIRED_CACHE_EVALUATION": 0,
+      "VOXSHIFT_RESEARCH_POWER_CACHE_EVALUATION": 2,
+      "VOXSHIFT_RESEARCH_CACHE_OWNS_GEOMETRY": 1,
+      "VOXSHIFT_RESEARCH_ENVELOPE_INTERIOR_WEIGHTS": 1,
+      "VOXSHIFT_RESEARCH_PITCH_BACKEND": 6,
+      "VOXSHIFT_RESEARCH_CAPTURE_ENVELOPE_PEAK_REUSE": 1,
+      "VOXSHIFT_RESEARCH_TARGET_MAGNITUDE_REUSE": 1,
+      "VOXSHIFT_RESEARCH_NATURAL_SOURCE_MAGNITUDE": 1,
+      "VOXSHIFT_RESEARCH_COMPACT_RNE_SPLINE_FACTORS": 1,
+      "VOXSHIFT_RESEARCH_NATURAL_SINGLE_DIVIDE": 1,
+      "VOXSHIFT_RESEARCH_BOUNDED_NATURAL_EXP": 1,
+      "VOXSHIFT_RESEARCH_CONTROL_RATIO_MEMO": 1,
+      "VOXSHIFT_STUDIO_RENDERER": 0,
+      "VOXSHIFT_GUIDED_STEREO_RENDERER": 0,
+      "VOXSHIFT_RUNTIME_PROFILE": 3,
+      "VOXSHIFT_RESEARCH_PAIRED_REAL_FFT": 1,
+      "VOXSHIFT_RESEARCH_CACHED_READ_SESSION": 1,
+      "VOXSHIFT_RESEARCH_BINARY_SOURCE_PRODUCT": 0,
+      "VOXSHIFT_RESEARCH_CERTIFIED_PERIODIC": 0,
+      "VOXSHIFT_RESEARCH_BATCHED_PITCH_STARTUP": 1,
+      "VOXSHIFT_RESEARCH_BOUNDED_COMPLEX_MAGNITUDE": 1,
+      "VOXSHIFT_RESEARCH_CROSSING_RESULT_SNAPSHOT": 1
+    },
+    "sdk_view": "/private/tmp/voxshift-blocked34-sdk-successor/sdk/candidate34",
+    "sdk_arguments": [
+      "/private/tmp/voxshift-blocked34-sdk-successor/projects34/candidate34",
+      "--target",
+      "arm64",
+      "--toolchain",
+      "zig",
+      "--native-toolchain",
+      "system",
+      "--zig",
+      "/private/tmp/voxshift-interleave30-published-env/bin/python",
+      "--no-presets",
+      "--no-ui",
+      "--no-validate",
+      "--verbose"
+    ],
+    "extra_flags": [
+      "-DVOXSHIFT_RESEARCH_SKIP_NON_R4_METADATA=1",
+      "-DVOXSHIFT_RESEARCH_ENVELOPE_MAGNITUDE_CACHE=1",
+      "-DVOXSHIFT_RESEARCH_SETTLED_GENERATION_READS=0",
+      "-DVOXSHIFT_RESEARCH_INTERVAL_CAPTURE_ONLY=0",
+      "-DVOXSHIFT_RESEARCH_NEGATIVE_DIFFERENCE_REPAIR=0",
+      "-DVOXSHIFT_RESEARCH_PREPARED_FLOAT_DELTAS=0",
+      "-DVOXSHIFT_RESEARCH_PAIRED_CACHE_EVALUATION=0",
+      "-DVOXSHIFT_RESEARCH_POWER_CACHE_EVALUATION=2",
+      "-DVOXSHIFT_RESEARCH_CACHE_OWNS_GEOMETRY=1",
+      "-DVOXSHIFT_RESEARCH_ENVELOPE_INTERIOR_WEIGHTS=1",
+      "-DVOXSHIFT_RESEARCH_PITCH_BACKEND=6",
+      "-DVOXSHIFT_RESEARCH_CAPTURE_ENVELOPE_PEAK_REUSE=1",
+      "-DVOXSHIFT_RESEARCH_TARGET_MAGNITUDE_REUSE=1",
+      "-DVOXSHIFT_RESEARCH_NATURAL_SOURCE_MAGNITUDE=1",
+      "-DVOXSHIFT_RESEARCH_COMPACT_RNE_SPLINE_FACTORS=1",
+      "-DVOXSHIFT_RESEARCH_NATURAL_SINGLE_DIVIDE=1",
+      "-DVOXSHIFT_RESEARCH_BOUNDED_NATURAL_EXP=1",
+      "-DVOXSHIFT_RESEARCH_CONTROL_RATIO_MEMO=1",
+      "-DVOXSHIFT_STUDIO_RENDERER=0",
+      "-DVOXSHIFT_GUIDED_STEREO_RENDERER=0",
+      "-DVOXSHIFT_RUNTIME_PROFILE=3",
+      "-DVOXSHIFT_RESEARCH_PAIRED_REAL_FFT=1",
+      "-DVOXSHIFT_RESEARCH_CACHED_READ_SESSION=1",
+      "-DVOXSHIFT_RESEARCH_BINARY_SOURCE_PRODUCT=0",
+      "-DVOXSHIFT_RESEARCH_CERTIFIED_PERIODIC=0",
+      "-DVOXSHIFT_RESEARCH_BATCHED_PITCH_STARTUP=1",
+      "-DVOXSHIFT_RESEARCH_BOUNDED_COMPLEX_MAGNITUDE=1",
+      "-DVOXSHIFT_RESEARCH_CROSSING_RESULT_SNAPSHOT=1"
+    ],
+    "target_flags": {
+      "native": [
+        "-MD",
+        "-MF",
+        "/private/tmp/voxshift-blocked34-sdk-successor/dependencies/candidate34-native.d"
+      ],
+      "arm64": [
+        "-MD",
+        "-MF",
+        "/private/tmp/voxshift-blocked34-sdk-successor/dependencies/candidate34-arm64.d"
+      ]
+    },
+    "sdk_metadata_helper": {
+      "path": "/private/tmp/voxshift-blocked34-sdk-successor/sdk/candidate34/.sdk-tools/host_sim",
+      "sha256": "e8c951c29f83de0366b1aa17cb08b70b1dd1fa7e0ba5fb7ebeb0d8376a77ff05"
+    },
+    "returncode": 0,
+    "build_log": {
+      "path": "/private/tmp/voxshift-blocked34-sdk-successor/candidate34-build.log",
+      "sha256": "d4e69bfb761c9e1177f0ea0d4eb88952604e9fcab429e80c9619047dff1307da"
+    },
+    "binaries": {
+      "build/FreqHeads - VST - VoxShift/VST/voxshift-arm64.so": "313b9c11dc3b8ffca0bdb04682019ad24d0138f19afceccf30461c88c8db571a",
+      "build/native/voxshift.dylib": "76d1cd66e71ec30979a601fd2d594417c067adebf07330ddf54cc0403a3353ab"
+    },
+    "compiled_dependencies": {
+      "native": {
+        "/private/tmp/voxshift-blocked34-sdk-successor/projects34/candidate34/src/VoxShift.cpp": "fb6bcaa1684e6c576197c3e26675cc5869de1b5a501b2052f36e094cdee31dc9",
+        "/private/tmp/voxshift-blocked34-sdk-successor/projects34/candidate34/src/VoxShiftRenderer.h": "9354e9732c1c7ae33240a564f872d23d8061ee622d0daa391fdf19b3ce57d591",
+        "/private/tmp/voxshift-blocked34-sdk-successor/projects34/candidate34/src/LowLatencyVoiceEngine.h": "771515d79927050b668d94818c59777fbb9e596b559961c8e60b4c9315f2cc90",
+        "/private/tmp/voxshift-blocked34-sdk-successor/projects34/candidate34/src/VoxShiftRuntimePolicy.h": "81dbdd356ff93e81c978f5eed747c7f15e98355a2da38b77a28005b48e77c7db",
+        "/private/tmp/voxshift-blocked34-successor-env/lib/python3.13/site-packages/dsp_lab/include/dsp_lab/runtime_pitch_neumaier.hpp": "50184ad11b2b6bd6d9a0a4125cbb81d50d41a5463f4d1c113907abdc2a28782c",
+        "/private/tmp/voxshift-blocked34-successor-env/lib/python3.13/site-packages/dsp_lab/include/dsp_lab/runtime_pitch.hpp": "f14e39ef80b6ed0362702b4641a402b44ba116aa2ef1e91e02c7f53855a3b6ed",
+        "/private/tmp/voxshift-blocked34-successor-env/lib/python3.13/site-packages/dsp_lab/include/dsp_lab/runtime_blocked_yin.hpp": "bcb803d48c1f6dbbda94a5b1de41e0a01e7dfad6a951898b67cac436deee03b3",
+        "/private/tmp/voxshift-blocked34-successor-env/lib/python3.13/site-packages/dsp_lab/include/dsp_lab/runtime_resampling_float.hpp": "0fa19f200a435c8b874fa95abd59b397044a2d8662b6ea187c02957d0c55d132",
+        "/private/tmp/voxshift-blocked34-successor-env/lib/python3.13/site-packages/dsp_lab/include/dsp_lab/runtime_resampling.hpp": "46ea734b9a5cd677a23e5a5512162f36f51dcbdd7d28b48245bd0f86096a5e2f",
+        "/private/tmp/voxshift-blocked34-successor-env/lib/python3.13/site-packages/dsp_lab/include/dsp_lab/runtime_delay.hpp": "f316899ceb1f50aea5218088e51dc0b16f7e673bd56440083b70326f9927618e",
+        "/private/tmp/voxshift-blocked34-successor-env/lib/python3.13/site-packages/dsp_lab/include/dsp_lab/runtime_certified_history.hpp": "6c76f284455c523796cf3f0efb3800be50705b97c558ae3a2b6387b5cd42bcff",
+        "/private/tmp/voxshift-blocked34-successor-env/lib/python3.13/site-packages/dsp_lab/include/dsp_lab/runtime_certified_periodic.hpp": "a85bdb803e4a4d0936c6094fc8374c844a9bf5ddac467c1ff9b81730e3430b4d",
+        "/private/tmp/voxshift-blocked34-successor-env/lib/python3.13/site-packages/dsp_lab/include/dsp_lab/runtime_resampling_coordinates.hpp": "5b1a8216cde16aa54fac7ad2fb15f83f58efe8f4677e3db93752f5b7787b4a5c",
+        "/private/tmp/voxshift-blocked34-successor-env/lib/python3.13/site-packages/dsp_lab/include/dsp_lab/runtime_cached_chebyshev_history.hpp": "de781ebbf01276c17cc9dba731071fbc2e1b38f9d956624f9f8dec858ef74f73",
+        "/private/tmp/voxshift-blocked34-successor-env/lib/python3.13/site-packages/dsp_lab/include/dsp_lab/runtime_cached_power9_history.hpp": "c07af8b1825a5b5454d238683c92c0ab7466cacfc0daa171c332dade76b495b1",
+        "/private/tmp/voxshift-blocked34-successor-env/lib/python3.13/site-packages/dsp_lab/include/dsp_lab/runtime_power9_fir.hpp": "5bb2398342f75bcb3f3b5342fd4419a97f933338ef7b8f77cf483aca4deb5bfd",
+        "/private/tmp/voxshift-blocked34-sdk-successor/projects34/candidate34/src/VoiceEngine.h": "fb7d542cfa2fe3ea9c6cf437b2a0a2a2c02079d84c32db24006c5d0aa6c1b788",
+        "/private/tmp/voxshift-blocked34-successor-env/lib/python3.13/site-packages/dsp_lab/include/dsp_lab/runtime_fft.hpp": "d5057c6d565673268d227895c7befe7b6dc361fcc87cab156c0ba432b86e81b3",
+        "/private/tmp/voxshift-blocked34-successor-env/lib/python3.13/site-packages/dsp_lab/include/dsp_lab/runtime_dynamics.hpp": "4a6236ea2270d8d3efb7a0e2ca9a3331b9d6ebc6808f059201d87b0d88783726",
+        "/private/tmp/voxshift-blocked34-successor-env/lib/python3.13/site-packages/dsp_lab/include/dsp_lab/runtime_smoothing.hpp": "604a824ec3980adf16dd5854e87f898e5eea53d26c53f58ade0cafb61301ad13",
+        "/private/tmp/voxshift-blocked34-successor-env/lib/python3.13/site-packages/dsp_lab/include/dsp_lab/runtime_filters.hpp": "8b2236875fa898af216e7ef222681804b16ab59a05d8b53aeb1ccb223df8dc26",
+        "/private/tmp/voxshift-blocked34-sdk-successor/projects34/candidate34/src/PitchCorrectionGuard.h": "d5cf0c7c272bc4a8669cd634a5b02131d2daa555ad011c0126994732b667fcb1",
+        "/private/tmp/voxshift-blocked34-sdk-successor/projects34/candidate34/src/CycleEnvelopePolicy.h": "9952469ab956c39a72789e3495f76294162831ce4ac64632b28940b1cf88ea9c",
+        "/private/tmp/voxshift-blocked34-successor-env/lib/python3.13/site-packages/dsp_lab/include/dsp_lab/runtime_spline.hpp": "783c6e8a82026aada3bc75fe1cd357941f1179f5ddd7ed0f3a73400a88423ce0",
+        "/private/tmp/voxshift-blocked34-successor-env/lib/python3.13/site-packages/dsp_lab/include/dsp_lab/runtime_bounded_hypot.hpp": "1704233e38b2b9e37d92478031145c161ed6a55971f9940d180adbef32d3da60",
+        "/private/tmp/voxshift-blocked34-successor-env/lib/python3.13/site-packages/dsp_lab/include/dsp_lab/runtime_bounded_exp.hpp": "7e03f3471672680fc21de1f82133d4a63f604f2f191b8448aaba99673bdcc4d3",
+        "/private/tmp/voxshift-blocked34-sdk-successor/projects34/candidate34/src/CycleTransformPolicy.h": "5452d5101db49e69e18d62133232a2b377e8747b62b95c02572aafbfb7cf245a",
+        "/private/tmp/voxshift-blocked34-successor-env/lib/python3.13/site-packages/dsp_lab/include/dsp_lab/runtime_prepared_fft.hpp": "4d4972cd5ce374cc274ab95bc16696d8dd2246394240dbd05d44f9b8c0d64d42",
+        "/private/tmp/voxshift-blocked34-successor-env/lib/python3.13/site-packages/dsp_lab/include/dsp_lab/runtime_paired_real_fft.hpp": "13a117e5b7719828f826c1f6b54cf68e6c727c2f78c2e83ba04160009f5f78f0",
+        "/private/tmp/voxshift-blocked34-sdk-successor/projects34/candidate34/src/CyclePhasePolicy.h": "5cfc1ec51d326f80acb1513ee095e704572b121ac467e24fb2a63569f35cd639",
+        "/private/tmp/voxshift-blocked34-sdk-successor/projects34/candidate34/src/CycleResidualPhasePolicy.h": "824c85b1e440c78fb11121e10917734e864d3e6c1c7f6c42e45be9ab4bc29f77",
+        "/private/tmp/voxshift-blocked34-sdk-successor/projects34/candidate34/src/AdaptiveVoiceTracker.h": "0505b1f1845fedd1b0953c15829816f6ef96b61c33ff98136b62326c3a14d079",
+        "/private/tmp/voxshift-blocked34-successor-env/lib/python3.13/site-packages/dsp_lab/include/dsp_lab/runtime_period_hints.hpp": "5dcc077e719241373d8c58356f84ebb1766575167afce56517bd64184b5c7e22",
+        "/private/tmp/voxshift-blocked34-sdk-successor/projects34/candidate34/src/VoiceAnalysisReference.h": "d1b75a7060bb8aea00e400711b677968791e0133ed6bf6dca497135ab615eed4",
+        "/private/tmp/voxshift-blocked34-successor-env/lib/python3.13/site-packages/dsp_lab/include/dsp_lab/runtime_exact_unary_cache.hpp": "7a389b9cfef51f295067e24c0c30665ac7ea811dcd8965b49930f3056f23b7b0"
+      },
+      "arm64": {
+        "/private/tmp/voxshift-blocked34-sdk-successor/projects34/candidate34/src/VoxShift.cpp": "fb6bcaa1684e6c576197c3e26675cc5869de1b5a501b2052f36e094cdee31dc9",
+        "/private/tmp/voxshift-blocked34-sdk-successor/projects34/candidate34/src/VoxShiftRenderer.h": "9354e9732c1c7ae33240a564f872d23d8061ee622d0daa391fdf19b3ce57d591",
+        "/private/tmp/voxshift-blocked34-sdk-successor/projects34/candidate34/src/LowLatencyVoiceEngine.h": "771515d79927050b668d94818c59777fbb9e596b559961c8e60b4c9315f2cc90",
+        "/private/tmp/voxshift-blocked34-sdk-successor/projects34/candidate34/src/VoxShiftRuntimePolicy.h": "81dbdd356ff93e81c978f5eed747c7f15e98355a2da38b77a28005b48e77c7db",
+        "/private/tmp/voxshift-blocked34-successor-env/lib/python3.13/site-packages/dsp_lab/include/dsp_lab/runtime_pitch_neumaier.hpp": "50184ad11b2b6bd6d9a0a4125cbb81d50d41a5463f4d1c113907abdc2a28782c",
+        "/private/tmp/voxshift-blocked34-successor-env/lib/python3.13/site-packages/dsp_lab/include/dsp_lab/runtime_pitch.hpp": "f14e39ef80b6ed0362702b4641a402b44ba116aa2ef1e91e02c7f53855a3b6ed",
+        "/private/tmp/voxshift-blocked34-successor-env/lib/python3.13/site-packages/dsp_lab/include/dsp_lab/runtime_blocked_yin.hpp": "bcb803d48c1f6dbbda94a5b1de41e0a01e7dfad6a951898b67cac436deee03b3",
+        "/private/tmp/voxshift-blocked34-successor-env/lib/python3.13/site-packages/dsp_lab/include/dsp_lab/runtime_resampling_float.hpp": "0fa19f200a435c8b874fa95abd59b397044a2d8662b6ea187c02957d0c55d132",
+        "/private/tmp/voxshift-blocked34-successor-env/lib/python3.13/site-packages/dsp_lab/include/dsp_lab/runtime_resampling.hpp": "46ea734b9a5cd677a23e5a5512162f36f51dcbdd7d28b48245bd0f86096a5e2f",
+        "/private/tmp/voxshift-blocked34-successor-env/lib/python3.13/site-packages/dsp_lab/include/dsp_lab/runtime_delay.hpp": "f316899ceb1f50aea5218088e51dc0b16f7e673bd56440083b70326f9927618e",
+        "/private/tmp/voxshift-blocked34-successor-env/lib/python3.13/site-packages/dsp_lab/include/dsp_lab/runtime_certified_history.hpp": "6c76f284455c523796cf3f0efb3800be50705b97c558ae3a2b6387b5cd42bcff",
+        "/private/tmp/voxshift-blocked34-successor-env/lib/python3.13/site-packages/dsp_lab/include/dsp_lab/runtime_certified_periodic.hpp": "a85bdb803e4a4d0936c6094fc8374c844a9bf5ddac467c1ff9b81730e3430b4d",
+        "/private/tmp/voxshift-blocked34-successor-env/lib/python3.13/site-packages/dsp_lab/include/dsp_lab/runtime_resampling_coordinates.hpp": "5b1a8216cde16aa54fac7ad2fb15f83f58efe8f4677e3db93752f5b7787b4a5c",
+        "/private/tmp/voxshift-blocked34-successor-env/lib/python3.13/site-packages/dsp_lab/include/dsp_lab/runtime_cached_chebyshev_history.hpp": "de781ebbf01276c17cc9dba731071fbc2e1b38f9d956624f9f8dec858ef74f73",
+        "/private/tmp/voxshift-blocked34-successor-env/lib/python3.13/site-packages/dsp_lab/include/dsp_lab/runtime_cached_power9_history.hpp": "c07af8b1825a5b5454d238683c92c0ab7466cacfc0daa171c332dade76b495b1",
+        "/private/tmp/voxshift-blocked34-successor-env/lib/python3.13/site-packages/dsp_lab/include/dsp_lab/runtime_power9_fir.hpp": "5bb2398342f75bcb3f3b5342fd4419a97f933338ef7b8f77cf483aca4deb5bfd",
+        "/private/tmp/voxshift-blocked34-sdk-successor/projects34/candidate34/src/VoiceEngine.h": "fb7d542cfa2fe3ea9c6cf437b2a0a2a2c02079d84c32db24006c5d0aa6c1b788",
+        "/private/tmp/voxshift-blocked34-successor-env/lib/python3.13/site-packages/dsp_lab/include/dsp_lab/runtime_fft.hpp": "d5057c6d565673268d227895c7befe7b6dc361fcc87cab156c0ba432b86e81b3",
+        "/private/tmp/voxshift-blocked34-successor-env/lib/python3.13/site-packages/dsp_lab/include/dsp_lab/runtime_dynamics.hpp": "4a6236ea2270d8d3efb7a0e2ca9a3331b9d6ebc6808f059201d87b0d88783726",
+        "/private/tmp/voxshift-blocked34-successor-env/lib/python3.13/site-packages/dsp_lab/include/dsp_lab/runtime_smoothing.hpp": "604a824ec3980adf16dd5854e87f898e5eea53d26c53f58ade0cafb61301ad13",
+        "/private/tmp/voxshift-blocked34-successor-env/lib/python3.13/site-packages/dsp_lab/include/dsp_lab/runtime_filters.hpp": "8b2236875fa898af216e7ef222681804b16ab59a05d8b53aeb1ccb223df8dc26",
+        "/private/tmp/voxshift-blocked34-sdk-successor/projects34/candidate34/src/PitchCorrectionGuard.h": "d5cf0c7c272bc4a8669cd634a5b02131d2daa555ad011c0126994732b667fcb1",
+        "/private/tmp/voxshift-blocked34-sdk-successor/projects34/candidate34/src/CycleEnvelopePolicy.h": "9952469ab956c39a72789e3495f76294162831ce4ac64632b28940b1cf88ea9c",
+        "/private/tmp/voxshift-blocked34-successor-env/lib/python3.13/site-packages/dsp_lab/include/dsp_lab/runtime_spline.hpp": "783c6e8a82026aada3bc75fe1cd357941f1179f5ddd7ed0f3a73400a88423ce0",
+        "/private/tmp/voxshift-blocked34-successor-env/lib/python3.13/site-packages/dsp_lab/include/dsp_lab/runtime_bounded_hypot.hpp": "1704233e38b2b9e37d92478031145c161ed6a55971f9940d180adbef32d3da60",
+        "/private/tmp/voxshift-blocked34-successor-env/lib/python3.13/site-packages/dsp_lab/include/dsp_lab/runtime_bounded_exp.hpp": "7e03f3471672680fc21de1f82133d4a63f604f2f191b8448aaba99673bdcc4d3",
+        "/private/tmp/voxshift-blocked34-sdk-successor/projects34/candidate34/src/CycleTransformPolicy.h": "5452d5101db49e69e18d62133232a2b377e8747b62b95c02572aafbfb7cf245a",
+        "/private/tmp/voxshift-blocked34-successor-env/lib/python3.13/site-packages/dsp_lab/include/dsp_lab/runtime_prepared_fft.hpp": "4d4972cd5ce374cc274ab95bc16696d8dd2246394240dbd05d44f9b8c0d64d42",
+        "/private/tmp/voxshift-blocked34-successor-env/lib/python3.13/site-packages/dsp_lab/include/dsp_lab/runtime_paired_real_fft.hpp": "13a117e5b7719828f826c1f6b54cf68e6c727c2f78c2e83ba04160009f5f78f0",
+        "/private/tmp/voxshift-blocked34-sdk-successor/projects34/candidate34/src/CyclePhasePolicy.h": "5cfc1ec51d326f80acb1513ee095e704572b121ac467e24fb2a63569f35cd639",
+        "/private/tmp/voxshift-blocked34-sdk-successor/projects34/candidate34/src/CycleResidualPhasePolicy.h": "824c85b1e440c78fb11121e10917734e864d3e6c1c7f6c42e45be9ab4bc29f77",
+        "/private/tmp/voxshift-blocked34-sdk-successor/projects34/candidate34/src/AdaptiveVoiceTracker.h": "0505b1f1845fedd1b0953c15829816f6ef96b61c33ff98136b62326c3a14d079",
+        "/private/tmp/voxshift-blocked34-successor-env/lib/python3.13/site-packages/dsp_lab/include/dsp_lab/runtime_period_hints.hpp": "5dcc077e719241373d8c58356f84ebb1766575167afce56517bd64184b5c7e22",
+        "/private/tmp/voxshift-blocked34-sdk-successor/projects34/candidate34/src/VoiceAnalysisReference.h": "d1b75a7060bb8aea00e400711b677968791e0133ed6bf6dca497135ab615eed4",
+        "/private/tmp/voxshift-blocked34-successor-env/lib/python3.13/site-packages/dsp_lab/include/dsp_lab/runtime_exact_unary_cache.hpp": "7a389b9cfef51f295067e24c0c30665ac7ea811dcd8965b49930f3056f23b7b0"
+      }
+    }
+  },
+  "scope": "SDK native+A55 builds and ordinary metadata dump only; no audio, host qualification, witness execution or timing.",
+  "metadata_contract": {
+    "baseline32": {
+      "path": "/private/tmp/voxshift-snapshot32-sdk-preparation/projects32/candidate32/build/params.json",
+      "sha256": "a579fb4ff48a8c03bee62263b416da973b13f3aa44f83609477bccf3210c11bf"
+    },
+    "candidate34": {
+      "path": "/private/tmp/voxshift-blocked34-sdk-successor/projects34/candidate34/build/params.json",
+      "sha256": "a579fb4ff48a8c03bee62263b416da973b13f3aa44f83609477bccf3210c11bf"
+    },
+    "complete_dump_equal": true,
+    "parameters": 13,
+    "programs": 7,
+    "source_contract": {
+      "unchanged_file": "VoxShift.cpp",
+      "sha256": "fb6bcaa1684e6c576197c3e26675cc5869de1b5a501b2052f36e094cdee31dc9",
+      "parameter_ids": [
+        "output",
+        "pitch",
+        "formant",
+        "link",
+        "mode",
+        "drive",
+        "mix",
+        "bypass",
+        "meter_left",
+        "meter_right",
+        "preset",
+        "clip_left",
+        "clip_right"
+      ],
+      "programs": [
+        "Neutral",
+        "Deep House",
+        "High Double",
+        "Dark Formant",
+        "Hard Tune",
+        "Robot C5",
+        "Linked Tape"
+      ],
+      "state": "Original saveExtraState/loadExtraState source unchanged. Native ID/state roundtrip remains a later runtime gate; SDK id:null dump is insufficient."
+    },
+    "native_ID_or_state_roundtrip_proven": false
+  },
+  "after": {
+    "plan": {
+      "schema": "voxshift-blocked34-sdk-source-preparation-v1",
+      "status": "SOURCE_ONLY_PUBLISHED32_BINDING_PENDING",
+      "runtime": {
+        "version": "1.2.0.dev32",
+        "published_pin": "PENDING",
+        "expected_header_count": 60,
+        "blocked_header_sha256": "bcb803d48c1f6dbbda94a5b1de41e0a01e7dfad6a951898b67cac436deee03b3"
+      },
+      "reference_build32": {
+        "path": "/private/tmp/voxshift-snapshot32-sdk-preparation/build32.json",
+        "sha256": "a53cb3f2a6395bae5907d1115122eacdd39d24ff2f501b89f1eb07b18cedcd48"
+      },
+      "legacy_sdk_compiler_binding30": {
+        "path": "/private/tmp/voxshift-interleave30-qualification/source-binding30.json",
+        "sha256": "bc200cae4573881c6d98d7febe8a534365e2d5b4cf5ed23be33ae774b0d870ba"
+      },
+      "original_preparation32": {
+        "path": "/private/tmp/voxshift-snapshot32-sdk-preparation/preparation32.json",
+        "sha256": "4de90778dc3bb09462ba16e15e1530bc8ec194e06d6b34f94c1e9edc0712bd4a"
+      },
+      "source_origin32": {
+        "path": "/private/tmp/voxshift-snapshot32-sdk-preparation/source-check32.json",
+        "sha256": "3ae6a380f0fc0d071df5fc867f4a8b96449839a1ca646317855ea7cc4b98634a"
+      },
+      "selector_patch33": {
+        "path": "/private/tmp/dsp-lab-blocked-yin33-proposal/voxshift-selector6.patch",
+        "sha256": "34e87d1d4a129c63e6202985a929a413b39fa9107dc03bc5e19f794e8be9dcba"
+      },
+      "validated_fullconsumer33": {
+        "path": "/private/tmp/dsp-lab-blocked-yin33-proposal/fullconsumer/results/process.json",
+        "sha256": "685de8ae79164a79d803f6a4cf86607dd8062fd515ea2175844519431120f55e"
+      },
+      "baseline_source14": "/private/tmp/dsp-lab-blocked-yin33-proposal/fullconsumer/source/base",
+      "candidate_source14": "source/candidate34/src",
+      "candidate_source_origin14": "/private/tmp/dsp-lab-blocked-yin33-proposal/fullconsumer/source/candidate",
+      "baseline_composition28": "/private/tmp/voxshift-snapshot32-sdk-preparation/composition32-candidate.json",
+      "baseline_runtime30_include": "/private/tmp/voxshift-interleave30-published-env/lib/python3.13/site-packages/dsp_lab/include",
+      "plugin_json": "/private/tmp/voxshift-interleave30-qualification/plugin.json",
+      "plugin_json_sha256": "c5f8c50c8c18801787d63675d505f3b9099b677c70e9de4143363d7c8476935c",
+      "allocation_hooks": {
+        "path": "/private/tmp/voxshift-interleave30-qualification/fixtures/realtime_lifecycle_probe.cpp",
+        "sha256": "a7db20ca849779aec7f927cb1048828889a2042d21b14a334e468971380756ac"
+      },
+      "adapted_recipe_origins": {
+        "sdk_builder": {
+          "path": "/private/tmp/voxshift-snapshot32-sdk-preparation/build_sdk32.py",
+          "sha256": "e47f4934a19f2a4f45a660071358285e1c307382aedc3f163a8a68ee5fbd0627"
+        },
+        "witness_builder": {
+          "path": "/private/tmp/voxshift-snapshot32-sdk-preparation/build_witness32.py",
+          "sha256": "7f5fcb7b1f3a39a46f1f4b7eb34f56538e6fcd10e1fb7747f6ed22e8e0ca117d"
+        },
+        "witness_fixture": {
+          "path": "/private/tmp/voxshift-snapshot32-sdk-preparation/fixtures/engine32.cpp",
+          "sha256": "f30a442efbf00794b337f350eefbafe9ff043597c6df0dfeab1c5f7548b64495"
+        },
+        "private_member_pattern": {
+          "path": "/private/tmp/voxshift-crossing-cache31-consumer-qualification/fixtures/cache31_actual_access.h",
+          "sha256": "fa21b0d948c20e7209d666f46d3d50b5162c3796b749b6cb0ec38affc71d70c6"
+        }
+      },
+      "roles": {
+        "baseline32": {
+          "selector": 5,
+          "snapshot": 1,
+          "composition_count": 28,
+          "runtime": "published30",
+          "action": "reuse actual SDK32 native/ARM libraries unchanged; fresh witnesses bind that same actual SDK32 source/include role"
+        },
+        "candidate34": {
+          "selector": 6,
+          "snapshot": 1,
+          "composition_count": 28,
+          "runtime": "published32_PENDING",
+          "action": "new candidate-only SDK build, no overlay or cache31 flag; actual installed60 headers required"
+        }
+      },
+      "native_contract_source": {
+        "unchanged_file": "VoxShift.cpp",
+        "sha256": "fb6bcaa1684e6c576197c3e26675cc5869de1b5a501b2052f36e094cdee31dc9",
+        "parameter_ids": [
+          "output",
+          "pitch",
+          "formant",
+          "link",
+          "mode",
+          "drive",
+          "mix",
+          "bypass",
+          "meter_left",
+          "meter_right",
+          "preset",
+          "clip_left",
+          "clip_right"
+        ],
+        "programs": [
+          "Neutral",
+          "Deep House",
+          "High Double",
+          "Dark Formant",
+          "Hard Tune",
+          "Robot C5",
+          "Linked Tape"
+        ],
+        "state": "Original saveExtraState/loadExtraState source unchanged. Native ID/state roundtrip remains a later runtime gate; SDK id:null dump is insufficient."
+      },
+      "execution": "Requires root-created execution-release34.json binding this reviewed source freeze and an immutable published32 runtime-binding. No pending pin, null inventory, editable install, source checkout or include overlay accepted.",
+      "scope": "Prepare build/witness sources, bindings and commands only. No environment install, compiler, import/probe execution, device, timing, publication or production change."
+    },
+    "runtime_binding": {
+      "path": "/private/tmp/voxshift-blocked34-sdk-successor/runtime32-binding.json",
+      "sha256": "41e90ce51da5ae7dbee00b9d5a95933bb15ec221469d4ec0f54ed47b2ccafa94"
+    },
+    "source_freeze": {
+      "path": "/private/tmp/voxshift-blocked34-sdk-successor/source-freeze-sha256.txt",
+      "sha256": "f84bfc86ab3c278f3d080979cd0cb3a770a3dbcb2eba3e230c577386b11d18b4"
+    },
+    "package": {
+      "package": "freqheads-dsp-lab",
+      "version": "1.2.0.dev32",
+      "source_commit": "f3918c06f135b2a4a621f492a584627b6115c55f"
+    },
+    "headers60": {
+      "benchmark.hpp": "9f558d88c2a3e1f22c59384fc3153ebf6aa7445162032bb25e2660f574441a4b",
+      "rt_resource.hpp": "0984265b44f13cb159108de3265187c963b202e6daa19ea5d48ecd7500b35663",
+      "runtime.hpp": "7b56b4e3b5d327ada182240f931f60cf5cf44b00a57b11927a067621409c54fb",
+      "runtime_binary_scale_product.hpp": "79d25d6e0ce82a11174633ec75cb5c1c9db25bf27490c2978a06a469741aa090",
+      "runtime_blocked_yin.hpp": "bcb803d48c1f6dbbda94a5b1de41e0a01e7dfad6a951898b67cac436deee03b3",
+      "runtime_blocks.hpp": "f66b5151a8d81854f0f4dca42549d4ef22c7d60ce61e8a4c6d1bfdeb3054f274",
+      "runtime_bounded_exp.hpp": "7e03f3471672680fc21de1f82133d4a63f604f2f191b8448aaba99673bdcc4d3",
+      "runtime_bounded_hypot.hpp": "1704233e38b2b9e37d92478031145c161ed6a55971f9940d180adbef32d3da60",
+      "runtime_burg_lpc.hpp": "4fc4fe9781a1cea50e09149a3e213d0f0ba650023b19cf5b5790c8f9ffd30442",
+      "runtime_cached_chebyshev_history.hpp": "de781ebbf01276c17cc9dba731071fbc2e1b38f9d956624f9f8dec858ef74f73",
+      "runtime_cached_power9_history.hpp": "c07af8b1825a5b5454d238683c92c0ab7466cacfc0daa171c332dade76b495b1",
+      "runtime_certified_history.hpp": "6c76f284455c523796cf3f0efb3800be50705b97c558ae3a2b6387b5cd42bcff",
+      "runtime_certified_periodic.hpp": "a85bdb803e4a4d0936c6094fc8374c844a9bf5ddac467c1ff9b81730e3430b4d",
+      "runtime_cmsis_fir.hpp": "2a820c5ec25655f8102e450615d0784613e13bf6a8616758f2b652151221c963",
+      "runtime_cmsis_fir_f32.hpp": "3a277b5f00541ef01e6de126ae171e5dbbc0da55c1459a09220a8cd6641fd308",
+      "runtime_compensated_sum.hpp": "a11c28f30304c12392530abac118ca6be2038f2af4442c9a74b44daf1d6fb336",
+      "runtime_delay.hpp": "f316899ceb1f50aea5218088e51dc0b16f7e673bd56440083b70326f9927618e",
+      "runtime_dynamics.hpp": "4a6236ea2270d8d3efb7a0e2ca9a3331b9d6ebc6808f059201d87b0d88783726",
+      "runtime_exact_unary_cache.hpp": "7a389b9cfef51f295067e24c0c30665ac7ea811dcd8965b49930f3056f23b7b0",
+      "runtime_fft.hpp": "d5057c6d565673268d227895c7befe7b6dc361fcc87cab156c0ba432b86e81b3",
+      "runtime_fft_yin.hpp": "d68268b820b204ea0bb7190a4fdc9fdb86f9b867af3e3340de225a8bf0ec999d",
+      "runtime_fft_yin_curve.hpp": "a4dd576abb3e0f05aa8259a51853652b939ec38e855a87d649b533a2661a0b45",
+      "runtime_filters.hpp": "8b2236875fa898af216e7ef222681804b16ab59a05d8b53aeb1ccb223df8dc26",
+      "runtime_fir.hpp": "14821c2e84503493efc91d9a1ab69892a466248d8299017ac0848a0ca549f0dc",
+      "runtime_fir_f32.hpp": "3c1a1c2deac742eb0f8a5704d8998f445a480a4d12915bc46687cd63b9450937",
+      "runtime_float_quantize.hpp": "464b7bde65f2145dc54cf0c5f2a5e3f4a8b6d614ea79f7bd7a6a136fa0d7119a",
+      "runtime_fused_tdf2.hpp": "2f0e32e9470c75217ecbc3e51c07824e701b4ddf1f89550fc1502516179d069f",
+      "runtime_hermite_tanh_block.hpp": "d664ed8aa209219b811b7ca8f3f6316d2c0815c7cb427443bb9e66103bf9c666",
+      "runtime_idle.hpp": "b7e38495dfb44093fe918714c305e856c16d9487237f4bd987ff3c79baac43c1",
+      "runtime_limiter.hpp": "3933995d31e9b3f1060db6bc4a16b49eb1e33f7223dad1a05dd4304784f2f9ae",
+      "runtime_lived_unsafe_extrema.hpp": "f9d31f9861cff460a635671632aba34210fca43057a473952ac60cce6b705015",
+      "runtime_lpc.hpp": "4dcf6d8052fb2a01ededbcb5873ffb4b562e52c29ac601551e8bd850e20a56d1",
+      "runtime_lpc_conditioning.hpp": "2f7d20fbd4f4085e41395867a6f85e1c573c72bbe1bf3c1976924e57196a43ab",
+      "runtime_lti_variation_guard.hpp": "3ba3c40fad42c763ad752bfdae39c34b454845e92d358047b981e92844f4e969",
+      "runtime_monotonic_window.hpp": "8dc6eeedf929a907227ea2cc0dae56e1ddc14f78b379c0fb80c161eebcdbe4b5",
+      "runtime_pair.hpp": "99797ef7ef311d19a2d92bdc593a3e729c95941444708c64ef1ae507af343394",
+      "runtime_paired_real_fft.hpp": "13a117e5b7719828f826c1f6b54cf68e6c727c2f78c2e83ba04160009f5f78f0",
+      "runtime_period_hints.hpp": "5dcc077e719241373d8c58356f84ebb1766575167afce56517bd64184b5c7e22",
+      "runtime_pitch.hpp": "f14e39ef80b6ed0362702b4641a402b44ba116aa2ef1e91e02c7f53855a3b6ed",
+      "runtime_pitch_neumaier.hpp": "50184ad11b2b6bd6d9a0a4125cbb81d50d41a5463f4d1c113907abdc2a28782c",
+      "runtime_planar_output_view.hpp": "b47b86da0d25bdc8f6b8d04b3cf35f97b70602dbd9413d5c950815086e89f5ba",
+      "runtime_power9_fir.hpp": "5bb2398342f75bcb3f3b5342fd4419a97f933338ef7b8f77cf483aca4deb5bfd",
+      "runtime_prepared_fft.hpp": "4d4972cd5ce374cc274ab95bc16696d8dd2246394240dbd05d44f9b8c0d64d42",
+      "runtime_profile.hpp": "98930cba8b6442f8414cd3d3466c42e280b0ba014966de4dddaef2856ec5f658",
+      "runtime_reflected_mapped.hpp": "75ba25cbdb2ec10a8939faf844093a66666baaa330171ceabaac8acf4ec0103c",
+      "runtime_resampling.hpp": "46ea734b9a5cd677a23e5a5512162f36f51dcbdd7d28b48245bd0f86096a5e2f",
+      "runtime_resampling_coordinates.hpp": "5b1a8216cde16aa54fac7ad2fb15f83f58efe8f4677e3db93752f5b7787b4a5c",
+      "runtime_resampling_float.hpp": "0fa19f200a435c8b874fa95abd59b397044a2d8662b6ea187c02957d0c55d132",
+      "runtime_smoothing.hpp": "604a824ec3980adf16dd5854e87f898e5eea53d26c53f58ade0cafb61301ad13",
+      "runtime_softclip_block.hpp": "be378d34fb370b526b4d5f639d63ab8a97f9d689af2226d27b5525eb95cada7d",
+      "runtime_spline.hpp": "783c6e8a82026aada3bc75fe1cd357941f1179f5ddd7ed0f3a73400a88423ce0",
+      "runtime_tanh_lut.hpp": "c1515d259326c8b6d03d5af561101c98fd5c538adb4cd09cd6c9cf72826ff565",
+      "runtime_tanh_reduced.hpp": "e0b384c84fec05d0e3aed768a41af23b2204bb2ef6d868667e4bc886ffc950a8",
+      "runtime_tiny_state.hpp": "6679c7d17e44328104691cfbe6e850aa55148ad4eb8573fc4a84e0b26043bbee",
+      "runtime_vital.hpp": "343367d0afdc595ff68933e0d74556573bbeb655d11b56211d513fdb1aa9e81d",
+      "runtime_yin_curve_resolver.hpp": "47eb5af983473fd77fab08eab5f19918da9e789677a5ef0edc34e99a0389e24f",
+      "ui_plotter.hpp": "0f5d91aef37d0de8fdb4b956005f23647d61925b1553520ebfe5408d94f41ddf",
+      "ui_scalar_widgets.hpp": "ba9d4e97e658241d7fe669980f9e05c418f1203bad40dbe15ba9c49e1a1cf1c2",
+      "ui_spectrum.hpp": "bfc8a40f0672716e2b27c1b7914f7e9f96f11b352d934ecd91ebafbaaa6f2aa4",
+      "words.hpp": "ae1f633a277602cb2291b300171c0b476c5efa4f9b4a0ccf5cea8fb3b8663433"
+    },
+    "python_modules": {
+      "cpp": "b6198920be05552f22b932e68b1836685548f5fcd81ff3390b90d52339356cf5",
+      "provenance": "f4528223580540d48d6530c3c1c8c4239b0b75711bcc43b665599d0de9f8fb33",
+      "workspace": "236efe82024fd19a08dec5971a9119001dc709357dfb317eb1dc406c6a594718"
+    },
+    "legacy": {
+      "schema": "voxshift-interleave30-builder-source-binding-v1",
+      "status": "source_only_no_build_import_or_input_generation",
+      "created_unix": 1798194256.8798778,
+      "shared_pin": "8a2b8359943843c3a99485769f4d340724faedc1",
+      "dsp_lab": {
+        "package": "freqheads-dsp-lab",
+        "version": "1.2.0.dev30",
+        "source_commit": "8a2b8359943843c3a99485769f4d340724faedc1"
+      },
+      "installed_include": "/private/tmp/voxshift-interleave30-published-env/lib/python3.13/site-packages/dsp_lab/include",
+      "shared_headers": {
+        "benchmark.hpp": "9f558d88c2a3e1f22c59384fc3153ebf6aa7445162032bb25e2660f574441a4b",
+        "rt_resource.hpp": "0984265b44f13cb159108de3265187c963b202e6daa19ea5d48ecd7500b35663",
+        "runtime.hpp": "7b56b4e3b5d327ada182240f931f60cf5cf44b00a57b11927a067621409c54fb",
+        "runtime_binary_scale_product.hpp": "79d25d6e0ce82a11174633ec75cb5c1c9db25bf27490c2978a06a469741aa090",
+        "runtime_blocks.hpp": "f66b5151a8d81854f0f4dca42549d4ef22c7d60ce61e8a4c6d1bfdeb3054f274",
+        "runtime_bounded_exp.hpp": "7e03f3471672680fc21de1f82133d4a63f604f2f191b8448aaba99673bdcc4d3",
+        "runtime_bounded_hypot.hpp": "1704233e38b2b9e37d92478031145c161ed6a55971f9940d180adbef32d3da60",
+        "runtime_burg_lpc.hpp": "4fc4fe9781a1cea50e09149a3e213d0f0ba650023b19cf5b5790c8f9ffd30442",
+        "runtime_cached_chebyshev_history.hpp": "de781ebbf01276c17cc9dba731071fbc2e1b38f9d956624f9f8dec858ef74f73",
+        "runtime_cached_power9_history.hpp": "c07af8b1825a5b5454d238683c92c0ab7466cacfc0daa171c332dade76b495b1",
+        "runtime_certified_history.hpp": "6c76f284455c523796cf3f0efb3800be50705b97c558ae3a2b6387b5cd42bcff",
+        "runtime_certified_periodic.hpp": "a85bdb803e4a4d0936c6094fc8374c844a9bf5ddac467c1ff9b81730e3430b4d",
+        "runtime_cmsis_fir.hpp": "2a820c5ec25655f8102e450615d0784613e13bf6a8616758f2b652151221c963",
+        "runtime_cmsis_fir_f32.hpp": "3a277b5f00541ef01e6de126ae171e5dbbc0da55c1459a09220a8cd6641fd308",
+        "runtime_compensated_sum.hpp": "a11c28f30304c12392530abac118ca6be2038f2af4442c9a74b44daf1d6fb336",
+        "runtime_delay.hpp": "f316899ceb1f50aea5218088e51dc0b16f7e673bd56440083b70326f9927618e",
+        "runtime_dynamics.hpp": "4a6236ea2270d8d3efb7a0e2ca9a3331b9d6ebc6808f059201d87b0d88783726",
+        "runtime_exact_unary_cache.hpp": "7a389b9cfef51f295067e24c0c30665ac7ea811dcd8965b49930f3056f23b7b0",
+        "runtime_fft.hpp": "d5057c6d565673268d227895c7befe7b6dc361fcc87cab156c0ba432b86e81b3",
+        "runtime_fft_yin.hpp": "d68268b820b204ea0bb7190a4fdc9fdb86f9b867af3e3340de225a8bf0ec999d",
+        "runtime_fft_yin_curve.hpp": "a4dd576abb3e0f05aa8259a51853652b939ec38e855a87d649b533a2661a0b45",
+        "runtime_filters.hpp": "8b2236875fa898af216e7ef222681804b16ab59a05d8b53aeb1ccb223df8dc26",
+        "runtime_fir.hpp": "14821c2e84503493efc91d9a1ab69892a466248d8299017ac0848a0ca549f0dc",
+        "runtime_fir_f32.hpp": "3c1a1c2deac742eb0f8a5704d8998f445a480a4d12915bc46687cd63b9450937",
+        "runtime_float_quantize.hpp": "464b7bde65f2145dc54cf0c5f2a5e3f4a8b6d614ea79f7bd7a6a136fa0d7119a",
+        "runtime_fused_tdf2.hpp": "2f0e32e9470c75217ecbc3e51c07824e701b4ddf1f89550fc1502516179d069f",
+        "runtime_hermite_tanh_block.hpp": "d664ed8aa209219b811b7ca8f3f6316d2c0815c7cb427443bb9e66103bf9c666",
+        "runtime_idle.hpp": "b7e38495dfb44093fe918714c305e856c16d9487237f4bd987ff3c79baac43c1",
+        "runtime_limiter.hpp": "3933995d31e9b3f1060db6bc4a16b49eb1e33f7223dad1a05dd4304784f2f9ae",
+        "runtime_lived_unsafe_extrema.hpp": "f9d31f9861cff460a635671632aba34210fca43057a473952ac60cce6b705015",
+        "runtime_lpc.hpp": "4dcf6d8052fb2a01ededbcb5873ffb4b562e52c29ac601551e8bd850e20a56d1",
+        "runtime_lpc_conditioning.hpp": "2f7d20fbd4f4085e41395867a6f85e1c573c72bbe1bf3c1976924e57196a43ab",
+        "runtime_lti_variation_guard.hpp": "3ba3c40fad42c763ad752bfdae39c34b454845e92d358047b981e92844f4e969",
+        "runtime_monotonic_window.hpp": "8dc6eeedf929a907227ea2cc0dae56e1ddc14f78b379c0fb80c161eebcdbe4b5",
+        "runtime_pair.hpp": "99797ef7ef311d19a2d92bdc593a3e729c95941444708c64ef1ae507af343394",
+        "runtime_paired_real_fft.hpp": "13a117e5b7719828f826c1f6b54cf68e6c727c2f78c2e83ba04160009f5f78f0",
+        "runtime_period_hints.hpp": "f5789b9c6985c9503506ebba0308981fe7c0b24c1102579d720ff906c71dcacc",
+        "runtime_pitch.hpp": "f14e39ef80b6ed0362702b4641a402b44ba116aa2ef1e91e02c7f53855a3b6ed",
+        "runtime_pitch_neumaier.hpp": "50184ad11b2b6bd6d9a0a4125cbb81d50d41a5463f4d1c113907abdc2a28782c",
+        "runtime_planar_output_view.hpp": "b47b86da0d25bdc8f6b8d04b3cf35f97b70602dbd9413d5c950815086e89f5ba",
+        "runtime_power9_fir.hpp": "5bb2398342f75bcb3f3b5342fd4419a97f933338ef7b8f77cf483aca4deb5bfd",
+        "runtime_prepared_fft.hpp": "4d4972cd5ce374cc274ab95bc16696d8dd2246394240dbd05d44f9b8c0d64d42",
+        "runtime_profile.hpp": "98930cba8b6442f8414cd3d3466c42e280b0ba014966de4dddaef2856ec5f658",
+        "runtime_reflected_mapped.hpp": "75ba25cbdb2ec10a8939faf844093a66666baaa330171ceabaac8acf4ec0103c",
+        "runtime_resampling.hpp": "46ea734b9a5cd677a23e5a5512162f36f51dcbdd7d28b48245bd0f86096a5e2f",
+        "runtime_resampling_coordinates.hpp": "5b1a8216cde16aa54fac7ad2fb15f83f58efe8f4677e3db93752f5b7787b4a5c",
+        "runtime_resampling_float.hpp": "0fa19f200a435c8b874fa95abd59b397044a2d8662b6ea187c02957d0c55d132",
+        "runtime_smoothing.hpp": "604a824ec3980adf16dd5854e87f898e5eea53d26c53f58ade0cafb61301ad13",
+        "runtime_softclip_block.hpp": "be378d34fb370b526b4d5f639d63ab8a97f9d689af2226d27b5525eb95cada7d",
+        "runtime_spline.hpp": "783c6e8a82026aada3bc75fe1cd357941f1179f5ddd7ed0f3a73400a88423ce0",
+        "runtime_tanh_lut.hpp": "c1515d259326c8b6d03d5af561101c98fd5c538adb4cd09cd6c9cf72826ff565",
+        "runtime_tanh_reduced.hpp": "e0b384c84fec05d0e3aed768a41af23b2204bb2ef6d868667e4bc886ffc950a8",
+        "runtime_tiny_state.hpp": "6679c7d17e44328104691cfbe6e850aa55148ad4eb8573fc4a84e0b26043bbee",
+        "runtime_vital.hpp": "343367d0afdc595ff68933e0d74556573bbeb655d11b56211d513fdb1aa9e81d",
+        "runtime_yin_curve_resolver.hpp": "47eb5af983473fd77fab08eab5f19918da9e789677a5ef0edc34e99a0389e24f",
+        "ui_plotter.hpp": "0f5d91aef37d0de8fdb4b956005f23647d61925b1553520ebfe5408d94f41ddf",
+        "ui_scalar_widgets.hpp": "ba9d4e97e658241d7fe669980f9e05c418f1203bad40dbe15ba9c49e1a1cf1c2",
+        "ui_spectrum.hpp": "bfc8a40f0672716e2b27c1b7914f7e9f96f11b352d934ecd91ebafbaaa6f2aa4",
+        "words.hpp": "ae1f633a277602cb2291b300171c0b476c5efa4f9b4a0ccf5cea8fb3b8663433"
+      },
+      "consumer_source_anchor": "e7f89235f102f5e0f3bcca5906f7a0d31dd6ebea",
+      "source_anchor_provenance": "Exact head supplied by root after no-content-change commit; no Git action by preparer",
+      "source_roots": {
+        "current": "/private/tmp/voxshift-interleave30-qualification/source/current/src",
+        "original17": "/private/tmp/voxshift-interleave30-qualification/source/original17/src",
+        "previous29": "/private/tmp/voxshift-interleave30-qualification/source/previous29/src"
+      },
+      "source_files": {
+        "current": {
+          "AdaptiveVoiceTracker.h": "0a9257b88868ea6b234f91a0387dd7ae2292ff454eb3cc1b6835082b4a4e5e65",
+          "CycleEnvelopePolicy.h": "9952469ab956c39a72789e3495f76294162831ce4ac64632b28940b1cf88ea9c",
+          "CyclePhasePolicy.h": "5cfc1ec51d326f80acb1513ee095e704572b121ac467e24fb2a63569f35cd639",
+          "CycleResidualPhasePolicy.h": "824c85b1e440c78fb11121e10917734e864d3e6c1c7f6c42e45be9ab4bc29f77",
+          "CycleTransformPolicy.h": "5452d5101db49e69e18d62133232a2b377e8747b62b95c02572aafbfb7cf245a",
+          "GuidedStereoRealtimeEngine.h": "f8930510c1b776ef73cfa6e2c1f47b15b9dee766832357b4d8a9a81fb9ff8dd5",
+          "InnovationFormantPolicy.h": "6891a454742a6e1839c7f3703004a814237007cd0e44f7116f2c536edabda033",
+          "LowLatencyVoiceEngine.h": "771515d79927050b668d94818c59777fbb9e596b559961c8e60b4c9315f2cc90",
+          "PitchCorrectionGuard.h": "d5cf0c7c272bc4a8669cd634a5b02131d2daa555ad011c0126994732b667fcb1",
+          "VoiceAnalysisReference.h": "d1b75a7060bb8aea00e400711b677968791e0133ed6bf6dca497135ab615eed4",
+          "VoiceEngine.h": "fb7d542cfa2fe3ea9c6cf437b2a0a2a2c02079d84c32db24006c5d0aa6c1b788",
+          "VoxShift.cpp": "fb6bcaa1684e6c576197c3e26675cc5869de1b5a501b2052f36e094cdee31dc9",
+          "VoxShiftRenderer.h": "194c11e601f96bdbfa19e6048996b1f90b8cbaf06b8c5c9e3f81c701d79e96b5",
+          "VoxShiftRuntimePolicy.h": "e1f26d5b6c87ea6494a4bf29d49728abe82a45bf4932d33a14af2e6ca949a62c"
+        },
+        "original17": {
+          "AdaptiveVoiceTracker.h": "1bf92868eb70c5332e9a2a4074be2586ef7cc9e7a75ec9cad421fa426cff0d49",
+          "CycleEnvelopePolicy.h": "990a4deab0d73556944e949e218db94f145b6223cc7a435a1ff3479598012034",
+          "CyclePhasePolicy.h": "5cfc1ec51d326f80acb1513ee095e704572b121ac467e24fb2a63569f35cd639",
+          "CycleResidualPhasePolicy.h": "824c85b1e440c78fb11121e10917734e864d3e6c1c7f6c42e45be9ab4bc29f77",
+          "CycleTransformPolicy.h": "5452d5101db49e69e18d62133232a2b377e8747b62b95c02572aafbfb7cf245a",
+          "GuidedStereoRealtimeEngine.h": "f8930510c1b776ef73cfa6e2c1f47b15b9dee766832357b4d8a9a81fb9ff8dd5",
+          "InnovationFormantPolicy.h": "6891a454742a6e1839c7f3703004a814237007cd0e44f7116f2c536edabda033",
+          "LowLatencyVoiceEngine.h": "00859d28fb4114c26325ac467a734ddccbe9c778497f368734e0bf249d4b708c",
+          "PitchCorrectionGuard.h": "d5cf0c7c272bc4a8669cd634a5b02131d2daa555ad011c0126994732b667fcb1",
+          "VoiceAnalysisReference.h": "d1b75a7060bb8aea00e400711b677968791e0133ed6bf6dca497135ab615eed4",
+          "VoiceEngine.h": "fb7d542cfa2fe3ea9c6cf437b2a0a2a2c02079d84c32db24006c5d0aa6c1b788",
+          "VoxShift.cpp": "fb6bcaa1684e6c576197c3e26675cc5869de1b5a501b2052f36e094cdee31dc9",
+          "VoxShiftRenderer.h": "62998673fe99dfc6f5512d9b013c75143245e70b528b1a9ef73ace52868ab9e6",
+          "VoxShiftRuntimePolicy.h": "063abc444ab44b44da8a4ebd30a4ee72d0e7abb44622d3a9c1d896e470e13a35"
+        },
+        "previous29": {
+          "AdaptiveVoiceTracker.h": "0a9257b88868ea6b234f91a0387dd7ae2292ff454eb3cc1b6835082b4a4e5e65",
+          "CycleEnvelopePolicy.h": "9952469ab956c39a72789e3495f76294162831ce4ac64632b28940b1cf88ea9c",
+          "CyclePhasePolicy.h": "5cfc1ec51d326f80acb1513ee095e704572b121ac467e24fb2a63569f35cd639",
+          "CycleResidualPhasePolicy.h": "824c85b1e440c78fb11121e10917734e864d3e6c1c7f6c42e45be9ab4bc29f77",
+          "CycleTransformPolicy.h": "5452d5101db49e69e18d62133232a2b377e8747b62b95c02572aafbfb7cf245a",
+          "GuidedStereoRealtimeEngine.h": "f8930510c1b776ef73cfa6e2c1f47b15b9dee766832357b4d8a9a81fb9ff8dd5",
+          "InnovationFormantPolicy.h": "6891a454742a6e1839c7f3703004a814237007cd0e44f7116f2c536edabda033",
+          "LowLatencyVoiceEngine.h": "771515d79927050b668d94818c59777fbb9e596b559961c8e60b4c9315f2cc90",
+          "PitchCorrectionGuard.h": "d5cf0c7c272bc4a8669cd634a5b02131d2daa555ad011c0126994732b667fcb1",
+          "VoiceAnalysisReference.h": "d1b75a7060bb8aea00e400711b677968791e0133ed6bf6dca497135ab615eed4",
+          "VoiceEngine.h": "fb7d542cfa2fe3ea9c6cf437b2a0a2a2c02079d84c32db24006c5d0aa6c1b788",
+          "VoxShift.cpp": "fb6bcaa1684e6c576197c3e26675cc5869de1b5a501b2052f36e094cdee31dc9",
+          "VoxShiftRenderer.h": "3f10a782c0d01f7a95fe3f3982601e72a858d7f3192b5fb9ad2672400597306a",
+          "VoxShiftRuntimePolicy.h": "c0e8726ea41e154b5ed1af83ecef7b51ab0895746be41f34a387e8d4afac738f"
+        }
+      },
+      "source_origins": {
+        "current": "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/plugins/VoxShift/src",
+        "original17": "/private/tmp/voxshift-pitch-band-cpu/projects/reference/src",
+        "previous29": "/private/tmp/voxshift-rolling-twosum29/plugins/VoxShift/src"
+      },
+      "current14_changed_vs_previous29": [
+        "VoxShiftRenderer.h",
+        "VoxShiftRuntimePolicy.h"
+      ],
+      "roles": {
+        "quality_reference": {
+          "source": "original17",
+          "definitions": "composition30-original17-common5.json",
+          "selector": 0
+        },
+        "timing_reference": {
+          "source": "current",
+          "definitions": "composition30-reference4.json",
+          "selector": 4
+        },
+        "candidate": {
+          "source": "current",
+          "definitions": "composition30-candidate5.json",
+          "selector": 5
+        }
+      },
+      "definitions": {
+        "quality_reference": {
+          "VOXSHIFT_STUDIO_RENDERER": 0,
+          "VOXSHIFT_GUIDED_STEREO_RENDERER": 0,
+          "VOXSHIFT_RUNTIME_PROFILE": 3,
+          "VOXSHIFT_RESEARCH_PAIRED_REAL_FFT": 1,
+          "VOXSHIFT_RESEARCH_CACHED_READ_SESSION": 1
+        },
+        "timing_reference": {
+          "VOXSHIFT_RESEARCH_SKIP_NON_R4_METADATA": 1,
+          "VOXSHIFT_RESEARCH_ENVELOPE_MAGNITUDE_CACHE": 1,
+          "VOXSHIFT_RESEARCH_SETTLED_GENERATION_READS": 0,
+          "VOXSHIFT_RESEARCH_INTERVAL_CAPTURE_ONLY": 0,
+          "VOXSHIFT_RESEARCH_NEGATIVE_DIFFERENCE_REPAIR": 0,
+          "VOXSHIFT_RESEARCH_PREPARED_FLOAT_DELTAS": 0,
+          "VOXSHIFT_RESEARCH_PAIRED_CACHE_EVALUATION": 0,
+          "VOXSHIFT_RESEARCH_POWER_CACHE_EVALUATION": 2,
+          "VOXSHIFT_RESEARCH_CACHE_OWNS_GEOMETRY": 1,
+          "VOXSHIFT_RESEARCH_ENVELOPE_INTERIOR_WEIGHTS": 1,
+          "VOXSHIFT_RESEARCH_PITCH_BACKEND": 4,
+          "VOXSHIFT_RESEARCH_CAPTURE_ENVELOPE_PEAK_REUSE": 1,
+          "VOXSHIFT_RESEARCH_TARGET_MAGNITUDE_REUSE": 1,
+          "VOXSHIFT_RESEARCH_NATURAL_SOURCE_MAGNITUDE": 1,
+          "VOXSHIFT_RESEARCH_COMPACT_RNE_SPLINE_FACTORS": 1,
+          "VOXSHIFT_RESEARCH_NATURAL_SINGLE_DIVIDE": 1,
+          "VOXSHIFT_RESEARCH_BOUNDED_NATURAL_EXP": 1,
+          "VOXSHIFT_RESEARCH_CONTROL_RATIO_MEMO": 1,
+          "VOXSHIFT_STUDIO_RENDERER": 0,
+          "VOXSHIFT_GUIDED_STEREO_RENDERER": 0,
+          "VOXSHIFT_RUNTIME_PROFILE": 3,
+          "VOXSHIFT_RESEARCH_PAIRED_REAL_FFT": 1,
+          "VOXSHIFT_RESEARCH_CACHED_READ_SESSION": 1,
+          "VOXSHIFT_RESEARCH_BINARY_SOURCE_PRODUCT": 0,
+          "VOXSHIFT_RESEARCH_CERTIFIED_PERIODIC": 0,
+          "VOXSHIFT_RESEARCH_BATCHED_PITCH_STARTUP": 1,
+          "VOXSHIFT_RESEARCH_BOUNDED_COMPLEX_MAGNITUDE": 1
+        },
+        "candidate": {
+          "VOXSHIFT_RESEARCH_SKIP_NON_R4_METADATA": 1,
+          "VOXSHIFT_RESEARCH_ENVELOPE_MAGNITUDE_CACHE": 1,
+          "VOXSHIFT_RESEARCH_SETTLED_GENERATION_READS": 0,
+          "VOXSHIFT_RESEARCH_INTERVAL_CAPTURE_ONLY": 0,
+          "VOXSHIFT_RESEARCH_NEGATIVE_DIFFERENCE_REPAIR": 0,
+          "VOXSHIFT_RESEARCH_PREPARED_FLOAT_DELTAS": 0,
+          "VOXSHIFT_RESEARCH_PAIRED_CACHE_EVALUATION": 0,
+          "VOXSHIFT_RESEARCH_POWER_CACHE_EVALUATION": 2,
+          "VOXSHIFT_RESEARCH_CACHE_OWNS_GEOMETRY": 1,
+          "VOXSHIFT_RESEARCH_ENVELOPE_INTERIOR_WEIGHTS": 1,
+          "VOXSHIFT_RESEARCH_PITCH_BACKEND": 5,
+          "VOXSHIFT_RESEARCH_CAPTURE_ENVELOPE_PEAK_REUSE": 1,
+          "VOXSHIFT_RESEARCH_TARGET_MAGNITUDE_REUSE": 1,
+          "VOXSHIFT_RESEARCH_NATURAL_SOURCE_MAGNITUDE": 1,
+          "VOXSHIFT_RESEARCH_COMPACT_RNE_SPLINE_FACTORS": 1,
+          "VOXSHIFT_RESEARCH_NATURAL_SINGLE_DIVIDE": 1,
+          "VOXSHIFT_RESEARCH_BOUNDED_NATURAL_EXP": 1,
+          "VOXSHIFT_RESEARCH_CONTROL_RATIO_MEMO": 1,
+          "VOXSHIFT_STUDIO_RENDERER": 0,
+          "VOXSHIFT_GUIDED_STEREO_RENDERER": 0,
+          "VOXSHIFT_RUNTIME_PROFILE": 3,
+          "VOXSHIFT_RESEARCH_PAIRED_REAL_FFT": 1,
+          "VOXSHIFT_RESEARCH_CACHED_READ_SESSION": 1,
+          "VOXSHIFT_RESEARCH_BINARY_SOURCE_PRODUCT": 0,
+          "VOXSHIFT_RESEARCH_CERTIFIED_PERIODIC": 0,
+          "VOXSHIFT_RESEARCH_BATCHED_PITCH_STARTUP": 1,
+          "VOXSHIFT_RESEARCH_BOUNDED_COMPLEX_MAGNITUDE": 1
+        }
+      },
+      "sdk_snapshot": "/private/tmp/voxshift-latency2/root/sdk-build014/freeze/sdk",
+      "sdk_source_links": {
+        "sdk/quality_reference/framework": "/private/tmp/voxshift-latency2/root/sdk-build014/freeze/sdk/framework",
+        "sdk/quality_reference/VERSION": "/private/tmp/voxshift-latency2/root/sdk-build014/freeze/sdk/VERSION",
+        "sdk/quality_reference/scripts/build.py": "/private/tmp/voxshift-latency2/root/sdk-build014/freeze/sdk/scripts/build.py",
+        "sdk/quality_reference/scripts/signing.py": "/private/tmp/voxshift-latency2/root/sdk-build014/freeze/sdk/scripts/signing.py",
+        "sdk/quality_reference/scripts/presets.py": "/private/tmp/voxshift-latency2/root/sdk-build014/freeze/sdk/scripts/presets.py",
+        "sdk/quality_reference/scripts/exports.map": "/private/tmp/voxshift-latency2/root/sdk-build014/freeze/sdk/scripts/exports.map",
+        "sdk/quality_reference/scripts/host-sim": "/private/tmp/voxshift-latency2/root/sdk-build014/freeze/sdk/scripts/host-sim",
+        "sdk/timing_reference/framework": "/private/tmp/voxshift-latency2/root/sdk-build014/freeze/sdk/framework",
+        "sdk/timing_reference/VERSION": "/private/tmp/voxshift-latency2/root/sdk-build014/freeze/sdk/VERSION",
+        "sdk/timing_reference/scripts/build.py": "/private/tmp/voxshift-latency2/root/sdk-build014/freeze/sdk/scripts/build.py",
+        "sdk/timing_reference/scripts/signing.py": "/private/tmp/voxshift-latency2/root/sdk-build014/freeze/sdk/scripts/signing.py",
+        "sdk/timing_reference/scripts/presets.py": "/private/tmp/voxshift-latency2/root/sdk-build014/freeze/sdk/scripts/presets.py",
+        "sdk/timing_reference/scripts/exports.map": "/private/tmp/voxshift-latency2/root/sdk-build014/freeze/sdk/scripts/exports.map",
+        "sdk/timing_reference/scripts/host-sim": "/private/tmp/voxshift-latency2/root/sdk-build014/freeze/sdk/scripts/host-sim",
+        "sdk/candidate/framework": "/private/tmp/voxshift-latency2/root/sdk-build014/freeze/sdk/framework",
+        "sdk/candidate/VERSION": "/private/tmp/voxshift-latency2/root/sdk-build014/freeze/sdk/VERSION",
+        "sdk/candidate/scripts/build.py": "/private/tmp/voxshift-latency2/root/sdk-build014/freeze/sdk/scripts/build.py",
+        "sdk/candidate/scripts/signing.py": "/private/tmp/voxshift-latency2/root/sdk-build014/freeze/sdk/scripts/signing.py",
+        "sdk/candidate/scripts/presets.py": "/private/tmp/voxshift-latency2/root/sdk-build014/freeze/sdk/scripts/presets.py",
+        "sdk/candidate/scripts/exports.map": "/private/tmp/voxshift-latency2/root/sdk-build014/freeze/sdk/scripts/exports.map",
+        "sdk/candidate/scripts/host-sim": "/private/tmp/voxshift-latency2/root/sdk-build014/freeze/sdk/scripts/host-sim"
+      },
+      "external_source_files": {
+        "sdk/VERSION": {
+          "path": "/private/tmp/voxshift-latency2/root/sdk-build014/freeze/sdk/VERSION",
+          "sha256": "d685a2527bbe967324af22ca36b5186929548299ed12e86bbad1e5957cb43750"
+        },
+        "sdk/scripts/build.py": {
+          "path": "/private/tmp/voxshift-latency2/root/sdk-build014/freeze/sdk/scripts/build.py",
+          "sha256": "91ab80beadb45f2eb6310ad4014da6f90e0c51252a38ac25c8865bbca4517f39"
+        },
+        "sdk/scripts/signing.py": {
+          "path": "/private/tmp/voxshift-latency2/root/sdk-build014/freeze/sdk/scripts/signing.py",
+          "sha256": "58dc095be92e5a28d965207e42028ff927b9f351eceb7480b7e9639d64f538e1"
+        },
+        "sdk/scripts/presets.py": {
+          "path": "/private/tmp/voxshift-latency2/root/sdk-build014/freeze/sdk/scripts/presets.py",
+          "sha256": "7978e37feaa9a1b5f9558e74b2e9ee9039c478f897c8f06d1da6c97bf1039561"
+        },
+        "sdk/scripts/exports.map": {
+          "path": "/private/tmp/voxshift-latency2/root/sdk-build014/freeze/sdk/scripts/exports.map",
+          "sha256": "3e948c388523a918aa6a883b3ceff2be1a92884d0e277f25186c9399c1193c66"
+        },
+        "sdk/framework/dsp/adsr.h": {
+          "path": "/private/tmp/voxshift-latency2/root/sdk-build014/freeze/sdk/framework/dsp/adsr.h",
+          "sha256": "b8dbdd18891f7be01d1b3b6e229562e480a668823f666434c9c3a688286b513f"
+        },
+        "sdk/framework/dsp/biquad.h": {
+          "path": "/private/tmp/voxshift-latency2/root/sdk-build014/freeze/sdk/framework/dsp/biquad.h",
+          "sha256": "e77b8fedc0ac7ac76c1a82ec976cb570e640c693f23729e9a286e851cb0f80b8"
+        },
+        "sdk/framework/dsp/delay_line.h": {
+          "path": "/private/tmp/voxshift-latency2/root/sdk-build014/freeze/sdk/framework/dsp/delay_line.h",
+          "sha256": "66deabce3139a217b8514017b48c9d37aca39e5bef8cdc9bc9e501fdef395e07"
+        },
+        "sdk/framework/dsp/lfo.h": {
+          "path": "/private/tmp/voxshift-latency2/root/sdk-build014/freeze/sdk/framework/dsp/lfo.h",
+          "sha256": "0a2fffff6e5d6f2d4e00dcfd343e2631a826e7ea056dc6a0f7f7ef84a99dabb5"
+        },
+        "sdk/framework/dsp/math.h": {
+          "path": "/private/tmp/voxshift-latency2/root/sdk-build014/freeze/sdk/framework/dsp/math.h",
+          "sha256": "a5c991f8d680ac9c6dcb1b053f0a6f83f7efc21df53ce5633081985c7a0de8b6"
+        },
+        "sdk/framework/dsp/midi_cc.h": {
+          "path": "/private/tmp/voxshift-latency2/root/sdk-build014/freeze/sdk/framework/dsp/midi_cc.h",
+          "sha256": "77190ac55f4728d4693d3ba8b41faafadabba87ac1e33c2e777b678df3dc0f68"
+        },
+        "sdk/framework/dsp/mpe.h": {
+          "path": "/private/tmp/voxshift-latency2/root/sdk-build014/freeze/sdk/framework/dsp/mpe.h",
+          "sha256": "51a252a8ed1a3e6b4696fcde241b129d734eb471470ee063bba701155bd02d4f"
+        },
+        "sdk/framework/dsp/noise.h": {
+          "path": "/private/tmp/voxshift-latency2/root/sdk-build014/freeze/sdk/framework/dsp/noise.h",
+          "sha256": "9af2db7e09686154faaef5dab18e0582b960eb571203efa7ef8bb0376ad12c65"
+        },
+        "sdk/framework/dsp/onepole.h": {
+          "path": "/private/tmp/voxshift-latency2/root/sdk-build014/freeze/sdk/framework/dsp/onepole.h",
+          "sha256": "c71a0335d19bbe5997a4f41a45b1775f251078c7b76bf79c9e7f58921f4638bb"
+        },
+        "sdk/framework/dsp/oscillator.h": {
+          "path": "/private/tmp/voxshift-latency2/root/sdk-build014/freeze/sdk/framework/dsp/oscillator.h",
+          "sha256": "dd518a0676dc79939426ed7c263be5e3b041326f75acab6acab4f44697754477"
+        },
+        "sdk/framework/dsp/smoother.h": {
+          "path": "/private/tmp/voxshift-latency2/root/sdk-build014/freeze/sdk/framework/dsp/smoother.h",
+          "sha256": "baa9bd3cb8b69c5bfa97baf1b98dece043fa4a8ff74c1055adaa81f6c91734f9"
+        },
+        "sdk/framework/dsp/svf.h": {
+          "path": "/private/tmp/voxshift-latency2/root/sdk-build014/freeze/sdk/framework/dsp/svf.h",
+          "sha256": "bde5bb23f43f2f66dec73f95f03352160cbab36240389beb8b483a174e3f9517"
+        },
+        "sdk/framework/dsp/tempo.h": {
+          "path": "/private/tmp/voxshift-latency2/root/sdk-build014/freeze/sdk/framework/dsp/tempo.h",
+          "sha256": "1a7b993095d8d451c25273fd8ee228eda03847796faae0c7c86a2de877c760c3"
+        },
+        "sdk/framework/dsp/voice.h": {
+          "path": "/private/tmp/voxshift-latency2/root/sdk-build014/freeze/sdk/framework/dsp/voice.h",
+          "sha256": "be7662452cac4a935ffb59b08e4df243d1aa19614d26167c168f0eb759f93109"
+        },
+        "sdk/framework/dsp/wav.h": {
+          "path": "/private/tmp/voxshift-latency2/root/sdk-build014/freeze/sdk/framework/dsp/wav.h",
+          "sha256": "7d3c29749653a3ac04251f0da4bea452b0b14521ac2ed4e794942fe81dca302b"
+        },
+        "sdk/framework/mpc_mpe.h": {
+          "path": "/private/tmp/voxshift-latency2/root/sdk-build014/freeze/sdk/framework/mpc_mpe.h",
+          "sha256": "e825a42345f3fc62307c8b39d9433b30efa87c505d02f32d2e2cee69cb3e8c35"
+        },
+        "sdk/framework/mpc_plugin.h": {
+          "path": "/private/tmp/voxshift-latency2/root/sdk-build014/freeze/sdk/framework/mpc_plugin.h",
+          "sha256": "5d23a58bcb2b3b0641747835a7081c7891f8d159b07e78cd6db259fc074933fe"
+        },
+        "sdk/framework/mpc_resources.h": {
+          "path": "/private/tmp/voxshift-latency2/root/sdk-build014/freeze/sdk/framework/mpc_resources.h",
+          "sha256": "fe6e8a06d565d661bbde8c36e5bac1476f22662cc05279372950aa3864bbf19f"
+        },
+        "sdk/framework/mpc_vst2_abi.h": {
+          "path": "/private/tmp/voxshift-latency2/root/sdk-build014/freeze/sdk/framework/mpc_vst2_abi.h",
+          "sha256": "92a6dd115535ed15f355790807543b48eeda5cb78a1918422ffae205b3ec786b"
+        },
+        "sdk/scripts/host-sim/README.md": {
+          "path": "/private/tmp/voxshift-latency2/root/sdk-build014/freeze/sdk/scripts/host-sim/README.md",
+          "sha256": "b6e0d3101578506098124b461f2b379b4faa52de60115f71ebe9cc4aea649bfd"
+        },
+        "sdk/scripts/host-sim/host_sim.cpp": {
+          "path": "/private/tmp/voxshift-latency2/root/sdk-build014/freeze/sdk/scripts/host-sim/host_sim.cpp",
+          "sha256": "e6b78d1bee9b58683df2a91bcc94163d6710da9ca6789b3eb71bb9306b534346"
+        },
+        "sdk_host_helper": {
+          "path": "/private/tmp/voxshift-rolling-twosum29/.sdk-tools/host_sim",
+          "sha256": "e8c951c29f83de0366b1aa17cb08b70b1dd1fa7e0ba5fb7ebeb0d8376a77ff05"
+        },
+        "published30/cpp.py": {
+          "path": "/private/tmp/voxshift-interleave30-published-env/lib/python3.13/site-packages/dsp_lab/cpp.py",
+          "sha256": "b6198920be05552f22b932e68b1836685548f5fcd81ff3390b90d52339356cf5"
+        },
+        "published30/provenance.py": {
+          "path": "/private/tmp/voxshift-interleave30-published-env/lib/python3.13/site-packages/dsp_lab/provenance.py",
+          "sha256": "204ea53e5f69a214c022d1f48051c58108c34678778e9fb71fadfbd975a9f545"
+        },
+        "published30/workspace.py": {
+          "path": "/private/tmp/voxshift-interleave30-published-env/lib/python3.13/site-packages/dsp_lab/workspace.py",
+          "sha256": "236efe82024fd19a08dec5971a9119001dc709357dfb317eb1dc406c6a594718"
+        },
+        "published30/sdk_audio.py": {
+          "path": "/private/tmp/voxshift-interleave30-published-env/lib/python3.13/site-packages/dsp_lab/sdk_audio.py",
+          "sha256": "f9391b3cdade6b091761a232f73b6dc1ebdaa76dece3c311995eac184b19953d"
+        },
+        "published30/__init__.py": {
+          "path": "/private/tmp/voxshift-interleave30-published-env/lib/python3.13/site-packages/dsp_lab/__init__.py",
+          "sha256": "340c0bc293e46a596ac406673d12b24e2ff131e2b67b906920799659c18cde9d"
+        },
+        "published30/direct_url.json": {
+          "path": "/private/tmp/voxshift-interleave30-published-env/lib/python3.13/site-packages/freqheads_dsp_lab-1.2.0.dev30.dist-info/direct_url.json",
+          "sha256": "956fe6bcf746289665c35e66fd36f5d74499117e9c3b3ee17d0e4c80d413b725"
+        }
+      },
+      "compiler_files": {
+        "native_wrapper": {
+          "path": "/private/tmp/dsp-lab-magnitude25-tools/c++",
+          "sha256": "574f93aa61978c73f9c66819cf2fe47c38c776068091edcc34271a49ae7aed88"
+        },
+        "cxx_dispatcher": {
+          "path": "/usr/bin/c++",
+          "sha256": "61e77a2d557f8677a9da3b403c054c8b6e2d2ba5f6389bce100b55b65977df2e"
+        },
+        "clang": {
+          "path": "/Library/Developer/CommandLineTools/usr/bin/clang",
+          "sha256": "1590ac950a3d627817d09ade5cb60b2115f17a72182a3141e010b4bcc482a0c9"
+        },
+        "python": {
+          "path": "/opt/homebrew/Cellar/python@3.13/3.13.5/Frameworks/Python.framework/Versions/3.13/bin/python3.13",
+          "sha256": "a1f6d9dc20d4787a84dc2fe782094a7bac5946f49a962aa0af48a02f0e8d5bc5"
+        },
+        "zig": {
+          "path": "/private/tmp/voxshift-interleave30-published-env/lib/python3.13/site-packages/ziglang/zig",
+          "sha256": "90b31f6630e0489bc4f6fd41b70dcfde8fce434636cff15a61d57061b10a4abb"
+        },
+        "xcrun": {
+          "path": "/usr/bin/xcrun",
+          "sha256": "38c48eb1675e2476987d67850b911458d655801f418c1ed5cfd541b4199edb7d"
+        },
+        "sdk_settings": {
+          "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/SDKSettings.json",
+          "sha256": "7b93ad7e534cc4b31c6a4e39d19b5e0288acf2168c2649479a796d1cb51939fb"
+        },
+        "ziglang_init": {
+          "path": "/private/tmp/voxshift-interleave30-published-env/lib/python3.13/site-packages/ziglang/__init__.py",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "ziglang_main": {
+          "path": "/private/tmp/voxshift-interleave30-published-env/lib/python3.13/site-packages/ziglang/__main__.py",
+          "sha256": "4e02af9be4d7821602361f8920754d9939e0ffd0fc36eaae56044b8113e628d9"
+        }
+      },
+      "environment_bin": "/private/tmp/voxshift-interleave30-published-env/bin",
+      "native_cxx_launch": "/private/tmp/voxshift-interleave30-published-env/bin/c++",
+      "mac_sdk": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+      "mac_sdk_resolved": "/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk",
+      "tool_versions": {
+        "python": "3.13.5",
+        "zig": "0.13.0",
+        "native_cxx_version_stdout": "Apple clang version 21.0.0 (clang-2100.3.34.2)\nTarget: arm64-apple-darwin25.6.0\nThread model: posix\nInstalledDir: /Library/Developer/CommandLineTools/usr/bin\n",
+        "version_evidence": {
+          "path": "/private/tmp/dsp-lab-lag-interleave30/interleave30-backend5-tests-receipt.json",
+          "sha256": "57e7f0c4117f77834f309dc157289bcecf68e95f2afc85022f22bb5d6ea5bb93"
+        },
+        "existing_installed_distributions": {
+          "build": "1.6.1",
+          "freqheads-dsp-lab": "1.2.0.dev30",
+          "mido": "1.3.3",
+          "ninja": "1.13.2",
+          "numpy": "2.5.5",
+          "packaging": "26.4",
+          "pedalboard": "0.9.26",
+          "pillow": "13.0.0",
+          "pip": "25.1.1",
+          "pyproject_hooks": "1.3.3",
+          "scipy": "1.18.1",
+          "setuptools": "84.2.1",
+          "wheel": "0.48.0",
+          "ziglang": "0.13.0"
+        }
+      },
+      "fixture_provenance": {
+        "engine30_parent": {
+          "path": "/private/tmp/voxshift-rolling-twosum29/research/twosum-pitch/recipes/fixtures/engine29.cpp",
+          "sha256": "cc800d58d80b6480aea5385d6041c69840edf04dc43ba4bd4878c270b7510e28"
+        },
+        "lifecycle": {
+          "path": "/private/tmp/voxshift-rolling-twosum29/research/twosum-pitch/recipes/fixtures/realtime_lifecycle_probe.cpp",
+          "sha256": "a7db20ca849779aec7f927cb1048828889a2042d21b14a334e468971380756ac"
+        },
+        "telemetry": {
+          "path": "/private/tmp/voxshift-rolling-twosum29/research/twosum-pitch/recipes/alternative_telemetry_probe.cpp",
+          "sha256": "1e812c80cc56c9891d12c355d6b0d3121f84693f5f57297a5cdd696aad133f21"
+        },
+        "engine30_change": "Schema/name labels and post-processing replay trait output only; processing/reset/source expressions retained."
+      },
+      "preservation": {
+        "original17_binding": {
+          "path": "/private/tmp/voxshift-rolling-twosum29/research/twosum-pitch/recipes/source-binding29.json",
+          "sha256": "132b0ee64cbbce9fcbb7cf936b1aba8d1ff879bdf90e40d2c47cf661281675bd"
+        },
+        "original17_build": {
+          "path": "/private/tmp/voxshift-pitch-band-cpu/build.json",
+          "sha256": "69e22453cadad9cd679e668654036752e536d475bd636bc42332ca965eaf7d87"
+        },
+        "qualified29_sources_envs_receipts": "unchanged; previous29 source copied byte-exact for new preservation bridge only"
+      },
+      "production_policy": "Existing bound SDK O2/A55/default contraction and SDK FP/FZ semantics. No processing flag/latency/history/window/cadence change. Witness alternate-off is separate metadata-labelled control.",
+      "execution_by_preparer": false
+    },
+    "baseline_build32": {
+      "path": "/private/tmp/voxshift-snapshot32-sdk-preparation/build32.json",
+      "sha256": "a53cb3f2a6395bae5907d1115122eacdd39d24ff2f501b89f1eb07b18cedcd48"
+    },
+    "baseline32": {
+      "path": "/private/tmp/voxshift-snapshot32-sdk-preparation/projects32/candidate32",
+      "source14": {
+        "AdaptiveVoiceTracker.h": "477d71f6583f80dc83e3689e32accc0454686e9e6d937bb30eb3030d35a8781f",
+        "CycleEnvelopePolicy.h": "9952469ab956c39a72789e3495f76294162831ce4ac64632b28940b1cf88ea9c",
+        "CyclePhasePolicy.h": "5cfc1ec51d326f80acb1513ee095e704572b121ac467e24fb2a63569f35cd639",
+        "CycleResidualPhasePolicy.h": "824c85b1e440c78fb11121e10917734e864d3e6c1c7f6c42e45be9ab4bc29f77",
+        "CycleTransformPolicy.h": "5452d5101db49e69e18d62133232a2b377e8747b62b95c02572aafbfb7cf245a",
+        "GuidedStereoRealtimeEngine.h": "f8930510c1b776ef73cfa6e2c1f47b15b9dee766832357b4d8a9a81fb9ff8dd5",
+        "InnovationFormantPolicy.h": "6891a454742a6e1839c7f3703004a814237007cd0e44f7116f2c536edabda033",
+        "LowLatencyVoiceEngine.h": "771515d79927050b668d94818c59777fbb9e596b559961c8e60b4c9315f2cc90",
+        "PitchCorrectionGuard.h": "d5cf0c7c272bc4a8669cd634a5b02131d2daa555ad011c0126994732b667fcb1",
+        "VoiceAnalysisReference.h": "d1b75a7060bb8aea00e400711b677968791e0133ed6bf6dca497135ab615eed4",
+        "VoiceEngine.h": "fb7d542cfa2fe3ea9c6cf437b2a0a2a2c02079d84c32db24006c5d0aa6c1b788",
+        "VoxShift.cpp": "fb6bcaa1684e6c576197c3e26675cc5869de1b5a501b2052f36e094cdee31dc9",
+        "VoxShiftRenderer.h": "194c11e601f96bdbfa19e6048996b1f90b8cbaf06b8c5c9e3f81c701d79e96b5",
+        "VoxShiftRuntimePolicy.h": "e1f26d5b6c87ea6494a4bf29d49728abe82a45bf4932d33a14af2e6ca949a62c"
+      },
+      "definitions": {
+        "VOXSHIFT_RESEARCH_SKIP_NON_R4_METADATA": 1,
+        "VOXSHIFT_RESEARCH_ENVELOPE_MAGNITUDE_CACHE": 1,
+        "VOXSHIFT_RESEARCH_SETTLED_GENERATION_READS": 0,
+        "VOXSHIFT_RESEARCH_INTERVAL_CAPTURE_ONLY": 0,
+        "VOXSHIFT_RESEARCH_NEGATIVE_DIFFERENCE_REPAIR": 0,
+        "VOXSHIFT_RESEARCH_PREPARED_FLOAT_DELTAS": 0,
+        "VOXSHIFT_RESEARCH_PAIRED_CACHE_EVALUATION": 0,
+        "VOXSHIFT_RESEARCH_POWER_CACHE_EVALUATION": 2,
+        "VOXSHIFT_RESEARCH_CACHE_OWNS_GEOMETRY": 1,
+        "VOXSHIFT_RESEARCH_ENVELOPE_INTERIOR_WEIGHTS": 1,
+        "VOXSHIFT_RESEARCH_PITCH_BACKEND": 5,
+        "VOXSHIFT_RESEARCH_CAPTURE_ENVELOPE_PEAK_REUSE": 1,
+        "VOXSHIFT_RESEARCH_TARGET_MAGNITUDE_REUSE": 1,
+        "VOXSHIFT_RESEARCH_NATURAL_SOURCE_MAGNITUDE": 1,
+        "VOXSHIFT_RESEARCH_COMPACT_RNE_SPLINE_FACTORS": 1,
+        "VOXSHIFT_RESEARCH_NATURAL_SINGLE_DIVIDE": 1,
+        "VOXSHIFT_RESEARCH_BOUNDED_NATURAL_EXP": 1,
+        "VOXSHIFT_RESEARCH_CONTROL_RATIO_MEMO": 1,
+        "VOXSHIFT_STUDIO_RENDERER": 0,
+        "VOXSHIFT_GUIDED_STEREO_RENDERER": 0,
+        "VOXSHIFT_RUNTIME_PROFILE": 3,
+        "VOXSHIFT_RESEARCH_PAIRED_REAL_FFT": 1,
+        "VOXSHIFT_RESEARCH_CACHED_READ_SESSION": 1,
+        "VOXSHIFT_RESEARCH_BINARY_SOURCE_PRODUCT": 0,
+        "VOXSHIFT_RESEARCH_CERTIFIED_PERIODIC": 0,
+        "VOXSHIFT_RESEARCH_BATCHED_PITCH_STARTUP": 1,
+        "VOXSHIFT_RESEARCH_BOUNDED_COMPLEX_MAGNITUDE": 1,
+        "VOXSHIFT_RESEARCH_CROSSING_RESULT_SNAPSHOT": 1
+      },
+      "sdk_view": "/private/tmp/voxshift-snapshot32-sdk-preparation/sdk/candidate32",
+      "sdk_arguments": [
+        "/private/tmp/voxshift-snapshot32-sdk-preparation/projects32/candidate32",
+        "--target",
+        "arm64",
+        "--toolchain",
+        "zig",
+        "--native-toolchain",
+        "system",
+        "--zig",
+        "/private/tmp/voxshift-interleave30-published-env/bin/python",
+        "--no-presets",
+        "--no-ui",
+        "--no-validate",
+        "--verbose"
+      ],
+      "extra_flags": [
+        "-DVOXSHIFT_RESEARCH_SKIP_NON_R4_METADATA=1",
+        "-DVOXSHIFT_RESEARCH_ENVELOPE_MAGNITUDE_CACHE=1",
+        "-DVOXSHIFT_RESEARCH_SETTLED_GENERATION_READS=0",
+        "-DVOXSHIFT_RESEARCH_INTERVAL_CAPTURE_ONLY=0",
+        "-DVOXSHIFT_RESEARCH_NEGATIVE_DIFFERENCE_REPAIR=0",
+        "-DVOXSHIFT_RESEARCH_PREPARED_FLOAT_DELTAS=0",
+        "-DVOXSHIFT_RESEARCH_PAIRED_CACHE_EVALUATION=0",
+        "-DVOXSHIFT_RESEARCH_POWER_CACHE_EVALUATION=2",
+        "-DVOXSHIFT_RESEARCH_CACHE_OWNS_GEOMETRY=1",
+        "-DVOXSHIFT_RESEARCH_ENVELOPE_INTERIOR_WEIGHTS=1",
+        "-DVOXSHIFT_RESEARCH_PITCH_BACKEND=5",
+        "-DVOXSHIFT_RESEARCH_CAPTURE_ENVELOPE_PEAK_REUSE=1",
+        "-DVOXSHIFT_RESEARCH_TARGET_MAGNITUDE_REUSE=1",
+        "-DVOXSHIFT_RESEARCH_NATURAL_SOURCE_MAGNITUDE=1",
+        "-DVOXSHIFT_RESEARCH_COMPACT_RNE_SPLINE_FACTORS=1",
+        "-DVOXSHIFT_RESEARCH_NATURAL_SINGLE_DIVIDE=1",
+        "-DVOXSHIFT_RESEARCH_BOUNDED_NATURAL_EXP=1",
+        "-DVOXSHIFT_RESEARCH_CONTROL_RATIO_MEMO=1",
+        "-DVOXSHIFT_STUDIO_RENDERER=0",
+        "-DVOXSHIFT_GUIDED_STEREO_RENDERER=0",
+        "-DVOXSHIFT_RUNTIME_PROFILE=3",
+        "-DVOXSHIFT_RESEARCH_PAIRED_REAL_FFT=1",
+        "-DVOXSHIFT_RESEARCH_CACHED_READ_SESSION=1",
+        "-DVOXSHIFT_RESEARCH_BINARY_SOURCE_PRODUCT=0",
+        "-DVOXSHIFT_RESEARCH_CERTIFIED_PERIODIC=0",
+        "-DVOXSHIFT_RESEARCH_BATCHED_PITCH_STARTUP=1",
+        "-DVOXSHIFT_RESEARCH_BOUNDED_COMPLEX_MAGNITUDE=1",
+        "-DVOXSHIFT_RESEARCH_CROSSING_RESULT_SNAPSHOT=1"
+      ],
+      "target_flags": {
+        "native": [
+          "-MD",
+          "-MF",
+          "/private/tmp/voxshift-snapshot32-sdk-preparation/dependencies/candidate32-native.d"
+        ],
+        "arm64": [
+          "-MD",
+          "-MF",
+          "/private/tmp/voxshift-snapshot32-sdk-preparation/dependencies/candidate32-arm64.d"
+        ]
+      },
+      "sdk_metadata_helper": {
+        "path": "/private/tmp/voxshift-snapshot32-sdk-preparation/sdk/candidate32/.sdk-tools/host_sim",
+        "sha256": "e8c951c29f83de0366b1aa17cb08b70b1dd1fa7e0ba5fb7ebeb0d8376a77ff05"
+      },
+      "returncode": 0,
+      "build_log": {
+        "path": "/private/tmp/voxshift-snapshot32-sdk-preparation/candidate32-build.log",
+        "sha256": "81eb74832faebf3dab78911d34ec8d6435bcb0e74836eff588124f9cc187c1d2"
+      },
+      "binaries": {
+        "build/FreqHeads - VST - VoxShift/VST/voxshift-arm64.so": "4e77a789668b86fda3a11cdb88259323c5fcf7ba48cc4ef6c07c855419839524",
+        "build/native/voxshift.dylib": "ec2390e6294c7507f7c07adc5b3eb19e75bf326fc8002045b3db719cd4efd156"
+      }
+    },
+    "baseline_headers59": {
+      "benchmark.hpp": "9f558d88c2a3e1f22c59384fc3153ebf6aa7445162032bb25e2660f574441a4b",
+      "rt_resource.hpp": "0984265b44f13cb159108de3265187c963b202e6daa19ea5d48ecd7500b35663",
+      "runtime.hpp": "7b56b4e3b5d327ada182240f931f60cf5cf44b00a57b11927a067621409c54fb",
+      "runtime_binary_scale_product.hpp": "79d25d6e0ce82a11174633ec75cb5c1c9db25bf27490c2978a06a469741aa090",
+      "runtime_blocks.hpp": "f66b5151a8d81854f0f4dca42549d4ef22c7d60ce61e8a4c6d1bfdeb3054f274",
+      "runtime_bounded_exp.hpp": "7e03f3471672680fc21de1f82133d4a63f604f2f191b8448aaba99673bdcc4d3",
+      "runtime_bounded_hypot.hpp": "1704233e38b2b9e37d92478031145c161ed6a55971f9940d180adbef32d3da60",
+      "runtime_burg_lpc.hpp": "4fc4fe9781a1cea50e09149a3e213d0f0ba650023b19cf5b5790c8f9ffd30442",
+      "runtime_cached_chebyshev_history.hpp": "de781ebbf01276c17cc9dba731071fbc2e1b38f9d956624f9f8dec858ef74f73",
+      "runtime_cached_power9_history.hpp": "c07af8b1825a5b5454d238683c92c0ab7466cacfc0daa171c332dade76b495b1",
+      "runtime_certified_history.hpp": "6c76f284455c523796cf3f0efb3800be50705b97c558ae3a2b6387b5cd42bcff",
+      "runtime_certified_periodic.hpp": "a85bdb803e4a4d0936c6094fc8374c844a9bf5ddac467c1ff9b81730e3430b4d",
+      "runtime_cmsis_fir.hpp": "2a820c5ec25655f8102e450615d0784613e13bf6a8616758f2b652151221c963",
+      "runtime_cmsis_fir_f32.hpp": "3a277b5f00541ef01e6de126ae171e5dbbc0da55c1459a09220a8cd6641fd308",
+      "runtime_compensated_sum.hpp": "a11c28f30304c12392530abac118ca6be2038f2af4442c9a74b44daf1d6fb336",
+      "runtime_delay.hpp": "f316899ceb1f50aea5218088e51dc0b16f7e673bd56440083b70326f9927618e",
+      "runtime_dynamics.hpp": "4a6236ea2270d8d3efb7a0e2ca9a3331b9d6ebc6808f059201d87b0d88783726",
+      "runtime_exact_unary_cache.hpp": "7a389b9cfef51f295067e24c0c30665ac7ea811dcd8965b49930f3056f23b7b0",
+      "runtime_fft.hpp": "d5057c6d565673268d227895c7befe7b6dc361fcc87cab156c0ba432b86e81b3",
+      "runtime_fft_yin.hpp": "d68268b820b204ea0bb7190a4fdc9fdb86f9b867af3e3340de225a8bf0ec999d",
+      "runtime_fft_yin_curve.hpp": "a4dd576abb3e0f05aa8259a51853652b939ec38e855a87d649b533a2661a0b45",
+      "runtime_filters.hpp": "8b2236875fa898af216e7ef222681804b16ab59a05d8b53aeb1ccb223df8dc26",
+      "runtime_fir.hpp": "14821c2e84503493efc91d9a1ab69892a466248d8299017ac0848a0ca549f0dc",
+      "runtime_fir_f32.hpp": "3c1a1c2deac742eb0f8a5704d8998f445a480a4d12915bc46687cd63b9450937",
+      "runtime_float_quantize.hpp": "464b7bde65f2145dc54cf0c5f2a5e3f4a8b6d614ea79f7bd7a6a136fa0d7119a",
+      "runtime_fused_tdf2.hpp": "2f0e32e9470c75217ecbc3e51c07824e701b4ddf1f89550fc1502516179d069f",
+      "runtime_hermite_tanh_block.hpp": "d664ed8aa209219b811b7ca8f3f6316d2c0815c7cb427443bb9e66103bf9c666",
+      "runtime_idle.hpp": "b7e38495dfb44093fe918714c305e856c16d9487237f4bd987ff3c79baac43c1",
+      "runtime_limiter.hpp": "3933995d31e9b3f1060db6bc4a16b49eb1e33f7223dad1a05dd4304784f2f9ae",
+      "runtime_lived_unsafe_extrema.hpp": "f9d31f9861cff460a635671632aba34210fca43057a473952ac60cce6b705015",
+      "runtime_lpc.hpp": "4dcf6d8052fb2a01ededbcb5873ffb4b562e52c29ac601551e8bd850e20a56d1",
+      "runtime_lpc_conditioning.hpp": "2f7d20fbd4f4085e41395867a6f85e1c573c72bbe1bf3c1976924e57196a43ab",
+      "runtime_lti_variation_guard.hpp": "3ba3c40fad42c763ad752bfdae39c34b454845e92d358047b981e92844f4e969",
+      "runtime_monotonic_window.hpp": "8dc6eeedf929a907227ea2cc0dae56e1ddc14f78b379c0fb80c161eebcdbe4b5",
+      "runtime_pair.hpp": "99797ef7ef311d19a2d92bdc593a3e729c95941444708c64ef1ae507af343394",
+      "runtime_paired_real_fft.hpp": "13a117e5b7719828f826c1f6b54cf68e6c727c2f78c2e83ba04160009f5f78f0",
+      "runtime_period_hints.hpp": "f5789b9c6985c9503506ebba0308981fe7c0b24c1102579d720ff906c71dcacc",
+      "runtime_pitch.hpp": "f14e39ef80b6ed0362702b4641a402b44ba116aa2ef1e91e02c7f53855a3b6ed",
+      "runtime_pitch_neumaier.hpp": "50184ad11b2b6bd6d9a0a4125cbb81d50d41a5463f4d1c113907abdc2a28782c",
+      "runtime_planar_output_view.hpp": "b47b86da0d25bdc8f6b8d04b3cf35f97b70602dbd9413d5c950815086e89f5ba",
+      "runtime_power9_fir.hpp": "5bb2398342f75bcb3f3b5342fd4419a97f933338ef7b8f77cf483aca4deb5bfd",
+      "runtime_prepared_fft.hpp": "4d4972cd5ce374cc274ab95bc16696d8dd2246394240dbd05d44f9b8c0d64d42",
+      "runtime_profile.hpp": "98930cba8b6442f8414cd3d3466c42e280b0ba014966de4dddaef2856ec5f658",
+      "runtime_reflected_mapped.hpp": "75ba25cbdb2ec10a8939faf844093a66666baaa330171ceabaac8acf4ec0103c",
+      "runtime_resampling.hpp": "46ea734b9a5cd677a23e5a5512162f36f51dcbdd7d28b48245bd0f86096a5e2f",
+      "runtime_resampling_coordinates.hpp": "5b1a8216cde16aa54fac7ad2fb15f83f58efe8f4677e3db93752f5b7787b4a5c",
+      "runtime_resampling_float.hpp": "0fa19f200a435c8b874fa95abd59b397044a2d8662b6ea187c02957d0c55d132",
+      "runtime_smoothing.hpp": "604a824ec3980adf16dd5854e87f898e5eea53d26c53f58ade0cafb61301ad13",
+      "runtime_softclip_block.hpp": "be378d34fb370b526b4d5f639d63ab8a97f9d689af2226d27b5525eb95cada7d",
+      "runtime_spline.hpp": "783c6e8a82026aada3bc75fe1cd357941f1179f5ddd7ed0f3a73400a88423ce0",
+      "runtime_tanh_lut.hpp": "c1515d259326c8b6d03d5af561101c98fd5c538adb4cd09cd6c9cf72826ff565",
+      "runtime_tanh_reduced.hpp": "e0b384c84fec05d0e3aed768a41af23b2204bb2ef6d868667e4bc886ffc950a8",
+      "runtime_tiny_state.hpp": "6679c7d17e44328104691cfbe6e850aa55148ad4eb8573fc4a84e0b26043bbee",
+      "runtime_vital.hpp": "343367d0afdc595ff68933e0d74556573bbeb655d11b56211d513fdb1aa9e81d",
+      "runtime_yin_curve_resolver.hpp": "47eb5af983473fd77fab08eab5f19918da9e789677a5ef0edc34e99a0389e24f",
+      "ui_plotter.hpp": "0f5d91aef37d0de8fdb4b956005f23647d61925b1553520ebfe5408d94f41ddf",
+      "ui_scalar_widgets.hpp": "ba9d4e97e658241d7fe669980f9e05c418f1203bad40dbe15ba9c49e1a1cf1c2",
+      "ui_spectrum.hpp": "bfc8a40f0672716e2b27c1b7914f7e9f96f11b352d934ecd91ebafbaaa6f2aa4",
+      "words.hpp": "ae1f633a277602cb2291b300171c0b476c5efa4f9b4a0ccf5cea8fb3b8663433"
+    },
+    "candidate_source14": {
+      "AdaptiveVoiceTracker.h": "0505b1f1845fedd1b0953c15829816f6ef96b61c33ff98136b62326c3a14d079",
+      "CycleEnvelopePolicy.h": "9952469ab956c39a72789e3495f76294162831ce4ac64632b28940b1cf88ea9c",
+      "CyclePhasePolicy.h": "5cfc1ec51d326f80acb1513ee095e704572b121ac467e24fb2a63569f35cd639",
+      "CycleResidualPhasePolicy.h": "824c85b1e440c78fb11121e10917734e864d3e6c1c7f6c42e45be9ab4bc29f77",
+      "CycleTransformPolicy.h": "5452d5101db49e69e18d62133232a2b377e8747b62b95c02572aafbfb7cf245a",
+      "GuidedStereoRealtimeEngine.h": "f8930510c1b776ef73cfa6e2c1f47b15b9dee766832357b4d8a9a81fb9ff8dd5",
+      "InnovationFormantPolicy.h": "6891a454742a6e1839c7f3703004a814237007cd0e44f7116f2c536edabda033",
+      "LowLatencyVoiceEngine.h": "771515d79927050b668d94818c59777fbb9e596b559961c8e60b4c9315f2cc90",
+      "PitchCorrectionGuard.h": "d5cf0c7c272bc4a8669cd634a5b02131d2daa555ad011c0126994732b667fcb1",
+      "VoiceAnalysisReference.h": "d1b75a7060bb8aea00e400711b677968791e0133ed6bf6dca497135ab615eed4",
+      "VoiceEngine.h": "fb7d542cfa2fe3ea9c6cf437b2a0a2a2c02079d84c32db24006c5d0aa6c1b788",
+      "VoxShift.cpp": "fb6bcaa1684e6c576197c3e26675cc5869de1b5a501b2052f36e094cdee31dc9",
+      "VoxShiftRenderer.h": "9354e9732c1c7ae33240a564f872d23d8061ee622d0daa391fdf19b3ce57d591",
+      "VoxShiftRuntimePolicy.h": "81dbdd356ff93e81c978f5eed747c7f15e98355a2da38b77a28005b48e77c7db"
+    },
+    "definitions28": {
+      "VOXSHIFT_RESEARCH_SKIP_NON_R4_METADATA": 1,
+      "VOXSHIFT_RESEARCH_ENVELOPE_MAGNITUDE_CACHE": 1,
+      "VOXSHIFT_RESEARCH_SETTLED_GENERATION_READS": 0,
+      "VOXSHIFT_RESEARCH_INTERVAL_CAPTURE_ONLY": 0,
+      "VOXSHIFT_RESEARCH_NEGATIVE_DIFFERENCE_REPAIR": 0,
+      "VOXSHIFT_RESEARCH_PREPARED_FLOAT_DELTAS": 0,
+      "VOXSHIFT_RESEARCH_PAIRED_CACHE_EVALUATION": 0,
+      "VOXSHIFT_RESEARCH_POWER_CACHE_EVALUATION": 2,
+      "VOXSHIFT_RESEARCH_CACHE_OWNS_GEOMETRY": 1,
+      "VOXSHIFT_RESEARCH_ENVELOPE_INTERIOR_WEIGHTS": 1,
+      "VOXSHIFT_RESEARCH_PITCH_BACKEND": 6,
+      "VOXSHIFT_RESEARCH_CAPTURE_ENVELOPE_PEAK_REUSE": 1,
+      "VOXSHIFT_RESEARCH_TARGET_MAGNITUDE_REUSE": 1,
+      "VOXSHIFT_RESEARCH_NATURAL_SOURCE_MAGNITUDE": 1,
+      "VOXSHIFT_RESEARCH_COMPACT_RNE_SPLINE_FACTORS": 1,
+      "VOXSHIFT_RESEARCH_NATURAL_SINGLE_DIVIDE": 1,
+      "VOXSHIFT_RESEARCH_BOUNDED_NATURAL_EXP": 1,
+      "VOXSHIFT_RESEARCH_CONTROL_RATIO_MEMO": 1,
+      "VOXSHIFT_STUDIO_RENDERER": 0,
+      "VOXSHIFT_GUIDED_STEREO_RENDERER": 0,
+      "VOXSHIFT_RUNTIME_PROFILE": 3,
+      "VOXSHIFT_RESEARCH_PAIRED_REAL_FFT": 1,
+      "VOXSHIFT_RESEARCH_CACHED_READ_SESSION": 1,
+      "VOXSHIFT_RESEARCH_BINARY_SOURCE_PRODUCT": 0,
+      "VOXSHIFT_RESEARCH_CERTIFIED_PERIODIC": 0,
+      "VOXSHIFT_RESEARCH_BATCHED_PITCH_STARTUP": 1,
+      "VOXSHIFT_RESEARCH_BOUNDED_COMPLEX_MAGNITUDE": 1,
+      "VOXSHIFT_RESEARCH_CROSSING_RESULT_SNAPSHOT": 1
+    },
+    "tool_versions": {
+      "native_cxx": "Apple clang version 21.0.0 (clang-2100.3.34.2)\nTarget: arm64-apple-darwin25.6.0\nThread model: posix\nInstalledDir: /Library/Developer/CommandLineTools/usr/bin\n",
+      "zig": "0.13.0"
+    },
+    "zig_python_launch": "/private/tmp/voxshift-interleave30-published-env/bin/python",
+    "actual_python": {
+      "path": "/private/tmp/voxshift-blocked34-successor-env/bin/python",
+      "sha256": "a1f6d9dc20d4787a84dc2fe782094a7bac5946f49a962aa0af48a02f0e8d5bc5"
+    }
+  },
+  "bindings_unchanged": true,
+  "owned_compiler_cache_removed": true,
+  "retained_artifacts_reason": "Candidate SDK libraries and project metadata only for separately authorized follow-up; old SDK32 artifacts unchanged."
+}

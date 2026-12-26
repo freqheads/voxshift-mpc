@@ -1,0 +1,94 @@
+{
+  "schema": "voxshift-blocked34-first-native-response-process-v1",
+  "status": "completed_native_response_diagnostic_no_production_admission",
+  "runtime": {
+    "package": "freqheads-dsp-lab",
+    "version": "1.2.0.dev32",
+    "source_commit": "f3918c06f135b2a4a621f492a584627b6115c55f"
+  },
+  "driver": {
+    "path": "/private/tmp/voxshift-blocked34-response-qualification/execute_native_response34.py",
+    "sha256": "aca9116c8228173ad489306b3aa97fec9b915c9ea055f31aba48ce3b3014981d"
+  },
+  "started_unix": 1798222525.440804,
+  "steps": [
+    {
+      "stage": "prepare",
+      "argv": [
+        "/private/tmp/voxshift-blocked34-successor-env/bin/python",
+        "-B",
+        "/private/tmp/voxshift-blocked34-response-qualification/response34.py",
+        "prepare",
+        "--source",
+        "/private/tmp/voxshift-blocked34-sdk-successor/projects34/candidate34/src",
+        "--reference",
+        "/private/tmp/voxshift-rolling100-087/freeze002",
+        "--output",
+        "/private/tmp/voxshift-blocked34-response-qualification/freeze34"
+      ],
+      "timeout_seconds": 180,
+      "started_unix": 1798222525.441364,
+      "returncode": 0,
+      "finalized_after_run_case_cleanup": true,
+      "actual_completed_process_args": [
+        "/private/tmp/voxshift-blocked34-successor-env/bin/python",
+        "-B",
+        "/private/tmp/voxshift-blocked34-response-qualification/response34.py",
+        "prepare",
+        "--source",
+        "/private/tmp/voxshift-blocked34-sdk-successor/projects34/candidate34/src",
+        "--reference",
+        "/private/tmp/voxshift-rolling100-087/freeze002",
+        "--output",
+        "/private/tmp/voxshift-blocked34-response-qualification/freeze34"
+      ],
+      "ended_unix": 1798222545.9361742,
+      "log": {
+        "path": "/private/tmp/voxshift-blocked34-response-qualification/root-prepare-response34.log",
+        "sha256": "1a195b7aedb1c727072f7d23b578bc36af6fe7a697a6ce06e9d67d73cdbfa46b"
+      }
+    },
+    {
+      "stage": "production",
+      "argv": [
+        "/private/tmp/voxshift-blocked34-successor-env/bin/python",
+        "-B",
+        "/private/tmp/voxshift-blocked34-response-qualification/freeze34/driver.py",
+        "run",
+        "--freeze",
+        "/private/tmp/voxshift-blocked34-response-qualification/freeze34/freeze.json",
+        "--output",
+        "/private/tmp/voxshift-blocked34-response-qualification/response-production34",
+        "--contraction",
+        "production"
+      ],
+      "timeout_seconds": 1800,
+      "started_unix": 1798222545.9448051,
+      "returncode": 0,
+      "finalized_after_run_case_cleanup": true,
+      "actual_completed_process_args": [
+        "/private/tmp/voxshift-blocked34-successor-env/bin/python",
+        "-B",
+        "/private/tmp/voxshift-blocked34-response-qualification/freeze34/driver.py",
+        "run",
+        "--freeze",
+        "/private/tmp/voxshift-blocked34-response-qualification/freeze34/freeze.json",
+        "--output",
+        "/private/tmp/voxshift-blocked34-response-qualification/response-production34",
+        "--contraction",
+        "production"
+      ],
+      "ended_unix": 1798222901.1008441,
+      "log": {
+        "path": "/private/tmp/voxshift-blocked34-response-qualification/root-production-response34.log",
+        "sha256": "ad57164f1205d1c4c29b26fc7e0abff0c77914020d8d3f463dd5d042de273e08"
+      }
+    }
+  ],
+  "scope": "Native response diagnostic only; no CPU, hardware or production admission",
+  "ended_unix": 1798222901.1071749,
+  "summary": {
+    "path": "/private/tmp/voxshift-blocked34-response-qualification/response-production34/summary.json",
+    "sha256": "391c6e792007efc205e2ed4aa301396a0850e297ecc98e8c7b92cc430a8c2a1c"
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "schema": "voxshift-practical35-device-source-policy-v1",
+  "status": "source_prepared_no_device_authority",
+  "native_plan": {
+    "path": "/private/tmp/voxshift-practical35-recovery/plan35-f391.json",
+    "sha256": "2774419e6d742e56418194e867e606ce331130da6eca67d9a51c1d03ac4981e1"
+  },
+  "native_driver": {
+    "path": "/private/tmp/voxshift-practical35-recovery/practical35.py",
+    "sha256": "02b8a97e0508f15184a73f31fb3dd536302d7005d1722a1877119e5d911f1221"
+  },
+  "native_probe": {
+    "path": "/private/tmp/voxshift-practical35-recovery/lifecycle35_probe.cpp",
+    "sha256": "1250dcab8aa20ff69b1c4be502b0ee3db8b9ced501ec08089951818a92e7512b"
+  },
+  "remote_adapter": {
+    "path": "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/comparison/rolling100_arm_functional.py",
+    "sha256": "62d5558da388f7668645a8d2bba8805e86bd42fdeb8edc36a624ec76142b7bd0"
+  },
+  "sdk_snapshot": "/private/tmp/voxshift-latency2/root/sdk-build014/freeze",
+  "sdk_python_files": {
+    "build.py": "91ab80beadb45f2eb6310ad4014da6f90e0c51252a38ac25c8865bbca4517f39",
+    "signing.py": "58dc095be92e5a28d965207e42028ff927b9f351eceb7480b7e9639d64f538e1",
+    "presets.py": "7978e37feaa9a1b5f9558e74b2e9ee9039c478f897c8f06d1da6c97bf1039561",
+    "mpc_remote.py": "4b5d18be800538e7abe1acf46e17fbb1879cf43f97e933ad23bdea606f55aa5e",
+    "mpc_discover.py": "2531b2bdf5e8517d4901bcc8b7a3a6619c908d9e62bf6e6de766396d97799138"
+  },
+  "shared_tools": {
+    "published_commit": "7d065ec6b8f28619195fbdfe679d56204a999109",
+    "actual_install_verification": {
+      "path": "/private/tmp/voxshift-practical35-tools-install/verification.json",
+      "sha256": "1d2c653afb72010534221ece40630c22bfe0767c02d7ad4ff5234c0ae47b8971"
+    }
+  },
+  "arm_build": {
+    "path": "/private/tmp/voxshift-practical35-device/arm-build35.json",
+    "sha256": "f2ea6b5582704a5d652ef090c6ac18b0e302ede3b4d976a626f2d465370b9b33"
+  },
+  "existing_arm_recipe": {
+    "path": "/private/tmp/voxshift-interleave30-qualification/probe-build30-production.json",
+    "sha256": "a7783c0fdc02badc9eb73e17a4c023740c296a02244e2a4014ed2986b65bd549"
+  },
+  "existing_arm_compiler_argv": [
+    "/private/tmp/voxshift-interleave30-published-env/bin/python",
+    "-m",
+    "ziglang",
+    "c++",
+    "-target",
+    "aarch64-linux-gnu.2.31",
+    "-mcpu=cortex_a55",
+    "-std=c++17",
+    "-O2",
+    "-I/private/tmp/voxshift-interleave30-published-env/lib/python3.13/site-packages/dsp_lab/include",
+    "-MD",
+    "-MF",
+    "/private/tmp/voxshift-interleave30-qualification/binaries/probe-probe-production-arm64.d",
+    "/private/tmp/voxshift-interleave30-qualification/alternative_telemetry_probe.cpp",
+    "-o",
+    "/private/tmp/voxshift-interleave30-qualification/binaries/probe-probe-production-arm64"
+  ],
+  "fixed_cells": 15,
+  "roles": [
+    "reference",
+    "candidate"
+  ],
+  "paced_cells": 30,
+  "ARM_own_unpaced_oracles": 30,
+  "failure_policy": "All timing misses retained and continue; hard failure INCOMPLETE/abort/no retry; frozen probe has no partial row journal.",
+  "scope": "Source-only adapter policy. No upload, device run, install, project access, default change or coordination release.",
+  "ssh_client": {
+    "path": "/usr/bin/ssh",
+    "sha256": "2632c7122ee1cb27fe2376ae9203fefa68d8dd9f5911bf5b728f752965e2fd31"
+  }
+}
