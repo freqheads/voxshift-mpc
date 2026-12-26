@@ -1,0 +1,17 @@
+--- /private/tmp/voxshift-snapshot32-response-qualification/common_response32.cpp
++++ /private/tmp/voxshift-blocked34-response-qualification/common_response34.cpp
+@@ -1,4 +1,4 @@
+-// Source-only final32 port of the frozen087 probe; DSP Lab owns transport/scratch.
++// Source-only blocked34 port of the frozen087 probe; DSP Lab owns transport/scratch.
+ // CLI: pitchSt formantSt rate block inPlace stemsPath observationsPath inputPath
+ //      [exactAcceptedLinearGain]. Input/output are raw interleaved stereo f32.
+ // Stems are output-aligned interleaved rows in the documented order below;
+@@ -21,7 +21,7 @@
+ #endif
+ static_assert(std::is_same<voxshift_detail::SelectedEngine,vox::RealtimeEngine>::value,
+               "This probe qualifies actual common rolling, not guided stereo");
+-static_assert(VOXSHIFT_RESEARCH_PITCH_BACKEND==5,"Actual backend5 required");
++static_assert(VOXSHIFT_RESEARCH_PITCH_BACKEND==6,"Actual backend6 required");
+ static_assert(VOXSHIFT_RESEARCH_CROSSING_RESULT_SNAPSHOT==1,"Actual full28 snapshot1 required");
+ static std::uint64_t controlWord(){
+ #if defined(__aarch64__) || defined(__arm64__)

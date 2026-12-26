@@ -13,18 +13,30 @@ blocks come from the pinned [FreqHeads DSP Lab](DSP_LAB.md) headers.
 | Saturation | `rationalDrive` | Local asymmetric transfer settings and input sanitation. |
 | DC rejection | `dcBlock` | Local 10 Hz pole and channel history. |
 | Dry alignment | `exchangeDelay` | Separate channel rings and 2,048-sample alignment. |
-| Optional rolling pitch analysis | `RollingYin`, `NeumaierRollingYin`, `FirF64`, `biquadTransposed`, `DelayLine<double>` | Guard and rolling profiles own their analysis coefficients, cadence, trust/novelty policy and evidence clocks. |
+| Optional rolling pitch analysis | `RollingYin`, `NeumaierRollingYin`, experimental `BlockedRollingYin8`, `FirF64`, `biquadTransposed`, `DelayLine<double>` | Guard and rolling profiles own their analysis coefficients, cadence, trust/novelty policy and evidence clocks. |
 
 The [engine API](api/engine.md) documents controls, lifecycle and buffer rules.
-The [DSP Lab runtime reference](https://github.com/freqheads/dsp-lab/blob/8a2b8359943843c3a99485769f4d340724faedc1/docs/RUNTIME_DSP.md)
+The [DSP Lab runtime reference](https://github.com/freqheads/dsp-lab/blob/8ab2dd68f2c4a01ec5f209355d6c2ea31759b7ec/docs/RUNTIME_DSP.md)
 describes each shared block's arithmetic, ownership and preconditions.
 
 Both current requirements select DSP Lab commit
-`8a2b8359943843c3a99485769f4d340724faedc1` (`1.2.0.dev30`). It appends the
-optional [four-lag replay backend](INTERLEAVED_PITCH_REPLAY.md), selected by
-pitch selector 5, while preserving backend values 0–4, existing three-argument
-types and ordinary defaults. Shared kernel, compatibility, package and install
-checks pass their local scope; MPC callback qualification is separate.
+`8ab2dd68f2c4a01ec5f209355d6c2ea31759b7ec` (`1.2.0.dev36`). The optional
+[blocked tracker](BLOCKED_PITCH_BACKEND.md) uses a distinct shared class and
+VoxShift selector 6. Its grouped sums intentionally change rounding; it does
+not shorten history or estimate clocks. Shared kernel, package, installation
+and native member checks pass their declared scope. Complete signal, format,
+MPC callback, response and listening acceptance remain separate. Dev36 skips
+redundant lag work only after the complete physical tracker history is exactly
+zero, while keeping clocks and ordinary publications. Its optional estimate
+grids deliberately change publication times. The separate bounded-worker API
+owns fixed-capacity transport and explicit suspended lifecycle; VoxShift still
+owns sample epochs, result expiry, resets and rendering. No worker is enabled
+by upgrading this pin.
+
+Dev30 introduced the optional [four-lag replay](INTERLEAVED_PITCH_REPLAY.md),
+selected by pitch selector 5. That API remains available with backend values
+0–4, existing three-argument types and ordinary defaults preserved. Its
+historical qualification keeps its original immutable pin and failed CPU result.
 
 The original dev29 integration used
 `a565afbbbfeeaeebe193451c12f1a19dc6deb69a`. Its explicit

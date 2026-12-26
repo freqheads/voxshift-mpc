@@ -20,7 +20,7 @@
 #if VOXSHIFT_RESEARCH_CROSSING_RESULT_SNAPSHOT != 0 && VOXSHIFT_RESEARCH_CROSSING_RESULT_SNAPSHOT != 1
 #error VOXSHIFT_RESEARCH_CROSSING_RESULT_SNAPSHOT_requires_0_or_1
 #endif
-#if VOXSHIFT_RESEARCH_CROSSING_RESULT_SNAPSHOT && (VOXSHIFT_RUNTIME_PROFILE != 3 || VOXSHIFT_RESEARCH_PITCH_BACKEND != 5)
+#if VOXSHIFT_RESEARCH_CROSSING_RESULT_SNAPSHOT && (VOXSHIFT_RUNTIME_PROFILE != 3 || (VOXSHIFT_RESEARCH_PITCH_BACKEND != 5 && VOXSHIFT_RESEARCH_PITCH_BACKEND != 6))
 #error Crossing_result_snapshot_first_trial_requires_current30_profile3_selector5
 #endif
 
@@ -314,10 +314,18 @@ private:
             minimum = std::min(minimum, value);
         }
         result_.yinGlobalMinimum = minimum;
+        // Keep the original confidence subtraction and its rounding boundary.
+        // Every finite selectable value is >= minimum, so none can pass here.
+        if (1. - minimum < settings_.minimumYinConfidence) return;
+        double previous = fullRange_.normalizedDifferenceAtLag(first - 1);
+        double current = fullRange_.normalizedDifferenceAtLag(first);
         for (std::size_t lag = first; lag <= last; ++lag) {
-            const double a = fullRange_.normalizedDifferenceAtLag(lag - 1);
-            const double b = fullRange_.normalizedDifferenceAtLag(lag);
+            const double a = previous;
+            const double b = current;
             const double c = fullRange_.normalizedDifferenceAtLag(lag + 1);
+            // Advance before either continue; all qualifying troughs are counted.
+            previous = b;
+            current = c;
             // At the lower-frequency endpoint a descending curve may have its
             // refined minimum between last and last+1. The complete +1 support
             // exists; the refined period is still clamped to 65..1000 Hz.

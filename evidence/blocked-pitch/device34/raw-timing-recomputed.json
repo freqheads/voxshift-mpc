@@ -1,0 +1,364 @@
+{
+  "schema": "voxshift-blocked34-stopped-timing-retention-check-v1",
+  "case": "rich-220-p-12",
+  "rate": 44100,
+  "block": 128,
+  "deadline_seconds": 0.0029024943310657597,
+  "pairs": 6,
+  "timed_processes": 12,
+  "callback_rows": 27480,
+  "callback_rows_per_process": 2290,
+  "warmup_rows_per_process": 242,
+  "callback_columns": [
+    "wall_seconds",
+    "process_cpu_seconds",
+    "observed_cpu_before",
+    "observed_cpu_after"
+  ],
+  "statistics_exactly_match_original_summary": true,
+  "cohorts": {
+    "reference": {
+      "all_callbacks_including_cold": {
+        "wall": {
+          "mean": 0.0010482024279475982,
+          "p99": 0.001190609,
+          "max": 0.001901998,
+          "misses_ge_deadline": 0
+        },
+        "cpu": {
+          "mean": 0.0010047497233624451,
+          "p99": 0.001103666609999986,
+          "max": 0.0019034169999999975,
+          "misses_ge_deadline": 0
+        }
+      },
+      "warmup": {
+        "wall": {
+          "mean": 0.0010269048415977962,
+          "p99": 0.001191484,
+          "max": 0.001901998,
+          "misses_ge_deadline": 0
+        },
+        "cpu": {
+          "mean": 0.0009838615736914602,
+          "p99": 0.001073768100000001,
+          "max": 0.0019034169999999975,
+          "misses_ge_deadline": 0
+        }
+      },
+      "measured": {
+        "wall": {
+          "mean": 0.0010507190372721353,
+          "p99": 0.0011900639599999997,
+          "max": 0.001281609,
+          "misses_ge_deadline": 0
+        },
+        "cpu": {
+          "mean": 0.0010072179519856766,
+          "p99": 0.0011098670499999704,
+          "max": 0.0011488750000001602,
+          "misses_ge_deadline": 0
+        }
+      }
+    },
+    "candidate": {
+      "all_callbacks_including_cold": {
+        "wall": {
+          "mean": 0.0011928252282387192,
+          "p99": 0.00135452861,
+          "max": 0.00543095,
+          "misses_ge_deadline": 5
+        },
+        "cpu": {
+          "mean": 0.0011659827118631742,
+          "p99": 0.0012744695099998783,
+          "max": 0.005433457999999988,
+          "misses_ge_deadline": 5
+        }
+      },
+      "warmup": {
+        "wall": {
+          "mean": 0.001190486891184573,
+          "p99": 0.00166440525,
+          "max": 0.00543095,
+          "misses_ge_deadline": 5
+        },
+        "cpu": {
+          "mean": 0.0011639657341597793,
+          "p99": 0.0016658282499999975,
+          "max": 0.005433457999999988,
+          "misses_ge_deadline": 5
+        }
+      },
+      "measured": {
+        "wall": {
+          "mean": 0.0011931015356445313,
+          "p99": 0.001352486,
+          "max": 0.001453405,
+          "misses_ge_deadline": 0
+        },
+        "cpu": {
+          "mean": 0.0011662210461425794,
+          "p99": 0.0012726186600000107,
+          "max": 0.0013480819999999727,
+          "misses_ge_deadline": 0
+        }
+      }
+    }
+  },
+  "wall_deadline_misses": [
+    {
+      "role": "candidate",
+      "pair_index": 5,
+      "callback_index_zero_based": 11,
+      "start_frame": 1408,
+      "cohort": "warmup",
+      "wall_seconds": 0.005045359,
+      "process_cpu_seconds": 0.005047583000000008,
+      "observed_cpu_before": 0,
+      "observed_cpu_after": 0
+    },
+    {
+      "role": "candidate",
+      "pair_index": 5,
+      "callback_index_zero_based": 12,
+      "start_frame": 1536,
+      "cohort": "warmup",
+      "wall_seconds": 0.00543095,
+      "process_cpu_seconds": 0.005433457999999988,
+      "observed_cpu_before": 0,
+      "observed_cpu_after": 0
+    },
+    {
+      "role": "candidate",
+      "pair_index": 5,
+      "callback_index_zero_based": 13,
+      "start_frame": 1664,
+      "cohort": "warmup",
+      "wall_seconds": 0.004961649,
+      "process_cpu_seconds": 0.0049638750000000065,
+      "observed_cpu_before": 0,
+      "observed_cpu_after": 0
+    },
+    {
+      "role": "candidate",
+      "pair_index": 5,
+      "callback_index_zero_based": 14,
+      "start_frame": 1792,
+      "cohort": "warmup",
+      "wall_seconds": 0.005157361,
+      "process_cpu_seconds": 0.005159875000000008,
+      "observed_cpu_before": 0,
+      "observed_cpu_after": 0
+    },
+    {
+      "role": "candidate",
+      "pair_index": 5,
+      "callback_index_zero_based": 15,
+      "start_frame": 1920,
+      "cohort": "warmup",
+      "wall_seconds": 0.00498294,
+      "process_cpu_seconds": 0.004984875,
+      "observed_cpu_before": 0,
+      "observed_cpu_after": 0
+    }
+  ],
+  "observed_cpu_endpoints": [
+    {
+      "pair_index": 0,
+      "role": "reference",
+      "cpu_before_after_and_count": [
+        [
+          0,
+          0,
+          9
+        ],
+        [
+          0,
+          6,
+          1
+        ],
+        [
+          6,
+          6,
+          2280
+        ]
+      ]
+    },
+    {
+      "pair_index": 0,
+      "role": "candidate",
+      "cpu_before_after_and_count": [
+        [
+          7,
+          7,
+          2290
+        ]
+      ]
+    },
+    {
+      "pair_index": 1,
+      "role": "reference",
+      "cpu_before_after_and_count": [
+        [
+          7,
+          7,
+          2290
+        ]
+      ]
+    },
+    {
+      "pair_index": 1,
+      "role": "candidate",
+      "cpu_before_after_and_count": [
+        [
+          7,
+          7,
+          2290
+        ]
+      ]
+    },
+    {
+      "pair_index": 2,
+      "role": "reference",
+      "cpu_before_after_and_count": [
+        [
+          7,
+          7,
+          2290
+        ]
+      ]
+    },
+    {
+      "pair_index": 2,
+      "role": "candidate",
+      "cpu_before_after_and_count": [
+        [
+          7,
+          7,
+          2290
+        ]
+      ]
+    },
+    {
+      "pair_index": 3,
+      "role": "reference",
+      "cpu_before_after_and_count": [
+        [
+          7,
+          7,
+          2290
+        ]
+      ]
+    },
+    {
+      "pair_index": 3,
+      "role": "candidate",
+      "cpu_before_after_and_count": [
+        [
+          0,
+          0,
+          7
+        ],
+        [
+          0,
+          4,
+          1
+        ],
+        [
+          4,
+          4,
+          2282
+        ]
+      ]
+    },
+    {
+      "pair_index": 4,
+      "role": "reference",
+      "cpu_before_after_and_count": [
+        [
+          7,
+          7,
+          2290
+        ]
+      ]
+    },
+    {
+      "pair_index": 4,
+      "role": "candidate",
+      "cpu_before_after_and_count": [
+        [
+          0,
+          0,
+          10
+        ],
+        [
+          0,
+          4,
+          1
+        ],
+        [
+          4,
+          4,
+          2279
+        ]
+      ]
+    },
+    {
+      "pair_index": 5,
+      "role": "reference",
+      "cpu_before_after_and_count": [
+        [
+          7,
+          7,
+          2290
+        ]
+      ]
+    },
+    {
+      "pair_index": 5,
+      "role": "candidate",
+      "cpu_before_after_and_count": [
+        [
+          0,
+          0,
+          16
+        ],
+        [
+          0,
+          4,
+          1
+        ],
+        [
+          4,
+          4,
+          2273
+        ]
+      ]
+    }
+  ],
+  "untimed_remaining_cases": [
+    "rich-110.5-p+12",
+    "rich-110.5-p-12",
+    "recovery110.5-p+12",
+    "recovery220-p-12",
+    "rich220-hf-robot-drive100",
+    "rich-65-p-12",
+    "rich-65-p+12",
+    "rich-90-p-12",
+    "rich-90-p+12",
+    "rich-109.5-p-12",
+    "rich-109.5-p+12",
+    "rich-220-p+12",
+    "rich-800-p-12",
+    "rich-800-p+12",
+    "boundary110.5-hf-quantize-drive100",
+    "rich-noise220",
+    "hf-only12k20k-robot-drive100",
+    "opposite220-quantize-drive100",
+    "one-sided110.5-transients-robot-drive100"
+  ],
+  "cpu_admission": false,
+  "retry": false,
+  "limits": "Whole-callback clocks and outside-callback CPU endpoints do not identify internal operation cost or CPU frequency. Cold misses and relative regressions remain failures."
+}

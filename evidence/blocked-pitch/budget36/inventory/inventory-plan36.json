@@ -1,0 +1,128 @@
+{
+  "MPC_identity_policy": "Verify SDK acvs unit MainPID, service cgroup, safe observed executable basename and starttime, then recheck PID/starttime/executable. No arbitrary process scan and no audio-thread inference. Unavailable or changing identity is reported explicitly rather than guessed.",
+  "SDK_service_identity_source": {
+    "declaration": "MPC_SERVICE = \"acvs\" # systemd unit running MPC application",
+    "line": 79,
+    "path": "/private/tmp/voxshift-latency2/root/sdk-build014/freeze/sdk/scripts/mpc_remote.py",
+    "sha256": "4b5d18be800538e7abe1acf46e17fbb1879cf43f97e933ad23bdea606f55aa5e"
+  },
+  "allowlist_semantics": "Only fixed sysfs/procfs reads, readlink, awk, cat, shell control/printing and systemctl show acvs MainPID. No cmdline,environment,fd,user project data,process settings,signals,governor changes or executable probes. No taskset/chrt setters or app transport actions.",
+  "bounds": {
+    "MPC_threads_max": 256,
+    "SDK_close_reserve_seconds": 5,
+    "SDK_run_timeout_max_seconds_each": 8,
+    "commands": 4,
+    "policy_directories_max": 32,
+    "thermal_zones_max": 32,
+    "topology_CPU_IDs": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  "commands": [
+    {
+      "id": "CPU-online-topology",
+      "script": "set -eu\nprintf '%s\\n' '[cpu online/possible/present]'\nfor name in online possible present; do\n  path=/sys/devices/system/cpu/$name\n  printf '%s\\n' \"$path\"\n  if test -r \"$path\"; then cat \"$path\"; else printf '%s\\n' unavailable; fi\ndone\nprintf '%s\\n' '[/proc/cpuinfo raw]'\ncat /proc/cpuinfo\nfor id in 0 1 2 3 4 5 6 7; do\n  for name in core_id physical_package_id thread_siblings_list core_siblings_list cluster_id; do\n    path=/sys/devices/system/cpu/cpu$id/topology/$name\n    printf '%s\\n' \"$path\"\n    if test -r \"$path\"; then cat \"$path\"; else printf '%s\\n' unavailable; fi\n  done\n  path=/sys/devices/system/cpu/cpu$id/cpu_capacity\n  printf '%s\\n' \"$path\"\n  if test -r \"$path\"; then cat \"$path\"; else printf '%s\\n' unavailable; fi\ndone\n",
+      "sha256": "49a2a37a32a26b80d5e136e13e82de008d088fd74cc10a62501a8d6d2cbc096a"
+    },
+    {
+      "id": "CPU-policy-thermal",
+      "script": "set -eu\ncount=0\nfor directory in /sys/devices/system/cpu/cpufreq/policy[0-9]*; do\n  test -d \"$directory\" || continue\n  count=$((count + 1))\n  if test \"$count\" -gt 32; then printf '%s\\n' 'policy_cap32_reached'; break; fi\n  for name in related_cpus affected_cpus scaling_driver scaling_governor scaling_cur_freq cpuinfo_cur_freq cpuinfo_min_freq cpuinfo_max_freq scaling_min_freq scaling_max_freq; do\n    path=$directory/$name\n    printf '%s\\n' \"$path\"\n    if test -r \"$path\"; then cat \"$path\"; else printf '%s\\n' unavailable; fi\n  done\ndone\ncount=0\nfor directory in /sys/class/thermal/thermal_zone[0-9]*; do\n  test -d \"$directory\" || continue\n  count=$((count + 1))\n  if test \"$count\" -gt 32; then printf '%s\\n' 'thermal_cap32_reached'; break; fi\n  for name in type temp; do\n    path=$directory/$name\n    printf '%s\\n' \"$path\"\n    if test -r \"$path\"; then cat \"$path\"; else printf '%s\\n' unavailable; fi\n  done\ndone\n",
+      "sha256": "4e784b4e4ed274c087671e834567d74cd3f5e1fb64f12abfd27d523f8395aed6"
+    },
+    {
+      "id": "inventory-shell-scheduler",
+      "script": "set -eu\nprintf '%s\\n' '[inventory shell status]'\nawk '/^(Name|Pid|PPid|Threads|Cpus_allowed_list|Mems_allowed_list):/ {print}' /proc/$$/status\nprintf '%s\\n' '[inventory shell scheduling]'\nawk '/^[[:space:]]*(policy|prio)[[:space:]]*:/ {print}' /proc/$$/sched\nawk '{tail=$0; sub(/^.*\\) /,\"\",tail); n=split(tail,f,\" \"); if(n>=39) printf \"starttime_ticks=%s priority=%s nice=%s processor=%s rt_priority=%s policy=%s\\n\",f[20],f[16],f[17],f[37],f[38],f[39]}' /proc/$$/stat\n",
+      "sha256": "1f5e0b83ce140681e229d2165baba2e3d5ac05300eb4b7f16d03b5f2aaa3345c"
+    },
+    {
+      "id": "MPC-service-thread-scheduler",
+      "script": "set -eu\n# acvs is the frozen SDK MPC_SERVICE; no command lines or project paths read.\nif ! command -v systemctl >/dev/null 2>&1; then printf '%s\\n' 'MPC_identity_unavailable:no_systemctl'; exit 0; fi\npid=$(systemctl show acvs --property=MainPID --value 2>/dev/null) || { printf '%s\\n' 'MPC_identity_unavailable:service_query_failed'; exit 0; }\ncase \"$pid\" in ''|*[!0-9]*) printf '%s\\n' 'MPC_identity_unavailable:invalid_PID'; exit 0 ;; esac\nif test \"$pid\" -le 1; then printf '%s\\n' 'MPC_identity_unavailable:no_running_MainPID'; exit 0; fi\nidentity() {\n  test -r /proc/$pid/stat || return 1\n  awk '{tail=$0; sub(/^.*\\) /,\"\",tail); n=split(tail,f,\" \"); if(n>=20) print f[20]; else exit 1}' /proc/$pid/stat\n}\nstart=$(identity) || { printf '%s\\n' 'MPC_identity_unavailable:no_starttime'; exit 0; }\nif ! awk -F: '$NF ~ /(^|\\/)acvs\\.service$/ {found=1} END {exit !found}' /proc/$pid/cgroup; then printf '%s\\n' 'MPC_identity_unavailable:service_cgroup_not_verified'; exit 0; fi\nexecutable=$(readlink /proc/$pid/exe) || { printf '%s\\n' 'MPC_identity_unavailable:no_executable'; exit 0; }\nbasename=${executable##*/}\ncase \"$basename\" in ''|*[!A-Za-z0-9._+-]*) printf '%s\\n' 'MPC_identity_unavailable:unexpected_executable_basename'; exit 0 ;; esac\nprintf 'verified_service=acvs PID=%s starttime_ticks=%s executable_basename=%s\\n' \"$pid\" \"$start\" \"$basename\"\nprintf '%s\\n' '[main process Name/affinity/policy/priority]'\nawk '/^(Name|Pid|PPid|Threads|Cpus_allowed_list|Mems_allowed_list):/ {print}' /proc/$pid/status\nawk '/^[[:space:]]*(policy|prio)[[:space:]]*:/ {print}' /proc/$pid/sched\ncount=0\nfor task in /proc/$pid/task/[0-9]*; do\n  test -d \"$task\" || continue\n  count=$((count + 1))\n  if test \"$count\" -gt 256; then printf '%s\\n' 'task_cap256_reached:incomplete'; break; fi\n  tid=${task##*/}\n  printf 'TID=%s\\n' \"$tid\"\n  if test -r \"$task/status\"; then awk '/^(Name|Pid|PPid|Cpus_allowed_list|Mems_allowed_list):/ {print}' \"$task/status\"; else printf '%s\\n' 'task_status_unavailable'; fi\n  if test -r \"$task/sched\"; then awk '/^[[:space:]]*(policy|prio)[[:space:]]*:/ {print}' \"$task/sched\"; else printf '%s\\n' 'task_sched_unavailable'; fi\n  if test -r \"$task/stat\"; then awk '{tail=$0; sub(/^.*\\) /,\"\",tail); n=split(tail,f,\" \"); if(n>=39) printf \"starttime_ticks=%s priority=%s nice=%s processor=%s rt_priority=%s policy=%s\\n\",f[20],f[16],f[17],f[37],f[38],f[39]}' \"$task/stat\"; else printf '%s\\n' 'task_stat_unavailable'; fi\ndone\nend=$(identity) || { printf '%s\\n' 'MPC_identity_changed_during_snapshot'; exit 0; }\nlastpid=$(systemctl show acvs --property=MainPID --value 2>/dev/null) || { printf '%s\\n' 'MPC_identity_unavailable:final_service_query_failed'; exit 0; }\nlast_executable=$(readlink /proc/$pid/exe) || { printf '%s\\n' 'MPC_identity_changed_during_snapshot'; exit 0; }\nif test \"$start\" = \"$end\" && test \"$pid\" = \"$lastpid\" && test \"$executable\" = \"$last_executable\"; then printf '%s\\n' 'MPC_identity_stable_across_snapshot'; else printf '%s\\n' 'MPC_identity_changed_during_snapshot'; fi\nprintf '%s\\n' 'audio_thread_identity=not_inferred_from_Names'\n",
+      "sha256": "c02eb320fd756e3e9e95b259bb4e33b8affe8a93c827e324e1783a13b4ca3ec4"
+    }
+  ],
+  "host": "192.168.1.20",
+  "limitations": [
+    "Snapshots are postmeasurement, not per-callback historical frequency or scheduler proof.",
+    "Kernel/thread observations are not atomic; lifecycle changes and absent fields are labeled, no audio thread is inferred from Name.",
+    "SDK Remote.run timeout discards partial stdout; any complete returned bytes are retained locally. No remote spool writes or retry are added.",
+    "The45-second bound is the local adapter/SDK lifecycle bound. SDK timeout terminates local SSH; a stalled remote read/DBus operation is not claimed synchronously cancelled. Finite command loops are capped.",
+    "No ability to verify service identity at runtime results in explicit unavailable MPC/thread inventory, not a fallback scan."
+  ],
+  "minimum_remaining_before_contact_seconds": 60,
+  "owner_window_max_seconds": 1500,
+  "phase_seconds_including_close": 45,
+  "remote_adapter": {
+    "bytes": 27075,
+    "path": "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/comparison/rolling100_arm_functional.py",
+    "sha256": "62d5558da388f7668645a8d2bba8805e86bd42fdeb8edc36a624ec76142b7bd0"
+  },
+  "remote_uploads": [],
+  "remote_writes": [],
+  "root_execution_hint": [
+    "/private/tmp/voxshift-practical35-tools-env/bin/python",
+    "-I",
+    "-B",
+    "/private/tmp/voxshift-budget36/inventory-device36.py",
+    "--release",
+    "ROOT_REVIEWED_RELEASE_JSON"
+  ],
+  "root_release_required_fields": [
+    "approved",
+    "host",
+    "scope",
+    "plan_sha256",
+    "adapter_sha256",
+    "same_coordinated_owner_window_ACKs_valid",
+    "owned_worker_processes_stopped",
+    "worker_summary",
+    "created_unix",
+    "expires_unix",
+    "owner_window_started_unix",
+    "owner_window_expires_unix"
+  ],
+  "root_release_schema": "voxshift36-readonly-inventory-root-release-v1",
+  "root_release_scope": "after-worker-explanatory-readonly-inventory-only",
+  "schema": "voxshift36-readonly-inventory-plan-v1",
+  "scope": "Optional after-worker explanatory read-only snapshot only, before current owner-window END. No new timing cell or acceptance change.",
+  "sdk_python_files": {
+    "build.py": {
+      "bytes": 58890,
+      "path": "/private/tmp/voxshift-latency2/root/sdk-build014/freeze/sdk/scripts/build.py",
+      "sha256": "91ab80beadb45f2eb6310ad4014da6f90e0c51252a38ac25c8865bbca4517f39"
+    },
+    "mpc_discover.py": {
+      "bytes": 16229,
+      "path": "/private/tmp/voxshift-latency2/root/sdk-build014/freeze/sdk/scripts/mpc_discover.py",
+      "sha256": "2531b2bdf5e8517d4901bcc8b7a3a6619c908d9e62bf6e6de766396d97799138"
+    },
+    "mpc_remote.py": {
+      "bytes": 80217,
+      "path": "/private/tmp/voxshift-latency2/root/sdk-build014/freeze/sdk/scripts/mpc_remote.py",
+      "sha256": "4b5d18be800538e7abe1acf46e17fbb1879cf43f97e933ad23bdea606f55aa5e"
+    },
+    "presets.py": {
+      "bytes": 42549,
+      "path": "/private/tmp/voxshift-latency2/root/sdk-build014/freeze/sdk/scripts/presets.py",
+      "sha256": "7978e37feaa9a1b5f9558e74b2e9ee9039c478f897c8f06d1da6c97bf1039561"
+    },
+    "signing.py": {
+      "bytes": 14879,
+      "path": "/private/tmp/voxshift-latency2/root/sdk-build014/freeze/sdk/scripts/signing.py",
+      "sha256": "58dc095be92e5a28d965207e42028ff927b9f351eceb7480b7e9639d64f538e1"
+    }
+  },
+  "sdk_root": "/private/tmp/voxshift-latency2/root/sdk-build014/freeze",
+  "ssh_client": {
+    "bytes": 1781712,
+    "path": "/usr/bin/ssh",
+    "sha256": "2632c7122ee1cb27fe2376ae9203fefa68d8dd9f5911bf5b728f752965e2fd31"
+  },
+  "status": "SOURCE_ONLY_LOCAL_PREPARATION_NO_EXECUTION_OR_RELEASE"
+}

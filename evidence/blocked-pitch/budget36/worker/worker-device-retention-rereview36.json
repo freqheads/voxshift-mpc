@@ -1,0 +1,270 @@
+{
+  "adapter": {
+    "bytes": 24267,
+    "path": "/private/tmp/voxshift-budget36/worker-device36.py",
+    "sha256": "b221d9c22d3c49967f9fabd372d1bf1c42a86506688bae9c6570328ea89eb160"
+  },
+  "cases": [
+    {
+      "case": "success",
+      "cat_calls": 3,
+      "cleanup_error": null,
+      "deletion_commands": [
+        "rm -f /tmp/voxshift-worker36.ABC123/stdout.jsonl /tmp/voxshift-worker36.ABC123/stderr.log /tmp/voxshift-worker36.ABC123/process.pid /tmp/voxshift-worker36.ABC123/cancel",
+        "rm -f /tmp/voxshift-worker36.ABC123/worker36 /tmp/voxshift-worker36.ABC123/guard.sh /tmp/voxshift-worker36.ABC123/stdout.jsonl /tmp/voxshift-worker36.ABC123/stderr.log /tmp/voxshift-worker36.ABC123/process.pid /tmp/voxshift-worker36.ABC123/cancel",
+        "rmdir /tmp/voxshift-worker36.ABC123"
+      ],
+      "failure": null,
+      "local_retained_files": [
+        "/local-evidence/00-arm-check.jsonl",
+        "/local-evidence/00-arm-check.process.pid",
+        "/local-evidence/00-arm-check.stderr.log"
+      ],
+      "pass": true,
+      "pending_remote_paths": [],
+      "preserved_remote_paths": [],
+      "retention_complete": true,
+      "status": null,
+      "stop_calls": 1,
+      "stop_or_retention_failed": false
+    },
+    {
+      "case": "launch_timeout",
+      "cat_calls": 3,
+      "cleanup_error": null,
+      "deletion_commands": [
+        "rm -f /tmp/voxshift-worker36.ABC123/stdout.jsonl /tmp/voxshift-worker36.ABC123/stderr.log /tmp/voxshift-worker36.ABC123/process.pid /tmp/voxshift-worker36.ABC123/cancel",
+        "rm -f /tmp/voxshift-worker36.ABC123/worker36 /tmp/voxshift-worker36.ABC123/guard.sh /tmp/voxshift-worker36.ABC123/stdout.jsonl /tmp/voxshift-worker36.ABC123/stderr.log /tmp/voxshift-worker36.ABC123/process.pid /tmp/voxshift-worker36.ABC123/cancel",
+        "rmdir /tmp/voxshift-worker36.ABC123"
+      ],
+      "failure": "TimeoutError('injected SDK timeout')",
+      "local_retained_files": [
+        "/local-evidence/00-arm-check.jsonl",
+        "/local-evidence/00-arm-check.process.pid",
+        "/local-evidence/00-arm-check.stderr.log"
+      ],
+      "pass": true,
+      "pending_remote_paths": [],
+      "preserved_remote_paths": [],
+      "retention_complete": true,
+      "status": "INCOMPLETE_hard_failure_retained_no_retry",
+      "stop_calls": 1,
+      "stop_or_retention_failed": false
+    },
+    {
+      "case": "first_stop_timeout",
+      "cat_calls": 0,
+      "cleanup_error": "ValueError(\"Refuse cleanup of unretained remote evidence: ['/tmp/voxshift-worker36.ABC123/stdout.jsonl', '/tmp/voxshift-worker36.ABC123/stderr.log', '/tmp/voxshift-worker36.ABC123/process.pid']\")",
+      "deletion_commands": [],
+      "failure": "TimeoutError('injected stop timeout')",
+      "local_retained_files": [],
+      "pass": true,
+      "pending_remote_paths": [
+        "/tmp/voxshift-worker36.ABC123/stdout.jsonl",
+        "/tmp/voxshift-worker36.ABC123/stderr.log",
+        "/tmp/voxshift-worker36.ABC123/process.pid"
+      ],
+      "preserved_remote_paths": [
+        "/tmp/voxshift-worker36.ABC123/worker36",
+        "/tmp/voxshift-worker36.ABC123/guard.sh",
+        "/tmp/voxshift-worker36.ABC123/stdout.jsonl",
+        "/tmp/voxshift-worker36.ABC123/stderr.log",
+        "/tmp/voxshift-worker36.ABC123/process.pid",
+        "/tmp/voxshift-worker36.ABC123/cancel"
+      ],
+      "retention_complete": false,
+      "status": "INCOMPLETE_cleanup_or_phase_bound_failure_retained",
+      "stop_calls": 2,
+      "stop_or_retention_failed": true
+    },
+    {
+      "case": "first_stop_nonzero",
+      "cat_calls": 0,
+      "cleanup_error": "ValueError(\"Refuse cleanup of unretained remote evidence: ['/tmp/voxshift-worker36.ABC123/stdout.jsonl', '/tmp/voxshift-worker36.ABC123/stderr.log', '/tmp/voxshift-worker36.ABC123/process.pid']\")",
+      "deletion_commands": [],
+      "failure": "ValueError(\"Exact-owned process stop not verified: (123, b'', 'injected unverified PID refusal')\")",
+      "local_retained_files": [],
+      "pass": true,
+      "pending_remote_paths": [
+        "/tmp/voxshift-worker36.ABC123/stdout.jsonl",
+        "/tmp/voxshift-worker36.ABC123/stderr.log",
+        "/tmp/voxshift-worker36.ABC123/process.pid"
+      ],
+      "preserved_remote_paths": [
+        "/tmp/voxshift-worker36.ABC123/worker36",
+        "/tmp/voxshift-worker36.ABC123/guard.sh",
+        "/tmp/voxshift-worker36.ABC123/stdout.jsonl",
+        "/tmp/voxshift-worker36.ABC123/stderr.log",
+        "/tmp/voxshift-worker36.ABC123/process.pid",
+        "/tmp/voxshift-worker36.ABC123/cancel"
+      ],
+      "retention_complete": false,
+      "status": "INCOMPLETE_cleanup_or_phase_bound_failure_retained",
+      "stop_calls": 2,
+      "stop_or_retention_failed": true
+    },
+    {
+      "case": "first_stop_missing_pid",
+      "cat_calls": 0,
+      "cleanup_error": "ValueError(\"Refuse cleanup of unretained remote evidence: ['/tmp/voxshift-worker36.ABC123/stdout.jsonl', '/tmp/voxshift-worker36.ABC123/stderr.log', '/tmp/voxshift-worker36.ABC123/process.pid']\")",
+      "deletion_commands": [],
+      "failure": "ValueError('Stable exact-owned stop required before spool retention')",
+      "local_retained_files": [],
+      "pass": true,
+      "pending_remote_paths": [
+        "/tmp/voxshift-worker36.ABC123/stdout.jsonl",
+        "/tmp/voxshift-worker36.ABC123/stderr.log",
+        "/tmp/voxshift-worker36.ABC123/process.pid"
+      ],
+      "preserved_remote_paths": [
+        "/tmp/voxshift-worker36.ABC123/worker36",
+        "/tmp/voxshift-worker36.ABC123/guard.sh",
+        "/tmp/voxshift-worker36.ABC123/stdout.jsonl",
+        "/tmp/voxshift-worker36.ABC123/stderr.log",
+        "/tmp/voxshift-worker36.ABC123/process.pid",
+        "/tmp/voxshift-worker36.ABC123/cancel"
+      ],
+      "retention_complete": false,
+      "status": "INCOMPLETE_cleanup_or_phase_bound_failure_retained",
+      "stop_calls": 2,
+      "stop_or_retention_failed": true
+    },
+    {
+      "case": "stdout_cat_timeout",
+      "cat_calls": 1,
+      "cleanup_error": "ValueError(\"Refuse cleanup of unretained remote evidence: ['/tmp/voxshift-worker36.ABC123/stdout.jsonl', '/tmp/voxshift-worker36.ABC123/stderr.log', '/tmp/voxshift-worker36.ABC123/process.pid']\")",
+      "deletion_commands": [],
+      "failure": "TimeoutError('injected stdout retrieval timeout')",
+      "local_retained_files": [],
+      "pass": true,
+      "pending_remote_paths": [
+        "/tmp/voxshift-worker36.ABC123/stdout.jsonl",
+        "/tmp/voxshift-worker36.ABC123/stderr.log",
+        "/tmp/voxshift-worker36.ABC123/process.pid"
+      ],
+      "preserved_remote_paths": [
+        "/tmp/voxshift-worker36.ABC123/worker36",
+        "/tmp/voxshift-worker36.ABC123/guard.sh",
+        "/tmp/voxshift-worker36.ABC123/stdout.jsonl",
+        "/tmp/voxshift-worker36.ABC123/stderr.log",
+        "/tmp/voxshift-worker36.ABC123/process.pid",
+        "/tmp/voxshift-worker36.ABC123/cancel"
+      ],
+      "retention_complete": false,
+      "status": "INCOMPLETE_cleanup_or_phase_bound_failure_retained",
+      "stop_calls": 2,
+      "stop_or_retention_failed": true
+    },
+    {
+      "case": "stderr_cat_nonzero",
+      "cat_calls": 2,
+      "cleanup_error": "ValueError(\"Refuse cleanup of unretained remote evidence: ['/tmp/voxshift-worker36.ABC123/stderr.log', '/tmp/voxshift-worker36.ABC123/process.pid']\")",
+      "deletion_commands": [],
+      "failure": "ValueError('Remote evidence spool not fully retrieved: /tmp/voxshift-worker36.ABC123/stderr.log')",
+      "local_retained_files": [
+        "/local-evidence/00-arm-check.jsonl",
+        "/local-evidence/00-arm-check.stderr.log"
+      ],
+      "pass": true,
+      "pending_remote_paths": [
+        "/tmp/voxshift-worker36.ABC123/stderr.log",
+        "/tmp/voxshift-worker36.ABC123/process.pid"
+      ],
+      "preserved_remote_paths": [
+        "/tmp/voxshift-worker36.ABC123/worker36",
+        "/tmp/voxshift-worker36.ABC123/guard.sh",
+        "/tmp/voxshift-worker36.ABC123/stdout.jsonl",
+        "/tmp/voxshift-worker36.ABC123/stderr.log",
+        "/tmp/voxshift-worker36.ABC123/process.pid",
+        "/tmp/voxshift-worker36.ABC123/cancel"
+      ],
+      "retention_complete": false,
+      "status": "INCOMPLETE_cleanup_or_phase_bound_failure_retained",
+      "stop_calls": 2,
+      "stop_or_retention_failed": true
+    },
+    {
+      "case": "pid_local_identity_failure",
+      "cat_calls": 3,
+      "cleanup_error": "ValueError(\"Refuse cleanup of unretained remote evidence: ['/tmp/voxshift-worker36.ABC123/process.pid']\")",
+      "deletion_commands": [],
+      "failure": "OSError('injected local identity failure')",
+      "local_retained_files": [
+        "/local-evidence/00-arm-check.jsonl",
+        "/local-evidence/00-arm-check.process.pid",
+        "/local-evidence/00-arm-check.stderr.log"
+      ],
+      "pass": true,
+      "pending_remote_paths": [
+        "/tmp/voxshift-worker36.ABC123/process.pid"
+      ],
+      "preserved_remote_paths": [
+        "/tmp/voxshift-worker36.ABC123/worker36",
+        "/tmp/voxshift-worker36.ABC123/guard.sh",
+        "/tmp/voxshift-worker36.ABC123/stdout.jsonl",
+        "/tmp/voxshift-worker36.ABC123/stderr.log",
+        "/tmp/voxshift-worker36.ABC123/process.pid",
+        "/tmp/voxshift-worker36.ABC123/cancel"
+      ],
+      "retention_complete": false,
+      "status": "INCOMPLETE_cleanup_or_phase_bound_failure_retained",
+      "stop_calls": 2,
+      "stop_or_retention_failed": true
+    },
+    {
+      "case": "metadata_rejected_after_full_retention",
+      "cat_calls": 3,
+      "cleanup_error": null,
+      "deletion_commands": [
+        "rm -f /tmp/voxshift-worker36.ABC123/stdout.jsonl /tmp/voxshift-worker36.ABC123/stderr.log /tmp/voxshift-worker36.ABC123/process.pid /tmp/voxshift-worker36.ABC123/cancel",
+        "rm -f /tmp/voxshift-worker36.ABC123/worker36 /tmp/voxshift-worker36.ABC123/guard.sh /tmp/voxshift-worker36.ABC123/stdout.jsonl /tmp/voxshift-worker36.ABC123/stderr.log /tmp/voxshift-worker36.ABC123/process.pid /tmp/voxshift-worker36.ABC123/cancel",
+        "rmdir /tmp/voxshift-worker36.ABC123"
+      ],
+      "failure": "ValueError('injected metadata rejection')",
+      "local_retained_files": [
+        "/local-evidence/00-arm-check.jsonl",
+        "/local-evidence/00-arm-check.process.pid",
+        "/local-evidence/00-arm-check.stderr.log"
+      ],
+      "pass": true,
+      "pending_remote_paths": [],
+      "preserved_remote_paths": [],
+      "retention_complete": true,
+      "status": "INCOMPLETE_hard_failure_retained_no_retry",
+      "stop_calls": 1,
+      "stop_or_retention_failed": false
+    }
+  ],
+  "conclusions": {
+    "both_deletion_paths_require_complete_retention": true,
+    "initial_spool_deletion_defect_closed": true,
+    "later_successful_stop_cannot_clear_retention_failure": true,
+    "metadata_parse_failure_only_deletes_remote_after_all_three_raw_files_are_local": true,
+    "missing_PID_keeps_cancellation_sentinel": true,
+    "nonzero_cat_and_timeout_preserve_pending_spools": true
+  },
+  "frozen_unchanged_files": {
+    "worker-device-plan36.json": "98aa60b51f5d087defe7df05660297b214504b8ecca40c36463af94c0fcfdc91",
+    "worker-guard36.sh": "4d19622eb7f7997351e6baba65f8355938ea027cf39a55a73e2784ce1d469ef4"
+  },
+  "initial_reviewed_adapter_sha256": "adfaf40ff20bd875d200d5c66ca4edd754772d7f0520e8c1a01468c94f2a4f7c",
+  "limitations": [
+    "In-memory faults do not prove real SDK timeout delivery, process termination, remote filesystem durability, absolute phase timing or device behavior.",
+    "The worker itself can emit zero/partial output after hard termination; this fix preserves available files and does not reconstruct missing rows."
+  ],
+  "method": "Unmodified AST-extracted one(), stop_owned(), and original outer except/finally blocks executed in memory with fake command/remote/files. Actual SDK transport and actual run() setup are never executed. This tests adapter cleanup decisions, not operating-system/SSH behavior.",
+  "pass": true,
+  "remaining_defects_in_reviewed_scope": [],
+  "reviewed_unix": 1798241211.283732,
+  "schema": "voxshift36-worker-retention-rereview-v1",
+  "scope": "Independent second source/control-flow review of final retention fix against initial inv066 defect; no adapter/plan/guard change, SDK import, network, device, worker/performance execution.",
+  "source_lines": {
+    "complete_retention_before_per_run_deletion": 277,
+    "initial_evidence_state": 247,
+    "nonzero_cat_rejection": 274,
+    "outer_deletion_gate": 367,
+    "outer_preserved_paths": 378,
+    "sticky_failure_and_pending_paths": 287,
+    "stop_before_retention": 266
+  }
+}

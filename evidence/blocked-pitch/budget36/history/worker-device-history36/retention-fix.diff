@@ -1,0 +1,90 @@
+--- initial-reviewed/worker-device36.py
++++ worker-device36.py
+@@ -183,6 +183,7 @@
+     remote = directory = active = None
+     failure = cleanup_error = None
+     process_stop_verified = True
++    current_run_evidence = None
+ 
+     def remaining(maximum, *, cleanup=False):
+         limit = deadline - time.monotonic() - 5  # SDK close has a five-second timeout.
+@@ -233,7 +234,7 @@
+         return {'not_launched': True}
+ 
+     def one(index, arguments):
+-        nonlocal active, process_stop_verified
++        nonlocal active, process_stop_verified, current_run_evidence
+         require(preflight() == plan, 'Local bound inputs changed between runs')
+         remaining(1)
+         tag = '00-arm-check' if index == 0 else f'{index:02d}-' + arguments[0].removeprefix('--') + '-6'
+@@ -243,6 +244,13 @@
+         process_stop_verified = False
+         row = {'tag': tag, 'arguments': arguments, 'argv': argv, 'wrapper': wrapper,
+                'expected_wrapper_cmdline_sha256': active, 'status': 'running', 'started_unix': time.time()}
++        current_run_evidence = {'tag': tag, 'retention_complete': False,
++                                'stop_or_retention_failed': False,
++                                'required_remote_paths': [directory + '/' + name for name in ('stdout.jsonl', 'stderr.log', 'process.pid')],
++                                'retained_remote_paths': [],
++                                'pending_remote_paths': [directory + '/' + name for name in ('stdout.jsonl', 'stderr.log', 'process.pid')]}
++        row['evidence_retention'] = current_run_evidence
++        report['current_run_evidence'] = current_run_evidence
+         report['runs'].append(row)
+         save()
+         error = None
+@@ -257,18 +265,30 @@
+         finally:
+             try:
+                 row['process_stop'] = stop_owned()
++                require(process_stop_verified, 'Stable exact-owned stop required before spool retention')
+                 for name in ('stdout.jsonl', 'stderr.log', 'process.pid'):
+                     target = raw_file if name == 'stdout.jsonl' else out / (tag + '.' + name)
+                     rc, raw, unused = command('cat ' + shlex.quote(directory + '/' + name),
+                                              maximum=10, optional=True, cleanup=True, raw_path=target)
+                     row[name] = {'returncode': rc, 'file': ident(target)}
++                    require(rc == 0, 'Remote evidence spool not fully retrieved: ' + directory + '/' + name)
++                    current_run_evidence['retained_remote_paths'].append(directory + '/' + name)
++                    current_run_evidence['pending_remote_paths'].remove(directory + '/' + name)
++                current_run_evidence['retention_complete'] = not current_run_evidence['pending_remote_paths']
+                 # Always stop first. Delete only exact-owned per-run artifacts.
+-                require(process_stop_verified, 'Process stop must precede artifact cleanup')
++                require(process_stop_verified and current_run_evidence['retention_complete'] and
++                        not current_run_evidence['stop_or_retention_failed'],
++                        'Stable stop and complete evidence retention must precede artifact cleanup')
+                 command('rm -f ' + shlex.join([directory + '/' + name for name in ARTIFACTS]), cleanup=True)
+                 active = None
+             except BaseException as caught:
+                 error = error or caught
+                 row['cleanup_or_retention_error'] = repr(caught)
++                current_run_evidence['stop_or_retention_failed'] = True
++                current_run_evidence['retention_complete'] = False
++                report['pending_remote_evidence_paths'] = list(current_run_evidence['pending_remote_paths'])
++                report['preserved_remote_paths'] = [directory + '/' + name for name in REMOTE_FILES]
++                report['retained_remote_directory_requires_root_review'] = directory
+             row.update(status='failed_incomplete_retained' if error else 'transport_completed', ended_unix=time.time())
+             save()
+         if error is not None:
+@@ -341,12 +361,24 @@
+                 report['final_process_stop'] = stop_owned()
+                 if directory is not None:
+                     require(process_stop_verified, 'Refuse cleanup before exact-owned stop')
++                    # A later successful stop never repairs failed spool retrieval.
++                    # Keep cancel and the owned directory until root retains/reviews
++                    # every pending stdout/stderr/PID spool; no destructive retry.
++                    require(current_run_evidence is None or (
++                        current_run_evidence['retention_complete'] and
++                        not current_run_evidence['stop_or_retention_failed']),
++                        'Refuse cleanup of unretained remote evidence: ' +
++                        repr(current_run_evidence['pending_remote_paths'] if current_run_evidence else []))
+                     command('rm -f ' + shlex.join([directory + '/' + name for name in REMOTE_FILES]), cleanup=True)
+                     command('rmdir ' + shlex.quote(directory), cleanup=True)
+                     report['owned_remote_directory_removed'] = True
+             except BaseException as caught:
+                 cleanup_error = caught
+                 report.update(cleanup_error=repr(caught), retained_remote_directory_requires_root_review=directory)
++                if directory is not None:
++                    report['preserved_remote_paths'] = [directory + '/' + name for name in REMOTE_FILES]
++                    report['pending_remote_evidence_paths'] = list(
++                        current_run_evidence['pending_remote_paths']) if current_run_evidence else []
+             # Stop was attempted above before closing the SDK control connection.
+             try:
+                 scratch = remote._tmp

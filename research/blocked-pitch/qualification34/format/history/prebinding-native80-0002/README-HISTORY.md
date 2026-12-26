@@ -1,0 +1,1 @@
+Exact prebinding metadata retained before completing Native80 receipt identities and the public hash. Native80 first actual admission and independent5478-check audit pass were accepted by root. No processor/adapter/host/test body changes.
