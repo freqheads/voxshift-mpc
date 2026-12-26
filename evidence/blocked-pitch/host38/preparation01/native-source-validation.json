@@ -1,0 +1,138 @@
+{
+  "schema": "voxshift-host38-native-source-validation-v1",
+  "status": "source_frozen_focused_checks_passed",
+  "completed_unix": 1798261488.1283,
+  "scope": "Offline actual native factory and complete callback preservation only; no device, host timing admission, install, restart or default promotion",
+  "repository_head": "bdb7539be2e2533b2cc57caa3fabbea9b0f0ee73",
+  "owned_files": {
+    "plugins/VoxShift/src/VoxShiftHostProfile.h": {
+      "sha256": "356622dff8a6532ac173c196c4145d8e4603f952afcc977377459e250044616b",
+      "bytes": 25103
+    },
+    "plugins/VoxShift/src/VoxShift.cpp": {
+      "sha256": "17229dbaffb742e5ac75fb6239f3a4d8367e571a8631a43d17db9a52c28a23d3",
+      "bytes": 42927
+    },
+    "comparison/realtime_native.py": {
+      "sha256": "9d44616952fd3900271b2b56b4928797b6ad5f98d1bbb184b24d2e1de1be1d84",
+      "bytes": 36810
+    },
+    "tests/test_renderer_selection.py": {
+      "sha256": "1fb30f87c8765df51ca83fe84135ce49488db5c780fe3f3580fe41e2919fdbd1",
+      "bytes": 7075
+    },
+    "tests/host_profile_native_probe.cpp": {
+      "sha256": "d6c77a2554e47019d12d2530498bb1f3ea92a2cbc3633154098d3e0c12f41dca",
+      "bytes": 10477
+    },
+    "tests/test_host_profile_native.py": {
+      "sha256": "25e33a0c0efa5a8bf97f87de522b1c001c6be58f04ca7025af1b0eff51bc9a43",
+      "bytes": 8167
+    }
+  },
+  "header_provenance": {
+    "explicit_development_include": "/private/tmp/voxshift-host38/dsp-lab/src/dsp_lab/include",
+    "development_repository_head": "8ab2dd68f2c4a01ec5f209355d6c2ea31759b7ec",
+    "development_repository_status": " M CMakeLists.txt\n M docs/API.md\n M docs/CPP.md\n M docs/RUNTIME_DSP.md\n M docs/RUNTIME_PROFILE.md\n M examples/README.md\n M src/dsp_lab/include/dsp_lab/runtime_profile.hpp\n M tests/test_profiling.py\n?? docs/api/thread-observation.md\n?? examples/cpp_thread_observation.cpp\n?? src/dsp_lab/include/dsp_lab/runtime_thread_observation.hpp\n?? tests/cpp/runtime_thread_observation_test.cpp\n?? tests/test_runtime_thread_observation.py\n",
+    "base_published_pin_at_assignment": "8ab2dd68f2c4a01ec5f209355d6c2ea31759b7ec",
+    "installed_distribution_version": "1.2.0.dev36",
+    "shared_headers": {
+      "runtime_profile.hpp": "f20cd1c3128e09625f09dede93d0221eeb32731710a1a333d8483e53d6fe81e7",
+      "runtime_thread_observation.hpp": "7b6d8e45299c4763459a7582e8999c98b43e71c6e08b01f18a36bb805e1ab503"
+    },
+    "claim": "Both new shared headers explicitly loaded from this development tree; not a fresh published-pin installation check"
+  },
+  "checks": [
+    {
+      "argv": [
+        "env",
+        "CXX=/private/tmp/dsp-lab-magnitude25-tools/c++",
+        "VOXSHIFT_HOST_PROFILE_INCLUDE=/private/tmp/voxshift-host38/dsp-lab/src/dsp_lab/include",
+        "/private/tmp/voxshift-hybrid37/pinned-env/bin/python",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_host_profile_native.py",
+        "-v"
+      ],
+      "returncode": 0,
+      "reported_tests": 3,
+      "reported_seconds": 15.879,
+      "output": "test_actual_entries_pcm_state_fp_allocation_and_reporting (test_host_profile_native.ActualNativeHostProfile.test_actual_entries_pcm_state_fp_allocation_and_reporting) ... ok\ntest_native_only_and_hybrid_combination_guards (test_host_profile_native.ActualNativeHostProfile.test_native_only_and_hybrid_combination_guards) ... ok\ntest_profile_storage_and_configuration_failures_preserve_audio (test_host_profile_native.ActualNativeHostProfile.test_profile_storage_and_configuration_failures_preserve_audio) ... ok\n\n----------------------------------------------------------------------\nRan 3 tests in 15.879s\n\nOK\n"
+    },
+    {
+      "argv": [
+        "env",
+        "CXX=/private/tmp/dsp-lab-magnitude25-tools/c++",
+        "VOXSHIFT_HOST_PROFILE_INCLUDE=/private/tmp/voxshift-host38/dsp-lab/src/dsp_lab/include",
+        "/private/tmp/voxshift-hybrid37/pinned-env/bin/python",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_renderer_selection.py",
+        "-v"
+      ],
+      "returncode": 0,
+      "reported_tests": 7,
+      "reported_seconds": 4.431,
+      "output": "test_engine_types_and_invalid_combinations (test_renderer_selection.CompiledRendererSelection.test_engine_types_and_invalid_combinations) ... ok\ntest_host_profile_projection_preserves_twelve_hybrid_sections (test_renderer_selection.SelectedRendererTemplate.test_host_profile_projection_preserves_twelve_hybrid_sections) ... ok\ntest_hybrid_macro_zero_projection_preserves_selected_wrapper (test_renderer_selection.SelectedRendererTemplate.test_hybrid_macro_zero_projection_preserves_selected_wrapper) ... ok\ntest_selected_wrapper_preserves_frozen_research_template (test_renderer_selection.SelectedRendererTemplate.test_selected_wrapper_preserves_frozen_research_template) ... ok\ntest_unknown_host_profile_revision_is_rejected (test_renderer_selection.SelectedRendererTemplate.test_unknown_host_profile_revision_is_rejected) ... ok\ntest_unknown_hybrid_wrapper_projection_is_rejected (test_renderer_selection.SelectedRendererTemplate.test_unknown_hybrid_wrapper_projection_is_rejected) ... ok\ntest_unknown_selector_revision_is_rejected (test_renderer_selection.SelectedRendererTemplate.test_unknown_selector_revision_is_rejected) ... ok\n\n----------------------------------------------------------------------\nRan 7 tests in 4.431s\n\nOK\n"
+    }
+  ],
+  "source_projection_sha256": {
+    "host_profile_removed": "4ee9a188646c415c353f5267c58114b5d2e43e3b48674fe091a28d9d59e15e1d",
+    "host_and_hybrid_removed": "fb6bcaa1684e6c576197c3e26675cc5869de1b5a501b2052f36e094cdee31dc9"
+  },
+  "independent_source_review": {
+    "agent": "/root/hybrid37_tracker",
+    "result": "No additional normal-contract blocker found by source inspection",
+    "scope": "Source only; no independent execution",
+    "limits": [
+      "Endpoint/counter metadata is not an atomic whole-object snapshot",
+      "Lifetime uint64 counters and uint32 endpoint generations can wrap",
+      "Host callback quiescence required before close/destruction; arbitrary concurrent callbacks unsupported"
+    ]
+  },
+  "prior_attempts_from_compaction_summary": [
+    {
+      "kind": "projection-test-initial-failure",
+      "detail": "Guarded VoxShiftHostProfile.h include initially rejected by strict projection; exact include now permitted; final seven projection/selector checks pass",
+      "raw_output_available_in_this_receipt": false
+    },
+    {
+      "kind": "initial-host38-native-run",
+      "detail": "Three tests passed before metadata/query-generation/lazy/ID strengthening; final run above supersedes it",
+      "reported_seconds": 14.4,
+      "raw_output_available_in_this_receipt": false
+    },
+    {
+      "kind": "arm32-exploratory-driver-failure",
+      "detail": "Two minimal Zig -fsyntax-only attempts failed with generic FileNotFound at line 1 before static_assert; no target atomic portability conclusion established",
+      "raw_output_available_in_this_receipt": false
+    }
+  ],
+  "receipt_generation_attempt": {
+    "initial_returncode": 1,
+    "initial_error": "ModuleNotFoundError: No module named 'parameter100_native'",
+    "resolution": "Added repository comparison directory to Python import path; no source change or test rerun"
+  },
+  "artifact_cleanup": {
+    "mechanism": "Each native test uses dsp_lab.workspace.audio_workspace context managers",
+    "test_contexts_returned_normally": true,
+    "retained_audio": false,
+    "retained_test_binaries": false
+  },
+  "remaining_integration_gates": [
+    "Fresh published matching DSP Lab installation",
+    "Actual SDK native/ARM32/ARM64 compile and link with lock-free assertion retained",
+    "Full integrated root package/output preservation recipe",
+    "Separate reviewed hardware trial if authorized"
+  ]
+}

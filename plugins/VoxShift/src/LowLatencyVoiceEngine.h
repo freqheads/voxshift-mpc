@@ -7,6 +7,15 @@
 #include "CyclePhasePolicy.h"
 #include "CycleResidualPhasePolicy.h"
 #include "AdaptiveVoiceTracker.h"
+#if VOXSHIFT_HYBRID_ANALYSIS_WORKER
+#if VOXSHIFT_RUNTIME_PROFILE != 3 || VOXSHIFT_RESEARCH_PITCH_BACKEND != 6
+#error Hybrid_analysis_requires_profile3_and_blocked_pitch_backend6
+#endif
+#if VOXSHIFT_RESEARCH_NEGATIVE_DIFFERENCE_REPAIR
+#error Hybrid_analysis_negative_difference_repair_is_not_qualified
+#endif
+#include "HybridVoiceTracker.h"
+#endif
 #include "VoiceAnalysisReference.h"
 #include <dsp_lab/runtime_pitch.hpp>
 #include <dsp_lab/runtime_delay.hpp>
@@ -354,7 +363,11 @@ class RealtimeEngine {
 #else
     dsp_lab::runtime::RollingYin pitchTracker_;
 #endif
+#if VOXSHIFT_HYBRID_ANALYSIS_WORKER
+    HybridVoiceTracker adaptivePitchTracker_;
+#else
     AdaptiveVoiceTracker adaptivePitchTracker_;
+#endif
     VoiceAnalysisReference analysisReference_;
     // Explicit experimental acceptance bounds. Observed nearest-branch motion
     // <=.25 cycles and <=20ms is necessary, never proof of no hidden turn.
@@ -1114,7 +1127,36 @@ class RealtimeEngine {
 
   public:
     int latencySamples()const noexcept{return Delay;}
+#if VOXSHIFT_HYBRID_ANALYSIS_WORKER
+    // SUSPENDED adapter lifecycle only. prepare/reset never create or join a
+    // thread; callers must stop before reprepare and start before processing.
+    bool startPitchAnalysisWorker(){return settings_.adaptivePitchAnalysis&&adaptivePitchTracker_.startWorker();}
+    void stopPitchAnalysisWorker(){adaptivePitchTracker_.stopWorker();}
+    bool pitchAnalysisWorkerReady()const noexcept{return adaptivePitchTracker_.ready();}
+    auto pitchAnalysisWorkerObservation()const noexcept{return adaptivePitchTracker_.observation();}
+    // One call at the actual outer callback end, including a reset that broke
+    // the128-sample packet grid. Transfers only already-observed input samples.
+    void endPitchAnalysisBlock()noexcept{adaptivePitchTracker_.flushPendingAnalysis();}
+#if defined(VOXSHIFT_HYBRID_TEST_ACCESS) && VOXSHIFT_HYBRID_TEST_ACCESS
+    // Test-only deterministic replay observes detached accepted payloads and
+    // their actual local adoption clock. It never moves the audible timeline.
+    void setPitchAnalysisDeliveryObserver(HybridVoiceTracker::DeliveryObserver observer,void* context)noexcept{
+        adaptivePitchTracker_.setDeliveryObserver(observer,context);
+    }
+    void setPitchAnalysisReplayMode(bool replay)noexcept{adaptivePitchTracker_.setReplayMode(replay);}
+    bool setPitchAnalysisSynchronousOracleForTest(bool enabled){
+        return adaptivePitchTracker_.setSynchronousOracleForTest(enabled);
+    }
+    bool setPitchAnalysisReplayDeliveries(const HybridVoiceYinResponse* responses,std::size_t count)noexcept{
+        return adaptivePitchTracker_.setReplayDeliveries(responses,count);
+    }
+#endif
+#endif
     void prepare(float sampleRate,const RealtimeSettings& settings={}){
+#if VOXSHIFT_HYBRID_ANALYSIS_WORKER
+        if(adaptivePitchTracker_.ready()||!settings.adaptivePitchAnalysis)
+            throw std::invalid_argument("Hybrid analysis requires suspended adaptive preparation");
+#endif
         if(!std::isfinite(sampleRate)||!std::isfinite(settings.maxCaptureIntervalMs)
             ||settings.maxCaptureIntervalMs<0.||settings.maxCaptureIntervalMs>5.
             ||!std::isfinite(settings.modelGainTimeSeconds)||settings.modelGainTimeSeconds<=0.

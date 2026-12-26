@@ -107,6 +107,17 @@ Record CPU IDs and scheduling exposure when comparing device timings; unequal
 placement is a confound, not evidence of an algorithmic speedup. Preserve every
 miss in the declared admission gate.
 
+The optional [hybrid analysis experiment](docs/ROLLING_HYBRID37.md) keeps fast
+crossings local and transfers every full-range estimate with source clocks.
+Its same-sample test oracle matches complete output, but actual asynchronous
+delivery currently fails signal-quality gates. Do not promote it from component
+timings or exact own-run replay alone. Flush owned partial input at the real
+callback end after resets; never pad or advance its source clock. Native worker
+lifecycle diagnostics include a sticky lifetime violation count (`VxPw`, value3)
+which must be zero on a fresh qualification instance, even when readiness later
+recovers. Test-only synchronous oracle/replay paths are not asynchronous CPU
+results.
+
 Builds do not install plugins or restart applications. Follow the user's
 existing authorization for an install; stage and verify the complete package
 or VST3 bundle first. Preserve an installed version for rollback. Obtain a

@@ -26,6 +26,8 @@ effect for MPC standalone and VST3, with an optional MPC desktop build.
 | Review rolling qualification and remaining blockers | [Rolling campaign status](ROLLING100_STATUS.md) |
 | Review the latest adaptive DSP and analysis-thread measurements | [Adaptive CPU follow-up](ROLLING_BUDGET36.md) |
 | Check startup, continuous processing and silence/resume timing | [Practical rolling lifecycle checks](ROLLING_PRACTICAL35.md) |
+| Evaluate the optional analysis worker and source-time replay | [Hybrid analysis experiment](ROLLING_HYBRID37.md) |
+| Observe actual MPC callback scheduling without changing DSP | [Installed callback diagnostic](ROLLING_HOST38.md) |
 | Review callback efficiency and current low-frequency limits | [Rolling efficiency qualification](THROUGHPUT100_STATUS.md) |
 | Evaluate immediate dry fallback below an estimated 110 Hz | [Rolling 110 Hz routing](ROLLING_110HZ_ROUTING.md) |
 | Follow the next latency and callback study | [Rolling latency follow-on study](ROLLING_LATENCY_ROUND2.md) |

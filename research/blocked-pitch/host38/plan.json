@@ -1,0 +1,130 @@
+{
+  "schema": "voxshift-host38-installed-callback-observation-plan-v1",
+  "status": "FROZEN_OBSERVATION_METHOD_before_any_Host38_profile_capture",
+  "frozen_utc": "2026-12-26T04:42:51Z",
+  "objective": "Observe the real installed MPC VoxShift callback TID, entry/exit CPU IDs, callback thread CPU and worker-read scheduling provenance at 44100 Hz / 128 frames, without changing DSP, scheduling or affinity. This is diagnostic observation, not full-wrapper deadline, sound or production admission.",
+  "capture_authorization": "None is conferred by this plan. Root coordinates any device window, existing installation authorization and a fresh saved-project confirmation immediately before an authorized restart.",
+  "execution_binding": {
+    "required_before_capture": true,
+    "manifest_immutable_after_capture": true,
+    "required_fields": [
+      "frozen plan SHA-256 and execution ID",
+      "actual VoxShift source and patch hashes",
+      "published DSP Lab full commit, actual included headers and toolchain provenance",
+      "compiler identity, architecture, complete commands/definitions and dependency files",
+      "profiling-disabled and enabled binary hashes and exact output/control/FP comparison receipt",
+      "complete diagnostic package content hashes and selected installed drive/folder identities",
+      "previous complete installed package and rollback ZIP content hashes",
+      "actual profile flag, directory, build tag, unique session IDs and clock scope boundary",
+      "exact synthetic input hashes, sample rate, frame count, controls, instance count and bounded ordered operator sequence",
+      "expected startup/load/play/silence/stop boundaries and maximum observation window",
+      "fresh device-owner ACKs, explicit START/END and restart saved-project confirmation if applicable"
+    ],
+    "rule": "The execution manifest binds source, artifact and finite operator/input details before any output from that execution; it cannot relax this plan, replace retained failures, introduce favorable retries or retroactively bind older captures."
+  },
+  "baseline_constraints": {
+    "prepared37_gate": "FAILED_RETAINED",
+    "prepared37_callbacks_per_role": 64777,
+    "reference37_wall_cost_misses": 218,
+    "reference37_max_wall_cost_ms": 6.420928,
+    "prepared37_wall_cost_misses": 530,
+    "prepared37_max_wall_cost_ms": 6.239799,
+    "reference37_wall_and_process_cpu_misses": 215,
+    "prepared37_wall_and_process_cpu_misses": 503,
+    "hybrid37_quality_gate": "FAILED_RETAINED",
+    "interpretation": "Earlier complete SDK probes are not installed-app callback identity evidence. CPU0..3 miss exposure cannot justify exclusions, pinning, causal speedup or promotion. Host38 cannot clear prior signal/deadline failures."
+  },
+  "unchanged_contracts": [
+    "13 parameter identities/order and seven programs",
+    "native identity and saved-state format",
+    "ordinary Studio default and root-frozen synchronous experimental composition",
+    "production precision, contraction, denormal/nonfinite and caller FP behavior",
+    "full-band independent stereo audible channels",
+    "no added audio output queue or audio rendering worker",
+    "no scheduler, priority, affinity, governor or host-buffer changes"
+  ],
+  "proposed_implementation_binding": {
+    "native_only": true,
+    "hybrid_worker_compatible": false,
+    "default_macro": { "VOXSHIFT_HOST_PROFILE": 0 },
+    "enabled_macro": { "VOXSHIFT_HOST_PROFILE": 1 },
+    "directory_macro": "VOXSHIFT_HOST_PROFILE_DIRECTORY",
+    "proposed_directory": "/tmp/voxshift-host-profile38",
+    "tag_macro": "VOXSHIFT_HOST_PROFILE_TAG",
+    "proposed_tag": "voxshift-host38",
+    "shared_session": "dsp_lab::profile::Session<9,8,2048,dsp_lab::profile::ThreadClock>",
+    "contexts": "Observed entry CPU0..7 and explicit unknown; never exclusive residency.",
+    "settings": "Eight normalized diagnostic settings; preserve all 13 parameters separately. Last-seen values are not an automation transcript.",
+    "actual_definitions": "Must be verified in immutable execution manifest; proposed names/settings are not evidence of compiled or installed behavior."
+  },
+  "transport": {
+    "primary_rate_hz": 44100,
+    "primary_frames": 128,
+    "period_ms": 2.9024943310657596,
+    "headroom_fraction": 0.2,
+    "max_cost_with_headroom_ms": 2.321995464852608,
+    "cold_inclusive": true,
+    "first_callback_index": 0,
+    "warmup_excluded_callbacks": 0,
+    "all_cpus_included": true,
+    "unknown_cpu_included": true,
+    "fixed_delay_gain_phase_or_polarity_fit": false,
+    "overhead_subtracted": false,
+    "audio_source": "Generated synthetic only on MPC; private/user vocals, renders and references remain Mac-only.",
+    "device_recording": false
+  },
+  "measurement": {
+    "intended_boundary": "AudioScope begins before entry TID/CPU query and ends after exit query plus fixed metadata/settings work, enclosing the entire actual mpc::detail::processReplacing trampoline including callback-reachable lazy prepare/reset. Bind boundaries and remaining exclusions to compiled source before capture.",
+    "wall_clock": "DSP Lab ThreadClock monotonic wall time with explicit validity",
+    "callback_cpu_clock": "CLOCK_THREAD_CPUTIME_ID of the actual callback, explicit validity",
+    "process_cpu": "Whole MPC application CPU sampled by the profiler service over its interval; not callback-thread or VoxShift-exclusive CPU.",
+    "entry_exit_identity": "Actual callback observe_current_thread(), retaining real TID/CPU and independent validity/error fields.",
+    "clock_reads_callback_only": 4,
+    "clock_reads_callback_plus_core": 8,
+    "self_reporting_tail_excluded": true,
+    "excluded_tail": "AudioScope closes before enqueue; final clock-return tail, publication and subsequent callback-return work are not measured.",
+    "empty_scope_calibration": "Report; never subtract or fit.",
+    "available_summary": ["count", "mean", "maximum", "overrun counters", "frame/rate extrema", "last-seen settings"],
+    "unavailable_from_aggregates": ["raw callback rows", "p50/p95/p99/p99.9", "complete automation history", "arrival/completion lateness", "host xruns"],
+    "counter_comparator": "Current Session overrun counters use cost > period; unchanged campaign miss gate uses cost >= period. Inspect maximum explicitly and disclose the difference.",
+    "performance_interpretation": "Any measured max >= period or >80% period retains the corresponding failed measured-interval gate. Zero aggregate overruns and max <=80% period are observations only, not complete-wrapper admission because the reporting tail is excluded."
+  },
+  "scheduling_provenance": {
+    "callback_helper": "dsp_lab::profile::observe_current_thread()",
+    "worker_helper": "dsp_lab::profile::observe_linux_thread_schedule(actual_observed_tid)",
+    "must_retain": ["TID", "CPU before/after", "independent validity and errno-valued errors", "policy", "priority", "complete allowed CPU list/count", "query sequence/timestamps or bounded report context", "TID changes", "endpoint migrations", "unknown exposure", "all stale/incomplete states"],
+    "tid_change": "Sticky incomplete until actual new TID has a successful worker snapshot. Fixed16 no-eviction actual callback TID slots retain distinct identities; overflow, missed identities and any pending/error provenance remain incomplete. Latest metadata cannot recreate intermediate TIDs.",
+    "forbidden_substitutions": ["profiler/service TID", "process leader", "task selected only by audio-like name", "presumed fixed host thread"],
+    "limitations": ["Separate OS queries are not an atomic scheduling history.", "Thread exit, TID reuse and concurrent policy/affinity changes are not solved.", "Entry/exit CPU equality does not exclude interior migrations.", "CPU contexts mean observed entry CPU, not exclusive residency.", "macOS CPU unsupported status cannot be called Linux CPU evidence."],
+    "mutation": "Read-only; no scheduling/priority/affinity setters or CPU-conditioned alternative gate."
+  },
+  "lifecycle": {
+    "callback": "Bounded single producer only; no filesystem/statistics serialization, thread start/join/wait or fallback to profiler service.",
+    "service": "One serialized worker owns configure/drain/stats/schedule queries/files; start/stop/final drain/join only at suspended serialized lifecycle boundaries.",
+    "audio_on_profile_failure": "Ordinary audio path remains unchanged; publish sticky unmeasured/failure status.",
+    "reset_prepare": "May be reached lazily from the callback and must not create/join/wait/service the profiler.",
+    "final_receipt": "Must be final and fully drained; live partial summaries cannot prove complete queue delivery."
+  },
+  "observation_completeness": {
+    "invocation_zero_included": true,
+    "accounting": "Reconcile lifetime trampoline invocations with recorded, dropped, invalid and unmeasured callbacks; no omission before playback, during silence or at startup/reset/shutdown.",
+    "required_zero": ["unmeasured callbacks", "dropped audio records", "invalid context records", "unsupported/failed wall or callback-thread clock reads", "unknown/invalid TID or CPU observations", "unresolved/missed TID scheduling provenance", "report/file failures", "lifecycle/overlap violations"],
+    "exact_configuration": "All primary callback rate minima/maxima are 44100 and frame minima/maxima are 128; changes are visible failed/separate observations, not excluded rows.",
+    "no_qualification_claim": "Even a complete finite observation does not qualify full workloads, physical monitoring latency, listening, output quality, uninstrumented CPU or complete-wrapper zero misses."
+  },
+  "package_and_export": {
+    "normal_package": "plugins/VoxShift/dist/voxshift-0.2.0-mpc.zip",
+    "complete_folder": "FreqHeads - VST - VoxShift",
+    "preserve_together": ["plugin.json", "version.xml", "VST", "Plugin Skins"],
+    "drive_selection": "Fresh authorized inventory; never assume another plugin's drive/path.",
+    "rollback": "Retain exact previous complete package/ZIP outside all scan folders, with content hashes, before an authorized update.",
+    "sdk_plugin_export": "python scripts/mpc_remote.py HOST --drive DRIVE export 'FreqHeads - VST - VoxShift' --out LOCAL_ROLLBACK_DIRECTORY",
+    "profile_export": "Current SDK CLI has no logs command and plugin export excludes external /tmp logs. Root uses existing SDK Remote.run/text for an explicitly reviewed read-only exact-session inventory/export, binding remote/local sizes/hashes and session/build identities.",
+    "restart": "Root follows existing user install authorization and obtains fresh saved-project confirmation immediately before restart; build success alone causes no install/restart.",
+    "post_update": "Verify complete installed package content and supported doctor/readback; retain separate deployment and profile receipts."
+  },
+  "retention": {
+    "retain": ["frozen plan and execution manifest", "source/header/compiler/dependency/binary hashes", "complete package/install/rollback hashes", "scalar session and metadata files", "operator sequence", "failed/partial attempts", "completeness/verdict and cleanup receipts"],
+    "cleanup": "After durable useful evidence, remove only this execution's verified owned scratch, generated synthetic copies and disposable builds. Preserve active work, other owners, source/Git/environments and retained release/rollback packages. Device cleanup requires root's exact-owned authorization."
+  }
+}

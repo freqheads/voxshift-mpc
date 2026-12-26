@@ -19,12 +19,16 @@ ap.add_argument('--renderer', choices=('rolling', 'rolling-independent', 'studio
                 help='Build-time renderer: Studio default, rolling shared tracker, or rolling-independent guided stereo')
 ap.add_argument('--runtime-profile', choices=tuple(runtime_build.policies()),
                 help='Explicit experimental runtime composition; non-strict choices require --renderer rolling')
+ap.add_argument('--hybrid-analysis-worker', action='store_true',
+                help='Research-only detached YIN worker; requires rolling and paired-session; does not qualify production use')
 ap.add_argument('--print-build-policy', action='store_true',
                 help='Print requested settings only and exit before skin generation, compilation or packaging')
 ap.add_argument('--formant-model', choices=('original', 'minimum-phase', 'psola'), default='original',
                 help='Opt-in research DSP; experimental models require --native and are not packaged')
 args = ap.parse_args()
 renderer = args.renderer or 'studio'
+if args.hybrid_analysis_worker and (renderer != 'rolling' or args.runtime_profile != 'paired-session'):
+    ap.error('--hybrid-analysis-worker requires --renderer rolling --runtime-profile paired-session')
 if args.formant_model != 'original' and renderer != 'studio':
     ap.error('Experimental formant models require --renderer studio')
 if args.native and args.desktop:
@@ -36,8 +40,12 @@ try:
         formant_model=args.formant_model, explicit=args.runtime_profile is not None)
 except ValueError as error:
     ap.error(str(error))
+if args.hybrid_analysis_worker:
+    runtime['hybrid_analysis_worker'] = True
+requested_definitions = runtime_build.definitions(runtime)
 if args.print_build_policy:
-    print(json.dumps({'requested': runtime, 'requested_definitions': runtime_build.definitions(runtime),
+    print(json.dumps({'requested': runtime, 'requested_definitions': requested_definitions,
+        'hybrid_analysis_worker': args.hybrid_analysis_worker,
         'compiled_policy_verified': False, 'planning_only': True}, indent=2))
     raise SystemExit(0)
 if args.runtime_profile is not None:
@@ -63,7 +71,7 @@ if previous_skins.exists():
 cmd = [sys.executable, 'scripts/build.py', project,
        '--define', 'VOXSHIFT_STUDIO_RENDERER=' + str(int(renderer == 'studio')),
        '--define', 'VOXSHIFT_GUIDED_STEREO_RENDERER=' + str(int(renderer == 'rolling-independent'))]
-for definition in runtime_build.definitions(runtime):
+for definition in requested_definitions:
     cmd += ['--define', definition]
 if args.formant_model != 'original':
     model = {'minimum-phase': 1, 'psola': 2}[args.formant_model]

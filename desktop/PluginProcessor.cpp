@@ -90,7 +90,13 @@ public:
         setLatencySamples(dsp.info().latencySamples);
         startTimerHz(30);
     }
-    ~VoxShiftProcessor() override { stopTimer(); }
+    ~VoxShiftProcessor() override {
+        stopTimer();
+#if VOXSHIFT_HYBRID_ANALYSIS_WORKER
+        // The host must have returned all callbacks before destroying us.
+        dsp.stopPitchAnalysisWorker();
+#endif
+    }
     const juce::String getName() const override { return "VoxShift"; }
     bool acceptsMidi() const override { return false; }
     bool producesMidi() const override { return false; }
@@ -107,11 +113,23 @@ public:
             && (channels == juce::AudioChannelSet::mono() || channels == juce::AudioChannelSet::stereo());
     }
     void prepareToPlay(double sampleRate, int maximumBlockSize) override {
+#if VOXSHIFT_HYBRID_ANALYSIS_WORKER
+        // Some hosts prepare again without releaseResources. Both lifecycle
+        // hooks require suspended processing; no callback creates/joins a worker.
+        if (!dsp.stopPitchAnalysisWorker()) return;
+#endif
         dsp.prepare(sampleRate, maximumBlockSize);
         resetPending.store(false, std::memory_order_release);
         setLatencySamples(dsp.info().latencySamples);
+#if VOXSHIFT_HYBRID_ANALYSIS_WORKER
+        dsp.startPitchAnalysisWorker();
+#endif
     }
-    void releaseResources() override {}
+    void releaseResources() override {
+#if VOXSHIFT_HYBRID_ANALYSIS_WORKER
+        dsp.stopPitchAnalysisWorker();
+#endif
+    }
     void reset() override { resetPending.store(true, std::memory_order_release); }
     void processBlock(juce::AudioBuffer<float>& audio, juce::MidiBuffer&) override { process(audio, false); }
     void processBlockBypassed(juce::AudioBuffer<float>& audio, juce::MidiBuffer&) override {
@@ -206,7 +224,9 @@ private:
     }
     void process(juce::AudioBuffer<float>& audio, bool forceBypass) {
         mpc::ScopedDenormalsOff noDenormals;
+#if !VOXSHIFT_HYBRID_ANALYSIS_WORKER
         if (resetPending.exchange(false, std::memory_order_acq_rel)) dsp.reset();
+#endif
         std::array<const float*, 2> inputs{};
         std::array<float*, 2> outputs{};
         const int channels = juce::jmin(2, audio.getNumChannels());
@@ -215,6 +235,15 @@ private:
         context.inputs = inputs.data(); context.outputs = outputs.data();
         context.numInputs = channels; context.numOutputs = channels;
         context.numFrames = audio.getNumSamples(); context.sampleRate = getSampleRate();
+#if VOXSHIFT_HYBRID_ANALYSIS_WORKER
+        // Include the deferred state/program reset in the callback-owned role.
+        if (!dsp.beginPitchAnalysisCallback(context.sampleRate, context.numFrames)) {
+            dsp.renderUnavailablePitchAnalysis(context);
+            return;
+        }
+        struct Scope { VoxShift& source; ~Scope() { source.endPitchAnalysisCallback(); } } scope{dsp};
+        if (resetPending.exchange(false, std::memory_order_acq_rel)) dsp.reset();
+#endif
         dsp.processWithBypass(context, forceBypass);
     }
     VoxShift dsp;

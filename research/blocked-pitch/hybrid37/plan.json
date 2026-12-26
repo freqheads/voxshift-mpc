@@ -1,0 +1,597 @@
+{
+  "schema": "voxshift-hybrid37-native-functional-quality-plan-v1",
+  "status": "FROZEN_before_candidate_output",
+  "frozen_utc": "2026-12-26T03:21:16Z",
+  "objective": "Qualify optional complete RealtimeEngine with callback-local crossings and asynchronous full-range YIN. Preserve the ordinary synchronous default exactly; assess asynchronous schedule-dependent signal differences under unchanged numerical/quality limits. Component timings do not qualify the complete plugin.",
+  "baseline": {
+    "voxshift_commit": "bdb7539be2e2533b2cc57caa3fabbea9b0f0ee73",
+    "dsp_lab_pin": "8ab2dd68f2c4a01ec5f209355d6c2ea31759b7ec",
+    "renderer": "rolling common tracker",
+    "measured_composition_source": {
+      "path": "evidence/blocked-pitch/budget36/integration/actual-compiled-dependency-proof.json",
+      "sha256": "20ed34fe73d1f3028220b2c7e5786b1225e49b8c0823e6d435c79903d59c8044"
+    },
+    "default_build_macro": {
+      "VOXSHIFT_HYBRID_ANALYSIS_WORKER": 0
+    },
+    "candidate_macro": {
+      "VOXSHIFT_HYBRID_ANALYSIS_WORKER": 1
+    },
+    "unchanged_contracts": [
+      "13 native parameter IDs/order",
+      "7 programs",
+      "saved-state and native/VST3 identities",
+      "Studio ordinary default",
+      "rolling settings and full-range65..1000Hz search",
+      "raw full-band independent stereo audible channels",
+      "zero fixed audio-output queue",
+      "production contraction/precision/denormal/nonfinite policy"
+    ]
+  },
+  "execution_binding": "Before any capture in a fresh execution, retain an immutable manifest with actual source/header/compiler/flags/dependency/probe/binary/input hashes and DSP Lab provenance. The manifest supplements this frozen case/policy plan and cannot alter it. No candidate output existed in this task when this plan was frozen.",
+  "transport": {
+    "primary_rate": 44100,
+    "primary_block": 128,
+    "startup_included": true,
+    "warmup_excluded_callbacks": 0,
+    "preroll_and_tail_included": true,
+    "numerical_offset_samples": 0,
+    "fitted_delay_gain_phase_polarity": false,
+    "normalization": false,
+    "source_audio": "synthetic; private authorized local audio remains Mac-only",
+    "shared_helpers": [
+      "dsp_lab.hosts.render_float32",
+      "dsp_lab.signals",
+      "dsp_lab.metrics",
+      "dsp_lab.quality",
+      "dsp_lab.provenance.ArtifactSnapshot/sha256/toolchain/write_json",
+      "dsp_lab.workspace.audio_workspace",
+      "dsp_lab.benchmark and callback_cadence.hpp for separately authorized full-callback timings"
+    ]
+  },
+  "roles": [
+    {
+      "id": "old-sync",
+      "purpose": "Frozen baseline bdb source compiled with all hybrid definitions absent."
+    },
+    {
+      "id": "new-sync",
+      "purpose": "New source, hybrid0; complete PCM/stems and detached observer fields exactly match old-sync on every case. No fuzzy replacement of this gate."
+    },
+    {
+      "id": "hybrid-async",
+      "purpose": "New source, hybrid1; preallocate and prepare, start worker outside tick, process full engine PCM and record accepted deliveries with actual adoption source coordinate."
+    },
+    {
+      "id": "hybrid-replay",
+      "purpose": "Fresh same hybrid engine, worker not started, replay captured owned accepted result payloads at identical source coordinate/epoch. Complete float32 PCM, stems and detached observer must exactly reproduce hybrid-async. Empty ticks must not submit or drain a live worker."
+    },
+    {
+      "id": "hybrid-fake",
+      "purpose": "Deterministic fixed-delay/reordering/reset/drop controls using the same owned payload path; validate expiry/epoch/source-time contracts, not performance."
+    }
+  ],
+  "delivery_transcript": {
+    "required": true,
+    "record": "Every accepted worker response, exact source count at adoption, reset epoch/configuration, sourceBegin/sourceEnd/origin/serial, all detached selection events/terminal state used by resolver. Owned values only; no live history/curve pointers. Observer writes preallocated capacity and fails on overflow. Record rejected/drop/expiry counters separately.",
+    "replay": "Deliver at identical current source count AFTER the same current local-crossing tick. Max4 drained responses per source tick is retained. Replay with no live worker and require complete PCM/stem/observer equality. Preserve intermediate events and FP/allocation flags, not only last response.",
+    "lifecycle": "Creation/start/stop/join outside tick and callback-reachable reset/prepare. Tick/reset may advance epochs but may not create/join. Old-epoch results cannot be adopted; starvation must not promote missing full-range evidence or restamp old evidence as current.",
+    "schedule_dependence": "A fresh unpaced async run is not an exact oracle for paced async output. Exact own-run oracle is transcript replay; separate baseline-relative numerical/quality gates remain mandatory."
+  },
+  "functional_cohort": {
+    "tone_grid": {
+      "hz": [
+        65,
+        90,
+        109.5,
+        110,
+        110.5,
+        220,
+        344,
+        345,
+        440,
+        800,
+        880,
+        1000
+      ],
+      "excitation": [
+        "sine",
+        "rich harmonic"
+      ],
+      "controls": [
+        {
+          "pitch": -12,
+          "formant": 12
+        },
+        {
+          "pitch": 12,
+          "formant": -12
+        }
+      ],
+      "duration_seconds": 0.5,
+      "tail_seconds": 0.1,
+      "analysis_support": "All65..1000Hz remain tracked; below110Hz and unconfirmed input should retain established current-sample full-band render release, not force models. Rich1000Hz source calibration may retain known half-frequency failure; inconclusive/failed calibration is never counted as absolute-pitch pass."
+    },
+    "stereo": {
+      "hz": 220,
+      "duration_seconds": 0.5,
+      "tail_seconds": 0.1,
+      "cases": [
+        "equal",
+        "right_phase0.7_level0.7",
+        "opposite",
+        "left_only",
+        "right_only",
+        "left_to_right_energy_switch",
+        "dominant_right_DC",
+        "dominant_right_offband"
+      ],
+      "contract": "Common-source stereo only. Independent-note stress retained outside contract, never relabeled passing."
+    },
+    "source_changes": {
+      "duration_seconds": 0.6,
+      "tail_seconds": 0.1,
+      "cases": [
+        "65_to880",
+        "880_to65",
+        "109.5_to110.5",
+        "110.5_to109.5",
+        "220_to440",
+        "rich220_missing_fundamental",
+        "rich220_dominant_fourth",
+        "220_AM5Hz",
+        "zero",
+        "quiet_normal_and_subnormal_tail",
+        "finite_impulse_then_zero",
+        "nonfinite_injection"
+      ]
+    },
+    "lifecycle_controls": {
+      "duration_seconds": 0.6,
+      "tail_seconds": 0.1,
+      "cases": [
+        "reset_at_half",
+        "reset_with_pending_response",
+        "suspended_stop_reset_start",
+        "reprepare44100_48000_44100_suspended",
+        "mode_transpose_quantize_robot",
+        "pitch_formant_extremes",
+        "Link_both_gesture_directions",
+        "Drive0_100",
+        "Mix0_to100",
+        "Bypass_to_active",
+        "neutral_to_active",
+        "interleaved_two_instances"
+      ],
+      "partitions": [
+        1,
+        37,
+        128,
+        511
+      ],
+      "secondary_rates": [
+        8000,
+        48000,
+        96000,
+        192000
+      ],
+      "scope": "Cross-product only where documented by the run manifest before output. Primary44.1/128 all cases required. Secondary finite lifecycle/partition witnesses supplement, never replace primary."
+    },
+    "nonfinite_injection": {
+      "samples": [
+        13,
+        17,
+        21,
+        25,
+        29
+      ],
+      "values": [
+        "L=NaN",
+        "R=+infinity",
+        "L=-infinity",
+        "R=1e20",
+        "L=-1e20"
+      ],
+      "comparison": "Inject inside plugin-specific probe after shared finite transport; exact same injection in all roles. Require finite full outputs and preserve established sanitized/clamped behavior. Do not pass nonfinite data through render_float32 finite-input validation."
+    }
+  },
+  "unchanged_quality": {
+    "full_original20": {
+      "plan": {
+        "path": "evidence/blocked-pitch/qualification34/bindings-and-processes/native-plan34.json",
+        "sha256": "4d06ff4e17238fa729b53c691f157b4858a3427929c440d150c90777f028cf99"
+      },
+      "rate": 44100,
+      "block": 128,
+      "frames": 293120,
+      "original_warmup_is_retained_audio": 242,
+      "original_measured_callbacks": 2048,
+      "cases": [
+        {
+          "id": "rich-65-p-12",
+          "hz": 65.0,
+          "fixture": "rich",
+          "pitch": -12,
+          "formant": 12,
+          "mode": 0,
+          "drive": 0,
+          "mix": 100,
+          "bypass": 0,
+          "link": 0,
+          "output": 0,
+          "generated_synthetic_sha256": "db801b959e78d761fe1647ec563666ed60180a58db65fda439091f8134fcb191"
+        },
+        {
+          "id": "rich-65-p+12",
+          "hz": 65.0,
+          "fixture": "rich",
+          "pitch": 12,
+          "formant": -12,
+          "mode": 0,
+          "drive": 0,
+          "mix": 100,
+          "bypass": 0,
+          "link": 0,
+          "output": 0,
+          "generated_synthetic_sha256": "db801b959e78d761fe1647ec563666ed60180a58db65fda439091f8134fcb191"
+        },
+        {
+          "id": "rich-90-p-12",
+          "hz": 90.0,
+          "fixture": "rich",
+          "pitch": -12,
+          "formant": 12,
+          "mode": 0,
+          "drive": 0,
+          "mix": 100,
+          "bypass": 0,
+          "link": 0,
+          "output": 0,
+          "generated_synthetic_sha256": "4f80d39b7008eb0e8879bb65dd881b8876cf29aa90b536e883c251ec1f2eea3a"
+        },
+        {
+          "id": "rich-90-p+12",
+          "hz": 90.0,
+          "fixture": "rich",
+          "pitch": 12,
+          "formant": -12,
+          "mode": 0,
+          "drive": 0,
+          "mix": 100,
+          "bypass": 0,
+          "link": 0,
+          "output": 0,
+          "generated_synthetic_sha256": "4f80d39b7008eb0e8879bb65dd881b8876cf29aa90b536e883c251ec1f2eea3a"
+        },
+        {
+          "id": "rich-109.5-p-12",
+          "hz": 109.5,
+          "fixture": "boundary-hf",
+          "pitch": -12,
+          "formant": 12,
+          "mode": 0,
+          "drive": 0,
+          "mix": 100,
+          "bypass": 0,
+          "link": 0,
+          "output": 0,
+          "generated_synthetic_sha256": "5681f19416b81b6b6d196c4a4df80008a4937c58f7939d2cae0d13dae3f97348"
+        },
+        {
+          "id": "rich-109.5-p+12",
+          "hz": 109.5,
+          "fixture": "boundary-hf",
+          "pitch": 12,
+          "formant": -12,
+          "mode": 0,
+          "drive": 0,
+          "mix": 100,
+          "bypass": 0,
+          "link": 0,
+          "output": 0,
+          "generated_synthetic_sha256": "5681f19416b81b6b6d196c4a4df80008a4937c58f7939d2cae0d13dae3f97348"
+        },
+        {
+          "id": "rich-110.5-p-12",
+          "hz": 110.5,
+          "fixture": "rich",
+          "pitch": -12,
+          "formant": 12,
+          "mode": 0,
+          "drive": 0,
+          "mix": 100,
+          "bypass": 0,
+          "link": 0,
+          "output": 0,
+          "generated_synthetic_sha256": "fd91bd08c9a957cb74a0594004ded5ae83deb0d5b049a87a185d03a2da5ca7d8"
+        },
+        {
+          "id": "rich-110.5-p+12",
+          "hz": 110.5,
+          "fixture": "rich",
+          "pitch": 12,
+          "formant": -12,
+          "mode": 0,
+          "drive": 0,
+          "mix": 100,
+          "bypass": 0,
+          "link": 0,
+          "output": 0,
+          "generated_synthetic_sha256": "fd91bd08c9a957cb74a0594004ded5ae83deb0d5b049a87a185d03a2da5ca7d8"
+        },
+        {
+          "id": "rich-220-p-12",
+          "hz": 220.0,
+          "fixture": "rich",
+          "pitch": -12,
+          "formant": 12,
+          "mode": 0,
+          "drive": 0,
+          "mix": 100,
+          "bypass": 0,
+          "link": 0,
+          "output": 0,
+          "generated_synthetic_sha256": "26fe6ea571aa7cbbe930462624a2126e6b42684f408d3c2a289415fee34917ac"
+        },
+        {
+          "id": "rich-220-p+12",
+          "hz": 220.0,
+          "fixture": "rich",
+          "pitch": 12,
+          "formant": -12,
+          "mode": 0,
+          "drive": 0,
+          "mix": 100,
+          "bypass": 0,
+          "link": 0,
+          "output": 0,
+          "generated_synthetic_sha256": "26fe6ea571aa7cbbe930462624a2126e6b42684f408d3c2a289415fee34917ac"
+        },
+        {
+          "id": "rich-800-p-12",
+          "hz": 800.0,
+          "fixture": "rich",
+          "pitch": -12,
+          "formant": 12,
+          "mode": 0,
+          "drive": 0,
+          "mix": 100,
+          "bypass": 0,
+          "link": 0,
+          "output": 0,
+          "generated_synthetic_sha256": "6b40798ec387655170fd3edcefbb64449445ddb5cf6d481d391adb343897f34f"
+        },
+        {
+          "id": "rich-800-p+12",
+          "hz": 800.0,
+          "fixture": "rich",
+          "pitch": 12,
+          "formant": -12,
+          "mode": 0,
+          "drive": 0,
+          "mix": 100,
+          "bypass": 0,
+          "link": 0,
+          "output": 0,
+          "generated_synthetic_sha256": "6b40798ec387655170fd3edcefbb64449445ddb5cf6d481d391adb343897f34f"
+        },
+        {
+          "id": "boundary110.5-hf-quantize-drive100",
+          "hz": 110.5,
+          "fixture": "boundary-hf",
+          "pitch": 12,
+          "formant": -12,
+          "mode": 1,
+          "drive": 100,
+          "mix": 100,
+          "bypass": 0,
+          "link": 0,
+          "output": 0,
+          "generated_synthetic_sha256": "bb4847c62ec9a808adc588aa3632dfa87c123e7ea7aa1463e594a6a56e20ddff"
+        },
+        {
+          "id": "rich220-hf-robot-drive100",
+          "hz": 220.0,
+          "fixture": "hf-rich",
+          "pitch": -12,
+          "formant": 12,
+          "mode": 2,
+          "drive": 100,
+          "mix": 100,
+          "bypass": 0,
+          "link": 0,
+          "output": 0,
+          "generated_synthetic_sha256": "0fc75440936619009b802b5438f844940e862c99af1e2808a4d8a24e6403e7f5"
+        },
+        {
+          "id": "recovery110.5-p+12",
+          "hz": 110.5,
+          "fixture": "recovery",
+          "pitch": 12,
+          "formant": -12,
+          "mode": 0,
+          "drive": 0,
+          "mix": 100,
+          "bypass": 0,
+          "link": 0,
+          "output": 0,
+          "generated_synthetic_sha256": "002413ac91f1d13343dec69be222dc7fea8e0f5fbd47124713bb48e2d7d7c2d1"
+        },
+        {
+          "id": "recovery220-p-12",
+          "hz": 220.0,
+          "fixture": "recovery",
+          "pitch": -12,
+          "formant": 12,
+          "mode": 0,
+          "drive": 0,
+          "mix": 100,
+          "bypass": 0,
+          "link": 0,
+          "output": 0,
+          "generated_synthetic_sha256": "087b1330197441e196c4d87dfc492bf60a8064d6cf552e6acee0919c9af149c1"
+        },
+        {
+          "id": "rich-noise220",
+          "hz": 220.0,
+          "fixture": "rich-noise",
+          "pitch": 12,
+          "formant": -12,
+          "mode": 0,
+          "drive": 0,
+          "mix": 100,
+          "bypass": 0,
+          "link": 0,
+          "output": 0,
+          "generated_synthetic_sha256": "19c50c4b34ba0e47c72bd38996128e9dc8838e9aaa0015e7613ee93fa5ae1e4f"
+        },
+        {
+          "id": "hf-only12k20k-robot-drive100",
+          "hz": 220.0,
+          "fixture": "hf-only",
+          "pitch": 12,
+          "formant": -12,
+          "mode": 2,
+          "drive": 100,
+          "mix": 100,
+          "bypass": 0,
+          "link": 0,
+          "output": 0,
+          "generated_synthetic_sha256": "99b754afa4602b29670d837d8c53d7323252db0b67a5707b73025b46e3353479"
+        },
+        {
+          "id": "opposite220-quantize-drive100",
+          "hz": 220.0,
+          "fixture": "opposite",
+          "pitch": 12,
+          "formant": -12,
+          "mode": 1,
+          "drive": 100,
+          "mix": 100,
+          "bypass": 0,
+          "link": 0,
+          "output": 0,
+          "generated_synthetic_sha256": "d239c398f28c213b28fb7f2c24ab002c06592d202a1492ed00cf1351b6872265"
+        },
+        {
+          "id": "one-sided110.5-transients-robot-drive100",
+          "hz": 110.5,
+          "fixture": "one-sided-transient",
+          "pitch": 12,
+          "formant": -12,
+          "mode": 2,
+          "drive": 100,
+          "mix": 100,
+          "bypass": 0,
+          "link": 0,
+          "output": 0,
+          "generated_synthetic_sha256": "1905f33b64168ea3468348ca03882691d78ea6b6cfa25ecfe1dfc4a36c502b59"
+        }
+      ],
+      "generators": {
+        "path": "research/blocked-pitch/qualification34/capture/compare_blocked34.py",
+        "sha256": "768fcb02f6ace76155c902633431ab03bb3f702ec8028074f2894467439884c0"
+      },
+      "observers": {
+        "path": "research/blocked-pitch/qualification34/capture/alternative_quality30.py",
+        "sha256": "9038384bdbb4b701164253a3dd519b9df04c6074dcb09009456a6382159780b5"
+      },
+      "requirement": "Reuse original generators/case hashes/order and pure calibrated observers. Freeze source/reference-only context/masks before any candidate output. Do not inherit old roles/assertions or fake tracker ABI traits."
+    },
+    "safe_unfitted_arithmetic_policy": {
+      "identity": {
+        "path": "research/blocked-pitch/qualification34/quality-policy/safe-unfitted-arithmetic-policy.json",
+        "sha256": "443323c80e1c4440f9c309e6da59ad40c8d195e26e1d74b4a37bbcd3251dc68a"
+      },
+      "policy": {
+        "schema": "voxshift-latency2-policy-numeric-projection-v1",
+        "projection": "unfitted_arithmetic_gate ONLY; all values unchanged from historical policy",
+        "parent_policy_sha256": "964ee114bb4960059be361178875c4e28d1163a3d6e1b62f994aad2760c62370",
+        "unfitted_arithmetic_gate": {
+          "meaning": "Conservative prospective engineering bounds for small numerical change, not an audibility threshold or a sonic-equivalence claim. All applicable inequalities must pass.",
+          "definitions": "For each case and channel let r be exact-base output, c candidate output, e=c-r, R=rms(r), E=rms(e), A=max(abs(e)). RMS includes complete transport, startup, preroll and tail. Activity masks never depend on c.",
+          "whole_case_if_reference_rms_at_least": 1e-05,
+          "whole_case_max_nrms_E_over_R": 0.0031622776601683794,
+          "whole_case_min_snr_db": 50.0,
+          "whole_case_max_residual_rms_fs": 0.00031622776601683794,
+          "whole_case_max_absolute_sample_error_fs": 0.005,
+          "whole_case_max_absolute_level_delta_db": 0.05,
+          "quiet_case_if_reference_rms_below": 1e-05,
+          "quiet_case_max_residual_rms_fs": 1e-06,
+          "quiet_case_max_absolute_sample_error_fs": 1e-05,
+          "local_windows": {
+            "duration_ms": 10,
+            "hop_ms": 10,
+            "rounding": "round(Fs*0.010), start at frame zero; include final partial window with its actual support",
+            "active": "Input-channel RMS >= 10^(-50/20), OR reference-output-channel RMS >= 10^(-60/20). Freeze from input/reference only.",
+            "max_nrms": 0.01,
+            "nrms_denominator": "max(rms(reference window), 0.0001)",
+            "max_absolute_envelope_delta_db_when_reference_rms_at_least_0_001": 0.1,
+            "quiet_or_inactive": "Do not drop them: enforce whole-case peak and quiet-state/tail rules and record residual RMS/peak for every window."
+          },
+          "levels": "Record raw candidate/reference per-channel RMS, DC, peaks, samples beyond 1 FS and near-full-scale counts. Existing wet peaks above 1 FS are not automatically failures: dev14 vocals already peak up to 2.81123 FS. Require peak increase <=0.005 FS and absolute mean-DC difference <=1e-5 FS. Never add a limiter or normalize to satisfy this gate.",
+          "existing_apis": [
+            "dsp_lab.metrics.rms(audio, dtype=numpy.float64)",
+            "dsp_lab.metrics.db(value, floor=...)",
+            "dsp_lab.waveform.compare(reference_float64, candidate_float64, rate, offset=0)",
+            "dsp_lab.waveform.stats(audio)"
+          ],
+          "api_limits": "waveform.compare requires >=1024 frames; report its unfitted scalar witnesses on eligible arrays. It does not return per-channel/local NRMS or peak error and cannot itself implement this complete gate. Small exact-route witnesses require direct exact numeric comparison."
+        },
+        "no_fixture_identities_or_input_hashes": true,
+        "scope": "Existing synthetic gate numeric_report; not a full historical cohort or admission policy"
+      }
+    },
+    "parent_policy": {
+      "path": "evidence/throughput100/policy-v1.json",
+      "sha256": "964ee114bb4960059be361178875c4e28d1163a3d6e1b62f994aad2760c62370"
+    },
+    "spectral": {
+      "active_band_rms_delta_db_max": 0.1,
+      "active_band_p99_absolute_delta_db_max": 0.3,
+      "active_band_absolute_delta_db_max": 0.5,
+      "inactive_ceiling": "max(reference_db+0.5,-80)",
+      "active_harmonic_absolute_delta_db_max": 0.25,
+      "quiet_residual_rms_fs_max": 1e-06,
+      "quiet_residual_peak_fs_max": 1e-05,
+      "meaning": "Summary only; inherited frozen observer functions/policy are authoritative."
+    },
+    "independent_pitch_formant": "Retain established known-F0 <=25cents absolute, zero >=600cent/octave errors and <=5cent baseline drift on baseline-valid windows, independent source-only calibration and identifiable formant rules from parent policy. Internal sourceHz is supporting evidence only. Natural material supplies no ground truth by itself.",
+    "coverage": "Retain every eligible-window availability result, source qualification, first provisional/confirmed/model samples, maximum progress/evidence/support ages and all new lost/unvoiced/ambiguous windows. No coverage threshold invented after candidate output; required baseline-valid pitch window loss fails preservation. If safe numerical limits fail due to schedule changes, record failed admission rather than relaxing them.",
+    "response": "Calibrated transformed-tag recognition at44.1k from response34 adapters, first recognition plus sustained confirmation, no fitted delay. Zero queue, pitch acquisition and model age are separate. Keep earlier missed/unrecognized tags and baseline failures."
+  },
+  "correctness_acceptance": [
+    "new-sync exactly matches frozen old-sync complete PCM/stems/observer on required cohort",
+    "hybrid-async own transcript replay complete PCM/stems/observer exact",
+    "finite complete output and honest source/epoch/support/age clocks",
+    "no new required baseline-valid quality/coverage failures under unchanged thresholds",
+    "no callback allocation/thread create/join/lock/wait; instrument complete SDK path separately with positive controls",
+    "all13parameter/state/7program/native/VST3 contracts via existing actual adapters",
+    "failure or inconclusive claims retained separately; no average pooling away failures"
+  ],
+  "performance_gate": {
+    "status": "UNRUN_and_separate_from_component_functionality",
+    "rate": 44100,
+    "block": 128,
+    "deadline_seconds": 0.0029024943310657597,
+    "zero_warmup": true,
+    "maximum_cost_seconds": 0.0023219954648526077,
+    "wall_miss_rule": "cost >=128/44100",
+    "zero_observed_wall_misses": true,
+    "zero_missing_invalid_rows": true,
+    "all_startup_silence_reentry_reset_callbacks": true,
+    "original_budget36_cases_required": {
+      "path": "evidence/blocked-pitch/budget36/pilot/pilot-plan36.json",
+      "sha256": "e6c19677cb3f3b84de16c102edceb9c9752dbcbf64ea8671919482fe8c0d0dc2"
+    },
+    "additional": "Freeze complete workload/order/pairs and scheduling policy before timing. Preserve all CPU placements/misses; actual VoxShift callback TID is not yet established by audio-named host threads. Standalone SDK results do not establish installed-MPC scheduling/xruns."
+  },
+  "execution_policy": {
+    "no_heavy_build_before_root_ready": true,
+    "no_network_or_device": true,
+    "no_parameter_state_default_install_restart_merge_changes": true,
+    "private_audio_Mac_only": true,
+    "first_failure": "Stop current admission stage at first required failure; retain failure/raw scalar witnesses and all prior results. Unrun cases remain unrun; do not imply full-cohort pass. A diagnostic continuation needs separate named scope without changing this verdict.",
+    "retention": "Retain plan/hash/actualargv/build/source/header/input/output identities, delivery transcripts needed for exact replay, scalar metrics and failures. Owned generated PCM/binaries/caches/copies cleaned case-by-case through DSP Lab audio_workspace after durable evidence. Private identities/dense traces stay Mac-local."
+  }
+}

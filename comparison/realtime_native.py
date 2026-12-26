@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import argparse
 import ctypes as C
+import hashlib
 import json
 import math
 from pathlib import Path
@@ -424,6 +425,60 @@ def validate_observation(value, observer_version=1):
     return value
 
 
+def research_host_macro0_wrapper_source(text):
+    """Remove only the known ten flat native host38 diagnostic sections."""
+    if 'VOXSHIFT_HOST_PROFILE' not in text:
+        return text
+    guard = '#if VOXSHIFT_HOST_PROFILE\n'
+    if text.count(guard) != 10:
+        raise ValueError('Unexpected host-profile wrapper guard revision')
+    sections = text.split(guard)
+    projected = [sections[0]]
+    for section in sections[1:]:
+        excluded, closing, remainder = section.partition('#endif\n')
+        if not closing or any(line.lstrip().startswith('#') and line != '#include "VoxShiftHostProfile.h"'
+                              for line in excluded.splitlines()):
+            raise ValueError('Expected flat host-profile wrapper section')
+        projected.append(remainder)
+    text = ''.join(projected)
+    if hashlib.sha256(text.encode()).hexdigest() != '4ee9a188646c415c353f5267c58114b5d2e43e3b48674fe091a28d9d59e15e1d':
+        raise ValueError('Unexpected host-profile macro-zero wrapper revision')
+    return text
+
+
+def research_macro0_wrapper_source(text):
+    """Project only VoxShift's known hybrid37 adapter revision to macro zero.
+
+    This is the plugin's source compatibility boundary, not a C++ preprocessor.
+    The twelve known flat opt-in sections contribute no macro-zero source.
+    Reject nested/alternative directives, changed outer source or unknown
+    spelling anchors rather than generate a mixed historical policy.
+    """
+    text = research_host_macro0_wrapper_source(text)
+    if 'VOXSHIFT_HYBRID_ANALYSIS_WORKER' not in text:
+        return text
+    guard = '#if VOXSHIFT_HYBRID_ANALYSIS_WORKER\n'
+    if text.count(guard) != 12:
+        raise ValueError('Unexpected hybrid wrapper guard revision')
+    sections = text.split(guard)
+    projected = [sections[0]]
+    for section in sections[1:]:
+        excluded, closing, remainder = section.partition('#endif\n')
+        if not closing or any(line.lstrip().startswith('#') for line in excluded.splitlines()):
+            raise ValueError('Expected flat hybrid wrapper section')
+        projected.append(remainder)
+    text = ''.join(projected)
+    text = replace_once(text,
+                        '    ~VoxShift()override{\n        stopNativeLatencyWorker();\n    }',
+                        '    ~VoxShift()override{stopNativeLatencyWorker();}')
+    text = replace_once(text, 'void prepare(double sr,int maxFrames)override{',
+                        'void prepare(double sr,int)override{')
+    expected = 'fb6bcaa1684e6c576197c3e26675cc5869de1b5a501b2052f36e094cdee31dc9'
+    if hashlib.sha256(text.encode()).hexdigest() != expected:
+        raise ValueError('Unexpected macro-zero selected wrapper revision')
+    return text
+
+
 def research_wrapper_source(text):
     """Return the historical wrapper template for fresh research generation.
 
@@ -434,6 +489,7 @@ def research_wrapper_source(text):
     Historical wrapper text passes through unchanged. No archived project,
     generated source, provenance record or existing result is modified.
     """
+    text = research_macro0_wrapper_source(text)
     if '#include "VoxShiftRenderer.h"' not in text:
         return text
     replacements = (

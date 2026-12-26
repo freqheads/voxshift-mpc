@@ -1,0 +1,68 @@
+{
+  "schema": "voxshift-hybrid37-native-lifecycle-check-v2",
+  "scope": "Adapter lifecycle and historical generator preservation; no VST3 build/device/CPU or sound qualification.",
+  "dsp_lab": {
+    "package": "freqheads-dsp-lab",
+    "version": "1.2.0.dev36",
+    "source_commit": "8ab2dd68f2c4a01ec5f209355d6c2ea31759b7ec"
+  },
+  "source_sha256": {
+    "plugins/VoxShift/src/VoxShift.cpp": "4ee9a188646c415c353f5267c58114b5d2e43e3b48674fe091a28d9d59e15e1d",
+    "desktop/PluginProcessor.cpp": "565c22444486c421eee492462e3cfe5ddee49d8419a989fc1f84bc8266174dab",
+    "comparison/realtime_native.py": "0d869196fe1be5e86528125893440f4bbabc680c328ad5ea7f45d32021e22d56",
+    "tests/test_renderer_selection.py": "7b207c6873e6a5db6b501d8f058dac012b2c0c2f6c8ea4939c2f59c73f635dd5",
+    "tests/hybrid_native_lifecycle_probe.cpp": "2c1da6e2ac3c4fb98fb39ba3bc49a8b715ffc61ee65c5c5a26dd444372db816b"
+  },
+  "compiled_probe_sha256": "b5ecccbb4ca1e4f1c273ad93167ee0144bc1a25c6f17e9e842a60b941cd55da7",
+  "compiler": "/Library/Developer/CommandLineTools/usr/bin/clang++",
+  "compiler_flags": [
+    "-std=c++17",
+    "-O2",
+    "-fno-fast-math",
+    "-isystem",
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+    "-isysroot",
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+    "-Iframework",
+    "-I/private/tmp/voxshift-hybrid37/pinned-env/lib/python3.13/site-packages/dsp_lab/include",
+    "-pthread"
+  ],
+  "probe_exit": 0,
+  "probe_result": {
+    "passed": true,
+    "actual_native_factory_dispatcher_and_outer_callback": true,
+    "native_13_ids_7_programs": true,
+    "deferred_state_reset_keeps_worker": true,
+    "complete_callback_cpp_allocations": 0,
+    "unsupported_lifecycle_observed": true,
+    "lifetime_violation_publications": 9,
+    "collision_retained_across_stop_start": true,
+    "timing_claim": false
+  },
+  "tests": {
+    "test_renderer_selection.py": {
+      "passed": 5,
+      "skipped": 0
+    },
+    "test_realtime_native.py": {
+      "passed": 20,
+      "skipped": 0
+    },
+    "test_guided_realtime_native.py": {
+      "passed": 7,
+      "skipped": 1,
+      "skip_reason": "Separate opt-in compiled guided check requires --output NEW_DIRECTORY."
+    }
+  },
+  "preserved_hashes": {
+    "macro0_selected_wrapper": "fb6bcaa1684e6c576197c3e26675cc5869de1b5a501b2052f36e094cdee31dc9",
+    "historical_research_template": "7222ff903a1333705e1768b510ccaa81c4fb032136b2ad279b282d20c1d09d05"
+  },
+  "git_diff_check_exit": 0,
+  "cleanup": {
+    "removed_owned_binary": "/private/tmp/voxshift-hybrid37/hybrid-native-lifecycle-probe",
+    "generated_audio": false,
+    "temporary_generator_projects": "unittest TemporaryDirectory scopes completed",
+    "retained": "Maintained sources, prior phase-a receipt and this small scalar receipt."
+  }
+}

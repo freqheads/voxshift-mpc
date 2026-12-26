@@ -3,6 +3,7 @@ project(VoxShiftDesktop VERSION 0.2.0 LANGUAGES C CXX)
 
 option(VOXSHIFT_STUDIO_RENDERER "Build the historical Studio renderer; OFF selects experimental rolling" ON)
 option(VOXSHIFT_GUIDED_STEREO_RENDERER "Use independent guided stereo instead of the common rolling tracker" OFF)
+option(VOXSHIFT_HYBRID_ANALYSIS_WORKER "Experimental detached YIN worker; requires common rolling paired-session" OFF)
 if(VOXSHIFT_STUDIO_RENDERER AND VOXSHIFT_GUIDED_STEREO_RENDERER)
     message(FATAL_ERROR "Guided stereo requires VOXSHIFT_STUDIO_RENDERER=OFF")
 endif()
@@ -10,6 +11,15 @@ endif()
 set(VOXSHIFT_PROCESSOR_SOURCE "" CACHE FILEPATH
     "Optional experimental VoxShift processor .cpp; empty selects the canonical processor")
 include(cmake/VoxShiftRuntimePolicy.cmake)
+if(VOXSHIFT_HYBRID_ANALYSIS_WORKER)
+    if(VOXSHIFT_STUDIO_RENDERER OR VOXSHIFT_GUIDED_STEREO_RENDERER OR
+       NOT VOXSHIFT_RUNTIME_POLICY STREQUAL "paired-session" OR
+       NOT "${VOXSHIFT_PROCESSOR_SOURCE}" STREQUAL "")
+        message(FATAL_ERROR "Hybrid analysis requires canonical common rolling and VOXSHIFT_RUNTIME_POLICY=paired-session")
+    endif()
+    list(APPEND _voxshift_runtime_definitions VOXSHIFT_HYBRID_ANALYSIS_WORKER=1
+        VOXSHIFT_RESEARCH_PITCH_BACKEND=6 VOXSHIFT_RESEARCH_BATCHED_PITCH_STARTUP=1)
+endif()
 if(NOT "${VOXSHIFT_PROCESSOR_SOURCE}" STREQUAL "")
     get_filename_component(_voxshift_processor_source "${VOXSHIFT_PROCESSOR_SOURCE}" ABSOLUTE
         BASE_DIR "${CMAKE_CURRENT_SOURCE_DIR}")

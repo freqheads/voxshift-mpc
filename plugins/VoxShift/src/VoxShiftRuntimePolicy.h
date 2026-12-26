@@ -1,5 +1,25 @@
 // VoxShift build composition; reusable implementations remain in DSP Lab. SPDX-License-Identifier: MIT
 #pragma once
+// Diagnostic-only native host observation. This does not select a DSP engine
+// or add audio latency; clocks and thread/CPU queries perturb measured cost.
+#ifndef VOXSHIFT_HOST_PROFILE
+#define VOXSHIFT_HOST_PROFILE 0
+#endif
+#if VOXSHIFT_HOST_PROFILE != 0 && VOXSHIFT_HOST_PROFILE != 1
+#error Host_profile_requires_0_or_1
+#endif
+// Hybrid37 keeps audible rendering and crossings local, and moves only the
+// complete YIN curve to a bounded DSP Lab worker. Explicit research opt-in;
+// worker lifecycle belongs to the suspended native/VST3 adapter, never tick.
+#ifndef VOXSHIFT_HYBRID_ANALYSIS_WORKER
+#define VOXSHIFT_HYBRID_ANALYSIS_WORKER 0
+#endif
+#if VOXSHIFT_HYBRID_ANALYSIS_WORKER != 0 && VOXSHIFT_HYBRID_ANALYSIS_WORKER != 1
+#error Hybrid_analysis_worker_requires_0_or_1
+#endif
+#if VOXSHIFT_HOST_PROFILE && VOXSHIFT_HYBRID_ANALYSIS_WORKER
+#error First_host_profile_requires_synchronous_renderer
+#endif
 // Optional bounded complex magnitude for the Natural envelope composition.
 // The shared helper retains literal hypot outside its explicitly normal domain.
 #ifndef VOXSHIFT_RESEARCH_BOUNDED_COMPLEX_MAGNITUDE
