@@ -1,0 +1,47 @@
+{
+  "AST_gates": [
+    {
+      "cleanup_line": 282,
+      "guard_line": 279
+    },
+    {
+      "cleanup_line": 372,
+      "guard_line": 367
+    }
+  ],
+  "after_adapter": {
+    "bytes": 24267,
+    "path": "/private/tmp/voxshift-budget36/worker-device36.py",
+    "sha256": "b221d9c22d3c49967f9fabd372d1bf1c42a86506688bae9c6570328ea89eb160"
+  },
+  "before_adapter": {
+    "bytes": 21513,
+    "path": "/private/tmp/voxshift-budget36/worker-device-history36/initial-reviewed/worker-device36.py",
+    "sha256": "adfaf40ff20bd875d200d5c66ca4edd754772d7f0520e8c1a01468c94f2a4f7c"
+  },
+  "guard_unchanged": {
+    "bytes": 3037,
+    "path": "/private/tmp/voxshift-budget36/worker-guard36.sh",
+    "sha256": "4d19622eb7f7997351e6baba65f8355938ea027cf39a55a73e2784ce1d469ef4"
+  },
+  "initial_history": {
+    "bytes": 1508,
+    "path": "/private/tmp/voxshift-budget36/worker-device-history36/initial-reviewed/manifest.json",
+    "sha256": "d89801e10750dfc24cb856b434a5aba9b7b80d61e80a0cfaba4ef1ef47fc6150"
+  },
+  "local_validation_history": "An initial source-check assertion incorrectly expected five subscript references to retention_complete; four is correct because initialization uses a dictionary key. Corrected that validation assertion and all checks pass; adapter unchanged by this correction.",
+  "new_preflight": {
+    "bytes": 3452,
+    "path": "/private/tmp/voxshift-budget36/worker-device-preflight36.json",
+    "sha256": "d8bb7cbb5799a9850276eb88cb83a159535e2050ddce906e587ff5526d53c820"
+  },
+  "pass": true,
+  "plan_unchanged": {
+    "bytes": 23943,
+    "path": "/private/tmp/voxshift-budget36/worker-device-plan36.json",
+    "sha256": "98aa60b51f5d087defe7df05660297b214504b8ecca40c36463af94c0fcfdc91"
+  },
+  "schema": "voxshift36-worker-retention-fix-local-review-v1",
+  "scope": "Only failed spool-retention deletion defect; no device/network/PERF",
+  "semantics": "Each run tracks required, retained and pending remote evidence. Any stop/retention failure makes retention incomplete and blocks BOTH per-run and outer file removal even if the final stop succeeds. Cancel and exact owned directory retained with pending evidence paths. No retry added."
+}

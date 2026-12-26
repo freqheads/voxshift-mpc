@@ -1,0 +1,146 @@
+{
+  "schema": "voxshift-integration36-first-host-gui-abort-diagnosis-v1",
+  "first_attempt_preserved": true,
+  "first_host_exit": -6,
+  "crash_origin": {
+    "path": "/Users/cnolet/Library/Logs/DiagnosticReports/Python-2026-12-25-185051.ips",
+    "sha256": "9378a874836ca6fdc5bc7a1985edaad65f9148bd716f7bb0ca409a2dc6002c3e",
+    "capture_time": "2026-12-25 18:50:50.6636 -0500",
+    "pid": 80282
+  },
+  "exception": {
+    "codes": "0x0000000000000000, 0x0000000000000000",
+    "rawCodes": [
+      0,
+      0
+    ],
+    "type": "EXC_CRASH",
+    "signal": "SIGABRT"
+  },
+  "termination": {
+    "flags": 0,
+    "code": 6,
+    "namespace": "SIGNAL",
+    "indicator": "Abort trap: 6",
+    "byProc": "Python"
+  },
+  "triggered_main_thread_frames": [
+    {
+      "symbol": "__pthread_kill",
+      "image": "libsystem_kernel.dylib"
+    },
+    {
+      "symbol": "pthread_kill",
+      "image": "libsystem_pthread.dylib"
+    },
+    {
+      "symbol": "abort",
+      "image": "libsystem_c.dylib"
+    },
+    {
+      "symbol": "___RegisterApplication_block_invoke",
+      "image": "HIServices"
+    },
+    {
+      "symbol": "_dispatch_client_callout",
+      "image": "libdispatch.dylib"
+    },
+    {
+      "symbol": "_dispatch_once_callout",
+      "image": "libdispatch.dylib"
+    },
+    {
+      "symbol": "_RegisterApplication",
+      "image": "HIServices"
+    },
+    {
+      "symbol": "GetCurrentProcess",
+      "image": "HIServices"
+    },
+    {
+      "symbol": "-[NSMenuBarPresentationInstance _getAggregateUIMode:withOptions:]",
+      "image": "AppKit"
+    },
+    {
+      "symbol": "+[NSMenuBarPresentationInstance _getAggregateUIMode:withOptionsPtr:]",
+      "image": "AppKit"
+    },
+    {
+      "symbol": null,
+      "image": "AppKit"
+    },
+    {
+      "symbol": null,
+      "image": "AppKit"
+    },
+    {
+      "symbol": null,
+      "image": "AppKit"
+    },
+    {
+      "symbol": null,
+      "image": "AppKit"
+    },
+    {
+      "symbol": "_dispatch_client_callout",
+      "image": "libdispatch.dylib"
+    },
+    {
+      "symbol": "_dispatch_once_callout",
+      "image": "libdispatch.dylib"
+    },
+    {
+      "symbol": null,
+      "image": "AppKit"
+    },
+    {
+      "symbol": null,
+      "image": "pedalboard_native.cpython-313-darwin.so"
+    },
+    {
+      "symbol": null,
+      "image": "pedalboard_native.cpython-313-darwin.so"
+    },
+    {
+      "symbol": null,
+      "image": "pedalboard_native.cpython-313-darwin.so"
+    },
+    {
+      "symbol": null,
+      "image": "pedalboard_native.cpython-313-darwin.so"
+    },
+    {
+      "symbol": null,
+      "image": "pedalboard_native.cpython-313-darwin.so"
+    },
+    {
+      "symbol": null,
+      "image": "pedalboard_native.cpython-313-darwin.so"
+    },
+    {
+      "symbol": "cfunction_call",
+      "image": "Python"
+    },
+    {
+      "symbol": "_PyObject_MakeTpCall",
+      "image": "Python"
+    },
+    {
+      "symbol": "_PyEval_EvalFrameDefault",
+      "image": "Python"
+    },
+    {
+      "symbol": "method_vectorcall",
+      "image": "Python"
+    },
+    {
+      "symbol": "_PyEval_EvalFrameDefault",
+      "image": "Python"
+    }
+  ],
+  "observed_method_progress": "01/02/04/05/06 completed OK;07 entered then SIGABRT. No six-method pass claimed.",
+  "identified_stage": "HIServices _RegisterApplication/GetCurrentProcess through AppKit NSMenuBarPresentationInstance from Pedalboard editor entry; test07 source calls plugin.show_editor(close).",
+  "limitation": "Stack identifies GUI application-registration abort, not a numeric assertion. Sandbox causality is a supported environment hypothesis to test by running the same frozen host command outside the sandbox; binary/method/control changes are forbidden.",
+  "cleanup": "First child abort bypassed its Python finally; outer DSP Lab run_case removed its entire process/TMPDIR workspace. Initial partially written result and complete stdout/stderr remain copied here.",
+  "permitted_setup_correction": "Same exact host worker, binaries, old capture tools and all six methods outside sandbox; no measured output selection or threshold adjustment."
+}

@@ -1,0 +1,33 @@
+Traceback (most recent call last):
+  File "/private/tmp/voxshift-blocked34-qualification/prepare_execution34.py", line 18, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "/private/tmp/voxshift-blocked34-qualification/prepare_execution34.py", line 9, in main
+    with operation(require_ready=False,preparing=True) as ctx:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.13/3.13.5/Frameworks/Python.framework/Versions/3.13/lib/python3.13/contextlib.py", line 141, in __enter__
+    return next(self.gen)
+  File "/private/tmp/voxshift-blocked34-qualification/blocked34_policy.py", line 141, in operation
+    with legacy.operation() as ctx:
+         ~~~~~~~~~~~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.13/3.13.5/Frameworks/Python.framework/Versions/3.13/lib/python3.13/contextlib.py", line 141, in __enter__
+    return next(self.gen)
+  File "/private/tmp/voxshift-snapshot32-qualification/snapshot32_policy.py", line 404, in operation
+    _sdk32(ctx);_observations(ctx)
+    ~~~~~~^^^^^
+  File "/private/tmp/voxshift-snapshot32-qualification/snapshot32_policy.py", line 262, in _sdk32
+    path=Path(flags[2]);digest(ctx,path);actual_paths=_dep_paths(path.read_text())
+                        ~~~~~~^^^^^^^^^^
+  File "/private/tmp/voxshift-snapshot32-qualification/snapshot32_policy.py", line 51, in digest
+    def digest(ctx,path):return ctx['snapshot'].sha256(path)
+                                ~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/private/tmp/voxshift-snapshot32-tools31-env/lib/python3.13/site-packages/dsp_lab/provenance.py", line 73, in sha256
+    _, entry = self._get(path, False)
+               ~~~~~~~~~^^^^^^^^^^^^^
+  File "/private/tmp/voxshift-snapshot32-tools31-env/lib/python3.13/site-packages/dsp_lab/provenance.py", line 147, in _get
+    canonical = requested.resolve(strict=True)
+  File "/opt/homebrew/Cellar/python@3.13/3.13.5/Frameworks/Python.framework/Versions/3.13/lib/python3.13/pathlib/_local.py", line 670, in resolve
+    return self.with_segments(os.path.realpath(self, strict=strict))
+                              ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen posixpath>", line 454, in realpath
+FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/voxshift-snapshot32-sdk-preparation/dependencies/candidate32-native.d'

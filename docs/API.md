@@ -13,6 +13,8 @@ guides are for integrations, tests and contributions.
 | Build either plugin format | [Build guide](BUILD.md) |
 | Extend reusable test/runtime components | [DSP Lab integration](DSP_LAB.md) |
 | Inspect experimental pitch tracking and qualification | [Pitch guard study](PITCH_GUARD.md) |
+| Select the optional tracker that groups rolling sums | [Blocked pitch analysis](BLOCKED_PITCH_BACKEND.md) |
+| Inspect experimental analysis-worker ownership and expiry | [Adaptive CPU follow-up](ROLLING_BUDGET36.md#threading-boundary) |
 | Build and inspect the experimental streaming renderer | [Renderer API and qualification](REALTIME_RENDERER.md) |
 | Configure its optional interpolated source envelope | [Natural envelope API and qualification](ROLLING100_NATURAL_ENVELOPE.md) |
 
@@ -39,7 +41,7 @@ MPC and VST3 state containers are format-specific and are not interchangeable.
 
 Generic signals, hosting support, file I/O, metrics, browser transport, temporary
 storage, provenance and CPU statistics belong in the pinned DSP Lab package.
-The [shared API reference](https://github.com/freqheads/dsp-lab/blob/14408a8869c6dcfd449c7cda8c153b2607a7a13a/docs/API.md)
+The [shared API reference](https://github.com/freqheads/dsp-lab/blob/8ab2dd68f2c4a01ec5f209355d6c2ea31759b7ec/docs/API.md)
 documents those mechanisms; VoxShift owns its control mappings, composition,
 fixtures and acceptance criteria.
 

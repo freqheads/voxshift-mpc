@@ -1,0 +1,3542 @@
+{
+  "schema": "voxshift-consumer-exact36-native-output-v1",
+  "status": "passed_all17_complete_sdk_output_cases_exact",
+  "started_unix": 1798240821.462214,
+  "objective": "Exact complete unfitted stereo output and same control/FP readbacks for consumer-only resolver guard/load changes against SDK34.",
+  "scope": "Mac SDK standalone unpaced correctness only. No CPU timing, physical latency, device, listening or default promotion claim. Frozen35 probe internally records incidental timings; those rows are discarded and unused.",
+  "policy": {
+    "rate": 44100,
+    "block": 128,
+    "all_frames_including_startup_and_tails": true,
+    "paced": false,
+    "elapsed_idle_waits": false,
+    "fitting": "none",
+    "acceptance": "complete float32 bytes exactly equal",
+    "retained_audio": false
+  },
+  "libraries": {
+    "baseline34": {
+      "path": "/private/tmp/voxshift-blocked34-sdk-successor/projects34/candidate34/build/native/voxshift.dylib",
+      "sha256": "76d1cd66e71ec30979a601fd2d594417c067adebf07330ddf54cc0403a3353ab"
+    },
+    "consumer-exact36": {
+      "path": "/private/tmp/voxshift-budget36/consumer-exact36/build/native/voxshift.dylib",
+      "sha256": "77f512355d2aca0b992e905b774a5803cfb270f2779be58e1b41e65ccf3375bf"
+    }
+  },
+  "fixture_plan": {
+    "path": "/private/tmp/voxshift-practical35-recovery/plan35-f391.json",
+    "sha256": "2774419e6d742e56418194e867e606ce331130da6eca67d9a51c1d03ac4981e1"
+  },
+  "fixture_source": {
+    "path": "/private/tmp/voxshift-practical35-recovery/practical35.py",
+    "sha256": "02b8a97e0508f15184a73f31fb3dd536302d7005d1722a1877119e5d911f1221"
+  },
+  "probe_source": {
+    "path": "/private/tmp/voxshift-practical35-recovery/lifecycle35_probe.cpp",
+    "sha256": "1250dcab8aa20ff69b1c4be502b0ee3db8b9ced501ec08089951818a92e7512b"
+  },
+  "host_source": {
+    "path": "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/scripts/host-sim/host_sim.cpp",
+    "sha256": "e6b78d1bee9b58683df2a91bcc94163d6710da9ca6789b3eb71bb9306b534346"
+  },
+  "driver_sha256": "3612ed40c5aaee3e9e0484f1bc625172ceaa0c66399f5c5ecb406b84c9d27156",
+  "cases": [
+    {
+      "case": {
+        "id": "primary-fresh-1",
+        "hz": 220.0,
+        "pitch": -12,
+        "formant": 12,
+        "kind": "none",
+        "nominal_pre_seconds": 0,
+        "nominal_zero_seconds": 0,
+        "nominal_post_seconds": 2,
+        "nominal_elapsed_idle_seconds": 0,
+        "pre_frames": 0,
+        "zero_frames": 0,
+        "post_frames": 88320,
+        "frames": 88320,
+        "event_callback": 0,
+        "end_callback": 0,
+        "controls": {
+          "Output": 0,
+          "Pitch": -12,
+          "Formant": 12,
+          "Link": 0,
+          "Mode": 0,
+          "Drive": 0,
+          "Mix": 100,
+          "Bypass": 0
+        },
+        "generated_input_sha256": "0901b67825412cec19eb6bce15c764d7699eb563210d655fdd5052754770f7ef",
+        "actual_processed_seconds": 2.0027210884353743
+      },
+      "input_sha256": "0901b67825412cec19eb6bce15c764d7699eb563210d655fdd5052754770f7ef",
+      "rows": [
+        {
+          "role": "baseline34",
+          "actual_argv": [
+            "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-t39r9c50/lifecycle35-native",
+            "/private/tmp/voxshift-blocked34-sdk-successor/projects34/candidate34/build/native/voxshift.dylib",
+            "44100",
+            "128",
+            "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-_aou714w/baseline34.json",
+            "-12",
+            "12",
+            "none",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "output_sha256": "d4f2fa82d85f533c87b19764696e51251e0fc0dfc31f959b6257686312f10aee",
+          "frames": 88320,
+          "bytes": 706560,
+          "raw_metadata_sha256_before_cleanup": "05d9b6cafc7572d7db4770093bc99b15ff83ce744e2a97e31a5a6b942474db63",
+          "controls": [
+            {
+              "where": "prepared",
+              "callback": 0,
+              "normalized": [
+                0.666666687,
+                0,
+                1,
+                0,
+                0,
+                0,
+                1,
+                0
+              ]
+            },
+            {
+              "where": "complete",
+              "callback": 690,
+              "normalized": [
+                0.666666687,
+                0,
+                1,
+                0,
+                0,
+                0,
+                1,
+                0
+              ]
+            }
+          ],
+          "fp_environment": {
+            "setup": {
+              "rounding": 0,
+              "round_to_nearest": true,
+              "fpcr_available": true,
+              "fpcr_hex": "0000000000000000"
+            },
+            "prepared": {
+              "rounding": 0,
+              "round_to_nearest": true,
+              "fpcr_available": true,
+              "fpcr_hex": "0000000000000000"
+            },
+            "complete": {
+              "rounding": 0,
+              "round_to_nearest": true,
+              "fpcr_available": true,
+              "fpcr_hex": "0000000000000000"
+            },
+            "all_callback_caller_FP_preserved": true,
+            "scope": "Outside-callback control snapshots; SDK denormal scope restored; no internal FPSR claim"
+          },
+          "latency_samples": 0,
+          "finite": true,
+          "callbacks": 690
+        },
+        {
+          "role": "consumer-exact36",
+          "actual_argv": [
+            "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-t39r9c50/lifecycle35-native",
+            "/private/tmp/voxshift-budget36/consumer-exact36/build/native/voxshift.dylib",
+            "44100",
+            "128",
+            "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-_aou714w/consumer-exact36.json",
+            "-12",
+            "12",
+            "none",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "output_sha256": "d4f2fa82d85f533c87b19764696e51251e0fc0dfc31f959b6257686312f10aee",
+          "frames": 88320,
+          "bytes": 706560,
+          "raw_metadata_sha256_before_cleanup": "4c01e7de8ebb831996f6f2c42ba8693958acc176c48b190a0a36223f6a179ac0",
+          "controls": [
+            {
+              "where": "prepared",
+              "callback": 0,
+              "normalized": [
+                0.666666687,
+                0,
+                1,
+                0,
+                0,
+                0,
+                1,
+                0
+              ]
+            },
+            {
+              "where": "complete",
+              "callback": 690,
+              "normalized": [
+                0.666666687,
+                0,
+                1,
+                0,
+                0,
+                0,
+                1,
+                0
+              ]
+            }
+          ],
+          "fp_environment": {
+            "setup": {
+              "rounding": 0,
+              "round_to_nearest": true,
+              "fpcr_available": true,
+              "fpcr_hex": "0000000000000000"
+            },
+            "prepared": {
+              "rounding": 0,
+              "round_to_nearest": true,
+              "fpcr_available": true,
+              "fpcr_hex": "0000000000000000"
+            },
+            "complete": {
+              "rounding": 0,
+              "round_to_nearest": true,
+              "fpcr_available": true,
+              "fpcr_hex": "0000000000000000"
+            },
+            "all_callback_caller_FP_preserved": true,
+            "scope": "Outside-callback control snapshots; SDK denormal scope restored; no internal FPSR claim"
+          },
+          "latency_samples": 0,
+          "finite": true,
+          "callbacks": 690,
+          "same_controls_and_caller_fp": true,
+          "complete_bytes_exact": true
+        }
+      ],
+      "owned_case_workspace_removed": true
+    },
+    {
+      "case": {
+        "id": "primary-fresh-2",
+        "hz": 220.0,
+        "pitch": -12,
+        "formant": 12,
+        "kind": "none",
+        "nominal_pre_seconds": 0,
+        "nominal_zero_seconds": 0,
+        "nominal_post_seconds": 2,
+        "nominal_elapsed_idle_seconds": 0,
+        "pre_frames": 0,
+        "zero_frames": 0,
+        "post_frames": 88320,
+        "frames": 88320,
+        "event_callback": 0,
+        "end_callback": 0,
+        "controls": {
+          "Output": 0,
+          "Pitch": -12,
+          "Formant": 12,
+          "Link": 0,
+          "Mode": 0,
+          "Drive": 0,
+          "Mix": 100,
+          "Bypass": 0
+        },
+        "generated_input_sha256": "0901b67825412cec19eb6bce15c764d7699eb563210d655fdd5052754770f7ef",
+        "actual_processed_seconds": 2.0027210884353743
+      },
+      "input_sha256": "0901b67825412cec19eb6bce15c764d7699eb563210d655fdd5052754770f7ef",
+      "rows": [
+        {
+          "role": "baseline34",
+          "actual_argv": [
+            "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-t39r9c50/lifecycle35-native",
+            "/private/tmp/voxshift-blocked34-sdk-successor/projects34/candidate34/build/native/voxshift.dylib",
+            "44100",
+            "128",
+            "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-pgfr6enm/baseline34.json",
+            "-12",
+            "12",
+            "none",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "output_sha256": "d4f2fa82d85f533c87b19764696e51251e0fc0dfc31f959b6257686312f10aee",
+          "frames": 88320,
+          "bytes": 706560,
+          "raw_metadata_sha256_before_cleanup": "7306cfdd6ae028dc5230558cc7c8d7561f02628e88d9f10ac83dae7cc102ff6e",
+          "controls": [
+            {
+              "where": "prepared",
+              "callback": 0,
+              "normalized": [
+                0.666666687,
+                0,
+                1,
+                0,
+                0,
+                0,
+                1,
+                0
+              ]
+            },
+            {
+              "where": "complete",
+              "callback": 690,
+              "normalized": [
+                0.666666687,
+                0,
+                1,
+                0,
+                0,
+                0,
+                1,
+                0
+              ]
+            }
+          ],
+          "fp_environment": {
+            "setup": {
+              "rounding": 0,
+              "round_to_nearest": true,
+              "fpcr_available": true,
+              "fpcr_hex": "0000000000000000"
+            },
+            "prepared": {
+              "rounding": 0,
+              "round_to_nearest": true,
+              "fpcr_available": true,
+              "fpcr_hex": "0000000000000000"
+            },
+            "complete": {
+              "rounding": 0,
+              "round_to_nearest": true,
+              "fpcr_available": true,
+              "fpcr_hex": "0000000000000000"
+            },
+            "all_callback_caller_FP_preserved": true,
+            "scope": "Outside-callback control snapshots; SDK denormal scope restored; no internal FPSR claim"
+          },
+          "latency_samples": 0,
+          "finite": true,
+          "callbacks": 690
+        },
+        {
+          "role": "consumer-exact36",
+          "actual_argv": [
+            "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-t39r9c50/lifecycle35-native",
+            "/private/tmp/voxshift-budget36/consumer-exact36/build/native/voxshift.dylib",
+            "44100",
+            "128",
+            "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-pgfr6enm/consumer-exact36.json",
+            "-12",
+            "12",
+            "none",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "output_sha256": "d4f2fa82d85f533c87b19764696e51251e0fc0dfc31f959b6257686312f10aee",
+          "frames": 88320,
+          "bytes": 706560,
+          "raw_metadata_sha256_before_cleanup": "6a14c2436e92cb4238f9b6fc699b36a5aaaa1640678f0843c918927235fb17de",
+          "controls": [
+            {
+              "where": "prepared",
+              "callback": 0,
+              "normalized": [
+                0.666666687,
+                0,
+                1,
+                0,
+                0,
+                0,
+                1,
+                0
+              ]
+            },
+            {
+              "where": "complete",
+              "callback": 690,
+              "normalized": [
+                0.666666687,
+                0,
+                1,
+                0,
+                0,
+                0,
+                1,
+                0
+              ]
+            }
+          ],
+          "fp_environment": {
+            "setup": {
+              "rounding": 0,
+              "round_to_nearest": true,
+              "fpcr_available": true,
+              "fpcr_hex": "0000000000000000"
+            },
+            "prepared": {
+              "rounding": 0,
+              "round_to_nearest": true,
+              "fpcr_available": true,
+              "fpcr_hex": "0000000000000000"
+            },
+            "complete": {
+              "rounding": 0,
+              "round_to_nearest": true,
+              "fpcr_available": true,
+              "fpcr_hex": "0000000000000000"
+            },
+            "all_callback_caller_FP_preserved": true,
+            "scope": "Outside-callback control snapshots; SDK denormal scope restored; no internal FPSR claim"
+          },
+          "latency_samples": 0,
+          "finite": true,
+          "callbacks": 690,
+          "same_controls_and_caller_fp": true,
+          "complete_bytes_exact": true
+        }
+      ],
+      "owned_case_workspace_removed": true
+    },
+    {
+      "case": {
+        "id": "primary-fresh-3",
+        "hz": 220.0,
+        "pitch": -12,
+        "formant": 12,
+        "kind": "none",
+        "nominal_pre_seconds": 0,
+        "nominal_zero_seconds": 0,
+        "nominal_post_seconds": 2,
+        "nominal_elapsed_idle_seconds": 0,
+        "pre_frames": 0,
+        "zero_frames": 0,
+        "post_frames": 88320,
+        "frames": 88320,
+        "event_callback": 0,
+        "end_callback": 0,
+        "controls": {
+          "Output": 0,
+          "Pitch": -12,
+          "Formant": 12,
+          "Link": 0,
+          "Mode": 0,
+          "Drive": 0,
+          "Mix": 100,
+          "Bypass": 0
+        },
+        "generated_input_sha256": "0901b67825412cec19eb6bce15c764d7699eb563210d655fdd5052754770f7ef",
+        "actual_processed_seconds": 2.0027210884353743
+      },
+      "input_sha256": "0901b67825412cec19eb6bce15c764d7699eb563210d655fdd5052754770f7ef",
+      "rows": [
+        {
+          "role": "baseline34",
+          "actual_argv": [
+            "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-t39r9c50/lifecycle35-native",
+            "/private/tmp/voxshift-blocked34-sdk-successor/projects34/candidate34/build/native/voxshift.dylib",
+            "44100",
+            "128",
+            "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-welabh_6/baseline34.json",
+            "-12",
+            "12",
+            "none",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "output_sha256": "d4f2fa82d85f533c87b19764696e51251e0fc0dfc31f959b6257686312f10aee",
+          "frames": 88320,
+          "bytes": 706560,
+          "raw_metadata_sha256_before_cleanup": "23b2c601ae661e4b0f168d142315c58c69a45d0b0b7f4bbd821d0f9456abb530",
+          "controls": [
+            {
+              "where": "prepared",
+              "callback": 0,
+              "normalized": [
+                0.666666687,
+                0,
+                1,
+                0,
+                0,
+                0,
+                1,
+                0
+              ]
+            },
+            {
+              "where": "complete",
+              "callback": 690,
+              "normalized": [
+                0.666666687,
+                0,
+                1,
+                0,
+                0,
+                0,
+                1,
+                0
+              ]
+            }
+          ],
+          "fp_environment": {
+            "setup": {
+              "rounding": 0,
+              "round_to_nearest": true,
+              "fpcr_available": true,
+              "fpcr_hex": "0000000000000000"
+            },
+            "prepared": {
+              "rounding": 0,
+              "round_to_nearest": true,
+              "fpcr_available": true,
+              "fpcr_hex": "0000000000000000"
+            },
+            "complete": {
+              "rounding": 0,
+              "round_to_nearest": true,
+              "fpcr_available": true,
+              "fpcr_hex": "0000000000000000"
+            },
+            "all_callback_caller_FP_preserved": true,
+            "scope": "Outside-callback control snapshots; SDK denormal scope restored; no internal FPSR claim"
+          },
+          "latency_samples": 0,
+          "finite": true,
+          "callbacks": 690
+        },
+        {
+          "role": "consumer-exact36",
+          "actual_argv": [
+            "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-t39r9c50/lifecycle35-native",
+            "/private/tmp/voxshift-budget36/consumer-exact36/build/native/voxshift.dylib",
+            "44100",
+            "128",
+            "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-welabh_6/consumer-exact36.json",
+            "-12",
+            "12",
+            "none",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "output_sha256": "d4f2fa82d85f533c87b19764696e51251e0fc0dfc31f959b6257686312f10aee",
+          "frames": 88320,
+          "bytes": 706560,
+          "raw_metadata_sha256_before_cleanup": "6cfcbf01b21bea54e4d2883de6e3109bea59741cb0df01ef849e71e410d2e62b",
+          "controls": [
+            {
+              "where": "prepared",
+              "callback": 0,
+              "normalized": [
+                0.666666687,
+                0,
+                1,
+                0,
+                0,
+                0,
+                1,
+                0
+              ]
+            },
+            {
+              "where": "complete",
+              "callback": 690,
+              "normalized": [
+                0.666666687,
+                0,
+                1,
+                0,
+                0,
+                0,
+                1,
+                0
+              ]
+            }
+          ],
+          "fp_environment": {
+            "setup": {
+              "rounding": 0,
+              "round_to_nearest": true,
+              "fpcr_available": true,
+              "fpcr_hex": "0000000000000000"
+            },
+            "prepared": {
+              "rounding": 0,
+              "round_to_nearest": true,
+              "fpcr_available": true,
+              "fpcr_hex": "0000000000000000"
+            },
+            "complete": {
+              "rounding": 0,
+              "round_to_nearest": true,
+              "fpcr_available": true,
+              "fpcr_hex": "0000000000000000"
+            },
+            "all_callback_caller_FP_preserved": true,
+            "scope": "Outside-callback control snapshots; SDK denormal scope restored; no internal FPSR claim"
+          },
+          "latency_samples": 0,
+          "finite": true,
+          "callbacks": 690,
+          "same_controls_and_caller_fp": true,
+          "complete_bytes_exact": true
+        }
+      ],
+      "owned_case_workspace_removed": true
+    },
+    {
+      "case": {
+        "id": "primary-fresh-4",
+        "hz": 220.0,
+        "pitch": -12,
+        "formant": 12,
+        "kind": "none",
+        "nominal_pre_seconds": 0,
+        "nominal_zero_seconds": 0,
+        "nominal_post_seconds": 2,
+        "nominal_elapsed_idle_seconds": 0,
+        "pre_frames": 0,
+        "zero_frames": 0,
+        "post_frames": 88320,
+        "frames": 88320,
+        "event_callback": 0,
+        "end_callback": 0,
+        "controls": {
+          "Output": 0,
+          "Pitch": -12,
+          "Formant": 12,
+          "Link": 0,
+          "Mode": 0,
+          "Drive": 0,
+          "Mix": 100,
+          "Bypass": 0
+        },
+        "generated_input_sha256": "0901b67825412cec19eb6bce15c764d7699eb563210d655fdd5052754770f7ef",
+        "actual_processed_seconds": 2.0027210884353743
+      },
+      "input_sha256": "0901b67825412cec19eb6bce15c764d7699eb563210d655fdd5052754770f7ef",
+      "rows": [
+        {
+          "role": "baseline34",
+          "actual_argv": [
+            "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-t39r9c50/lifecycle35-native",
+            "/private/tmp/voxshift-blocked34-sdk-successor/projects34/candidate34/build/native/voxshift.dylib",
+            "44100",
+            "128",
+            "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-2icdqbm3/baseline34.json",
+            "-12",
+            "12",
+            "none",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "output_sha256": "d4f2fa82d85f533c87b19764696e51251e0fc0dfc31f959b6257686312f10aee",
+          "frames": 88320,
+          "bytes": 706560,
+          "raw_metadata_sha256_before_cleanup": "f7344c63027a941d32edf6577d8a23a40113408c67304716b71a83bd55c6d44a",
+          "controls": [
+            {
+              "where": "prepared",
+              "callback": 0,
+              "normalized": [
+                0.666666687,
+                0,
+                1,
+                0,
+                0,
+                0,
+                1,
+                0
+              ]
+            },
+            {
+              "where": "complete",
+              "callback": 690,
+              "normalized": [
+                0.666666687,
+                0,
+                1,
+                0,
+                0,
+                0,
+                1,
+                0
+              ]
+            }
+          ],
+          "fp_environment": {
+            "setup": {
+              "rounding": 0,
+              "round_to_nearest": true,
+              "fpcr_available": true,
+              "fpcr_hex": "0000000000000000"
+            },
+            "prepared": {
+              "rounding": 0,
+              "round_to_nearest": true,
+              "fpcr_available": true,
+              "fpcr_hex": "0000000000000000"
+            },
+            "complete": {
+              "rounding": 0,
+              "round_to_nearest": true,
+              "fpcr_available": true,
+              "fpcr_hex": "0000000000000000"
+            },
+            "all_callback_caller_FP_preserved": true,
+            "scope": "Outside-callback control snapshots; SDK denormal scope restored; no internal FPSR claim"
+          },
+          "latency_samples": 0,
+          "finite": true,
+          "callbacks": 690
+        },
+        {
+          "role": "consumer-exact36",
+          "actual_argv": [
+            "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-t39r9c50/lifecycle35-native",
+            "/private/tmp/voxshift-budget36/consumer-exact36/build/native/voxshift.dylib",
+            "44100",
+            "128",
+            "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-2icdqbm3/consumer-exact36.json",
+            "-12",
+            "12",
+            "none",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "output_sha256": "d4f2fa82d85f533c87b19764696e51251e0fc0dfc31f959b6257686312f10aee",
+          "frames": 88320,
+          "bytes": 706560,
+          "raw_metadata_sha256_before_cleanup": "7b396ed176539b86fed805f45faf5d5d88dafe5dfa8ebfe9c7a10d5abac19d4c",
+          "controls": [
+            {
+              "where": "prepared",
+              "callback": 0,
+              "normalized": [
+                0.666666687,
+                0,
+                1,
+                0,
+                0,
+                0,
+                1,
+                0
+              ]
+            },
+            {
+              "where": "complete",
+              "callback": 690,
+              "normalized": [
+                0.666666687,
+                0,
+                1,
+                0,
+                0,
+                0,
+                1,
+                0
+              ]
+            }
+          ],
+          "fp_environment": {
+            "setup": {
+              "rounding": 0,
+              "round_to_nearest": true,
+              "fpcr_available": true,
+              "fpcr_hex": "0000000000000000"
+            },
+            "prepared": {
+              "rounding": 0,
+              "round_to_nearest": true,
+              "fpcr_available": true,
+              "fpcr_hex": "0000000000000000"
+            },
+            "complete": {
+              "rounding": 0,
+              "round_to_nearest": true,
+              "fpcr_available": true,
+              "fpcr_hex": "0000000000000000"
+            },
+            "all_callback_caller_FP_preserved": true,
+            "scope": "Outside-callback control snapshots; SDK denormal scope restored; no internal FPSR claim"
+          },
+          "latency_samples": 0,
+          "finite": true,
+          "callbacks": 690,
+          "same_controls_and_caller_fp": true,
+          "complete_bytes_exact": true
+        }
+      ],
+      "owned_case_workspace_removed": true
+    },
+    {
+      "case": {
+        "id": "primary-fresh-5",
+        "hz": 220.0,
+        "pitch": -12,
+        "formant": 12,
+        "kind": "none",
+        "nominal_pre_seconds": 0,
+        "nominal_zero_seconds": 0,
+        "nominal_post_seconds": 2,
+        "nominal_elapsed_idle_seconds": 0,
+        "pre_frames": 0,
+        "zero_frames": 0,
+        "post_frames": 88320,
+        "frames": 88320,
+        "event_callback": 0,
+        "end_callback": 0,
+        "controls": {
+          "Output": 0,
+          "Pitch": -12,
+          "Formant": 12,
+          "Link": 0,
+          "Mode": 0,
+          "Drive": 0,
+          "Mix": 100,
+          "Bypass": 0
+        },
+        "generated_input_sha256": "0901b67825412cec19eb6bce15c764d7699eb563210d655fdd5052754770f7ef",
+        "actual_processed_seconds": 2.0027210884353743
+      },
+      "input_sha256": "0901b67825412cec19eb6bce15c764d7699eb563210d655fdd5052754770f7ef",
+      "rows": [
+        {
+          "role": "baseline34",
+          "actual_argv": [
+            "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-t39r9c50/lifecycle35-native",
+            "/private/tmp/voxshift-blocked34-sdk-successor/projects34/candidate34/build/native/voxshift.dylib",
+            "44100",
+            "128",
+            "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-9mxdq7rf/baseline34.json",
+            "-12",
+            "12",
+            "none",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "output_sha256": "d4f2fa82d85f533c87b19764696e51251e0fc0dfc31f959b6257686312f10aee",
+          "frames": 88320,
+          "bytes": 706560,
+          "raw_metadata_sha256_before_cleanup": "7f7776ac1eff6ad75c02c071264b58b2be4793783853827f0f3a0481e8c5719e",
+          "controls": [
+            {
+              "where": "prepared",
+              "callback": 0,
+              "normalized": [
+                0.666666687,
+                0,
+                1,
+                0,
+                0,
+                0,
+                1,
+                0
+              ]
+            },
+            {
+              "where": "complete",
+              "callback": 690,
+              "normalized": [
+                0.666666687,
+                0,
+                1,
+                0,
+                0,
+                0,
+                1,
+                0
+              ]
+            }
+          ],
+          "fp_environment": {
+            "setup": {
+              "rounding": 0,
+              "round_to_nearest": true,
+              "fpcr_available": true,
+              "fpcr_hex": "0000000000000000"
+            },
+            "prepared": {
+              "rounding": 0,
+              "round_to_nearest": true,
+              "fpcr_available": true,
+              "fpcr_hex": "0000000000000000"
+            },
+            "complete": {
+              "rounding": 0,
+              "round_to_nearest": true,
+              "fpcr_available": true,
+              "fpcr_hex": "0000000000000000"
+            },
+            "all_callback_caller_FP_preserved": true,
+            "scope": "Outside-callback control snapshots; SDK denormal scope restored; no internal FPSR claim"
+          },
+          "latency_samples": 0,
+          "finite": true,
+          "callbacks": 690
+        },
+        {
+          "role": "consumer-exact36",
+          "actual_argv": [
+            "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-t39r9c50/lifecycle35-native",
+            "/private/tmp/voxshift-budget36/consumer-exact36/build/native/voxshift.dylib",
+            "44100",
+            "128",
+            "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-9mxdq7rf/consumer-exact36.json",
+            "-12",
+            "12",
+            "none",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "output_sha256": "d4f2fa82d85f533c87b19764696e51251e0fc0dfc31f959b6257686312f10aee",
+          "frames": 88320,
+          "bytes": 706560,
+          "raw_metadata_sha256_before_cleanup": "db2cc771438952d5d0d08b3aa081c8f16e62c0d0c87971d5e898620a5a71dab4",
+          "controls": [
+            {
+              "where": "prepared",
+              "callback": 0,
+              "normalized": [
+                0.666666687,
+                0,
+                1,
+                0,
+                0,
+                0,
+                1,
+                0
+              ]
+            },
+            {
+              "where": "complete",
+              "callback": 690,
+              "normalized": [
+                0.666666687,
+                0,
+                1,
+                0,
+                0,
+                0,
+                1,
+                0
+              ]
+            }
+          ],
+          "fp_environment": {
+            "setup": {
+              "rounding": 0,
+              "round_to_nearest": true,
+              "fpcr_available": true,
+              "fpcr_hex": "0000000000000000"
+            },
+            "prepared": {
+              "rounding": 0,
+              "round_to_nearest": true,
+              "fpcr_available": true,
+              "fpcr_hex": "0000000000000000"
+            },
+            "complete": {
+              "rounding": 0,
+              "round_to_nearest": true,
+              "fpcr_available": true,
+              "fpcr_hex": "0000000000000000"
+            },
+            "all_callback_caller_FP_preserved": true,
+            "scope": "Outside-callback control snapshots; SDK denormal scope restored; no internal FPSR claim"
+          },
+          "latency_samples": 0,
+          "finite": true,
+          "callbacks": 690,
+          "same_controls_and_caller_fp": true,
+          "complete_bytes_exact": true
+        }
+      ],
+      "owned_case_workspace_removed": true
+    },
+    {
+      "case": {
+        "id": "primary-fresh-6",
+        "hz": 220.0,
+        "pitch": -12,
+        "formant": 12,
+        "kind": "none",
+        "nominal_pre_seconds": 0,
+        "nominal_zero_seconds": 0,
+        "nominal_post_seconds": 2,
+        "nominal_elapsed_idle_seconds": 0,
+        "pre_frames": 0,
+        "zero_frames": 0,
+        "post_frames": 88320,
+        "frames": 88320,
+        "event_callback": 0,
+        "end_callback": 0,
+        "controls": {
+          "Output": 0,
+          "Pitch": -12,
+          "Formant": 12,
+          "Link": 0,
+          "Mode": 0,
+          "Drive": 0,
+          "Mix": 100,
+          "Bypass": 0
+        },
+        "generated_input_sha256": "0901b67825412cec19eb6bce15c764d7699eb563210d655fdd5052754770f7ef",
+        "actual_processed_seconds": 2.0027210884353743
+      },
+      "input_sha256": "0901b67825412cec19eb6bce15c764d7699eb563210d655fdd5052754770f7ef",
+      "rows": [
+        {
+          "role": "baseline34",
+          "actual_argv": [
+            "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-t39r9c50/lifecycle35-native",
+            "/private/tmp/voxshift-blocked34-sdk-successor/projects34/candidate34/build/native/voxshift.dylib",
+            "44100",
+            "128",
+            "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-xe_rm_dy/baseline34.json",
+            "-12",
+            "12",
+            "none",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "output_sha256": "d4f2fa82d85f533c87b19764696e51251e0fc0dfc31f959b6257686312f10aee",
+          "frames": 88320,
+          "bytes": 706560,
+          "raw_metadata_sha256_before_cleanup": "1e0d03760810dcc8ee5740bedabf82cd888fddcba854302c1987909cb2b1891b",
+          "controls": [
+            {
+              "where": "prepared",
+              "callback": 0,
+              "normalized": [
+                0.666666687,
+                0,
+                1,
+                0,
+                0,
+                0,
+                1,
+                0
+              ]
+            },
+            {
+              "where": "complete",
+              "callback": 690,
+              "normalized": [
+                0.666666687,
+                0,
+                1,
+                0,
+                0,
+                0,
+                1,
+                0
+              ]
+            }
+          ],
+          "fp_environment": {
+            "setup": {
+              "rounding": 0,
+              "round_to_nearest": true,
+              "fpcr_available": true,
+              "fpcr_hex": "0000000000000000"
+            },
+            "prepared": {
+              "rounding": 0,
+              "round_to_nearest": true,
+              "fpcr_available": true,
+              "fpcr_hex": "0000000000000000"
+            },
+            "complete": {
+              "rounding": 0,
+              "round_to_nearest": true,
+              "fpcr_available": true,
+              "fpcr_hex": "0000000000000000"
+            },
+            "all_callback_caller_FP_preserved": true,
+            "scope": "Outside-callback control snapshots; SDK denormal scope restored; no internal FPSR claim"
+          },
+          "latency_samples": 0,
+          "finite": true,
+          "callbacks": 690
+        },
+        {
+          "role": "consumer-exact36",
+          "actual_argv": [
+            "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-t39r9c50/lifecycle35-native",
+            "/private/tmp/voxshift-budget36/consumer-exact36/build/native/voxshift.dylib",
+            "44100",
+            "128",
+            "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-xe_rm_dy/consumer-exact36.json",
+            "-12",
+            "12",
+            "none",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "output_sha256": "d4f2fa82d85f533c87b19764696e51251e0fc0dfc31f959b6257686312f10aee",
+          "frames": 88320,
+          "bytes": 706560,
+          "raw_metadata_sha256_before_cleanup": "0d603585d4b15d5f5f4a032829eca36c8efeb8ec0b2863147bdec2a06e843b17",
+          "controls": [
+            {
+              "where": "prepared",
+              "callback": 0,
+              "normalized": [
+                0.666666687,
+                0,
+                1,
+                0,
+                0,
+                0,
+                1,
+                0
+              ]
+            },
+            {
+              "where": "complete",
+              "callback": 690,
+              "normalized": [
+                0.666666687,
+                0,
+                1,
+                0,
+                0,
+                0,
+                1,
+                0
+              ]
+            }
+          ],
+          "fp_environment": {
+            "setup": {
+              "rounding": 0,
+              "round_to_nearest": true,
+              "fpcr_available": true,
+              "fpcr_hex": "0000000000000000"
+            },
+            "prepared": {
+              "rounding": 0,
+              "round_to_nearest": true,
+              "fpcr_available": true,
+              "fpcr_hex": "0000000000000000"
+            },
+            "complete": {
+              "rounding": 0,
+              "round_to_nearest": true,
+              "fpcr_available": true,
+              "fpcr_hex": "0000000000000000"
+            },
+            "all_callback_caller_FP_preserved": true,
+            "scope": "Outside-callback control snapshots; SDK denormal scope restored; no internal FPSR claim"
+          },
+          "latency_samples": 0,
+          "finite": true,
+          "callbacks": 690,
+          "same_controls_and_caller_fp": true,
+          "complete_bytes_exact": true
+        }
+      ],
+      "owned_case_workspace_removed": true
+    },
+    {
+      "case": {
+        "id": "primary-continuous20",
+        "hz": 220.0,
+        "pitch": -12,
+        "formant": 12,
+        "kind": "none",
+        "nominal_pre_seconds": 0,
+        "nominal_zero_seconds": 0,
+        "nominal_post_seconds": 20,
+        "nominal_elapsed_idle_seconds": 0,
+        "pre_frames": 0,
+        "zero_frames": 0,
+        "post_frames": 882048,
+        "frames": 882048,
+        "event_callback": 0,
+        "end_callback": 0,
+        "controls": {
+          "Output": 0,
+          "Pitch": -12,
+          "Formant": 12,
+          "Link": 0,
+          "Mode": 0,
+          "Drive": 0,
+          "Mix": 100,
+          "Bypass": 0
+        },
+        "generated_input_sha256": "23fba411621c0a4e67580af5e7c9975653bf00ad0669f0a7b8b80139342fbd54",
+        "actual_processed_seconds": 20.00108843537415
+      },
+      "input_sha256": "23fba411621c0a4e67580af5e7c9975653bf00ad0669f0a7b8b80139342fbd54",
+      "rows": [
+        {
+          "role": "baseline34",
+          "actual_argv": [
+            "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-t39r9c50/lifecycle35-native",
+            "/private/tmp/voxshift-blocked34-sdk-successor/projects34/candidate34/build/native/voxshift.dylib",
+            "44100",
+            "128",
+            "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-z1ue56h8/baseline34.json",
+            "-12",
+            "12",
+            "none",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "output_sha256": "acb74488317385ef1483fb3e616a70d99ad5e1926c4adb25f488cd2555969c21",
+          "frames": 882048,
+          "bytes": 7056384,
+          "raw_metadata_sha256_before_cleanup": "6b8bc9c1cf1bf17cad51cd8548a59c45c7049e5519a1eaa2337f018989fa04b2",
+          "controls": [
+            {
+              "where": "prepared",
+              "callback": 0,
+              "normalized": [
+                0.666666687,
+                0,
+                1,
+                0,
+                0,
+                0,
+                1,
+                0
+              ]
+            },
+            {
+              "where": "complete",
+              "callback": 6891,
+              "normalized": [
+                0.666666687,
+                0,
+                1,
+                0,
+                0,
+                0,
+                1,
+                0
+              ]
+            }
+          ],
+          "fp_environment": {
+            "setup": {
+              "rounding": 0,
+              "round_to_nearest": true,
+              "fpcr_available": true,
+              "fpcr_hex": "0000000000000000"
+            },
+            "prepared": {
+              "rounding": 0,
+              "round_to_nearest": true,
+              "fpcr_available": true,
+              "fpcr_hex": "0000000000000000"
+            },
+            "complete": {
+              "rounding": 0,
+              "round_to_nearest": true,
+              "fpcr_available": true,
+              "fpcr_hex": "0000000000000000"
+            },
+            "all_callback_caller_FP_preserved": true,
+            "scope": "Outside-callback control snapshots; SDK denormal scope restored; no internal FPSR claim"
+          },
+          "latency_samples": 0,
+          "finite": true,
+          "callbacks": 6891
+        },
+        {
+          "role": "consumer-exact36",
+          "actual_argv": [
+            "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-t39r9c50/lifecycle35-native",
+            "/private/tmp/voxshift-budget36/consumer-exact36/build/native/voxshift.dylib",
+            "44100",
+            "128",
+            "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-z1ue56h8/consumer-exact36.json",
+            "-12",
+            "12",
+            "none",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "output_sha256": "acb74488317385ef1483fb3e616a70d99ad5e1926c4adb25f488cd2555969c21",
+          "frames": 882048,
+          "bytes": 7056384,
+          "raw_metadata_sha256_before_cleanup": "9b8b4927af52f3c23f816656f301e76dd486cba6d76047570304533e4cf0b8cf",
+          "controls": [
+            {
+              "where": "prepared",
+              "callback": 0,
+              "normalized": [
+                0.666666687,
+                0,
+                1,
+                0,
+                0,
+                0,
+                1,
+                0
+              ]
+            },
+            {
+              "where": "complete",
+              "callback": 6891,
+              "normalized": [
+                0.666666687,
+                0,
+                1,
+                0,
+                0,
+                0,
+                1,
+                0
+              ]
+            }
+          ],
+          "fp_environment": {
+            "setup": {
+              "rounding": 0,
+              "round_to_nearest": true,
+              "fpcr_available": true,
+              "fpcr_hex": "0000000000000000"
+            },
+            "prepared": {
+              "rounding": 0,
+              "round_to_nearest": true,
+              "fpcr_available": true,
+              "fpcr_hex": "0000000000000000"
+            },
+            "complete": {
+              "rounding": 0,
+              "round_to_nearest": true,
+              "fpcr_available": true,
+              "fpcr_hex": "0000000000000000"
+            },
+            "all_callback_caller_FP_preserved": true,
+            "scope": "Outside-callback control snapshots; SDK denormal scope restored; no internal FPSR claim"
+          },
+          "latency_samples": 0,
+          "finite": true,
+          "callbacks": 6891,
+          "same_controls_and_caller_fp": true,
+          "complete_bytes_exact": true
+        }
+      ],
+      "owned_case_workspace_removed": true
+    },
+    {
+      "case": {
+        "id": "primary-silence1",
+        "hz": 220.0,
+        "pitch": -12,
+        "formant": 12,
+        "kind": "none",
+        "nominal_pre_seconds": 2,
+        "nominal_zero_seconds": 1,
+        "nominal_post_seconds": 2,
+        "nominal_elapsed_idle_seconds": 0,
+        "pre_frames": 88320,
+        "zero_frames": 44160,
+        "post_frames": 88320,
+        "frames": 220800,
+        "event_callback": 0,
+        "end_callback": 0,
+        "controls": {
+          "Output": 0,
+          "Pitch": -12,
+          "Formant": 12,
+          "Link": 0,
+          "Mode": 0,
+          "Drive": 0,
+          "Mix": 100,
+          "Bypass": 0
+        },
+        "generated_input_sha256": "c42f77095d0ab00027afce86174109e5915f6a99643e52423daa80873432be65",
+        "actual_processed_seconds": 5.006802721088436
+      },
+      "input_sha256": "c42f77095d0ab00027afce86174109e5915f6a99643e52423daa80873432be65",
+      "rows": [
+        {
+          "role": "baseline34",
+          "actual_argv": [
+            "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-t39r9c50/lifecycle35-native",
+            "/private/tmp/voxshift-blocked34-sdk-successor/projects34/candidate34/build/native/voxshift.dylib",
+            "44100",
+            "128",
+            "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-l91jo8ks/baseline34.json",
+            "-12",
+            "12",
+            "none",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "output_sha256": "f4ee2db6196b18261929f8b3828a4120ae618be17421b2ae2f884027bc75c5a4",
+          "frames": 220800,
+          "bytes": 1766400,
+          "raw_metadata_sha256_before_cleanup": "afb664e7f13835f9563e219a4d2627f16c06ff0871c2e69e245bf81666abaea8",
+          "controls": [
+            {
+              "where": "prepared",
+              "callback": 0,
+              "normalized": [
+                0.666666687,
+                0,
+                1,
+                0,
+                0,
+                0,
+                1,
+                0
+              ]
+            },
+            {
+              "where": "complete",
+              "callback": 1725,
+              "normalized": [
+                0.666666687,
+                0,
+                1,
+                0,
+                0,
+                0,
+                1,
+                0
+              ]
+            }
+          ],
+          "fp_environment": {
+            "setup": {
+              "rounding": 0,
+              "round_to_nearest": true,
+              "fpcr_available": true,
+              "fpcr_hex": "0000000000000000"
+            },
+            "prepared": {
+              "rounding": 0,
+              "round_to_nearest": true,
+              "fpcr_available": true,
+              "fpcr_hex": "0000000000000000"
+            },
+            "complete": {
+              "rounding": 0,
+              "round_to_nearest": true,
+              "fpcr_available": true,
+              "fpcr_hex": "0000000000000000"
+            },
+            "all_callback_caller_FP_preserved": true,
+            "scope": "Outside-callback control snapshots; SDK denormal scope restored; no internal FPSR claim"
+          },
+          "latency_samples": 0,
+          "finite": true,
+          "callbacks": 1725
+        },
+        {
+          "role": "consumer-exact36",
+          "actual_argv": [
+            "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-t39r9c50/lifecycle35-native",
+            "/private/tmp/voxshift-budget36/consumer-exact36/build/native/voxshift.dylib",
+            "44100",
+            "128",
+            "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-l91jo8ks/consumer-exact36.json",
+            "-12",
+            "12",
+            "none",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "output_sha256": "f4ee2db6196b18261929f8b3828a4120ae618be17421b2ae2f884027bc75c5a4",
+          "frames": 220800,
+          "bytes": 1766400,
+          "raw_metadata_sha256_before_cleanup": "7a181ac1b8a66f1d0e8976c51a9870c42cf2d069c0345f5ac75672d4a32ae3b0",
+          "controls": [
+            {
+              "where": "prepared",
+              "callback": 0,
+              "normalized": [
+                0.666666687,
+                0,
+                1,
+                0,
+                0,
+                0,
+                1,
+                0
+              ]
+            },
+            {
+              "where": "complete",
+              "callback": 1725,
+              "normalized": [
+                0.666666687,
+                0,
+                1,
+                0,
+                0,
+                0,
+                1,
+                0
+              ]
+            }
+          ],
+          "fp_environment": {
+            "setup": {
+              "rounding": 0,
+              "round_to_nearest": true,
+              "fpcr_available": true,
+              "fpcr_hex": "0000000000000000"
+            },
+            "prepared": {
+              "rounding": 0,
+              "round_to_nearest": true,
+              "fpcr_available": true,
+              "fpcr_hex": "0000000000000000"
+            },
+            "complete": {
+              "rounding": 0,
+              "round_to_nearest": true,
+              "fpcr_available": true,
+              "fpcr_hex": "0000000000000000"
+            },
+            "all_callback_caller_FP_preserved": true,
+            "scope": "Outside-callback control snapshots; SDK denormal scope restored; no internal FPSR claim"
+          },
+          "latency_samples": 0,
+          "finite": true,
+          "callbacks": 1725,
+          "same_controls_and_caller_fp": true,
+          "complete_bytes_exact": true
+        }
+      ],
+      "owned_case_workspace_removed": true
+    },
+    {
+      "case": {
+        "id": "primary-silence60",
+        "hz": 220.0,
+        "pitch": -12,
+        "formant": 12,
+        "kind": "none",
+        "nominal_pre_seconds": 2,
+        "nominal_zero_seconds": 60,
+        "nominal_post_seconds": 2,
+        "nominal_elapsed_idle_seconds": 0,
+        "pre_frames": 88320,
+        "zero_frames": 2646016,
+        "post_frames": 88320,
+        "frames": 2822656,
+        "event_callback": 0,
+        "end_callback": 0,
+        "controls": {
+          "Output": 0,
+          "Pitch": -12,
+          "Formant": 12,
+          "Link": 0,
+          "Mode": 0,
+          "Drive": 0,
+          "Mix": 100,
+          "Bypass": 0
+        },
+        "generated_input_sha256": "491fe3688cc184f85a272582a5a69dadc1b51fc4c6fa12b96bf354b42b2fc135",
+        "actual_processed_seconds": 64.00580498866213
+      },
+      "input_sha256": "491fe3688cc184f85a272582a5a69dadc1b51fc4c6fa12b96bf354b42b2fc135",
+      "rows": [
+        {
+          "role": "baseline34",
+          "actual_argv": [
+            "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-t39r9c50/lifecycle35-native",
+            "/private/tmp/voxshift-blocked34-sdk-successor/projects34/candidate34/build/native/voxshift.dylib",
+            "44100",
+            "128",
+            "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-97qxgxj9/baseline34.json",
+            "-12",
+            "12",
+            "none",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "output_sha256": "5569a26d6ffc31adbd69e904b1fe8664d3bb65831078841fb0aad35d23cf6559",
+          "frames": 2822656,
+          "bytes": 22581248,
+          "raw_metadata_sha256_before_cleanup": "47e2451d4fc4529dba3aa0ca846b0dd7d04e2ca23f68e84520de249e4e02bbe7",
+          "controls": [
+            {
+              "where": "prepared",
+              "callback": 0,
+              "normalized": [
+                0.666666687,
+                0,
+                1,
+                0,
+                0,
+                0,
+                1,
+                0
+              ]
+            },
+            {
+              "where": "complete",
+              "callback": 22052,
+              "normalized": [
+                0.666666687,
+                0,
+                1,
+                0,
+                0,
+                0,
+                1,
+                0
+              ]
+            }
+          ],
+          "fp_environment": {
+            "setup": {
+              "rounding": 0,
+              "round_to_nearest": true,
+              "fpcr_available": true,
+              "fpcr_hex": "0000000000000000"
+            },
+            "prepared": {
+              "rounding": 0,
+              "round_to_nearest": true,
+              "fpcr_available": true,
+              "fpcr_hex": "0000000000000000"
+            },
+            "complete": {
+              "rounding": 0,
+              "round_to_nearest": true,
+              "fpcr_available": true,
+              "fpcr_hex": "0000000000000000"
+            },
+            "all_callback_caller_FP_preserved": true,
+            "scope": "Outside-callback control snapshots; SDK denormal scope restored; no internal FPSR claim"
+          },
+          "latency_samples": 0,
+          "finite": true,
+          "callbacks": 22052
+        },
+        {
+          "role": "consumer-exact36",
+          "actual_argv": [
+            "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-t39r9c50/lifecycle35-native",
+            "/private/tmp/voxshift-budget36/consumer-exact36/build/native/voxshift.dylib",
+            "44100",
+            "128",
+            "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-97qxgxj9/consumer-exact36.json",
+            "-12",
+            "12",
+            "none",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "output_sha256": "5569a26d6ffc31adbd69e904b1fe8664d3bb65831078841fb0aad35d23cf6559",
+          "frames": 2822656,
+          "bytes": 22581248,
+          "raw_metadata_sha256_before_cleanup": "d96d76b603b9d9dbf2eafa886fad71c9306e3143e08d2760a3c7de4522f6f497",
+          "controls": [
+            {
+              "where": "prepared",
+              "callback": 0,
+              "normalized": [
+                0.666666687,
+                0,
+                1,
+                0,
+                0,
+                0,
+                1,
+                0
+              ]
+            },
+            {
+              "where": "complete",
+              "callback": 22052,
+              "normalized": [
+                0.666666687,
+                0,
+                1,
+                0,
+                0,
+                0,
+                1,
+                0
+              ]
+            }
+          ],
+          "fp_environment": {
+            "setup": {
+              "rounding": 0,
+              "round_to_nearest": true,
+              "fpcr_available": true,
+              "fpcr_hex": "0000000000000000"
+            },
+            "prepared": {
+              "rounding": 0,
+              "round_to_nearest": true,
+              "fpcr_available": true,
+              "fpcr_hex": "0000000000000000"
+            },
+            "complete": {
+              "rounding": 0,
+              "round_to_nearest": true,
+              "fpcr_available": true,
+              "fpcr_hex": "0000000000000000"
+            },
+            "all_callback_caller_FP_preserved": true,
+            "scope": "Outside-callback control snapshots; SDK denormal scope restored; no internal FPSR claim"
+          },
+          "latency_samples": 0,
+          "finite": true,
+          "callbacks": 22052,
+          "same_controls_and_caller_fp": true,
+          "complete_bytes_exact": true
+        }
+      ],
+      "owned_case_workspace_removed": true
+    },
+    {
+      "case": {
+        "id": "primary-transport-false1",
+        "hz": 220.0,
+        "pitch": -12,
+        "formant": 12,
+        "kind": "transport",
+        "nominal_pre_seconds": 2,
+        "nominal_zero_seconds": 1,
+        "nominal_post_seconds": 2,
+        "nominal_elapsed_idle_seconds": 0,
+        "pre_frames": 88320,
+        "zero_frames": 44160,
+        "post_frames": 88320,
+        "frames": 220800,
+        "event_callback": 690,
+        "end_callback": 1035,
+        "controls": {
+          "Output": 0,
+          "Pitch": -12,
+          "Formant": 12,
+          "Link": 0,
+          "Mode": 0,
+          "Drive": 0,
+          "Mix": 100,
+          "Bypass": 0
+        },
+        "generated_input_sha256": "c42f77095d0ab00027afce86174109e5915f6a99643e52423daa80873432be65",
+        "actual_processed_seconds": 5.006802721088436
+      },
+      "input_sha256": "c42f77095d0ab00027afce86174109e5915f6a99643e52423daa80873432be65",
+      "rows": [
+        {
+          "role": "baseline34",
+          "actual_argv": [
+            "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-t39r9c50/lifecycle35-native",
+            "/private/tmp/voxshift-blocked34-sdk-successor/projects34/candidate34/build/native/voxshift.dylib",
+            "44100",
+            "128",
+            "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-k9ae9r9p/baseline34.json",
+            "-12",
+            "12",
+            "transport",
+            "690",
+            "1035",
+            "0",
+            "0",
+            "0"
+          ],
+          "output_sha256": "f4ee2db6196b18261929f8b3828a4120ae618be17421b2ae2f884027bc75c5a4",
+          "frames": 220800,
+          "bytes": 1766400,
+          "raw_metadata_sha256_before_cleanup": "21ff08a583604006ac585fe2f50726d382ceabbcf61c877b94ed0912ba276f84",
+          "controls": [
+            {
+              "where": "prepared",
+              "callback": 0,
+              "normalized": [
+                0.666666687,
+                0,
+                1,
+                0,
+                0,
+                0,
+                1,
+                0
+              ]
+            },
+            {
+              "where": "transport_event",
+              "callback": 690,
+              "normalized": [
+                0.666666687,
+                0,
+                1,
+                0,
+                0,
+                0,
+                1,
+                0
+              ]
+            },
+            {
+              "where": "transport_event",
+              "callback": 1035,
+              "normalized": [
+                0.666666687,
+                0,
+                1,
+                0,
+                0,
+                0,
+                1,
+                0
+              ]
+            },
+            {
+              "where": "complete",
+              "callback": 1725,
+              "normalized": [
+                0.666666687,
+                0,
+                1,
+                0,
+                0,
+                0,
+                1,
+                0
+              ]
+            }
+          ],
+          "fp_environment": {
+            "setup": {
+              "rounding": 0,
+              "round_to_nearest": true,
+              "fpcr_available": true,
+              "fpcr_hex": "0000000000000000"
+            },
+            "prepared": {
+              "rounding": 0,
+              "round_to_nearest": true,
+              "fpcr_available": true,
+              "fpcr_hex": "0000000000000000"
+            },
+            "complete": {
+              "rounding": 0,
+              "round_to_nearest": true,
+              "fpcr_available": true,
+              "fpcr_hex": "0000000000000000"
+            },
+            "all_callback_caller_FP_preserved": true,
+            "scope": "Outside-callback control snapshots; SDK denormal scope restored; no internal FPSR claim"
+          },
+          "latency_samples": 0,
+          "finite": true,
+          "callbacks": 1725
+        },
+        {
+          "role": "consumer-exact36",
+          "actual_argv": [
+            "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-t39r9c50/lifecycle35-native",
+            "/private/tmp/voxshift-budget36/consumer-exact36/build/native/voxshift.dylib",
+            "44100",
+            "128",
+            "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-k9ae9r9p/consumer-exact36.json",
+            "-12",
+            "12",
+            "transport",
+            "690",
+            "1035",
+            "0",
+            "0",
+            "0"
+          ],
+          "output_sha256": "f4ee2db6196b18261929f8b3828a4120ae618be17421b2ae2f884027bc75c5a4",
+          "frames": 220800,
+          "bytes": 1766400,
+          "raw_metadata_sha256_before_cleanup": "60ac351cd0070a990e3fe7a03d789d8a3578484f89cdc9a6bb96516ef3fc4a3e",
+          "controls": [
+            {
+              "where": "prepared",
+              "callback": 0,
+              "normalized": [
+                0.666666687,
+                0,
+                1,
+                0,
+                0,
+                0,
+                1,
+                0
+              ]
+            },
+            {
+              "where": "transport_event",
+              "callback": 690,
+              "normalized": [
+                0.666666687,
+                0,
+                1,
+                0,
+                0,
+                0,
+                1,
+                0
+              ]
+            },
+            {
+              "where": "transport_event",
+              "callback": 1035,
+              "normalized": [
+                0.666666687,
+                0,
+                1,
+                0,
+                0,
+                0,
+                1,
+                0
+              ]
+            },
+            {
+              "where": "complete",
+              "callback": 1725,
+              "normalized": [
+                0.666666687,
+                0,
+                1,
+                0,
+                0,
+                0,
+                1,
+                0
+              ]
+            }
+          ],
+          "fp_environment": {
+            "setup": {
+              "rounding": 0,
+              "round_to_nearest": true,
+              "fpcr_available": true,
+              "fpcr_hex": "0000000000000000"
+            },
+            "prepared": {
+              "rounding": 0,
+              "round_to_nearest": true,
+              "fpcr_available": true,
+              "fpcr_hex": "0000000000000000"
+            },
+            "complete": {
+              "rounding": 0,
+              "round_to_nearest": true,
+              "fpcr_available": true,
+              "fpcr_hex": "0000000000000000"
+            },
+            "all_callback_caller_FP_preserved": true,
+            "scope": "Outside-callback control snapshots; SDK denormal scope restored; no internal FPSR claim"
+          },
+          "latency_samples": 0,
+          "finite": true,
+          "callbacks": 1725,
+          "same_controls_and_caller_fp": true,
+          "complete_bytes_exact": true
+        }
+      ],
+      "owned_case_workspace_removed": true
+    },
+    {
+      "case": {
+        "id": "primary-idle1",
+        "hz": 220.0,
+        "pitch": -12,
+        "formant": 12,
+        "kind": "idle",
+        "nominal_pre_seconds": 2,
+        "nominal_zero_seconds": 0,
+        "nominal_post_seconds": 2,
+        "nominal_elapsed_idle_seconds": 1,
+        "pre_frames": 88320,
+        "zero_frames": 0,
+        "post_frames": 88320,
+        "frames": 176640,
+        "event_callback": 690,
+        "end_callback": 0,
+        "controls": {
+          "Output": 0,
+          "Pitch": -12,
+          "Formant": 12,
+          "Link": 0,
+          "Mode": 0,
+          "Drive": 0,
+          "Mix": 100,
+          "Bypass": 0
+        },
+        "generated_input_sha256": "1bf5c899a9ae2e76373ef92f9a946d2251bfd15cb5d3e27583bfeec4a94ff140",
+        "actual_processed_seconds": 4.005442176870749
+      },
+      "input_sha256": "1bf5c899a9ae2e76373ef92f9a946d2251bfd15cb5d3e27583bfeec4a94ff140",
+      "rows": [
+        {
+          "role": "baseline34",
+          "actual_argv": [
+            "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-t39r9c50/lifecycle35-native",
+            "/private/tmp/voxshift-blocked34-sdk-successor/projects34/candidate34/build/native/voxshift.dylib",
+            "44100",
+            "128",
+            "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-jj50h1xe/baseline34.json",
+            "-12",
+            "12",
+            "idle",
+            "690",
+            "0",
+            "1",
+            "0",
+            "0"
+          ],
+          "output_sha256": "a1ad1b1b4fad6f4cb9da8f642f50297c0f78e2fafaae997892cc1785f570f966",
+          "frames": 176640,
+          "bytes": 1413120,
+          "raw_metadata_sha256_before_cleanup": "1a9bd1f125fca334070800cd1cda2c4deff1a7ffac9595dfe4702941de1114a0",
+          "controls": [
+            {
+              "where": "prepared",
+              "callback": 0,
+              "normalized": [
+                0.666666687,
+                0,
+                1,
+                0,
+                0,
+                0,
+                1,
+                0
+              ]
+            },
+            {
+              "where": "before_idle",
+              "callback": 690,
+              "normalized": [
+                0.666666687,
+                0,
+                1,
+                0,
+                0,
+                0,
+                1,
+                0
+              ]
+            },
+            {
+              "where": "after_idle_or_resume",
+              "callback": 690,
+              "normalized": [
+                0.666666687,
+                0,
+                1,
+                0,
+                0,
+                0,
+                1,
+                0
+              ]
+            },
+            {
+              "where": "complete",
+              "callback": 1380,
+              "normalized": [
+                0.666666687,
+                0,
+                1,
+                0,
+                0,
+                0,
+                1,
+                0
+              ]
+            }
+          ],
+          "fp_environment": {
+            "setup": {
+              "rounding": 0,
+              "round_to_nearest": true,
+              "fpcr_available": true,
+              "fpcr_hex": "0000000000000000"
+            },
+            "prepared": {
+              "rounding": 0,
+              "round_to_nearest": true,
+              "fpcr_available": true,
+              "fpcr_hex": "0000000000000000"
+            },
+            "complete": {
+              "rounding": 0,
+              "round_to_nearest": true,
+              "fpcr_available": true,
+              "fpcr_hex": "0000000000000000"
+            },
+            "all_callback_caller_FP_preserved": true,
+            "scope": "Outside-callback control snapshots; SDK denormal scope restored; no internal FPSR claim"
+          },
+          "latency_samples": 0,
+          "finite": true,
+          "callbacks": 1380
+        },
+        {
+          "role": "consumer-exact36",
+          "actual_argv": [
+            "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-t39r9c50/lifecycle35-native",
+            "/private/tmp/voxshift-budget36/consumer-exact36/build/native/voxshift.dylib",
+            "44100",
+            "128",
+            "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-jj50h1xe/consumer-exact36.json",
+            "-12",
+            "12",
+            "idle",
+            "690",
+            "0",
+            "1",
+            "0",
+            "0"
+          ],
+          "output_sha256": "a1ad1b1b4fad6f4cb9da8f642f50297c0f78e2fafaae997892cc1785f570f966",
+          "frames": 176640,
+          "bytes": 1413120,
+          "raw_metadata_sha256_before_cleanup": "7cd4a57f9950722fbef6d033b0fa6e062280d2d689949b6597ed0af38781e02b",
+          "controls": [
+            {
+              "where": "prepared",
+              "callback": 0,
+              "normalized": [
+                0.666666687,
+                0,
+                1,
+                0,
+                0,
+                0,
+                1,
+                0
+              ]
+            },
+            {
+              "where": "before_idle",
+              "callback": 690,
+              "normalized": [
+                0.666666687,
+                0,
+                1,
+                0,
+                0,
+                0,
+                1,
+                0
+              ]
+            },
+            {
+              "where": "after_idle_or_resume",
+              "callback": 690,
+              "normalized": [
+                0.666666687,
+                0,
+                1,
+                0,
+                0,
+                0,
+                1,
+                0
+              ]
+            },
+            {
+              "where": "complete",
+              "callback": 1380,
+              "normalized": [
+                0.666666687,
+                0,
+                1,
+                0,
+                0,
+                0,
+                1,
+                0
+              ]
+            }
+          ],
+          "fp_environment": {
+            "setup": {
+              "rounding": 0,
+              "round_to_nearest": true,
+              "fpcr_available": true,
+              "fpcr_hex": "0000000000000000"
+            },
+            "prepared": {
+              "rounding": 0,
+              "round_to_nearest": true,
+              "fpcr_available": true,
+              "fpcr_hex": "0000000000000000"
+            },
+            "complete": {
+              "rounding": 0,
+              "round_to_nearest": true,
+              "fpcr_available": true,
+              "fpcr_hex": "0000000000000000"
+            },
+            "all_callback_caller_FP_preserved": true,
+            "scope": "Outside-callback control snapshots; SDK denormal scope restored; no internal FPSR claim"
+          },
+          "latency_samples": 0,
+          "finite": true,
+          "callbacks": 1380,
+          "same_controls_and_caller_fp": true,
+          "complete_bytes_exact": true
+        }
+      ],
+      "owned_case_workspace_removed": true
+    },
+    {
+      "case": {
+        "id": "primary-idle60",
+        "hz": 220.0,
+        "pitch": -12,
+        "formant": 12,
+        "kind": "idle",
+        "nominal_pre_seconds": 2,
+        "nominal_zero_seconds": 0,
+        "nominal_post_seconds": 2,
+        "nominal_elapsed_idle_seconds": 60,
+        "pre_frames": 88320,
+        "zero_frames": 0,
+        "post_frames": 88320,
+        "frames": 176640,
+        "event_callback": 690,
+        "end_callback": 0,
+        "controls": {
+          "Output": 0,
+          "Pitch": -12,
+          "Formant": 12,
+          "Link": 0,
+          "Mode": 0,
+          "Drive": 0,
+          "Mix": 100,
+          "Bypass": 0
+        },
+        "generated_input_sha256": "1bf5c899a9ae2e76373ef92f9a946d2251bfd15cb5d3e27583bfeec4a94ff140",
+        "actual_processed_seconds": 4.005442176870749
+      },
+      "input_sha256": "1bf5c899a9ae2e76373ef92f9a946d2251bfd15cb5d3e27583bfeec4a94ff140",
+      "rows": [
+        {
+          "role": "baseline34",
+          "actual_argv": [
+            "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-t39r9c50/lifecycle35-native",
+            "/private/tmp/voxshift-blocked34-sdk-successor/projects34/candidate34/build/native/voxshift.dylib",
+            "44100",
+            "128",
+            "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-9ajgoodw/baseline34.json",
+            "-12",
+            "12",
+            "idle",
+            "690",
+            "0",
+            "60",
+            "0",
+            "0"
+          ],
+          "output_sha256": "a1ad1b1b4fad6f4cb9da8f642f50297c0f78e2fafaae997892cc1785f570f966",
+          "frames": 176640,
+          "bytes": 1413120,
+          "raw_metadata_sha256_before_cleanup": "57d006e08a53f1b1ea60eee92ad5074afe8c0ae1f2262956802e8ea1f8d6da0d",
+          "controls": [
+            {
+              "where": "prepared",
+              "callback": 0,
+              "normalized": [
+                0.666666687,
+                0,
+                1,
+                0,
+                0,
+                0,
+                1,
+                0
+              ]
+            },
+            {
+              "where": "before_idle",
+              "callback": 690,
+              "normalized": [
+                0.666666687,
+                0,
+                1,
+                0,
+                0,
+                0,
+                1,
+                0
+              ]
+            },
+            {
+              "where": "after_idle_or_resume",
+              "callback": 690,
+              "normalized": [
+                0.666666687,
+                0,
+                1,
+                0,
+                0,
+                0,
+                1,
+                0
+              ]
+            },
+            {
+              "where": "complete",
+              "callback": 1380,
+              "normalized": [
+                0.666666687,
+                0,
+                1,
+                0,
+                0,
+                0,
+                1,
+                0
+              ]
+            }
+          ],
+          "fp_environment": {
+            "setup": {
+              "rounding": 0,
+              "round_to_nearest": true,
+              "fpcr_available": true,
+              "fpcr_hex": "0000000000000000"
+            },
+            "prepared": {
+              "rounding": 0,
+              "round_to_nearest": true,
+              "fpcr_available": true,
+              "fpcr_hex": "0000000000000000"
+            },
+            "complete": {
+              "rounding": 0,
+              "round_to_nearest": true,
+              "fpcr_available": true,
+              "fpcr_hex": "0000000000000000"
+            },
+            "all_callback_caller_FP_preserved": true,
+            "scope": "Outside-callback control snapshots; SDK denormal scope restored; no internal FPSR claim"
+          },
+          "latency_samples": 0,
+          "finite": true,
+          "callbacks": 1380
+        },
+        {
+          "role": "consumer-exact36",
+          "actual_argv": [
+            "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-t39r9c50/lifecycle35-native",
+            "/private/tmp/voxshift-budget36/consumer-exact36/build/native/voxshift.dylib",
+            "44100",
+            "128",
+            "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-9ajgoodw/consumer-exact36.json",
+            "-12",
+            "12",
+            "idle",
+            "690",
+            "0",
+            "60",
+            "0",
+            "0"
+          ],
+          "output_sha256": "a1ad1b1b4fad6f4cb9da8f642f50297c0f78e2fafaae997892cc1785f570f966",
+          "frames": 176640,
+          "bytes": 1413120,
+          "raw_metadata_sha256_before_cleanup": "fe9ae8eba1fdf52031d30bd5ca15c9948ff21965402eb6c09efe48ffe6e63a0d",
+          "controls": [
+            {
+              "where": "prepared",
+              "callback": 0,
+              "normalized": [
+                0.666666687,
+                0,
+                1,
+                0,
+                0,
+                0,
+                1,
+                0
+              ]
+            },
+            {
+              "where": "before_idle",
+              "callback": 690,
+              "normalized": [
+                0.666666687,
+                0,
+                1,
+                0,
+                0,
+                0,
+                1,
+                0
+              ]
+            },
+            {
+              "where": "after_idle_or_resume",
+              "callback": 690,
+              "normalized": [
+                0.666666687,
+                0,
+                1,
+                0,
+                0,
+                0,
+                1,
+                0
+              ]
+            },
+            {
+              "where": "complete",
+              "callback": 1380,
+              "normalized": [
+                0.666666687,
+                0,
+                1,
+                0,
+                0,
+                0,
+                1,
+                0
+              ]
+            }
+          ],
+          "fp_environment": {
+            "setup": {
+              "rounding": 0,
+              "round_to_nearest": true,
+              "fpcr_available": true,
+              "fpcr_hex": "0000000000000000"
+            },
+            "prepared": {
+              "rounding": 0,
+              "round_to_nearest": true,
+              "fpcr_available": true,
+              "fpcr_hex": "0000000000000000"
+            },
+            "complete": {
+              "rounding": 0,
+              "round_to_nearest": true,
+              "fpcr_available": true,
+              "fpcr_hex": "0000000000000000"
+            },
+            "all_callback_caller_FP_preserved": true,
+            "scope": "Outside-callback control snapshots; SDK denormal scope restored; no internal FPSR claim"
+          },
+          "latency_samples": 0,
+          "finite": true,
+          "callbacks": 1380,
+          "same_controls_and_caller_fp": true,
+          "complete_bytes_exact": true
+        }
+      ],
+      "owned_case_workspace_removed": true
+    },
+    {
+      "case": {
+        "id": "primary-mains-resume1",
+        "hz": 220.0,
+        "pitch": -12,
+        "formant": 12,
+        "kind": "suspend",
+        "nominal_pre_seconds": 2,
+        "nominal_zero_seconds": 0,
+        "nominal_post_seconds": 20,
+        "nominal_elapsed_idle_seconds": 1,
+        "pre_frames": 88320,
+        "zero_frames": 0,
+        "post_frames": 882048,
+        "frames": 970368,
+        "event_callback": 690,
+        "end_callback": 0,
+        "controls": {
+          "Output": 0,
+          "Pitch": -12,
+          "Formant": 12,
+          "Link": 0,
+          "Mode": 0,
+          "Drive": 0,
+          "Mix": 100,
+          "Bypass": 0
+        },
+        "generated_input_sha256": "f1e7f1f08a3cef341e3d1d66200daa95ae0a6c9c0b18335078a293e388b3ce4a",
+        "actual_processed_seconds": 22.003809523809522
+      },
+      "input_sha256": "f1e7f1f08a3cef341e3d1d66200daa95ae0a6c9c0b18335078a293e388b3ce4a",
+      "rows": [
+        {
+          "role": "baseline34",
+          "actual_argv": [
+            "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-t39r9c50/lifecycle35-native",
+            "/private/tmp/voxshift-blocked34-sdk-successor/projects34/candidate34/build/native/voxshift.dylib",
+            "44100",
+            "128",
+            "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-yn_f5uy9/baseline34.json",
+            "-12",
+            "12",
+            "suspend",
+            "690",
+            "0",
+            "1",
+            "0",
+            "0"
+          ],
+          "output_sha256": "4f7142c00b8dda3b87ef344a5066cab92c166d0befe9d35640f3354ed8234fcb",
+          "frames": 970368,
+          "bytes": 7762944,
+          "raw_metadata_sha256_before_cleanup": "9066047a0d07ae308b1d405199d0e6a3b42708420b4fbae760da12e18e436224",
+          "controls": [
+            {
+              "where": "prepared",
+              "callback": 0,
+              "normalized": [
+                0.666666687,
+                0,
+                1,
+                0,
+                0,
+                0,
+                1,
+                0
+              ]
+            },
+            {
+              "where": "before_idle",
+              "callback": 690,
+              "normalized": [
+                0.666666687,
+                0,
+                1,
+                0,
+                0,
+                0,
+                1,
+                0
+              ]
+            },
+            {
+              "where": "after_idle_or_resume",
+              "callback": 690,
+              "normalized": [
+                0.666666687,
+                0,
+                1,
+                0,
+                0,
+                0,
+                1,
+                0
+              ]
+            },
+            {
+              "where": "complete",
+              "callback": 7581,
+              "normalized": [
+                0.666666687,
+                0,
+                1,
+                0,
+                0,
+                0,
+                1,
+                0
+              ]
+            }
+          ],
+          "fp_environment": {
+            "setup": {
+              "rounding": 0,
+              "round_to_nearest": true,
+              "fpcr_available": true,
+              "fpcr_hex": "0000000000000000"
+            },
+            "prepared": {
+              "rounding": 0,
+              "round_to_nearest": true,
+              "fpcr_available": true,
+              "fpcr_hex": "0000000000000000"
+            },
+            "complete": {
+              "rounding": 0,
+              "round_to_nearest": true,
+              "fpcr_available": true,
+              "fpcr_hex": "0000000000000000"
+            },
+            "all_callback_caller_FP_preserved": true,
+            "scope": "Outside-callback control snapshots; SDK denormal scope restored; no internal FPSR claim"
+          },
+          "latency_samples": 0,
+          "finite": true,
+          "callbacks": 7581
+        },
+        {
+          "role": "consumer-exact36",
+          "actual_argv": [
+            "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-t39r9c50/lifecycle35-native",
+            "/private/tmp/voxshift-budget36/consumer-exact36/build/native/voxshift.dylib",
+            "44100",
+            "128",
+            "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-yn_f5uy9/consumer-exact36.json",
+            "-12",
+            "12",
+            "suspend",
+            "690",
+            "0",
+            "1",
+            "0",
+            "0"
+          ],
+          "output_sha256": "4f7142c00b8dda3b87ef344a5066cab92c166d0befe9d35640f3354ed8234fcb",
+          "frames": 970368,
+          "bytes": 7762944,
+          "raw_metadata_sha256_before_cleanup": "bd00150ad2e0cac8aef3e472872404e7e3a65c21e4507cc342bd0afed016fbed",
+          "controls": [
+            {
+              "where": "prepared",
+              "callback": 0,
+              "normalized": [
+                0.666666687,
+                0,
+                1,
+                0,
+                0,
+                0,
+                1,
+                0
+              ]
+            },
+            {
+              "where": "before_idle",
+              "callback": 690,
+              "normalized": [
+                0.666666687,
+                0,
+                1,
+                0,
+                0,
+                0,
+                1,
+                0
+              ]
+            },
+            {
+              "where": "after_idle_or_resume",
+              "callback": 690,
+              "normalized": [
+                0.666666687,
+                0,
+                1,
+                0,
+                0,
+                0,
+                1,
+                0
+              ]
+            },
+            {
+              "where": "complete",
+              "callback": 7581,
+              "normalized": [
+                0.666666687,
+                0,
+                1,
+                0,
+                0,
+                0,
+                1,
+                0
+              ]
+            }
+          ],
+          "fp_environment": {
+            "setup": {
+              "rounding": 0,
+              "round_to_nearest": true,
+              "fpcr_available": true,
+              "fpcr_hex": "0000000000000000"
+            },
+            "prepared": {
+              "rounding": 0,
+              "round_to_nearest": true,
+              "fpcr_available": true,
+              "fpcr_hex": "0000000000000000"
+            },
+            "complete": {
+              "rounding": 0,
+              "round_to_nearest": true,
+              "fpcr_available": true,
+              "fpcr_hex": "0000000000000000"
+            },
+            "all_callback_caller_FP_preserved": true,
+            "scope": "Outside-callback control snapshots; SDK denormal scope restored; no internal FPSR claim"
+          },
+          "latency_samples": 0,
+          "finite": true,
+          "callbacks": 7581,
+          "same_controls_and_caller_fp": true,
+          "complete_bytes_exact": true
+        }
+      ],
+      "owned_case_workspace_removed": true
+    },
+    {
+      "case": {
+        "id": "secondary-continuous20",
+        "hz": 110.5,
+        "pitch": 12,
+        "formant": -12,
+        "kind": "none",
+        "nominal_pre_seconds": 0,
+        "nominal_zero_seconds": 0,
+        "nominal_post_seconds": 20,
+        "nominal_elapsed_idle_seconds": 0,
+        "pre_frames": 0,
+        "zero_frames": 0,
+        "post_frames": 882048,
+        "frames": 882048,
+        "event_callback": 0,
+        "end_callback": 0,
+        "controls": {
+          "Output": 0,
+          "Pitch": 12,
+          "Formant": -12,
+          "Link": 0,
+          "Mode": 0,
+          "Drive": 0,
+          "Mix": 100,
+          "Bypass": 0
+        },
+        "generated_input_sha256": "8e194d5cb4387657f2a052edad05f8aeb60f7a2d5ded9055714af3e719a5b1ad",
+        "actual_processed_seconds": 20.00108843537415
+      },
+      "input_sha256": "8e194d5cb4387657f2a052edad05f8aeb60f7a2d5ded9055714af3e719a5b1ad",
+      "rows": [
+        {
+          "role": "baseline34",
+          "actual_argv": [
+            "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-t39r9c50/lifecycle35-native",
+            "/private/tmp/voxshift-blocked34-sdk-successor/projects34/candidate34/build/native/voxshift.dylib",
+            "44100",
+            "128",
+            "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-f5y12ndu/baseline34.json",
+            "12",
+            "-12",
+            "none",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "output_sha256": "13f1510560e10db9b8148d024cd022dddbe698d3db39ff33e4a4bef37f4b253c",
+          "frames": 882048,
+          "bytes": 7056384,
+          "raw_metadata_sha256_before_cleanup": "7b285c1bf510d926090e6baa4f89a56424a55dee4780d4c86add029965fdfa77",
+          "controls": [
+            {
+              "where": "prepared",
+              "callback": 0,
+              "normalized": [
+                0.666666687,
+                1,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0
+              ]
+            },
+            {
+              "where": "complete",
+              "callback": 6891,
+              "normalized": [
+                0.666666687,
+                1,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0
+              ]
+            }
+          ],
+          "fp_environment": {
+            "setup": {
+              "rounding": 0,
+              "round_to_nearest": true,
+              "fpcr_available": true,
+              "fpcr_hex": "0000000000000000"
+            },
+            "prepared": {
+              "rounding": 0,
+              "round_to_nearest": true,
+              "fpcr_available": true,
+              "fpcr_hex": "0000000000000000"
+            },
+            "complete": {
+              "rounding": 0,
+              "round_to_nearest": true,
+              "fpcr_available": true,
+              "fpcr_hex": "0000000000000000"
+            },
+            "all_callback_caller_FP_preserved": true,
+            "scope": "Outside-callback control snapshots; SDK denormal scope restored; no internal FPSR claim"
+          },
+          "latency_samples": 0,
+          "finite": true,
+          "callbacks": 6891
+        },
+        {
+          "role": "consumer-exact36",
+          "actual_argv": [
+            "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-t39r9c50/lifecycle35-native",
+            "/private/tmp/voxshift-budget36/consumer-exact36/build/native/voxshift.dylib",
+            "44100",
+            "128",
+            "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-f5y12ndu/consumer-exact36.json",
+            "12",
+            "-12",
+            "none",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "output_sha256": "13f1510560e10db9b8148d024cd022dddbe698d3db39ff33e4a4bef37f4b253c",
+          "frames": 882048,
+          "bytes": 7056384,
+          "raw_metadata_sha256_before_cleanup": "ef14c9394d65a23dd42e5745e19e3f62b4ec842feea2165b1aa0ca2bbf7bf828",
+          "controls": [
+            {
+              "where": "prepared",
+              "callback": 0,
+              "normalized": [
+                0.666666687,
+                1,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0
+              ]
+            },
+            {
+              "where": "complete",
+              "callback": 6891,
+              "normalized": [
+                0.666666687,
+                1,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0
+              ]
+            }
+          ],
+          "fp_environment": {
+            "setup": {
+              "rounding": 0,
+              "round_to_nearest": true,
+              "fpcr_available": true,
+              "fpcr_hex": "0000000000000000"
+            },
+            "prepared": {
+              "rounding": 0,
+              "round_to_nearest": true,
+              "fpcr_available": true,
+              "fpcr_hex": "0000000000000000"
+            },
+            "complete": {
+              "rounding": 0,
+              "round_to_nearest": true,
+              "fpcr_available": true,
+              "fpcr_hex": "0000000000000000"
+            },
+            "all_callback_caller_FP_preserved": true,
+            "scope": "Outside-callback control snapshots; SDK denormal scope restored; no internal FPSR claim"
+          },
+          "latency_samples": 0,
+          "finite": true,
+          "callbacks": 6891,
+          "same_controls_and_caller_fp": true,
+          "complete_bytes_exact": true
+        }
+      ],
+      "owned_case_workspace_removed": true
+    },
+    {
+      "case": {
+        "id": "secondary-silence60",
+        "hz": 110.5,
+        "pitch": 12,
+        "formant": -12,
+        "kind": "none",
+        "nominal_pre_seconds": 2,
+        "nominal_zero_seconds": 60,
+        "nominal_post_seconds": 2,
+        "nominal_elapsed_idle_seconds": 0,
+        "pre_frames": 88320,
+        "zero_frames": 2646016,
+        "post_frames": 88320,
+        "frames": 2822656,
+        "event_callback": 0,
+        "end_callback": 0,
+        "controls": {
+          "Output": 0,
+          "Pitch": 12,
+          "Formant": -12,
+          "Link": 0,
+          "Mode": 0,
+          "Drive": 0,
+          "Mix": 100,
+          "Bypass": 0
+        },
+        "generated_input_sha256": "70f174f1ceab2f43dfd060a320ce594ee92a3ece3f71ba41a9824765e343a91b",
+        "actual_processed_seconds": 64.00580498866213
+      },
+      "input_sha256": "70f174f1ceab2f43dfd060a320ce594ee92a3ece3f71ba41a9824765e343a91b",
+      "rows": [
+        {
+          "role": "baseline34",
+          "actual_argv": [
+            "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-t39r9c50/lifecycle35-native",
+            "/private/tmp/voxshift-blocked34-sdk-successor/projects34/candidate34/build/native/voxshift.dylib",
+            "44100",
+            "128",
+            "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-hwgirp36/baseline34.json",
+            "12",
+            "-12",
+            "none",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "output_sha256": "e2dedead589ea387aa7b90f843fed5dc0efb9de2a26c448fca4175604cd1d6b6",
+          "frames": 2822656,
+          "bytes": 22581248,
+          "raw_metadata_sha256_before_cleanup": "98f27d576b09faf55125d87dd6f4b82d57bd2b320835dc2a6f4030e58dd47a4b",
+          "controls": [
+            {
+              "where": "prepared",
+              "callback": 0,
+              "normalized": [
+                0.666666687,
+                1,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0
+              ]
+            },
+            {
+              "where": "complete",
+              "callback": 22052,
+              "normalized": [
+                0.666666687,
+                1,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0
+              ]
+            }
+          ],
+          "fp_environment": {
+            "setup": {
+              "rounding": 0,
+              "round_to_nearest": true,
+              "fpcr_available": true,
+              "fpcr_hex": "0000000000000000"
+            },
+            "prepared": {
+              "rounding": 0,
+              "round_to_nearest": true,
+              "fpcr_available": true,
+              "fpcr_hex": "0000000000000000"
+            },
+            "complete": {
+              "rounding": 0,
+              "round_to_nearest": true,
+              "fpcr_available": true,
+              "fpcr_hex": "0000000000000000"
+            },
+            "all_callback_caller_FP_preserved": true,
+            "scope": "Outside-callback control snapshots; SDK denormal scope restored; no internal FPSR claim"
+          },
+          "latency_samples": 0,
+          "finite": true,
+          "callbacks": 22052
+        },
+        {
+          "role": "consumer-exact36",
+          "actual_argv": [
+            "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-t39r9c50/lifecycle35-native",
+            "/private/tmp/voxshift-budget36/consumer-exact36/build/native/voxshift.dylib",
+            "44100",
+            "128",
+            "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-hwgirp36/consumer-exact36.json",
+            "12",
+            "-12",
+            "none",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "output_sha256": "e2dedead589ea387aa7b90f843fed5dc0efb9de2a26c448fca4175604cd1d6b6",
+          "frames": 2822656,
+          "bytes": 22581248,
+          "raw_metadata_sha256_before_cleanup": "14057748ec6c9830952e7eda28a47898ac02b36e2768b322c88da29a7700ded1",
+          "controls": [
+            {
+              "where": "prepared",
+              "callback": 0,
+              "normalized": [
+                0.666666687,
+                1,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0
+              ]
+            },
+            {
+              "where": "complete",
+              "callback": 22052,
+              "normalized": [
+                0.666666687,
+                1,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0
+              ]
+            }
+          ],
+          "fp_environment": {
+            "setup": {
+              "rounding": 0,
+              "round_to_nearest": true,
+              "fpcr_available": true,
+              "fpcr_hex": "0000000000000000"
+            },
+            "prepared": {
+              "rounding": 0,
+              "round_to_nearest": true,
+              "fpcr_available": true,
+              "fpcr_hex": "0000000000000000"
+            },
+            "complete": {
+              "rounding": 0,
+              "round_to_nearest": true,
+              "fpcr_available": true,
+              "fpcr_hex": "0000000000000000"
+            },
+            "all_callback_caller_FP_preserved": true,
+            "scope": "Outside-callback control snapshots; SDK denormal scope restored; no internal FPSR claim"
+          },
+          "latency_samples": 0,
+          "finite": true,
+          "callbacks": 22052,
+          "same_controls_and_caller_fp": true,
+          "complete_bytes_exact": true
+        }
+      ],
+      "owned_case_workspace_removed": true
+    },
+    {
+      "case": {
+        "id": "guard-noise-primary",
+        "hz": 220.0,
+        "pitch": -12,
+        "formant": 12,
+        "kind": "none",
+        "nominal_pre_seconds": 0,
+        "nominal_zero_seconds": 0,
+        "nominal_post_seconds": 2,
+        "nominal_elapsed_idle_seconds": 0,
+        "pre_frames": 0,
+        "zero_frames": 0,
+        "post_frames": 88320,
+        "frames": 88320,
+        "event_callback": 0,
+        "end_callback": 0,
+        "controls": {
+          "Output": 0,
+          "Pitch": -12,
+          "Formant": 12,
+          "Link": 0,
+          "Mode": 0,
+          "Drive": 0,
+          "Mix": 100,
+          "Bypass": 0
+        },
+        "generated_input_sha256": "0901b67825412cec19eb6bce15c764d7699eb563210d655fdd5052754770f7ef",
+        "actual_processed_seconds": 2.0027210884353743,
+        "source_kind": "shared-normal-noise",
+        "seed": 36023,
+        "standard_deviation": 0.05
+      },
+      "input_sha256": "d2cad23e6456ce308500a180a808f219d572414c1345f43e1de8c68f3e3dd5c3",
+      "rows": [
+        {
+          "role": "baseline34",
+          "actual_argv": [
+            "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-t39r9c50/lifecycle35-native",
+            "/private/tmp/voxshift-blocked34-sdk-successor/projects34/candidate34/build/native/voxshift.dylib",
+            "44100",
+            "128",
+            "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-exxdjb7f/baseline34.json",
+            "-12",
+            "12",
+            "none",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "output_sha256": "3adf18f8a13b347fd37727f5fb73c55dfe9fb7aa42dd98ab9140c677f89a1179",
+          "frames": 88320,
+          "bytes": 706560,
+          "raw_metadata_sha256_before_cleanup": "04cc4e02533b8580661cdcde24fceb3c6e8933e878c5ba526ebccd609c2e4942",
+          "controls": [
+            {
+              "where": "prepared",
+              "callback": 0,
+              "normalized": [
+                0.666666687,
+                0,
+                1,
+                0,
+                0,
+                0,
+                1,
+                0
+              ]
+            },
+            {
+              "where": "complete",
+              "callback": 690,
+              "normalized": [
+                0.666666687,
+                0,
+                1,
+                0,
+                0,
+                0,
+                1,
+                0
+              ]
+            }
+          ],
+          "fp_environment": {
+            "setup": {
+              "rounding": 0,
+              "round_to_nearest": true,
+              "fpcr_available": true,
+              "fpcr_hex": "0000000000000000"
+            },
+            "prepared": {
+              "rounding": 0,
+              "round_to_nearest": true,
+              "fpcr_available": true,
+              "fpcr_hex": "0000000000000000"
+            },
+            "complete": {
+              "rounding": 0,
+              "round_to_nearest": true,
+              "fpcr_available": true,
+              "fpcr_hex": "0000000000000000"
+            },
+            "all_callback_caller_FP_preserved": true,
+            "scope": "Outside-callback control snapshots; SDK denormal scope restored; no internal FPSR claim"
+          },
+          "latency_samples": 0,
+          "finite": true,
+          "callbacks": 690
+        },
+        {
+          "role": "consumer-exact36",
+          "actual_argv": [
+            "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-t39r9c50/lifecycle35-native",
+            "/private/tmp/voxshift-budget36/consumer-exact36/build/native/voxshift.dylib",
+            "44100",
+            "128",
+            "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-exxdjb7f/consumer-exact36.json",
+            "-12",
+            "12",
+            "none",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "output_sha256": "3adf18f8a13b347fd37727f5fb73c55dfe9fb7aa42dd98ab9140c677f89a1179",
+          "frames": 88320,
+          "bytes": 706560,
+          "raw_metadata_sha256_before_cleanup": "5bcdf12632060f70fcfc9f98716ed1551985da63eefc19df84300a404034388a",
+          "controls": [
+            {
+              "where": "prepared",
+              "callback": 0,
+              "normalized": [
+                0.666666687,
+                0,
+                1,
+                0,
+                0,
+                0,
+                1,
+                0
+              ]
+            },
+            {
+              "where": "complete",
+              "callback": 690,
+              "normalized": [
+                0.666666687,
+                0,
+                1,
+                0,
+                0,
+                0,
+                1,
+                0
+              ]
+            }
+          ],
+          "fp_environment": {
+            "setup": {
+              "rounding": 0,
+              "round_to_nearest": true,
+              "fpcr_available": true,
+              "fpcr_hex": "0000000000000000"
+            },
+            "prepared": {
+              "rounding": 0,
+              "round_to_nearest": true,
+              "fpcr_available": true,
+              "fpcr_hex": "0000000000000000"
+            },
+            "complete": {
+              "rounding": 0,
+              "round_to_nearest": true,
+              "fpcr_available": true,
+              "fpcr_hex": "0000000000000000"
+            },
+            "all_callback_caller_FP_preserved": true,
+            "scope": "Outside-callback control snapshots; SDK denormal scope restored; no internal FPSR claim"
+          },
+          "latency_samples": 0,
+          "finite": true,
+          "callbacks": 690,
+          "same_controls_and_caller_fp": true,
+          "complete_bytes_exact": true
+        }
+      ],
+      "owned_case_workspace_removed": true
+    },
+    {
+      "case": {
+        "id": "guard-noise-secondary",
+        "hz": 220.0,
+        "pitch": 12,
+        "formant": -12,
+        "kind": "none",
+        "nominal_pre_seconds": 0,
+        "nominal_zero_seconds": 0,
+        "nominal_post_seconds": 2,
+        "nominal_elapsed_idle_seconds": 0,
+        "pre_frames": 0,
+        "zero_frames": 0,
+        "post_frames": 88320,
+        "frames": 88320,
+        "event_callback": 0,
+        "end_callback": 0,
+        "controls": {
+          "Output": 0,
+          "Pitch": -12,
+          "Formant": 12,
+          "Link": 0,
+          "Mode": 0,
+          "Drive": 0,
+          "Mix": 100,
+          "Bypass": 0
+        },
+        "generated_input_sha256": "0901b67825412cec19eb6bce15c764d7699eb563210d655fdd5052754770f7ef",
+        "actual_processed_seconds": 2.0027210884353743,
+        "source_kind": "shared-normal-noise",
+        "seed": 36024,
+        "standard_deviation": 0.05
+      },
+      "input_sha256": "c659074d71830d77c544c4a936ff1e37ae733c88fcb9a5f4ad070c13bd734253",
+      "rows": [
+        {
+          "role": "baseline34",
+          "actual_argv": [
+            "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-t39r9c50/lifecycle35-native",
+            "/private/tmp/voxshift-blocked34-sdk-successor/projects34/candidate34/build/native/voxshift.dylib",
+            "44100",
+            "128",
+            "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-dpyunjd7/baseline34.json",
+            "12",
+            "-12",
+            "none",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "output_sha256": "8f41dd34e74d347a6490ba258de5ab5e1c4c16735beaa36c3f727f4647a74981",
+          "frames": 88320,
+          "bytes": 706560,
+          "raw_metadata_sha256_before_cleanup": "5e788ecb0743ac2264119e9dc752c3a562a8bbcd56eefa97264bb05424715ea9",
+          "controls": [
+            {
+              "where": "prepared",
+              "callback": 0,
+              "normalized": [
+                0.666666687,
+                1,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0
+              ]
+            },
+            {
+              "where": "complete",
+              "callback": 690,
+              "normalized": [
+                0.666666687,
+                1,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0
+              ]
+            }
+          ],
+          "fp_environment": {
+            "setup": {
+              "rounding": 0,
+              "round_to_nearest": true,
+              "fpcr_available": true,
+              "fpcr_hex": "0000000000000000"
+            },
+            "prepared": {
+              "rounding": 0,
+              "round_to_nearest": true,
+              "fpcr_available": true,
+              "fpcr_hex": "0000000000000000"
+            },
+            "complete": {
+              "rounding": 0,
+              "round_to_nearest": true,
+              "fpcr_available": true,
+              "fpcr_hex": "0000000000000000"
+            },
+            "all_callback_caller_FP_preserved": true,
+            "scope": "Outside-callback control snapshots; SDK denormal scope restored; no internal FPSR claim"
+          },
+          "latency_samples": 0,
+          "finite": true,
+          "callbacks": 690
+        },
+        {
+          "role": "consumer-exact36",
+          "actual_argv": [
+            "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-t39r9c50/lifecycle35-native",
+            "/private/tmp/voxshift-budget36/consumer-exact36/build/native/voxshift.dylib",
+            "44100",
+            "128",
+            "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-dpyunjd7/consumer-exact36.json",
+            "12",
+            "-12",
+            "none",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "output_sha256": "8f41dd34e74d347a6490ba258de5ab5e1c4c16735beaa36c3f727f4647a74981",
+          "frames": 88320,
+          "bytes": 706560,
+          "raw_metadata_sha256_before_cleanup": "6f78bc707bd241dcc43ac0b68aae57e01e151f245f81b86f7b35a8ef765cdccd",
+          "controls": [
+            {
+              "where": "prepared",
+              "callback": 0,
+              "normalized": [
+                0.666666687,
+                1,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0
+              ]
+            },
+            {
+              "where": "complete",
+              "callback": 690,
+              "normalized": [
+                0.666666687,
+                1,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0
+              ]
+            }
+          ],
+          "fp_environment": {
+            "setup": {
+              "rounding": 0,
+              "round_to_nearest": true,
+              "fpcr_available": true,
+              "fpcr_hex": "0000000000000000"
+            },
+            "prepared": {
+              "rounding": 0,
+              "round_to_nearest": true,
+              "fpcr_available": true,
+              "fpcr_hex": "0000000000000000"
+            },
+            "complete": {
+              "rounding": 0,
+              "round_to_nearest": true,
+              "fpcr_available": true,
+              "fpcr_hex": "0000000000000000"
+            },
+            "all_callback_caller_FP_preserved": true,
+            "scope": "Outside-callback control snapshots; SDK denormal scope restored; no internal FPSR claim"
+          },
+          "latency_samples": 0,
+          "finite": true,
+          "callbacks": 690,
+          "same_controls_and_caller_fp": true,
+          "complete_bytes_exact": true
+        }
+      ],
+      "owned_case_workspace_removed": true
+    }
+  ],
+  "owned_probe_workspace": "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-t39r9c50",
+  "probe_build": {
+    "actual_argv": [
+      "/private/tmp/voxshift-interleave30-published-env/bin/c++",
+      "-std=c++17",
+      "-O2",
+      "-I/private/tmp/voxshift-budget36/dsp-lab/src/dsp_lab/include",
+      "/private/tmp/voxshift-practical35-recovery/lifecycle35_probe.cpp",
+      "-o",
+      "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-t39r9c50/lifecycle35-native"
+    ],
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "binary_sha256": "34e576dfff79979acf08ad3ecf5561da2550bfa224510f3d29f8541c3cbd96f7"
+  },
+  "ended_unix": 1798240870.3614259,
+  "owned_probe_workspace_removed": true,
+  "cleanup": "All generated synthetic input/output arrays released case-by-case; probe executable and incidental raw timing metadata removed with DSP Lab audio_workspace. Only hashes, exactness, controls, FP and source/argv receipts retained."
+}

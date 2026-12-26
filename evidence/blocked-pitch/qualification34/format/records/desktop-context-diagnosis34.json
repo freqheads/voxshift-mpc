@@ -1,0 +1,47 @@
+{
+  "schema": "voxshift-blocked34-desktop-context-diagnosis-v1",
+  "cause": "Actual sandbox Mach-service lookup denial while Pedalboard/AppKit registers the public editor; environmental abort before method07 assertions.",
+  "current_crash": {
+    "path": "/private/tmp/voxshift-blocked34-vst3-qualification/records/first-host-abort34.ips",
+    "sha256": "c2eb7090faa1f9969f68284127de4cf433614bd11cb15c08fc5b12da89420030"
+  },
+  "prior30_history": "/private/tmp/voxshift-interleave30-vst3-qualification/history/host-attempt1-sandbox-abort",
+  "prior30_host_log_sha256": "60e60b9a49a90989ffe501d6c6b839f7909c27acd2ba75dbd703546fc09732f0",
+  "current_host_log_sha256": "60e60b9a49a90989ffe501d6c6b839f7909c27acd2ba75dbd703546fc09732f0",
+  "prior_and_current_first23_frame_normalization_sha256": "7f3af4abf2eb5991905f146b18d6dd4c8c23c3d26145950c8d4556b98a166dd6",
+  "actual_read_only_system_log_query": {
+    "argv": [
+      "/usr/bin/log",
+      "show",
+      "--style",
+      "compact",
+      "--start",
+      "2026-12-25 12:50:40",
+      "--end",
+      "2026-12-25 12:51:10",
+      "--predicate",
+      "processID == 31295 OR eventMessage CONTAINS \"31295\""
+    ],
+    "actual_tool_exit": 0,
+    "sandbox_context": "read-only query required elevated log access; no host rerun in diagnosis",
+    "observed_denials": [
+      {
+        "time": "12:50:49.678",
+        "service": "com.apple.coreservices.launchservicesd"
+      },
+      {
+        "time": "12:51:03.438",
+        "service": "com.apple.windowserver.active"
+      },
+      {
+        "time": "12:51:03.447",
+        "service": "com.apple.CoreServices.coreservicesd"
+      }
+    ],
+    "all_denials": "launchd error159: Sandbox restriction; requestor Python[31295]"
+  },
+  "recovery_authority": "Root explicitly authorized environment-only firsthost preservation and unchanged host_worker.py once in exec_command require_escalated desktop context; no ctest/build repeat. If six pass, self-review and finalizer once; otherwise stop.",
+  "preserved_numeric_and_test_policy": true,
+  "source_gate_or_binary_changes": false,
+  "MPC_or_device_scope": false
+}

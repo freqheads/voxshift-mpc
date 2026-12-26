@@ -2,6 +2,35 @@
 
 ## Latest follow-up
 
+The [100-investigator adaptive CPU follow-up](ROLLING_BUDGET36.md) integrates
+exact-output resolver and silent-history optimizations with published DSP Lab
+dev36. Its five-version MPC pilot completes all 20 own-output pairs, but no
+version passes zero misses plus 20% maximum-cost headroom. CPU placement is a
+significant confound; the separate analysis-thread component has its own
+coverage and evidence-age limits. Native, ARM, VST3 and adapter checks do not
+replace full callback, response or listening admission. Studio stays the default.
+
+The completed [practical lifecycle diagnostic](ROLLING_PRACTICAL35.md) covers
+15 scenarios per build with every startup callback included. All 30 complete
+ARM output/control/FP comparisons pass against their own oracles, but the
+blocked candidate records 1,275 wall-cost misses in 75,817 paced SDK callbacks,
+including misses during uninterrupted processing after the initial 242-callback
+comparison window. These are standalone SDK measurements, not measured MPC
+audio underruns. An ARM64 listening trial is installed on NVMe with all 535
+files verified; user-assisted audible and actual-app acceptance remain pending.
+Studio remains the ordinary default and rolling is not promoted.
+
+The optional [blocked tracker](BLOCKED_PITCH_BACKEND.md) now has a published
+dev32 dependency, native/ARM builds and passing native member checks. Its full
+80-capture native signal cohort, independent audit, ARM member study and VST3
+format checks pass. Local vocal preservation passes all 54 comparisons and 108
+own-replay pairs. All 80 MPC signal preflights also pass, but callback timing
+fails on the first case: five warmup misses, maximum 5.430950 ms, leaving 19
+cases untimed. The 90-case native response diagnostic completes; cold-note tag
+confirmation remains above 5 ms and one 44.1 kHz cold case is unconfirmed.
+Grouping updates does not shorten pitch acquisition. This tracker is rejected
+for default promotion; Studio remains the default.
+
 The [crossing-snapshot study](CROSSING_RESULT_SNAPSHOT.md) uses published DSP Lab
 dev30 for compiled DSP and separately verified tools31 for capture. Its 80
 native and 80 MPC ARM signal captures, member witnesses and VST3 checks pass.
@@ -15,8 +44,9 @@ installation or promotion occurred.
 
 All 100 initial worker assignments are complete. That candidate uses
 DSP Lab `9f0ef1e3e25f8ff4f285fbb8b0792a1737a77644` (`1.2.0.dev14`).
-Studio remains the ordinary build and the installed MPC plugin. No rolling
-default promotion or device installation has occurred.
+At that baseline checkpoint, Studio remained the ordinary build and installed
+MPC plugin, and no rolling promotion or installation had occurred. The later
+practical trial above is a separate experimental ARM64 installation.
 
 ## Available builds
 

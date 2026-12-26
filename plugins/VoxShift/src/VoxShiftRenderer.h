@@ -34,7 +34,7 @@
 #endif
 #endif
 // TWOSUM29_RENDERER_END common_entry_guard
-#if defined(VOXSHIFT_RESEARCH_PITCH_BACKEND) && VOXSHIFT_RESEARCH_PITCH_BACKEND == 5
+#if defined(VOXSHIFT_RESEARCH_PITCH_BACKEND) && (VOXSHIFT_RESEARCH_PITCH_BACKEND == 5 || VOXSHIFT_RESEARCH_PITCH_BACKEND == 6)
 #if VOXSHIFT_STUDIO_RENDERER || VOXSHIFT_GUIDED_STEREO_RENDERER
 #error Candidate_runtime_profile_requires_common_tracker_rolling_renderer
 #endif

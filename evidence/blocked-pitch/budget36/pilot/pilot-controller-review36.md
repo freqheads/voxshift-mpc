@@ -1,0 +1,11 @@
+Independent local review of frozen controller SHA `4baa8b6a0b66b9b7208e36558f26bbf35e75f86079d0f1c12d84c17d4e3d2668` is complete. No controller execution, build, experiment, grant, network or device call occurred.
+
+The sealed plan still gives four unchanged35 cases × four roles = 16 cells, each with unpaced own oracle plus paced capture (32 captures). Full finite stereo output length is validated by old-tools `render_float32`; raw little-endian float32 bytes, complete controls and FP objects must match for each own pair. The original observation validator covers all callback rows including startup, zero reported latency, metadata clocks/cadence, controls and caller FP. Completion requires all16 cells and final remote artifact hashes.
+
+The root's stop hardening closes the identified delayed-launch deletion race: `cancelled_before_published_pid` is unresolved, so capture and final cleanup retain sentinel/directory and mark INCOMPLETE. Evidence retrieval/write/JSON failures likewise set retention. PID/starttime/executable/cmdline-hash ownership checks are preserved. No blocking capture-loop or cleanup logic defect was found in this frozen revision.
+
+Before root release, explicitly bind the actual running old-tools environment. The controller currently seals the preparation receipt but does not verify running `sys.prefix`/toolchain/hosts module. Record and validate the exact `/private/tmp/voxshift-practical35-tools-env/bin/python -I -B` invocation, and ensure `MPC_SSH_BIN` is unset (original35 refused this override), or add equivalent checks and re-freeze. Existing source hash checks should precede dynamic loads at controller lines27–31 so changed modules fail before use.
+
+The1500-second release limit, monotonic transport budget,45-second capture reserve and5-second SDK-close reserve fail incomplete on exhaustion; these are bounded-attempt policies, not universal OS/network termination guarantees. Controller completion means transport and own-pair completion. Root must separately apply the sealed acceptance file, including zero observed wall misses and20percent observed maximum headroom; no pilot winner is implied by controller completion.
+
+Full structured review: `/private/tmp/voxshift-budget36/pilot-controller-review36.json`.

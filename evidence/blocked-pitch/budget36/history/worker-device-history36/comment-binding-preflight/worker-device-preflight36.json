@@ -1,0 +1,82 @@
+{
+  "SDK_timeout_semantics_read": {
+    "lines": "525-542",
+    "observation": "Remote.run catches subprocess.TimeoutExpired and raises SshError(\"timeout\"), discarding partial stdout. Guard-owned stdout.jsonl is retrieved only after stop; no direct subprocess/SSH transport added.",
+    "source": {
+      "bytes": 80217,
+      "path": "/private/tmp/voxshift-latency2/root/sdk-build014/freeze/sdk/scripts/mpc_remote.py",
+      "sha256": "4b5d18be800538e7abe1acf46e17fbb1879cf43f97e933ad23bdea606f55aa5e"
+    }
+  },
+  "checks": {
+    "ARM_check_source_order_first": true,
+    "all_declared_source_build_SDK_client_header_bindings_exact": true,
+    "both_remote_deletion_sites_require_complete_retention_and_no_failed_stop_or_retrieval": true,
+    "changed_binary_identity_rejected": true,
+    "frozen_plan_guard_binary_sequence_acceptance_and_180sec_defer_unchanged": true,
+    "frozen_six_run_sequence_exact": true,
+    "guard_CLI_allowlist_and_exact_PID_starttime_exe_cmdline_source": true,
+    "header_bindings_count": 77,
+    "missing_PID_cancellation_safety_unchanged": true,
+    "no_adhoc_network_or_subprocess_transport_import": true,
+    "no_execution_claim_or_output_exists": true,
+    "nonzero_cat_rejected_and_pending_paths_retained": true,
+    "preflight_has_no_dynamic_SDK_import_or_run": true,
+    "python_AST_parse": true,
+    "upload_source_allowlist_two_files_only": true
+  },
+  "ended_unix": 1798240572.883745,
+  "files": {
+    "adapter": {
+      "bytes": 24267,
+      "path": "/private/tmp/voxshift-budget36/worker-device36.py",
+      "sha256": "b221d9c22d3c49967f9fabd372d1bf1c42a86506688bae9c6570328ea89eb160"
+    },
+    "guard": {
+      "bytes": 3037,
+      "path": "/private/tmp/voxshift-budget36/worker-guard36.sh",
+      "sha256": "4d19622eb7f7997351e6baba65f8355938ea027cf39a55a73e2784ce1d469ef4"
+    },
+    "plan": {
+      "bytes": 23943,
+      "path": "/private/tmp/voxshift-budget36/worker-device-plan36.json",
+      "sha256": "98aa60b51f5d087defe7df05660297b214504b8ecca40c36463af94c0fcfdc91"
+    }
+  },
+  "initial_reviewed_history": {
+    "bytes": 1508,
+    "path": "/private/tmp/voxshift-budget36/worker-device-history36/initial-reviewed/manifest.json",
+    "sha256": "d89801e10750dfc24cb856b434a5aba9b7b80d61e80a0cfaba4ef1ef47fc6150"
+  },
+  "limitations": [
+    "No shell guard behavioral execution or process-kill test was run; guard mechanism is source-adapted from practical35.",
+    "Header identities are a current post-build snapshot, not historical compiler depfile evidence.",
+    "No root release has been issued by this investigator. Actual ARM --check and all six runs remain unexecuted.",
+    "Retention failure fix checked through AST/source bindings only; no mocked SDK execution, device/network or performance test run."
+  ],
+  "pass": true,
+  "retention_cleanup_AST_gates": [
+    {
+      "cleanup_line": 282,
+      "guard_line": 279
+    },
+    {
+      "cleanup_line": 372,
+      "guard_line": 367
+    }
+  ],
+  "revision": "retention-gate-fix-only",
+  "schema": "voxshift36-worker-device-local-preflight-v1",
+  "scope": "AST, POSIX shell syntax, source/build/ELF bindings and frozen source command-contract checks only. No device/network/ARM execution/worker performance run.",
+  "shell_syntax": {
+    "argv": [
+      "/bin/sh",
+      "-n",
+      "/private/tmp/voxshift-budget36/worker-guard36.sh"
+    ],
+    "returncode": 0,
+    "stderr": "",
+    "stdout": ""
+  },
+  "started_unix": 1798240572.883745
+}

@@ -1,0 +1,70 @@
+{
+  "adapter": {
+    "bytes": 9789,
+    "path": "/private/tmp/voxshift-budget36/inventory-device36.py",
+    "sha256": "25ae551831c7d65ad15272ceaf3d2b1304a39277f661abe38c5e8ebc0c990056"
+  },
+  "checks": {
+    "45sec_inclusive_and8sec_command_bounds_present": true,
+    "Python_AST_parse": true,
+    "SDK_acvs_unit_source_binding": true,
+    "both60second_remaining_checks_present": true,
+    "exact_prior_SDK_VerifiedRemote_client_bindings": true,
+    "known_host_and_key_only_source_checks": true,
+    "no_audio_thread_identity_inferred": true,
+    "no_execution_claim_or_output_directory_created": true,
+    "no_new_generic_SSH_or_network_transport": true,
+    "no_uploads_or_remote_file_writes": true,
+    "original25min_window_and_worker_finalization_gate_present": true
+  },
+  "command_checks": [
+    {
+      "POSIX_shell_syntax_returncode": 0,
+      "id": "CPU-online-topology",
+      "sha256": "49a2a37a32a26b80d5e136e13e82de008d088fd74cc10a62501a8d6d2cbc096a",
+      "source_allowlist_no_settings_uploads_cmdline_or_project_reads": true,
+      "stderr": ""
+    },
+    {
+      "POSIX_shell_syntax_returncode": 0,
+      "id": "CPU-policy-thermal",
+      "sha256": "4e784b4e4ed274c087671e834567d74cd3f5e1fb64f12abfd27d523f8395aed6",
+      "source_allowlist_no_settings_uploads_cmdline_or_project_reads": true,
+      "stderr": ""
+    },
+    {
+      "POSIX_shell_syntax_returncode": 0,
+      "id": "inventory-shell-scheduler",
+      "sha256": "1f5e0b83ce140681e229d2165baba2e3d5ac05300eb4b7f16d03b5f2aaa3345c",
+      "source_allowlist_no_settings_uploads_cmdline_or_project_reads": true,
+      "stderr": ""
+    },
+    {
+      "POSIX_shell_syntax_returncode": 0,
+      "id": "MPC-service-thread-scheduler",
+      "sha256": "c02eb320fd756e3e9e95b259bb4e33b8affe8a93c827e324e1783a13b4ca3ec4",
+      "source_allowlist_no_settings_uploads_cmdline_or_project_reads": true,
+      "stderr": ""
+    }
+  ],
+  "ended_unix": 1798242518.72057,
+  "local_check_history": "Initial overly broad forbidden-command regex matched the literal printed field nice= inside awk text. Corrected checker to require command-word whitespace; no adapter/plan edit was needed.",
+  "pass": true,
+  "plan": {
+    "bytes": 10824,
+    "path": "/private/tmp/voxshift-budget36/inventory-plan36.json",
+    "sha256": "96d2a11be90509b65d046f97f44374b8475660e93d9d412df8808f31b051e8ae"
+  },
+  "root_action": "Optional root review and separate exact release only if worker finalized/stopped and >=60seconds remain before contact. Otherwise DEFER/release existing device hold; no fresh window is implied.",
+  "schema": "voxshift36-readonly-inventory-local-preparation-v1",
+  "scope": "Only AST, read-only command-source review, shell -n parsing and local identity checks. No adapter/command execution, SDK import, root release, device/network, probe or performance run.",
+  "source_limits": [
+    "Snapshots are postmeasurement, not per-callback historical frequency or scheduler proof.",
+    "Kernel/thread observations are not atomic; lifecycle changes and absent fields are labeled, no audio thread is inferred from Name.",
+    "SDK Remote.run timeout discards partial stdout; any complete returned bytes are retained locally. No remote spool writes or retry are added.",
+    "The45-second bound is the local adapter/SDK lifecycle bound. SDK timeout terminates local SSH; a stalled remote read/DBus operation is not claimed synchronously cancelled. Finite command loops are capped.",
+    "No ability to verify service identity at runtime results in explicit unavailable MPC/thread inventory, not a fallback scan."
+  ],
+  "started_unix": 1798242518.650815,
+  "status": "READY_FOR_ROOT_REVIEW_ONLY_NO_RELEASE_OR_DEVICE_EXECUTION"
+}

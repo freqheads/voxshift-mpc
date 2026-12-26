@@ -1,0 +1,219 @@
+{
+  "schema": "voxshift-blocked34-first-format-failure-v1",
+  "status": "failed_retained_no_retry_no_finalizer",
+  "recorded_unix": 1798221124.3701482,
+  "outer_checks": {
+    "path": "/private/tmp/voxshift-blocked34-vst3-qualification/outer-checks34.json",
+    "sha256": "482411c64295ac73425a308c0df36c3e24a7d566859e5d0c33b3645ec8846db7"
+  },
+  "pre_host_build_review": {
+    "path": "/private/tmp/voxshift-blocked34-vst3-qualification/records/pre-host-build-review34.json",
+    "sha256": "141e01b45e34b4ec857cb18bd97ae991c0787c2136d3aae82a08b7d8b9d1bca8"
+  },
+  "ctest": {
+    "path": "/private/tmp/voxshift-blocked34-vst3-qualification/records/ctest.json",
+    "sha256": "e31aa6b0e49dab8b2504124656a0bda633ec23207f54f4a3f1697ffbea0fbe64"
+  },
+  "actual_host_process": {
+    "path": "/private/tmp/voxshift-blocked34-vst3-qualification/records/actual-host-six-method-wrapper.json",
+    "sha256": "4b1e56b4e5574d7b74783bb186b9df09509825ddab7ae19eb1306a6b235c8ffe"
+  },
+  "partial_host_summary": {
+    "path": "/private/tmp/voxshift-blocked34-vst3-qualification/host/summary.json",
+    "sha256": "dcfbe85ef57cd77e5ac2dc347fb683b8058ac2ec1ad40248a5e9a42b0ebe3cea"
+  },
+  "adapter_tests_exit": 0,
+  "actual_host_exit": -6,
+  "actual_host_signal": "SIGABRT (6)",
+  "host_summary_status_retained": "running",
+  "completed_host_methods": [
+    {
+      "name": "test_01_static_actual_exported_vst3_matches_native",
+      "status": "passed"
+    },
+    {
+      "name": "test_02_actual_host_reports_and_preserves_latency",
+      "status": "passed"
+    },
+    {
+      "name": "test_04_actual_host_link_snap_static_states_and_zero_pitch",
+      "status": "passed"
+    },
+    {
+      "name": "test_05_actual_host_link_coordinates_and_edited_state_roundtrip",
+      "status": "passed"
+    },
+    {
+      "name": "test_06_actual_host_mono_negotiation_matches_duplicated_native_left",
+      "status": "passed"
+    }
+  ],
+  "in_progress_method": "test_07_actual_host_visible_link_feedback",
+  "host_recorded_assertion_failures": [],
+  "partial_exact_rows": 40,
+  "static_cases_completed": 27,
+  "complete_output_comparisons_completed": 35,
+  "all_six_method_gate_completed": false,
+  "finalizer_run": false,
+  "retries": 0,
+  "source_or_gate_changes_after_first_build": false,
+  "crash_report": {
+    "original": {
+      "path": "/Users/cnolet/Library/Logs/DiagnosticReports/Python-2026-12-25-125104.ips",
+      "sha256": "c2eb7090faa1f9969f68284127de4cf433614bd11cb15c08fc5b12da89420030"
+    },
+    "retained_copy": {
+      "path": "/private/tmp/voxshift-blocked34-vst3-qualification/records/first-host-abort34.ips",
+      "sha256": "c2eb7090faa1f9969f68284127de4cf433614bd11cb15c08fc5b12da89420030"
+    },
+    "header": {
+      "app_name": "Python",
+      "timestamp": "2026-12-25 12:51:04.00 -0500",
+      "app_version": "3.13.5",
+      "build_version": "3.13.5",
+      "platform": 1,
+      "bundleID": "org.python.python",
+      "share_with_app_devs": 0,
+      "is_first_party": 0,
+      "bug_type": "309",
+      "os_version": "macOS 26.7.3 (25G342)",
+      "roots_installed": 0,
+      "name": "Python"
+    },
+    "exception": {
+      "codes": "0x0000000000000000, 0x0000000000000000",
+      "rawCodes": [
+        0,
+        0
+      ],
+      "type": "EXC_CRASH",
+      "signal": "SIGABRT"
+    },
+    "termination": {
+      "flags": 0,
+      "code": 6,
+      "namespace": "SIGNAL",
+      "indicator": "Abort trap: 6",
+      "byProc": "Python"
+    },
+    "application_specific_information": {
+      "libsystem_c.dylib": [
+        "abort() called"
+      ]
+    },
+    "faulting_thread": 0,
+    "faulting_thread_frames": [
+      {
+        "symbol": "__pthread_kill",
+        "symbolLocation": 8,
+        "image": "libsystem_kernel.dylib"
+      },
+      {
+        "symbol": "pthread_kill",
+        "symbolLocation": 296,
+        "image": "libsystem_pthread.dylib"
+      },
+      {
+        "symbol": "abort",
+        "symbolLocation": 148,
+        "image": "libsystem_c.dylib"
+      },
+      {
+        "symbol": "___RegisterApplication_block_invoke",
+        "symbolLocation": 12716,
+        "image": "HIServices"
+      },
+      {
+        "symbol": "_dispatch_client_callout",
+        "symbolLocation": 16,
+        "image": "libdispatch.dylib"
+      },
+      {
+        "symbol": "_dispatch_once_callout",
+        "symbolLocation": 32,
+        "image": "libdispatch.dylib"
+      },
+      {
+        "symbol": "_RegisterApplication",
+        "symbolLocation": 164,
+        "image": "HIServices"
+      },
+      {
+        "symbol": "GetCurrentProcess",
+        "symbolLocation": 36,
+        "image": "HIServices"
+      },
+      {
+        "symbol": "-[NSMenuBarPresentationInstance _getAggregateUIMode:withOptions:]",
+        "symbolLocation": 148,
+        "image": "AppKit"
+      },
+      {
+        "symbol": "+[NSMenuBarPresentationInstance _getAggregateUIMode:withOptionsPtr:]",
+        "symbolLocation": 64,
+        "image": "AppKit"
+      },
+      {
+        "symbol": null,
+        "symbolLocation": null,
+        "image": "AppKit"
+      },
+      {
+        "symbol": null,
+        "symbolLocation": null,
+        "image": "AppKit"
+      },
+      {
+        "symbol": null,
+        "symbolLocation": null,
+        "image": "AppKit"
+      },
+      {
+        "symbol": null,
+        "symbolLocation": null,
+        "image": "AppKit"
+      },
+      {
+        "symbol": "_dispatch_client_callout",
+        "symbolLocation": 16,
+        "image": "libdispatch.dylib"
+      },
+      {
+        "symbol": "_dispatch_once_callout",
+        "symbolLocation": 32,
+        "image": "libdispatch.dylib"
+      },
+      {
+        "symbol": null,
+        "symbolLocation": null,
+        "image": "AppKit"
+      },
+      {
+        "symbol": null,
+        "symbolLocation": null,
+        "image": "pedalboard_native.cpython-313-darwin.so"
+      },
+      {
+        "symbol": null,
+        "symbolLocation": null,
+        "image": "pedalboard_native.cpython-313-darwin.so"
+      },
+      {
+        "symbol": null,
+        "symbolLocation": null,
+        "image": "pedalboard_native.cpython-313-darwin.so"
+      },
+      {
+        "symbol": null,
+        "symbolLocation": null,
+        "image": "pedalboard_native.cpython-313-darwin.so"
+      },
+      {
+        "symbol": null,
+        "symbolLocation": null,
+        "image": "pedalboard_native.cpython-313-darwin.so"
+      }
+    ]
+  },
+  "scope": "Read-only retained first-failure diagnosis and crash copy only; source/build/binaries/cache left intact; no device/ARM/CPU/default claim."
+}
