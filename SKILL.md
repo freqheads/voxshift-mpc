@@ -107,6 +107,24 @@ Record CPU IDs and scheduling exposure when comparing device timings; unequal
 placement is a confound, not evidence of an algorithmic speedup. Preserve every
 miss in the declared admission gate.
 
+Qualify callback performance under the user's representative concurrent project
+load, including other tracks, instruments, effects and multiple instances when
+applicable. A standalone probe does not establish the installed project's
+capacity or scheduler behavior. Keep callback cost, worker-ready deadlines,
+missing/stale audio, whole-process CPU and competing-job delivery visible. A
+short callback is not a pass when a worker misses its playout deadline. CPU
+affinity constrains eligible execution; it does not reserve a core or add CPU
+capacity. Avoid placing every instance on the same first eligible core, and do
+not change a host-owned callback thread's placement as an incidental effect.
+
+The [Opt40 study](docs/ROLLING_OPT40.md) retains exact native/ARM output and its
+failed callback gates. Its agreement-value cache remains opt-in. The separate
+[whole-block worker assessment](research/blocked-pitch/opt40/WHOLE_BLOCK_WORKER_ASSESSMENT.md)
+proposes 128 queued frames (2.902494 ms at 44.1 kHz), not a production feature.
+Any queued worker must report its actual fixed delay and retain every missing
+output as a failure; do not hide misses through waits, rescue processing or an
+undeclared deeper queue.
+
 The optional [hybrid analysis experiment](docs/ROLLING_HYBRID37.md) keeps fast
 crossings local and transfers every full-range estimate with source clocks.
 Its same-sample test oracle matches complete output, but actual asynchronous

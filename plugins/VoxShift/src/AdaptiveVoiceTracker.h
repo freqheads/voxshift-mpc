@@ -24,6 +24,24 @@
 #error Crossing_result_snapshot_first_trial_requires_current30_profile3_selector5
 #endif
 
+// Exact finite VALUE reuse only; flags/errno from skipped libm calls are not
+// replayed. Like control-ratio memoization, the caller owns a stable RNE/
+// denormal/context policy and must prepare/reset on environment changes.
+#ifndef VOXSHIFT_RESEARCH_AGREEMENT_CENTS_MEMO
+#define VOXSHIFT_RESEARCH_AGREEMENT_CENTS_MEMO 0
+#endif
+#if VOXSHIFT_RESEARCH_AGREEMENT_CENTS_MEMO != 0 && VOXSHIFT_RESEARCH_AGREEMENT_CENTS_MEMO != 1
+#error Agreement_cents_memo_requires_0_or_1
+#endif
+#if VOXSHIFT_RESEARCH_AGREEMENT_CENTS_MEMO && (VOXSHIFT_RUNTIME_PROFILE != 3 || VOXSHIFT_RESEARCH_PITCH_BACKEND != 6)
+#error Agreement_cents_memo_first_trial_requires_profile3_blocked6
+#endif
+#if VOXSHIFT_RESEARCH_AGREEMENT_CENTS_MEMO
+#include <array>
+#include <tuple>
+#include <dsp_lab/runtime_exact_unary_cache.hpp>
+#endif
+
 namespace vox {
 
 enum class VoicePitchSource { none, crossingProvisional, fullRangeYin };
@@ -129,6 +147,9 @@ public:
              settings.yinSelection != VoiceYinSelection::earliestNearGlobalMinimum))
             throw std::invalid_argument("Invalid VoxShift adaptive voice analysis settings");
         prepared_ = false;
+#if VOXSHIFT_RESEARCH_AGREEMENT_CENTS_MEMO
+        resetAgreementCentsMemo();
+#endif
         settings_ = settings;
         dsp_lab::runtime::RollingYinConfig y;
         y.sampleRate = settings.sampleRate;
@@ -162,6 +183,9 @@ public:
     }
 
     void reset() noexcept {
+#if VOXSHIFT_RESEARCH_AGREEMENT_CENTS_MEMO
+        resetAgreementCentsMemo();
+#endif
         crossings_.reset(); fullRange_.reset();
 #if VOXSHIFT_RESEARCH_NEGATIVE_DIFFERENCE_REPAIR
         negativeDifferenceRepairStatistics_ = {};
@@ -245,7 +269,11 @@ public:
             const auto age = result_.samplesSeen - crossingEvidenceSample_;
             if (double(age) > candidate.periodSamples) continue;
             ++result_.strongCrossingCandidates;
+#if VOXSHIFT_RESEARCH_AGREEMENT_CENTS_MEMO
+            if (y.voiced && candidateAgreement(i, candidate.frequencyHz, y.frequencyHz)) ++agrees;
+#else
             if (y.voiced && close(candidate.frequencyHz, y.frequencyHz)) ++agrees;
+#endif
             if (!result_.provisional.available)
                 result_.provisional = crossingView(candidate);
         }
@@ -348,6 +376,20 @@ private:
     bool close(double a, double b) const noexcept {
         return a > 0. && b > 0. && std::fabs(1200. * std::log2(a / b)) <= settings_.stableCents;
     }
+#if VOXSHIFT_RESEARCH_AGREEMENT_CENTS_MEMO
+    bool candidateAgreement(std::size_t index, double a, double b) noexcept {
+        // Preserve the positive guards and the original rounded ratio. Only
+        // the pure cents magnitude is cached; threshold and expiry stay live.
+        return a > 0. && b > 0. && agreementCentsMemo_[index].evaluate(a / b,
+            [](double argument) noexcept -> double { return std::fabs(1200. * std::log2(argument)); }) <= settings_.stableCents;
+    }
+    void resetAgreementCentsMemo() noexcept {
+        for (auto& memo : agreementCentsMemo_) memo.reset();
+    }
+    static constexpr std::size_t agreementCentsMemoSlots_ =
+        std::tuple_size<decltype(dsp_lab::runtime::CrossingPeriodResult::candidates)>::value;
+    std::array<dsp_lab::runtime::ExactUnaryCache<double>, agreementCentsMemoSlots_> agreementCentsMemo_{};
+#endif
     bool strong(const dsp_lab::runtime::CrossingPeriodCandidate& c) const noexcept {
         return c.crossingSupported && c.waveformReady &&
             c.crossingConfidence >= settings_.minimumCrossingConsistency &&

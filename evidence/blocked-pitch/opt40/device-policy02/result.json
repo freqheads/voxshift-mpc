@@ -1,0 +1,361 @@
+{
+  "schema": "voxshift-opt40-offline-policy-controls-v1",
+  "passed": true,
+  "tests": 12,
+  "failures": [],
+  "errors": [],
+  "controls": [
+    {
+      "control": "actual-prepared-controller-one-predicate-proof",
+      "expected": "accept",
+      "observed": "accept"
+    },
+    {
+      "control": "same-complete-observation",
+      "expected": "accept",
+      "observed": "accept"
+    },
+    {
+      "control": "corrupt-complete-output_sha256",
+      "expected": "reject",
+      "observed": "reject",
+      "error": "Complete cross-role/own output digest, controls or FP differs: fixture"
+    },
+    {
+      "control": "corrupt-complete-controls",
+      "expected": "reject",
+      "observed": "reject",
+      "error": "Complete cross-role/own output digest, controls or FP differs: fixture"
+    },
+    {
+      "control": "corrupt-complete-fp",
+      "expected": "reject",
+      "observed": "reject",
+      "error": "Complete cross-role/own output digest, controls or FP differs: fixture"
+    },
+    {
+      "control": "valid-exact-observation",
+      "expected": "accept",
+      "observed": "accept"
+    },
+    {
+      "control": "wrong-schema",
+      "expected": "reject",
+      "observed": "reject",
+      "error": "Exact original ARM probe schema/pacing contract required"
+    },
+    {
+      "control": "wrong-pacing",
+      "expected": "reject",
+      "observed": "reject",
+      "error": "Exact original ARM probe schema/pacing contract required"
+    },
+    {
+      "control": "wrong-checkpoint",
+      "expected": "reject",
+      "observed": "reject",
+      "error": "Control checkpoint schedule changed"
+    },
+    {
+      "control": "one-ulp-control-change",
+      "expected": "reject",
+      "observed": "reject",
+      "error": "Accepted normalized control bits differ"
+    },
+    {
+      "control": "changed-fp-snapshot",
+      "expected": "reject",
+      "observed": "reject",
+      "error": "Complete caller FP snapshots differ"
+    },
+    {
+      "control": "caller-fp-not-preserved",
+      "expected": "reject",
+      "observed": "reject",
+      "error": "Complete caller FP snapshots differ"
+    },
+    {
+      "control": "two-actual-acks-ui-idle-root-decision",
+      "expected": "accept",
+      "observed": "accept"
+    },
+    {
+      "control": "fake-ui-ack-in-fallback",
+      "expected": "reject",
+      "observed": "reject",
+      "error": "The exact actual owner ACK records are required; no fabricated UI ACK"
+    },
+    {
+      "control": "wrong-actual-ack-id",
+      "expected": "reject",
+      "observed": "reject",
+      "error": "The exact actual owner ACK records are required; no fabricated UI ACK"
+    },
+    {
+      "control": "fallback-missing-mode",
+      "expected": "reject",
+      "observed": "reject",
+      "error": "Explicit root-readiness mode required"
+    },
+    {
+      "control": "root-readiness-not-accepted",
+      "expected": "reject",
+      "observed": "reject",
+      "error": "Explicit root readiness decision required when the UI ACK is absent"
+    },
+    {
+      "control": "stale-root-decision",
+      "expected": "reject",
+      "observed": "reject",
+      "error": "Fresh explicit root readiness rationale/time required"
+    },
+    {
+      "control": "stale-ui-idle-receipt",
+      "expected": "reject",
+      "observed": "reject",
+      "error": "Fresh exact UI idle metadata receipt must state no ACK"
+    },
+    {
+      "control": "idle-receipt-wrong-owner",
+      "expected": "reject",
+      "observed": "reject",
+      "error": "Fresh exact UI idle metadata receipt must state no ACK"
+    },
+    {
+      "control": "invented-ui-ack-flag",
+      "expected": "reject",
+      "observed": "reject",
+      "error": "Fresh exact UI idle metadata receipt must state no ACK"
+    },
+    {
+      "control": "missing-ui-metadata",
+      "expected": "reject",
+      "observed": "reject",
+      "error": "'metadata'"
+    },
+    {
+      "control": "raw-ui-not-idle",
+      "expected": "reject",
+      "observed": "reject",
+      "error": "Bound UI receipt must contain the original three empty completed turns and no tool actions"
+    },
+    {
+      "control": "raw-ui-tool-action",
+      "expected": "reject",
+      "observed": "reject",
+      "error": "Bound UI receipt must contain the original three empty completed turns and no tool actions"
+    },
+    {
+      "control": "raw-ui-message-not-empty",
+      "expected": "reject",
+      "observed": "reject",
+      "error": "Bound UI receipt must contain the original three empty completed turns and no tool actions"
+    },
+    {
+      "control": "root-record-decision-mismatch",
+      "expected": "reject",
+      "observed": "reject",
+      "error": "Bound root readiness record must exactly match the released decision/actual ACKs/UI receipt"
+    },
+    {
+      "control": "immediate-output-mismatch-retained",
+      "expected": "reject",
+      "observed": "reject",
+      "error": "Complete cross-role/own output digest, controls or FP differs: policy-case"
+    },
+    {
+      "control": "late-final-eligibility-export",
+      "expected": "reject",
+      "observed": "reject",
+      "error": "Final screening publication exceeded monotonic root expiry"
+    },
+    {
+      "control": "exact-one-predicate-controller-derivation",
+      "expected": "accept",
+      "observed": "accept"
+    },
+    {
+      "control": "extra-derived-controller-edit",
+      "expected": "reject",
+      "observed": "reject",
+      "error": "Readiness controller must differ by exactly one authorized admission predicate"
+    },
+    {
+      "control": "optimized-python",
+      "expected": "reject",
+      "observed": "reject",
+      "error": "Use isolated -I -B tools, no optimize/SSH override"
+    },
+    {
+      "control": "successful-bounded-wrapper",
+      "expected": "accept",
+      "observed": "accept"
+    },
+    {
+      "control": "provisional-wrapper",
+      "expected": "reject",
+      "observed": "reject",
+      "error": "Successful bounded monotonic wrapper receipt required for exported screening eligibility"
+    },
+    {
+      "control": "failed-wrapper",
+      "expected": "reject",
+      "observed": "reject",
+      "error": "Successful bounded monotonic wrapper receipt required for exported screening eligibility"
+    },
+    {
+      "control": "monotonic-window-not-completed",
+      "expected": "reject",
+      "observed": "reject",
+      "error": "Successful bounded monotonic wrapper receipt required for exported screening eligibility"
+    },
+    {
+      "control": "final-export-not-within-window",
+      "expected": "reject",
+      "observed": "reject",
+      "error": "Successful bounded monotonic wrapper receipt required for exported screening eligibility"
+    },
+    {
+      "control": "monotonic-window-over300",
+      "expected": "reject",
+      "observed": "reject",
+      "error": "Successful bounded monotonic wrapper receipt required for exported screening eligibility"
+    },
+    {
+      "control": "nonfinite-wrapper-elapsed",
+      "expected": "reject",
+      "observed": "reject",
+      "error": "Successful bounded monotonic wrapper receipt required for exported screening eligibility"
+    },
+    {
+      "control": "wrapper-after-root-expiry",
+      "expected": "reject",
+      "observed": "reject",
+      "error": "Successful bounded monotonic wrapper receipt required for exported screening eligibility"
+    },
+    {
+      "control": "bounded-provisional-promotion",
+      "expected": "accept",
+      "observed": "accept"
+    },
+    {
+      "control": "exact-authorized-owner-set",
+      "expected": "accept",
+      "observed": "accept"
+    },
+    {
+      "control": "unauthorized-owner",
+      "expected": "reject",
+      "observed": "reject",
+      "error": "The exact actual owner ACK records are required; no fabricated UI ACK"
+    },
+    {
+      "control": "duplicate-owner",
+      "expected": "reject",
+      "observed": "reject",
+      "error": "The exact actual owner ACK records are required; no fabricated UI ACK"
+    },
+    {
+      "control": "window-over300",
+      "expected": "reject",
+      "observed": "reject",
+      "error": "Finite root window at most300 seconds required"
+    },
+    {
+      "control": "nonfinite-expiry",
+      "expected": "reject",
+      "observed": "reject",
+      "error": "Finite root window at most300 seconds required"
+    },
+    {
+      "control": "stale-owner-ack",
+      "expected": "reject",
+      "observed": "reject",
+      "error": "Fresh owner ACK message/time required"
+    },
+    {
+      "control": "changed-wrapper-hash",
+      "expected": "reject",
+      "observed": "reject",
+      "error": "Released source/policy identity differs: device40_adapter_sha256"
+    },
+    {
+      "control": "expired-release",
+      "expected": "reject",
+      "observed": "reject",
+      "error": "Root release is not current"
+    },
+    {
+      "control": "edited-controller-source",
+      "expected": "reject",
+      "observed": "reject",
+      "error": "Released source/policy identity differs: adapter_sha256"
+    },
+    {
+      "control": "timeout-clamped-to-reserve",
+      "expected": "accept",
+      "observed": "accept"
+    },
+    {
+      "control": "shorter-caller-timeout-preserved",
+      "expected": "accept",
+      "observed": "accept"
+    },
+    {
+      "control": "no-remote-call-after-reserve",
+      "expected": "reject",
+      "observed": "reject",
+      "error": "Root300-second network budget exhausted; reserve SDK close/evidence"
+    },
+    {
+      "control": "invalid-timeout-0",
+      "expected": "reject",
+      "observed": "reject",
+      "error": "Root300-second network budget exhausted; reserve SDK close/evidence"
+    },
+    {
+      "control": "invalid-timeout--1",
+      "expected": "reject",
+      "observed": "reject",
+      "error": "Root300-second network budget exhausted; reserve SDK close/evidence"
+    },
+    {
+      "control": "invalid-timeout-inf",
+      "expected": "reject",
+      "observed": "reject",
+      "error": "Root300-second network budget exhausted; reserve SDK close/evidence"
+    },
+    {
+      "control": "invalid-timeout-nan",
+      "expected": "reject",
+      "observed": "reject",
+      "error": "Root300-second network budget exhausted; reserve SDK close/evidence"
+    }
+  ],
+  "source_before": {
+    "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/research/blocked-pitch/opt40/device40.py": "18ca5009ff4eeb077c332bec08808d8aa5bfe1b829e5ef7826f40d408ca870dd",
+    "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/research/blocked-pitch/opt40/device40_prepare.py": "ba8fc5abfa6ce2eef4ee5da308e00216ad94bc6a8271ee03af8a038716736469",
+    "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/research/blocked-pitch/opt40/device40_guard.sh": "dd8de017f62e5d79e4e83e9a6dbe1809a56e501747329e760991dfffed0f54a2",
+    "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/research/blocked-pitch/opt40/device40_finalize.py": "85f4711290aea48eabd991742acd11e05757d7389e2a99513beba683ab829141",
+    "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/research/blocked-pitch/opt40/device40_readiness.py": "8b5e8ded31e4afa15d1a416c3fcfe03e9d9eb4676002ff147cf9cddca632a742",
+    "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/research/blocked-pitch/budget36/pilot/device36.py": "df87a05ac1a3346d38a74b85c28449df2a5d5eaa9099e37c0bce6ea42e459221",
+    "/private/tmp/voxshift-opt40-device40/prepared01/controller40-root-readiness.py": "fd84cbb745885d32a7f67513917e95d893e72eda702846e5d486fcae923491f4"
+  },
+  "source_after": {
+    "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/research/blocked-pitch/opt40/device40.py": "18ca5009ff4eeb077c332bec08808d8aa5bfe1b829e5ef7826f40d408ca870dd",
+    "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/research/blocked-pitch/opt40/device40_prepare.py": "ba8fc5abfa6ce2eef4ee5da308e00216ad94bc6a8271ee03af8a038716736469",
+    "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/research/blocked-pitch/opt40/device40_guard.sh": "dd8de017f62e5d79e4e83e9a6dbe1809a56e501747329e760991dfffed0f54a2",
+    "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/research/blocked-pitch/opt40/device40_finalize.py": "85f4711290aea48eabd991742acd11e05757d7389e2a99513beba683ab829141",
+    "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/research/blocked-pitch/opt40/device40_readiness.py": "8b5e8ded31e4afa15d1a416c3fcfe03e9d9eb4676002ff147cf9cddca632a742",
+    "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/research/blocked-pitch/budget36/pilot/device36.py": "df87a05ac1a3346d38a74b85c28449df2a5d5eaa9099e37c0bce6ea42e459221",
+    "/private/tmp/voxshift-opt40-device40/prepared01/controller40-root-readiness.py": "fd84cbb745885d32a7f67513917e95d893e72eda702846e5d486fcae923491f4"
+  },
+  "source_unchanged": true,
+  "recipe_sha256": "05cbd7ecbc2720d9c5bf0be648bc0a5582d581f6cf717fac9175405e60196573",
+  "all_owned_workspaces_removed": true,
+  "subprocess_or_network_allowed": false,
+  "builds": false,
+  "probes": false,
+  "cpu_timing": false,
+  "device_action": false
+}

@@ -243,3 +243,8 @@ settling, physical monitoring delay or listening acceptance.
 The blocked tracker remains opt-in research. Studio remains the ordinary
 default. Listening and unvoiced-Formant behavior also remain unresolved for
 production promotion.
+
+The subsequent [Opt40 synchronous optimization](ROLLING_OPT40.md) evaluates
+agreement-value memoization and paired-FFT mirror indexing with independently
+bound output and deadline gates. Its preservation passes do not supersede any
+of the failed historical timing or response results above.

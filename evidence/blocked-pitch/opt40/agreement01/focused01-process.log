@@ -1,0 +1,71 @@
+test_exact_per_sample_fields_curves_and_boundaries (__main__.AgreementCentsMemo.test_exact_per_sample_fields_curves_and_boundaries) ... 
+  test_exact_per_sample_fields_curves_and_boundaries (__main__.AgreementCentsMemo.test_exact_per_sample_fields_curves_and_boundaries) (contraction='default', mode='fz0') ... ERROR
+  test_exact_per_sample_fields_curves_and_boundaries (__main__.AgreementCentsMemo.test_exact_per_sample_fields_curves_and_boundaries) (contraction='default', mode='fz1') ... ERROR
+  test_exact_per_sample_fields_curves_and_boundaries (__main__.AgreementCentsMemo.test_exact_per_sample_fields_curves_and_boundaries) (contraction='off', mode='fz0') ... ERROR
+  test_exact_per_sample_fields_curves_and_boundaries (__main__.AgreementCentsMemo.test_exact_per_sample_fields_curves_and_boundaries) (contraction='off', mode='fz1') ... ERROR
+test_invalid_macro_and_initial_composition_are_rejected (__main__.AgreementCentsMemo.test_invalid_macro_and_initial_composition_are_rejected) ... ok
+
+======================================================================
+ERROR: test_exact_per_sample_fields_curves_and_boundaries (__main__.AgreementCentsMemo.test_exact_per_sample_fields_curves_and_boundaries) (contraction='default', mode='fz0')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/tests/test_agreement_cents_memo.py", line 57, in test_exact_per_sample_fields_curves_and_boundaries
+    result=compare_programs(PROBE,[HEADER.parent,get_include()],[HEADER.parent,get_include()],
+        compiler=self.compiler,flags=[*flags,'-DVOXSHIFT_RESEARCH_AGREEMENT_CENTS_MEMO=0'],
+        candidate_flags=[*flags,'-DVOXSHIFT_RESEARCH_AGREEMENT_CENTS_MEMO=1'],arguments=[mode],timeout=120)
+  File "/private/tmp/voxshift-host38/git-consumer-env/lib/python3.13/site-packages/dsp_lab/cpp.py", line 204, in compare_programs
+    built = subprocess.run(command, check=True, capture_output=True, text=True, timeout=timeout)
+  File "/opt/homebrew/Cellar/python@3.13/3.13.5/Frameworks/Python.framework/Versions/3.13/lib/python3.13/subprocess.py", line 577, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['/private/tmp/dsp-lab-magnitude25-tools/c++', '-std=c++17', '-O2', '-Wall', '-Wextra', '-Werror', '-pedantic', '-DVOXSHIFT_STUDIO_RENDERER=0', '-DVOXSHIFT_GUIDED_STEREO_RENDERER=0', '-DVOXSHIFT_RUNTIME_PROFILE=3', '-DVOXSHIFT_RESEARCH_PITCH_BACKEND=6', '-DVOXSHIFT_RESEARCH_BATCHED_PITCH_STARTUP=1', '-DVOXSHIFT_RESEARCH_CROSSING_RESULT_SNAPSHOT=1', '-DVOXSHIFT_RESEARCH_AGREEMENT_CENTS_MEMO=0', '-I/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/plugins/VoxShift/src', '-I/private/tmp/voxshift-host38/git-consumer-env/lib/python3.13/site-packages/dsp_lab/include', '/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/tests/agreement_cents_memo_probe.cpp', '-o', '/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-6qjqlxib/reference/probe']' returned non-zero exit status 1.
+
+======================================================================
+ERROR: test_exact_per_sample_fields_curves_and_boundaries (__main__.AgreementCentsMemo.test_exact_per_sample_fields_curves_and_boundaries) (contraction='default', mode='fz1')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/tests/test_agreement_cents_memo.py", line 57, in test_exact_per_sample_fields_curves_and_boundaries
+    result=compare_programs(PROBE,[HEADER.parent,get_include()],[HEADER.parent,get_include()],
+        compiler=self.compiler,flags=[*flags,'-DVOXSHIFT_RESEARCH_AGREEMENT_CENTS_MEMO=0'],
+        candidate_flags=[*flags,'-DVOXSHIFT_RESEARCH_AGREEMENT_CENTS_MEMO=1'],arguments=[mode],timeout=120)
+  File "/private/tmp/voxshift-host38/git-consumer-env/lib/python3.13/site-packages/dsp_lab/cpp.py", line 204, in compare_programs
+    built = subprocess.run(command, check=True, capture_output=True, text=True, timeout=timeout)
+  File "/opt/homebrew/Cellar/python@3.13/3.13.5/Frameworks/Python.framework/Versions/3.13/lib/python3.13/subprocess.py", line 577, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['/private/tmp/dsp-lab-magnitude25-tools/c++', '-std=c++17', '-O2', '-Wall', '-Wextra', '-Werror', '-pedantic', '-DVOXSHIFT_STUDIO_RENDERER=0', '-DVOXSHIFT_GUIDED_STEREO_RENDERER=0', '-DVOXSHIFT_RUNTIME_PROFILE=3', '-DVOXSHIFT_RESEARCH_PITCH_BACKEND=6', '-DVOXSHIFT_RESEARCH_BATCHED_PITCH_STARTUP=1', '-DVOXSHIFT_RESEARCH_CROSSING_RESULT_SNAPSHOT=1', '-DVOXSHIFT_RESEARCH_AGREEMENT_CENTS_MEMO=0', '-I/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/plugins/VoxShift/src', '-I/private/tmp/voxshift-host38/git-consumer-env/lib/python3.13/site-packages/dsp_lab/include', '/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/tests/agreement_cents_memo_probe.cpp', '-o', '/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-0tdrvhqk/reference/probe']' returned non-zero exit status 1.
+
+======================================================================
+ERROR: test_exact_per_sample_fields_curves_and_boundaries (__main__.AgreementCentsMemo.test_exact_per_sample_fields_curves_and_boundaries) (contraction='off', mode='fz0')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/tests/test_agreement_cents_memo.py", line 57, in test_exact_per_sample_fields_curves_and_boundaries
+    result=compare_programs(PROBE,[HEADER.parent,get_include()],[HEADER.parent,get_include()],
+        compiler=self.compiler,flags=[*flags,'-DVOXSHIFT_RESEARCH_AGREEMENT_CENTS_MEMO=0'],
+        candidate_flags=[*flags,'-DVOXSHIFT_RESEARCH_AGREEMENT_CENTS_MEMO=1'],arguments=[mode],timeout=120)
+  File "/private/tmp/voxshift-host38/git-consumer-env/lib/python3.13/site-packages/dsp_lab/cpp.py", line 204, in compare_programs
+    built = subprocess.run(command, check=True, capture_output=True, text=True, timeout=timeout)
+  File "/opt/homebrew/Cellar/python@3.13/3.13.5/Frameworks/Python.framework/Versions/3.13/lib/python3.13/subprocess.py", line 577, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['/private/tmp/dsp-lab-magnitude25-tools/c++', '-std=c++17', '-O2', '-Wall', '-Wextra', '-Werror', '-pedantic', '-DVOXSHIFT_STUDIO_RENDERER=0', '-DVOXSHIFT_GUIDED_STEREO_RENDERER=0', '-DVOXSHIFT_RUNTIME_PROFILE=3', '-DVOXSHIFT_RESEARCH_PITCH_BACKEND=6', '-DVOXSHIFT_RESEARCH_BATCHED_PITCH_STARTUP=1', '-DVOXSHIFT_RESEARCH_CROSSING_RESULT_SNAPSHOT=1', '-ffp-contract=off', '-DVOXSHIFT_RESEARCH_AGREEMENT_CENTS_MEMO=0', '-I/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/plugins/VoxShift/src', '-I/private/tmp/voxshift-host38/git-consumer-env/lib/python3.13/site-packages/dsp_lab/include', '/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/tests/agreement_cents_memo_probe.cpp', '-o', '/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-cwxup6tl/reference/probe']' returned non-zero exit status 1.
+
+======================================================================
+ERROR: test_exact_per_sample_fields_curves_and_boundaries (__main__.AgreementCentsMemo.test_exact_per_sample_fields_curves_and_boundaries) (contraction='off', mode='fz1')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/tests/test_agreement_cents_memo.py", line 57, in test_exact_per_sample_fields_curves_and_boundaries
+    result=compare_programs(PROBE,[HEADER.parent,get_include()],[HEADER.parent,get_include()],
+        compiler=self.compiler,flags=[*flags,'-DVOXSHIFT_RESEARCH_AGREEMENT_CENTS_MEMO=0'],
+        candidate_flags=[*flags,'-DVOXSHIFT_RESEARCH_AGREEMENT_CENTS_MEMO=1'],arguments=[mode],timeout=120)
+  File "/private/tmp/voxshift-host38/git-consumer-env/lib/python3.13/site-packages/dsp_lab/cpp.py", line 204, in compare_programs
+    built = subprocess.run(command, check=True, capture_output=True, text=True, timeout=timeout)
+  File "/opt/homebrew/Cellar/python@3.13/3.13.5/Frameworks/Python.framework/Versions/3.13/lib/python3.13/subprocess.py", line 577, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['/private/tmp/dsp-lab-magnitude25-tools/c++', '-std=c++17', '-O2', '-Wall', '-Wextra', '-Werror', '-pedantic', '-DVOXSHIFT_STUDIO_RENDERER=0', '-DVOXSHIFT_GUIDED_STEREO_RENDERER=0', '-DVOXSHIFT_RUNTIME_PROFILE=3', '-DVOXSHIFT_RESEARCH_PITCH_BACKEND=6', '-DVOXSHIFT_RESEARCH_BATCHED_PITCH_STARTUP=1', '-DVOXSHIFT_RESEARCH_CROSSING_RESULT_SNAPSHOT=1', '-ffp-contract=off', '-DVOXSHIFT_RESEARCH_AGREEMENT_CENTS_MEMO=0', '-I/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/plugins/VoxShift/src', '-I/private/tmp/voxshift-host38/git-consumer-env/lib/python3.13/site-packages/dsp_lab/include', '/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/tests/agreement_cents_memo_probe.cpp', '-o', '/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-g_zppujz/reference/probe']' returned non-zero exit status 1.
+
+----------------------------------------------------------------------
+Ran 2 tests in 3.724s
+
+FAILED (errors=4)

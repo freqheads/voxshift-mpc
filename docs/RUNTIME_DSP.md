@@ -16,11 +16,14 @@ blocks come from the pinned [FreqHeads DSP Lab](DSP_LAB.md) headers.
 | Optional rolling pitch analysis | `RollingYin`, `NeumaierRollingYin`, experimental `BlockedRollingYin8`, `FirF64`, `biquadTransposed`, `DelayLine<double>` | Guard and rolling profiles own their analysis coefficients, cadence, trust/novelty policy and evidence clocks. |
 
 The [engine API](api/engine.md) documents controls, lifecycle and buffer rules.
-The [DSP Lab runtime reference](https://github.com/freqheads/dsp-lab/blob/3ef60db5648d3bdf6fcd728e77b0e7751f8469e3/docs/RUNTIME_DSP.md)
+The [DSP Lab runtime reference](https://github.com/freqheads/dsp-lab/blob/a78841f89c93baeea496ae19b5ce8a5354c995ee/docs/RUNTIME_DSP.md)
 describes each shared block's arithmetic, ownership and preconditions.
 
 Both current requirements select DSP Lab commit
-`3ef60db5648d3bdf6fcd728e77b0e7751f8469e3` (`1.2.0.dev36`). The optional
+`a78841f89c93baeea496ae19b5ce8a5354c995ee` (`1.2.0.dev36`). It preserves the
+paired-FFT's mirror indices with masks in place of four integer remainders.
+The [Opt40 report](ROLLING_OPT40.md) separates its exact kernel and complete
+consumer checks from the failed standalone ARM callback gate. The optional
 [blocked tracker](BLOCKED_PITCH_BACKEND.md) uses a distinct shared class and
 VoxShift selector 6. Its grouped sums intentionally change rounding; it does
 not shorten history or estimate clocks. Shared kernel, package, installation
@@ -33,11 +36,12 @@ owns fixed-capacity transport and explicit suspended lifecycle; VoxShift still
 owns sample epochs, result expiry, resets and rendering. No worker is enabled
 by upgrading this pin.
 
-The current pin also adds optional thread/CPU identity queries, worker-side
+The preceding `3ef60db` pin added optional thread/CPU identity queries, worker-side
 Linux scheduling snapshots and fixed-session profiling metadata. These are
 used only by the separately enabled [native callback diagnostic](ROLLING_HOST38.md).
-The preceding `8ab2dd6` audio kernels are unchanged; neither Prepared37 kernel
-variant is included, and ordinary builds enable no profiling.
+Its `8ab2dd6` audio kernels were unchanged. The current pin includes the Opt40
+mirror-index change; neither Prepared37 kernel variant is included, and ordinary
+builds enable no profiling.
 
 Dev30 introduced the optional [four-lag replay](INTERLEAVED_PITCH_REPLAY.md),
 selected by pitch selector 5. That API remains available with backend values
@@ -298,6 +302,12 @@ transformed response and callback compute remain distinct. The
 format, callback and response outcomes; no profile promotes itself to default.
 
 ## Validate a change
+
+The [Opt40 synchronous study](ROLLING_OPT40.md) independently qualifies shared
+paired-FFT mirror indexing and optional per-candidate agreement-value reuse.
+Its complete native preservation results and exact ARM output do not establish
+callback deadlines: all three standalone ARM roles fail that gate.
+The agreement macro remains disabled by default and Studio remains ordinary.
 
 Run the [build and developer checks](BUILD.md), then the existing frozen source
 oracle with both production and alternate contraction policies:

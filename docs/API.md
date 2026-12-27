@@ -17,6 +17,7 @@ guides are for integrations, tests and contributions.
 | Inspect experimental analysis-worker ownership and expiry | [Adaptive CPU follow-up](ROLLING_BUDGET36.md#threading-boundary) |
 | Inspect local crossings with a detached YIN worker | [Hybrid analysis API and qualification](ROLLING_HYBRID37.md) |
 | Observe the actual installed MPC callback thread and CPU | [Native callback diagnostic](ROLLING_HOST38.md) |
+| Inspect opt-in synchronous agreement caching and FFT indexing | [Opt40 API and qualification](ROLLING_OPT40.md) |
 | Build and inspect the experimental streaming renderer | [Renderer API and qualification](REALTIME_RENDERER.md) |
 | Configure its optional interpolated source envelope | [Natural envelope API and qualification](ROLLING100_NATURAL_ENVELOPE.md) |
 
@@ -43,7 +44,7 @@ MPC and VST3 state containers are format-specific and are not interchangeable.
 
 Generic signals, hosting support, file I/O, metrics, browser transport, temporary
 storage, provenance and CPU statistics belong in the pinned DSP Lab package.
-The [shared API reference](https://github.com/freqheads/dsp-lab/blob/3ef60db5648d3bdf6fcd728e77b0e7751f8469e3/docs/API.md)
+The [shared API reference](https://github.com/freqheads/dsp-lab/blob/a78841f89c93baeea496ae19b5ce8a5354c995ee/docs/API.md)
 documents those mechanisms; VoxShift owns its control mappings, composition,
 fixtures and acceptance criteria.
 

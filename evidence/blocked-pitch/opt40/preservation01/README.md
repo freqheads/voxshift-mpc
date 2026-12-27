@@ -1,0 +1,17 @@
+# Opt40 preservation01
+
+Mirror-only, agreement-cache-only and combined candidates each passed the unchanged seventeen lifecycle/noise and twenty original static-control cases at 44.1 kHz / 128 frames. Each role processed 15,743,616 complete frames, including all 242 original20 warmup callbacks. All 222 native role captures completed; complete PCM bytes, accepted controls and caller FP records matched within every pair, and all 60 original20 policy reports passed. Across runs, all six roles have identical complete-output hashes, controls and caller FP records for every case. Outputs were finite with zero reported latency.
+
+These are unpaced functional captures. Incidental lifecycle clocks are retained and unscored. The frozen37 cases do not automate parameters within a stream; separate actual-native automation/reset/Link evidence is in `../automation01`. There is no CPU/deadline, elapsed-idle, listening, ARM/device or physical-latency admission here.
+
+## Compacted completed evidence
+
+`preservation-payload.tar.gz` losslessly retains the source/header/observer/tooling closure and individual case/calibration gzip records at their original relative member paths. Byte-identical payloads use deterministic tar hardlinks to an earlier regular member. `compaction.json` maps every original evidence path to either its unchanged loose file or exact archive member, with original byte count and SHA256. Every archived member, including hardlink content, was read back and verified before loose copies were removed. A second independent archive construction produced the same complete archive hash.
+
+The archive uses sorted names, fixed uid/gid/mode/mtime and canonical gzip (empty filename, mtime0). Existing nested JSON gzip bytes are unchanged. The original README is retained as `pre-compaction/README.md`; `retention.json` remains the unchanged pre-compaction manifest. Its original relative paths now resolve through `compaction.json` where archived. Plans/results, recipes, build/dependency logs, parameters, summaries, source-role/freeze manifests and the consolidation failure record remain readable loose files. All original evidence bytes are recoverable.
+
+Extract the archive into a fresh inspection directory to restore archived original relative paths. Tar readers must resolve ordinary hardlinks; Python `tarfile.extractfile(member)` also returns their content directly. `source-roles.json` refers to these logical restored paths, including `sources/`.
+
+This archive changes only the layout of completed repository evidence. The unchanged `preserve40.py` recipe still generates its original loose source snapshots, plans, metadata and quality-report files in a fresh `/private/tmp/voxshift-opt40-harness/<run>` output directory. The recipe does not consume this archive and its output paths were not edited. To inspect the completed record without recapturing, restore the archived files instead of rerunning the recipe.
+
+The maintained recipe remains frozen at SHA256 `ce94b7400727af844529229a38b05a043b4ba8fe8204cc79a79a9a732dd1bcf2`; routing/mirror used retained recipe `4ecaf3e4e54d945d61b84003f485d089fc694870aebb4289278a7fb099dc5fa6`. All generated audio/build workspaces were removed previously. Qualified cache01/combined01 libraries and probes remain unchanged at their exact original scratch paths for the active root/tracker benchmark dependency. No production or recipe source edits, builds, renders, timing, Git or device actions occurred during compaction.

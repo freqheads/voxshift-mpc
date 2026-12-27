@@ -1,0 +1,22 @@
+Building VoxShift by FreqHeads  (/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-ie4k_cb2/project-candidate)
+  MPC Plugin SDK 1.2
+  toolchain: zig   target: native   release
+    $ /private/tmp/voxshift-interleave30-published-env/bin/python -m ziglang version
+Using zig 0.13.0 (from --zig)
+    $ xcrun --show-sdk-path
+
+[1/2] Native build (for host_sim and testing on this computer)
+  [native] compiling 1 source file -> build/native/voxshift.dylib
+    $ /private/tmp/dsp-lab-magnitude25-tools/c++ -isystem /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1 -std=c++17 -fPIC -shared -fvisibility=hidden -fvisibility-inlines-hidden -ffunction-sections -fdata-sections -Wall -Wextra -I/private/tmp/voxshift-host38/git-consumer-env/lib/python3.13/site-packages/dsp_lab/include -DVOXSHIFT_RESEARCH_SKIP_NON_R4_METADATA=1 -DVOXSHIFT_RESEARCH_ENVELOPE_MAGNITUDE_CACHE=1 -DVOXSHIFT_RESEARCH_SETTLED_GENERATION_READS=0 -DVOXSHIFT_RESEARCH_INTERVAL_CAPTURE_ONLY=0 -DVOXSHIFT_RESEARCH_NEGATIVE_DIFFERENCE_REPAIR=0 -DVOXSHIFT_RESEARCH_PREPARED_FLOAT_DELTAS=0 -DVOXSHIFT_RESEARCH_PAIRED_CACHE_EVALUATION=0 -DVOXSHIFT_RESEARCH_POWER_CACHE_EVALUATION=2 -DVOXSHIFT_RESEARCH_CACHE_OWNS_GEOMETRY=1 -DVOXSHIFT_RESEARCH_ENVELOPE_INTERIOR_WEIGHTS=1 -DVOXSHIFT_RESEARCH_PITCH_BACKEND=6 -DVOXSHIFT_RESEARCH_CAPTURE_ENVELOPE_PEAK_REUSE=1 -DVOXSHIFT_RESEARCH_TARGET_MAGNITUDE_REUSE=1 -DVOXSHIFT_RESEARCH_NATURAL_SOURCE_MAGNITUDE=1 -DVOXSHIFT_RESEARCH_COMPACT_RNE_SPLINE_FACTORS=1 -DVOXSHIFT_RESEARCH_NATURAL_SINGLE_DIVIDE=1 -DVOXSHIFT_RESEARCH_BOUNDED_NATURAL_EXP=1 -DVOXSHIFT_RESEARCH_CONTROL_RATIO_MEMO=1 -DVOXSHIFT_STUDIO_RENDERER=0 -DVOXSHIFT_GUIDED_STEREO_RENDERER=0 -DVOXSHIFT_RUNTIME_PROFILE=3 -DVOXSHIFT_RESEARCH_PAIRED_REAL_FFT=1 -DVOXSHIFT_RESEARCH_CACHED_READ_SESSION=1 -DVOXSHIFT_RESEARCH_BINARY_SOURCE_PRODUCT=0 -DVOXSHIFT_RESEARCH_CERTIFIED_PERIODIC=0 -DVOXSHIFT_RESEARCH_BATCHED_PITCH_STARTUP=1 -DVOXSHIFT_RESEARCH_BOUNDED_COMPLEX_MAGNITUDE=1 -DVOXSHIFT_RESEARCH_CROSSING_RESULT_SNAPSHOT=1 -DVOXSHIFT_HOST_PROFILE=0 -DVOXSHIFT_HYBRID_ANALYSIS_WORKER=0 -DVOXSHIFT_RESEARCH_AGREEMENT_CENTS_MEMO=1 -I/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-ie4k_cb2/include-candidate -isystem /private/tmp/voxshift-host38/git-consumer-env/lib/python3.13/site-packages/dsp_lab/include -I/private/tmp/voxshift-host38/git-consumer-env/lib/python3.13/site-packages/dsp_lab/include -O2 -I/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-ie4k_cb2/sdk/framework -I/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-ie4k_cb2/project-candidate/src -MD -MF /private/tmp/voxshift-opt40-harness/cache01/candidate-native.d -o /private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-ie4k_cb2/project-candidate/build/native/voxshift.dylib /private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-ie4k_cb2/project-candidate/src/VoxShift.cpp -dynamiclib
+/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-ie4k_cb2/project-candidate/src/VoxShift.cpp:568:32: warning: unused parameter 'maxFrames' [-Wunused-parameter]
+  568 |     void prepare(double sr,int maxFrames)override{
+      |                                ^
+1 warning generated.
+  [native] ok (150 KB, 2.0s)
+
+[2/2] Parameter dump (host_sim) -> build/params.json
+  host_sim dump -> build/params.json
+    $ /private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-ie4k_cb2/sdk/.sdk-tools/host_sim /private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-ie4k_cb2/project-candidate/build/native/voxshift.dylib dump
+
+Native build only: /private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-ie4k_cb2/project-candidate/build/native/voxshift.dylib
+Try it:  /private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-ie4k_cb2/sdk/.sdk-tools/host_sim /private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-ie4k_cb2/project-candidate/build/native/voxshift.dylib test --notes 60,64,67 --wav out.wav

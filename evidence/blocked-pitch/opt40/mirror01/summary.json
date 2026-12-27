@@ -1,0 +1,52 @@
+{
+  "schema": "voxshift-opt40-mirror-admission-v1",
+  "status": "focused-kernel-and-codegen-pass-complete-consumer-pending",
+  "base_commit": "3ef60db5648d3bdf6fcd728e77b0e7751f8469e3",
+  "candidate_branch": "codex/voxshift-opt40-mirror",
+  "candidate_source_path": "/private/tmp/voxshift-opt40-mirror",
+  "candidate_header_sha256": "b05caa88442bffabd571405804fc2e4ecbec1a0a97fcc7c456a4ca75faa2e2a7",
+  "exact_change": "Four mirror-index unsigned remainders replaced by power-of-two masks; existing n validation retained.",
+  "complete_plugin_arm64_codegen": {
+    "target": "aarch64-linux-gnu.2.31",
+    "cpu": "cortex_a55",
+    "optimization": "-O2",
+    "production_fp_flags": "No added FP/contraction flags; compiler defaults preserved.",
+    "paired_static_udiv_baseline": {
+      "forward": 4,
+      "inverse": 1
+    },
+    "paired_static_udiv_candidate": 0,
+    "no_timing_claim": true
+  },
+  "focused_native_kernel": {
+    "sample_type": "double (active consumer type)",
+    "sizes": "All powers of two from 2 through 8192 plus repeat N2",
+    "signal_kinds_per_size": 9,
+    "contractions": [
+      "off",
+      "fast"
+    ],
+    "checks_per_run": 886660,
+    "comparisons_per_run": 590848,
+    "processing_allocations": 0,
+    "snapshots_per_run": 389,
+    "transcript_bytes_per_role": 152964136,
+    "all_transcript_bytes_exact": true,
+    "captures_include": "Complete a/b/work arrays, scoped fenv snapshots; forward/default+scaled inverse, alias/rejection/reset paths.",
+    "transcript_hashes": {
+      "off": "7b130e8d0dfb9b16ea43bf9ff6d44bc6bf499eb4afcdc49ee6321bcd07af8a74",
+      "fast": "2a0da0bb6cf7d908f9e5b9ebd7255ca2d6581a3cbac889678749bf27f29ad819"
+    }
+  },
+  "existing_shared_suite": "test_runtime_paired_real_fft.py and example passed under contraction off and fast",
+  "failures_retained": [
+    "UTF-8 assembly decoder error; switched to byte-preserving decoding",
+    "Authored exact harness first overwrote reference scratch and failed baseline; separate scaled scratch fixed the harness without changing gates."
+  ],
+  "limits": [
+    "No complete consumer result yet",
+    "No ARM execution",
+    "No CPU timing or zero-miss claim",
+    "No device/pin/install/publication action"
+  ]
+}

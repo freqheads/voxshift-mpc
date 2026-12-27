@@ -1,0 +1,62 @@
+{
+  "schema": "voxshift-opt40-bench-plan-preflight-v1",
+  "plan": {
+    "path": "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/evidence/blocked-pitch/opt40/native-bench01/plan.json",
+    "sha256": "2b2846992e648178de4989d965a8e398f387a9b5e6179bf7faade0fdc2a6e38a",
+    "bytes": 59904
+  },
+  "recipe": {
+    "path": "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/research/blocked-pitch/opt40/bench40.py",
+    "sha256": "58805025b8542f749de4bd1d44b66422e0eee72896a337a9ffde0841b1a09bca",
+    "bytes": 28670
+  },
+  "frozen_plan_verification_passed": true,
+  "edited_plan_rejections": [
+    "paired_order",
+    "case_pitch",
+    "case_frames",
+    "callback_count",
+    "warmup",
+    "library_role"
+  ],
+  "synthetic_observation_validator_checks": {
+    "valid_schema_accepted": true,
+    "corruptions_rejected": [
+      "control",
+      "FP",
+      "callback_count",
+      "deadline_flag"
+    ]
+  },
+  "commands": {
+    "prepare": [
+      "/private/tmp/voxshift-host38/git-consumer-env/bin/python",
+      "-B",
+      "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/research/blocked-pitch/opt40/bench40.py",
+      "prepare",
+      "--cache-receipt",
+      "/private/tmp/voxshift-opt40-harness/cache01/result.json",
+      "--combined-receipt",
+      "/private/tmp/voxshift-opt40-harness/combined01/result.json",
+      "--output",
+      "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/evidence/blocked-pitch/opt40/native-bench01",
+      "--scratch",
+      "/private/tmp/voxshift-opt40-bench/prepared01"
+    ],
+    "run_after_root_START_only": [
+      "/private/tmp/voxshift-host38/git-consumer-env/bin/python",
+      "-B",
+      "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/research/blocked-pitch/opt40/bench40.py",
+      "run",
+      "--plan",
+      "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/evidence/blocked-pitch/opt40/native-bench01/plan.json",
+      "--root-start-token",
+      "<ROOT_EXPLICIT_START_TOKEN>"
+    ]
+  },
+  "temporary_contract_workspace_removed": true,
+  "probe_launches": 0,
+  "performance_measurements": 0,
+  "prepared_synthetic_input_bytes": 3532288,
+  "prepared_synthetic_inputs_retained_for_authorized_future_run": true
+}
