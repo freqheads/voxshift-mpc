@@ -377,9 +377,38 @@ for the native return value; the metadata file retains the full counters.
 | 12–13 | Legacy-entry and replacing-entry invocation counts |
 | 14–15 | Callback thread-CPU and wall-clock failure counts |
 | 16–17 | Session-start failures and lifecycle collisions |
+| 18 | Startup-readiness timeout events; added by the offline lifecycle revision |
 
 Unknown selectors return zero. These reads form a diagnostic snapshot rather
 than an atomic snapshot of the entire object. Metadata retains both historical
 pending/failure events and the current session's schedule-lookup completion.
 Closing or destroying the plugin still requires the host to stop callbacks;
 this extension does not make concurrent callback/destruction safe.
+
+The lifecycle revision claims the existing control role before reading or
+changing its `std::thread` handle. A competing control call is rejected and
+counted. The callback still uses bounded atomic admission and never joins or
+waits for the worker.
+The collision counter also includes join errors and cannot alone establish
+that the host overlapped lifecycle calls.
+
+The two-second readiness deadline bounds only the readiness polling. Expiry
+records both a start-failure event and a timeout event, requests worker stop,
+and joins before returning failure. An active setup/reporting operation can
+delay that join; this is not a two-second bound on loading or shutdown. No
+worker is detached. Failure events may count both a readiness expiry and a
+separate worker exception in the same attempted start. Existing prepublication
+allocation/configuration failures remain start failures without timeout events.
+
+Metadata adds `start_timeout_events_lifetime` without changing its schema or
+any native parameter/state field. Selector 18 is additive under diagnostic API
+version 1; identify support by the exact source/binary revision because an older
+binary returns zero for unknown selectors too. Historical Host38 recipes and
+source identities remain frozen.
+
+The [offline lifecycle qualification](../research/blocked-pitch/lifecycle39/README.md)
+retains eight controlled cases per revision, 128 actual native SDK load/close
+cycles, exact-output tests and successful native/ARM builds. It retains the
+unsupported destruction failure and does not establish actual MPC loading,
+deadline admission, OS unmapping or the cause of the original crash. No revised
+diagnostic has been installed.

@@ -1,0 +1,35 @@
+{
+  "schema": "voxshift-host38-frozen-lifecycle-reproduction-v1",
+  "scope": "Offline synthetic lifecycle only; no SDK/audio engine, loader, device or timing qualification",
+  "header_sha256": "3e980e7ac681f4cc0b0b43faef184738f1e8fe1c9d632aaf271e74c147838eb4",
+  "probe_sha256": "651ab410748f7548baaf1717b794f04ff83f4fb18b95673b2259a70d39641418",
+  "driver_sha256": "1a880eec09ce02a212fbe4184673b760f0e9eb31c5e0b2630abbefa30fc90f48",
+  "shared_toolchain": {
+    "package": "freqheads-dsp-lab",
+    "version": "1.2.0.dev36",
+    "source_commit": "3ef60db5648d3bdf6fcd728e77b0e7751f8469e3"
+  },
+  "cases": [],
+  "build": {
+    "argv": [
+      "/private/tmp/dsp-lab-magnitude25-tools/c++",
+      "-std=c++17",
+      "-O2",
+      "-fno-fast-math",
+      "-I/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-mqwptckv",
+      "-I/private/tmp/voxshift-host38/git-consumer-env/lib/python3.13/site-packages/dsp_lab/include",
+      "-DVOXSHIFT_HOST_PROFILE_DIRECTORY=\"/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-mqwptckv/reports\"",
+      "-DVOXSHIFT_HOST_PROFILE_TAG=\"voxshift-lifecycle39\"",
+      "-MD",
+      "-MF",
+      "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-mqwptckv/lifecycle39.d",
+      "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/tests/host_profile_lifecycle_probe.cpp",
+      "-pthread",
+      "-o",
+      "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-mqwptckv/host-profile-lifecycle39"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/tests/host_profile_lifecycle_probe.cpp:81:13: error: expected unqualified-id\n   81 |     (void)::sigemptyset(&action.sa_mask);\n      |             ^\n/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/signal.h:128:26: note: expanded from macro 'sigemptyset'\n  128 | #define sigemptyset(set)        (*(set) = 0, 0)\n      |                                 ^\n1 error generated.\n"
+  }
+}

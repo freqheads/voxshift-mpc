@@ -1,0 +1,225 @@
+{
+  "schema": "voxshift-host38-frozen-lifecycle-reproduction-v1",
+  "scope": "Offline synthetic lifecycle only; no SDK/audio engine, loader, device or timing qualification",
+  "header_sha256": "9d2a28dbf20dab3b7458ec135df07bd0e64052483e6e1aa54316f89766186359",
+  "header_expectation": {
+    "label": "candidate-lifecycle39",
+    "has_timeout_counter": true,
+    "expected_timeout_failures": 1
+  },
+  "probe_sha256": "0efd2b3cdb7449e29d0587a91cd4586ea10a4aff4fae3b3b8a16f2f9372e94c6",
+  "driver_sha256": "8fff9f24d8476e7e9a31140350c255ad159660ce042f7b30f671ce64e3805e90",
+  "shared_toolchain": {
+    "package": "freqheads-dsp-lab",
+    "version": "1.2.0.dev36",
+    "source_commit": "3ef60db5648d3bdf6fcd728e77b0e7751f8469e3"
+  },
+  "cases": [
+    {
+      "case": "serial",
+      "argv": [
+        "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-gbcj07n_/host-profile-lifecycle39",
+        "serial"
+      ],
+      "returncode": 0,
+      "stdout": "{\"case\":\"serial\",\"passed\":true,\"sessions\":2,\"callbacks\":0,\"worker_joinable\":false,\"start_timeouts\":0,\"core_limit\":0,\"sdk_or_audio_engine_called\":false}\n",
+      "stderr": "",
+      "status": {
+        "case": "serial",
+        "passed": true,
+        "sessions": 2,
+        "callbacks": 0,
+        "worker_joinable": false,
+        "start_timeouts": 0,
+        "core_limit": 0,
+        "sdk_or_audio_engine_called": false
+      }
+    },
+    {
+      "case": "stop-active-scope",
+      "argv": [
+        "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-gbcj07n_/host-profile-lifecycle39",
+        "stop-active-scope"
+      ],
+      "returncode": 0,
+      "stdout": "{\"case\":\"stop-active-scope\",\"passed\":true,\"stop_while_active\":false,\"stop_after_release\":true,\"callbacks\":1,\"recorded\":1,\"lifecycle_collisions\":1,\"unsupported_overlap\":true,\"start_timeouts\":0,\"core_limit\":0,\"sdk_or_audio_engine_called\":false}\n",
+      "stderr": "",
+      "status": {
+        "case": "stop-active-scope",
+        "passed": true,
+        "stop_while_active": false,
+        "stop_after_release": true,
+        "callbacks": 1,
+        "recorded": 1,
+        "lifecycle_collisions": 1,
+        "unsupported_overlap": true,
+        "start_timeouts": 0,
+        "core_limit": 0,
+        "sdk_or_audio_engine_called": false
+      }
+    },
+    {
+      "case": "stop-during-start",
+      "argv": [
+        "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-gbcj07n_/host-profile-lifecycle39",
+        "stop-during-start"
+      ],
+      "returncode": 0,
+      "stdout": "{\"case\":\"stop-during-start\",\"passed\":true,\"setup_at_gate\":0,\"session_at_gate\":false,\"overlap_stop\":false,\"start_after_release\":true,\"quiescent_cleanup\":true,\"unsupported_overlapping_controls\":true,\"start_timeouts\":0,\"core_limit\":0,\"sdk_or_audio_engine_called\":false}\n",
+      "stderr": "WORKER_ALLOCATION_GATE\n",
+      "status": {
+        "case": "stop-during-start",
+        "passed": true,
+        "setup_at_gate": 0,
+        "session_at_gate": false,
+        "overlap_stop": false,
+        "start_after_release": true,
+        "quiescent_cleanup": true,
+        "unsupported_overlapping_controls": true,
+        "start_timeouts": 0,
+        "core_limit": 0,
+        "sdk_or_audio_engine_called": false
+      }
+    },
+    {
+      "case": "start-during-stop",
+      "argv": [
+        "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-gbcj07n_/host-profile-lifecycle39",
+        "start-during-stop"
+      ],
+      "returncode": 0,
+      "stdout": "{\"case\":\"start-during-stop\",\"passed\":true,\"join_blocked_before_release\":true,\"overlap_start\":false,\"stop_after_release\":true,\"worker_handle_race_absence_proved\":false,\"unsupported_overlapping_controls\":true,\"start_timeouts\":0,\"core_limit\":0,\"sdk_or_audio_engine_called\":false}\n",
+      "stderr": "WORKER_ALLOCATION_GATE\n",
+      "status": {
+        "case": "start-during-stop",
+        "passed": true,
+        "join_blocked_before_release": true,
+        "overlap_start": false,
+        "stop_after_release": true,
+        "worker_handle_race_absence_proved": false,
+        "unsupported_overlapping_controls": true,
+        "start_timeouts": 0,
+        "core_limit": 0,
+        "sdk_or_audio_engine_called": false
+      }
+    },
+    {
+      "case": "startup-timeout",
+      "argv": [
+        "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-gbcj07n_/host-profile-lifecycle39",
+        "startup-timeout"
+      ],
+      "returncode": 0,
+      "stdout": "{\"case\":\"startup-timeout\",\"passed\":true,\"setup_before_release\":0,\"session_before_release\":false,\"stop_signalled_before_release\":true,\"caller_returned_before_release\":false,\"start_result\":false,\"quiescent_cleanup\":true,\"start_failures\":1,\"start_timeouts\":1,\"sessions_after_release\":1,\"known_timeout_counter_gap\":false,\"elapsed_time_is_not_performance_evidence\":true,\"core_limit\":0,\"sdk_or_audio_engine_called\":false}\n",
+      "stderr": "WORKER_ALLOCATION_GATE\n",
+      "status": {
+        "case": "startup-timeout",
+        "passed": true,
+        "setup_before_release": 0,
+        "session_before_release": false,
+        "stop_signalled_before_release": true,
+        "caller_returned_before_release": false,
+        "start_result": false,
+        "quiescent_cleanup": true,
+        "start_failures": 1,
+        "start_timeouts": 1,
+        "sessions_after_release": 1,
+        "known_timeout_counter_gap": false,
+        "elapsed_time_is_not_performance_evidence": true,
+        "core_limit": 0,
+        "sdk_or_audio_engine_called": false
+      }
+    },
+    {
+      "case": "destroy-active-scope",
+      "argv": [
+        "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-gbcj07n_/host-profile-lifecycle39",
+        "destroy-active-scope"
+      ],
+      "returncode": 86,
+      "stdout": "",
+      "stderr": "UNSUPPORTED_OWNER_DESTRUCTION_WITH_ACTIVE_SCOPE\nEXPECTED_UNSUPPORTED_DESTRUCTION_TERMINATE\n",
+      "expected_unsupported_failure_observed": true
+    },
+    {
+      "case": "timeout-then-setup-exception",
+      "argv": [
+        "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-gbcj07n_/host-profile-lifecycle39",
+        "timeout-then-setup-exception"
+      ],
+      "returncode": 0,
+      "stdout": "{\"case\":\"timeout-then-setup-exception\",\"passed\":true,\"setup_before_release\":0,\"setup_after_release\":2,\"stop_signalled_before_release\":true,\"caller_returned_before_release\":false,\"injected_setup_allocation_failures\":1,\"start_result\":false,\"start_failures\":2,\"start_timeouts\":1,\"sessions\":0,\"quiescent_cleanup\":true,\"failure_counter_semantics\":\"events, not failed attempts\",\"core_limit\":0,\"sdk_or_audio_engine_called\":false}\n",
+      "stderr": "WORKER_ALLOCATION_GATE\n",
+      "status": {
+        "case": "timeout-then-setup-exception",
+        "passed": true,
+        "setup_before_release": 0,
+        "setup_after_release": 2,
+        "stop_signalled_before_release": true,
+        "caller_returned_before_release": false,
+        "injected_setup_allocation_failures": 1,
+        "start_result": false,
+        "start_failures": 2,
+        "start_timeouts": 1,
+        "sessions": 0,
+        "quiescent_cleanup": true,
+        "failure_counter_semantics": "events, not failed attempts",
+        "core_limit": 0,
+        "sdk_or_audio_engine_called": false
+      }
+    },
+    {
+      "case": "creation-allocation-failure",
+      "argv": [
+        "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-gbcj07n_/host-profile-lifecycle39",
+        "creation-allocation-failure"
+      ],
+      "returncode": 0,
+      "stdout": "{\"case\":\"creation-allocation-failure\",\"passed\":true,\"injected_caller_allocation_failures\":1,\"injected_allocation_bytes\":8,\"start_result\":false,\"sessions_before_recovery\":0,\"start_failures\":1,\"start_timeouts\":0,\"clean_restart_stop\":true,\"sessions_after_recovery\":1,\"os_thread_creation_resource_failure_tested\":false,\"core_limit\":0,\"sdk_or_audio_engine_called\":false}\n",
+      "stderr": "",
+      "status": {
+        "case": "creation-allocation-failure",
+        "passed": true,
+        "injected_caller_allocation_failures": 1,
+        "injected_allocation_bytes": 8,
+        "start_result": false,
+        "sessions_before_recovery": 0,
+        "start_failures": 1,
+        "start_timeouts": 0,
+        "clean_restart_stop": true,
+        "sessions_after_recovery": 1,
+        "os_thread_creation_resource_failure_tested": false,
+        "core_limit": 0,
+        "sdk_or_audio_engine_called": false
+      }
+    }
+  ],
+  "build": {
+    "argv": [
+      "/private/tmp/dsp-lab-magnitude25-tools/c++",
+      "-std=c++17",
+      "-O2",
+      "-fno-fast-math",
+      "-I/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-gbcj07n_",
+      "-I/private/tmp/voxshift-host38/git-consumer-env/lib/python3.13/site-packages/dsp_lab/include",
+      "-DVOXSHIFT_HOST_PROFILE_DIRECTORY=\"/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-gbcj07n_/reports\"",
+      "-DVOXSHIFT_HOST_PROFILE_TAG=\"voxshift-lifecycle39\"",
+      "-DVOXSHIFT_LIFECYCLE_HAS_TIMEOUT_COUNTER=1",
+      "-DVOXSHIFT_LIFECYCLE_EXPECT_TIMEOUT_FAILURES=1",
+      "-MD",
+      "-MF",
+      "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-gbcj07n_/lifecycle39.d",
+      "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/tests/host_profile_lifecycle_probe.cpp",
+      "-pthread",
+      "-o",
+      "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-gbcj07n_/host-profile-lifecycle39"
+    ],
+    "returncode": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "included_header_dependency_verified": true,
+  "binary_sha256": "27d6b9b8abd5c7e05e1d5b51cade509c17c21bab105645817b09fc83ee8a14e0",
+  "status": "all_frozen_observations_reproduced_expected_failure_retained",
+  "owned_binary_reports_workspace_removed": true
+}

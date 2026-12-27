@@ -150,6 +150,7 @@ int main(int argc,char** argv){
         effect.dispatch(effMainsChanged,1);callback(128,true);effect.dispatch(effMainsChanged);
 #if VOXSHIFT_HOST_PROFILE
         const auto result=effect.plugin().hostProfileStatus();
+        require(result.startTimeouts==0,"Unexpected readiness timeout in normal/fault-preservation probe");
         require(result.total==callbacks&&result.total==result.recorded+result.unmeasured+result.dropped+result.invalid,"Lifetime callback accounting did not reconcile");
         require((legacyMode?result.legacy:result.replacing)==callbacks&&(!legacyMode?result.legacy:result.replacing)==0,"Original callback entry counters differ");
         require(result.unmeasured==((failedStart||failedAllocation)?callbacks:measuredLazy?1:2),"Startup/shutdown unmeasured callbacks were hidden");

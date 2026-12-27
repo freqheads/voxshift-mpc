@@ -491,7 +491,8 @@ public:
                 case 4:return count(s.recorded);case 5:return count(s.dropped);case 6:return count(s.invalid);case 7:return count(s.reportErrors);
                 case 8:return count(s.incomplete);case 9:return count(s.tidChanges);case 10:return count(s.migrations);case 11:return count(s.sessions);
                 case 12:return count(s.legacy);case 13:return count(s.replacing);case 14:return count(s.cpuClockFailures);
-                case 15:return count(s.wallClockFailures);case 16:return count(s.startFailures);case 17:return count(s.lifecycleCollisions);default:return 0;}
+                case 15:return count(s.wallClockFailures);case 16:return count(s.startFailures);case 17:return count(s.lifecycleCollisions);
+                case 18:return count(s.startTimeouts);default:return 0;}
         }
 #endif
 #if VOXSHIFT_HYBRID_ANALYSIS_WORKER

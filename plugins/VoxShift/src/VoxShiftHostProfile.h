@@ -35,7 +35,7 @@ public:
     struct Snapshot {
         std::uint64_t total=0,legacy=0,replacing=0,unmeasured=0,recorded=0,dropped=0,invalid=0;
         std::uint64_t tidChanges=0,migrations=0,incomplete=0,reportErrors=0,cpuClockFailures=0,wallClockFailures=0;
-        std::uint64_t sessions=0,startFailures=0,lifecycleCollisions=0;
+        std::uint64_t sessions=0,startFailures=0,startTimeouts=0,lifecycleCollisions=0;
         bool active=false;
     };
 private:
@@ -73,7 +73,7 @@ private:
     std::thread worker_;
     std::atomic<std::uint64_t> total_{0},legacy_{0},replacing_{0},unmeasured_{0},tidChanges_{0},migrations_{0};
     std::atomic<std::uint64_t> incomplete_{0},unknownTid_{0},unknownCpu_{0},tidOverflow_{0},pendingSchedule_{0};
-    std::atomic<std::uint64_t> sessions_{0},startFailures_{0},lifecycleCollisions_{0},serviceFailures_{0};
+    std::atomic<std::uint64_t> sessions_{0},startFailures_{0},startTimeouts_{0},lifecycleCollisions_{0},serviceFailures_{0};
     std::atomic<std::uint64_t> currentSession_{0};
     std::atomic<std::uint64_t> recorded_{0},dropped_{0},invalid_{0},reportErrors_{0},cpuClockFailures_{0},wallClockFailures_{0};
     std::atomic<std::uint64_t> lastTid_{0},invalidInputSamples_{0};
@@ -165,7 +165,8 @@ private:
            <<",\"all_current_session_observed_tids_queried\":"<<(pending==0?"true":"false")
            <<",\"all_current_session_schedule_fields_valid\":"<<(scheduleValid?"true":"false")
            <<",\"report_errors_lifetime\":"<<value.reportErrors<<",\"service_failures_lifetime\":"<<serviceFailures_.load()
-           <<",\"start_failures_lifetime\":"<<value.startFailures<<",\"lifecycle_collisions_lifetime\":"<<value.lifecycleCollisions
+           <<",\"start_failures_lifetime\":"<<value.startFailures<<",\"start_timeout_events_lifetime\":"<<value.startTimeouts
+           <<",\"lifecycle_collisions_lifetime\":"<<value.lifecycleCollisions
            <<",\"invalid_input_samples_lifetime\":"<<invalidInputSamples_.load()
            <<",\"input_active_frames_lifetime\":"<<inputActiveFrames_.load()<<",\"input_quiet_frames_lifetime\":"<<inputQuietFrames_.load()
            <<",\"invalid_input_frames_lifetime\":"<<invalidInputFrames_.load()<<",\"input_activity_threshold\":1e-8"
@@ -259,12 +260,19 @@ public:
     ~NativeHostProfile(){stop();}
     NativeHostProfile(const NativeHostProfile&)=delete;NativeHostProfile& operator=(const NativeHostProfile&)=delete;
     bool start()noexcept{
-        if(worker_.joinable()){
-            if(state_.load(std::memory_order_acquire)==idle&&setup_.load(std::memory_order_acquire)==1)return true;
-            lifecycleCollisions_.fetch_add(1);return false;
+        // Admit the control role before inspecting the non-atomic thread handle.
+        // Callback and competing lifecycle roles never access worker_.
+        unsigned previous=closed;
+        if(!state_.compare_exchange_strong(previous,lifecycle)){
+            previous=idle;
+            if(!state_.compare_exchange_strong(previous,lifecycle)){lifecycleCollisions_.fetch_add(1);return false;}
         }
-        unsigned expected=closed;
-        if(!state_.compare_exchange_strong(expected,lifecycle)){lifecycleCollisions_.fetch_add(1);return false;}
+        if(worker_.joinable()){
+            const bool ready=previous==idle&&setup_.load(std::memory_order_acquire)==1;
+            if(!ready)lifecycleCollisions_.fetch_add(1);
+            state_.store(previous,std::memory_order_release);return ready;
+        }
+        if(previous!=closed){lifecycleCollisions_.fetch_add(1);state_.store(previous,std::memory_order_release);return false;}
         stop_.store(false);setup_.store(0);
         try{worker_=std::thread([this]{service();});}
         catch(...){startFailures_.fetch_add(1);state_.store(closed);return false;}
@@ -272,7 +280,16 @@ public:
         const auto limit=std::chrono::steady_clock::now()+std::chrono::seconds(2);
         while(!setup_.load(std::memory_order_acquire)&&std::chrono::steady_clock::now()<limit)
             std::this_thread::sleep_for(std::chrono::milliseconds(1));
-        if(setup_.load(std::memory_order_acquire)!=1){stop_.store(true);worker_.join();state_.store(closed);return false;}
+        const auto setup=setup_.load(std::memory_order_acquire);
+        if(setup!=1){
+            if(setup==0){startTimeouts_.fetch_add(1);startFailures_.fetch_add(1);}
+            stop_.store(true);
+            // This joins to preserve ownership even after readiness expires;
+            // the readiness deadline is not a bound on total startup time.
+            try{worker_.join();}
+            catch(...){lifecycleCollisions_.fetch_add(1);state_.store(closed);return false;}
+            state_.store(closed);return false;
+        }
         state_.store(idle,std::memory_order_release);return true;
     }
     bool stop()noexcept{
@@ -292,7 +309,7 @@ public:
         Snapshot value;value.total=total_.load();value.legacy=legacy_.load();value.replacing=replacing_.load();value.unmeasured=unmeasured_.load();
         value.recorded=recorded_.load();value.dropped=dropped_.load();value.invalid=invalid_.load();value.tidChanges=tidChanges_.load();value.migrations=migrations_.load();
         value.incomplete=incomplete_.load();value.reportErrors=reportErrors_.load();value.cpuClockFailures=cpuClockFailures_.load();value.wallClockFailures=wallClockFailures_.load();
-        value.sessions=sessions_.load();value.startFailures=startFailures_.load();value.lifecycleCollisions=lifecycleCollisions_.load();
+        value.sessions=sessions_.load();value.startFailures=startFailures_.load();value.startTimeouts=startTimeouts_.load();value.lifecycleCollisions=lifecycleCollisions_.load();
         const auto state=state_.load(std::memory_order_acquire);
         value.active=session_.load(std::memory_order_acquire)&&(state==idle||state==callback);return value;
     }

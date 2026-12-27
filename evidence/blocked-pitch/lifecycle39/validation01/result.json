@@ -1,0 +1,389 @@
+{
+  "schema": "voxshift-lifecycle39-offline-qualification-v1",
+  "status": "passed_offline_only",
+  "started_unix": 1798397059.0951931,
+  "tools": {
+    "package": "freqheads-dsp-lab",
+    "version": "1.2.0.dev36",
+    "source_commit": "3ef60db5648d3bdf6fcd728e77b0e7751f8469e3"
+  },
+  "recipe_sha256": "16ab80cb99e23bb04ac27ed285da1c36f2396318eb20efef1b3c6eaeb035bcb9",
+  "scope": "Native behavior, controlled lifecycle and SDK native/ARM compilation; no device, CPU deadline or listening acceptance",
+  "arguments": [
+    "research/blocked-pitch/lifecycle39/verify39.py",
+    "--output",
+    "evidence/blocked-pitch/lifecycle39/validation01",
+    "--compiler",
+    "/private/tmp/dsp-lab-magnitude25-tools/c++",
+    "--zig-python",
+    "/private/tmp/voxshift-interleave30-published-env/bin/python"
+  ],
+  "source_head": "f5fbb33c01a1c31fec55032089fd2a777808344d",
+  "source": {
+    "plugins/VoxShift/src/AdaptiveVoiceTracker.h": {
+      "sha256": "9d73f03c6007b0f39ab8b4b53cda288b8b387890770c32a7df8155620f167d24",
+      "bytes": 22529
+    },
+    "plugins/VoxShift/src/CycleEnvelopePolicy.h": {
+      "sha256": "9952469ab956c39a72789e3495f76294162831ce4ac64632b28940b1cf88ea9c",
+      "bytes": 38969
+    },
+    "plugins/VoxShift/src/CyclePhasePolicy.h": {
+      "sha256": "5cfc1ec51d326f80acb1513ee095e704572b121ac467e24fb2a63569f35cd639",
+      "bytes": 7998
+    },
+    "plugins/VoxShift/src/CycleResidualPhasePolicy.h": {
+      "sha256": "824c85b1e440c78fb11121e10917734e864d3e6c1c7f6c42e45be9ab4bc29f77",
+      "bytes": 10702
+    },
+    "plugins/VoxShift/src/CycleTransformPolicy.h": {
+      "sha256": "5452d5101db49e69e18d62133232a2b377e8747b62b95c02572aafbfb7cf245a",
+      "bytes": 10177
+    },
+    "plugins/VoxShift/src/GuidedStereoRealtimeEngine.h": {
+      "sha256": "f8930510c1b776ef73cfa6e2c1f47b15b9dee766832357b4d8a9a81fb9ff8dd5",
+      "bytes": 6000
+    },
+    "plugins/VoxShift/src/HybridVoiceTracker.h": {
+      "sha256": "d80a5fb1c53f72a6333278f917f14d7c40ed865e6a0798bdd85e5ddd1c4e9205",
+      "bytes": 35790
+    },
+    "plugins/VoxShift/src/InnovationFormantPolicy.h": {
+      "sha256": "6891a454742a6e1839c7f3703004a814237007cd0e44f7116f2c536edabda033",
+      "bytes": 19644
+    },
+    "plugins/VoxShift/src/LowLatencyVoiceEngine.h": {
+      "sha256": "6ef23a6b535f6d5eac7f401ab6f5f06292bea0ae5aa0281970396744119e3860",
+      "bytes": 101551
+    },
+    "plugins/VoxShift/src/PitchCorrectionGuard.h": {
+      "sha256": "d5cf0c7c272bc4a8669cd634a5b02131d2daa555ad011c0126994732b667fcb1",
+      "bytes": 20105
+    },
+    "plugins/VoxShift/src/VoiceAnalysisReference.h": {
+      "sha256": "d1b75a7060bb8aea00e400711b677968791e0133ed6bf6dca497135ab615eed4",
+      "bytes": 9479
+    },
+    "plugins/VoxShift/src/VoiceEngine.h": {
+      "sha256": "fb7d542cfa2fe3ea9c6cf437b2a0a2a2c02079d84c32db24006c5d0aa6c1b788",
+      "bytes": 26532
+    },
+    "plugins/VoxShift/src/VoxShift.cpp": {
+      "sha256": "af2f2e8532998957e83175b517bc284248302623021a10c615c112904e3ea779",
+      "bytes": 42982
+    },
+    "plugins/VoxShift/src/VoxShiftHostProfile.h": {
+      "sha256": "9d2a28dbf20dab3b7458ec135df07bd0e64052483e6e1aa54316f89766186359",
+      "bytes": 26168
+    },
+    "plugins/VoxShift/src/VoxShiftRenderer.h": {
+      "sha256": "ac467f921214a0fe57414529b230c9e234fe537c6fb76d382d5b10ee5f56a01b",
+      "bytes": 4840
+    },
+    "plugins/VoxShift/src/VoxShiftRuntimePolicy.h": {
+      "sha256": "405be469fc454243f00eeb2aeff9bff1061cf0415bc00e8de425f3e9b5158594",
+      "bytes": 22560
+    }
+  },
+  "tests": {
+    "count": 12,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "successful": true,
+    "log": "tests.log"
+  },
+  "build": {
+    "arguments": [
+      "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-rbhhrh8j/project",
+      "--target",
+      "all",
+      "--toolchain",
+      "zig",
+      "--native-toolchain",
+      "system",
+      "--zig",
+      "/private/tmp/voxshift-interleave30-published-env/bin/python",
+      "--no-presets",
+      "--no-ui",
+      "--no-validate",
+      "--verbose"
+    ],
+    "definitions": [
+      "-DVOXSHIFT_RESEARCH_SKIP_NON_R4_METADATA=1",
+      "-DVOXSHIFT_RESEARCH_ENVELOPE_MAGNITUDE_CACHE=1",
+      "-DVOXSHIFT_RESEARCH_SETTLED_GENERATION_READS=0",
+      "-DVOXSHIFT_RESEARCH_INTERVAL_CAPTURE_ONLY=0",
+      "-DVOXSHIFT_RESEARCH_NEGATIVE_DIFFERENCE_REPAIR=0",
+      "-DVOXSHIFT_RESEARCH_PREPARED_FLOAT_DELTAS=0",
+      "-DVOXSHIFT_RESEARCH_PAIRED_CACHE_EVALUATION=0",
+      "-DVOXSHIFT_RESEARCH_POWER_CACHE_EVALUATION=2",
+      "-DVOXSHIFT_RESEARCH_CACHE_OWNS_GEOMETRY=1",
+      "-DVOXSHIFT_RESEARCH_ENVELOPE_INTERIOR_WEIGHTS=1",
+      "-DVOXSHIFT_RESEARCH_PITCH_BACKEND=6",
+      "-DVOXSHIFT_RESEARCH_CAPTURE_ENVELOPE_PEAK_REUSE=1",
+      "-DVOXSHIFT_RESEARCH_TARGET_MAGNITUDE_REUSE=1",
+      "-DVOXSHIFT_RESEARCH_NATURAL_SOURCE_MAGNITUDE=1",
+      "-DVOXSHIFT_RESEARCH_COMPACT_RNE_SPLINE_FACTORS=1",
+      "-DVOXSHIFT_RESEARCH_NATURAL_SINGLE_DIVIDE=1",
+      "-DVOXSHIFT_RESEARCH_BOUNDED_NATURAL_EXP=1",
+      "-DVOXSHIFT_RESEARCH_CONTROL_RATIO_MEMO=1",
+      "-DVOXSHIFT_STUDIO_RENDERER=0",
+      "-DVOXSHIFT_GUIDED_STEREO_RENDERER=0",
+      "-DVOXSHIFT_RUNTIME_PROFILE=3",
+      "-DVOXSHIFT_RESEARCH_PAIRED_REAL_FFT=1",
+      "-DVOXSHIFT_RESEARCH_CACHED_READ_SESSION=1",
+      "-DVOXSHIFT_RESEARCH_BINARY_SOURCE_PRODUCT=0",
+      "-DVOXSHIFT_RESEARCH_CERTIFIED_PERIODIC=0",
+      "-DVOXSHIFT_RESEARCH_BATCHED_PITCH_STARTUP=1",
+      "-DVOXSHIFT_RESEARCH_BOUNDED_COMPLEX_MAGNITUDE=1",
+      "-DVOXSHIFT_RESEARCH_CROSSING_RESULT_SNAPSHOT=1",
+      "-DVOXSHIFT_HYBRID_ANALYSIS_WORKER=0",
+      "-DVOXSHIFT_HOST_PROFILE=1",
+      "-DVOXSHIFT_HOST_PROFILE_TAG=\"voxshift-lifecycle39-offline\"",
+      "-DVOXSHIFT_HOST_PROFILE_DIRECTORY=\"/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-rbhhrh8j/reports\""
+    ],
+    "target_flags": {
+      "native": [
+        "-MD",
+        "-MF",
+        "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-rbhhrh8j/native.d"
+      ],
+      "arm32": [
+        "-MD",
+        "-MF",
+        "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-rbhhrh8j/arm32.d"
+      ],
+      "arm64": [
+        "-MD",
+        "-MF",
+        "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-rbhhrh8j/arm64.d"
+      ]
+    },
+    "composition_sha256": "943c4dcb664e46d20b6a3065ec6c2c713b2909507ce1d0716ab98043a6896405",
+    "returncode": 0,
+    "artifacts": {
+      "build/FreqHeads - VST - VoxShift/VST/voxshift-arm32.so": {
+        "sha256": "528a69d5ea23ae2ec78faf32c8b88fb76ce89057f98e49e23e9e132a1b7fd042",
+        "bytes": 706156
+      },
+      "build/FreqHeads - VST - VoxShift/VST/voxshift-arm64.so": {
+        "sha256": "e21e76923562ce6b2d15b4a9ec463c80c597a5a64d01d4336be5af6d5e2a8fe2",
+        "bytes": 860568
+      },
+      "build/native/voxshift.dylib": {
+        "sha256": "5f63967ace4462d090fd0670e4b31ade6a10ba1f847b76b40530f1f3076cc5c7",
+        "bytes": 234112
+      }
+    },
+    "dependencies": {
+      "native": {
+        "sha256": "43353a1199cbf4d25d49fcaa1d4fc1a1b964065c72226887bd86b78f66dd2433",
+        "actual_profile_and_pinned_shared_headers_present": true
+      },
+      "arm32": {
+        "sha256": "6678cfe31bcf3c5eb6cfacda434542374383504b10fb69b1d7d03cae3af08b53",
+        "actual_profile_and_pinned_shared_headers_present": true
+      },
+      "arm64": {
+        "sha256": "2ac0c4fb3f4a9f0b92c508846dc91f38c4deaf56e55d6f2aa43c1c327921886f",
+        "actual_profile_and_pinned_shared_headers_present": true
+      }
+    },
+    "native_schema13_7": true
+  },
+  "loader_cases": [
+    {
+      "renderer": "studio",
+      "enabled": 0,
+      "tools": {
+        "package": "freqheads-dsp-lab",
+        "version": "1.2.0.dev36",
+        "source_commit": "3ef60db5648d3bdf6fcd728e77b0e7751f8469e3"
+      },
+      "library_sha256": "e74a8995a2ffcc6fc8e71245034bb9cf55436ce3eb6ed6b0060fda7ed373ad88",
+      "host_profile_sha256": "9d2a28dbf20dab3b7458ec135df07bd0e64052483e6e1aa54316f89766186359",
+      "probe_sha256": "3477cf3accac79438e61c334faf38e97c46ae4d425f4790a9e2930daf64f5fcf",
+      "probe_source_sha256": "fce835700498a98d91f2bb8fe1e51f188e45af00dd91750d9fc9da802032a2fd",
+      "sdk_host_sha256": "e6b78d1bee9b58683df2a91bcc94163d6710da9ca6789b3eb71bb9306b534346",
+      "build_arguments": [
+        "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-9q1prhcp/studio0",
+        "--target",
+        "native",
+        "--toolchain",
+        "gcc",
+        "--native-toolchain",
+        "system",
+        "--no-presets",
+        "--no-ui",
+        "--no-validate"
+      ],
+      "build_definitions": [
+        "-DVOXSHIFT_HOST_PROFILE=0",
+        "-DVOXSHIFT_HOST_PROFILE_DIRECTORY=\"/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-9q1prhcp/studio0-reports\""
+      ],
+      "build_returncode": 0,
+      "probe_status": {
+        "passed": true,
+        "cycles": 32,
+        "profile_enabled": false,
+        "expected_final_sessions": 0,
+        "audio_callbacks": 0,
+        "core_dumps_enabled": false,
+        "sdk_loader_used": true,
+        "dlclose_requested_each_cycle": true,
+        "actual_mapping_unload_verified": false,
+        "hardware_or_timing_claim": false
+      },
+      "final_metadata_files_checked": 0
+    },
+    {
+      "renderer": "studio",
+      "enabled": 1,
+      "tools": {
+        "package": "freqheads-dsp-lab",
+        "version": "1.2.0.dev36",
+        "source_commit": "3ef60db5648d3bdf6fcd728e77b0e7751f8469e3"
+      },
+      "library_sha256": "0ee9e701169a05119397a78a1b3762b4a540c5e1bf4972e294d5d4bab6b0b228",
+      "host_profile_sha256": "9d2a28dbf20dab3b7458ec135df07bd0e64052483e6e1aa54316f89766186359",
+      "probe_sha256": "3477cf3accac79438e61c334faf38e97c46ae4d425f4790a9e2930daf64f5fcf",
+      "probe_source_sha256": "fce835700498a98d91f2bb8fe1e51f188e45af00dd91750d9fc9da802032a2fd",
+      "sdk_host_sha256": "e6b78d1bee9b58683df2a91bcc94163d6710da9ca6789b3eb71bb9306b534346",
+      "build_arguments": [
+        "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-9q1prhcp/studio1",
+        "--target",
+        "native",
+        "--toolchain",
+        "gcc",
+        "--native-toolchain",
+        "system",
+        "--no-presets",
+        "--no-ui",
+        "--no-validate"
+      ],
+      "build_definitions": [
+        "-DVOXSHIFT_HOST_PROFILE=1",
+        "-DVOXSHIFT_HOST_PROFILE_DIRECTORY=\"/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-9q1prhcp/studio1-reports\""
+      ],
+      "build_returncode": 0,
+      "probe_status": {
+        "passed": true,
+        "cycles": 32,
+        "profile_enabled": true,
+        "expected_final_sessions": 64,
+        "audio_callbacks": 0,
+        "core_dumps_enabled": false,
+        "sdk_loader_used": true,
+        "dlclose_requested_each_cycle": true,
+        "actual_mapping_unload_verified": false,
+        "hardware_or_timing_claim": false
+      },
+      "final_metadata_files_checked": 64
+    },
+    {
+      "renderer": "rolling",
+      "enabled": 0,
+      "tools": {
+        "package": "freqheads-dsp-lab",
+        "version": "1.2.0.dev36",
+        "source_commit": "3ef60db5648d3bdf6fcd728e77b0e7751f8469e3"
+      },
+      "library_sha256": "268416d7bf21e676fe4dd485b778131d63cdccb002826ab301c069c56071b154",
+      "host_profile_sha256": "9d2a28dbf20dab3b7458ec135df07bd0e64052483e6e1aa54316f89766186359",
+      "probe_sha256": "3477cf3accac79438e61c334faf38e97c46ae4d425f4790a9e2930daf64f5fcf",
+      "probe_source_sha256": "fce835700498a98d91f2bb8fe1e51f188e45af00dd91750d9fc9da802032a2fd",
+      "sdk_host_sha256": "e6b78d1bee9b58683df2a91bcc94163d6710da9ca6789b3eb71bb9306b534346",
+      "build_arguments": [
+        "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-9q1prhcp/rolling0",
+        "--target",
+        "native",
+        "--toolchain",
+        "gcc",
+        "--native-toolchain",
+        "system",
+        "--no-presets",
+        "--no-ui",
+        "--no-validate"
+      ],
+      "build_definitions": [
+        "-DVOXSHIFT_STUDIO_RENDERER=0",
+        "-DVOXSHIFT_GUIDED_STEREO_RENDERER=0",
+        "-DVOXSHIFT_RUNTIME_PROFILE=3",
+        "-DVOXSHIFT_RESEARCH_PAIRED_REAL_FFT=1",
+        "-DVOXSHIFT_RESEARCH_CACHED_READ_SESSION=1",
+        "-DVOXSHIFT_RESEARCH_PITCH_BACKEND=6",
+        "-DVOXSHIFT_RESEARCH_BATCHED_PITCH_STARTUP=1",
+        "-DVOXSHIFT_HOST_PROFILE=0",
+        "-DVOXSHIFT_HOST_PROFILE_DIRECTORY=\"/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-9q1prhcp/rolling0-reports\""
+      ],
+      "build_returncode": 0,
+      "probe_status": {
+        "passed": true,
+        "cycles": 32,
+        "profile_enabled": false,
+        "expected_final_sessions": 0,
+        "audio_callbacks": 0,
+        "core_dumps_enabled": false,
+        "sdk_loader_used": true,
+        "dlclose_requested_each_cycle": true,
+        "actual_mapping_unload_verified": false,
+        "hardware_or_timing_claim": false
+      },
+      "final_metadata_files_checked": 0
+    },
+    {
+      "renderer": "rolling",
+      "enabled": 1,
+      "tools": {
+        "package": "freqheads-dsp-lab",
+        "version": "1.2.0.dev36",
+        "source_commit": "3ef60db5648d3bdf6fcd728e77b0e7751f8469e3"
+      },
+      "library_sha256": "9976c5d29bc6f18105d1af223d5ce19ace154c51d6e9ceb85c92d33c9fbb1ab1",
+      "host_profile_sha256": "9d2a28dbf20dab3b7458ec135df07bd0e64052483e6e1aa54316f89766186359",
+      "probe_sha256": "3477cf3accac79438e61c334faf38e97c46ae4d425f4790a9e2930daf64f5fcf",
+      "probe_source_sha256": "fce835700498a98d91f2bb8fe1e51f188e45af00dd91750d9fc9da802032a2fd",
+      "sdk_host_sha256": "e6b78d1bee9b58683df2a91bcc94163d6710da9ca6789b3eb71bb9306b534346",
+      "build_arguments": [
+        "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-9q1prhcp/rolling1",
+        "--target",
+        "native",
+        "--toolchain",
+        "gcc",
+        "--native-toolchain",
+        "system",
+        "--no-presets",
+        "--no-ui",
+        "--no-validate"
+      ],
+      "build_definitions": [
+        "-DVOXSHIFT_STUDIO_RENDERER=0",
+        "-DVOXSHIFT_GUIDED_STEREO_RENDERER=0",
+        "-DVOXSHIFT_RUNTIME_PROFILE=3",
+        "-DVOXSHIFT_RESEARCH_PAIRED_REAL_FFT=1",
+        "-DVOXSHIFT_RESEARCH_CACHED_READ_SESSION=1",
+        "-DVOXSHIFT_RESEARCH_PITCH_BACKEND=6",
+        "-DVOXSHIFT_RESEARCH_BATCHED_PITCH_STARTUP=1",
+        "-DVOXSHIFT_HOST_PROFILE=1",
+        "-DVOXSHIFT_HOST_PROFILE_DIRECTORY=\"/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-9q1prhcp/rolling1-reports\""
+      ],
+      "build_returncode": 0,
+      "probe_status": {
+        "passed": true,
+        "cycles": 32,
+        "profile_enabled": true,
+        "expected_final_sessions": 64,
+        "audio_callbacks": 0,
+        "core_dumps_enabled": false,
+        "sdk_loader_used": true,
+        "dlclose_requested_each_cycle": true,
+        "actual_mapping_unload_verified": false,
+        "hardware_or_timing_claim": false
+      },
+      "final_metadata_files_checked": 64
+    }
+  ],
+  "disposable_builds_and_audio_removed": true,
+  "completed_unix": 1798397131.507055
+}

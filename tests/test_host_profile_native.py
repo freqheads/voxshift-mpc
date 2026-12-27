@@ -62,6 +62,7 @@ class ActualNativeHostProfile(unittest.TestCase):
                 metadata = [json.loads(path.read_text()) for path in (scratch / (renderer + '-profiles')).glob('*-metadata.jsonl')]
                 self.assertEqual(len(metadata), 6)  # Two sessions in each entry/lazy-prepare witness.
                 self.assertTrue(all(value['final'] and value['counter_reconciliation_final'] for value in metadata))
+                self.assertTrue(all(value['start_timeout_events_lifetime'] == 0 for value in metadata))
                 self.assertTrue(all(value['waveform_data'] is False and value['diagnostic_only'] is True for value in metadata))
                 self.assertTrue(any(value['invalid_input_samples_lifetime'] > 0 for value in metadata))
                 self.assertTrue(all(value['input_active_frames_lifetime'] > 0 and value['input_quiet_frames_lifetime'] > 0 for value in metadata))

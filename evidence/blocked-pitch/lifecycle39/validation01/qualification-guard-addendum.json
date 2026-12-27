@@ -1,0 +1,20 @@
+{
+  "schema": "voxshift-lifecycle39-qualification-assertion-guard-v1",
+  "original_qualification_recipe": "used-verify39.py",
+  "original_recipe_sha256": "16ab80cb99e23bb04ac27ed285da1c36f2396318eb20efef1b3c6eaeb035bcb9",
+  "corrected_recipe_sha256": "a17232fb2da99fb993c9e4ef1d1aa740e45ca37862ba44a3af6f2cbbc80fde83",
+  "guard_test_sha256": "ceefa97a529f390dec74f1b7b28617ddf193efbfb1319619d3e8c224af0a632d",
+  "guard_test_count": 1,
+  "guard_test_passed": true,
+  "normal_parent_optimize": 0,
+  "original_run_cxx_results_unchanged": true,
+  "change": "Explicitly reject -O/PYTHONOPTIMIZE before output/tool work; original passing run is preserved with its exact recipe. The original C++ source and executed 12-test cohort are unchanged by that guard correction.",
+  "negative_cases": [
+    "-O",
+    "PYTHONOPTIMIZE=1"
+  ],
+  "guard_test_log": "qualification-guard-test.log",
+  "later_validation": "Further core-policy and failed-case-retention checks are qualified separately in validation02; this record retains the original guard-check snapshot.",
+  "corrected_recipe_snapshot": "guard-corrected-verify39.py",
+  "guard_test_snapshot": "used-qualification-guard-test.py"
+}
