@@ -1,0 +1,72 @@
+{
+  "schema": "voxshift-host38-rollback-arm64-stack-scan-v1",
+  "rollback_zip": "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/measurements/blocked-pitch/host38/rollback-preparation01/rollback/FreqHeads - VST - VoxShift 0.2.0.zip",
+  "member": "FreqHeads - VST - VoxShift/VST/voxshift-arm64.so",
+  "binary_sha256": "313b9c11dc3b8ffca0bdb04682019ad24d0138f19afceccf30461c88c8db571a",
+  "binary_bytes": 416904,
+  "large_stack_subtractions": [
+    {
+      "instruction": "37c88: d14407ff     \tsub\tsp, sp, #0x101, lsl #12 // =0x101000",
+      "bytes": 1052672,
+      "excerpt": [
+        "   37c60: 6db63bef     \tstp\td15, d14, [sp, #-0xa0]!",
+        "   37c64: 6d0133ed     \tstp\td13, d12, [sp, #0x10]",
+        "   37c68: 6d022beb     \tstp\td11, d10, [sp, #0x20]",
+        "   37c6c: 6d0323e9     \tstp\td9, d8, [sp, #0x30]",
+        "   37c70: a9047bfd     \tstp\tx29, x30, [sp, #0x40]",
+        "   37c74: a9056ffc     \tstp\tx28, x27, [sp, #0x50]",
+        "   37c78: a90667fa     \tstp\tx26, x25, [sp, #0x60]",
+        "   37c7c: a9075ff8     \tstp\tx24, x23, [sp, #0x70]",
+        "   37c80: a90857f6     \tstp\tx22, x21, [sp, #0x80]",
+        "   37c84: a9094ff4     \tstp\tx20, x19, [sp, #0x90]",
+        "   37c88: d14407ff     \tsub\tsp, sp, #0x101, lsl #12 // =0x101000",
+        "   37c8c: d12483ff     \tsub\tsp, sp, #0x920",
+        "   37c90: 52aff008     \tmov\tw8, #0x7f800000         // =2139095040",
+        "   37c94: 1e204008     \tfmov\ts8, s0",
+        "   37c98: 1e20c000     \tfabs\ts0, s0",
+        "   37c9c: 1e270101     \tfmov\ts1, w8",
+        "   37ca0: 1e212000     \tfcmp\ts0, s1",
+        "   37ca4: 5400a040     \tb.eq\t0x390ac <VSTPluginMain+0xc42c>",
+        "   37ca8: 5400a026     \tb.vs\t0x390ac <VSTPluginMain+0xc42c>",
+        "   37cac: fd400020     \tldr\td0, [x1]",
+        "   37cb0: d2effe08     \tmov\tx8, #0x7ff0000000000000 // =9218868437227405312",
+        "   37cb4: 1e60c001     \tfabs\td1, d0",
+        "   37cb8: 9e670102     \tfmov\td2, x8",
+        "   37cbc: 1e622020     \tfcmp\td1, d2",
+        "   37cc0: 54009f60     \tb.eq\t0x390ac <VSTPluginMain+0xc42c>"
+      ]
+    },
+    {
+      "instruction": "3b7e8: d14207ff     \tsub\tsp, sp, #0x81, lsl #12  // =0x81000",
+      "bytes": 528384,
+      "excerpt": [
+        "   3b7c0: 7100051f     \tcmp\tw8, #0x1",
+        "   3b7c4: 54001b01     \tb.ne\t0x3bb24 <VSTPluginMain+0xeea4>",
+        "   3b7c8: 6db83bef     \tstp\td15, d14, [sp, #-0x80]!",
+        "   3b7cc: 6d0133ed     \tstp\td13, d12, [sp, #0x10]",
+        "   3b7d0: 6d022beb     \tstp\td11, d10, [sp, #0x20]",
+        "   3b7d4: 6d0323e9     \tstp\td9, d8, [sp, #0x30]",
+        "   3b7d8: a9047bfd     \tstp\tx29, x30, [sp, #0x40]",
+        "   3b7dc: a9055ff8     \tstp\tx24, x23, [sp, #0x50]",
+        "   3b7e0: a90657f6     \tstp\tx22, x21, [sp, #0x60]",
+        "   3b7e4: a9074ff4     \tstp\tx20, x19, [sp, #0x70]",
+        "   3b7e8: d14207ff     \tsub\tsp, sp, #0x81, lsl #12  // =0x81000",
+        "   3b7ec: d118c3ff     \tsub\tsp, sp, #0x630",
+        "   3b7f0: aa0003f3     \tmov\tx19, x0",
+        "   3b7f4: 914007e0     \tadd\tx0, sp, #0x1, lsl #12   // =0x1000",
+        "   3b7f8: 52804002     \tmov\tw2, #0x200              // =512",
+        "   3b7fc: 9110c000     \tadd\tx0, x0, #0x430",
+        "   3b800: 72a00102     \tmovk\tw2, #0x8, lsl #16",
+        "   3b804: 914007f4     \tadd\tx20, sp, #0x1, lsl #12  // =0x1000",
+        "   3b808: 9110c294     \tadd\tx20, x20, #0x430",
+        "   3b80c: 9400cef1     \tbl\t0x6f3d0 <VSTPluginMain+0x42750>",
+        "   3b810: 9100c3e0     \tadd\tx0, sp, #0x30",
+        "   3b814: 2a1f03e1     \tmov\tw1, wzr",
+        "   3b818: 52828002     \tmov\tw2, #0x1400             // =5120",
+        "   3b81c: 9100c3f6     \tadd\tx22, sp, #0x30",
+        "   3b820: 9400cf28     \tbl\t0x6f4c0 <VSTPluginMain+0x42840>"
+      ]
+    }
+  ],
+  "no_device_execution": true
+}

@@ -110,6 +110,33 @@ class ActualNativeHostProfile(unittest.TestCase):
             self.assertNotEqual(result.returncode, 0, str(command))
             self.assertIn(message, result.stdout + result.stderr)
 
+    def test_worker_storage_allocation_failure_preserves_audio(self):
+        with audio_workspace() as scratch:
+            for renderer, flags in [('studio', []), ('rolling', ROLLING)]:
+                directory = scratch / (renderer + '-failed-profiles')
+                captures = {}
+                for enabled in (0, 1):
+                    binary = scratch / (renderer + '-allocation-' + str(enabled))
+                    definitions = [*flags, 'VOXSHIFT_HOST_PROFILE=' + str(enabled),
+                                   'VOXSHIFT_HOST_PROFILE_DIRECTORY=' + json.dumps(str(directory))]
+                    command, compiled = self.compile(binary, definitions)
+                    self.assertEqual(compiled.returncode, 0, str(command) + '\n' + compiled.stderr)
+                    result = subprocess.run([str(binary), 'normal', 'allocation-failure'],
+                                            capture_output=True, timeout=30)
+                    self.assertEqual(result.returncode, 0, result.stderr.decode(errors='replace'))
+                    captures[enabled] = result.stdout
+                    status = json.loads(result.stderr.decode().splitlines()[-1])
+                    self.assertTrue(status['passed'] and status['caller_FP_preserved'])
+                    self.assertEqual(status['cpp_callback_allocations'], 0)
+                    if enabled:
+                        self.assertGreater(status['worker_storage_allocation_failures'], 0)
+                        self.assertEqual(status['worker_storage_allocation_failures'], status['start_failures'])
+                        self.assertEqual(status['unmeasured'], status['callbacks'])
+                        self.assertEqual(status['sessions'], 0)
+                        self.assertEqual(status['recorded'] + status['dropped'] + status['invalid'] + status['report_errors'], 0)
+                self.assertEqual(captures[0], captures[1], renderer)
+                self.assertFalse(directory.exists(), 'Failed startup wrote profile reports')
+
 
 if __name__ == '__main__':
     unittest.main()

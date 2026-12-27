@@ -12,20 +12,31 @@
 #include <stdexcept>
 #include <string>
 
-namespace allocations {thread_local bool watch=false;thread_local unsigned made=0,freed=0;}
+namespace allocations {
+thread_local bool watch=false,controlThread=false;
+thread_local unsigned made=0,freed=0;
+std::atomic<std::size_t> failWorkerBytes{0};
+std::atomic<unsigned> workerFailures{0};
+bool failWorkerAllocation(std::size_t bytes)noexcept{
+    if(!controlThread&&bytes&&bytes==failWorkerBytes.load(std::memory_order_relaxed)){
+        workerFailures.fetch_add(1,std::memory_order_relaxed);return true;
+    }
+    return false;
+}
+}
 #if defined(__GNUC__) || defined(__clang__)
 #define HOST_TEST_NOINLINE __attribute__((noinline))
 #else
 #define HOST_TEST_NOINLINE
 #endif
-HOST_TEST_NOINLINE void* operator new(std::size_t n){if(allocations::watch)++allocations::made;if(auto* p=std::malloc(n?n:1))return p;throw std::bad_alloc();}
+HOST_TEST_NOINLINE void* operator new(std::size_t n){if(allocations::watch)++allocations::made;if(allocations::failWorkerAllocation(n))throw std::bad_alloc();if(auto* p=std::malloc(n?n:1))return p;throw std::bad_alloc();}
 HOST_TEST_NOINLINE void operator delete(void* p)noexcept{if(p&&allocations::watch)++allocations::freed;std::free(p);}
 HOST_TEST_NOINLINE void* operator new[](std::size_t n){return ::operator new(n);}
 HOST_TEST_NOINLINE void operator delete[](void* p)noexcept{::operator delete(p);}
 HOST_TEST_NOINLINE void operator delete(void* p,std::size_t)noexcept{::operator delete(p);}
 HOST_TEST_NOINLINE void operator delete[](void* p,std::size_t)noexcept{::operator delete(p);}
 HOST_TEST_NOINLINE void* operator new(std::size_t n,std::align_val_t alignment){
-    if(allocations::watch)++allocations::made;void* p=nullptr;
+    if(allocations::watch)++allocations::made;if(allocations::failWorkerAllocation(n))throw std::bad_alloc();void* p=nullptr;
     if(!posix_memalign(&p,std::size_t(alignment),n?n:1))return p;throw std::bad_alloc();
 }
 HOST_TEST_NOINLINE void operator delete(void* p,std::align_val_t)noexcept{::operator delete(p);}
@@ -87,10 +98,23 @@ int main(int argc,char** argv){
         const bool measuredLazy=argc>1&&std::string(argv[1])=="lazy";
         const bool failedReport=argc>2&&std::string(argv[2])=="report-failure";
         const bool failedStart=argc>2&&std::string(argv[2])=="start-failure";
+        const bool failedAllocation=argc>2&&std::string(argv[2])=="allocation-failure";
+        allocations::controlThread=true;
         require(std::fegetround()==FE_TONEAREST,"RNE input required");
         allocations::watch=true;void*(*volatile make)(std::size_t)=&::operator new;auto* p=make(16);::operator delete(p);allocations::watch=false;
         require(allocations::made==1&&allocations::freed==1,"Allocation hook positive control failed");
         Effect effect(legacyMode);std::array<float,511> l{},r{},outL{},outR{};float* in[]{l.data(),r.data()};float* out[]{outL.data(),outR.data()};
+#if VOXSHIFT_HOST_PROFILE
+        if(failedAllocation){
+            // Target only the new worker-owned scheduling array. Main/audio
+            // allocations stay untouched; assert below that this fault fired.
+            struct ScheduleStorage {
+                dsp_lab::profile::LinuxThreadSchedule first{},last{};
+                std::uint64_t queries=0,failures=0,initialCallbacks=0;
+            };
+            allocations::failWorkerBytes.store(sizeof(std::array<ScheduleStorage,16>),std::memory_order_relaxed);
+        }
+#endif
         std::uint64_t source=0,callbacks=0;
         auto callback=[&](int frames,bool guarded){
             for(int i=0;i<frames;++i,++source){const double phase=double(source)*.031;
@@ -128,15 +152,23 @@ int main(int argc,char** argv){
         const auto result=effect.plugin().hostProfileStatus();
         require(result.total==callbacks&&result.total==result.recorded+result.unmeasured+result.dropped+result.invalid,"Lifetime callback accounting did not reconcile");
         require((legacyMode?result.legacy:result.replacing)==callbacks&&(!legacyMode?result.legacy:result.replacing)==0,"Original callback entry counters differ");
-        require(result.unmeasured==(failedStart?callbacks:measuredLazy?1:2),"Startup/shutdown unmeasured callbacks were hidden");
+        require(result.unmeasured==((failedStart||failedAllocation)?callbacks:measuredLazy?1:2),"Startup/shutdown unmeasured callbacks were hidden");
         require(result.startFailures>0||!failedStart,"Invalid configuration did not report failure");
+        const auto workerAllocationFailures=allocations::workerFailures.load(std::memory_order_relaxed);
+        if(failedAllocation){
+            require(workerAllocationFailures>0,"Worker scheduling-storage allocation fault did not fire");
+            require(result.startFailures==workerAllocationFailures,"Worker allocation failure was not reported as a clean start failure");
+            require(result.sessions==0&&result.recorded==0&&result.dropped==0&&result.invalid==0&&result.reportErrors==0,
+                "Failed worker storage allocation published a session or report");
+        }
+        allocations::failWorkerBytes.store(0,std::memory_order_relaxed);
         require(result.reportErrors>0||!failedReport,"Unavailable output storage did not report failure");
         require(!result.active,"Service stayed active after suspended teardown");
-        std::fprintf(stderr,"{\"passed\":true,\"profile_enabled\":true,\"callbacks\":%llu,\"recorded\":%llu,\"unmeasured\":%llu,\"dropped\":%llu,\"invalid\":%llu,\"report_errors\":%llu,\"start_failures\":%llu,\"sessions\":%llu,\"legacy_mode\":%s,\"cpp_callback_allocations\":0,\"allocation_guard_scope\":\"after explicit local prepare; lazy prepare retained but not allocation gated\",\"caller_FP_preserved\":true,\"timing_claim\":false}\n",
+        std::fprintf(stderr,"{\"passed\":true,\"profile_enabled\":true,\"callbacks\":%llu,\"recorded\":%llu,\"unmeasured\":%llu,\"dropped\":%llu,\"invalid\":%llu,\"report_errors\":%llu,\"start_failures\":%llu,\"sessions\":%llu,\"worker_storage_allocation_failures\":%u,\"legacy_mode\":%s,\"cpp_callback_allocations\":0,\"allocation_guard_scope\":\"after explicit local prepare; lazy prepare retained but not allocation gated\",\"caller_FP_preserved\":true,\"timing_claim\":false}\n",
             (unsigned long long)result.total,(unsigned long long)result.recorded,(unsigned long long)result.unmeasured,(unsigned long long)result.dropped,(unsigned long long)result.invalid,
-            (unsigned long long)result.reportErrors,(unsigned long long)result.startFailures,(unsigned long long)result.sessions,legacyMode?"true":"false");
+            (unsigned long long)result.reportErrors,(unsigned long long)result.startFailures,(unsigned long long)result.sessions,workerAllocationFailures,legacyMode?"true":"false");
 #else
-        (void)failedReport;(void)failedStart;
+        (void)failedReport;(void)failedStart;(void)failedAllocation;
         std::fprintf(stderr,"{\"passed\":true,\"profile_enabled\":false,\"callbacks\":%llu,\"legacy_mode\":%s,\"cpp_callback_allocations\":0,\"allocation_guard_scope\":\"after explicit local prepare; lazy prepare retained but not allocation gated\",\"caller_FP_preserved\":true,\"timing_claim\":false}\n",(unsigned long long)callbacks,legacyMode?"true":"false");
 #endif
         require(!legacyMode||legacyCalls==callbacks,"Legacy delegate was replaced or called twice");return 0;

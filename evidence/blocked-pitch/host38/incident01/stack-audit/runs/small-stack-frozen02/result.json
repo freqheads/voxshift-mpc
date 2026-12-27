@@ -1,0 +1,99 @@
+{
+  "schema": "voxshift-host38-small-stack-load-only-run-v1",
+  "scope": "Native macOS arm64 explicit pthread stack; exact frozen service via private-access fixture; no audio, prepare, hardware or performance measurement",
+  "platform": "macOS-26.7.3-arm64-arm-64bit-Mach-O",
+  "python": "/private/tmp/voxshift-host38/git-consumer-env/bin/python",
+  "dsp_lab": {
+    "package": "freqheads-dsp-lab",
+    "version": "1.2.0.dev36",
+    "source_commit": "3ef60db5648d3bdf6fcd728e77b0e7751f8469e3"
+  },
+  "source_sha256": "d5afab2ade4bf1b84a677f36917ec05643d068a092766be8290761301fe1977a",
+  "header_sha256": "356622dff8a6532ac173c196c4145d8e4603f952afcc977377459e250044616b",
+  "variant": "frozen",
+  "execution_order": [
+    524288,
+    131072
+  ],
+  "core_policy": "RLIMIT_CORE=0; alternate-stack fatal signal handler writes signal marker and exits128+signal",
+  "runtime_limit": "Actual Linux/MPC stack and crash PC unobserved; Docker daemon/qemu unavailable. No controlled-default pthread API on macOS; direct service seam used.",
+  "cases": [
+    {
+      "argv": [
+        "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-cewdz6og/service-stack-fixture",
+        "524288"
+      ],
+      "requested_stack_bytes": 524288,
+      "returncode": 0,
+      "stdout": "{\"schema\":\"voxshift-host38-small-stack-load-only-v1\",\"requested_stack_bytes\":524288,\"observed_stack_bytes\":536576,\"setup\":1,\"entry_error\":0,\"join_error\":0,\"sessions\":1,\"start_failures\":0,\"report_errors\":0,\"callbacks\":0,\"core_dump_limit\":0,\"audio_or_prepare_called\":false,\"service_body_unmodified\":true}\n",
+      "stderr": "SERVICE_ENTRY\n",
+      "classified": "pass",
+      "metadata": {
+        "schema": "voxshift-host38-small-stack-load-only-v1",
+        "requested_stack_bytes": 524288,
+        "observed_stack_bytes": 536576,
+        "setup": 1,
+        "entry_error": 0,
+        "join_error": 0,
+        "sessions": 1,
+        "start_failures": 0,
+        "report_errors": 0,
+        "callbacks": 0,
+        "core_dump_limit": 0,
+        "audio_or_prepare_called": false,
+        "service_body_unmodified": true
+      }
+    },
+    {
+      "argv": [
+        "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-cewdz6og/service-stack-fixture",
+        "131072"
+      ],
+      "requested_stack_bytes": 131072,
+      "returncode": 138,
+      "stdout": "",
+      "stderr": "SERVICE_ENTRY\nFAULT_SIGBUS\n",
+      "classified": "signal trapped"
+    }
+  ],
+  "build": {
+    "argv": [
+      "/private/tmp/dsp-lab-magnitude25-tools/c++",
+      "-std=c++17",
+      "-O2",
+      "-fno-fast-math",
+      "-pthread",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-pedantic",
+      "-I/private/tmp/voxshift-host38/small-stack-frozen02",
+      "-I/private/tmp/voxshift-host38/git-consumer-env/lib/python3.13/site-packages/dsp_lab/include",
+      "-DVOXSHIFT_HOST_PROFILE_DIRECTORY=\"/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-cewdz6og/reports\"",
+      "/private/tmp/voxshift-host38/crash-stack-audit/service-stack-fixture.cpp",
+      "-o",
+      "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-cewdz6og/service-stack-fixture"
+    ],
+    "returncode": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "binary_sha256": "02068ebbc8cd509770a99097c03a36ce151c3f4ba825415589516f0105234664",
+  "inspection": {
+    "binary": "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-cewdz6og/service-stack-fixture",
+    "sha256": "02068ebbc8cd509770a99097c03a36ce151c3f4ba825415589516f0105234664",
+    "command": [
+      "/usr/bin/objdump",
+      "-d",
+      "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-cewdz6og/service-stack-fixture"
+    ],
+    "dsp_lab": {
+      "package": "freqheads-dsp-lab",
+      "version": "1.2.0.dev36",
+      "source_commit": "3ef60db5648d3bdf6fcd728e77b0e7751f8469e3"
+    },
+    "stderr": ""
+  },
+  "status": "completed; inspect independent pass/fault outcomes",
+  "owned_workspace_removed": true
+}

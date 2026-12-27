@@ -1,5 +1,43 @@
 # Installed MPC callback observation
 
+**USER-REPORTED LOAD CRASH — UNSAFE AND UNQUALIFIED.** The user reports two MPC
+crashes while loading the Host38 candidate. The cause is not established. The
+primary trial is on hold; no hardware, deadline, zero-miss, listening or
+production pass is supported. The original package has been restored: all 535
+file hashes/sizes match, and the supported restart, doctor/list and active/running
+service checks succeeded. Candidate code, package and logs remain preserved.
+See the [recovery summary](../evidence/blocked-pitch/host38/incident01/recovery-summary.json)
+and the
+[incident record](../evidence/blocked-pitch/host38/incident01/incident-template.json).
+
+The retained kernel audit confirms two MPC application SIGSEGVs. The available
+uptime evidence does not indicate a device reboot. No crash instruction or
+actual MPC worker-stack bound was obtained, and no raw core or process-memory
+dump was collected.
+
+The offline correction moves the service's 132,736-byte scheduling-snapshot
+array from automatic storage to worker-owned heap storage. Allocation remains
+inside the existing startup exception boundary, before publishing a session or
+readiness. Audio processing, shared DSP Lab code, scheduling policy and ordinary
+build defaults are unchanged. Full-wrapper ARM64 link/disassembly checks with
+the same target and 28 DSP definitions reduce the service frame from 138,592 to
+5,984 bytes. This is compiler evidence, not ARM execution.
+
+An explicit-stack, zero-audio macOS arm64 fixture faults with the frozen source
+at 128 KiB and passes at 512 KiB; the corrected source passes both. This uses the
+exact service body through a private-access fixture, not MPC's actual loader or
+Linux thread implementation. Eleven native/selection tests pass, including
+exact complete-output preservation and injected startup-allocation failure for
+Studio and rolling. Native, ARM32 and ARM64 SDK builds also pass. These are
+offline results, not hardware loading or deadline acceptance. The corrected
+build has not been installed. See the
+[offline validation receipt](../evidence/blocked-pitch/host38/incident01/native-validation/result.json).
+The separate [stack audit](../evidence/blocked-pitch/host38/incident01/stack-audit/README.md)
+retains frozen/fixed source identities, the small-stack contrast, full-wrapper
+ARM code generation and failed setup attempts. Close-overlap/join lifecycle
+weaknesses identified during review are separate unresolved observations; this
+storage correction does not establish their safety.
+
 Host38 observes the thread that actually enters the installed native VoxShift
 callback. It records callback-thread CPU time, wall time, entry/exit CPU IDs and
 the observed Linux thread's scheduling policy, priority and allowed CPUs at
@@ -7,7 +45,10 @@ the observed Linux thread's scheduling policy, priority and allowed CPUs at
 composition. Studio remains the ordinary default.
 
 This is an opt-in diagnostic, not a deadline or sound qualification. No Host38
-installed-app capture is reported here. The
+primary installed-app observation is reported here. The separately authorized
+535-file diagnostic installation and app restart are verified in the
+[deployment summary](../evidence/blocked-pitch/host38/deployment01/summary.json).
+That deployment does not establish the proposed single-instance trial. The
 [observation method](../research/blocked-pitch/host38/plan.json) was frozen at
 2026-12-26 04:42:51 UTC before any Host38 profile capture. An immutable execution
 manifest must bind the actual package, shared headers, compiler, inputs and
@@ -214,6 +255,12 @@ explicitly authorized exact-owned paths.
 
 ## Offline diagnostic package recipe
 
+The following recipe describes the failed preincident build. It binds the
+original source hashes and deliberately rejects the corrected header. Keep it
+as a historical reproduction recipe; do not use its output for installation.
+The incident's separate offline validation recipe builds no installer and does
+not alter those frozen identities.
+
 [`build38.py`](../research/blocked-pitch/host38/build38.py) prepares a separate
 package without changing the normal build output or installed plugin. It
 requires the matching published DSP Lab pin in both consumer requirements and
@@ -273,7 +320,46 @@ The generated [fixture recipe](../research/blocked-pitch/host38/fixture38.py)
 creates a two-second, 110.5 Hz coherent-stereo PCM24 loop using DSP Lab signal
 and PCM APIs. The [operator sequence](../research/blocked-pitch/host38/OPERATOR.md)
 uses one instance in a saved, blank test project. No Host38 installation,
-restart or installed-app observation is established by this preparation.
+restart or installed-app observation is established by these preparation
+records alone; the separate deployment record below establishes only its
+explicit installation and restart facts.
+
+## Historical installation verification; load crashes reported
+
+The user-reported load crashes occurred after the verification described below.
+The candidate is unsafe and unqualified. These earlier file-transfer and restart
+facts are preserved as historical evidence; they do not establish runtime
+safety. The original package has since been restored and verified, while
+forensics continue. No further primary trial is qualified by the deployment
+record.
+
+The diagnostic package was installed and all 535 remote file sizes and SHA-256
+hashes matched the frozen candidate. An independent supported SDK export also
+matched every plugin file. Only the two qualified ARM libraries differ from
+the retained rollback; all 533 nonbinary files are preserved exactly. The
+supported application restart, doctor and list commands returned zero, and the
+application service reported active. The
+[sanitized deployment receipt](../evidence/blocked-pitch/host38/deployment01/summary.json)
+retains package, rollback and ARM identities without private operational data.
+
+The generated synthetic loop was staged and hash-verified outside plugin
+folders. The user authorized installation and restart but did not attest a
+blank project. No primary single-instance 20-second Play / 60-second Stop /
+20-second Return observation, complete callback timing dataset, zero-miss or
+headroom result is established by this deployment. Startup files or a successful
+restart cannot supply that qualification. The actual candidate, rollback and
+source fixture remain retained; only the verified duplicate local post-install
+export ZIP was removed, as recorded in the
+[local cleanup summary](../evidence/blocked-pitch/host38/deployment01/cleanup.json).
+
+The separate [recovery receipt](../evidence/blocked-pitch/host38/incident01/recovery-summary.json)
+records all 535 original files and both ARM libraries restored exactly by
+SHA-256/size. After fresh saved-project confirmation, the supported application
+restart succeeded; doctor/list returned zero. The service was active/running
+with zero recorded service restarts at the health snapshot. The Host38
+diagnostic was not reinstalled and remains unsafe and unqualified. These
+recovery checks do not establish the load-crash cause, a blank single-instance
+test project, long-term runtime stability or any primary timing/headroom result.
 
 ## Read-only native diagnostic status
 

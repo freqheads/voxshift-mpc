@@ -1,0 +1,73 @@
+{
+  "schema": "voxshift-host38-sanitized-recovery-summary-v1",
+  "status": "ORIGINAL_PACKAGE_RESTORED_VERIFIED_AND_APP_RESTARTED_HOST38_REMAINS_UNSAFE",
+  "source_receipt": {
+    "path": "measurements/blocked-pitch/host38/load-crash01/incident.json",
+    "sha256": "4e83eed6b5baa10fce18f01487fd1923970b8b3a9b7ee2da5860c98ed9d08443"
+  },
+  "candidate_package_sha256": "13294cab9f3fac7fdf1d0392492bf45b2b1a5362b0e16178e4bf9a39adb3cf15",
+  "candidate_runtime_safety": "USER_REPORTED_LOAD_CRASH_UNSAFE_UNQUALIFIED",
+  "user_reported_load_crashes": 2,
+  "root_cause": null,
+  "root_cause_status": "UNDETERMINED",
+  "rollback_package": {
+    "sha256": "906b1372c6c0edc6c568aa572ecbc5eefd7768595a41c50289ba81d0207733ab",
+    "bytes": 2104026
+  },
+  "restoration": {
+    "original_files_verified": 535,
+    "all_original_SHA256_and_sizes_exact": true,
+    "original_ARM_libraries_exact": true,
+    "restored_ARM_identities": {
+      "VST/voxshift-arm32.so": {
+        "sha256": "53dbacde069a813c442a263fe382015d3faa8d67fa3cfb00299f8939888b8b50",
+        "bytes": 223168
+      },
+      "VST/voxshift-arm64.so": {
+        "sha256": "313b9c11dc3b8ffca0bdb04682019ad24d0138f19afceccf30461c88c8db571a",
+        "bytes": 416904
+      }
+    },
+    "diagnostic_reinstalled": false
+  },
+  "recovery_restart": {
+    "fresh_saved_project_confirmation_recorded": true,
+    "supported_restart_succeeded": true,
+    "supported_restart_returncode": 0,
+    "doctor_returncode": 0,
+    "list_returncode": 0,
+    "service_active": true,
+    "service_running": true,
+    "service_observed_restart_count": 0,
+    "health_snapshot_only": true
+  },
+  "all_device_holds_released": true,
+  "sdk_closed": true,
+  "forensic_evidence": {
+    "kernel_audit_signal_record_count": 2,
+    "raw_private_logs_preserved": true,
+    "raw_log_or_private_path_contents_copied": false,
+    "causal_finding_established": false,
+    "kernel_audit_signals": [
+      11,
+      11
+    ],
+    "application_crash_not_reboot_evidence": "Two MPC application SIGSEGV audit records; retained device uptime exceeded four days.",
+    "actual_worker_stack_size_observed": false
+  },
+  "qualification_limits": {
+    "candidate_safe_or_hardware_accepted": false,
+    "blank_project_or_single_instance_trial_attested": false,
+    "primary_callback_timing_qualified": false,
+    "zero_miss_or_headroom_pass": false,
+    "long_term_runtime_or_listening_qualification": false,
+    "statement": "The original package is restored and the app was verified running at the recovery snapshot. These recovery checks do not qualify Host38 or establish the load-crash cause."
+  },
+  "local_documentation_update": {
+    "device_calls": 0,
+    "builds_or_benchmarks": 0,
+    "large_package_hashing": false,
+    "core_pin_or_plan_edits": 0,
+    "Git_operations": 0
+  }
+}

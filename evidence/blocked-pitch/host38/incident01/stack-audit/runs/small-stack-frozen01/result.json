@@ -1,0 +1,44 @@
+{
+  "schema": "voxshift-host38-small-stack-load-only-run-v1",
+  "scope": "Native macOS arm64 explicit pthread stack; exact frozen service via private-access fixture; no audio, prepare, hardware or performance measurement",
+  "platform": "macOS-26.7.3-arm64-arm-64bit-Mach-O",
+  "python": "/private/tmp/voxshift-host38/git-consumer-env/bin/python",
+  "dsp_lab": {
+    "package": "freqheads-dsp-lab",
+    "version": "1.2.0.dev36",
+    "source_commit": "3ef60db5648d3bdf6fcd728e77b0e7751f8469e3"
+  },
+  "source_sha256": "e5e35480ce6503c0c905737108663e4784c99032d0889b6a9a1891e432cb0c61",
+  "header_sha256": "356622dff8a6532ac173c196c4145d8e4603f952afcc977377459e250044616b",
+  "variant": "frozen",
+  "execution_order": [
+    524288,
+    131072
+  ],
+  "core_policy": "RLIMIT_CORE=0; alternate-stack fatal signal handler writes signal marker and exits128+signal",
+  "runtime_limit": "Actual Linux/MPC stack and crash PC unobserved; Docker daemon/qemu unavailable. No controlled-default pthread API on macOS; direct service seam used.",
+  "cases": [],
+  "build": {
+    "argv": [
+      "/private/tmp/dsp-lab-magnitude25-tools/c++",
+      "-std=c++17",
+      "-O2",
+      "-fno-fast-math",
+      "-pthread",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-pedantic",
+      "-I/private/tmp/voxshift-host38/small-stack-frozen01",
+      "-I/private/tmp/voxshift-host38/git-consumer-env/lib/python3.13/site-packages/dsp_lab/include",
+      "-DVOXSHIFT_HOST_PROFILE_DIRECTORY=\"/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-2ac99_jx/reports\"",
+      "/private/tmp/voxshift-host38/crash-stack-audit/service-stack-fixture.cpp",
+      "-o",
+      "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-2ac99_jx/service-stack-fixture"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/private/tmp/voxshift-host38/crash-stack-audit/service-stack-fixture.cpp:22:9: error: keyword is hidden by macro definition [-Werror,-Wkeyword-macro]\n   22 | #define private public\n      |         ^\n/private/tmp/voxshift-host38/crash-stack-audit/service-stack-fixture.cpp:71:7: error: expected unqualified-id\n   71 |     ::sigemptyset(&action.sa_mask);action.sa_flags=SA_SIGINFO|SA_ONSTACK;\n      |       ^\n/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/signal.h:128:26: note: expanded from macro 'sigemptyset'\n  128 | #define sigemptyset(set)        (*(set) = 0, 0)\n      |                                 ^\n2 errors generated.\n"
+  },
+  "owned_workspace_removed": true
+}

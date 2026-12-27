@@ -213,7 +213,8 @@ private:
             config.settingNames={{"output_normalized","pitch_normalized","formant_normalized","link_normalized","mode_normalized","drive_normalized","mix_normalized","bypass_normalized","input_peak_l","input_peak_r","invalid_input_samples"}};
             config.counterNames={{"unmeasured_callbacks_lifetime","tid_transition_events_lifetime","endpoint_cpu_migrations_lifetime"}};
             config.retainedWindows=128;config.reportIntervalNs=2000000000ull;config.serviceContext=8;owned->configure(std::move(config));
-            std::array<ThreadState,TidSlots> threads{};
+            auto threadStorage=std::make_unique<std::array<ThreadState,TidSlots>>();
+            auto& threads=*threadStorage;
             for(unsigned i=0;i<TidSlots;++i)threads[i].initialCallbacks=tids_[i].callbacks.load();
             const auto sessionNumber=sessions_.fetch_add(1)+1;currentSession_.store(sessionNumber,std::memory_order_release);
             session_.store(owned.get(),std::memory_order_release);setup_.store(1,std::memory_order_release);

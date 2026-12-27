@@ -1,0 +1,69 @@
+{
+  "schema": "voxshift-host38-incident-small-stack-audit-v1",
+  "scope": "Offline conditional stack-sensitivity reproduction; actual MPC crash cause unconfirmed",
+  "dsp_lab_pin": "3ef60db5648d3bdf6fcd728e77b0e7751f8469e3",
+  "frozen_header_sha256": "356622dff8a6532ac173c196c4145d8e4603f952afcc977377459e250044616b",
+  "fixed_header_sha256": "3e980e7ac681f4cc0b0b43faef184738f1e8fe1c9d632aaf271e74c147838eb4",
+  "fixture_sha256": "d5afab2ade4bf1b84a677f36917ec05643d068a092766be8290761301fe1977a",
+  "same_cpp_and_controller": true,
+  "native_platform": "macOS-26.7.3-arm64-arm-64bit-Mach-O",
+  "native_test": "Explicit pthread stack; direct private-access supplied service body; no audio/engine prepare",
+  "execution_order_bytes": [
+    524288,
+    131072
+  ],
+  "frozen_results": [
+    {
+      "stack": 524288,
+      "returncode": 0,
+      "classification": "pass"
+    },
+    {
+      "stack": 131072,
+      "returncode": 138,
+      "classification": "signal trapped"
+    }
+  ],
+  "fixed_results": [
+    {
+      "stack": 524288,
+      "returncode": 0,
+      "classification": "pass"
+    },
+    {
+      "stack": 131072,
+      "returncode": 0,
+      "classification": "pass"
+    }
+  ],
+  "fault_handling": "RLIMIT_CORE=0, alternate signal stack, SIGBUS marker and explicit exit138; no core or raw crash dump collected",
+  "native_service_frames": {
+    "frozen": 134208,
+    "fixed": 1744
+  },
+  "arm64_service_frames": {
+    "frozen": 138592,
+    "fixed": 5984
+  },
+  "arm64_scope": "Full retained complete wrapper source, exact28policy definitions/SDK framework hashes and Cortex-A55 target; actual linked ELFs with strip omitted for symbol identification; not executed or packaged",
+  "qualified_arm64_identity": {
+    "path": "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/measurements/blocked-pitch/host38/installed-ui-candidate38/project/build/FreqHeads - VST - VoxShift/VST/voxshift-arm64.so",
+    "sha256": "c87faa54ea0be224ca7bfc0db7e8c217805ee7cba488d63f2d259f1293e6745a",
+    "bytes": 859784
+  },
+  "cause_limits": [
+    "Native macOS SIGBUS is not the observed MPC/Linux SIGSEGV",
+    "Actual MPC crash PC and service-thread stack size unavailable",
+    "Private fixture bypasses normal start solely to control pthread stack attrs on macOS",
+    "No scheduling/deadline/quality/CPU admission result and no device action"
+  ],
+  "fixture_field_note": "service_body_unmodified means the fixture never rewrites its supplied header body; the explicitly identified fixed header intentionally differs from frozen source",
+  "history": [
+    "Frozen01 fixture compile failed on keyword-macro warning and Darwin sigemptyset macro; source/diagnostics retained",
+    "Frozen02 baseline was valid; controller quote-include precedence was corrected before any candidate test, with fresh frozen03 baseline/dependency proof",
+    "ARM context01 compiler returned0 without expected assembly output; no frame result claimed",
+    "ARM context02 controller was accidentally limited to1second, return124; interruption receipt retained",
+    "ARM context03 full linked source control and fixed variant completed successfully"
+  ],
+  "protected_paths": "Production/Git/shared pin, all release/rollback packages, active Git environment and historical tools are outside cleanup scope"
+}

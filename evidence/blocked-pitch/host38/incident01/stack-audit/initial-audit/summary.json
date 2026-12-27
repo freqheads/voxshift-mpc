@@ -1,0 +1,94 @@
+{
+  "schema": "voxshift-host38-crash-shared-stack-audit-v1",
+  "completed_unix": 1798348038.552696,
+  "objective": "Read-only source and exact installed-candidate ARM64 artifact stack/ABI investigation after user-reported loading crashes",
+  "qualified_arm64": {
+    "path": "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/measurements/blocked-pitch/host38/installed-ui-candidate38/project/build/FreqHeads - VST - VoxShift/VST/voxshift-arm64.so",
+    "sha256": "c87faa54ea0be224ca7bfc0db7e8c217805ee7cba488d63f2d259f1293e6745a",
+    "bytes": 859784
+  },
+  "rollback_arm64": {
+    "source_zip": "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/measurements/blocked-pitch/host38/rollback-preparation01/rollback/FreqHeads - VST - VoxShift 0.2.0.zip",
+    "member": "FreqHeads - VST - VoxShift/VST/voxshift-arm64.so",
+    "sha256": "313b9c11dc3b8ffca0bdb04682019ad24d0138f19afceccf30461c88c8db571a",
+    "bytes": 416904
+  },
+  "source": {
+    "frozen_adapter_archive": "evidence/blocked-pitch/host38/preparation01/preparation-records.tar.gz",
+    "member": "consumer38-tools01/source/VoxShiftHostProfile.h",
+    "sha256": "356622dff8a6532ac173c196c4145d8e4603f952afcc977377459e250044616b",
+    "dsp_lab_pin": "3ef60db5648d3bdf6fcd728e77b0e7751f8469e3",
+    "shared_headers": {
+      "runtime_profile.hpp": "f20cd1c3128e09625f09dede93d0221eeb32731710a1a333d8483e53d6fe81e7",
+      "runtime_thread_observation.hpp": "7b6d8e45299c4763459a7582e8999c98b43e71c6e08b01f18a36bb805e1ab503"
+    }
+  },
+  "layout_probe": {
+    "argv": [
+      "/private/tmp/voxshift-interleave30-published-env/bin/python",
+      "-m",
+      "ziglang",
+      "c++",
+      "-target",
+      "aarch64-linux-gnu.2.31",
+      "-mcpu=cortex_a55",
+      "-std=c++17",
+      "-O2",
+      "-fPIC",
+      "-fno-fast-math",
+      "-fvisibility=hidden",
+      "-fvisibility-inlines-hidden",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-pthread",
+      "-S",
+      "-fstack-usage",
+      "-I/private/tmp/voxshift-host38/git-consumer-env/lib/python3.13/site-packages/dsp_lab/include",
+      "-I/private/tmp/voxshift-host38/crash-stack-audit",
+      "/private/tmp/voxshift-host38/crash-stack-audit/layout-probe.cpp",
+      "-o",
+      "/private/tmp/voxshift-host38/crash-stack-audit/layout-probe.s"
+    ],
+    "environment": {
+      "ZIG_GLOBAL_CACHE_DIR": "/private/tmp/voxshift-host38/crash-stack-audit/zig-global",
+      "ZIG_LOCAL_CACHE_DIR": "/private/tmp/voxshift-host38/crash-stack-audit/zig-local"
+    },
+    "returncode": 0,
+    "execution": false,
+    "source_sha256": "953b2f76dcbe2d0bd99990a7474812efe0d84b74f3ee9feeb472658cb27723bf",
+    "assembly_sha256": "1cb31f2350225f82b12d6802d542ca19b0942c04b92f8c56caf131da631fbc5e",
+    "initial_setup_failure": {
+      "log": "layout-build.log",
+      "returncode": 1,
+      "error": "Zig default cache AccessDenied; no object/assembly produced",
+      "retry": "Owned cache locations and exact qualified target2.31; successful"
+    }
+  },
+  "findings": {
+    "schedule_bytes": 4136,
+    "thread_state_bytes": 8296,
+    "sixteen_states_bytes": 132736,
+    "service_frame_bytes": 138592,
+    "thread_trampoline_frame_bytes": 32,
+    "session_report_frame_bytes": 10464,
+    "service_plus_report_plus_trampoline_minimum": 149088,
+    "service_address": "0x50070",
+    "thread_entry_address": "0x4ff70",
+    "create_call_address": "0x4ff10",
+    "thread_attributes": "null/default; actual MPC stack size unobserved",
+    "session_heap_bytes": 332416,
+    "reporting_payload_storage": "std::string heap;1MiB cap is not an automatic array",
+    "rollback_contains_same_large_engine_frames": true,
+    "large_engine_frame_note": "Both artifacts show sub sp,#0x101 lsl12 and sub sp,#0x81 lsl12; their surrounding engine bodies/total frames were not otherwise declared identical"
+  },
+  "cause_status": "unconfirmed; source and machine code establish a new large service stack requirement, not the actual crash PC or device stack bound",
+  "other_source_findings": [
+    "Shared syscall return/error/affinity bounds and by-value schedule ABI reviewed; no concrete invalid-access discrepancy found",
+    "Session allocation/configuration/report/sidecar exceptions handled on worker; a stack SIGSEGV would not be a C++ exception",
+    "No new dynamic C++ runtime dependency: candidate and rollback both need libm/libpthread/libc/libdl; loader/runtime availability not executed here",
+    "Lifecycle/termination audit separately owned by hybrid37_lifecycle"
+  ],
+  "no_device_actions": true,
+  "no_source_pin_or_package_edits": true,
+  "retained_scratch_reason": "Active incident audit: full disassembly/assembly available for parent review; own compiler caches disposable after receipts are durably retained"
+}

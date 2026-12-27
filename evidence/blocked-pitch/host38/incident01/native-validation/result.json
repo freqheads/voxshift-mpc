@@ -1,0 +1,145 @@
+{
+  "schema": "voxshift-host38-storage-fix-offline-validation-v1",
+  "status": "passed_offline_only",
+  "started_unix": 1798348660.868976,
+  "scope": "Native behavior and actual native/ARM compilation only; no MPC load, device, deadline or listening claim",
+  "tools": {
+    "package": "freqheads-dsp-lab",
+    "version": "1.2.0.dev36",
+    "source_commit": "3ef60db5648d3bdf6fcd728e77b0e7751f8469e3"
+  },
+  "shared_include": "/private/tmp/voxshift-host38/git-consumer-env/lib/python3.13/site-packages/dsp_lab/include",
+  "entry_arguments": [
+    "/private/tmp/voxshift-host38/incident38-validate.py"
+  ],
+  "recipe_sha256": "2d6de9d04e9b00c5c12e19a4f3356b67500362f3b65e1ba8ff7d5471d30d071c",
+  "source_head": "88a22930137584a4a77c6302efaabe6161fbc10c",
+  "changed_source": {
+    "plugins/VoxShift/src/VoxShiftHostProfile.h": {
+      "sha256": "3e980e7ac681f4cc0b0b43faef184738f1e8fe1c9d632aaf271e74c147838eb4",
+      "bytes": 25174
+    },
+    "tests/test_host_profile_native.py": {
+      "sha256": "b12310216a9f437b22fb53bc94d6653ba58cc080d44958015d8511867558c2ff",
+      "bytes": 10178
+    },
+    "tests/host_profile_native_probe.cpp": {
+      "sha256": "06d7d20b79bc0e7b30359914158ce7e9cb0d1d0ba340d926cf4159c71f18cbb2",
+      "bytes": 12398
+    }
+  },
+  "tests": {
+    "argv": [
+      "/private/tmp/voxshift-host38/git-consumer-env/bin/python",
+      "-B",
+      "-m",
+      "unittest",
+      "test_host_profile_native",
+      "test_renderer_selection",
+      "-v"
+    ],
+    "returncode": 0,
+    "log": "tests.log"
+  },
+  "build": {
+    "arguments": [
+      "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-6q1mu1p3/project",
+      "--target",
+      "all",
+      "--toolchain",
+      "zig",
+      "--native-toolchain",
+      "system",
+      "--zig",
+      "/private/tmp/voxshift-interleave30-published-env/bin/python",
+      "--no-presets",
+      "--no-ui",
+      "--no-validate",
+      "--verbose"
+    ],
+    "definitions": [
+      "-DVOXSHIFT_RESEARCH_SKIP_NON_R4_METADATA=1",
+      "-DVOXSHIFT_RESEARCH_ENVELOPE_MAGNITUDE_CACHE=1",
+      "-DVOXSHIFT_RESEARCH_SETTLED_GENERATION_READS=0",
+      "-DVOXSHIFT_RESEARCH_INTERVAL_CAPTURE_ONLY=0",
+      "-DVOXSHIFT_RESEARCH_NEGATIVE_DIFFERENCE_REPAIR=0",
+      "-DVOXSHIFT_RESEARCH_PREPARED_FLOAT_DELTAS=0",
+      "-DVOXSHIFT_RESEARCH_PAIRED_CACHE_EVALUATION=0",
+      "-DVOXSHIFT_RESEARCH_POWER_CACHE_EVALUATION=2",
+      "-DVOXSHIFT_RESEARCH_CACHE_OWNS_GEOMETRY=1",
+      "-DVOXSHIFT_RESEARCH_ENVELOPE_INTERIOR_WEIGHTS=1",
+      "-DVOXSHIFT_RESEARCH_PITCH_BACKEND=6",
+      "-DVOXSHIFT_RESEARCH_CAPTURE_ENVELOPE_PEAK_REUSE=1",
+      "-DVOXSHIFT_RESEARCH_TARGET_MAGNITUDE_REUSE=1",
+      "-DVOXSHIFT_RESEARCH_NATURAL_SOURCE_MAGNITUDE=1",
+      "-DVOXSHIFT_RESEARCH_COMPACT_RNE_SPLINE_FACTORS=1",
+      "-DVOXSHIFT_RESEARCH_NATURAL_SINGLE_DIVIDE=1",
+      "-DVOXSHIFT_RESEARCH_BOUNDED_NATURAL_EXP=1",
+      "-DVOXSHIFT_RESEARCH_CONTROL_RATIO_MEMO=1",
+      "-DVOXSHIFT_STUDIO_RENDERER=0",
+      "-DVOXSHIFT_GUIDED_STEREO_RENDERER=0",
+      "-DVOXSHIFT_RUNTIME_PROFILE=3",
+      "-DVOXSHIFT_RESEARCH_PAIRED_REAL_FFT=1",
+      "-DVOXSHIFT_RESEARCH_CACHED_READ_SESSION=1",
+      "-DVOXSHIFT_RESEARCH_BINARY_SOURCE_PRODUCT=0",
+      "-DVOXSHIFT_RESEARCH_CERTIFIED_PERIODIC=0",
+      "-DVOXSHIFT_RESEARCH_BATCHED_PITCH_STARTUP=1",
+      "-DVOXSHIFT_RESEARCH_BOUNDED_COMPLEX_MAGNITUDE=1",
+      "-DVOXSHIFT_RESEARCH_CROSSING_RESULT_SNAPSHOT=1",
+      "-DVOXSHIFT_HYBRID_ANALYSIS_WORKER=0",
+      "-DVOXSHIFT_HOST_PROFILE=1",
+      "-DVOXSHIFT_HOST_PROFILE_TAG=\"voxshift-host38-storage-fix-offline\"",
+      "-DVOXSHIFT_HOST_PROFILE_DIRECTORY=\"/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-6q1mu1p3/reports\""
+    ],
+    "target_flags": {
+      "native": [
+        "-MD",
+        "-MF",
+        "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-6q1mu1p3/native.d"
+      ],
+      "arm32": [
+        "-MD",
+        "-MF",
+        "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-6q1mu1p3/arm32.d"
+      ],
+      "arm64": [
+        "-MD",
+        "-MF",
+        "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-6q1mu1p3/arm64.d"
+      ]
+    },
+    "returncode": 0,
+    "log": "build.log",
+    "artifacts": {
+      "build/FreqHeads - VST - VoxShift/VST/voxshift-arm32.so": {
+        "sha256": "dee174da0f4107002a1af93ee4409f3618b9c6ad7a86ab9eac762f4d891c109a",
+        "bytes": 705820
+      },
+      "build/FreqHeads - VST - VoxShift/VST/voxshift-arm64.so": {
+        "sha256": "ef31c2d9f3ffb078cce5e1a34c24b31fc343576f073d6e0f7483acf66261d17b",
+        "bytes": 860408
+      },
+      "build/native/voxshift.dylib": {
+        "sha256": "ce4b5a0bd7884bfda8f4e2115f7ac15f6a63379bf2fef28c8c4ea68e44704fb4",
+        "bytes": 234112
+      }
+    },
+    "dependencies": {
+      "native": {
+        "sha256": "3fa49a26f57351f3ed3ef41588b53069cf44a2e8dbd4fcce38ff601bb4ccf17c",
+        "profile_header_present": true
+      },
+      "arm32": {
+        "sha256": "99307683ba930a284ca151f23e6d1522b259a7bbe67273de91180c39823bc311",
+        "profile_header_present": true
+      },
+      "arm64": {
+        "sha256": "18e5ea8a9ad8a2eaefa1550e1f87e25f8c8c6df5127021169cd744e6d611e3aa",
+        "profile_header_present": true
+      }
+    },
+    "parameters13_programs7": true
+  },
+  "scratch_removed": true,
+  "completed_unix": 1798348718.9223921
+}

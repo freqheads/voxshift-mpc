@@ -1,0 +1,113 @@
+{
+  "schema": "voxshift-host38-load-crash-incident-template-v1",
+  "status": "HOST38_UNSAFE_ORIGINAL_PACKAGE_RESTORED_FORENSICS_PENDING",
+  "record_kind": "Known user-reported facts plus unfilled incident observations; not an execution authorization or a causal diagnosis.",
+  "report_received_by_local_worker_utc": null,
+  "user_report": {
+    "crash_count": 2,
+    "stage": "while loading Host38 on the MPC",
+    "actual_event_times_utc": null,
+    "exact_operator_steps": null,
+    "project_blank_attested": false,
+    "one_instance_attested": false,
+    "private_project_or_user_data_copied": false
+  },
+  "candidate": {
+    "package_sha256": "13294cab9f3fac7fdf1d0392492bf45b2b1a5362b0e16178e4bf9a39adb3cf15",
+    "package_bytes": 2460145,
+    "source_commit": "88a22930137584a4a77c6302efaabe6161fbc10c",
+    "shared_pin": "3ef60db5648d3bdf6fcd728e77b0e7751f8469e3",
+    "arm_binary_identities": {
+      "VST/voxshift-arm32.so": {
+        "sha256": "625f634d5326c9682be808df7ac5554b2e70a38cec92b7a4e5d19a97a9a1147b",
+        "bytes": 705724
+      },
+      "VST/voxshift-arm64.so": {
+        "sha256": "c87faa54ea0be224ca7bfc0db7e8c217805ee7cba488d63f2d259f1293e6745a",
+        "bytes": 859784
+      }
+    },
+    "local_package_retained_hash_verified": true,
+    "status": "UNSAFE_UNQUALIFIED",
+    "device_runtime_safety_accepted": false
+  },
+  "historical_deployment_facts": {
+    "remote_files_verified": 535,
+    "only_changed_files": [
+      "VST/voxshift-arm32.so",
+      "VST/voxshift-arm64.so"
+    ],
+    "all_533_nonbinary_preserved": true,
+    "supported_restart_doctor_list_success_was_recorded": true,
+    "service_active_after_restart_was_recorded": true,
+    "interpretation": "These earlier transfer/restart observations remain historical facts; subsequent user-reported load crashes prevent a hardware/runtime pass."
+  },
+  "rollback": {
+    "package_sha256": "906b1372c6c0edc6c568aa572ecbc5eefd7768595a41c50289ba81d0207733ab",
+    "package_bytes": 2104026,
+    "local_hash_verified_utc": null,
+    "ZIP_CRC_verified": true,
+    "package_retained": true,
+    "device_restore_owner": "root coordinator",
+    "device_restore_started": true,
+    "device_restore_receipt": "evidence/blocked-pitch/host38/incident01/recovery-summary.json",
+    "device_restore_result": "Original 535 files match previous SHA256/sizes; supported restart followed fresh saved-project confirmation; doctor/list succeeded and service was active/running.",
+    "device_restore_completed": true
+  },
+  "root_owned_forensic_observations": {
+    "MPC_OS_and_architecture": null,
+    "crash_times_utc": null,
+    "host_process_exit_signal_and_status": {
+      "application": "MPC",
+      "kernel_audit_signal_values": [
+        11,
+        11
+      ],
+      "faulting_instruction": null
+    },
+    "core_or_system_log_identities": null,
+    "profile_session_file_identities": null,
+    "latest_final_or_partial_session_status": null,
+    "symbolized_stack_or_faulting_instruction": null,
+    "loaded_instances_and_project_context": null,
+    "other_plugins_or_content_context": null,
+    "root_rollback_verification": "evidence/blocked-pitch/host38/incident01/recovery-summary.json",
+    "kernel_audit_signal_records_retained": 2,
+    "causal_mechanism_established": false,
+    "kernel_audit_event_times_utc": [
+      "2026-12-27T04:53:35.961000+00:00",
+      "2026-12-27T04:54:31.167000+00:00"
+    ]
+  },
+  "local_audit_limits": {
+    "no_device_call_by_this_worker": true,
+    "no_build_or_benchmark": true,
+    "no_core_pin_or_plan_edit": true,
+    "causal_mechanism_established": false,
+    "primary_timing_qualified": false,
+    "zero_miss_or_headroom_claim": false,
+    "listening_or_production_acceptance": false
+  },
+  "preserved_evidence": {
+    "preparation_and_failed_checks": "evidence/blocked-pitch/host38/preparation01",
+    "source_and_supplemental_text": "evidence/blocked-pitch/host38/preparation01/completed-scratch-closeout",
+    "installed_UI_composition": "evidence/blocked-pitch/host38/installed-ui-preparation02",
+    "deployment_summary": "evidence/blocked-pitch/host38/deployment01/summary.json",
+    "raw_SDK_logs_and_receipt": "Ignored measurements/blocked-pitch/host38/deployment01 retained; no private contents copied.",
+    "candidate_rollback_and_fixture": "All remain in workspace measurements unchanged.",
+    "prior_authorized_duplicate_export_cleanup": {
+      "occurred_before_crash_report": true,
+      "removed_archive_sha256": "50d04e00623d1c92a059e3c062da70f71a667059faa68f0639d923640572444a",
+      "removed_bytes": 2459436,
+      "all535_payload_members_were_verified_before_removal": true,
+      "payload_preserved_in_candidate_and_hash_manifests": true,
+      "cleanup_receipt": "evidence/blocked-pitch/host38/deployment01/cleanup.json"
+    },
+    "recovery_and_forensic_source_receipt": {
+      "path": "measurements/blocked-pitch/host38/load-crash01/incident.json",
+      "sha256": "4e83eed6b5baa10fce18f01487fd1923970b8b3a9b7ee2da5860c98ed9d08443"
+    }
+  },
+  "unknown_policy": "Null fields remain unfilled or not established in this sanitized record; the private source receipt may contain additional observations. Root cause remains undetermined. No crash detail or hardware pass is invented from recovery checks.",
+  "timestamp_policy": "Initial rounded worker timestamps were unverified placeholders and are null. Confirmed audit event timestamps below are distinct from the unknown exact operator sequence."
+}

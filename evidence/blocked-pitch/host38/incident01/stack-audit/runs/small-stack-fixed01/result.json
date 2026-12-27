@@ -1,0 +1,120 @@
+{
+  "schema": "voxshift-host38-small-stack-load-only-run-v1",
+  "scope": "Native macOS arm64 explicit pthread stack; exact frozen service via private-access fixture; no audio, prepare, hardware or performance measurement",
+  "platform": "macOS-26.7.3-arm64-arm-64bit-Mach-O",
+  "python": "/private/tmp/voxshift-host38/git-consumer-env/bin/python",
+  "dsp_lab": {
+    "package": "freqheads-dsp-lab",
+    "version": "1.2.0.dev36",
+    "source_commit": "3ef60db5648d3bdf6fcd728e77b0e7751f8469e3"
+  },
+  "source_sha256": "d5afab2ade4bf1b84a677f36917ec05643d068a092766be8290761301fe1977a",
+  "header_sha256": "3e980e7ac681f4cc0b0b43faef184738f1e8fe1c9d632aaf271e74c147838eb4",
+  "driver_sha256": "116fce3cf8a5c80135ce3e0f5fb9e7365613323fddce1d65041ac441fec2ce23",
+  "variant": "explicit isolated candidate",
+  "execution_order": [
+    524288,
+    131072
+  ],
+  "core_policy": "RLIMIT_CORE=0; alternate-stack fatal signal handler writes signal marker and exits128+signal",
+  "runtime_limit": "Actual Linux/MPC stack and crash PC unobserved; Docker daemon/qemu unavailable. No controlled-default pthread API on macOS; direct service seam used.",
+  "cases": [
+    {
+      "argv": [
+        "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-909xuvvr/service-stack-fixture",
+        "524288"
+      ],
+      "requested_stack_bytes": 524288,
+      "returncode": 0,
+      "stdout": "{\"schema\":\"voxshift-host38-small-stack-load-only-v1\",\"requested_stack_bytes\":524288,\"observed_stack_bytes\":536576,\"setup\":1,\"entry_error\":0,\"join_error\":0,\"sessions\":1,\"start_failures\":0,\"report_errors\":0,\"callbacks\":0,\"core_dump_limit\":0,\"audio_or_prepare_called\":false,\"service_body_unmodified\":true}\n",
+      "stderr": "SERVICE_ENTRY\n",
+      "classified": "pass",
+      "metadata": {
+        "schema": "voxshift-host38-small-stack-load-only-v1",
+        "requested_stack_bytes": 524288,
+        "observed_stack_bytes": 536576,
+        "setup": 1,
+        "entry_error": 0,
+        "join_error": 0,
+        "sessions": 1,
+        "start_failures": 0,
+        "report_errors": 0,
+        "callbacks": 0,
+        "core_dump_limit": 0,
+        "audio_or_prepare_called": false,
+        "service_body_unmodified": true
+      }
+    },
+    {
+      "argv": [
+        "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-909xuvvr/service-stack-fixture",
+        "131072"
+      ],
+      "requested_stack_bytes": 131072,
+      "returncode": 0,
+      "stdout": "{\"schema\":\"voxshift-host38-small-stack-load-only-v1\",\"requested_stack_bytes\":131072,\"observed_stack_bytes\":143360,\"setup\":1,\"entry_error\":0,\"join_error\":0,\"sessions\":1,\"start_failures\":0,\"report_errors\":0,\"callbacks\":0,\"core_dump_limit\":0,\"audio_or_prepare_called\":false,\"service_body_unmodified\":true}\n",
+      "stderr": "SERVICE_ENTRY\n",
+      "classified": "pass",
+      "metadata": {
+        "schema": "voxshift-host38-small-stack-load-only-v1",
+        "requested_stack_bytes": 131072,
+        "observed_stack_bytes": 143360,
+        "setup": 1,
+        "entry_error": 0,
+        "join_error": 0,
+        "sessions": 1,
+        "start_failures": 0,
+        "report_errors": 0,
+        "callbacks": 0,
+        "core_dump_limit": 0,
+        "audio_or_prepare_called": false,
+        "service_body_unmodified": true
+      }
+    }
+  ],
+  "build": {
+    "argv": [
+      "/private/tmp/dsp-lab-magnitude25-tools/c++",
+      "-std=c++17",
+      "-O2",
+      "-fno-fast-math",
+      "-pthread",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-pedantic",
+      "-I/private/tmp/voxshift-host38/small-stack-fixed01",
+      "-I/private/tmp/voxshift-host38/git-consumer-env/lib/python3.13/site-packages/dsp_lab/include",
+      "-MD",
+      "-MF",
+      "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-909xuvvr/native.d",
+      "-DVOXSHIFT_HOST_PROFILE_DIRECTORY=\"/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-909xuvvr/reports\"",
+      "/private/tmp/voxshift-host38/small-stack-fixed01/service-stack-fixture.cpp",
+      "-o",
+      "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-909xuvvr/service-stack-fixture"
+    ],
+    "returncode": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "used_header_dependency": "/private/tmp/voxshift-host38/small-stack-fixed01/VoxShiftHostProfile.h",
+  "used_header_sha256": "3e980e7ac681f4cc0b0b43faef184738f1e8fe1c9d632aaf271e74c147838eb4",
+  "binary_sha256": "3e0f4b6f48aaec6f6c8ed2bdc24a6d9c0aaec1be8b36969d91f6783baa32b4c7",
+  "inspection": {
+    "binary": "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-909xuvvr/service-stack-fixture",
+    "sha256": "3e0f4b6f48aaec6f6c8ed2bdc24a6d9c0aaec1be8b36969d91f6783baa32b4c7",
+    "command": [
+      "/usr/bin/objdump",
+      "-d",
+      "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-909xuvvr/service-stack-fixture"
+    ],
+    "dsp_lab": {
+      "package": "freqheads-dsp-lab",
+      "version": "1.2.0.dev36",
+      "source_commit": "3ef60db5648d3bdf6fcd728e77b0e7751f8469e3"
+    },
+    "stderr": ""
+  },
+  "status": "completed; inspect independent pass/fault outcomes",
+  "owned_workspace_removed": true
+}
