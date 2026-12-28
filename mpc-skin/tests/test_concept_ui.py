@@ -1002,6 +1002,9 @@ class SkinAssetsTests(unittest.TestCase):
         self.assertLess(cap.height,layout['fader'][3])
 
     def test_static_art_is_original_outside_composited_controls(self):
+        sys.path.insert(0,str(ROOT/'mpc-skin/scripts'))
+        from concept_art import BRAND_PLATE_BOX, bounds
+
         root=ROOT/'plugins/VoxShift/skins'
         layout=json.loads((root/'concept-layout.json').read_text())
         original=np.asarray(Image.open(ROOT/'mpc-skin/artwork-input/concept.png').convert('RGBA').resize((1280,628),Image.Resampling.LANCZOS))
@@ -1014,6 +1017,7 @@ class SkinAssetsTests(unittest.TestCase):
         boxes.extend(layout.get('meter_footprints',{}).values())
         boxes.extend(label['bounds'] for label in layout.get('meter_scale',{}).get('labels',[]))
         boxes.append(layout['fader'])
+        boxes.append(bounds(BRAND_PLATE_BOX))
         for x,y,w,h in boxes:keep[max(0,y-4):y+h+4,max(0,x-4):x+w+4]=False
         np.testing.assert_array_equal(original[keep],background[keep])
 

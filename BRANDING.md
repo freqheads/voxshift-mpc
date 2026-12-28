@@ -1,7 +1,8 @@
 # FreqHeads branding
 
-`mpc-skin/assets/freqheads-logo.png` reuses the existing FreqHeads logo
-from the owner's Focus project. It is included unchanged and scaled at runtime.
+`mpc-skin/assets/freqheads-logo.png` contains the official FreqHeads logo
+with the purple-to-orange waveform. The skin generator composites it into the
+MPC panel over the local clean plate in `mpc-skin/artwork-input/concept-logo-plate.png`.
 
 `mpc-skin/artwork-input/concept.png` is AI-generated concept artwork created
 for this project with that logo as a reference. It illustrates a proposed visual
