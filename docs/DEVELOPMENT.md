@@ -105,9 +105,10 @@ This section applies to Studio builds. Rolling builds have their own zero-queue
 transport and omit the Studio latency-policy vendor extension and metadata
 worker; never force a 0/2,048-only selector onto another engine.
 
-Native MPC creation selects `AdaptiveNeutral`; VST3 and bare C++ wrapper
-instances default to `FixedStudio`. A genuinely neutral Transpose reset starts
-direct in the native policy. Nonzero effective Pitch/Formant, hidden linked
+MPC, VST3 and bare C++ wrapper instances default to `FixedStudio`.
+The appended non-automatable `live` control (native index 13, VST3 index 8)
+requests `AdaptiveNeutral` at the next callback. State v4 saves it; older states
+restore Live off. Presets preserve this workflow choice. A genuinely neutral Transpose reset starts direct with Live enabled. Nonzero effective Pitch/Formant, hidden linked
 legacy targets, Quantize and Robot retain the original shifted output. Do not
 classify tuning modes from a temporary voiced decision or visible knobs alone.
 
@@ -143,11 +144,11 @@ and never fit gain or timing to obtain a pass.
 
 ## Keep hosts and state compatible
 
-Preserve the native `FzhR` identity, all 13 MPC parameter IDs/order, seven factory
+Preserve the native `FzhR` identity, all 14 MPC parameter IDs/order, seven factory
 programs and accepted state envelopes. Indices 0–10 retain their released IDs;
 `clip_left` and `clip_right` are appended telemetry at 11/12. Adding those fields
 does not change the SDK envelope or extra-state versions. VST3 has its own format identity and
-state container, with the same eight sonic control IDs and host programs.
+state container, with the same eight sonic control IDs, Live switch and host programs.
 Do not repurpose an existing ID to mean a different control. Link snaps Formant
 to Pitch on enable and mirrors either changed gesture into the exact same
 normalized value on both controls, including both range endpoints. The canonical
@@ -159,10 +160,10 @@ State recall restores controls and initializes DSP history; it does not resume
 private phase/delay history. Test edited-program save/restore as well as stock
 presets. Exercise automation and state through the actual format adapter:
 a direct `Engine` render cannot validate host parameter delivery or notifications.
-Latency policy adds no audio parameter or serialized field: the 13 native IDs,
-SDK envelope version 2, extra-state version 3 and VST3 XML version 3 remain
-unchanged. Restoring controls resets the route according to the instance's
-selected adapter policy; it does not serialize a partly completed fade.
+The Live switch appends native ID `live` at index 13 and VST3 index 8.
+SDK envelope version 2 is unchanged; extra-state and VST3 XML versions are 4.
+Older states restore Live off. Restoring controls resets the route according to
+the saved switch; it does not serialize a partly completed fade.
 
 ## Respect real-time boundaries
 

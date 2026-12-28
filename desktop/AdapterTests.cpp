@@ -131,7 +131,7 @@ static void checkLegacyState(){
         require(restored.getNormalised(1)==loaded.getNormalised(1)&&restored.getNormalised(2)==loaded.getNormalised(2)
             &&restored.linkedEngineOffset()==oldFormant,"Current native state lost migrated target");
         std::vector<uint8_t> extra;restored.saveExtraState(extra);
-        require(extra.size()==6&&extra[0]==3,"Native extra-state schema version wrong");
+        require(restored.numParams()>13 ? extra.size()==7&&extra[0]==4 : extra.size()==6&&extra[0]==3,"Native extra-state schema version wrong");
 #if VOXSHIFT_DEFAULT_PROCESSOR
         vox::Controls expected;
         expected.pitch=pitch;expected.formant=oldFormant;expected.link=true;
@@ -177,8 +177,8 @@ int main(int argc, char** argv) {
         auto processor = std::unique_ptr<juce::AudioProcessor>(createPluginFilter());
         require(processor->getName() == "VoxShift", "Wrong product name");
         require(processor->getNumPrograms() == 7, "Seven factory programs required");
-        require(processor->getParameters().size() == 8, "Eight stable audio controls required");
         VoxShift native;
+        require(processor->getParameters().size() == (native.numParams()>13 ? 9 : 8), "Stable sound controls plus optional Live required");
         require(processor->getLatencySamples()==native.info().latencySamples,"Constructor latency differs from selected native processor");
 #if VOXSHIFT_DEFAULT_PROCESSOR
         require(native.info().latencySamples==2048,"Changed default Studio constructor latency");
@@ -199,6 +199,43 @@ int main(int argc, char** argv) {
 #else
         std::cout << "PASS 15 selected-processor legacy native state/control cohorts; Studio-only internal-engine sound oracle is not applicable to the explicit processor source\n";
 #endif
+        if (native.numParams() > 13) {
+            auto liveProcessor = std::unique_ptr<juce::AudioProcessor>(createPluginFilter());
+            require(liveProcessor->getParameters()[8]->getValue()==0,"Live must default off");
+            liveProcessor->setRateAndBufferSizeDetails(48000,128);
+            liveProcessor->prepareToPlay(48000,128);
+            juce::AudioBuffer<float> quiet(2,128); quiet.clear();
+            juce::MidiBuffer midi;
+            auto waitForLatency = [&](int samples) {
+                const auto deadline=std::chrono::steady_clock::now()+std::chrono::seconds(1);
+                while (liveProcessor->getLatencySamples()!=samples && std::chrono::steady_clock::now()<deadline)
+                    dispatchTimers();
+                require(liveProcessor->getLatencySamples()==samples,"Live route latency notification timed out");
+            };
+            liveProcessor->getParameters()[8]->setValueNotifyingHost(1);
+            for (int block=0;block<128;++block) {quiet.clear();liveProcessor->processBlock(quiet,midi);}
+            dispatchTimers();
+#if VOXSHIFT_STUDIO_RENDERER
+            waitForLatency(0);
+#endif
+            juce::MemoryBlock liveState;liveProcessor->getStateInformation(liveState);
+            liveProcessor->getParameters()[8]->setValueNotifyingHost(0);
+            for (int block=0;block<128;++block) {quiet.clear();liveProcessor->processBlock(quiet,midi);}
+            dispatchTimers();
+            waitForLatency(native.info().latencySamples);
+            liveProcessor->setStateInformation(liveState.getData(),int(liveState.getSize()));
+            require(liveProcessor->getParameters()[8]->getValue()==1,"Live state was not recalled");
+            liveProcessor->setCurrentProgram(1);
+            require(liveProcessor->getParameters()[8]->getValue()==1,"Sound preset changed Live choice");
+            for (int oldVersion : {1,2,3}) {
+                auto xml=juce::AudioProcessor::getXmlFromBinary(liveState.getData(),int(liveState.getSize()));
+                xml->setAttribute("version",oldVersion);xml->removeAttribute("live");
+                juce::MemoryBlock oldState;juce::AudioProcessor::copyXmlToBinary(*xml,oldState);
+                liveProcessor->getParameters()[8]->setValueNotifyingHost(1);
+                liveProcessor->setStateInformation(oldState.getData(),int(oldState.getSize()));
+                require(liveProcessor->getParameters()[8]->getValue()==0,"Old project did not restore Live off");
+            }
+        }
         processor->setCurrentProgram(4);
         processor->getParameters()[0]->setValueNotifyingHost(.2712345f);
         processor->getParameters()[2]->setValueNotifyingHost(.713579f);
@@ -469,7 +506,7 @@ int main(int argc, char** argv) {
             }
             juce::MemoryBlock currentState;processor->getStateInformation(currentState);
             auto currentXml=juce::AudioProcessor::getXmlFromBinary(currentState.getData(),int(currentState.getSize()));
-            require(currentXml->getIntAttribute("version")==3&&float(currentXml->getDoubleAttribute("linkedOffset"))==offset,"Legacy VST3 linked offset not saved in schema3");
+            require(currentXml->getIntAttribute("version")==4&&float(currentXml->getDoubleAttribute("linkedOffset"))==offset,"Legacy VST3 linked offset not saved in schema3");
             const std::array<float,2> before{normalized(1),normalized(2)};
             processor->setCurrentProgram(2);processor->setStateInformation(currentState.getData(),int(currentState.getSize()));
             pair(before[0],before[1]);set(3,1);set(1,before[0]);set(2,before[1]);
@@ -553,6 +590,18 @@ int main(int argc, char** argv) {
         button("LINK").triggerClick(); pump();
         require(!button("LINK").getToggleState() && processor->getParameters()[3]->getValue() == 0.0f,
                 "Second Link click did not clear the light and native control");
+        if (processor->getParameters().size() > 8) {
+        require(normalized(8)==0,"New instances must default to Offline");
+        button("LIVE").triggerClick(); pump();
+        require(normalized(8)==1,"Live switch did not enable adaptive mode");
+        juce::MemoryBlock liveState;
+        processor->getStateInformation(liveState);
+        button("LIVE").triggerClick(); pump();
+        require(normalized(8)==0,"Live switch did not return to Offline");
+        processor->setStateInformation(liveState.getData(),int(liveState.getSize())); pump();
+        require(normalized(8)==1,"Project recall lost Live mode");
+        set(8,0); pump();
+        }
         button("BYPASS").triggerClick(); pump();
         require(button("BYPASS").getToggleState() && processor->getParameters()[7]->getValue() == 1.0f,
                 "Bypass editor binding failed");

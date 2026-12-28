@@ -7,6 +7,9 @@
 #include <cmath>
 #include <cerrno>
 #include <cstdlib>
+#include <type_traits>
+#include <utility>
+#include <vector>
 
 #undef MPC_PLUGIN_ENTRY
 #define MPC_PLUGIN_ENTRY(PluginClass)
@@ -16,7 +19,17 @@
 #include VOXSHIFT_PROCESSOR_SOURCE
 
 namespace {
-constexpr int audioParameterCount = 8;
+constexpr int audioParameterCount = 9;
+// Frozen processor sources can predate the optional latency API and Live ID.
+template<class T, class = void> struct LatencyAdapter {
+    static constexpr bool supported = false;
+    static int samples(const T& source) { return source.info().latencySamples; }
+};
+template<class T> struct LatencyAdapter<T, std::void_t<
+    decltype(T::supportsAdaptiveLatency()), decltype(std::declval<const T&>().appliedLatencySamples())>> {
+    static constexpr bool supported = T::supportsAdaptiveLatency();
+    static int samples(const T& source) { return source.appliedLatencySamples(); }
+};
 
 // Native control state is authoritative, including same-value linked movement.
 // No per-block write-back may overwrite it.
@@ -48,6 +61,7 @@ public:
     float getDefaultValue() const override { return spec.toNormalised(spec.def); }
     const juce::NormalisableRange<float>& getNormalisableRange() const override { return range; }
     bool isDiscrete() const override { return spec.kind != mpc::Param::Kind::Float; }
+    bool isAutomatable() const override { return spec.automatable; }
     bool isBoolean() const override { return spec.kind == mpc::Param::Kind::Bool; }
     int getNumSteps() const override {
         if (spec.kind == mpc::Param::Kind::Bool) return 2;
@@ -83,11 +97,14 @@ public:
         : AudioProcessor(BusesProperties()
               .withInput("Input", juce::AudioChannelSet::stereo(), true)
               .withOutput("Output", juce::AudioChannelSet::stereo(), true)) {
-        for (int i = 0; i < audioParameterCount; ++i) {
-            parameters[static_cast<size_t>(i)] = new VoxParameter(dsp, i, notificationsPending);
-            addParameter(parameters[static_cast<size_t>(i)]);
+        const int count = dsp.numParams() > 13 && dsp.param(13).id == "live" ? audioParameterCount : 8;
+        parameters.reserve(static_cast<size_t>(count));
+        for (int i = 0; i < count; ++i) {
+            auto* parameter = new VoxParameter(dsp, i == 8 ? 13 : i, notificationsPending);
+            parameters.push_back(parameter);
+            addParameter(parameter);
         }
-        setLatencySamples(dsp.info().latencySamples);
+        setLatencySamples(LatencyAdapter<VoxShift>::samples(dsp));
         startTimerHz(30);
     }
     ~VoxShiftProcessor() override {
@@ -120,7 +137,7 @@ public:
 #endif
         dsp.prepare(sampleRate, maximumBlockSize);
         resetPending.store(false, std::memory_order_release);
-        setLatencySamples(dsp.info().latencySamples);
+        setLatencySamples(LatencyAdapter<VoxShift>::samples(dsp));
 #if VOXSHIFT_HYBRID_ANALYSIS_WORKER
         dsp.startPitchAnalysisWorker();
 #endif
@@ -151,7 +168,7 @@ public:
     }
     void getStateInformation(juce::MemoryBlock& destination) override {
         juce::XmlElement state("VOXSHIFT_VST3");
-        state.setAttribute("version", 3);
+        state.setAttribute("version", 4);
         state.setAttribute("program", getCurrentProgram());
         state.setAttribute("linkedOffset", static_cast<double>(dsp.linkedEngineOffset()));
         for (const auto* parameter : parameters)
@@ -163,11 +180,12 @@ public:
         const auto state = getXmlFromBinary(data, size);
         if (state == nullptr || !state->hasTagName("VOXSHIFT_VST3")) return;
         const auto version = state->getStringAttribute("version");
-        if (version != "1" && version != "2" && version != "3") return;
+        if (version != "1" && version != "2" && version != "3" && version != "4") return;
         const int program = state->getIntAttribute("program", -1);
         if (program < 0 || program >= getNumPrograms() || state->getStringAttribute("program") != juce::String(program)) return;
         std::array<float, audioParameterCount> values{};
         for (size_t i = 0; i < parameters.size(); ++i) {
+            if (i == 8 && version != "4") continue; // Older projects open Offline.
             if (!state->hasAttribute(parameters[i]->paramID)) return;
             const auto encoded = state->getStringAttribute(parameters[i]->paramID).trim().toStdString();
             char* end = nullptr;
@@ -191,11 +209,14 @@ public:
             // its exact Float for static sound; bulk restore equalises the knobs.
             linkedOffset = parameters[2]->spec.toPlain(values[2]);
         }
-        if (version == "3" && values[3] >= .5f && values[1] != values[2]) return;
+        if ((version == "3" || version == "4") && values[3] >= .5f && values[1] != values[2]) return;
         // Validate the entire schema before touching any control. Engine history
         // is reset on the next audio callback, never from the host/UI writer.
         dsp.setProgram(program);
-        dsp.setVisibleControlState(values, linkedOffset);
+        std::array<float, 8> soundValues{};
+        std::copy_n(values.begin(), 8, soundValues.begin());
+        dsp.setVisibleControlState(soundValues, linkedOffset);
+        if (parameters.size() > 8) dsp.setNormalised(13, values[8]);
         currentProgram.store(program, std::memory_order_relaxed);
         programNotificationPending.store(true, std::memory_order_release);
         notificationsPending.store(true, std::memory_order_release);
@@ -209,6 +230,9 @@ public:
     float linkedEngineOffset() const { return dsp.linkedEngineOffset(); }
 private:
     void timerCallback() override {
+        // Host latency notifications belong to the message thread.
+        if (LatencyAdapter<VoxShift>::supported && getLatencySamples() != LatencyAdapter<VoxShift>::samples(dsp))
+            setLatencySamples(LatencyAdapter<VoxShift>::samples(dsp));
         const bool controlsChanged = notificationsPending.exchange(false, std::memory_order_acq_rel);
         const bool programChanged = programNotificationPending.exchange(false, std::memory_order_acq_rel);
         if (!controlsChanged && !programChanged) return;
@@ -249,7 +273,7 @@ private:
     VoxShift dsp;
     std::atomic<bool> notificationsPending{false};
     std::atomic<bool> programNotificationPending{false};
-    std::array<VoxParameter*, audioParameterCount> parameters{};
+    std::vector<VoxParameter*> parameters;
     std::atomic<int> currentProgram{0};
     std::atomic<bool> resetPending{false};
 };
@@ -320,6 +344,13 @@ public:
         link.setButtonText("LINK"); bypass.setButtonText("BYPASS");
         link.setClickingTogglesState(true); bypass.setClickingTogglesState(true);
         addAndMakeVisible(link); addAndMakeVisible(bypass);
+        live.setButtonText("LIVE");live.setClickingTogglesState(true);
+        live.setEnabled(LatencyAdapter<VoxShift>::supported);
+        live.setTooltip("On: adaptive monitoring. Off: original delayed engine.");
+        if (processor.getParameters().size() > 8) {
+            addAndMakeVisible(live);
+            liveAttachment = std::make_unique<juce::ButtonParameterAttachment>(processor.parameter(8), live, nullptr);
+        }
         linkAttachment = std::make_unique<juce::ButtonParameterAttachment>(processor.parameter(3), link, nullptr);
         bypassAttachment = std::make_unique<juce::ButtonParameterAttachment>(processor.parameter(7), bypass, nullptr);
         link.onClick = [this] { refreshLinkedKnobs(); };
@@ -383,6 +414,7 @@ public:
         output.setBounds(bounds(810, 190, 80, 204));
         for (int i = 0; i < 3; ++i) modes[static_cast<size_t>(i)].setBounds(bounds(35+i*150, 413, 140, 34));
         link.setBounds(bounds(540, 413, 100, 34)); bypass.setBounds(bounds(655, 413, 120, 34));
+        live.setBounds(bounds(790, 413, 85, 34));
         previous.setBounds(bounds(535, 65, 38, 34)); presets.setBounds(bounds(580, 65, 285, 34)); next.setBounds(bounds(872, 65, 38, 34));
     }
 private:
@@ -408,10 +440,10 @@ private:
     juce::Slider output;
     std::array<std::unique_ptr<juce::SliderParameterAttachment>, 4> attachments;
     std::unique_ptr<juce::SliderParameterAttachment> outputAttachment;
-    juce::TextButton link, bypass, previous, next;
+    juce::TextButton link, bypass, live, previous, next;
     std::array<juce::TextButton, 3> modes;
     juce::ComboBox presets;
-    std::unique_ptr<juce::ButtonParameterAttachment> linkAttachment, bypassAttachment;
+    std::unique_ptr<juce::ButtonParameterAttachment> linkAttachment, bypassAttachment, liveAttachment;
 };
 }
 

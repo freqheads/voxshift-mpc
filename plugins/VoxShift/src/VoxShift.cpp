@@ -59,7 +59,7 @@ public:
     static constexpr int pitchAnalysisWorkerMagic=MPC_FOURCC('V','x','P','w');
 #endif
 private:
-    enum{Output,Pitch,Formant,Link,Mode,Drive,Mix,Bypass,MeterL,MeterR,Preset,ClipL,ClipR};voxshift_detail::SelectedEngine engine_;
+    enum{Output,Pitch,Formant,Link,Mode,Drive,Mix,Bypass,MeterL,MeterR,Preset,ClipL,ClipR,Live};voxshift_detail::SelectedEngine engine_;
     std::atomic<int> latencyPolicy_{int(LatencyPolicy::FixedStudio)};
     std::atomic<int> appliedLatency_{voxshift_detail::initialLatencySamples},publishedLatency_{voxshift_detail::initialLatencySamples};
     std::atomic<bool> suspended_{true},processing_{false},nativeOpened_{false},stopLatencyWorker_{false};
@@ -142,7 +142,7 @@ private:
         latencyWorker_.join();return true;
     }
     bool startNativeLatencyWorker(){
-        if(!adaptivePolicy()||latencyWorker_.joinable())return true;
+        if(!supportsAdaptiveLatency()||latencyWorker_.joinable())return true;
         stopLatencyWorker_.store(false,std::memory_order_release);
         try{
             latencyWorker_=std::thread([this]{
@@ -156,13 +156,14 @@ private:
         }catch(...){
             // Creation happens only at quiescent open/policy selection.
             // Preserve an honest delayed mode if notifications are unavailable.
+            set(Live,0.f);
             latencyPolicy_.store(int(LatencyPolicy::FixedStudio),std::memory_order_release);
             resetRoute(controls());
             return false;
         }
     }
     void beginStudioIfRequested(const vox::Controls& controls){
-        if(route_!=Route::Direct||voxshift_detail::neutralTargets<voxshift_detail::SelectedEngine>(controls))return;
+        if(route_!=Route::Direct||(adaptivePolicy()&&voxshift_detail::neutralTargets<voxshift_detail::SelectedEngine>(controls)))return;
         // This scan runs once for this route change, before consuming any new
         // input in the callback. A queued hit must not be silently discarded.
         if(voxshift_detail::queuedPeak(engine_)<=1.e-8f){
@@ -225,6 +226,7 @@ private:
         // without requesting a page rebuild from control/audio callbacks.
         for(int index=Output;index<=Bypass;++index)notifyHostParameterChanged(index);
         notifyHostParameterChanged(Preset);
+        notifyHostParameterChanged(Live);
     }
     void coupleGesture(int index){
         // Nested native setters below must not interpret their own mirror as
@@ -293,6 +295,8 @@ public:
         auto clipLeft=mpc::boolParam("clip_left","Output Clip L",false);
         clipLeft.automatable=false;addParam(clipLeft);
         auto clipRight=clipLeft;clipRight.id="clip_right";clipRight.name="Output Clip R";addParam(clipRight);
+        // Append the switch without moving any released control or telemetry.
+        auto live=mpc::boolParam("live","Live",false);live.automatable=false;addParam(live);
         addProgram("Neutral",{0,0,0,0,0,0,100,0});
         addProgram("Deep House",{-3,-12,-3,0,0,15,55,0});
         addProgram("High Double",{-3,12,2,0,0,5,35,0});
@@ -461,8 +465,8 @@ public:
         return LatencyPolicy(latencyPolicy_.load(std::memory_order_acquire));
     }
     int appliedLatencySamples()const noexcept{return appliedLatency_.load(std::memory_order_acquire);}
-    // Quiescent setup only. Native factory chooses AdaptiveNeutral; embedded
-    // desktop processors retain FixedStudio unless an adapter selects otherwise.
+    // Quiescent vendor setup. The UI switch is sampled by the audio callback;
+    // every format defaults to the original FixedStudio path.
     bool selectLatencyPolicy(LatencyPolicy policy){
         if(!supportsAdaptiveLatency())return false;
         if((policy!=LatencyPolicy::FixedStudio&&policy!=LatencyPolicy::AdaptiveNeutral)||
@@ -472,10 +476,11 @@ public:
         if(!stopNativeLatencyWorker()){
             publishingLatency_.clear(std::memory_order_release);return false;
         }
+        set(Live,policy==LatencyPolicy::AdaptiveNeutral?1.f:0.f);
         latencyPolicy_.store(int(policy),std::memory_order_release);
         reset();
         bool result=true;
-        if(nativeOpened_.load(std::memory_order_acquire)&&adaptivePolicy())result=startNativeLatencyWorker();
+        if(nativeOpened_.load(std::memory_order_acquire))result=startNativeLatencyWorker();
         synchronizeLatencyClaimed();
         publishingLatency_.clear(std::memory_order_release);
         return result;
@@ -589,6 +594,7 @@ public:
 #endif
     }
     void reset()override{
+        latencyPolicy_.store(int(supportsAdaptiveLatency()&&getBool(Live)?LatencyPolicy::AdaptiveNeutral:LatencyPolicy::FixedStudio),std::memory_order_release);
         const auto state=controls();engine_.reset(state);resetRoute(state);
         meterL_=meterR_=0;meterClipL_=meterClipR_=false;meterClock_=0;publishMeters();
     }
@@ -630,14 +636,16 @@ public:
     float linkedEngineOffset()const{return getBool(Link)?linkedOffset_.load(std::memory_order_relaxed):0;}
     float linkedFormantTarget()const{return getBool(Link)?get(Pitch)+linkedEngineOffset():get(Formant);}
     void saveExtraState(std::vector<uint8_t>& out)override{
-        out.push_back(3);out.push_back(uint8_t(getInt(Preset)));
+        out.push_back(4);out.push_back(uint8_t(getInt(Preset)));
         const float offset=linkedEngineOffset();uint32_t bits;std::memcpy(&bits,&offset,4);
         for(int i=0;i<4;++i)out.push_back(uint8_t(bits>>(8*i)));
+        out.push_back(getBool(Live)?1:0);
     }
     void loadExtraState(const uint8_t* data,size_t size)override{
         const bool legacyEmpty=size==0;
         const bool legacyV1=size==2&&data&&data[0]==1&&data[1]<7;
-        const bool withOffset=size==6&&data&&(data[0]==2||data[0]==3)&&data[1]<7;
+        const bool current=size==7&&data&&data[0]==4&&data[1]<7&&data[6]<=1;
+        const bool withOffset=current||(size==6&&data&&(data[0]==2||data[0]==3)&&data[1]<7);
         if(!legacyEmpty&&!legacyV1&&!withOffset){refreshLinkedControls();return;}
         std::array<float,8> edited{};for(int i=0;i<8;++i)edited[size_t(i)]=getNormalised(i);
         const float oldFormant=get(Formant);
@@ -653,6 +661,7 @@ public:
             offset=oldFormant;
         }
         BulkControls scope(bulkControls_);
+        set(Live,current?float(data[6]):0.f);
         setProgram(withOffset||legacyV1?data[1]:getInt(Preset));
         setVisibleControlState(edited,offset);
         publishCurrentControls();
@@ -681,15 +690,17 @@ public:
             ~AudioScope(){active.store(false,std::memory_order_release);}
         } scope(processing_);
         auto c=controls();c.bypass=c.bypass||forceBypass;
+        // Apply the requested mode on the audio owner without resetting history.
+        latencyPolicy_.store(int(supportsAdaptiveLatency()&&getBool(Live)?LatencyPolicy::AdaptiveNeutral:LatencyPolicy::FixedStudio),std::memory_order_release);
         const bool adaptive=adaptivePolicy();
-        if(adaptive)beginStudioIfRequested(c);
+        if(supportsAdaptiveLatency())beginStudioIfRequested(c);
         for(int i=0;i<ctx.numFrames;++i){
             const float l=ctx.inputs&&ctx.numInputs>0&&ctx.inputs[0]?ctx.inputs[0][i]:0;
             const float r=ctx.inputs&&ctx.numInputs>1&&ctx.inputs[1]?ctx.inputs[1][i]:l;
             float a,b;engine_.tick(l,r,a,b,c);
-            if(adaptive){
-                float directL=0,directR=0;
-                voxshift_detail::immediate(engine_,directL,directR);
+            float directL=0,directR=0;
+            if(supportsAdaptiveLatency())voxshift_detail::immediate(engine_,directL,directR);
+            if(supportsAdaptiveLatency()&&(adaptive||route_!=Route::Studio)){
                 const float inputPeak=std::isfinite(l)&&std::isfinite(r)?std::max(std::fabs(l),std::fabs(r))
                     :std::numeric_limits<float>::infinity();
                 const float outputPeak=std::max(std::max(std::fabs(a),std::fabs(b)),
@@ -726,7 +737,6 @@ namespace mpc::detail {
 // Exact-match overload selected by the SDK entry macro. The SDK still owns the
 // complete AEffect layout, allocation, ABI aliases and ordinary dispatch.
 inline AEffect* createEffect(VoxShift* plugin,audioMasterCallback host){
-    if(VoxShift::supportsAdaptiveLatency())plugin->selectLatencyPolicy(VoxShift::LatencyPolicy::AdaptiveNeutral);
     auto* effect=createEffect(static_cast<Plugin*>(plugin),host);
     if(effect)effect->dispatcher=&VoxShift::nativeDispatcher;
 #if VOXSHIFT_HOST_PROFILE

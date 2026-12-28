@@ -13,9 +13,8 @@ see [build options](BUILD.md#experimental-rolling-builds).
 ## Start clean
 
 Select **Neutral**. Pitch and Formant start at 0 st, Drive at 0%, Mix at 100%,
-and Output at 0 dB. Link and Bypass are off. Start with this preset before
-playing for direct, unshifted monitoring on MPC, with no added plugin delay.
-The Studio VST3 version keeps its fixed processing delay described below.
+and Output at 0 dB. Link and Bypass are off. New instances start with **Live off**, using the original delayed engine.
+Enable **Live** for adaptive monitoring in either the MPC or VST3 interface.
 
 Play a representative phrase, then change one control at a time. Match the
 output level when comparing a processed sound with Bypass.
@@ -111,7 +110,7 @@ an illuminated state when active.
 | --- | --- |
 | 13–16 | Pitch, Formant, Drive, Mix |
 | 9–12 | Output, Link, Mode, Bypass |
-| 5 | Preset |
+| 5–6 | Preset, Live |
 
 The MPC's bank controls expose these assignments on models with fewer physical
 knobs. VST3 uses its desktop editor and host automation instead of MPC Q-Links.
@@ -125,7 +124,11 @@ but is not a limiter, and strong settings can add high-frequency aliasing.
 
 ## Latency and input limits
 
-On MPC, a clean **Neutral** preset starts direct monitoring: **Transpose**,
+**Live off** is the default on MPC and VST3: all settings use the
+original **2,048-sample** delay. The on/off switch is saved with your project,
+independently of sound presets. Older projects open with Live off.
+
+With **Live on**, a clean **Neutral** preset starts direct monitoring: **Transpose**,
 **Pitch 0** and **Formant 0** add no plugin buffering delay. Drive, Mix, Output
 and Bypass remain available. Older linked settings can retain a saved formant
 target, so choose Neutral to start clean.
@@ -139,8 +142,8 @@ delayed path active. Selecting Neutral gives a fresh start. Changing into a
 shift during sound uses a 5 ms transition between the two timings and may
 briefly color an attack.
 
-The default Studio VST3 keeps 2,048 samples in every mode, including dry Mix and Bypass. The
-2,048-sample path has these delays:
+Live off keeps 2,048 samples in every mode, including dry Mix and Bypass.
+The 2,048-sample path has these delays:
 
 | Sample rate | Delay |
 | --- | ---: |

@@ -30,10 +30,9 @@ can make pitch and envelope estimates ambiguous; clean monophonic input is the
 most useful starting point.
 
 The original shifted engine retains **2,048 samples**: about 46.4 ms at
-44.1 kHz, 42.7 ms at 48 kHz and 21.3 ms at 96 kHz. VST3 and bare C++ wrapper
-instances keep this fixed timeline, including dry Mix and Bypass.
+44.1 kHz, 42.7 ms at 48 kHz and 21.3 ms at 96 kHz. All formats default to this fixed timeline (Live off), including dry Mix and Bypass.
 
-The new native MPC default is `AdaptiveNeutral`. A reset in genuinely neutral
+The opt-in Live switch selects `AdaptiveNeutral` on MPC and VST3. A reset in genuinely neutral
 Transpose starts with no added buffering delay. Shifted targets, Quantize,
 Robot and retained nonzero legacy formant targets use the original path.
 After shifting, direct output returns only once neutral settings have settled

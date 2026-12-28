@@ -427,6 +427,15 @@ def validate_observation(value, observer_version=1):
 
 def research_host_macro0_wrapper_source(text):
     """Remove only the known ten flat native host38 diagnostic sections."""
+    # Production Live/state-v4 controls must not alter historical research
+    # generation. Admit this exact revision, then use the explicit old freeze.
+    if 'auto live=mpc::boolParam("live","Live",false);' in text:
+        if hashlib.sha256(text.encode()).hexdigest() != '07d5682eb1fed33cb30010e7ad435d07e237490d975ba1c8a53ff740efc6607f':
+            raise ValueError('Unexpected Live-switch wrapper revision')
+        frozen = (ROOT / 'comparison/templates/VoxShift-pre-live-switch.cpp').read_bytes()
+        if hashlib.sha256(frozen).hexdigest() != 'af2f2e8532998957e83175b517bc284248302623021a10c615c112904e3ea779':
+            raise ValueError('Historical wrapper freeze changed')
+        text = frozen.decode()
     if 'VOXSHIFT_HOST_PROFILE' not in text:
         return text
     guard = '#if VOXSHIFT_HOST_PROFILE\n'
