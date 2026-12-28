@@ -830,6 +830,18 @@ def build():
         layout['touch_images'][name] = save_bitmap(touch, filename)
         touch.close()
     Image.new('RGBA', (1, 1)).save(target/'hit.png')
+    # Export the generated Live face at native widget size. Its artwork matches
+    # Bypass; runtime boolean state reuses Bypass's existing LED/glow layer.
+    with Image.open(ROOT/'mpc-skin/assets/live-button.png') as live:
+        live = live.convert('RGBA')
+        solid = live.getchannel('A').point(lambda alpha: 255 if alpha >= 32 else 0)
+        face = live.crop(solid.getbbox()).resize((116, 44), Image.Resampling.LANCZOS)
+        face.save(target/'live-button.png')
+    with Image.open(target/layout['button_lights']['bypass']['image']) as light:
+        light.resize((34, 36), Image.Resampling.LANCZOS).save(target/'live-indicator.png')
+    layout['live_button'] = {'image': 'live-button.png', 'bounds': [220, 558, 116, 44],
+                           'indicator_image': 'live-indicator.png',
+                           'indicator_bounds': [229, 562, 34, 36]}
     background.save(target/'concept-panel.png')
     (target/'concept-layout.json').write_text(json.dumps(layout, indent=2)+'\n')
     images = []

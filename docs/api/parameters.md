@@ -127,16 +127,19 @@ zero fixed output queue, return unsupported for the Studio vendor selector and
 start no latency-notification worker. Their acquisition, model age and host
 monitoring latency remain separate. See [renderer selection](renderers.md).
 
-`VoxShift::LatencyPolicy` is an adapter setup choice, not another sound control:
+`VoxShift::LatencyPolicy` is exposed by the saved, non-automatable **Live**
+switch (native index 13, VST3 index 8, ID `live`). Off selects `FixedStudio`;
+on requests `AdaptiveNeutral` at a callback boundary without resetting history.
+Older state versions load with Live off. Factory sound presets preserve the switch.
 
 | Policy | Value | Behavior |
 | --- | ---: | --- |
-| `FixedStudio` | 0 | Original 2,048-sample output for all settings, including neutral, dry Mix and Bypass. Default for bare C++ wrapper instances and VST3. |
-| `AdaptiveNeutral` | 1 | Native MPC default. A reset with genuinely neutral Transpose targets starts with zero added buffering delay; shifted or tuning processing retains the original 2,048-sample path. |
+| `FixedStudio` | 0 | Original 2,048-sample output for all settings, including neutral, dry Mix and Bypass. Default in all formats (Live off). |
+| `AdaptiveNeutral` | 1 | Opt-in Live monitoring. A reset with genuinely neutral Transpose targets starts with zero added buffering delay; shifted or tuning processing retains the original 2,048-sample path. |
 
 The canonical wrapper exposes `supportsAdaptiveLatency()`, `latencyPolicy()`,
 `selectLatencyPolicy(LatencyPolicy)` and `appliedLatencySamples()`.
-Policy selection requires suspended audio, no active processing call and a
+The vendor `selectLatencyPolicy` setup method requires suspended audio, no active processing call and a
 serialized lifecycle boundary; it resets history and returns false on an
 unsupported/busy request. Older tick-only research engines remain fixed rather
 than falsely claiming immediate-output support.
@@ -166,8 +169,7 @@ Native latency changes are published outside the audio callback, through a
 metadata worker and `audioMasterIOChanged`. Publication is asynchronous; the
 host determines when to apply compensation. The applied-latency query and
 eventually published `AEffect::initialDelay` describe stable routes, not a
-single pure delay during the mixed handoff. VST3 retains fixed latency and
-does not use this native publication worker. Host buffers add separate delay.
+single pure delay during the mixed handoff. VST3 publishes applied latency changes from its message-thread timer. Host buffers add separate delay.
 
 The native worker starts once on the first `effOpen`, tolerates the SDK's
 duplicate open, pauses publication while suspended, and joins before `effClose`
@@ -211,8 +213,8 @@ fitting delay or gain. See [validation APIs](validation.md).
 
 ## MPC-specific fields and identity
 
-The native MPC wrapper has 13 ordered parameters. The first 11 IDs and indices
-are unchanged; the two clip outputs are appended:
+The native MPC wrapper has 14 ordered parameters. The first 13 IDs and indices
+are unchanged; Live is appended:
 
 | Index | ID | Purpose |
 | --- | --- | --- |
@@ -221,6 +223,7 @@ are unchanged; the two clip outputs are appended:
 | 10 | `preset` | Non-automatable program selector, 0…6 |
 | 11 | `clip_left` | Non-automatable left clipping telemetry, Off/On |
 | 12 | `clip_right` | Non-automatable right clipping telemetry, Off/On |
+| 13 | `live` | Non-automatable Live switch, Off/On; default Off |
 
 Meter values below 1 represent the display's logarithmic output level. The
 value 1 is reserved for an actual per-channel post-output sample with
@@ -288,11 +291,12 @@ remain accepted by the SDK. Readers match IDs rather than assuming an arbitrary
 foreign parameter layout. Appending clip telemetry does not change the `MPCP`
 envelope version or VoxShift's extra-state version. Existing 11-parameter
 chunks remain readable by stable ID; newly saved chunks include the two
-additional telemetry entries. They are not new sound controls or VST3
-automation parameters.
+additional telemetry entries and the Live switch. Telemetry entries are not
+new sound controls or VST3 automation parameters.
 
-VoxShift's current extra-state version is `3`: a version byte, selected-program
-byte and a little-endian float32 legacy linked-engine offset, six bytes total.
+VoxShift's current extra-state version is `4`: a version byte, selected-program
+byte, a little-endian float32 legacy linked-engine offset and a Live byte (0/1),
+seven bytes total. Older extra-state versions restore Live off.
 The offset must be finite and within −24…+24 semitones. Visible controls stay
 in the ordinary parameter entries; linked Formant is restored to exact Pitch.
 New interactive linked states have offset zero.
@@ -320,13 +324,14 @@ as required rather than assuming rollback for arbitrary malformed bytes.
 ## VST3 state
 
 The JUCE adapter saves a JUCE binary-XML container with root `VOXSHIFT_VST3`,
-attribute `version=3`, program index `0`…`6`, plain-semitone attribute
+attribute `version=4`, program index `0`…`6`, plain-semitone attribute
 `linkedOffset` (finite, −24…+24), and one
-normalized attribute for each of the eight stable audio control IDs. Versions
+normalized attribute for each of the eight stable audio control IDs plus `live`. Versions
 `1` and `2` migrate linked Formant to exact Pitch and preserve the legacy static
 offset described above. Version `3` rejects unequal linked Pitch/Formant values.
 Restore requires finite in-range controls, a valid program index and the
-accepted offset schema; versions `2` and `3` require `linkedOffset`.
+accepted offset schema; versions `2`, `3` and `4` require `linkedOffset`. Versions `3` and `4`
+reject unequal linked coordinates. Versions `1`–`3` restore Live off.
 The full state is validated before applying controls; invalid state is ignored.
 The selected program label and edited controls are restored together, then
 processing history resets on the next audio callback.

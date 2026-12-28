@@ -205,6 +205,16 @@ def main():
                                       (selected+delta)%7, 7, layout['buttons'][name], 10, focus='No',
                                       invalidating=[f'IndexedEnabling/{selected}/7/Parameter 10']))
 
+    # A narrower Bypass-style switch fits directly beside Bypass.
+    live = layout['live_button']
+    children.append(button('Live switch', live['image'], live['image'], 1, 1,
+                           live['bounds'], 13, focus='No'))
+    children.append(button('Live indicator', live['indicator_image'],
+                           'hit.png', 1, 1, live['indicator_bounds'], 13, focus='No'))
+    touch = layout['touch_images']['bypass']
+    hit_targets.append(button('Live hit target', touch, touch, 1, 1,
+                              live['bounds'], 13, focus='No'))
+
     # Later components receive presses first in the MPC skin renderer.
     children.extend(hit_targets)
 
@@ -214,6 +224,7 @@ def main():
         component('Concept surface', children),
     ]
     replacements = [(3, ['Off', 'On']), (4, ['Transpose', 'Quantize', 'Robot']), (7, ['Off', 'On']),
+                    (13, ['Off', 'On']),
                     (10, ['Neutral', 'Deep House', 'High Double', 'Dark Formant', 'Hard Tune', 'Robot C5', 'Linked Tape'])]
     surface = ui.entry('Concept surface', 'Concept surface', ui.obj(('version', 1), ('handleName', 'Data')),
                        '0 0 1280 628', 'Children', 'Show', 'Always', remap=[('Data', 'Parameter 0')])
@@ -228,7 +239,7 @@ def main():
         ('info', ui.obj(('version', 1), ('type', 'CompleteDescription'))), ('tabs', [tab]))))
     (skin/'TUI.json').write_text(ui.dump_json(tui)+'\n')
     mapping = {str(i): -1 for i in range(1, 17)}
-    mapping.update({'13': 1, '14': 2, '15': 5, '16': 6, '9': 0, '10': 3, '11': 4, '12': 7, '5': 10})
+    mapping.update({'13': 1, '14': 2, '15': 5, '16': 6, '9': 0, '10': 3, '11': 4, '12': 7, '5': 10, '6': 13})
     qmap = {f'Q-Link {i}': mapping[str(i)] for i in range(1, 17)}
     qlinks = {'version': 4, 'info': {'version': 1, 'type': 'CompleteDescription'},
               'Screen Mode Q-Links': {'version': 4, 'map': [{'Tab': 1, 'SubTab': 1, 'Bank Direction': 'RowTopDown', 'Q-Links': qmap}]},

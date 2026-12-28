@@ -30,9 +30,10 @@ Link to move either control independently. Quantize is
 chromatic. Robot targets MIDI note 60 plus Pitch. There is no key selector or
 MIDI melody input.
 
-All modes have **2,048 samples of latency** (42.7 ms at 48 kHz), including the
+With **Live off**, the default, all modes have **2,048 samples of latency** (42.7 ms at 48 kHz), including the
 aligned dry and Bypass paths. This can be noticeable for live vocal monitoring.
-Watch the output meters and lower Output if red clipping cells appear.
+Turn **Live** on for adaptive neutral monitoring; shifts and tuning keep the delayed path.
+The switch is saved with the project. Watch the output meters and lower Output if red clipping cells appear.
 
 ## Guides
 

@@ -142,30 +142,31 @@ class ConceptPluginTests(unittest.TestCase):
         targets=[entry for entry in definitions['Concept surface']['componentsData']
                  if ' hit ' in entry['componentData']['name'] or
                  entry['componentData']['name'].startswith(('link from ','bypass from '))]
-        self.assertEqual(len(targets),19)
+        self.assertEqual(len(targets),20)
         with loaded() as (effect,dispatch,events,cache):
             for entry in targets:
                 name=entry['componentData']['name'];data=entry['componentData']['data']
                 self.assertEqual(entry['handle remapping']['map'],[])
                 expected_parameter=(3 if name=='link hit target' else
                                     7 if name=='bypass hit target' else
+                                    13 if name=='Live hit target' else
                                     10 if ' preset hit ' in name else 4)
                 self.assertEqual(data['handleName'],f'Parameter {expected_parameter}')
                 parameter=int(data['handleName'].split()[-1])
                 if parameter==10:
                     selected=int(name.split()[-1]);effect.contents.setParameter(effect,10,selected/6)
-                elif parameter in (3,7):
+                elif parameter in (3,7,13):
                     self.assertEqual((data['buttonId'],data['numButtonsInGroup']),(1,1))
                     self.assertEqual(entry['bounds'].get('additionalInvalidatingHandles',[]),[])
                     effect.contents.setParameter(effect,parameter,0)
                 # Native group-size1 is a boolean toggle, not a radio choice.
                 # This applies its first press through the plugin API only;
                 # actual firmware touch dispatch still requires a device.
-                value=1 if parameter in (3,7) else data['buttonId']/(data['numButtonsInGroup']-1)
+                value=1 if parameter in (3,7,13) else data['buttonId']/(data['numButtonsInGroup']-1)
                 effect.contents.setParameter(effect,parameter,value)
                 with self.subTest(target=name):
                     self.assertAlmostEqual(effect.contents.getParameter(effect,parameter),value,places=6)
-                    if parameter in (3,7):
+                    if parameter in (3,7,13):
                         for state in (0,1,0):
                             effect.contents.setParameter(effect,parameter,state)
                             self.assertEqual(effect.contents.getParameter(effect,parameter),state)
@@ -177,7 +178,7 @@ class ConceptPluginTests(unittest.TestCase):
     def test_original_controls_and_preset_routes(self):
         with loaded() as (effect,d,events,cache):
             e=effect.contents
-            self.assertEqual(e.numParams,13)
+            self.assertEqual(e.numParams,14)
             for i in range(8): self.assertEqual(d(26,index=i),1)
             for i in (8,9,10,11,12): self.assertEqual(d(26,index=i),0)
             for index,name in ((11,'Output Clip L'),(12,'Output Clip R')):
@@ -207,9 +208,9 @@ class ConceptPluginTests(unittest.TestCase):
             # Recreate the released eleven-entry MPCP envelope while retaining
             # its version3 extra state. Missing appended telemetry must not
             # prevent old edited projects from restoring their exact controls.
-            self.assertEqual(int.from_bytes(before[8:12],'little'),13)
+            self.assertEqual(int.from_bytes(before[8:12],'little'),14)
             records=[];offset=12
-            for _ in range(13):
+            for _ in range(14):
                 end=offset+1+before[offset]+8
                 records.append(before[offset:end]);offset=end
             legacy=before[:8]+(11).to_bytes(4,'little')+b''.join(records[:11])+before[offset:]
@@ -222,7 +223,7 @@ class ConceptPluginTests(unittest.TestCase):
         # A host can refresh its controls from Automate callbacks alone. Program
         # and chunk recall must publish the final snapshot without requesting a
         # page rebuild or exposing intermediate factory values during restore.
-        control_ids=[0,1,2,3,4,5,6,7,10]
+        control_ids=[0,1,2,3,4,5,6,7,10,13]
         host_trace=[]
         with loaded(host_trace=host_trace) as (effect,d,events,cache):
             e=effect.contents
@@ -315,7 +316,7 @@ class ConceptPluginTests(unittest.TestCase):
 
             # Recall is a bulk operation, not two new linked gestures.
             saved_pair=pair();saved=chunk(d)
-            self.assertEqual(extra_state(saved)[0],3,'Current coupled controls need the version3 payload')
+            self.assertEqual(extra_state(saved)[0],4,'Current coupled controls need the version4 payload')
             write(1,8);expect(8,8)
             restore(d,saved)
             process(effect,np.zeros((256,2),dtype='float32'))
@@ -680,7 +681,7 @@ class NativeAdaptiveLatencyTests(unittest.TestCase):
     def require_adaptive_native(self, effect, dispatch):
         self.assertEqual(self.query(dispatch, 0), 1, 'Rebuild the native policy API')
         self.assertEqual(self.query(dispatch, 4), 1)
-        self.assertEqual(self.query(dispatch, 1), 1, 'Actual native default must be AdaptiveNeutral')
+        self.assertEqual(self.query(dispatch, 1), 1, 'Explicit adaptive selection must be accepted')
 
     def accepted_output_gain(self, dispatch):
         # Read the accepted physical Output from the SDK state record, not
@@ -710,12 +711,42 @@ class NativeAdaptiveLatencyTests(unittest.TestCase):
         t = time_axis(rate, round(rate*seconds))
         return stereo(tone(t, 173, .17), tone(t, 281, .11)).astype('float32')
 
-    def test_native_default_is_immediate_and_explicit_fixed_keeps_original_delay(self):
+    def test_live_switch_defaults_off_and_changes_route_while_processing(self):
+        with loaded(latency_policy='native') as (effect, d, _, _):
+            self.assertEqual(effect.contents.getParameter(effect, 13), 0)
+            self.assertEqual(self.query(d, 1), 0)
+            source = np.zeros((8192, 2), dtype='float32')
+            source[37] = [.25, -.125]
+            self.assertEqual(int(np.argmax(np.abs(process(effect, source)[:, 0]))), 2085)
+            effect.contents.setParameter(effect, 13, 1)
+            process(effect, np.zeros((16384, 2), dtype='float32'))
+            self.assertEqual(self.query(d, 3), 0)
+            live_state = chunk(d)
+            self.assertEqual(int(np.argmax(np.abs(process(effect, source)[:, 0]))), 37)
+            effect.contents.setParameter(effect, 13, 0)
+            process(effect, np.zeros((16384, 2), dtype='float32'))
+            self.assertEqual(self.query(d, 3), 2048)
+            self.wait_reported(effect, 2048)
+            restore(d, live_state)
+            process(effect, np.zeros((128, 2), dtype='float32'))
+            self.assertEqual(effect.contents.getParameter(effect, 13), 1)
+            self.assertEqual(self.query(d, 3), 0)
+
+    def test_old_project_restores_live_off(self):
+        with loaded(latency_policy='adaptive') as (effect, d, _, _):
+            state=chunk(d)
+            old=state[:-11]+(6).to_bytes(4,'little')+bytes((3,0))+struct.pack('<f',0)
+            restore(d,old)
+            process(effect,np.zeros((128,2),dtype='float32'))
+            self.assertEqual(effect.contents.getParameter(effect,13),0)
+            self.assertEqual(self.query(d,3),2048)
+
+    def test_explicit_live_is_immediate_and_default_keeps_original_delay(self):
         for rate, block in ((44100, 37), (48000, 1), (48000, 128), (96000, 511)):
             source = np.zeros((8192, 2), dtype='float32')
             source[37] = [.25, -.125]
             with self.subTest(rate=rate, block=block):
-                with loaded(rate=rate, block=block, latency_policy='native') as (effect, d, events, cache):
+                with loaded(rate=rate, block=block, latency_policy='adaptive') as (effect, d, events, cache):
                     self.require_adaptive_native(effect, d)
                     self.assertEqual(self.query(d, 3), 0)
                     self.assertEqual(effect.contents.initialDelay, 0)
@@ -729,7 +760,7 @@ class NativeAdaptiveLatencyTests(unittest.TestCase):
                 np.testing.assert_allclose(fixed[2048:], source[:-2048], atol=1e-7, rtol=0)
 
     def test_native_policy_selector_is_quiescent_and_does_not_change_controls(self):
-        with loaded(latency_policy='native') as (effect, d, events, cache):
+        with loaded(latency_policy='adaptive') as (effect, d, events, cache):
             self.require_adaptive_native(effect, d)
             self.assertEqual(d(50, index=LATENCY_VENDOR_INDEX, value=2, opt=0), 0)
             self.assertEqual(self.query(d, 1), 1)
@@ -749,7 +780,7 @@ class NativeAdaptiveLatencyTests(unittest.TestCase):
     def test_shifted_audio_matches_fixed_and_return_requires_real_quiet(self):
         rate = 48000
         for block in (37, 128, 511):
-            with self.subTest(block=block), loaded(rate=rate, block=block, latency_policy='native') as adaptive, loaded(rate=rate, block=block) as fixed:
+            with self.subTest(block=block), loaded(rate=rate, block=block, latency_policy='adaptive') as adaptive, loaded(rate=rate, block=block) as fixed:
                 effect, d, events, cache = adaptive
                 self.require_adaptive_native(effect, d)
                 reference, fixed_d, _, _ = fixed
@@ -783,7 +814,7 @@ class NativeAdaptiveLatencyTests(unittest.TestCase):
     def test_modes_and_legacy_linked_offsets_keep_the_delayed_path(self):
         rate = 48000
         for mode in (1, 2):
-            with self.subTest(mode=mode), loaded(latency_policy='native') as (effect, d, events, cache):
+            with self.subTest(mode=mode), loaded(latency_policy='adaptive') as (effect, d, events, cache):
                 self.require_adaptive_native(effect, d)
                 d(12, value=0)
                 effect.contents.setParameter(effect, 4, mode/2)
@@ -791,12 +822,12 @@ class NativeAdaptiveLatencyTests(unittest.TestCase):
                 process(effect, self.signal(rate, .5))
                 self.assertEqual(self.query(d, 3), 2048)
                 self.wait_reported(effect, 2048)
-        with loaded(latency_policy='native') as (effect, d, events, cache), loaded() as (fixed, fixed_d, _, _):
+        with loaded(latency_policy='adaptive') as (effect, d, events, cache), loaded() as (fixed, fixed_d, _, _):
             d(12, value=0)
             effect.contents.setParameter(effect, 3, 1)
             state = chunk(d)
-            self.assertEqual(extra_state(state), state[-6:])
-            legacy = state[:-6]+bytes((3, 0))+struct.pack('<f', 6)
+            self.assertEqual(extra_state(state), state[-7:])
+            legacy = state[:-11]+(6).to_bytes(4,'little')+bytes((3, 0))+struct.pack('<f', 6)
             restore(d, legacy);restore(fixed_d, legacy)
             d(12, value=1)
             source = self.signal(rate, .5)
@@ -820,7 +851,7 @@ class NativeAdaptiveLatencyTests(unittest.TestCase):
         # Discover the actual no-probe handoff using one-sample callbacks,
         # then place hits just before, at and after that eligibility boundary.
         # This is event placement, not fitted audio alignment or compensation.
-        with loaded(latency_policy='native', block=1) as (effect, d, events, cache):
+        with loaded(latency_policy='adaptive', block=1) as (effect, d, events, cache):
             self.require_adaptive_native(effect, d)
             start_shifted(effect, d)
             process(effect, voiced, 1)
@@ -841,7 +872,7 @@ class NativeAdaptiveLatencyTests(unittest.TestCase):
             source[hit] = [.25, -.125]
             reference = None
             for block in (1, 37, 128, 511):
-                with self.subTest(hit_offset=offset, block=block), loaded(latency_policy='native', block=block) as (effect, d, events, cache):
+                with self.subTest(hit_offset=offset, block=block), loaded(latency_policy='adaptive', block=block) as (effect, d, events, cache):
                     start_shifted(effect, d)
                     gain = self.accepted_output_gain(d)
                     before = process(effect, source[:event], block)
@@ -862,7 +893,7 @@ class NativeAdaptiveLatencyTests(unittest.TestCase):
 
     def test_immediate_path_conditions_input_and_retains_drive_mix_gain_and_bypass(self):
         source = np.array([[np.nan, np.inf], [-np.inf, .25], [9, -9], [0, 0]], dtype='float32')
-        with loaded(latency_policy='native') as (effect, d, events, cache):
+        with loaded(latency_policy='adaptive') as (effect, d, events, cache):
             self.require_adaptive_native(effect, d)
             gain = self.accepted_output_gain(d)
             np.testing.assert_array_equal(process(effect, source),
@@ -873,7 +904,7 @@ class NativeAdaptiveLatencyTests(unittest.TestCase):
         for controls in ({'Output': -6}, {'Drive': 25}, {'Drive': 100, 'Mix': 55},
                          {'Drive': 100, 'Mix': 0}, {'Drive': 100, 'Bypass': 1}):
             settings = {**DEFAULTS, **controls}
-            immediate, live = render(CANDIDATE, source, rate, 128, settings, latency_policy='native')
+            immediate, live = render(CANDIDATE, source, rate, 128, settings, latency_policy='adaptive')
             delayed, studio = render(CANDIDATE, source, rate, 128, settings, latency_policy='fixed')
             with self.subTest(controls=controls):
                 self.assertEqual(live['reported_latency_samples'], 0)
@@ -886,7 +917,7 @@ class NativeAdaptiveLatencyTests(unittest.TestCase):
     def test_latency_notifications_are_off_audio_thread_and_stop_at_close(self):
         trace = []
         processing_thread = threading.get_ident()
-        with loaded(latency_policy='native', latency_trace=trace) as (effect, d, events, cache):
+        with loaded(latency_policy='adaptive', latency_trace=trace) as (effect, d, events, cache):
             self.require_adaptive_native(effect, d)
             process(effect, self.signal(48000, .1), 37)
             self.assertEqual(self.query(d, 3), 0)
@@ -939,12 +970,12 @@ class SkinAssetsTests(unittest.TestCase):
                         entry=target_at(*point,gate)
                         data=entry['componentData']['data']
                         target=((selected+(-1 if name=='previous' else 1))%7 if parameter==10 else
-                                1 if parameter in (3,7) else ['transpose','quantize','robot'].index(name))
+                                1 if parameter in (3,7,13) else ['transpose','quantize','robot'].index(name))
                         self.assertEqual(entry['componentData']['type'],'Button')
                         self.assertEqual(entry['bounds']['acceptsHWFocus'],'No')
                         self.assertEqual(entry['handle remapping']['map'],[])
                         self.assertEqual(data['handleName'],f'Parameter {parameter}')
-                        self.assertEqual((data['buttonId'],data['numButtonsInGroup']),(target,1 if parameter in (3,7) else choices))
+                        self.assertEqual((data['buttonId'],data['numButtonsInGroup']),(target,1 if parameter in (3,7,13) else choices))
                         self.assertEqual(entry['bounds'].get('additionalInvalidatingHandles',[]),[gate] if gate else [])
                         image=layout['touch_images'][name]
                         self.assertEqual((data['onImage'],data['offImage']),(image,image))

@@ -494,6 +494,7 @@ class ImageCacheTests(unittest.TestCase):
                 # native_scene's alias resolver must not conceal a Data alias.
                 name = component['name']
                 parameter = (3 if name in ('link indicator','link hit target') else 7 if name in ('bypass indicator','bypass hit target') else
+                             13 if name.startswith('Live ') else
                              4 if name.split()[0] in ('transpose','quantize','robot') else
                              10 if name.split()[0] in ('previous','next') else None)
                 self.assertIsNotNone(parameter, 'Unrecognized button route: '+name)
@@ -505,7 +506,7 @@ class ImageCacheTests(unittest.TestCase):
                     self.assertNotIn('/Data', handle, 'Wrapped Data depends on unverified firmware remapping')
 
         self.assertGreater(regular_images, 0)
-        self.assertEqual(buttons, 38)
+        self.assertEqual(buttons, 41)
         self.assertEqual(conditional_handles, 537)  # Knob arcs, modes and preset arrows only.
         self.assertEqual(set(self.layout['touch_images']),
                          {'link','bypass','transpose','quantize','robot','previous','next'})
@@ -1244,13 +1245,23 @@ class ImageCacheTests(unittest.TestCase):
             self.assertEqual(observed_rows[11:13], [12, 12])
             self.assertEqual(len(set(tuple(position['bounds']) for position in hold['positions'])), 21)
 
+    def test_live_button_fits_beside_bypass_at_matching_face_height(self):
+        live=self.layout['live_button']
+        x,y,width,height=live['bounds']
+        bx,by,bw,bh=self.layout['buttons']['bypass']
+        self.assertEqual(height,44)
+        self.assertLess(width,bw)
+        self.assertGreater(x,bx+bw)
+        self.assertEqual(self.images[live['image']].size,(width,height))
+        self.assertLess(x+width,self.layout['readouts']['Preset'][0])
+
     def test_button_targets_keep_their_declared_routes(self):
         definitions = {item['key']: item['value']
                        for item in self.page['componentDefinitions']['localComponentDefinitions']}
         entries = definitions['Concept surface']['componentsData']
         targets = [entry for entry in entries if ' hit ' in entry['componentData']['name'] or
                    entry['componentData']['name'].startswith(('link from ','bypass from '))]
-        self.assertEqual(len(targets), 19)
+        self.assertEqual(len(targets), 20)
         for name, parameter, count in (('link', 3, 2), ('bypass', 7, 2),
                                        ('transpose', 4, 3), ('quantize', 4, 3), ('robot', 4, 3),
                                        ('previous', 10, 7), ('next', 10, 7)):
