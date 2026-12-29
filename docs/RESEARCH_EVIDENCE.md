@@ -24,6 +24,9 @@ Current published records include:
 - [Maintained integration audit](../evidence/adaptive69/maintained-independent-audit02.json),
   which distinguishes executed checks from retained setup failures and a
   skipped renderer attempt.
+- [CI compatibility closure](../evidence/publication/rolling69-ci-repair.json),
+  including exact GCC stereo preservation, the current Live schema, actual
+  macOS VST3 host checks and a separately retained local suite timeout.
 
 Historical recipes and reports can refer to full local plans, source snapshots,
 captures or result files listed in the catalog. Those references establish

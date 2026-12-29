@@ -1,0 +1,471 @@
+{
+  "schema": "voxshift-rolling69-ci-compatibility-closure-v1",
+  "qualified_code_commit": "54d02aec89195b9c7b5bd1d93171ff3a6d129a30",
+  "source_identities": {
+    "plugins/VoxShift/src/VoiceEngine.h": "e7249b3538e697def526be2b262b14f42ee03514c5dc15da67a9c2153bdbb6ee",
+    "plugins/VoxShift/src/AdaptiveVoiceTracker.h": "d0534bc85041d82897d0b4c1d97ba974b38f9f1451b6b92e355d7e4ec0aeb6c8",
+    "plugins/VoxShift/src/VoxShift.cpp": "a81fe4131b93f1e570716a04b01b122efbd1e913a63bf28eb67c313db1c76ae9",
+    "desktop/PluginProcessor.cpp": "00156c6c6680479b3edac66e1e377b089dc8c4010fb6ad534c483319936f4913",
+    "plugins/VoxShift/scripts/verify_audio.py": "bb41e4fce39f3f3255972c2d273013eb1b89a2e3d6175f18639622fedd8f6dbc",
+    "comparison/realtime_native.py": "9f20513d3de83a6209ce5ef976dc8135475571da37338a2b7f66e270e6fce13d",
+    "tests/test_renderer_selection.py": "9ac470a595951ca0f2fb714d816e2724266e228339181714a03a5f13afda4ee8",
+    "tests/host_profile_native_probe.cpp": "7476aee3aa8e60acf08c4fa3a29fc87f8e0fa49506b97583c0aed309bdedbc29",
+    "tests/host_profile_loader_probe.cpp": "12dabfe91620a4ebbf5e2c15ed31016e9ec7de86e832e395d5a54363729effeb",
+    "tests/test_vst3_host.py": "f5d908484dcf5078c75a1fd93cccf1f733be71a393cd2970bf49378dc9748f30",
+    "tests/test_verify_audio_policy.py": "c4ff101f8ef3b5ef392216b09897c21c5c88d36c43475435d8c9019027d8ddef"
+  },
+  "actual_github_runs": [
+    {
+      "label": "mpc",
+      "run_id": 52461172699,
+      "head_sha": "54d02aec89195b9c7b5bd1d93171ff3a6d129a30",
+      "url": "https://github.com/freqheads/voxshift-mpc/actions/runs/52461172699",
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "name": "formant-research",
+          "status": "completed",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run python -m pip install -r requirements-build.txt -r requirements-dsp-lab.txt",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Build isolated native models without producing experimental installers",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run python -m unittest discover -s tests -p test_formant_experiments.py -v",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "name": "build",
+          "status": "completed",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run python -m pip install -r requirements-build.txt -r requirements-dsp-lab.txt",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run python BUILD_VOXSHIFT.py",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run python -m pip install -r requirements-dsp-lab.txt",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run python -m unittest discover -s tests -v",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run python -m unittest discover -s mpc-skin/tests -v",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run python -m dsp_lab check-no-audio --repo .",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/upload-artifact@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "vst3",
+      "run_id": 52461172720,
+      "head_sha": "54d02aec89195b9c7b5bd1d93171ff3a6d129a30",
+      "url": "https://github.com/freqheads/voxshift-mpc/actions/runs/52461172720",
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "name": "macos-vst3",
+          "status": "completed",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Install pinned developer dependencies",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Build and verify the native MPC library",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Configure VST3 and adapter checks",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Build VST3 and adapter checks",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Check processor, state and editor contracts",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Load the exported VST3 in an actual host",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify the final local signature",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Package development VST3",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/upload-artifact@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "parity",
+      "run_id": 52461172741,
+      "head_sha": "54d02aec89195b9c7b5bd1d93171ff3a6d129a30",
+      "url": "https://github.com/freqheads/voxshift-mpc/actions/runs/52461172741",
+      "status": "queued",
+      "conclusion": "",
+      "jobs": [
+        {
+          "name": "parity (ubuntu-latest)",
+          "status": "completed",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run python -m pip install -r requirements-dsp-lab.txt",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run git fetch --depth=1 origin ba4fdae87889c9c8f4021a6e4669252de7ecfc8c",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run python tests/runtime_reuse.py --component fft --output build/runtime-reuse-fft.json",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run python tests/runtime_reuse.py  --output build/runtime-reuse.json",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run python tests/runtime_reuse.py  --fp-contract off --output build/runtime-reuse-other-fp.json",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Public current-source runtime compositions",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Public runtime compositions with alternate contraction",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Confirmed 110 Hz rolling route",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Confirmed 110 Hz strict and guided routes",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/upload-artifact@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "name": "parity (macos-latest)",
+          "status": "queued",
+          "conclusion": "",
+          "steps": []
+        }
+      ]
+    },
+    {
+      "label": "tools",
+      "run_id": 52461172866,
+      "head_sha": "54d02aec89195b9c7b5bd1d93171ff3a6d129a30",
+      "url": "https://github.com/freqheads/voxshift-mpc/actions/runs/52461172866",
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "name": "smoke",
+          "status": "completed",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run python -m pip install -r requirements-dsp-lab.txt",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run python -m dsp_lab --version",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run dsp-lab signal tone build/probes/tone.wav --frequency 1000 --level-db -12",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run dsp-lab compare build/probes/tone.wav build/probes/tone.wav --format float32 --output build/self-check.json",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "repairs": [
+    "Preserve established stereo DSP offsets with a validated uint8 channel selector in trailing state.",
+    "Preserve GCC minimum-phase range traversal, stopping after one lane for mono.",
+    "Derive neutral verifier expectation from Studio Live Off versus rolling defaults; preserve explicit override.",
+    "Validate exact14 native parameters with the original13 IDs and appended nonautomatable default-Off Live.",
+    "Recover the exact frozen historical wrapper through a strict hash-checked known-mono projection.",
+    "Deliver Live explicitly in VST3/native comparisons and test cold Live-on latency and saved-state replay without warmup or fitting."
+  ],
+  "local_targeted_tests": {
+    "verifier_policy": 4,
+    "wrapper_profiles": 36,
+    "native_profile": 4,
+    "dynamic_loader": 1,
+    "VST3_mapping": 3,
+    "actual_VST3_local_host_claimed": false
+  },
+  "actual_macOS_host_CI": {
+    "methods": 7,
+    "pure_mapping_methods": 3,
+    "total_methods": 10,
+    "skips": 0,
+    "passed": true,
+    "native_and_export_controls_equal": true,
+    "whole_PCM_equality_unchanged": true
+  },
+  "mono_qualification": {
+    "summary_path": "evidence/publication/mono-ci-layout-summary.json",
+    "summary_sha256": "bbbc6c69988afab8e24786c28dc43b53fdd44225f015944040ebc495ea6b4345",
+    "builds": 14,
+    "runs": 14,
+    "checks": 440,
+    "failures": 0
+  },
+  "local_whole_suite_attempt": {
+    "path": "evidence/publication/merge-ci-local-suite-attempt.json",
+    "outcome": "300s timeout; not accepted as a complete pass"
+  },
+  "remaining_CI": "macOS source parity queued at capture time; no success claim for that pending job.",
+  "numeric_thresholds_relaxed": false,
+  "arithmetic_flags_changed": false,
+  "runtime_pins_changed": false,
+  "default_renderer_changed": false,
+  "device": false,
+  "install": false,
+  "restart": false,
+  "private_audio_published": false
+}
