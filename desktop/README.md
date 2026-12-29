@@ -6,6 +6,11 @@ independently, add saturation with Drive, and blend the result with the original
 The VST3 uses the same processing and seven factory programs as MPC. It supports
 mono or stereo vocal tracks; MIDI control is not supported.
 
+Mono input/output layouts use one processing lane. Stereo layouts preserve
+left and right through the effect, dry blend and Bypass. Choose the layout in
+your host; a mono recording placed on a stereo bus still uses stereo processing.
+Changing layouts requires host preparation and clears processing history.
+
 The eight automation IDs are `output`, `pitch`, `formant`, `link`, `mode`,
 `drive`, `mix` and `bypass`. Enabling Link keeps Pitch in place and snaps Formant
 to it. Moving either linked knob sets both to the same value across −12…+12

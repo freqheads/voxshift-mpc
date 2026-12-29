@@ -1,0 +1,85 @@
+{
+  "schema": "voxshift-innovation-predictor-source-v1",
+  "status": "source_only_not_compiled_rendered_or_audio_read",
+  "baseline": {
+    "path": "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/plugins/VoxShift/src/LowLatencyVoiceEngine.h",
+    "sha256": "2cd820ee369c8d115713b16988a8322a5d155863c72ef41aa3136df90ecb4b3e",
+    "bytes": 103627
+  },
+  "candidate": {
+    "path": "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/research/blocked-pitch/dropout42/prediction60/src/LowLatencyVoiceEngine.h",
+    "sha256": "84c0f0376e37c85b8acdcadc9697622b8c163f0f778bf35765b8f8acb04dc7d2",
+    "bytes": 105215
+  },
+  "observer_baseline": {
+    "path": "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/research/blocked-pitch/dropout42/transient57/observer57.cpp",
+    "sha256": "d7d2ae3863fa21d0e623989b4114e959a966814ef6277746d545e61ea892d88b",
+    "bytes": 26352
+  },
+  "observer": {
+    "path": "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/research/blocked-pitch/dropout42/prediction60/observer60.cpp",
+    "sha256": "6fbc4cf3521cca0b8ea04379c03260cff6b59239212fd9954c91c7ff106cf13e",
+    "bytes": 28586
+  },
+  "observer_generator": {
+    "path": "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/research/blocked-pitch/dropout42/prediction60/observer60.py",
+    "sha256": "046229937f62502e53659602418850487f40beba077a99ced8a9290bb524bef5",
+    "bytes": 5765
+  },
+  "generator": {
+    "path": "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/research/blocked-pitch/dropout42/prediction60/prepare60.py",
+    "sha256": "c7f70afb0a7df0e5e9b2d234aa952feee55d813da3a4d62f096e443a6db5d0f1",
+    "bytes": 5683
+  },
+  "columns": {
+    "path": "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/research/blocked-pitch/dropout42/prediction60/columns.json",
+    "sha256": "63207245039139605cf108ff151e85e0766bad911dd09a896910aa6919df6048",
+    "bytes": 6053
+  },
+  "contract": {
+    "path": "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/research/blocked-pitch/dropout42/prediction60/CONTRACT.md",
+    "sha256": "cb0cb488785b35afab3eb3a6792980ad9b6579390d138d309e3be41977a5a536",
+    "bytes": 5665
+  },
+  "macro": "VOXSHIFT_TEST_INNOVATION_PREDICTOR",
+  "default": 0,
+  "policies": {
+    "0": "literal W*g*inModel",
+    "1": "W*g*current input",
+    "2": "W*current input"
+  },
+  "unchanged": "inModel and all raw reads; correlation/reference/modelGain; periodic W*g*outModel; source/target tables; tracking/capture/voicing/phases; identity/safety/output chain",
+  "sidecar": {
+    "suffix": ".prediction60",
+    "dtype": "native_float64",
+    "fields": [
+      "frame",
+      "original_predicted_l",
+      "used_predicted_l",
+      "original_predicted_r",
+      "used_predicted_r"
+    ],
+    "record_every_frame": true,
+    "values": "read-only pre-identity/safety-override reconstruction; no shadow DSP state",
+    "columns": 5
+  },
+  "metadata_additions": [
+    "prediction_selector",
+    "prediction_sidecar_columns"
+  ],
+  "old169_permitted_changes": [
+    "innovation_l",
+    "innovation_r",
+    "wet_l",
+    "wet_r",
+    "output_l",
+    "output_r"
+  ],
+  "default0_source_expression_literal": true,
+  "no_gain_recurrence_substitution": true,
+  "no_target_power_or_other_prior_candidate": true,
+  "no_maintained_change": true,
+  "no_release_claim": true,
+  "no_CPU_timing_or_device": true,
+  "no_listening_key_access": true
+}

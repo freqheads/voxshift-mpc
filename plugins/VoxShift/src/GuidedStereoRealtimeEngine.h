@@ -7,26 +7,34 @@ namespace vox {
 // Plugin-specific stereo composition. Three complete engines are retained:
 // one FFT-free analysis reference and two mono-duplicated rendering lanes.
 // prepare/reset/settings must remain synchronized. No audio is queued here.
+// A mono layout uses common_ as its sole renderer. All owners still prepare/
+// reset together so their monotonic guidance epochs remain synchronized.
 class GuidedStereoRealtimeEngine {
     RealtimeEngine common_;
     std::array<RealtimeEngine,2> lanes_;
+    unsigned processingChannels_=2;
 public:
-    void prepare(float rate,const RealtimeSettings& settings={}) {
-        common_.prepare(rate,settings);for(auto& lane:lanes_)lane.prepare(rate,settings);
+    void prepare(float rate,const RealtimeSettings& settings={},unsigned channels=2) {
+        if(channels!=1&&channels!=2)throw std::invalid_argument("VoxShift requires one or two processing channels");
+        common_.prepare(rate,settings,channels);processingChannels_=channels;
+        for(auto& lane:lanes_)lane.prepare(rate,settings);
     }
     void reset(const Controls& controls={})noexcept {
         common_.reset(controls);for(auto& lane:lanes_)lane.reset(controls);
     }
     void tick(float left,float right,float& outLeft,float& outRight,const Controls& controls)noexcept {
+        if(processingChannels_==1){common_.tick(left,right,outLeft,outRight,controls);return;}
         common_.analyze(left,right,controls);const auto guidance=common_.pitchGuidance();float ignored=0;
         lanes_[0].tick(left,left,outLeft,ignored,controls,&guidance);
         lanes_[1].tick(right,right,outRight,ignored,controls,&guidance);
     }
     int latencySamples()const noexcept{return 0;}
+    unsigned processingChannels()const noexcept{return processingChannels_;}
     RealtimeSettings settings()const noexcept{return common_.settings();}
     const RealtimeEngine& lane(std::size_t channel)const noexcept{return lanes_[channel];}
     const RealtimeEngine& common()const noexcept{return common_;}
     RealtimeStems stems()const noexcept{
+        if(processingChannels_==1)return common_.stems();
         const auto a=lanes_[0].stems(),b=lanes_[1].stems();
         return {a.periodicL,b.periodicL,a.innovationL,b.innovationL,a.wetL,b.wetL,
                 a.dryL,b.dryL,a.outputL,b.outputL};
@@ -37,6 +45,7 @@ public:
     // Carrier/source selection fields use the reference; per-channel values
     // use the actual audible channel (each lane renders duplicated mono).
     RealtimeObservation observation()const noexcept{
+        if(processingChannels_==1)return common_.observation();
         const auto c=common_.observation(),a=lanes_[0].observation(),b=lanes_[1].observation();
         auto result=c;
 #define VOX_GUIDED_SUM(name) result.name=c.name+a.name+b.name

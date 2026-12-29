@@ -1,0 +1,75 @@
+--- a/src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp
++++ b/src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp
+@@ -35,6 +35,14 @@
+     std::size_t maxHistorySamples = 16384;
+ };
+ 
++// Past-only centered shape statistics; this is not F0 confirmation.
++struct PeriodShapeEvidence {
++    bool available = false;
++    std::uint64_t samplesSeen = 0;
++    std::size_t comparisonPairs = 0, requiredHistorySamples = 0;
++    double periodSamples = 0., newestRms = 0., delayedRms = 0., correlation = 0.;
++};
++
+ struct CrossingPeriodCandidate {
+     double periodSamples = 0.;
+     double frequencyHz = 0.;
+@@ -79,6 +87,7 @@
+ 
+ // Past-only evidence for repeated waveform crossings, not a fundamental detector.
+ // Include this opt-in header explicitly. Configuration and storage are instance-owned.
++#define DSP_LAB_PERIOD_SHAPE_QUERY_V1 1
+ class CrossingPeriodHints {
+ public:
+     CrossingPeriodHints() = default;
+@@ -127,6 +136,49 @@
+     const CrossingPeriodResult& pushWithVerificationScratch(
+         double sample, CrossingVerificationScratch scratch) noexcept {
+         return pushImpl(sample, scratch);
++    }
++
++    // Explicit bounded const query of owned, already-written analysis history.
++    // maxPairs is a work budget, never permission to shorten configured support.
++    PeriodShapeEvidence periodShapeEvidence(double period, std::size_t maxPairs) const noexcept {
++        PeriodShapeEvidence out;
++        out.samplesSeen = result_.samplesSeen;
++        if (!prepared_ || !config_.verifyWaveform || !std::isfinite(period) ||
++            period < minimumPeriod_ || period > maximumPeriod_) return out;
++        const double wanted = std::ceil(period * config_.comparisonPeriods);
++        const auto pairs = static_cast<std::size_t>(std::clamp(wanted,
++            double(config_.minComparisonPairs), double(config_.maxComparisonPairs)));
++        const auto lag = static_cast<std::size_t>(std::floor(period));
++        const double fraction = period - double(lag);
++        const auto required = pairs + lag + (fraction > 0. ? 1 : 0);
++        out.periodSamples = period; out.comparisonPairs = pairs; out.requiredHistorySamples = required;
++        if (pairs > maxPairs || required > ring_.size() || result_.samplesSeen < required) return out;
++        double scale = 0.;
++        for (std::size_t j = 0; j < pairs; ++j)
++            scale = std::max(scale, std::max(std::fabs(atAge(j)), std::fabs(delayed(j, lag, fraction))));
++        if (!(scale > 0.) || !std::isfinite(scale)) return out;
++        double meanA = 0., meanB = 0.;
++        for (std::size_t j = 0; j < pairs; ++j) {
++            meanA += (atAge(j) / scale) / double(pairs);
++            meanB += (delayed(j, lag, fraction) / scale) / double(pairs);
++        }
++        double aa = 0., bb = 0., ab = 0.;
++        for (std::size_t j = 0; j < pairs; ++j) {
++            const double a = atAge(j) / scale - meanA;
++            const double b = delayed(j, lag, fraction) / scale - meanB;
++            aa += a * a; bb += b * b; ab += a * b;
++        }
++        if (!(aa > 0.) || !(bb > 0.) || !std::isfinite(aa + bb + ab)) return out;
++        const double denominator = std::sqrt(aa) * std::sqrt(bb);
++        if (!(denominator > 0.) || !std::isfinite(denominator)) return out;
++        const double correlation = ab / denominator;
++        if (!std::isfinite(correlation)) return out;
++        out.newestRms = scale * std::sqrt(aa / double(pairs));
++        out.delayedRms = scale * std::sqrt(bb / double(pairs));
++        out.correlation = std::clamp(correlation, -1., 1.);
++        out.available = std::isfinite(out.newestRms) && std::isfinite(out.delayedRms) &&
++            std::isfinite(out.correlation);
++        return out;
+     }
+ 
+     bool prepared() const noexcept { return prepared_; }

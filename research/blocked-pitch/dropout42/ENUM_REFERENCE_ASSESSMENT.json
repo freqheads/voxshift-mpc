@@ -1,0 +1,89 @@
+{
+  "schema": "voxshift-dropout42-enum-reference-assessment-v1",
+  "status": "MAPPING_CORRECT_NO_CORRECTION_REQUIRED",
+  "source_only": true,
+  "existing_results_rewritten": false,
+  "enum": {
+    "qualified_name": "vox::VoiceAnalysisReferenceChannel",
+    "declaration": "enum class VoiceAnalysisReferenceChannel { none, left, right };",
+    "values": {"none": 0, "left": 1, "right": 2},
+    "shared_alias": false,
+    "frozen_declaration_line": 11,
+    "python_reference_channel_indices": {"0": "left", "1": "right"},
+    "python_comparison": "analysis_reference_channel == channel + 1",
+    "python_none_test": "analysis_reference_channel == 0"
+  },
+  "sources": {
+    "frozen_reference_header": {
+      "path": "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/evidence/blocked-pitch/dropout42/trace-plan01/freeze/sdk/plugins/VoxShift/src/VoiceAnalysisReference.h",
+      "sha256": "d1b75a7060bb8aea00e400711b677968791e0133ed6bf6dca497135ab615eed4",
+      "bytes": 9479
+    },
+    "workspace_reference_header": {
+      "path": "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/plugins/VoxShift/src/VoiceAnalysisReference.h",
+      "sha256": "d1b75a7060bb8aea00e400711b677968791e0133ed6bf6dca497135ab615eed4",
+      "bytes": 9479
+    },
+    "frozen_engine_header": {
+      "path": "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/evidence/blocked-pitch/dropout42/trace-plan01/freeze/sdk/plugins/VoxShift/src/LowLatencyVoiceEngine.h",
+      "sha256": "46bc0ba5c7a9d46fdaaf63d6046179c9fbfaea471509806a8efbfe1f44b2546f",
+      "bytes": 103141,
+      "observation_field_line": 204,
+      "assignment_lines": [541, 542]
+    },
+    "diagnostic_recipe": {
+      "path": "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/research/blocked-pitch/dropout42/diagnostic42.py",
+      "sha256": "6a5432ea100e624cc30006b0bad6a65a01d1090204533d96129f33e405058c6b",
+      "bytes": 45140
+    },
+    "diagnostic_probe": {
+      "path": "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/research/blocked-pitch/dropout42/diagnostic42_probe.cpp",
+      "sha256": "ea78b4599a5e48658f4ae35c31f0d4bc21bc082eb6726935ec64190bb9c27110",
+      "bytes": 16088
+    }
+  },
+  "evidence": {
+    "installed_arm_role_plan": {
+      "path": "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/evidence/blocked-pitch/worker41/loading-arm02/plan.json",
+      "sha256": "2552aa4bc55d228c9d2ea711164e7e3af30be9688ad2a41cf4625e59aad98932",
+      "bytes": 39793,
+      "reference_header_sha256": "d1b75a7060bb8aea00e400711b677968791e0133ed6bf6dca497135ab615eed4"
+    },
+    "trace_plan": {
+      "path": "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/evidence/blocked-pitch/dropout42/trace-plan01/plan.json",
+      "sha256": "c1c4bdfd71c832720239f728b1c14201737cc1a0d9180c5532095f1110c2bef5",
+      "bytes": 26215
+    },
+    "trace_build_receipt": {
+      "path": "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/evidence/blocked-pitch/dropout42/trace-build01/result.json",
+      "sha256": "b5f593f94eb767a9debcce3d5cc665aef2a124018a27f358ae64938e9b5f88c6",
+      "bytes": 31830,
+      "both_actual_reference_dependencies_match": true,
+      "actual_shared_dependencies_containing_enum_name": [],
+      "frozen_flags_redefine_enum_name": false
+    },
+    "trace_run_receipt": {
+      "path": "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/evidence/blocked-pitch/dropout42/trace-native01/result.json",
+      "sha256": "e7ea7072774f67c4e83b574840e69ed53462ee531c9b41de6e8254f422ec2ba9",
+      "bytes": 1921742,
+      "status": "six_native_vocal_diagnostics_complete"
+    }
+  },
+  "shared_context": {
+    "pin": "58b0d3df78611089b80d910fad3a3295360c69d2",
+    "reference_header_shared_include": "dsp_lab/runtime_smoothing.hpp",
+    "smoothing_header_sha256": "604a824ec3980adf16dd5854e87f898e5eea53d26c53f58ade0cafb61301ad13",
+    "smoothing_header_bytes": 2002
+  },
+  "existing_aggregate_corroboration": {
+    "variant_captures": 18,
+    "same_each_capture": {"finite_frames": 192000, "nonfinite_frames": 0, "minimum": 1, "maximum": 2, "none_frames": 0, "value_changes": 1},
+    "high_confidence_reference_windows": {
+      "vocal-0": {"channel0_matched_centers": 0, "channel1_matched_centers": 202, "channel0_support_matched_fraction": 0, "channel1_support_matched_fraction": 1},
+      "vocal-1": {"channel0_matched_centers": 0, "channel1_matched_centers": 271, "channel0_support_matched_fraction": 0, "channel1_support_matched_fraction": 1}
+    },
+    "scope": "Existing aggregates only; no new pitch or timing observations"
+  },
+  "actions": {"phase_execution": false, "build": false, "render": false, "device_query": false, "attach": false, "restart": false, "old_result_edit": false},
+  "private_audio_or_pitch_sequence_retained": false
+}

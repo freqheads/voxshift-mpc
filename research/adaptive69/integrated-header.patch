@@ -1,0 +1,18 @@
+--- a/plugins/VoxShift/src/AdaptiveVoiceTracker.h
++++ b/plugins/VoxShift/src/AdaptiveVoiceTracker.h
+@@ -409,8 +409,14 @@
+             ++result_.yinNearMinimumTroughs;
+             if (y.voiced) continue; // Earliest qualifying period wins; count all alternatives.
+             const double denominator = a - 2. * b + c;
++            // The first integer lag can lie almost one sample above the
++            // physical 1000-Hz period. Let its existing three-point fit reach
++            // that boundary without changing integer admission or ranking.
++            const double minimumDisplacement = lag == first
++                ? std::min(-.5, std::max(-1., settings_.sampleRate / 1000. - double(first)))
++                : -.5;
+             const double displacement = denominator > 0.
+-                ? std::clamp(.5 * (a - c) / denominator, -.5, .5) : 0.;
++                ? std::clamp(.5 * (a - c) / denominator, minimumDisplacement, .5) : 0.;
+             y.periodSamples = std::clamp(double(lag) + displacement,
+                 settings_.sampleRate / 1000., settings_.sampleRate / 65.);
+             y.frequencyHz = settings_.sampleRate / y.periodSamples;

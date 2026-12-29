@@ -1,0 +1,39 @@
+--- a/AdaptiveVoiceTracker.h
++++ b/AdaptiveVoiceTracker.h
+@@ -51,6 +51,16 @@
+ #endif
+ #if VOXSHIFT_RESEARCH_EVIDENCE_AGGREGATE_CACHE != 0 && VOXSHIFT_RESEARCH_EVIDENCE_AGGREGATE_CACHE != 1
+ #error Evidence_aggregate_cache_requires_0_or_1
++#endif
++
++// VoxShift-only range-edge policy experiment. A first integer search lag may
++// sit almost one sample above the 1000-Hz physical period. Preserve the literal
++// original displacement clamp by default; opt in only for the research copy.
++#ifndef VOXSHIFT_RESEARCH_YIN_RANGE_BOUNDARY
++#define VOXSHIFT_RESEARCH_YIN_RANGE_BOUNDARY 0
++#endif
++#if VOXSHIFT_RESEARCH_YIN_RANGE_BOUNDARY != 0 && VOXSHIFT_RESEARCH_YIN_RANGE_BOUNDARY != 1
++#error Yin_range_boundary_requires_0_or_1
+ #endif
+ 
+ namespace vox {
+@@ -409,8 +419,19 @@
+             ++result_.yinNearMinimumTroughs;
+             if (y.voiced) continue; // Earliest qualifying period wins; count all alternatives.
+             const double denominator = a - 2. * b + c;
++#if VOXSHIFT_RESEARCH_YIN_RANGE_BOUNDARY
++            // Only the already-selected first allowed integer lag may extend
++            // toward the physical upper-frequency period. No new trough is
++            // admitted and its integer confidence/rank remain unchanged.
++            const double minimumDisplacement = lag == first
++                ? std::min(-.5, std::max(-1., settings_.sampleRate / 1000. - double(first)))
++                : -.5;
++            const double displacement = denominator > 0.
++                ? std::clamp(.5 * (a - c) / denominator, minimumDisplacement, .5) : 0.;
++#else
+             const double displacement = denominator > 0.
+                 ? std::clamp(.5 * (a - c) / denominator, -.5, .5) : 0.;
++#endif
+             y.periodSamples = std::clamp(double(lag) + displacement,
+                 settings_.sampleRate / 1000., settings_.sampleRate / 65.);
+             y.frequencyHz = settings_.sampleRate / y.periodSamples;

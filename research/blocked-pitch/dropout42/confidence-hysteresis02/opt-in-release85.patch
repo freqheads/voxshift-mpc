@@ -1,0 +1,10 @@
+--- a/plugins/VoxShift/src/LowLatencyVoiceEngine.h
++++ b/plugins/VoxShift/src/LowLatencyVoiceEngine.h
+@@ -1231,6 +1231,7 @@
+         if(settings_.adaptivePitchAnalysis){
+             AdaptiveVoiceSettings adaptive;
+             adaptive.sampleRate=rate_;
++            adaptive.minimumYinReleaseConfidence=.85; // Source-only diagnostic opt-in.
+             adaptive.preferStableYinOnCrossingConflict=settings_.preferStableYinOnCrossingConflict;
+             // The adaptive path retains a complete 65..1000-Hz search and
+             // the helper's one-low-note-period window floor. The legacy

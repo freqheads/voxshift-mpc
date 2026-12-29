@@ -1,0 +1,74 @@
+{
+  "schema": "voxshift-current-source-oracle54-source-v1",
+  "status": "source_only_not_preprocessed_compiled_rendered_or_audio_read",
+  "generator": {
+    "path": "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/research/blocked-pitch/dropout42/source-oracle54-consumer01/prepare54.py",
+    "sha256": "10b9ca203a1fd27085617648be6ccef4d6fed65316a5a812e484e0595db59416",
+    "bytes": 5719
+  },
+  "tools": {
+    "package": "freqheads-dsp-lab",
+    "version": "1.2.0.dev36",
+    "source_commit": "3160e600016fb92effabd4c3dd222598dac817c8"
+  },
+  "baseline_engine": {
+    "path": "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/research/blocked-pitch/dropout42/source-clock51-consumer01/src/LowLatencyVoiceEngine.h",
+    "sha256": "3a44f5c2f31a4b2fb76e678a8e12e7cac196a7532ec00f98e55340edfdac4ae9",
+    "bytes": 118946
+  },
+  "baseline_tracker": {
+    "path": "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/research/blocked-pitch/dropout42/source-clock51-consumer01/src/AdaptiveVoiceTracker.h",
+    "sha256": "244125e1278c1d916da1e2d544dd45f7021685f03510f5197ef568bb3a747b1d",
+    "bytes": 28726
+  },
+  "engine": {
+    "path": "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/research/blocked-pitch/dropout42/source-oracle54-consumer01/src/LowLatencyVoiceEngine.h",
+    "sha256": "f9e34772eb1edc85e2923c700cab35c093dabc1371dc930983815a489143c604",
+    "bytes": 120632
+  },
+  "tracker": {
+    "path": "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/research/blocked-pitch/dropout42/source-oracle54-consumer01/src/AdaptiveVoiceTracker.h",
+    "sha256": "244125e1278c1d916da1e2d544dd45f7021685f03510f5197ef568bb3a747b1d",
+    "bytes": 28726
+  },
+  "patch": {
+    "path": "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/research/blocked-pitch/dropout42/source-oracle54-consumer01/source-oracle54.patch",
+    "sha256": "1dc799f8ffaef4e0050263ba1b22c2db61a4674151f5469d63941cd72534cb70",
+    "bytes": 2521
+  },
+  "contract": {
+    "path": "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/research/blocked-pitch/dropout42/source-oracle54-consumer01/CONTRACT.md",
+    "sha256": "618e61f0a9eb753b698f2bca469052c347a2adb957eb1829f9612e2e00baf2d1",
+    "bytes": 2817
+  },
+  "macro": "VOXSHIFT_TEST_CURRENT_SOURCE_ORACLE54",
+  "macro_default": 0,
+  "baseline": "Capture50+Source51 enabled frozen3a44",
+  "exactly_two_edit_sites": true,
+  "only_numeric_change": "ordinary inModel binding uses already-sanitized current input[channel] instead of blended source predictor",
+  "observation": "Existing AppliedPitch48Reads::inModel records actual oracle value; old/new source reads, targets, tables and phase clocks are unchanged",
+  "unchanged": [
+    "raw source table reads and buffers",
+    "target construction/reads",
+    "capture clocks/geometry/acceptance",
+    "tracker/gates/controls",
+    "existing gain update/clamps",
+    "voicing law and output/drive/mix/bypass law"
+  ],
+  "expected_outcomes": [
+    "correlation/reference/gain respond to perfect-total-source predictor",
+    "innovation loses all current-input components during voicing, including unvoiced noise",
+    "with equal zero-reset correlation/reference arithmetic, gain may become exactly1; this is an oracle consequence, not a new gain law"
+  ],
+  "required_future_guards": [
+    "macro0 completePCM/common trace exact to frozen51",
+    "TRACE0/1 exact eachrole",
+    "all table/rawread/capture/tracker/global/gate invariants exact",
+    "oracle inModel exactly current input/dry witness",
+    "physical stationary110 functional null without fittedgain/phase"
+  ],
+  "not_production": true,
+  "no_quality_or_CPU_or_listening_acceptance": true,
+  "no_phase54_or_entry52_53_combination": true,
+  "production_default_or_existing_source_changed": false
+}

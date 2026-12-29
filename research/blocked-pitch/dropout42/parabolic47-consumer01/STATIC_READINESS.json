@@ -1,0 +1,142 @@
+{
+  "schema": "voxshift-parabolic47-source-static-readiness-v1",
+  "source_only": true,
+  "compiler_invoked": false,
+  "component_executed": false,
+  "render_or_binary_load": false,
+  "device_action": false,
+  "execution_blocked_pending_root_fresh_plan_review": true,
+  "base_source_checkpoint": "b27b59324434160e18bab48422ba5090aed27d95",
+  "base_source_identities": [
+    {
+      "path": "plugins/VoxShift/src/AdaptiveVoiceTracker.h",
+      "bytes": 24527,
+      "sha256": "a049ffc11f0df3211e02a2f65f31b8915202a0562f218420a95a7c8a8c1d49cf"
+    },
+    {
+      "path": "plugins/VoxShift/src/LowLatencyVoiceEngine.h",
+      "bytes": 103141,
+      "sha256": "46bc0ba5c7a9d46fdaaf63d6046179c9fbfaea471509806a8efbfe1f44b2546f"
+    }
+  ],
+  "candidate_source_identities": [
+    {
+      "path": "research/blocked-pitch/dropout42/parabolic47-consumer01/src/AdaptiveVoiceTracker.h",
+      "bytes": 28726,
+      "sha256": "244125e1278c1d916da1e2d544dd45f7021685f03510f5197ef568bb3a747b1d"
+    },
+    {
+      "path": "research/blocked-pitch/dropout42/parabolic47-consumer01/src/LowLatencyVoiceEngine.h",
+      "bytes": 103318,
+      "sha256": "5758601d739b4286e52270e171ffda3aae16902e36d7c8c53aefc08ec2bd59ff"
+    }
+  ],
+  "shared_helper": {
+    "path": "/private/tmp/voxshift-parabolic47-dsp-lab/src/dsp_lab/include/dsp_lab/runtime_parabolic_minimum.hpp",
+    "bytes": 6962,
+    "sha256": "ee4947406d4df89cc49e79071927c1af03705501188c78ceaf8e9085f70f20d8",
+    "provider_declared_api_frozen": true,
+    "published_pin_changed": false,
+    "namespace": "dsp_lab::runtime::experimental",
+    "function": "refineParabolicMinimum3Point",
+    "arguments": "(a,b,c,-.5,.5)",
+    "used_fields": [
+      "refined()",
+      "offset",
+      "value"
+    ],
+    "final_execution_binding_ready": true,
+    "qualification_gate": "Satisfied for root-approved bounded component diagnostics: actual final provider04 affected qualification receipt parsed and header SHA matched; full provider suite/package remains pending and no consumer execution occurred here.",
+    "affected_qualification": {
+      "receipt": {
+        "path": "evidence/blocked-pitch/dropout42/parabolic47-provider04/result.json",
+        "bytes": 2882,
+        "sha256": "ba36da4c0e037088cdaa8178826312b75d20f42f41556c17f64226b59fd03786"
+      },
+      "schema": "dsp-lab-parabolic47-affected-revision-qualification-v1",
+      "status": "affected_tests_passed",
+      "returncode": 0,
+      "header_identity_matches": true,
+      "root_numerical_gate_approved": true,
+      "full_suite_or_package_claimed": false
+    },
+    "revision_policy": "FTZ-safe integer-bit domain checks; signed zero allowed; invalid negative/nonfinite center unusable; nonzero subnormal input/bound and unsupported ordinate magnitude raw fallback; negative computed sign including -0 refused. API names/result fields unchanged."
+  },
+  "source_patch": {
+    "path": "research/blocked-pitch/dropout42/parabolic47-consumer01/source.patch",
+    "bytes": 8172,
+    "sha256": "abc7108b90e07317a2b512cf4f2da5f25bc7a83d259f294cdc947ef8adcb5f80"
+  },
+  "checks": {
+    "old_enum_values_preserved_by_appending": true,
+    "old_default_literal_present": true,
+    "old_first_threshold_return_literal_present": true,
+    "old_global_selector_tail_byte_exact": true,
+    "old_complete_finite_scan_raw_min_and_confidence_guard_literal": true,
+    "old_published_confidence_literal_present": true,
+    "only_shared_helper_owns_new_fitting_math": true,
+    "negative_center_raw_fallback_explicit": true,
+    "endpoint_exact_same_period_comparison_no_epsilon": true,
+    "production_main_files_written": false,
+    "hybrid_header_unchanged_and_new_enum_not_whitelisted": true,
+    "new_test_access_guard": "VOXSHIFT_REALTIME_TEST_ACCESS",
+    "curve_getter_retained": false
+  },
+  "test_access": {
+    "friend": "vox::AdaptiveVoiceTrackerTestAccess",
+    "guard": "VOXSHIFT_REALTIME_TEST_ACCESS",
+    "private_score": "double refinedTroughRankingScore(size_t lag,double a,double b,double c) const noexcept",
+    "private_ranker": "template<class CurveAtLag> void selectRefinedFullCurve(size_t first,size_t last,CurveAtLag&&) noexcept",
+    "contract": "Test friend initializes settings_ and result_.fullRangeSelection and resets per-publication diagnostic/count state before ranker. Getter synchronously returns fixed scalar curve; artificial curves prove policy unit contracts only. Actual backend cohort separately checks raw finite scan and clocks."
+  },
+  "independent_static_review": {
+    "agent": "harmonic41_gates_audit",
+    "status": "pass_no_concrete_blocker",
+    "claims": [
+      "Patch reconstructs exact two isolated candidate headers",
+      "Old global selector tail/default/raw finite scan and confidence guard literal",
+      "Two-pass eligible ranker/count-all, endpoint same-period exact comparison, raw-negative fallback and separate NaN diagnostic verified",
+      "Hybrid unchanged and rejects new enum"
+    ],
+    "not_established": [
+      "Compiled FP/default output equality",
+      "Component/voice quality",
+      "CPU/deadline/device behavior"
+    ]
+  },
+  "dependency_closure": "Exact published58 original64 headers plus final qualified additive parabolic header; no production pin update.",
+  "execution_blockers": [
+    "Root fresh component execution plan review and exact reviewed-plan authorization"
+  ],
+  "math_provenance": {
+    "files": [
+      {
+        "path": "research/blocked-pitch/dropout42/parabolic-ranking47/MATH_ASSESSMENT.md",
+        "bytes": 5180,
+        "sha256": "04d0ff155461ec17beae1e0f4d53ad62746c9042f1b36e1b739298343aea5611"
+      },
+      {
+        "path": "research/blocked-pitch/dropout42/parabolic-ranking47/analytic_cmndf47.py",
+        "bytes": 4870,
+        "sha256": "3142a12a1f947822d7b88ec5b4a54a0d3f2c77af44e76955813115e18f41a2f0"
+      },
+      {
+        "path": "research/blocked-pitch/dropout42/parabolic-ranking47/analytic-result.json",
+        "bytes": 33762,
+        "sha256": "4309554ef2d54496665bbd42cfc1c3fb44a890aaa63776a464f71af89240d91a"
+      }
+    ],
+    "verified_read_only": true,
+    "executed": false,
+    "analytic_case_ids": [
+      "full220-equal20",
+      "analysis800-equal5"
+    ],
+    "scope": "Stationary-mean mathematical illustrations only; not actual096 or finite backend curves, nor a drop-in consumer oracle."
+  },
+  "prior_binding_history": {
+    "path": "research/blocked-pitch/dropout42/parabolic47-consumer01/BINDING_HISTORY.json",
+    "bytes": 5483,
+    "sha256": "e28b00ad8524a165e607dbb3530126b49199210d3f43dcf558b97f7d585d8b27"
+  }
+}

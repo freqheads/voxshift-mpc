@@ -1,0 +1,160 @@
+{
+  "schema": "voxshift-source-projection54-observer-plan-v1",
+  "status": "source_only_not_preprocessed_compiled_rendered_or_audio_read",
+  "generator": {
+    "path": "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/research/blocked-pitch/dropout42/source-projection54-observer01/observer54.py",
+    "sha256": "528cf86c2e458c24f95e2bc79155b43caa63fc68f7bd9f63eaa082d1305da71d",
+    "bytes": 9615
+  },
+  "baseline_observer": {
+    "path": "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/research/blocked-pitch/dropout42/source-clock51-observer01/observer51.cpp",
+    "sha256": "576a1daa92cc7b0e86e60acd62966ec5c60bbdb9af0c70ef0c2498a86295a093",
+    "bytes": 40576
+  },
+  "observer": {
+    "path": "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/research/blocked-pitch/dropout42/source-projection54-observer01/observer54.cpp",
+    "sha256": "ee04d0261f450ce613868db0a6a5c1da8d6da2a146e7d80afa6122b8dcafde17",
+    "bytes": 47862
+  },
+  "contract": {
+    "path": "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/research/blocked-pitch/dropout42/source-projection54-observer01/CONTRACT.md",
+    "sha256": "f2bf2fcd182ebbddbbb36fa433891363b66413e3669647e35834cd878fcd0d38",
+    "bytes": 3077
+  },
+  "macro": "VOXSHIFT_OBSERVE_SOURCE_PROJECTION54",
+  "macro_default": 0,
+  "common243_expressions_exact": true,
+  "named_frames": {
+    "controlled229376_arm3": [
+      66166,
+      66167,
+      66233,
+      132323
+    ],
+    "natural04_716160_arm0": [
+      17796,
+      17922,
+      464889
+    ],
+    "natural06_1327104_arm0": [
+      68575,
+      274533,
+      838119
+    ]
+  },
+  "header_fields": [
+    "magic",
+    "version",
+    "frame",
+    "transport_frames",
+    "arm",
+    "rate",
+    "available",
+    "status",
+    "current_index",
+    "previous_index",
+    "blend_weight",
+    "voiced_weight",
+    "new_source_hz",
+    "old_source_hz",
+    "new_N",
+    "old_N",
+    "new_source_carrier",
+    "old_source_carrier",
+    "new_phase_offset",
+    "old_phase_offset",
+    "new_capture_sample",
+    "old_capture_sample",
+    "source_support_newest_age",
+    "cached_in_model_l",
+    "cached_in_model_r",
+    "current_dry_l",
+    "current_dry_r",
+    "raw_latest_l",
+    "raw_latest_r",
+    "zero_offset_latest_l",
+    "zero_offset_latest_r",
+    "source_clock51_enabled"
+  ],
+  "status_codes": {
+    "0": "valid",
+    "1": "model_or_read_unavailable",
+    "2": "insufficient_written_history",
+    "3": "holdout_overlaps_raw_table_support",
+    "4": "raw_window_failed",
+    "5": "periodic_read_failed",
+    "6": "zero_offset_current_cache_mismatch",
+    "7": "raw_current_dry_mismatch"
+  },
+  "samples": 128,
+  "shift_offsets_samples": [
+    0,
+    -1,
+    1,
+    -2,
+    2,
+    -3,
+    3,
+    -4,
+    4,
+    -5,
+    5,
+    -6,
+    6,
+    -7,
+    7,
+    -8,
+    8,
+    -9,
+    9,
+    -10,
+    10,
+    -11,
+    11,
+    -12,
+    12,
+    -13,
+    13,
+    -14,
+    14,
+    -15,
+    15,
+    -16,
+    16
+  ],
+  "binary_record_doubles": 8736,
+  "binary_native_float64": true,
+  "record_layout": [
+    "header32",
+    "rawinput[channel2][time128]",
+    "prediction[channel2][shift33][time128]"
+  ],
+  "required_validity": [
+    "TRACE/PCM/common243observationbridgeexact",
+    "zero_offset_latest bitexact cachedinModel",
+    "rawlatest bitexactdry",
+    "model/readavailable",
+    "source rawsupportnewestage>16"
+  ],
+  "analysis_policy": {
+    "kind": "exploratory frozen-present-model retrospective, not actual historical DSP output",
+    "training_indices": [
+      0,
+      112
+    ],
+    "heldout_indices": [
+      112,
+      128
+    ],
+    "gains": "positive gain constrained0..4; keep zero-shift+gain and all33phase candidates, no target/output fit",
+    "selection": "minimum training error, exact ties zero then smallest absolute shift",
+    "phase_coordinate": "input sample offset mapped separately by capturedHz/sampleRate toold/new; source51owncarriers or explicitlycounterfactual currentglobal extrapolation",
+    "retention": "Only heldout/train scalarerrors, chosen offsets, conditioning/coverage failures; raw128x33payload onlyDSP Labownedtmp then delete"
+  },
+  "source_history_mechanism": "DSP Lab const rawIntegralWindow ages1..128; no borrow/counter/DSP mutation",
+  "periodic_reader": "existing selectedReader readPeriodicWithPolicy float32Fma/neon4",
+  "current_source_oracle_must_be_off": true,
+  "no_current_phasefit_sound_acceptance": true,
+  "no_audio_or_device_action": true,
+  "revision": "const-reference selectedReader; source/math arithmetic unchanged; prior unexecuted draft01 retained"
+}

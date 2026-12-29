@@ -8,6 +8,11 @@ installation or operating instructions for the current plugin.
 For current behavior, start with the [documentation index](../docs/README.md)
 and [validation overview](../docs/VALIDATION.md).
 
+Reviewed summaries are published with the source. Full local capture ledgers,
+frozen experiment copies and rollback packages can be referenced by historical
+recipes without being distributed. See [research evidence](../docs/RESEARCH_EVIDENCE.md)
+for the content-free archive catalog and reproduction requirements.
+
 ## Archived reports
 
 | Topic | Report and reproduction notes |

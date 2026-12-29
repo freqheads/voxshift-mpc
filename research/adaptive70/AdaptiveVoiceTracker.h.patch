@@ -1,0 +1,81 @@
+--- a/AdaptiveVoiceTracker.h
++++ b/AdaptiveVoiceTracker.h
+@@ -51,6 +51,17 @@
+ #endif
+ #if VOXSHIFT_RESEARCH_EVIDENCE_AGGREGATE_CACHE != 0 && VOXSHIFT_RESEARCH_EVIDENCE_AGGREGATE_CACHE != 1
+ #error Evidence_aggregate_cache_requires_0_or_1
++#endif
++
++// Isolated VoxShift selection-policy hypothesis, disabled by default.
++#ifndef VOXSHIFT_RESEARCH_YIN_HARMONIC_DISTINCTIVENESS
++#define VOXSHIFT_RESEARCH_YIN_HARMONIC_DISTINCTIVENESS 0
++#endif
++#if VOXSHIFT_RESEARCH_YIN_HARMONIC_DISTINCTIVENESS != 0 && VOXSHIFT_RESEARCH_YIN_HARMONIC_DISTINCTIVENESS != 1
++#error Yin_harmonic_distinctiveness_requires_0_or_1
++#endif
++#if VOXSHIFT_RESEARCH_YIN_HARMONIC_DISTINCTIVENESS
++#include <dsp_lab/runtime_parabolic_minimum.hpp>
+ #endif
+ 
+ namespace vox {
+@@ -372,6 +383,50 @@
+     std::size_t maximumYinLag() const noexcept {return fullRange_.maximumLag();}
+ 
+ private:
++#if VOXSHIFT_RESEARCH_YIN_HARMONIC_DISTINCTIVENESS
++    // Re-rank only already-eligible integer troughs at this publication. The
++    // generic fit is shared; this relative-evidence/period policy is VoxShift's.
++    void applyHarmonicDistinctiveness(std::size_t first, std::size_t last) noexcept {
++        auto& y = result_.fullRangeSelection;
++        const auto shortLag = result_.yinSelectedLag;
++        if (!y.voiced || shortLag < first || shortLag > last) return;
++        const auto fit = dsp_lab::runtime::experimental::refineParabolicMinimum3Point(
++            fullRange_.normalizedDifferenceAtLag(shortLag - 1),
++            fullRange_.normalizedDifferenceAtLag(shortLag),
++            fullRange_.normalizedDifferenceAtLag(shortLag + 1), -.5, .5);
++        // A refused, negative, zero or nonfinite fit supplies no new evidence.
++        // Its score must describe the actual original unclipped period.
++        if (!fit.refined() || !std::isfinite(fit.value) || !(fit.value > 0.) ||
++            double(shortLag) + fit.offset != y.periodSamples) return;
++        const double shortPeriod = y.periodSamples;
++        double previous = fullRange_.normalizedDifferenceAtLag(shortLag);
++        double current = fullRange_.normalizedDifferenceAtLag(shortLag + 1);
++        for (std::size_t lag = shortLag + 1; lag <= last; ++lag) {
++            const double a = previous, b = current;
++            const double c = fullRange_.normalizedDifferenceAtLag(lag + 1);
++            previous = b; current = c;
++            const bool trough = (lag == first || b <= a) && (lag == last || b < c);
++            if (!trough || !std::isfinite(b) || b < 0. ||
++                b > result_.yinGlobalMinimum + settings_.yinGlobalMinimumAbsoluteGap ||
++                1. - b < settings_.minimumYinConfidence ||
++                !(fit.value > 4. * b)) continue;
++            const double denominator = a - 2. * b + c;
++            const double displacement = denominator > 0.
++                ? std::clamp(.5 * (a - c) / denominator, -.5, .5) : 0.;
++            const double period = std::clamp(double(lag) + displacement,
++                settings_.sampleRate / 1000., settings_.sampleRate / 65.);
++            const double multiple = std::round(period / shortPeriod);
++            if (multiple < 2. || multiple > 8. ||
++                !close(period, shortPeriod * multiple)) continue;
++            y.periodSamples = period;
++            y.frequencyHz = settings_.sampleRate / y.periodSamples;
++            y.confidence = std::clamp(1. - b, 0., 1.);
++            result_.yinSelectedLag = lag;
++            return; // Earliest qualifying longer candidate; no renewable anchor.
++        }
++    }
++#endif
++
+     void selectFullCurve() noexcept {
+         auto& y = result_.fullRangeSelection;
+         y = result_.fullRange;
+@@ -418,6 +473,9 @@
+             y.voiced = true;
+             result_.yinSelectedLag = lag;
+         }
++#if VOXSHIFT_RESEARCH_YIN_HARMONIC_DISTINCTIVENESS
++        applyHarmonicDistinctiveness(first, last);
++#endif
+     }
+     bool close(double a, double b) const noexcept {
+         return a > 0. && b > 0. && std::fabs(1200. * std::log2(a / b)) <= settings_.stableCents;

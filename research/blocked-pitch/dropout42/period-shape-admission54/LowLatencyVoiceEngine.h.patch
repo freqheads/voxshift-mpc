@@ -1,0 +1,86 @@
+--- research/blocked-pitch/dropout42/natural-chronology50-consumer01/src/LowLatencyVoiceEngine.h
++++ research/blocked-pitch/dropout42/period-shape-admission54/src/LowLatencyVoiceEngine.h
+@@ -142,6 +142,18 @@
+ #endif
+ #if VOXSHIFT_RESEARCH_SETTLED_GENERATION_READS && (VOXSHIFT_RUNTIME_PROFILE == 0 || VOXSHIFT_RESEARCH_CERTIFIED_PERIODIC)
+ #error Settled_generation_reads_require_nonzero_runtime_profile_and_ordinary_periodic_tables
++#endif
++
++#if VOXSHIFT_TEST_PERIOD_SHAPE_ADMISSION54
++#if !defined(VOXSHIFT_REALTIME_TEST_ACCESS) || !VOXSHIFT_REALTIME_TEST_ACCESS || !VOXSHIFT_TEST_APPLIED_PITCH48
++#error Period_shape_admission54_requires_explicit_test_access_and_natural48_views
++#endif
++#if VOXSHIFT_RESEARCH_CERTIFIED_PERIODIC || VOXSHIFT_RESEARCH_SETTLED_GENERATION_READS
++#error Period_shape_admission54_requires_ordinary_tables_and_reads
++#endif
++#if VOXSHIFT_TEST_CAPTURE_REPRESENTATION50 || VOXSHIFT_TEST_SOURCE_CLOCK51 || VOXSHIFT_TEST_FRESH_ENTRY52 || VOXSHIFT_TEST_RELEASED_ENTRY53 || VOXSHIFT_TEST_PHYSICAL_PHASE54
++#error Period_shape_admission54_is_an_isolated_policy_not_a_combined_candidate
++#endif
+ #endif
+ 
+ namespace vox {
+@@ -1425,19 +1437,35 @@
+                 :stableFilteredAnalysis(input[0],input[1]);
+             const auto& adaptive=adaptivePitchTracker_.tick(analysis);
+             const AdaptivePitchEvidence unavailable{};
++#if VOXSHIFT_TEST_PERIOD_SHAPE_ADMISSION54
++            const AdaptivePitchEvidence* chosen54 = &unavailable;
++            if (adaptive.confirmed.available) chosen54 = &adaptive.confirmed;
++            else if (controls.mode == 0 && adaptive.shapePeriod54.available) chosen54 = &adaptive.shapePeriod54;
++            else if (settings_.allowProvisionalPitch && adaptive.provisional.available) chosen54 = &adaptive.provisional;
++            const auto& selected = *chosen54;
++#else
+             const auto& selected=adaptive.confirmed.available?adaptive.confirmed:
+                 (settings_.allowProvisionalPitch&&adaptive.provisional.available?adaptive.provisional:unavailable);
++#endif
+             // Apply a new pitch only at its own evidence publication clock.
+             // Withheld provisional evidence never becomes voiced eligibility.
+             estimate.updated=selected.available!=adaptiveEvidenceAvailable_
+                 ||selected.source!=adaptiveEvidenceSource_||selected.evidenceSample!=adaptiveEvidenceSample_
+                 ||(!selected.available&&adaptive.fullRange.updated);
++#if VOXSHIFT_TEST_PERIOD_SHAPE_ADMISSION54
++            estimate.ready=adaptive.fullRange.ready||selected.source==VoicePitchSource::periodShapeSupport54;estimate.voiced=selected.available;
++#else
+             estimate.ready=adaptive.fullRange.ready;estimate.voiced=selected.available;
++#endif
+             estimate.frequencyHz=selected.frequencyHz;estimate.confidence=selected.yinConfidence;
+             adaptiveEvidenceAvailable_=selected.available;adaptiveEvidenceSource_=selected.source;
+             adaptiveEvidenceSample_=selected.evidenceSample;
+             observation_.pitchSource=selected.source;
++#if VOXSHIFT_TEST_PERIOD_SHAPE_ADMISSION54
++            observation_.pitchProvisional=selected.source==VoicePitchSource::crossingProvisional||selected.source==VoicePitchSource::periodShapeSupport54;
++#else
+             observation_.pitchProvisional=selected.source==VoicePitchSource::crossingProvisional;
++#endif
+             observation_.pitchIntegerMultipleAmbiguity=selected.integerMultipleAmbiguity;
+             observation_.pitchLowerFundamentalUnexcluded=selected.lowerFundamentalUnexcluded;
+             observation_.pitchEvidenceAgeSamples=selected.evidenceAgeSamples;
+@@ -1446,6 +1474,12 @@
+             observation_.pitchYinConfidence=adaptive.fullRangeSelection.confidence;
+             observation_.pitchCrossingConsistency=adaptive.provisional.crossingConsistency;
+             observation_.pitchWaveformAgreement=adaptive.provisional.waveformAgreement;
++#if VOXSHIFT_TEST_PERIOD_SHAPE_ADMISSION54
++            if(selected.source==VoicePitchSource::periodShapeSupport54){
++                observation_.pitchCrossingConsistency=selected.crossingConsistency;
++                observation_.pitchWaveformAgreement=selected.waveformAgreement;
++            }
++#endif
+             observation_.pitchProvisionalAvailable=adaptive.provisional.available;
+             observation_.pitchConfirmedAvailable=adaptive.confirmed.available;
+             observation_.pitchCrossingYinConflict=adaptive.crossingYinConflict;
+@@ -1607,8 +1641,15 @@
+         renderConfirmed_=estimate.ready&&estimate.voiced&&observation_.pitchConfirmedAvailable
+             &&!observation_.pitchProvisional;
+ #endif
++#if VOXSHIFT_TEST_PERIOD_SHAPE_ADMISSION54
++        const bool periodRoute54=settings_.adaptivePitchAnalysis&&controls.mode==0&&external==nullptr&&!analysisOnly&&
++            observation_.pitchSource==VoicePitchSource::periodShapeSupport54&&estimate.ready&&estimate.voiced;
++        renderEligible_=!gated||((renderConfirmed_||periodRoute54)&&std::isfinite(renderEvidenceHz_)
++            &&renderEvidenceHz_>=settings_.minimumRenderPitchHz&&renderEvidenceHz_<=1000.);
++#else
+         renderEligible_=!gated||(renderConfirmed_&&std::isfinite(renderEvidenceHz_)
+             &&renderEvidenceHz_>=settings_.minimumRenderPitchHz&&renderEvidenceHz_<=1000.);
++#endif
+         if(!renderEligible_){
+             // Keep the last audible tables for the bounded release, but forbid
+             // fresh capture/retune. Re-entry initializes a new carrier/model.

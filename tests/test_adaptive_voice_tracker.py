@@ -51,7 +51,7 @@ class AdaptiveVoiceTrackerContracts(unittest.TestCase):
             'python': sys.executable, 'installed_include_directory': str(include),
             'compiler_version': subprocess.check_output([compiler, '--version'], text=True),
             'source_sha256': {str(p): hashlib.sha256(p.read_bytes()).hexdigest()
-                              for p in [HEADER, PROBE, Path(__file__), *shared]},
+                              for p in [HEADER, PROBE, ROOT / 'tests/adaptive_upper_boundary_checks.h', Path(__file__), *shared]},
             'runs': {},
         }
         cls.results = {}
@@ -106,6 +106,23 @@ class AdaptiveVoiceTrackerContracts(unittest.TestCase):
                     self.assertLess(abs(case['last_selected_error_cents']), 20.)
                     self.assertGreaterEqual(case['first_provisional_total_history'], case['first_provisional_waveform_history'])
                     self.assertLessEqual(case['first_provisional_total_history'], case['first_provisional_sample'])
+
+    def test_upper_boundary_actual_publications_are_accurate(self):
+        for mode, result in self.results.items():
+            cases = {case['name']: case for case in result['cases']}
+            # 48k is the existing integer-period control;44.1/88.2k exercise
+            # a physical1000Hz period below the first integer search lag.
+            for name in ('sine-1000', 'rate-44100-1000', 'rate-88200-1000'):
+                population = cases[name]['upper_boundary_publications']
+                with self.subTest(mode=mode, case=name):
+                    self.assertGreater(population['eligible_publications'], 0)
+                for stream, values in population['streams'].items():
+                    with self.subTest(mode=mode, case=name, stream=stream):
+                        self.assertGreater(values['valid_publications'], 0)
+                        self.assertEqual(values['invalid_available_publications'], 0)
+                        self.assertEqual(values['valid_publications'] + values['unavailable_publications']
+                                         + values['invalid_available_publications'], population['eligible_publications'])
+                        self.assertLess(values['maximum_absolute_error_cents'], 5.)
 
     def test_ambiguous_and_wrong_early_estimates_are_retained(self):
         for mode, result in self.results.items():

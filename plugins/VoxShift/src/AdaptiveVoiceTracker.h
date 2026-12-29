@@ -42,6 +42,17 @@
 #include <dsp_lab/runtime_exact_unary_cache.hpp>
 #endif
 
+// Consumer policy projection only. The detectors still advance every sample.
+// Recompute static aggregate evidence on detector publications or candidate
+// expiry; evidence ages and the original public updated predicate stay live.
+// Prepare/reset after changing the processing floating-point environment.
+#ifndef VOXSHIFT_RESEARCH_EVIDENCE_AGGREGATE_CACHE
+#define VOXSHIFT_RESEARCH_EVIDENCE_AGGREGATE_CACHE 0
+#endif
+#if VOXSHIFT_RESEARCH_EVIDENCE_AGGREGATE_CACHE != 0 && VOXSHIFT_RESEARCH_EVIDENCE_AGGREGATE_CACHE != 1
+#error Evidence_aggregate_cache_requires_0_or_1
+#endif
+
 namespace vox {
 
 enum class VoicePitchSource { none, crossingProvisional, fullRangeYin };
@@ -191,6 +202,10 @@ public:
         negativeDifferenceRepairStatistics_ = {};
 #endif
         result_ = {}; previousYinHz_ = 0.; stable_ = 0;
+#if VOXSHIFT_RESEARCH_EVIDENCE_AGGREGATE_CACHE
+        aggregateValid_ = false;
+        aggregateNextExpiryAge_ = std::numeric_limits<std::uint64_t>::max();
+#endif
 #if VOXSHIFT_RESEARCH_CROSSING_RESULT_SNAPSHOT
         // A reset always synchronizes the complete crossing snapshot.
         result_.crossings = crossings_.result();
@@ -258,6 +273,13 @@ public:
             } else { stable_ = 0; previousYinHz_ = 0.; }
         }
         result_.stableYinEstimates = stable_;
+#if VOXSHIFT_RESEARCH_EVIDENCE_AGGREGATE_CACHE
+        const auto aggregateCrossingAge = result_.samplesSeen - crossingEvidenceSample_;
+        if (!aggregateValid_ || c.updated || y.updated ||
+            aggregateCrossingAge >= aggregateNextExpiryAge_) {
+            aggregateValid_ = true;
+            aggregateNextExpiryAge_ = std::numeric_limits<std::uint64_t>::max();
+#endif
         result_.provisional = {};
         result_.strongCrossingCandidates = 0;
         std::size_t agrees = 0;
@@ -268,6 +290,13 @@ public:
             // Expiry and evidence ages remain observable, including in silence.
             const auto age = result_.samplesSeen - crossingEvidenceSample_;
             if (double(age) > candidate.periodSamples) continue;
+#if VOXSHIFT_RESEARCH_EVIDENCE_AGGREGATE_CACHE
+            // Shared validated candidates have finite positive periods bounded
+            // by sampleRate/65 (<3000 here). The first integer age satisfying
+            // the literal double(age)>period predicate is floor(period)+1.
+            const auto expiry = std::uint64_t(std::floor(candidate.periodSamples)) + 1;
+            aggregateNextExpiryAge_ = std::min(aggregateNextExpiryAge_, expiry);
+#endif
             ++result_.strongCrossingCandidates;
 #if VOXSHIFT_RESEARCH_AGREEMENT_CENTS_MEMO
             if (y.voiced && candidateAgreement(i, candidate.frequencyHz, y.frequencyHz)) ++agrees;
@@ -303,6 +332,23 @@ public:
             f.lowerFundamentalUnexcluded = true;
             result_.confirmedDespiteCrossingConflict = result_.crossingYinConflict;
         }
+#if VOXSHIFT_RESEARCH_EVIDENCE_AGGREGATE_CACHE
+        }
+        // Keep the original conversions/addition boundaries, including frames
+        // without a new crossing or YIN estimate. No stale ages are published.
+        if (result_.provisional.available) {
+            auto& p = result_.provisional;
+            p.evidenceAgeSamples = result_.samplesSeen - p.evidenceSample;
+            p.supportNewestAgeSamples = double(p.evidenceAgeSamples);
+            p.supportOldestAgeSamples = double(p.totalRequiredHistorySamples - 1) + p.supportNewestAgeSamples;
+        }
+        if (result_.confirmed.available) {
+            auto& f = result_.confirmed;
+            f.evidenceAgeSamples = result_.samplesSeen - f.evidenceSample;
+            f.supportNewestAgeSamples = double(f.evidenceAgeSamples);
+            f.supportOldestAgeSamples = double(f.totalRequiredHistorySamples - 1) + f.supportNewestAgeSamples;
+        }
+#endif
         result_.selected = result_.confirmed.available ? result_.confirmed : result_.provisional;
         result_.updated = result_.updated || previousSelected.available != result_.selected.available ||
             previousSelected.source != result_.selected.source ||
@@ -363,8 +409,14 @@ private:
             ++result_.yinNearMinimumTroughs;
             if (y.voiced) continue; // Earliest qualifying period wins; count all alternatives.
             const double denominator = a - 2. * b + c;
+            // The first integer lag can lie almost one sample above the
+            // physical 1000-Hz period. Let its existing three-point fit reach
+            // that boundary without changing integer admission or ranking.
+            const double minimumDisplacement = lag == first
+                ? std::min(-.5, std::max(-1., settings_.sampleRate / 1000. - double(first)))
+                : -.5;
             const double displacement = denominator > 0.
-                ? std::clamp(.5 * (a - c) / denominator, -.5, .5) : 0.;
+                ? std::clamp(.5 * (a - c) / denominator, minimumDisplacement, .5) : 0.;
             y.periodSamples = std::clamp(double(lag) + displacement,
                 settings_.sampleRate / 1000., settings_.sampleRate / 65.);
             y.frequencyHz = settings_.sampleRate / y.periodSamples;
@@ -435,5 +487,9 @@ private:
     std::uint64_t crossingEvidenceSample_ = 0;
     double previousYinHz_ = 0.;
     bool prepared_ = false;
+#if VOXSHIFT_RESEARCH_EVIDENCE_AGGREGATE_CACHE
+    bool aggregateValid_ = false;
+    std::uint64_t aggregateNextExpiryAge_ = std::numeric_limits<std::uint64_t>::max();
+#endif
 };
 } // namespace vox

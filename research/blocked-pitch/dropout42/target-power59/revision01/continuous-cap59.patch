@@ -1,0 +1,56 @@
+--- frozen58/LowLatencyVoiceEngine.h
++++ continuous-cap59/LowLatencyVoiceEngine.h
+@@ -133,10 +133,12 @@
+ // Isolated candidate58: optional NEW target-level design, never default on.
+ // One scalar preserves the supported source-carrier AC spectral energy across
+ // both channels. This is not an output loudness or pulse-removal guarantee.
+-enum class TargetAcPowerPolicy58 { preserveExisting=0, matchedCarrierStereoMax2=1 };
++// Candidate59 selector2 is the new ON policy. Selector1 remains only
++// an isolated negative-control compatibility path, never a release.
++enum class TargetAcPowerPolicy58 { preserveExisting=0, matchedCarrierStereoMax2=1, boundedCarrierStereoMax2=2 };
+ enum class TargetAcPowerReason58 {
+     disabled=0,proportional,quiet,matched,nonfinite,sourceZero,targetZero,
+-    subnormalEnergy,invalidRatio,boostBound,count
++    subnormalEnergy,invalidRatio,boostBound,capLimited,count
+ };
+ struct TargetAcPowerObservation58 {
+     double sourceSupportedAc=0.,targetSupportedAc=0.,sourceFullAc=0.,sourceRemovedAc=0.;
+@@ -605,7 +607,8 @@
+         return model.logMagnitude[std::size_t(a)]+fraction*(model.logMagnitude[std::size_t(b)]-model.logMagnitude[std::size_t(a)]);
+     }
+     bool targetAcPowerRequested58(double P,double F)const noexcept{
+-        return settings_.targetAcPower58==TargetAcPowerPolicy58::matchedCarrierStereoMax2&&P!=F;
++        return (settings_.targetAcPower58==TargetAcPowerPolicy58::matchedCarrierStereoMax2
++            ||settings_.targetAcPower58==TargetAcPowerPolicy58::boundedCarrierStereoMax2)&&P!=F;
+     }
+     TargetAcPowerObservation58 finishTargetAcPower58(double P,double F,double sourceAc,
+         double targetAc,double sourceFullAc)const noexcept{
+@@ -628,8 +631,16 @@
+         if(!std::isfinite(result.requestedScale)||!(result.requestedScale>0.)){
+             result.reason=TargetAcPowerReason58::invalidRatio;return result;}
+         // Predeclared amplitude bound 2 (+6.020599913 dB), never audio-fitted.
+-        // Preserve alpha=1 on an unqualified case; this is NOT min(alpha,2).
+-        if(result.requestedScale>2.){result.reason=TargetAcPowerReason58::boostBound;return result;}
++        // Selector2 is continuous at the valid upper boundary: cap the
++        // target AC scalar at2, without claiming exact equal power. All
++        // earlier invalid/zero/subnormal guards retain safe alpha1.
++        if(result.requestedScale>2.){
++            if(settings_.targetAcPower58==TargetAcPowerPolicy58::boundedCarrierStereoMax2){
++                result.appliedScale=2.;result.reason=TargetAcPowerReason58::capLimited;result.qualified=false;return result;
++            }
++            // Old58 selector1 is retained ONLY as a negative control.
++            result.reason=TargetAcPowerReason58::boostBound;return result;
++        }
+         result.appliedScale=result.requestedScale;result.reason=TargetAcPowerReason58::matched;
+         result.qualified=true;return result;
+     }
+@@ -1315,7 +1326,8 @@
+             ||(settings.minimumRenderPitchHz>0.&&(!settings.adaptivePitchAnalysis||settings.minimumRenderPitchHz<65.)))
+             throw std::invalid_argument("Invalid RealtimeEngine setup settings");
+         if(settings.targetAcPower58!=TargetAcPowerPolicy58::preserveExisting
+-            &&settings.targetAcPower58!=TargetAcPowerPolicy58::matchedCarrierStereoMax2)
++            &&settings.targetAcPower58!=TargetAcPowerPolicy58::matchedCarrierStereoMax2
++            &&settings.targetAcPower58!=TargetAcPowerPolicy58::boundedCarrierStereoMax2)
+             throw std::invalid_argument("Invalid target AC power58 policy");
+         settings_=settings;
+         if(settings_.cycleTransformMode==CycleTransformMode::adaptiveSourceOversampled

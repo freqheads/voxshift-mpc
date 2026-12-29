@@ -1,0 +1,211 @@
+--- a/src/LowLatencyVoiceEngine.h
++++ b/src/LowLatencyVoiceEngine.h
+@@ -82,6 +82,25 @@
+ #endif
+ #endif
+ 
++// SOURCE-ONLY integrated55: capture50/source51 + released53 + physical54 clocks.
++#ifndef VOXSHIFT_TEST_INTEGRATED_PHASE55
++#define VOXSHIFT_TEST_INTEGRATED_PHASE55 0
++#endif
++#ifndef VOXSHIFT_OBSERVE_INTEGRATED_PHASE55
++#define VOXSHIFT_OBSERVE_INTEGRATED_PHASE55 0
++#endif
++#if VOXSHIFT_TEST_INTEGRATED_PHASE55 != 0 && VOXSHIFT_TEST_INTEGRATED_PHASE55 != 1
++#error Integrated_phase55_requires_0_or_1
++#endif
++#if VOXSHIFT_OBSERVE_INTEGRATED_PHASE55 != 0 && VOXSHIFT_OBSERVE_INTEGRATED_PHASE55 != 1
++#error Integrated_phase55_observation_requires_0_or_1
++#endif
++#if VOXSHIFT_TEST_INTEGRATED_PHASE55 && (!VOXSHIFT_TEST_PHYSICAL_PHASE54 || !VOXSHIFT_OBSERVE_PHYSICAL_PHASE54 || !VOXSHIFT_OBSERVE_INTEGRATED_PHASE55)
++#error Integrated_phase55_requires_physical54_clocks_and_observation
++#endif
++#if VOXSHIFT_OBSERVE_INTEGRATED_PHASE55 && (!VOXSHIFT_TEST_PHYSICAL_PHASE54 || !VOXSHIFT_OBSERVE_PHYSICAL_PHASE54)
++#error Integrated_phase55_observation_requires_physical54_clocks_and_observation
++#endif
+ // SOURCE-ONLY physical-phase54 increment to capture50 + source51.
+ #ifndef VOXSHIFT_OBSERVE_PHYSICAL_PHASE54
+ #define VOXSHIFT_OBSERVE_PHYSICAL_PHASE54 0
+@@ -105,7 +124,7 @@
+ #if VOXSHIFT_TEST_TARGET_CLOCK49 || VOXSHIFT_TEST_FRESH_ENTRY52 || VOXSHIFT_TEST_RELEASED_ENTRY53 || VOXSHIFT_TEST_CURRENT_SOURCE_ORACLE54
+ #error Physical_phase54_is_separate_from_other_clock_entry_and_source_oracles
+ #endif
+-#include "PhysicalPhaseBirth54.h"
++#include "PhysicalPhaseBirth55.h"
+ #endif
+ #if VOXSHIFT_TEST_PHYSICAL_PHASE54 && !VOXSHIFT_OBSERVE_PHYSICAL_PHASE54
+ #error Physical_phase54_requires_its_actual_coefficient_observation_cache
+@@ -399,6 +418,10 @@
+ #if VOXSHIFT_OBSERVE_PHYSICAL_PHASE54
+         // Actual target coefficients retain CycleTransformPolicy::commonSize=2048 scale.
+         PhysicalPhaseBirth54::Lines targetLines54{};
++#if VOXSHIFT_OBSERVE_INTEGRATED_PHASE55
++        unsigned targetMaximumSignificant55=0;
++        bool birthReleasedEntry55=false,birthPartialRelease55=false;
++#endif
+ #endif
+ #if VOXSHIFT_TEST_PHYSICAL_PHASE54
+         double targetPhase54=0.;
+@@ -753,6 +776,9 @@
+         // and validate both channels before replacing any active table or its
+         // metadata. Fixed member scratch keeps rejection allocation-free.
+         CyclePhasePolicy::StereoC1 nextC1{};
++#if VOXSHIFT_OBSERVE_INTEGRATED_PHASE55
++        unsigned nextMaximumSignificant55=0;
++#endif
+         const int n=generation.tableSize;
+         Complex* transformed=nullptr;
+         for(int channel=0;channel<2;++channel){
+@@ -767,7 +793,11 @@
+             for(int h=1;h<=generation.maximumHarmonic;++h){
+                 // Q=0 below significance and outside the known source range.
+                 // Physical OUTPUT Nyquist is an independent hard alias bound.
++#if VOXSHIFT_TEST_INTEGRATED_PHASE55
++                if(h*PhysicalPhaseBirth54::playbackHz(generation.sourceHz,P,rate_)>=rate_*.5)break;
++#else
+                 if(h*P*hz_>=rate_*.5)break;
++#endif
+ #if VOXSHIFT_RESEARCH_BOUNDED_COMPLEX_MAGNITUDE
+                 const double magnitude=cycleEnvelopeMeasuredMagnitude(model.spectrum[std::size_t(h)],settings_.envelopeProfile);
+ #else
+@@ -808,6 +838,15 @@
+ #endif
+                 transformed[std::size_t(h)]=value;transformed[std::size_t(n-h)]=std::conj(value);
+             }
++#if VOXSHIFT_OBSERVE_INTEGRATED_PHASE55
++            // The complete accepted coefficient array is still present here.
++            // A full scan is required: the64-bin observation cache is truncated.
++            const double floor55=std::fmax(PhysicalPhaseBirth54::minimumMagnitude,
++                nextC1.peakMagnitude[std::size_t(channel)]*PhysicalPhaseBirth54::significantSourceFraction);
++            for(int h55=1;h55<=generation.maximumHarmonic;++h55)
++                if(std::abs(transformed[std::size_t(h55)])>floor55)
++                    nextMaximumSignificant55=std::max(nextMaximumSignificant55,unsigned(h55));
++#endif
+         }
+         if(!adaptiveTransform_.inverseRealPair(wideScratch_,pairedWideScratch_,std::size_t(n))){
+             if(!adaptiveTransform_.inverseCommon(wideScratch_,std::size_t(n))||
+@@ -841,6 +880,9 @@
+         generation.targetC1=nextC1;
+ #if VOXSHIFT_OBSERVE_PHYSICAL_PHASE54
+         generation.targetLines54=targetLinesScratch54_;
++#if VOXSHIFT_OBSERVE_INTEGRATED_PHASE55
++        generation.targetMaximumSignificant55=nextMaximumSignificant55;
++#endif
+ #endif
+ #if VOXSHIFT_RUNTIME_PROFILE != 0
+         generation.pitchRatio=P;generation.formantRatio=F;generation.targetSample=clock_;
+@@ -859,6 +901,9 @@
+         // and validate both channels before replacing any active table or its
+         // metadata. Fixed member scratch keeps rejection allocation-free.
+         CyclePhasePolicy::StereoC1 nextC1{};
++#if VOXSHIFT_OBSERVE_INTEGRATED_PHASE55
++        unsigned nextMaximumSignificant55=0;
++#endif
+         const int n=generation.tableSize;
+         const bool adaptive=settings_.cycleTransformMode==CycleTransformMode::adaptiveSourceOversampled;
+         Complex* transformed=adaptive?wideScratch_.data():scratch_.data();
+@@ -876,7 +921,11 @@
+             for(int h=1;h<=generation.maximumHarmonic;++h){
+                 // Q=0 below significance and outside the known source range.
+                 // Physical OUTPUT Nyquist is an independent hard alias bound.
++#if VOXSHIFT_TEST_INTEGRATED_PHASE55
++                if(h*PhysicalPhaseBirth54::playbackHz(generation.sourceHz,P,rate_)>=rate_*.5)break;
++#else
+                 if(h*P*hz_>=rate_*.5)break;
++#endif
+ #if VOXSHIFT_RESEARCH_BOUNDED_COMPLEX_MAGNITUDE
+                 const double magnitude=cycleEnvelopeMeasuredMagnitude(model.spectrum[std::size_t(h)],settings_.envelopeProfile);
+ #else
+@@ -917,6 +966,15 @@
+ #endif
+                 transformed[std::size_t(h)]=value;transformed[std::size_t(n-h)]=std::conj(value);
+             }
++#if VOXSHIFT_OBSERVE_INTEGRATED_PHASE55
++            // The complete accepted coefficient array is still present here.
++            // A full scan is required: the64-bin observation cache is truncated.
++            const double floor55=std::fmax(PhysicalPhaseBirth54::minimumMagnitude,
++                nextC1.peakMagnitude[std::size_t(channel)]*PhysicalPhaseBirth54::significantSourceFraction);
++            for(int h55=1;h55<=generation.maximumHarmonic;++h55)
++                if(std::abs(transformed[std::size_t(h55)])>floor55)
++                    nextMaximumSignificant55=std::max(nextMaximumSignificant55,unsigned(h55));
++#endif
+             if(adaptive){
+                 if(!adaptiveTransform_.inverseCommon(wideScratch_,std::size_t(n)))return false;
+             }else fft_.run(scratch_,true);
+@@ -946,6 +1004,9 @@
+         generation.targetC1=nextC1;
+ #if VOXSHIFT_OBSERVE_PHYSICAL_PHASE54
+         generation.targetLines54=targetLinesScratch54_;
++#if VOXSHIFT_OBSERVE_INTEGRATED_PHASE55
++        generation.targetMaximumSignificant55=nextMaximumSignificant55;
++#endif
+ #endif
+ #if VOXSHIFT_RUNTIME_PROFILE != 0
+         generation.pitchRatio=P;generation.formantRatio=F;generation.targetSample=clock_;
+@@ -957,10 +1018,19 @@
+ #if VOXSHIFT_TEST_PHYSICAL_PHASE54
+     PhysicalPhaseBirth54::View physicalView54(const Generation& generation)const noexcept{
+         return {&generation.targetLines54,generation.targetC1.peakMagnitude,generation.sourceHz,
+-            generation.targetPhase54+generation.phaseOffset,generation.sourceLattice54,generation.valid};
++            generation.targetPhase54+generation.phaseOffset,generation.sourceLattice54,generation.valid
++#if VOXSHIFT_OBSERVE_INTEGRATED_PHASE55
++            ,generation.targetMaximumSignificant55
++#endif
++        };
+     }
+ #endif
+     bool captureCycle(double P,double F)noexcept{
++#if VOXSHIFT_OBSERVE_INTEGRATED_PHASE55
++        // EXACT released53 condition. Partial release retains the old crossfade.
++        const bool releasedEntry55=!cycleValid_&&voicedWeight_==0.;
++        const bool partialRelease55=!cycleValid_&&voicedWeight_>0.;
++#endif
+ #if VOXSHIFT_CAPTURE_STAGE50_AVAILABLE
+         const bool captureQualified50=renderConfirmed_&&std::isfinite(renderEvidenceHz_)
+             &&renderEvidenceHz_>=65.&&renderEvidenceHz_<=1000.;
+@@ -1015,7 +1085,11 @@
+         const auto reference54=PhysicalPhaseBirth54::reference(
+             physicalView54(generations_[std::size_t(previous_)]),
+             physicalView54(generations_[std::size_t(current_)]),blendWeight(),captureHz50,P,rate_,
++#if VOXSHIFT_TEST_INTEGRATED_PHASE55
++            voicedWeight_>0.,true);
++#else
+             cycleValid_&&voicedWeight_>0.);
++#endif
+ #endif
+         CyclePhasePolicy::StereoC1 oldAudible{};
+         bool haveOldAudible=false;
+@@ -1311,6 +1385,10 @@
+         generation.targetPhase54=outputPhase_;
+         auto candidate54=physicalView54(generation);candidate54.valid=true;
+         generation.birth54=PhysicalPhaseBirth54::align(reference54,candidate54);
++#if VOXSHIFT_OBSERVE_INTEGRATED_PHASE55
++        generation.birthReleasedEntry55=releasedEntry55;
++        generation.birthPartialRelease55=partialRelease55;
++#endif
+         if(generation.birth54.qualified())
+             generation.targetPhase54=wrapPhase(generation.targetPhase54+generation.birth54.deltaCoordinate);
+ #endif
+@@ -1320,7 +1398,11 @@
+         generation.sourcePhase51=inputPhase_;
+ #endif
+         generation.valid=true;generation.id=++nextGeneration_;
++#if VOXSHIFT_TEST_INTEGRATED_PHASE55
++        previous_=releasedEntry55?next:current_;current_=next;blendPosition_=0;
++#else
+         previous_=current_;current_=next;blendPosition_=0;
++#endif
+ #if VOXSHIFT_TEST_CAPTURE_REPRESENTATION50
+         // Capture representation changes; replacement/blend timing does not.
+         blendLength_=std::max(1,std::min(32,int(std::floor((rate_/hz_)*.25))));
+@@ -1612,6 +1694,10 @@
+ #if VOXSHIFT_TEST_PHYSICAL_PHASE54
+             generation.targetPhase54=0.;generation.sourceLattice54=0;generation.sourcePeak54.fill(0.);
+             generation.birth54={};
++#if VOXSHIFT_OBSERVE_INTEGRATED_PHASE55
++            generation.targetMaximumSignificant55=0;
++            generation.birthReleasedEntry55=generation.birthPartialRelease55=false;
++#endif
+ #endif
+ #if VOXSHIFT_TEST_SOURCE_CLOCK51
+             generation.sourcePhase51=0.;

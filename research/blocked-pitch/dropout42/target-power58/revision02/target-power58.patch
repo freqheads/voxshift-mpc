@@ -1,0 +1,371 @@
+--- clean2cd/LowLatencyVoiceEngine.h
++++ target-power58/LowLatencyVoiceEngine.h
+@@ -130,7 +130,22 @@
+ namespace vox {
+ // Setup-only experimental policy. prepare() copies this value; changing the
+ // caller's value after preparation never changes an audio-thread policy.
++// Isolated candidate58: optional NEW target-level design, never default on.
++// One scalar preserves the supported source-carrier AC spectral energy across
++// both channels. This is not an output loudness or pulse-removal guarantee.
++enum class TargetAcPowerPolicy58 { preserveExisting=0, matchedCarrierStereoMax2=1 };
++enum class TargetAcPowerReason58 {
++    disabled=0,proportional,quiet,matched,nonfinite,sourceZero,targetZero,
++    subnormalEnergy,invalidRatio,boostBound,count
++};
++struct TargetAcPowerObservation58 {
++    double sourceSupportedAc=0.,targetSupportedAc=0.,sourceFullAc=0.,sourceRemovedAc=0.;
++    double requestedScale=1.,appliedScale=1.;
++    TargetAcPowerReason58 reason=TargetAcPowerReason58::disabled;
++    bool measured=false,qualified=false;
++};
+ struct RealtimeSettings {
++    TargetAcPowerPolicy58 targetAcPower58=TargetAcPowerPolicy58::preserveExisting;
+     double maxCaptureIntervalMs=0.; // Zero keeps phase-crossing capture only.
+     double modelGainTimeSeconds=.00015;
+     double minimumPitchWindowPeriods=0.; // Zero preserves R4's fixed window.
+@@ -290,6 +305,7 @@
+         ExtendedCycleEnvelopePolicy envelope;
+     };
+     struct Generation {
++        TargetAcPowerObservation58 targetAcPower58{};
+         std::array<ModelChannel,2> channel;
+         double start=0,period=0,phaseOffset=0,sourceHz=0,pitchRatio=1,formantRatio=1;
+         double targetPhaseOffset=0;
+@@ -308,6 +324,7 @@
+     };
+     std::array<Channel,2> channels_;
+     std::array<Generation,2> generations_;
++    std::array<std::uint64_t,std::size_t(TargetAcPowerReason58::count)> targetAcPowerReasonCounts58_{};
+     Spectrum scratch_{};
+     WideSpectrum wideScratch_{};
+ #if VOXSHIFT_RESEARCH_PAIRED_REAL_FFT && VOXSHIFT_RUNTIME_PROFILE != 0
+@@ -587,20 +604,48 @@
+         const double fraction=(harmonic-a)/double(b-a);
+         return model.logMagnitude[std::size_t(a)]+fraction*(model.logMagnitude[std::size_t(b)]-model.logMagnitude[std::size_t(a)]);
+     }
+-#if VOXSHIFT_RESEARCH_PAIRED_REAL_FFT && VOXSHIFT_RUNTIME_PROFILE != 0
+-    bool tuneTargetPacked(Generation& generation,double P,double F)noexcept{
+-        // A generation can already be audible during control retuning. Build
+-        // and validate both channels before replacing any active table or its
+-        // metadata. Fixed member scratch keeps rejection allocation-free.
+-        CyclePhasePolicy::StereoC1 nextC1{};
+-        const int n=generation.tableSize;
+-        Complex* transformed=nullptr;
++    bool targetAcPowerRequested58(double P,double F)const noexcept{
++        return settings_.targetAcPower58==TargetAcPowerPolicy58::matchedCarrierStereoMax2&&P!=F;
++    }
++    TargetAcPowerObservation58 finishTargetAcPower58(double P,double F,double sourceAc,
++        double targetAc,double sourceFullAc)const noexcept{
++        TargetAcPowerObservation58 result;
++        if(settings_.targetAcPower58==TargetAcPowerPolicy58::preserveExisting)return result;
++        if(P==F){result.reason=TargetAcPowerReason58::proportional;result.qualified=true;return result;}
++        result.measured=true;result.sourceSupportedAc=sourceAc;result.targetSupportedAc=targetAc;
++        result.sourceFullAc=sourceFullAc;result.sourceRemovedAc=sourceFullAc-sourceAc;
++        if(!std::isfinite(sourceAc)||!std::isfinite(targetAc)||!std::isfinite(sourceFullAc)
++            ||sourceAc<0.||targetAc<0.||sourceFullAc<0.){result.reason=TargetAcPowerReason58::nonfinite;return result;}
++        if(sourceAc==0.&&targetAc==0.){result.reason=TargetAcPowerReason58::quiet;result.qualified=true;return result;}
++        if(sourceAc==0.){result.reason=TargetAcPowerReason58::sourceZero;return result;}
++        if(targetAc==0.){result.reason=TargetAcPowerReason58::targetZero;return result;}
++        if(!std::isnormal(sourceAc)||!std::isnormal(targetAc)){
++            result.reason=TargetAcPowerReason58::subnormalEnergy;return result;}
++        const double ratio=sourceAc/targetAc;
++        if(!std::isfinite(ratio)||!std::isnormal(ratio)||!(ratio>0.)){
++            result.reason=TargetAcPowerReason58::invalidRatio;return result;}
++        result.requestedScale=std::sqrt(ratio);
++        if(!std::isfinite(result.requestedScale)||!(result.requestedScale>0.)){
++            result.reason=TargetAcPowerReason58::invalidRatio;return result;}
++        // Predeclared amplitude bound 2 (+6.020599913 dB), never audio-fitted.
++        // Preserve alpha=1 on an unqualified case; this is NOT min(alpha,2).
++        if(result.requestedScale>2.){result.reason=TargetAcPowerReason58::boostBound;return result;}
++        result.appliedScale=result.requestedScale;result.reason=TargetAcPowerReason58::matched;
++        result.qualified=true;return result;
++    }
++    static void applyTargetAcPower58(Complex* coefficients,int n,double scale)noexcept{
++        if(scale==1.)return; // Preserve literal coefficients/metadata at unity.
++        // DC remains byte-identical. A common real positive scalar retains
++        // per-generation stereo ratios and phases in the mathematical design.
++        for(int i=1;i<n;++i)coefficients[std::size_t(i)]*=scale;
++    }
++    bool measureOrdinaryTargetAcPower58(const Generation& generation,double P,double F,
++        double& sourceAc,double& targetAc,double& sourceFullAc)const noexcept{
++        // On-policy only. Same pure coefficient expressions/mask as the actual
++        // ordinary target builder; repeats coefficient/log/exp work, not FFTs.
+         for(int channel=0;channel<2;++channel){
+-            auto& model=generation.channel[std::size_t(channel)];
+-            auto& target=channel==0?wideScratch_:pairedWideScratch_;
+-            transformed=target.data();
+-            std::fill_n(target.begin(),n,Complex{});
+-            transformed[0]=model.spectrum[0];
++            const auto& model=generation.channel[std::size_t(channel)];
++            for(int i=1;i<generation.tableSize;++i)sourceFullAc+=std::norm(model.spectrum[std::size_t(i)]);
+             for(int h=1;h<=generation.maximumHarmonic;++h){
+                 // Q=0 below significance and outside the known source range.
+                 // Physical OUTPUT Nyquist is an independent hard alias bound.
+@@ -633,72 +678,28 @@
+                 }else if(!model.envelope.targetCoefficient(model.spectrum[std::size_t(h)],h,P,F,value))return false;
+ #endif
+                 if(!std::isfinite(value.real())||!std::isfinite(value.imag()))return false;
+-                if(h==1)nextC1.coefficient[std::size_t(channel)]=value;
+-#if VOXSHIFT_RESEARCH_BOUNDED_COMPLEX_MAGNITUDE
+-                nextC1.peakMagnitude[std::size_t(channel)]=std::max(nextC1.peakMagnitude[std::size_t(channel)],cycleEnvelopeMeasuredMagnitude(value,settings_.envelopeProfile));
+-#else
+-                nextC1.peakMagnitude[std::size_t(channel)]=std::max(nextC1.peakMagnitude[std::size_t(channel)],std::abs(value));
+-#endif
+-                transformed[std::size_t(h)]=value;transformed[std::size_t(n-h)]=std::conj(value);
+-            }
+-        }
+-        if(!adaptiveTransform_.inverseRealPair(wideScratch_,pairedWideScratch_,std::size_t(n))){
+-            if(!adaptiveTransform_.inverseCommon(wideScratch_,std::size_t(n))||
+-               !adaptiveTransform_.inverseCommon(pairedWideScratch_,std::size_t(n)))return false;
+-        }
+-        for(int channel=0;channel<2;++channel){
+-            transformed=(channel==0?wideScratch_:pairedWideScratch_).data();
+-            for(int i=0;i<n;++i){
+-                const double value=transformed[std::size_t(i)].real();
+-                if(!std::isfinite(value)||std::abs(value)>64.)return false;
+-#if VOXSHIFT_RUNTIME_PROFILE != 0
+-                if(!dsp_lab::runtime::narrowFloatNormalOrZero(value,targetScratch_[std::size_t(channel)][std::size_t(i)]))return false;
+-#else
+-                targetScratch_[std::size_t(channel)][std::size_t(i)]=value;
+-#endif
+-            }
+-        }
+-#if VOXSHIFT_RESEARCH_CERTIFIED_PERIODIC && VOXSHIFT_RUNTIME_PROFILE != 0
+-        // Both original staging/validation loops completed. The bounded commit
+-        // below cannot fail after this shared capacity precheck, even at epoch
+-        // exhaustion (which disables only the optimization).
+-        if(!decltype(ModelChannel::target)::acceptsSize(std::size_t(n)))return false;
+-        for(auto& model:generation.channel)(void)model.target.beginWrite(std::size_t(n));
+-        for(int channel=0;channel<2;++channel)
+-            for(int i=0;i<n;++i)(void)generation.channel[std::size_t(channel)].target.append(targetScratch_[std::size_t(channel)][std::size_t(i)]);
+-#else
+-        for(int channel=0;channel<2;++channel)
+-            for(int i=0;i<n;++i)generation.channel[std::size_t(channel)].target[std::size_t(i)]=targetScratch_[std::size_t(channel)][std::size_t(i)];
+-#endif
+-        observation_.targetTableUpdates+=2;
+-        generation.targetC1=nextC1;
+-#if VOXSHIFT_RUNTIME_PROFILE != 0
+-        generation.pitchRatio=P;generation.formantRatio=F;generation.targetSample=clock_;
++                sourceAc+=2.*std::norm(model.spectrum[std::size_t(h)]);
++                targetAc+=2.*std::norm(value);
++            }
++        }
+         return true;
+-#else
+-        generation.pitchRatio=P;generation.formantRatio=F;generation.targetSample=clock_;return true;
+-#endif
+-    }
+-#endif
+-    bool tuneTarget(Generation& generation,double P,double F)noexcept{
++    }
+ #if VOXSHIFT_RESEARCH_PAIRED_REAL_FFT && VOXSHIFT_RUNTIME_PROFILE != 0
+-        if(settings_.cycleTransformMode==CycleTransformMode::adaptiveSourceOversampled)
+-            return tuneTargetPacked(generation,P,F);
+-#endif
++    bool tuneTargetPacked(Generation& generation,double P,double F)noexcept{
+         // A generation can already be audible during control retuning. Build
+         // and validate both channels before replacing any active table or its
+         // metadata. Fixed member scratch keeps rejection allocation-free.
+         CyclePhasePolicy::StereoC1 nextC1{};
+         const int n=generation.tableSize;
+-        const bool adaptive=settings_.cycleTransformMode==CycleTransformMode::adaptiveSourceOversampled;
+-        Complex* transformed=adaptive?wideScratch_.data():scratch_.data();
++        Complex* transformed=nullptr;
++        const bool measurePower58=targetAcPowerRequested58(P,F);
++        double sourceAc58=0.,targetAc58=0.,sourceFullAc58=0.;
+         for(int channel=0;channel<2;++channel){
+             auto& model=generation.channel[std::size_t(channel)];
+-#if VOXSHIFT_RUNTIME_PROFILE != 0
+-            if(adaptive)std::fill_n(wideScratch_.begin(),n,Complex{});else scratch_.fill(Complex{});
+-#else
+-            if(adaptive)wideScratch_.fill(Complex{});else scratch_.fill(Complex{});
+-#endif
++            if(measurePower58)for(int i=1;i<n;++i)sourceFullAc58+=std::norm(model.spectrum[std::size_t(i)]);
++            auto& target=channel==0?wideScratch_:pairedWideScratch_;
++            transformed=target.data();
++            std::fill_n(target.begin(),n,Complex{});
+             transformed[0]=model.spectrum[0];
+             for(int h=1;h<=generation.maximumHarmonic;++h){
+                 // Q=0 below significance and outside the known source range.
+@@ -732,6 +733,7 @@
+                 }else if(!model.envelope.targetCoefficient(model.spectrum[std::size_t(h)],h,P,F,value))return false;
+ #endif
+                 if(!std::isfinite(value.real())||!std::isfinite(value.imag()))return false;
++                if(measurePower58){sourceAc58+=2.*std::norm(model.spectrum[std::size_t(h)]);targetAc58+=2.*std::norm(value);}
+                 if(h==1)nextC1.coefficient[std::size_t(channel)]=value;
+ #if VOXSHIFT_RESEARCH_BOUNDED_COMPLEX_MAGNITUDE
+                 nextC1.peakMagnitude[std::size_t(channel)]=std::max(nextC1.peakMagnitude[std::size_t(channel)],cycleEnvelopeMeasuredMagnitude(value,settings_.envelopeProfile));
+@@ -740,9 +742,20 @@
+ #endif
+                 transformed[std::size_t(h)]=value;transformed[std::size_t(n-h)]=std::conj(value);
+             }
+-            if(adaptive){
+-                if(!adaptiveTransform_.inverseCommon(wideScratch_,std::size_t(n)))return false;
+-            }else fft_.run(scratch_,true);
++        }
++        const auto power58=finishTargetAcPower58(P,F,sourceAc58,targetAc58,sourceFullAc58);
++        if(power58.appliedScale!=1.)for(int channel=0;channel<2;++channel){
++            auto& target58=channel==0?wideScratch_:pairedWideScratch_;
++            applyTargetAcPower58(target58.data(),n,power58.appliedScale);
++            nextC1.coefficient[std::size_t(channel)]*=power58.appliedScale;
++            nextC1.peakMagnitude[std::size_t(channel)]*=power58.appliedScale;
++        }
++        if(!adaptiveTransform_.inverseRealPair(wideScratch_,pairedWideScratch_,std::size_t(n))){
++            if(!adaptiveTransform_.inverseCommon(wideScratch_,std::size_t(n))||
++               !adaptiveTransform_.inverseCommon(pairedWideScratch_,std::size_t(n)))return false;
++        }
++        for(int channel=0;channel<2;++channel){
++            transformed=(channel==0?wideScratch_:pairedWideScratch_).data();
+             for(int i=0;i<n;++i){
+                 const double value=transformed[std::size_t(i)].real();
+                 if(!std::isfinite(value)||std::abs(value)>64.)return false;
+@@ -765,6 +778,115 @@
+         for(int channel=0;channel<2;++channel)
+             for(int i=0;i<n;++i)generation.channel[std::size_t(channel)].target[std::size_t(i)]=targetScratch_[std::size_t(channel)][std::size_t(i)];
+ #endif
++        generation.targetAcPower58=power58;
++        if(settings_.targetAcPower58!=TargetAcPowerPolicy58::preserveExisting)
++            ++targetAcPowerReasonCounts58_[std::size_t(power58.reason)];
++        observation_.targetTableUpdates+=2;
++        generation.targetC1=nextC1;
++#if VOXSHIFT_RUNTIME_PROFILE != 0
++        generation.pitchRatio=P;generation.formantRatio=F;generation.targetSample=clock_;
++        return true;
++#else
++        generation.pitchRatio=P;generation.formantRatio=F;generation.targetSample=clock_;return true;
++#endif
++    }
++#endif
++    bool tuneTarget(Generation& generation,double P,double F)noexcept{
++#if VOXSHIFT_RESEARCH_PAIRED_REAL_FFT && VOXSHIFT_RUNTIME_PROFILE != 0
++        if(settings_.cycleTransformMode==CycleTransformMode::adaptiveSourceOversampled)
++            return tuneTargetPacked(generation,P,F);
++#endif
++        // A generation can already be audible during control retuning. Build
++        // and validate both channels before replacing any active table or its
++        // metadata. Fixed member scratch keeps rejection allocation-free.
++        CyclePhasePolicy::StereoC1 nextC1{};
++        const int n=generation.tableSize;
++        const bool adaptive=settings_.cycleTransformMode==CycleTransformMode::adaptiveSourceOversampled;
++        Complex* transformed=adaptive?wideScratch_.data():scratch_.data();
++        double sourceAc58=0.,targetAc58=0.,sourceFullAc58=0.;
++        if(targetAcPowerRequested58(P,F)&&!measureOrdinaryTargetAcPower58(generation,P,F,sourceAc58,targetAc58,sourceFullAc58))return false;
++        const auto power58=finishTargetAcPower58(P,F,sourceAc58,targetAc58,sourceFullAc58);
++        for(int channel=0;channel<2;++channel){
++            auto& model=generation.channel[std::size_t(channel)];
++#if VOXSHIFT_RUNTIME_PROFILE != 0
++            if(adaptive)std::fill_n(wideScratch_.begin(),n,Complex{});else scratch_.fill(Complex{});
++#else
++            if(adaptive)wideScratch_.fill(Complex{});else scratch_.fill(Complex{});
++#endif
++            transformed[0]=model.spectrum[0];
++            for(int h=1;h<=generation.maximumHarmonic;++h){
++                // Q=0 below significance and outside the known source range.
++                // Physical OUTPUT Nyquist is an independent hard alias bound.
++                if(h*P*hz_>=rate_*.5)break;
++#if VOXSHIFT_RESEARCH_BOUNDED_COMPLEX_MAGNITUDE
++                const double magnitude=cycleEnvelopeMeasuredMagnitude(model.spectrum[std::size_t(h)],settings_.envelopeProfile);
++#else
++                const double magnitude=std::abs(model.spectrum[std::size_t(h)]);
++#endif
++                if(settings_.envelopeProfile==CycleEnvelopeProfile::r4SignificantLines){
++                    if(magnitude<model.magnitudeFloor||!(model.magnitudeFloor>0.))continue;
++                }else if(settings_.envelopeProfile==CycleEnvelopeProfile::sourceLineNaturalCubic){
++                    if(magnitude<model.magnitudeFloor||!(model.magnitudeFloor>0.))continue;
++                }else if(magnitude==0.)continue;
++                Complex value;
++                if(settings_.envelopeProfile==CycleEnvelopeProfile::r4SignificantLines){
++                    const double sourceEnvelope=std::max(std::exp(envelopeLog(model,h)),model.magnitudeFloor);
++                    const double targetEnvelope=std::exp(envelopeLog(model,h*P/F));
++                    value=(model.spectrum[std::size_t(h)]/sourceEnvelope)*targetEnvelope;
++#if VOXSHIFT_RESEARCH_NATURAL_SOURCE_MAGNITUDE
++                }else if(settings_.envelopeProfile==CycleEnvelopeProfile::sourceLineNaturalCubic){
++                    // This generation's bins are unchanged after envelope analysis.
++                    if(!model.envelope.targetCoefficientFromAnalysedSource(
++                        model.spectrum[std::size_t(h)],magnitude,h,P,F,value))return false;
++#endif
++#if VOXSHIFT_RESEARCH_TARGET_MAGNITUDE_REUSE && VOXSHIFT_RUNTIME_PROFILE != 0
++                // magnitude belongs to this unchanged original bin above.
++                }else if(!model.envelope.targetCoefficientWithOriginalMagnitude(model.spectrum[std::size_t(h)],magnitude,h,P,F,value))return false;
++#else
++                }else if(!model.envelope.targetCoefficient(model.spectrum[std::size_t(h)],h,P,F,value))return false;
++#endif
++                if(!std::isfinite(value.real())||!std::isfinite(value.imag()))return false;
++                if(h==1)nextC1.coefficient[std::size_t(channel)]=value;
++#if VOXSHIFT_RESEARCH_BOUNDED_COMPLEX_MAGNITUDE
++                nextC1.peakMagnitude[std::size_t(channel)]=std::max(nextC1.peakMagnitude[std::size_t(channel)],cycleEnvelopeMeasuredMagnitude(value,settings_.envelopeProfile));
++#else
++                nextC1.peakMagnitude[std::size_t(channel)]=std::max(nextC1.peakMagnitude[std::size_t(channel)],std::abs(value));
++#endif
++                transformed[std::size_t(h)]=value;transformed[std::size_t(n-h)]=std::conj(value);
++            }
++            if(power58.appliedScale!=1.){
++                applyTargetAcPower58(transformed,n,power58.appliedScale);
++                nextC1.coefficient[std::size_t(channel)]*=power58.appliedScale;
++                nextC1.peakMagnitude[std::size_t(channel)]*=power58.appliedScale;
++            }
++            if(adaptive){
++                if(!adaptiveTransform_.inverseCommon(wideScratch_,std::size_t(n)))return false;
++            }else fft_.run(scratch_,true);
++            for(int i=0;i<n;++i){
++                const double value=transformed[std::size_t(i)].real();
++                if(!std::isfinite(value)||std::abs(value)>64.)return false;
++#if VOXSHIFT_RUNTIME_PROFILE != 0
++                if(!dsp_lab::runtime::narrowFloatNormalOrZero(value,targetScratch_[std::size_t(channel)][std::size_t(i)]))return false;
++#else
++                targetScratch_[std::size_t(channel)][std::size_t(i)]=value;
++#endif
++            }
++        }
++#if VOXSHIFT_RESEARCH_CERTIFIED_PERIODIC && VOXSHIFT_RUNTIME_PROFILE != 0
++        // Both original staging/validation loops completed. The bounded commit
++        // below cannot fail after this shared capacity precheck, even at epoch
++        // exhaustion (which disables only the optimization).
++        if(!decltype(ModelChannel::target)::acceptsSize(std::size_t(n)))return false;
++        for(auto& model:generation.channel)(void)model.target.beginWrite(std::size_t(n));
++        for(int channel=0;channel<2;++channel)
++            for(int i=0;i<n;++i)(void)generation.channel[std::size_t(channel)].target.append(targetScratch_[std::size_t(channel)][std::size_t(i)]);
++#else
++        for(int channel=0;channel<2;++channel)
++            for(int i=0;i<n;++i)generation.channel[std::size_t(channel)].target[std::size_t(i)]=targetScratch_[std::size_t(channel)][std::size_t(i)];
++#endif
++        generation.targetAcPower58=power58;
++        if(settings_.targetAcPower58!=TargetAcPowerPolicy58::preserveExisting)
++            ++targetAcPowerReasonCounts58_[std::size_t(power58.reason)];
+         observation_.targetTableUpdates+=2;
+         generation.targetC1=nextC1;
+ #if VOXSHIFT_RUNTIME_PROFILE != 0
+@@ -1192,6 +1314,9 @@
+             ||settings.minimumRenderPitchHz>1000.
+             ||(settings.minimumRenderPitchHz>0.&&(!settings.adaptivePitchAnalysis||settings.minimumRenderPitchHz<65.)))
+             throw std::invalid_argument("Invalid RealtimeEngine setup settings");
++        if(settings.targetAcPower58!=TargetAcPowerPolicy58::preserveExisting
++            &&settings.targetAcPower58!=TargetAcPowerPolicy58::matchedCarrierStereoMax2)
++            throw std::invalid_argument("Invalid target AC power58 policy");
+         settings_=settings;
+         if(settings_.cycleTransformMode==CycleTransformMode::adaptiveSourceOversampled
+             &&!adaptiveTransform_.prepare(settings_.cycleTransformMode))
+@@ -1279,6 +1404,7 @@
+         reset();
+     }
+     void reset(const Controls& controls=Controls{})noexcept{
++        targetAcPowerReasonCounts58_.fill(0);
+ #if VOXSHIFT_RESEARCH_CONTROL_RATIO_MEMO
+         pitchRatioMemo_.reset();formantRatioMemo_.reset();
+ #endif
+@@ -1304,13 +1430,13 @@
+         // Fixed storage; reset does not allocate. No FFT or sinc table rebuild.
+ #if VOXSHIFT_RUNTIME_PROFILE != 0
+         for(auto& generation:generations_){
+-            generation.valid=false;
++            generation.valid=false;generation.targetAcPower58={};
+ #if VOXSHIFT_RESEARCH_CERTIFIED_PERIODIC
+             for(auto& model:generation.channel){model.source.reset();model.target.reset();}
+ #endif
+         }
+ #else
+-        for(auto& generation:generations_)generation.valid=false;
++        for(auto& generation:generations_){generation.valid=false;generation.targetAcPower58={};}
+ #endif
+         clock_=lastCapture_=lastRetune_=nextGeneration_=0;
+         adaptiveEvidenceSample_=lastAdaptivePitchUpdate_=0;

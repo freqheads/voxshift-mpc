@@ -1,0 +1,246 @@
+--- a/src/LowLatencyVoiceEngine.h
++++ b/src/LowLatencyVoiceEngine.h
+@@ -48,6 +48,29 @@
+ #endif
+ #endif
+ 
++// SOURCE-ONLY capture-representation50 counterfactual, absent by default.
++#ifndef VOXSHIFT_TEST_CAPTURE_REPRESENTATION50
++#define VOXSHIFT_TEST_CAPTURE_REPRESENTATION50 0
++#endif
++#if VOXSHIFT_TEST_CAPTURE_REPRESENTATION50 != 0 && VOXSHIFT_TEST_CAPTURE_REPRESENTATION50 != 1
++#error VOXSHIFT_TEST_CAPTURE_REPRESENTATION50_requires_0_or_1
++#endif
++#if VOXSHIFT_TEST_CAPTURE_REPRESENTATION50
++#if !defined(VOXSHIFT_REALTIME_TEST_ACCESS) || !VOXSHIFT_REALTIME_TEST_ACCESS
++#error Capture_representation50_requires_explicit_realtime_test_access
++#endif
++#if VOXSHIFT_RUNTIME_PROFILE != 3 || VOXSHIFT_RESEARCH_PITCH_BACKEND != 6 || VOXSHIFT_HYBRID_ANALYSIS_WORKER
++#error Capture_representation50_requires_profile3_backend6_without_hybrid_worker
++#endif
++#endif
++// Read-only test instrumentation is present in both derivative roles. Original
++// header0955 has no marker, so its observer reports these fields unavailable.
++#if defined(VOXSHIFT_REALTIME_TEST_ACCESS) && VOXSHIFT_REALTIME_TEST_ACCESS
++#define VOXSHIFT_CAPTURE_STAGE50_AVAILABLE 1
++#else
++#define VOXSHIFT_CAPTURE_STAGE50_AVAILABLE 0
++#endif
++
+ // Setup-only heap scratch is an explicit first-trial research selection.
+ // The shared API owns staging; zero retains every established prepare call.
+ #ifndef VOXSHIFT_RESEARCH_HEAP_STAGED_SETUP
+@@ -142,6 +165,10 @@
+ #endif
+ #if VOXSHIFT_RESEARCH_SETTLED_GENERATION_READS && (VOXSHIFT_RUNTIME_PROFILE == 0 || VOXSHIFT_RESEARCH_CERTIFIED_PERIODIC)
+ #error Settled_generation_reads_require_nonzero_runtime_profile_and_ordinary_periodic_tables
++#endif
++
++#if VOXSHIFT_TEST_CAPTURE_REPRESENTATION50 && (VOXSHIFT_RESEARCH_CERTIFIED_PERIODIC || VOXSHIFT_RESEARCH_SETTLED_GENERATION_READS)
++#error Capture_representation50_requires_certified_periodic0_and_settled_generation_reads0
+ #endif
+ 
+ namespace vox {
+@@ -441,6 +468,18 @@
+     int canonicalBlendPosition_=0,canonicalBlendLength_=1;
+     bool canonicalValid_=false;
+     RealtimeCaptureScheduleObservation captureSchedule_{};
++#if VOXSHIFT_CAPTURE_STAGE50_AVAILABLE
++    struct CaptureRepresentation50Observation {
++        std::uint64_t sampleIndex=0,attemptSerial=0,beforeGeneration=0,afterGeneration=0,beforeLastCapture=0;
++        double smoothedHz=0,effectiveHz=0,basisHz=0,period=0,beforePeriod=0;
++        int selectedSize=0,beforeSize=0;
++        bool available=true,attempted=false,accepted=false,qualifiedEffective=false;
++        bool usedConfirmedEvidence=false,legacyFallback=false,beforeValid=false;
++    };
++    CaptureRepresentation50Observation captureRepresentation50Observation_{};
++    std::uint64_t captureAttemptSerial50_=0;
++#endif
++
+ 
+ #if VOXSHIFT_TEST_APPLIED_PITCH48
+     // Controller writes one request BEFORE tick(n); observers read AFTER tick(n).
+@@ -824,12 +863,46 @@
+ #endif
+     }
+     bool captureCycle(double P,double F)noexcept{
++#if VOXSHIFT_CAPTURE_STAGE50_AVAILABLE
++        const bool captureQualified50=renderConfirmed_&&std::isfinite(renderEvidenceHz_)
++            &&renderEvidenceHz_>=65.&&renderEvidenceHz_<=1000.;
++        auto& stage50=captureRepresentation50Observation_;
++        const auto& before50=generations_[std::size_t(current_)];
++        stage50.attempted=true;stage50.attemptSerial=++captureAttemptSerial50_;
++        stage50.beforeGeneration=before50.id;stage50.beforeLastCapture=lastCapture_;
++        stage50.beforePeriod=before50.period;stage50.beforeSize=before50.tableSize;
++        stage50.beforeValid=before50.valid;stage50.smoothedHz=hz_;
++        stage50.effectiveHz=renderEvidenceHz_;stage50.qualifiedEffective=captureQualified50;
++#endif
++#if VOXSHIFT_TEST_CAPTURE_REPRESENTATION50
++        const double captureHz50=captureQualified50?renderEvidenceHz_:hz_;
++        const double period=rate_/captureHz50;
++#else
+         const double period=rate_/hz_;
++#endif
++#if VOXSHIFT_CAPTURE_STAGE50_AVAILABLE
++        stage50.period=period;
++#if VOXSHIFT_TEST_CAPTURE_REPRESENTATION50
++        stage50.basisHz=captureHz50;stage50.usedConfirmedEvidence=captureQualified50;
++        stage50.legacyFallback=!captureQualified50;
++#else
++        stage50.basisHz=hz_;
++#endif
++#endif
+         std::size_t selectedSize=Size;
++#if VOXSHIFT_TEST_CAPTURE_REPRESENTATION50
++        if(settings_.cycleTransformMode==CycleTransformMode::adaptiveSourceOversampled
++            &&!CycleTransformPolicy::chooseSize(rate_,std::clamp(captureHz50,65.,1000.),
++                settings_.cycleTransformMode,selectedSize))return false;
++#else
+         if(settings_.cycleTransformMode==CycleTransformMode::adaptiveSourceOversampled
+             &&!CycleTransformPolicy::chooseSize(rate_,std::clamp(hz_,65.,1000.),
+                 settings_.cycleTransformMode,selectedSize))return false;
++#endif
+         const int n=int(selectedSize);
++#if VOXSHIFT_CAPTURE_STAGE50_AVAILABLE
++        stage50.selectedSize=n;
++#endif
+         // Include ALL sinc support in the valid-written-history requirement.
+         if(clock_<=std::uint64_t(std::ceil(period))+HistoryGuard+Sinc::rightSupport+2)return false;
+ #if VOXSHIFT_RESEARCH_BINARY_SOURCE_PRODUCT && VOXSHIFT_RUNTIME_PROFILE != 0
+@@ -853,10 +926,17 @@
+         generation.start=double(clock_)-HistoryGuard-period;generation.period=period;
+         generation.phaseOffset=wrapPhase((double(clock_)-generation.start)/period-inputPhase_);
+         generation.targetPhaseOffset=generation.phaseOffset;
++#if VOXSHIFT_TEST_CAPTURE_REPRESENTATION50
++        generation.captureSample=clock_;generation.sourceHz=captureHz50;generation.sourceC1={};
++        generation.tableSize=n;
++        generation.maximumHarmonic=std::min(n/2-1,int(std::floor(rate_*.5/captureHz50)));
++        while(generation.maximumHarmonic>0&&generation.maximumHarmonic*captureHz50>=rate_*.5)--generation.maximumHarmonic;
++#else
+         generation.captureSample=clock_;generation.sourceHz=hz_;generation.sourceC1={};
+         generation.tableSize=n;
+         generation.maximumHarmonic=std::min(n/2-1,int(std::floor(rate_*.5/hz_)));
+         while(generation.maximumHarmonic>0&&generation.maximumHarmonic*hz_>=rate_*.5)--generation.maximumHarmonic;
++#endif
+ #if VOXSHIFT_RESEARCH_BINARY_SOURCE_PRODUCT && VOXSHIFT_RUNTIME_PROFILE != 0
+         const auto sourceSampleAt=[&](int index)noexcept{
+             double product;
+@@ -989,6 +1069,22 @@
+ #if VOXSHIFT_RESEARCH_CAPTURE_ENVELOPE_PEAK_REUSE && VOXSHIFT_RUNTIME_PROFILE != 0
+             // Only the inactive generation is touched. Stage the acceptance
+             // result but retain the original failure branch below metadata.
++#if VOXSHIFT_TEST_CAPTURE_REPRESENTATION50
++            bool envelopeAccepted=false;
++            if(settings_.envelopeProfile!=CycleEnvelopeProfile::r4SignificantLines){
++                envelopeAccepted=model.envelope.prepare(settings_.envelopeProfile)
++#if VOXSHIFT_RESEARCH_COMPACT_RNE_SPLINE_FACTORS
++                    &&(settings_.envelopeProfile==CycleEnvelopeProfile::sourceLineNaturalCubic
++                        ?model.envelope.analyseWithCompactRneFactors(naturalSplineFactors_,model.spectrum.data(),model.spectrum.size(),
++                            generation.maximumHarmonic,captureHz50,peak)
++                        :model.envelope.analyse(model.spectrum.data(),model.spectrum.size(),
++                            generation.maximumHarmonic,captureHz50,peak));
++#else
++                    &&model.envelope.analyse(model.spectrum.data(),model.spectrum.size(),
++                        generation.maximumHarmonic,captureHz50,peak);
++#endif
++            }
++#else
+             bool envelopeAccepted=false;
+             if(settings_.envelopeProfile!=CycleEnvelopeProfile::r4SignificantLines){
+                 envelopeAccepted=model.envelope.prepare(settings_.envelopeProfile)
+@@ -1003,6 +1099,7 @@
+                         generation.maximumHarmonic,hz_,peak);
+ #endif
+             }
++#endif
+             // Rejected analysis has no accepted peak. The original scan still
+             // owns partial/NaN/invalid-input floor, C1 and metadata semantics.
+             if(!envelopeAccepted){
+@@ -1034,6 +1131,30 @@
+ #if VOXSHIFT_RESEARCH_SKIP_NON_R4_METADATA && VOXSHIFT_RUNTIME_PROFILE != 0
+             }
+ #endif
++#if VOXSHIFT_TEST_CAPTURE_REPRESENTATION50
++            if(settings_.envelopeProfile!=CycleEnvelopeProfile::r4SignificantLines){
++#if VOXSHIFT_RESEARCH_CAPTURE_ENVELOPE_PEAK_REUSE && VOXSHIFT_RUNTIME_PROFILE != 0
++                if(!envelopeAccepted){
++#else
++                if(!model.envelope.prepare(settings_.envelopeProfile)
++#if VOXSHIFT_RESEARCH_COMPACT_RNE_SPLINE_FACTORS
++                    ||!(settings_.envelopeProfile==CycleEnvelopeProfile::sourceLineNaturalCubic
++                        ?model.envelope.analyseWithCompactRneFactors(naturalSplineFactors_,model.spectrum.data(),model.spectrum.size(),
++                            generation.maximumHarmonic,captureHz50)
++                        :model.envelope.analyse(model.spectrum.data(),model.spectrum.size(),
++                            generation.maximumHarmonic,captureHz50))){
++#else
++                    ||!model.envelope.analyse(model.spectrum.data(),model.spectrum.size(),
++                        generation.maximumHarmonic,captureHz50)){
++#endif
++#endif
++                    ++observation_.modelFailures;
++                    if(residualPhaseEnabled())breakSourcePhaseHistory();
++                    return false;
++                }
++            }
++        }
++#else
+             if(settings_.envelopeProfile!=CycleEnvelopeProfile::r4SignificantLines){
+ #if VOXSHIFT_RESEARCH_CAPTURE_ENVELOPE_PEAK_REUSE && VOXSHIFT_RUNTIME_PROFILE != 0
+                 if(!envelopeAccepted){
+@@ -1056,6 +1177,7 @@
+                 }
+             }
+         }
++#endif
+         if(!tuneTarget(generation,P,F)){
+             ++observation_.modelFailures;
+             if(residualPhaseEnabled())breakSourcePhaseHistory();
+@@ -1074,9 +1196,17 @@
+         }
+         generation.valid=true;generation.id=++nextGeneration_;
+         previous_=current_;current_=next;blendPosition_=0;
++#if VOXSHIFT_TEST_CAPTURE_REPRESENTATION50
++        // Capture representation changes; replacement/blend timing does not.
++        blendLength_=std::max(1,std::min(32,int(std::floor((rate_/hz_)*.25))));
++#else
+         blendLength_=std::max(1,std::min(32,int(std::floor(period*.25))));
++#endif
+         if(captureIntervalSamples_)blendLength_=std::min(blendLength_,int(captureIntervalSamples_));
+         lastCapture_=clock_;lastRetune_=clock_;cycleValid_=true;
++#if VOXSHIFT_CAPTURE_STAGE50_AVAILABLE
++        stage50.accepted=true;stage50.afterGeneration=generation.id;
++#endif
+         ++observation_.templateUpdates;observation_.modelUpdates+=2;return true;
+     }
+     double tableSample(const Generation& generation,int channel,double phase,bool target)noexcept{
+@@ -1217,6 +1347,10 @@
+ #endif
+ #endif
+     void prepare(float sampleRate,const RealtimeSettings& settings={}){
++#if VOXSHIFT_TEST_CAPTURE_REPRESENTATION50
++        if(!settings.adaptivePitchAnalysis||settings.stabilizeTargetPhase||settings.scaleSourcePhaseResiduals)
++            throw std::invalid_argument("Capture representation50 requires adaptive analysis and both phase flags false");
++#endif
+ #if VOXSHIFT_HYBRID_ANALYSIS_WORKER
+         if(adaptivePitchTracker_.ready()||!settings.adaptivePitchAnalysis)
+             throw std::invalid_argument("Hybrid analysis requires suspended adaptive preparation");
+@@ -1363,6 +1497,9 @@
+         current_=0;previous_=1;blendPosition_=0;blendLength_=1;
+         hz_=220;confidence_=inputPhase_=outputPhase_=0;
+         renderEvidenceHz_=0.;renderConfirmed_=false;renderEligible_=settings_.minimumRenderPitchHz==0.;
++#if VOXSHIFT_CAPTURE_STAGE50_AVAILABLE
++        captureRepresentation50Observation_={};captureAttemptSerial50_=0;
++#endif
+         pitch_=controls.pitch;formant_=controls.formant+(controls.link?controls.pitch:0.);
+         drive_=controls.drive;mix_=controls.mix;gain_=controls.gain;bypass_=controls.bypass?1.:0.;voicedWeight_=0;
+         pitchVoiced_=cycleValid_=pitchInitialized_=false;stems_={};observation_={};observation_.pitchWindow=pitchWindow_;
+@@ -1417,6 +1554,9 @@
+     }
+     void tick(float left,float right,float& outLeft,float& outRight,const Controls& controls,
+               const RealtimePitchGuidance* external=nullptr,bool analysisOnly=false)noexcept{
++#if VOXSHIFT_CAPTURE_STAGE50_AVAILABLE
++        captureRepresentation50Observation_={};captureRepresentation50Observation_.sampleIndex=clock_;
++#endif
+         const double input[2]={std::isfinite(left)?std::clamp(double(left),-8.,8.):0.,
+                                std::isfinite(right)?std::clamp(double(right),-8.,8.):0.};
+         ++observation_.samples;

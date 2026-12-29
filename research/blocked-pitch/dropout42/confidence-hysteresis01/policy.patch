@@ -1,0 +1,81 @@
+--- a/plugins/VoxShift/src/AdaptiveVoiceTracker.h
++++ b/plugins/VoxShift/src/AdaptiveVoiceTracker.h
+@@ -54,6 +54,11 @@
+     double maximumWaveformDifference = .025;
+     double minimumCrossingConsistency = .75;
+     double minimumYinConfidence = .90;
++    // Setup-only voice policy. Equality disables confidence hysteresis.
++    // A lower release threshold never acquires confirmation by itself.
++    // When customizing entry after construction, explicitly choose release
++    // too (set it equal to entry to retain the literal confirmation policy).
++    double minimumYinReleaseConfidence = minimumYinConfidence;
+     double stableCents = 35.;
+     std::size_t stableYinEstimates = 2;
+     VoiceYinSelection yinSelection = VoiceYinSelection::earliestNearGlobalMinimum;
+@@ -136,6 +141,9 @@
+             settings.minimumCrossingConsistency < 0. || settings.minimumCrossingConsistency > 1. ||
+             !std::isfinite(settings.minimumYinConfidence) || settings.minimumYinConfidence <= 0. ||
+             settings.minimumYinConfidence > 1. || !std::isfinite(settings.stableCents) ||
++            !std::isfinite(settings.minimumYinReleaseConfidence) ||
++            settings.minimumYinReleaseConfidence <= 0. ||
++            settings.minimumYinReleaseConfidence > settings.minimumYinConfidence ||
+             settings.stableCents <= 0. || settings.stableYinEstimates < 2 ||
+             !std::isfinite(settings.yinGlobalMinimumAbsoluteGap) ||
+             settings.yinGlobalMinimumAbsoluteGap < 0. || settings.yinGlobalMinimumAbsoluteGap > .15 ||
+@@ -191,6 +199,7 @@
+         negativeDifferenceRepairStatistics_ = {};
+ #endif
+         result_ = {}; previousYinHz_ = 0.; stable_ = 0;
++        confidenceContinuationQualified_ = false;
+ #if VOXSHIFT_RESEARCH_CROSSING_RESULT_SNAPSHOT
+         // A reset always synchronizes the complete crossing snapshot.
+         result_.crossings = crossings_.result();
+@@ -251,8 +260,22 @@
+         result_.updated = c.updated || y.updated;
+         if (c.updated) crossingEvidenceSample_ = c.samplesSeen;
+         if (y.updated) {
+-            if (y.voiced && y.confidence >= settings_.minimumYinConfidence) {
+-                stable_ = previousYinHz_ > 0. && close(y.frequencyHz, previousYinHz_)
++            const bool entryConfidence = y.voiced && y.confidence >= settings_.minimumYinConfidence;
++            const bool mayContinue = settings_.minimumYinReleaseConfidence < settings_.minimumYinConfidence &&
++                result_.confirmed.available && y.voiced &&
++                y.confidence >= settings_.minimumYinReleaseConfidence;
++            // One comparison at the existing estimate publication only. When
++            // the original entry counter has reset, use the immediately prior
++            // actually confirmed frequency solely as this neighbor witness.
++            const double neighbor = previousYinHz_ > 0. ? previousYinHz_ :
++                (mayContinue ? result_.confirmed.frequencyHz : 0.);
++            const bool closeNeighbor = (entryConfidence || mayContinue) && neighbor > 0. &&
++                close(y.frequencyHz, neighbor);
++            confidenceContinuationQualified_ = mayContinue && closeNeighbor;
++            if (entryConfidence) {
++                // Preserve the ORIGINAL entry counter, including its reset
++                // below entry. Continuation never fabricates stable estimates.
++                stable_ = previousYinHz_ > 0. && closeNeighbor
+                     ? std::min(stable_ + 1, settings_.stableYinEstimates) : 1;
+                 previousYinHz_ = y.frequencyHz;
+             } else { stable_ = 0; previousYinHz_ = 0.; }
+@@ -281,10 +304,13 @@
+         p.agreeingCandidates = agrees;
+         p.integerMultipleAmbiguity = result_.strongCrossingCandidates > 1;
+         result_.crossingYinConflict = y.voiced && p.available && agrees == 0;
++        const bool continueConfidence = result_.confirmed.available && confidenceContinuationQualified_ &&
++            settings_.minimumYinReleaseConfidence < settings_.minimumYinConfidence &&
++            y.voiced && y.confidence >= settings_.minimumYinReleaseConfidence;
+         result_.confirmed = {};
+         result_.confirmedDespiteCrossingConflict = false;
+-        if (y.voiced && y.confidence >= settings_.minimumYinConfidence &&
+-            stable_ >= settings_.stableYinEstimates &&
++        if (((y.voiced && y.confidence >= settings_.minimumYinConfidence &&
++              stable_ >= settings_.stableYinEstimates) || continueConfidence) &&
+             (!result_.crossingYinConflict || settings_.preferStableYinOnCrossingConflict)) {
+             auto& f = result_.confirmed;
+             f.available = true; f.source = VoicePitchSource::fullRangeYin;
+@@ -434,6 +460,7 @@
+     std::size_t window_ = 0, stable_ = 0;
+     std::uint64_t crossingEvidenceSample_ = 0;
+     double previousYinHz_ = 0.;
++    bool confidenceContinuationQualified_ = false;
+     bool prepared_ = false;
+ };
+ } // namespace vox

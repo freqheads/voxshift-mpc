@@ -75,7 +75,8 @@ class SelectedRendererTemplate(unittest.TestCase):
                 realtime_native.research_wrapper_source(current.replace(before, after))
 
 
-@unittest.skipUnless(shutil.which(os.environ.get('CXX', 'c++')), 'C++17 compiler unavailable')
+@unittest.skipUnless(shutil.which((shlex.split(os.environ.get('CXX', 'c++')) or [''])[0]),
+                     'C++17 compiler unavailable')
 class CompiledRendererSelection(unittest.TestCase):
     def test_engine_types_and_invalid_combinations(self):
         compiler = shlex.split(os.environ.get('CXX', 'c++'))

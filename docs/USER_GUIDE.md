@@ -32,6 +32,18 @@ output level when comparing a processed sound with Bypass.
 | Output | −24 to +12 dB | Sets the final level after the blend. |
 | Bypass | Off / On | Smoothly selects the aligned dry signal, including bypassing Output trim. |
 
+## Audio routing
+
+In a VST3 host, choose a mono input/output layout for a mono vocal track.
+VoxShift then processes one audio lane. Stereo input/output layouts retain both
+channels, including at Mix 0% and in Bypass; VoxShift does not sum them to mono.
+The host owns this layout, so there is no extra sound control to save or automate.
+
+A mono recording on a stereo bus still uses the stereo processing path. The
+current MPC SDK exposes VoxShift as a two-input, two-output insert, so MPC
+retains that stereo path. Pitch detection is intended for a single melodic
+voice in either layout; stereo support does not mean polyphonic pitch tracking.
+
 ### Transpose
 
 Keeps the singer's pitch movement and applies the Pitch offset. Set Pitch to
@@ -117,7 +129,8 @@ knobs. VST3 uses its desktop editor and host automation instead of MPC Q-Links.
 
 ## Meters and level
 
-The left and right meters show the final stereo output. White markers hold
+The left and right meters show the final output; they match on a mono bus.
+White markers hold
 recent peaks; red cells at the 0 dBFS boundary indicate an output sample reached
 or exceeded full scale. Lower Output if the signal clips. Drive adds harmonics
 but is not a limiter, and strong settings can add high-frequency aliasing.

@@ -1,0 +1,97 @@
+--- a/src/LowLatencyVoiceEngine.h
++++ b/src/LowLatencyVoiceEngine.h
+@@ -63,6 +63,25 @@
+ #error Capture_representation50_requires_profile3_backend6_without_hybrid_worker
+ #endif
+ #endif
++// SOURCE-ONLY source-clock51 increment to capture-representation50.
++#ifndef VOXSHIFT_TEST_SOURCE_CLOCK51
++#define VOXSHIFT_TEST_SOURCE_CLOCK51 0
++#endif
++#if VOXSHIFT_TEST_SOURCE_CLOCK51 != 0 && VOXSHIFT_TEST_SOURCE_CLOCK51 != 1
++#error VOXSHIFT_TEST_SOURCE_CLOCK51_requires_0_or_1
++#endif
++#if VOXSHIFT_TEST_SOURCE_CLOCK51
++#if !VOXSHIFT_TEST_CAPTURE_REPRESENTATION50
++#error Source_clock51_requires_capture_representation50_1
++#endif
++#if !defined(VOXSHIFT_REALTIME_TEST_ACCESS) || !VOXSHIFT_REALTIME_TEST_ACCESS
++#error Source_clock51_requires_explicit_realtime_test_access
++#endif
++#if VOXSHIFT_RUNTIME_PROFILE != 3 || VOXSHIFT_RESEARCH_PITCH_BACKEND != 6 || VOXSHIFT_HYBRID_ANALYSIS_WORKER
++#error Source_clock51_requires_profile3_backend6_without_hybrid_worker
++#endif
++#endif
++
+ // Read-only test instrumentation is present in both derivative roles. Original
+ // header0955 has no marker, so its observer reports these fields unavailable.
+ #if defined(VOXSHIFT_REALTIME_TEST_ACCESS) && VOXSHIFT_REALTIME_TEST_ACCESS
+@@ -169,6 +188,10 @@
+ 
+ #if VOXSHIFT_TEST_CAPTURE_REPRESENTATION50 && (VOXSHIFT_RESEARCH_CERTIFIED_PERIODIC || VOXSHIFT_RESEARCH_SETTLED_GENERATION_READS)
+ #error Capture_representation50_requires_certified_periodic0_and_settled_generation_reads0
++#endif
++
++#if VOXSHIFT_TEST_SOURCE_CLOCK51 && (VOXSHIFT_RESEARCH_CERTIFIED_PERIODIC || VOXSHIFT_RESEARCH_SETTLED_GENERATION_READS)
++#error Source_clock51_requires_certified_periodic0_and_settled_generation_reads0
+ #endif
+ 
+ namespace vox {
+@@ -337,6 +360,10 @@
+         std::array<ModelChannel,2> channel;
+         double start=0,period=0,phaseOffset=0,sourceHz=0,pitchRatio=1,formantRatio=1;
+         double targetPhaseOffset=0;
++#if VOXSHIFT_TEST_SOURCE_CLOCK51
++        // Raw carrier, not a final coordinate: the existing reader adds offset.
++        double sourcePhase51=0;
++#endif
+         CyclePhasePolicy::StereoC1 sourceC1{},targetC1{};
+         std::uint64_t captureSample=0,targetSample=0,id=0;
+         int maximumHarmonic=0,tableSize=Size;
+@@ -1194,6 +1221,11 @@
+                 ++observation_.targetPhaseUnqualified;
+             }
+         }
++#if VOXSHIFT_TEST_SOURCE_CLOCK51
++        // All construction/acceptance work succeeded. This tick's global input
++        // carrier has already advanced; a newborn advances next tick only.
++        generation.sourcePhase51=inputPhase_;
++#endif
+         generation.valid=true;generation.id=++nextGeneration_;
+         previous_=current_;current_=next;blendPosition_=0;
+ #if VOXSHIFT_TEST_CAPTURE_REPRESENTATION50
+@@ -1484,6 +1516,9 @@
+ #if VOXSHIFT_RUNTIME_PROFILE != 0
+         for(auto& generation:generations_){
+             generation.valid=false;
++#if VOXSHIFT_TEST_SOURCE_CLOCK51
++            generation.sourcePhase51=0.;
++#endif
+ #if VOXSHIFT_RESEARCH_CERTIFIED_PERIODIC
+             for(auto& model:generation.channel){model.source.reset();model.target.reset();}
+ #endif
+@@ -1809,6 +1844,14 @@
+         inputPhase_+=hz_/rate_;outputPhase_+=std::min(.45,P*hz_/rate_);
+         bool crossing=inputPhase_>=1.;inputPhase_=wrapPhase(inputPhase_);outputPhase_=wrapPhase(outputPhase_);
+         if(useExternal){inputPhase_=external->inputPhase;outputPhase_=external->outputPhase;crossing=external->crossing;}
++#if VOXSHIFT_TEST_SOURCE_CLOCK51
++        // Ordinary serialized tick only (external==nullptr, !analysisOnly).
++        // Iterate distinct valid storage slots, never two aliased references.
++        // Continue through gate release; successful capture below seeds a new
++        // generation only after this existing-generation advance has finished.
++        for(auto& generation:generations_)if(generation.valid)
++            generation.sourcePhase51=wrapPhase(generation.sourcePhase51+generation.sourceHz/rate_);
++#endif
+         lastGuidance_.sampleIndex=clock_;lastGuidance_.resetEpoch=resetEpoch_;lastGuidance_.sampleRate=rate_;
+         lastGuidance_.capture=canonicalCaptureAttempt(crossing);
+         if(useExternal)lastGuidance_.capture=external->capture;
+@@ -1868,6 +1911,9 @@
+ #else
+ #if VOXSHIFT_RESEARCH_CERTIFIED_PERIODIC && VOXSHIFT_RUNTIME_PROFILE != 0
+             const double newSource=newSources[std::size_t(channel)],oldSource=oldSources[std::size_t(channel)];
++#elif VOXSHIFT_TEST_SOURCE_CLOCK51
++            const double newSource=readTables?tableSample(current,channel,current.sourcePhase51,false):0.,
++                oldSource=readTables?tableSample(previous,channel,previous.sourcePhase51,false):0.;
+ #else
+             const double newSource=readTables?tableSample(current,channel,inputPhase_,false):0.,
+                 oldSource=readTables?tableSample(previous,channel,inputPhase_,false):0.;

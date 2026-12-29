@@ -1,0 +1,236 @@
+--- a/plugins/VoxShift/src/AdaptiveVoiceTracker.h
++++ b/plugins/VoxShift/src/AdaptiveVoiceTracker.h
+@@ -11,6 +11,7 @@
+ #include <cstddef>
+ #include <cstdint>
+ #include <limits>
++#include <optional>
+ #include <stdexcept>
+ 
+ // Consumer-only snapshot experiment. The literal original copy remains default.
+@@ -54,6 +55,9 @@
+     double maximumWaveformDifference = .025;
+     double minimumCrossingConsistency = .75;
+     double minimumYinConfidence = .90;
++    // Unset inherits the final configured entry threshold at prepare time.
++    // An explicit equal threshold also retains ordinary confirmation.
++    std::optional<double> minimumYinReleaseConfidence{};
+     double stableCents = 35.;
+     std::size_t stableYinEstimates = 2;
+     VoiceYinSelection yinSelection = VoiceYinSelection::earliestNearGlobalMinimum;
+@@ -100,6 +104,13 @@
+     // result records the declared VoxShift curve selection, with the SAME
+     // complete history, estimate clock, RMS and curve. It is not a new tracker.
+     dsp_lab::runtime::RollingYinResult fullRangeSelection{};
++    // Separate opt-in current-publication witness. Never overwrites the entry
++    // resolver, its confidence/trough counters, or the raw full-range result.
++    dsp_lab::runtime::RollingYinResult confidenceReleaseSelection{};
++    std::size_t confidenceReleaseSelectedLag = 0, confidenceReleaseNearMinimumTroughs = 0;
++    bool confidenceReleaseResolverUsed = false, confidenceReleaseFromEntrySelection = false;
++    bool confidenceContinuationQualified = false, confirmedByConfidenceHysteresis = false;
++    bool confidenceReleaseCrossingAgreementAssessed = false;
+     double yinGlobalMinimum = std::numeric_limits<double>::quiet_NaN();
+     std::size_t yinSelectedLag = 0, yinNearMinimumTroughs = 0;
+     std::size_t fullRangeRequiredHistorySamples = 0, fullRangeWindowSamples = 0;
+@@ -127,6 +138,7 @@
+ class AdaptiveVoiceTracker {
+ public:
+     void prepare(const AdaptiveVoiceSettings& settings = {}) {
++        const double releaseConfidence = settings.minimumYinReleaseConfidence.value_or(settings.minimumYinConfidence);
+         if (!std::isfinite(settings.sampleRate) || settings.sampleRate < 8000. ||
+             settings.sampleRate > 192000. || !std::isfinite(settings.crossingHysteresis) ||
+             settings.crossingHysteresis <= 0. ||
+@@ -136,6 +148,10 @@
+             settings.minimumCrossingConsistency < 0. || settings.minimumCrossingConsistency > 1. ||
+             !std::isfinite(settings.minimumYinConfidence) || settings.minimumYinConfidence <= 0. ||
+             settings.minimumYinConfidence > 1. || !std::isfinite(settings.stableCents) ||
++            !std::isfinite(releaseConfidence) || releaseConfidence <= 0. ||
++            releaseConfidence > settings.minimumYinConfidence ||
++            (releaseConfidence < settings.minimumYinConfidence &&
++             !settings.preferStableYinOnCrossingConflict) ||
+             settings.stableCents <= 0. || settings.stableYinEstimates < 2 ||
+             !std::isfinite(settings.yinGlobalMinimumAbsoluteGap) ||
+             settings.yinGlobalMinimumAbsoluteGap < 0. || settings.yinGlobalMinimumAbsoluteGap > .15 ||
+@@ -151,6 +167,7 @@
+         resetAgreementCentsMemo();
+ #endif
+         settings_ = settings;
++        minimumYinReleaseConfidence_ = releaseConfidence;
+         dsp_lab::runtime::RollingYinConfig y;
+         y.sampleRate = settings.sampleRate;
+         y.minHz = 65.; y.maxHz = 1000.;
+@@ -191,6 +208,7 @@
+         negativeDifferenceRepairStatistics_ = {};
+ #endif
+         result_ = {}; previousYinHz_ = 0.; stable_ = 0;
++        confidenceContinuationQualified_ = false;
+ #if VOXSHIFT_RESEARCH_CROSSING_RESULT_SNAPSHOT
+         // A reset always synchronizes the complete crossing snapshot.
+         result_.crossings = crossings_.result();
+@@ -243,19 +261,32 @@
+                 negativeDifferenceRepairScratch_.size(), negativeDifferenceRepairMaxPairEvaluations_);
+         }
+ #endif
+-        if (result_.fullRange.updated) selectFullCurve();
++        if (result_.fullRange.updated) {
++            selectFullCurve(); // Literal entry resolver remains unchanged.
++            if (minimumYinReleaseConfidence_ < settings_.minimumYinConfidence)
++                selectConfidenceReleaseCurve();
++        }
+         result_.fullRangeSelection.samplesSeen = result_.samplesSeen;
+         result_.fullRangeSelection.updated = result_.fullRange.updated;
++        if (minimumYinReleaseConfidence_ < settings_.minimumYinConfidence) {
++            result_.confidenceReleaseSelection.samplesSeen = result_.samplesSeen;
++            result_.confidenceReleaseSelection.updated = result_.fullRange.updated;
++        }
+         const auto& c = result_.crossings;
+         const auto& y = result_.fullRangeSelection;
+         result_.updated = c.updated || y.updated;
+         if (c.updated) crossingEvidenceSample_ = c.samplesSeen;
+         if (y.updated) {
++            if (minimumYinReleaseConfidence_ < settings_.minimumYinConfidence) {
++                updateConfidenceHysteresisState();
++            } else {
++                // Preserve the original default branch literally.
+             if (y.voiced && y.confidence >= settings_.minimumYinConfidence) {
+                 stable_ = previousYinHz_ > 0. && close(y.frequencyHz, previousYinHz_)
+                     ? std::min(stable_ + 1, settings_.stableYinEstimates) : 1;
+                 previousYinHz_ = y.frequencyHz;
+             } else { stable_ = 0; previousYinHz_ = 0.; }
++            }
+         }
+         result_.stableYinEstimates = stable_;
+         result_.provisional = {};
+@@ -281,16 +312,23 @@
+         p.agreeingCandidates = agrees;
+         p.integerMultipleAmbiguity = result_.strongCrossingCandidates > 1;
+         result_.crossingYinConflict = y.voiced && p.available && agrees == 0;
++        const bool ordinaryConfirmation = y.voiced && y.confidence >= settings_.minimumYinConfidence &&
++            stable_ >= settings_.stableYinEstimates;
++        const bool continueConfidence = confidenceContinuationAllowed();
++        result_.confidenceContinuationQualified = continueConfidence;
++        result_.confirmedByConfidenceHysteresis = false;
+         result_.confirmed = {};
+         result_.confirmedDespiteCrossingConflict = false;
+-        if (y.voiced && y.confidence >= settings_.minimumYinConfidence &&
+-            stable_ >= settings_.stableYinEstimates &&
++        if ((ordinaryConfirmation || continueConfidence) &&
+             (!result_.crossingYinConflict || settings_.preferStableYinOnCrossingConflict)) {
++            const bool useRelease = !ordinaryConfirmation && continueConfidence;
++            const auto& accepted = useRelease ? result_.confidenceReleaseSelection : y;
++            result_.confirmedByConfidenceHysteresis = useRelease;
+             auto& f = result_.confirmed;
+             f.available = true; f.source = VoicePitchSource::fullRangeYin;
+-            f.frequencyHz = y.frequencyHz; f.periodSamples = y.periodSamples;
+-            f.yinConfidence = y.confidence; f.evidenceSample = y.estimateSample;
+-            f.evidenceAgeSamples = result_.samplesSeen - y.estimateSample;
++            f.frequencyHz = accepted.frequencyHz; f.periodSamples = accepted.periodSamples;
++            f.yinConfidence = accepted.confidence; f.evidenceSample = accepted.estimateSample;
++            f.evidenceAgeSamples = result_.samplesSeen - accepted.estimateSample;
+             f.totalRequiredHistorySamples = fullRange_.requiredHistorySamples();
+             f.waveformRequiredHistorySamples = f.totalRequiredHistorySamples;
+             f.supportNewestAgeSamples = double(f.evidenceAgeSamples);
+@@ -299,7 +337,8 @@
+             // certainty. Preserve the competing crossing alternatives verbatim.
+             f.agreeingCandidates = agrees;
+             f.integerMultipleAmbiguity = result_.strongCrossingCandidates > 1 ||
+-                result_.yinNearMinimumTroughs > 1 || result_.crossingYinConflict;
++                (useRelease ? result_.confidenceReleaseNearMinimumTroughs : result_.yinNearMinimumTroughs) > 1 ||
++                result_.crossingYinConflict;
+             f.lowerFundamentalUnexcluded = true;
+             result_.confirmedDespiteCrossingConflict = result_.crossingYinConflict;
+         }
+@@ -373,6 +412,84 @@
+             result_.yinSelectedLag = lag;
+         }
+     }
++    void updateConfidenceHysteresisState() noexcept {
++        const auto& y = result_.fullRangeSelection;
++        const bool entryConfidence = y.voiced && y.confidence >= settings_.minimumYinConfidence;
++        const auto& release = result_.confidenceReleaseSelection;
++        const bool mayContinue = result_.confirmed.available && release.voiced &&
++            release.confidence >= minimumYinReleaseConfidence_;
++        // One comparison per existing publication. A fresh strong entry result
++        // wins over relaxed alternatives; never substitute the previous note.
++        const double frequency = entryConfidence ? y.frequencyHz : release.frequencyHz;
++        const double neighbor = previousYinHz_ > 0. ? previousYinHz_ :
++            (mayContinue ? result_.confirmed.frequencyHz : 0.);
++        const bool closeNeighbor = (entryConfidence || mayContinue) && neighbor > 0. &&
++            close(frequency, neighbor);
++        confidenceContinuationQualified_ = mayContinue && closeNeighbor;
++        if (entryConfidence) {
++            stable_ = previousYinHz_ > 0. && closeNeighbor
++                ? std::min(stable_ + 1, settings_.stableYinEstimates) : 1;
++            previousYinHz_ = y.frequencyHz;
++        } else { stable_ = 0; previousYinHz_ = 0.; }
++    }
++    bool confidenceContinuationAllowed() const noexcept {
++        const auto& raw = result_.fullRange;
++        const auto& release = result_.confidenceReleaseSelection;
++        return minimumYinReleaseConfidence_ < settings_.minimumYinConfidence &&
++            result_.confirmed.available && confidenceContinuationQualified_ &&
++            raw.ready && raw.voiced && raw.rms > 1.e-5 && release.ready && release.voiced &&
++            release.confidence >= minimumYinReleaseConfidence_ &&
++            release.estimateSample == raw.estimateSample && release.samplesSeen == result_.samplesSeen;
++    }
++    void selectConfidenceReleaseCurve() noexcept {
++        auto& release = result_.confidenceReleaseSelection;
++        release = {};
++        result_.confidenceReleaseSelectedLag = result_.confidenceReleaseNearMinimumTroughs = 0;
++        result_.confidenceReleaseResolverUsed = result_.confidenceReleaseFromEntrySelection = false;
++        result_.confidenceReleaseCrossingAgreementAssessed = false;
++        // Current raw YIN must still be voiced. Never fill missing, numerical,
++        // silent, cold, reset or lost evidence with a held historical result.
++        const auto& raw = result_.fullRange;
++        if (!result_.confirmed.available || !raw.ready || !raw.voiced || raw.rms <= 1.e-5) return;
++        if (result_.fullRangeSelection.voiced) {
++            // A fresh entry-selected note has priority over lower-confidence
++            // alternatives. It still must pass the original neighbor rule.
++            release = result_.fullRangeSelection;
++            result_.confidenceReleaseSelectedLag = result_.yinSelectedLag;
++            result_.confidenceReleaseNearMinimumTroughs = result_.yinNearMinimumTroughs;
++            result_.confidenceReleaseFromEntrySelection = true;
++            result_.confidenceReleaseCrossingAgreementAssessed = true;
++            return;
++        }
++        if (settings_.yinSelection != VoiceYinSelection::earliestNearGlobalMinimum) return;
++        const double minimum = result_.yinGlobalMinimum;
++        if (!std::isfinite(minimum) || 1. - minimum < minimumYinReleaseConfidence_) return;
++        release = raw;
++        release.voiced = false; release.frequencyHz = release.periodSamples = release.confidence = 0.;
++        result_.confidenceReleaseResolverUsed = true;
++        const auto first = fullRange_.minimumLag(), last = fullRange_.maximumLag();
++        double previous = fullRange_.normalizedDifferenceAtLag(first - 1);
++        double current = fullRange_.normalizedDifferenceAtLag(first);
++        for (std::size_t lag = first; lag <= last; ++lag) {
++            const double a = previous, b = current;
++            const double c = fullRange_.normalizedDifferenceAtLag(lag + 1);
++            previous = b; current = c;
++            const bool trough = (lag == first || b <= a) && (lag == last || b < c);
++            if (!trough || b > minimum + settings_.yinGlobalMinimumAbsoluteGap ||
++                1. - b < minimumYinReleaseConfidence_) continue;
++            ++result_.confidenceReleaseNearMinimumTroughs;
++            if (release.voiced) continue;
++            const double denominator = a - 2. * b + c;
++            const double displacement = denominator > 0.
++                ? std::clamp(.5 * (a - c) / denominator, -.5, .5) : 0.;
++            release.periodSamples = std::clamp(double(lag) + displacement,
++                settings_.sampleRate / 1000., settings_.sampleRate / 65.);
++            release.frequencyHz = settings_.sampleRate / release.periodSamples;
++            release.confidence = std::clamp(1. - b, 0., 1.);
++            release.voiced = true;
++            result_.confidenceReleaseSelectedLag = lag;
++        }
++    }
+     bool close(double a, double b) const noexcept {
+         return a > 0. && b > 0. && std::fabs(1200. * std::log2(a / b)) <= settings_.stableCents;
+     }
+@@ -434,6 +551,8 @@
+     std::size_t window_ = 0, stable_ = 0;
+     std::uint64_t crossingEvidenceSample_ = 0;
+     double previousYinHz_ = 0.;
++    double minimumYinReleaseConfidence_ = .90;
++    bool confidenceContinuationQualified_ = false;
+     bool prepared_ = false;
+ };
+ } // namespace vox

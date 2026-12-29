@@ -1,0 +1,128 @@
+{
+  "schema": "voxshift.target-clock49.source-contract.v1",
+  "status": "source_only_frozen_awaiting_root_runner_review_and_separate_execution_grant",
+  "macro": "VOXSHIFT_TEST_TARGET_CLOCK49",
+  "macro_default": 0,
+  "intervention": "target_only_per_generation_carrier_live_P_times_captured_source_hz",
+  "new_generation_fields": [
+    "double targetPhase49"
+  ],
+  "compile_requirements": {
+    "VOXSHIFT_REALTIME_TEST_ACCESS": 1,
+    "VOXSHIFT_RUNTIME_PROFILE": 3,
+    "VOXSHIFT_RESEARCH_PITCH_BACKEND": 6,
+    "VOXSHIFT_HYBRID_ANALYSIS_WORKER": 0,
+    "VOXSHIFT_RESEARCH_CERTIFIED_PERIODIC": 0,
+    "VOXSHIFT_RESEARCH_SETTLED_GENERATION_READS": 0
+  },
+  "setup_requirements": {
+    "adaptivePitchAnalysis": true,
+    "stabilizeTargetPhase": false,
+    "scaleSourcePhaseResiduals": false
+  },
+  "caller_contract": {
+    "external": null,
+    "analysisOnly": false,
+    "unsupported_tick_runtime_rejection_claimed": false
+  },
+  "baseline_sources": [
+    {
+      "path": "research/blocked-pitch/dropout42/handoff48-consumer01/src/LowLatencyVoiceEngine.h",
+      "sha256": "0955f56604c5afb5525164445c98a4d3773c6c900c8225e3f7d903613f197a1f",
+      "bytes": 109724
+    },
+    {
+      "path": "research/blocked-pitch/dropout42/handoff48-consumer01/src/AdaptiveVoiceTracker.h",
+      "sha256": "244125e1278c1d916da1e2d544dd45f7021685f03510f5197ef568bb3a747b1d",
+      "bytes": 28726
+    },
+    {
+      "path": "research/blocked-pitch/dropout42/handoff48-observer01/observer48.cpp",
+      "sha256": "57d5333029d0c67e810666c0b54ac58ef121a1d138042c7beb5fe6c7eb7029a1",
+      "bytes": 30496
+    }
+  ],
+  "isolated_sources": [
+    {
+      "path": "research/blocked-pitch/dropout42/target-clock49-consumer01/src/LowLatencyVoiceEngine.h",
+      "sha256": "46c42a698832886258f666e81099247408a9e23bce4a104b3738ef2f2886e546",
+      "bytes": 111941
+    },
+    {
+      "path": "research/blocked-pitch/dropout42/target-clock49-consumer01/src/AdaptiveVoiceTracker.h",
+      "sha256": "244125e1278c1d916da1e2d544dd45f7021685f03510f5197ef568bb3a747b1d",
+      "bytes": 28726
+    },
+    {
+      "path": "research/blocked-pitch/dropout42/target-clock49-observer01/observer49.cpp",
+      "sha256": "8f4510137d382b7f5e447182376f1476a224794380aee3d84b588f2524a285c7",
+      "bytes": 31377
+    },
+    {
+      "path": "research/blocked-pitch/dropout42/target-clock49-observer01/observer49.py",
+      "sha256": "5d1330ae1aa7e5ac939d37201913e99bb0f91ba637c933877528750aa57d386e",
+      "bytes": 2248
+    }
+  ],
+  "patches": [
+    {
+      "path": "research/blocked-pitch/dropout42/target-clock49-consumer01/target-clock49.patch",
+      "sha256": "54064c8abbb904efe6d598c33a3e44e0edb87c6bd972e1365c5e7d83c4419324",
+      "bytes": 5266
+    },
+    {
+      "path": "research/blocked-pitch/dropout42/target-clock49-observer01/observer49.patch",
+      "sha256": "4d8921d26a03c09e793d18525d57ceb63b513090e3ac139ed1e928e5848568d8",
+      "bytes": 3509
+    }
+  ],
+  "contract": {
+    "path": "research/blocked-pitch/dropout42/target-clock49-consumer01/CONTRACT.md",
+    "sha256": "7fe3a28810407ceeb6d8bba7a7918a2aff4c0b549090a336834bb1d207f58524",
+    "bytes": 5366
+  },
+  "source_checks": {
+    "all_original_engine_lines_literal_and_in_order": true,
+    "engine_removed_lines": 0,
+    "original_snapshot_unchanged_except_function_name": true,
+    "common_trace_prefix_columns_exact": 196,
+    "appended_trace_columns": [
+      "h49_new_target_phase",
+      "h49_old_target_phase",
+      "h49_clock_available"
+    ],
+    "ordinary_tick_call_unchanged": true,
+    "observer_generator_python_ast_valid": true,
+    "baseline_hashes_unchanged": true
+  },
+  "prospective_initial_case": {
+    "case": "script-sine-phase0",
+    "fp": "production",
+    "sample_rate": 44100,
+    "block_size": 128,
+    "roles": [
+      "baseline48",
+      "target49-disabled",
+      "target49-enabled"
+    ],
+    "trace": [
+      0,
+      1
+    ],
+    "baseline_full_pcm_hash_must_match_retained48": true,
+    "source_gain_capture_invariants_exact": true
+  },
+  "frozen48_sources_changed": false,
+  "production_source_edited": false,
+  "sdk_or_provider_or_pin_changed": false,
+  "cpp_preprocessed": false,
+  "cpp_compiled": false,
+  "renderer_executed": false,
+  "media_accessed": false,
+  "device_activity": false,
+  "static_reviews": {
+    "root_engine": "PASS reported by root at engine46c42a6",
+    "lifecycle_engine": "PASS reported by hybrid37_lifecycle; full contract/observer review pending"
+  },
+  "runtime_acceptance": "not_assessed"
+}

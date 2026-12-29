@@ -1,0 +1,51 @@
+{
+  "schema": "voxshift-confidence45-prospective-component-matrix-v1",
+  "status": "frozen_before_compile_or_run",
+  "authorization": "Root local component-only production-FP follow-up, <=180 seconds; no private clips/full-engine/device",
+  "policy_headers": "unchanged frozen04 candidate; globalunset/global85/firstThresholdunset/firstThreshold85 settings only",
+  "fixture_plan04_sha256": "3126c86c2df950f6d0adad290ffd973fa228b9dd00bf67cd65b9841e6f92191b",
+  "frozen_probe04_sha256": "3a018103c9226ec3074070e7cb8ed68ab2a5865de0f794ecdab53ab96c828695",
+  "probe05_sha256": "f40aecf5dac2127edc5c261d8152b2d453bb6ac9d4df80fc478aa1e084066dcb",
+  "copied_fixture_generator_fragment_sha256": "c5542017d363842b1c605eb72e7816d3522f4a94b23e1c565ff1ec91461dd324",
+  "copied_invalid_injection_fragment_sha256": "032cb9a26d86fa563748c8d9967830d7b5446a276c9e4d787965273c7611f530",
+  "copied_case_grid_fragment_sha256": "f6333adc159bc83c23fc97523f93e945bf015ddd8d01c89e25c60f800573b237",
+  "same68cases": true,
+  "new_or_tuned_inputs": false,
+  "FP": "production only",
+  "phase_bound_seconds": 180,
+  "core_soft_limit": 0,
+  "arms": [
+    "global-unset",
+    "global-release85",
+    "first-unset",
+    "first-release85"
+  ],
+  "joint_comparisons": [
+    "global-unset -> global-release85",
+    "first-unset -> first-release85",
+    "global-unset -> first-unset",
+    "global-unset -> first-release85",
+    "global-release85 -> first-release85"
+  ],
+  "joint_states": [
+    "unconfirmed",
+    "correct within35c of known source",
+    "wrong beyond35c",
+    "source silent but filtered history may remain",
+    "noise-only"
+  ],
+  "error_bins": [
+    "abs<=35",
+    "35<abs<=100",
+    "100<abs<=600",
+    "600<abs<1050",
+    "positive1050..1350",
+    "negative-1350..-1050",
+    "abs>1350",
+    "invalid separate"
+  ],
+  "maxima": "Per arm/per newly confirmed active-source sample: maximum absolute/positive and minimum negative cents. No F0 supplied to trackers.",
+  "proof": "Raw results/curves identical across4arms; entry resolver/CMNDF diagnostics identical within selector unset/release pairs; legacy global counters compared against retained04 production summaries.",
+  "decision": "If first+hysteresis provides no useful correctly confirmed benefit, stop this axis. Any extra wrong/silent confirmation remains a retained component failure; no quality/CPU/listening promotion.",
+  "cleanup": "DSP Lab audio_workspace/run_case finally cleanup of all owned binaries/source/header scratch."
+}

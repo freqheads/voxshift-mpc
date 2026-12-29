@@ -63,8 +63,18 @@ production or a universal zero-latency quality claim.
 `vox::RealtimeEngine` in
 [`LowLatencyVoiceEngine.h`](../plugins/VoxShift/src/LowLatencyVoiceEngine.h)
 combines a rolling pitch tracker, past-cycle spectral model and current
-innovation. Its 80 Hz high-pass and 10 kHz low-pass affect pitch analysis only;
-the tracker searches 65–1,000 Hz. The audible input remains full-band.
+innovation. The current source uses a 70 Hz high-pass and a low-pass at
+`min(15000 Hz, sampleRate × 0.475)` for pitch detection. The tracker still
+searches 65–1,000 Hz. Raw cycle capture, current innovation and audible output
+retain the complete input bandwidth. A mono layout uses one filtered analysis
+feed. Stereo reference channels each retain their own high-pass and low-pass
+section. The filter revision changes coefficients without adding a filter
+stage or output queue.
+
+Archived R4 and adaptive-analysis measurements used 80 Hz / 10 kHz analysis
+filters. Their source identities, settings, results and failures remain
+historical evidence; the new band does not retroactively qualify those runs
+or establish CPU/deadline, pitch-quality or hardware performance.
 
 Completed past waveform cycles are read using DSP Lab's checked windowed-sinc
 reader and represented by a 2,048-point phase table. This FFT models a waveform
@@ -101,8 +111,9 @@ python comparison/realtime_native.py \
 ```
 
 The generator freezes the source and selects `RealtimeEngine` in a generated
-copy of the canonical native wrapper. All 13 parameter IDs, programs, state
-and meter bindings retain their canonical meanings. Standard native latency
+copy of the canonical native wrapper. The original 13 parameter IDs and
+appended Live control, programs, state and meter bindings retain their
+canonical meanings. Standard native latency
 readback reports the engine's actual zero-sample output queue. The older native
 extension that enumerates only 0/2,048-sample policies is not advertised by the
 experimental library. The command does not install or restart anything.
@@ -120,14 +131,15 @@ same finite control units and linked-offset semantics as the
 
 | API | Contract |
 | --- | --- |
-| `void prepare(float sampleRate, const RealtimeSettings& settings = {})` | Setup only; validates and copies experimental policy, prepares histories, tracker and scratch. Supply a finite rate matching the audio, 8,000–192,000 Hz. Allocates and resets. See the linked settings guides for units and bounds. |
+| `void prepare(float sampleRate, const RealtimeSettings& settings = {}, unsigned channels = 2)` | Setup only; validates and copies experimental policy, prepares histories, tracker and scratch. Channels must be 1 or 2; invalid counts throw before changing setup. Supply a finite rate matching the audio, 8,000–192,000 Hz. Allocates and resets. See the linked settings guides for units and bounds. |
+| `unsigned processingChannels() const noexcept` | Configured processing-lane count; query while processing is suspended. |
 | `void reset(const Controls& = Controls{}) noexcept` | Clear histories/model/clocks and initialize controls; retain storage. Serialize with processing. |
-| `void tick(float, float, float&, float&, const Controls&) noexcept` | Consume/write one chronological stereo frame. Inputs sanitize nonfinite values to zero and bound finite audio to ±8. Output references must be writable. |
+| `void tick(float, float, float&, float&, const Controls&) noexcept` | Consume/write one chronological frame. One-channel setup consumes only left and copies the result to both outputs; two-channel setup preserves separate channels. Inputs sanitize nonfinite values to zero and bound finite audio to ±8. Output references must be writable. |
 | `int latencySamples() const noexcept` | Returns zero, the explicit audio-output queue length. Does not measure transformed-feature response. |
 | `RealtimeObservation observation() const noexcept` | Value snapshot of model ages, counters, pitch/confidence and table generations; serialize with processing. Ages use input sample clocks, frequencies Hz, ratios unitless. |
 | `RealtimeSettings settings() const noexcept` | Value copy of the actual prepared setup policy. Query while processing is suspended; editing the copy does not change the engine. |
 | `RealtimeRenderRoute renderRoute() const noexcept` | Value snapshot of the threshold in Hz, selected evidence, confirmation/eligibility and correction envelope. See [field units and lifecycle](ROLLING_110HZ_ROUTING.md#source-api). Serialize with processing. |
-| `RealtimeStems stems() const noexcept` | Last frame's periodic, innovation, wet, dry and final stereo samples. Wet precedes Drive/Mix/Output/Bypass; periodic plus innovation reconstructs wet to the recorded Float arithmetic. |
+| `RealtimeStems stems() const noexcept` | Last frame's periodic, innovation, wet, dry and final samples. Mono copies audible right scalars from left. Wet precedes Drive/Mix/Output/Bypass; periodic plus innovation reconstructs wet to the recorded Float arithmetic. |
 
 All controls must be finite and valid. The source API is experimental and has
 no concurrent-reader guarantee. Each instance has one serialized processing

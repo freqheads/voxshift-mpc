@@ -1,0 +1,102 @@
+--- research/blocked-pitch/dropout42/handoff48-consumer01/src/LowLatencyVoiceEngine.h
++++ research/blocked-pitch/dropout42/target-clock49-consumer01/src/LowLatencyVoiceEngine.h
+@@ -48,6 +48,22 @@
+ #endif
+ #endif
+ 
++// SOURCE-ONLY target-clock49 counterfactual; absent from normal builds.
++#ifndef VOXSHIFT_TEST_TARGET_CLOCK49
++#define VOXSHIFT_TEST_TARGET_CLOCK49 0
++#endif
++#if VOXSHIFT_TEST_TARGET_CLOCK49 != 0 && VOXSHIFT_TEST_TARGET_CLOCK49 != 1
++#error VOXSHIFT_TEST_TARGET_CLOCK49_requires_0_or_1
++#endif
++#if VOXSHIFT_TEST_TARGET_CLOCK49
++#if !defined(VOXSHIFT_REALTIME_TEST_ACCESS) || !VOXSHIFT_REALTIME_TEST_ACCESS
++#error Target_clock49_requires_explicit_realtime_test_access
++#endif
++#if VOXSHIFT_RUNTIME_PROFILE != 3 || VOXSHIFT_RESEARCH_PITCH_BACKEND != 6 || VOXSHIFT_HYBRID_ANALYSIS_WORKER
++#error Target_clock49_requires_profile3_backend6_without_hybrid_worker
++#endif
++#endif
++
+ // Setup-only heap scratch is an explicit first-trial research selection.
+ // The shared API owns staging; zero retains every established prepare call.
+ #ifndef VOXSHIFT_RESEARCH_HEAP_STAGED_SETUP
+@@ -142,6 +158,9 @@
+ #endif
+ #if VOXSHIFT_RESEARCH_SETTLED_GENERATION_READS && (VOXSHIFT_RUNTIME_PROFILE == 0 || VOXSHIFT_RESEARCH_CERTIFIED_PERIODIC)
+ #error Settled_generation_reads_require_nonzero_runtime_profile_and_ordinary_periodic_tables
++#endif
++#if VOXSHIFT_TEST_TARGET_CLOCK49 && (VOXSHIFT_RESEARCH_CERTIFIED_PERIODIC || VOXSHIFT_RESEARCH_SETTLED_GENERATION_READS)
++#error Target_clock49_requires_certified_periodic0_and_settled_generation_reads0
+ #endif
+ 
+ namespace vox {
+@@ -310,6 +329,10 @@
+         std::array<ModelChannel,2> channel;
+         double start=0,period=0,phaseOffset=0,sourceHz=0,pitchRatio=1,formantRatio=1;
+         double targetPhaseOffset=0;
++#if VOXSHIFT_TEST_TARGET_CLOCK49
++        // Pre-offset carrier: tableSample adds the unchanged phaseOffset once.
++        double targetPhase49=0;
++#endif
+         CyclePhasePolicy::StereoC1 sourceC1{},targetC1{};
+         std::uint64_t captureSample=0,targetSample=0,id=0;
+         int maximumHarmonic=0,tableSize=Size;
+@@ -1072,6 +1095,10 @@
+                 ++observation_.targetPhaseUnqualified;
+             }
+         }
++#if VOXSHIFT_TEST_TARGET_CLOCK49
++        // Commit only: this tick's global carrier has already advanced.
++        generation.targetPhase49=outputPhase_;
++#endif
+         generation.valid=true;generation.id=++nextGeneration_;
+         previous_=current_;current_=next;blendPosition_=0;
+         blendLength_=std::max(1,std::min(32,int(std::floor(period*.25))));
+@@ -1217,6 +1244,10 @@
+ #endif
+ #endif
+     void prepare(float sampleRate,const RealtimeSettings& settings={}){
++#if VOXSHIFT_TEST_TARGET_CLOCK49
++        if(!settings.adaptivePitchAnalysis||settings.stabilizeTargetPhase||settings.scaleSourcePhaseResiduals)
++            throw std::invalid_argument("Target clock49 requires adaptive analysis and both phase flags false");
++#endif
+ #if VOXSHIFT_HYBRID_ANALYSIS_WORKER
+         if(adaptivePitchTracker_.ready()||!settings.adaptivePitchAnalysis)
+             throw std::invalid_argument("Hybrid analysis requires suspended adaptive preparation");
+@@ -1350,6 +1381,9 @@
+ #if VOXSHIFT_RUNTIME_PROFILE != 0
+         for(auto& generation:generations_){
+             generation.valid=false;
++#if VOXSHIFT_TEST_TARGET_CLOCK49
++            generation.targetPhase49=0.;
++#endif
+ #if VOXSHIFT_RESEARCH_CERTIFIED_PERIODIC
+             for(auto& model:generation.channel){model.source.reset();model.target.reset();}
+ #endif
+@@ -1669,6 +1703,13 @@
+         inputPhase_+=hz_/rate_;outputPhase_+=std::min(.45,P*hz_/rate_);
+         bool crossing=inputPhase_>=1.;inputPhase_=wrapPhase(inputPhase_);outputPhase_=wrapPhase(outputPhase_);
+         if(useExternal){inputPhase_=external->inputPhase;outputPhase_=external->outputPhase;crossing=external->crossing;}
++#if VOXSHIFT_TEST_TARGET_CLOCK49
++        // Narrow harness contract: external==nullptr and !analysisOnly.
++        // Advance each valid storage slot once before capture; a newborn is
++        // anchored at commit below and first advances on the following tick.
++        for(auto& generation:generations_)if(generation.valid)
++            generation.targetPhase49=wrapPhase(generation.targetPhase49+std::min(.45,P*generation.sourceHz/rate_));
++#endif
+         lastGuidance_.sampleIndex=clock_;lastGuidance_.resetEpoch=resetEpoch_;lastGuidance_.sampleRate=rate_;
+         lastGuidance_.capture=canonicalCaptureAttempt(crossing);
+         if(useExternal)lastGuidance_.capture=external->capture;
+@@ -1735,6 +1776,9 @@
+             const double inModel=oldSource+(newSource-oldSource)*weight;
+ #if VOXSHIFT_RESEARCH_CERTIFIED_PERIODIC && VOXSHIFT_RUNTIME_PROFILE != 0
+             const double newTarget=newTargets[std::size_t(channel)],oldTarget=oldTargets[std::size_t(channel)];
++#elif VOXSHIFT_TEST_TARGET_CLOCK49
++            const double newTarget=readTables?tableSample(current,channel,current.targetPhase49,true):0.,
++                oldTarget=readTables?tableSample(previous,channel,previous.targetPhase49,true):0.;
+ #else
+             const double newTarget=readTables?tableSample(current,channel,outputPhase_,true):0.,
+                 oldTarget=readTables?tableSample(previous,channel,outputPhase_,true):0.;

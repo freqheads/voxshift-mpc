@@ -1,0 +1,268 @@
+{
+  "schema": "voxshift-worker41-heap-setup-consumer-source-plan-v1",
+  "status": "source_only_patch_prepared_not_built_or_qualified",
+  "source_checkpoint": "b27b59324434160e18bab48422ba5090aed27d95",
+  "target": "plugins/VoxShift/src/LowLatencyVoiceEngine.h",
+  "target_before_sha256": "6ef23a6b535f6d5eac7f401ab6f5f06292bea0ae5aa0281970396744119e3860",
+  "target_after_sha256": "46bc0ba5c7a9d46fdaaf63d6046179c9fbfaea471509806a8efbfe1f44b2546f",
+  "patch": {
+    "path": "research/blocked-pitch/worker41/heap_setup_consumer.patch",
+    "sha256": "06155bf0cc3e9d3cf5672b3cb7efc9a774e9a89f8e96a756526470b57e2c4227",
+    "additions": 31,
+    "deletions": 0
+  },
+  "selector": {
+    "name": "VOXSHIFT_RESEARCH_HEAP_STAGED_SETUP",
+    "default": 0,
+    "accepted_values": [
+      0,
+      1
+    ],
+    "when1": {
+      "VOXSHIFT_RUNTIME_PROFILE": 3,
+      "VOXSHIFT_RESEARCH_PITCH_BACKEND": 6,
+      "VOXSHIFT_HYBRID_ANALYSIS_WORKER": 0,
+      "VOXSHIFT_STUDIO_RENDERER": "explicitly defined 0",
+      "VOXSHIFT_GUIDED_STEREO_RENDERER": "explicitly defined 0"
+    },
+    "existing_constraints_preserved": true,
+    "prepared_float_delta_note": "Both heap reader overload branches check bool and throw on false. Existing RuntimePolicy independently rejects prepared-float-deltas1 with backend6; the first trial does not broaden this scope."
+  },
+  "failure_contract": {
+    "ordinary_reader_false": "throw invalid_argument before pitch/history/cache setup continues",
+    "prepared_delta_reader_false": "throw invalid_argument before pitch/history/cache setup continues; branch remains outside permitted first trial",
+    "cached_source_false": "throw invalid_argument before final reset and prepare success",
+    "cache_persistent_allocation_exception": "propagate existing cache storage exception; never turn failure into success",
+    "engine_transactionality": "No new whole-engine transactional guarantee. Failed preparation may have partially updated setup state; caller must reject/destroy the failed instance and must not process it.",
+    "generic_staging": "Use only published shared prepareHeapStaged methods after qualification; no local allocator/staging implementation."
+  },
+  "source_only_checks": {
+    "git_apply_check_whitespace_error": true,
+    "all_original_lines_retained": true,
+    "default0_projection_matches_entire_b27_header": true,
+    "realtime_engine_reset_and_runtime_suffix_byte_identical": true,
+    "all16_live_production_files_match_frozen_combined_snapshot": true,
+    "all9_fixed_input_hashes_match": true,
+    "production_requirements_diff_empty": true,
+    "shared_api_owner_light_review": "PASS: signatures, reader/cache bool-failure aborts, literal default0 blocks, explicit first-trial gate and retained prepared-delta exclusion independently reviewed; no consumer build/run.",
+    "initial_validation_attempts": "Two pre-write checks incorrectly anchored the runtime suffix at an earlier helper reset; both aborted before creating files. The check was corrected to locate RealtimeEngine prepare then its following reset. The final31-line patch was unchanged in intent."
+  },
+  "proposed_guards_not_run": {
+    "baseline0": [
+      "Compile omitted and explicit0 with old a788 include snapshot; no prepareHeapStaged symbol dependency.",
+      "Compile same two baseline variants with the future qualified published pin; retain ordinary calls and object/runtime behavior."
+    ],
+    "heap1": [
+      "Compile the exact frozen31 definitions plus HEAP_STAGED_SETUP1 with the future qualified published pin.",
+      "Exercise selected Power9 Estrin2 and separately ordinary Chebyshev cache0; both resolve their shared heap method and preserve existing constraints."
+    ],
+    "compile_rejections": [
+      "HEAP_STAGED_SETUP=-1 or2.",
+      "HEAP1 with profile0,1,2 or4, backend0..5, hybrid1, missing/nonzero Studio or GuidedStereo renderer defines.",
+      "Existing prepared-float-deltas1/backend6 and power-cache1/backend6 rejections remain unchanged."
+    ],
+    "allocation_failures": [
+      "Reuse the shared failure-injection mechanism in an isolated test translation unit; do not add a production hook or generic consumer allocator.",
+      "On fresh instances, fail each setup scratch allocation site/ordinal in reader preparation and cached projection preparation; require prepare to throw, no final reset/success, and no process/worker readiness admission.",
+      "Cover nothrow staging false and existing persistent cache bad_alloc propagation; observe exact site/ordinal so failure of an unrelated allocation is invalid, not a pass.",
+      "After injection is disabled, use a separate fresh instance for successful setup and complete-output oracle. Failed instances are destroyed; no partial-state fallback.",
+      "Run destruction/cleanup and repeated fresh prepare under the real worker lifecycle only after separate native authorization. Do not infer whole-engine transactionality."
+    ]
+  },
+  "preservation_binding_plan_not_run": {
+    "frozen_plan": {
+      "path": "evidence/blocked-pitch/opt40/preservation01/runs/combined01/plan.json",
+      "sha256": "fc3aa735d9b189f1a55149390c9119e25ab1ff56d2101ca60f07122dba3caa16"
+    },
+    "frozen_plan_historical_source_base": "8461d98d44b6f38079de960490bcc28a0468def8",
+    "b27_source_inventory_matches_historical_snapshot": true,
+    "production_source_snapshot": {
+      "AdaptiveVoiceTracker.h": {
+        "sha256": "a049ffc11f0df3211e02a2f65f31b8915202a0562f218420a95a7c8a8c1d49cf",
+        "bytes": 24527
+      },
+      "CycleEnvelopePolicy.h": {
+        "sha256": "9952469ab956c39a72789e3495f76294162831ce4ac64632b28940b1cf88ea9c",
+        "bytes": 38969
+      },
+      "CyclePhasePolicy.h": {
+        "sha256": "5cfc1ec51d326f80acb1513ee095e704572b121ac467e24fb2a63569f35cd639",
+        "bytes": 7998
+      },
+      "CycleResidualPhasePolicy.h": {
+        "sha256": "824c85b1e440c78fb11121e10917734e864d3e6c1c7f6c42e45be9ab4bc29f77",
+        "bytes": 10702
+      },
+      "CycleTransformPolicy.h": {
+        "sha256": "5452d5101db49e69e18d62133232a2b377e8747b62b95c02572aafbfb7cf245a",
+        "bytes": 10177
+      },
+      "GuidedStereoRealtimeEngine.h": {
+        "sha256": "f8930510c1b776ef73cfa6e2c1f47b15b9dee766832357b4d8a9a81fb9ff8dd5",
+        "bytes": 6000
+      },
+      "HybridVoiceTracker.h": {
+        "sha256": "d80a5fb1c53f72a6333278f917f14d7c40ed865e6a0798bdd85e5ddd1c4e9205",
+        "bytes": 35790
+      },
+      "InnovationFormantPolicy.h": {
+        "sha256": "6891a454742a6e1839c7f3703004a814237007cd0e44f7116f2c536edabda033",
+        "bytes": 19644
+      },
+      "LowLatencyVoiceEngine.h": {
+        "sha256": "6ef23a6b535f6d5eac7f401ab6f5f06292bea0ae5aa0281970396744119e3860",
+        "bytes": 101551
+      },
+      "PitchCorrectionGuard.h": {
+        "sha256": "d5cf0c7c272bc4a8669cd634a5b02131d2daa555ad011c0126994732b667fcb1",
+        "bytes": 20105
+      },
+      "VoiceAnalysisReference.h": {
+        "sha256": "d1b75a7060bb8aea00e400711b677968791e0133ed6bf6dca497135ab615eed4",
+        "bytes": 9479
+      },
+      "VoiceEngine.h": {
+        "sha256": "fb7d542cfa2fe3ea9c6cf437b2a0a2a2c02079d84c32db24006c5d0aa6c1b788",
+        "bytes": 26532
+      },
+      "VoxShift.cpp": {
+        "sha256": "af2f2e8532998957e83175b517bc284248302623021a10c615c112904e3ea779",
+        "bytes": 42982
+      },
+      "VoxShiftHostProfile.h": {
+        "sha256": "9d2a28dbf20dab3b7458ec135df07bd0e64052483e6e1aa54316f89766186359",
+        "bytes": 26168
+      },
+      "VoxShiftRenderer.h": {
+        "sha256": "ac467f921214a0fe57414529b230c9e234fe537c6fb76d382d5b10ee5f56a01b",
+        "bytes": 4840
+      },
+      "VoxShiftRuntimePolicy.h": {
+        "sha256": "405be469fc454243f00eeb2aeff9bff1061cf0415bc00e8de425f3e9b5158594",
+        "bytes": 22560
+      }
+    },
+    "fixed_inputs": {
+      "evidence/blocked-pitch/budget36/pilot/build36-zero-final-aligned-final-nominal-final.json": {
+        "sha256": "943c4dcb664e46d20b6a3065ec6c2c713b2909507ce1d0716ab98043a6896405",
+        "bytes": 22001
+      },
+      "research/blocked-pitch/host38/native-preservation-cases.json": {
+        "sha256": "9b300000a94bfaf98c32d489f29078d02def211a7029e2b307f2c845e3de75a1",
+        "bytes": 13927
+      },
+      "research/blocked-pitch/practical35/native/practical35.py": {
+        "sha256": "02b8a97e0508f15184a73f31fb3dd536302d7005d1722a1877119e5d911f1221",
+        "bytes": 18116
+      },
+      "research/blocked-pitch/practical35/native/lifecycle35_probe.cpp": {
+        "sha256": "1250dcab8aa20ff69b1c4be502b0ee3db8b9ced501ec08089951818a92e7512b",
+        "bytes": 12200
+      },
+      "scripts/host-sim/host_sim.cpp": {
+        "sha256": "e6b78d1bee9b58683df2a91bcc94163d6710da9ca6789b3eb71bb9306b534346",
+        "bytes": 102272
+      },
+      "research/blocked-pitch/qualification34/capture/compare_blocked34.py": {
+        "sha256": "768fcb02f6ace76155c902633431ab03bb3f702ec8028074f2894467439884c0",
+        "bytes": 38315
+      },
+      "research/blocked-pitch/qualification34/capture/alternative_quality30.py": {
+        "sha256": "9038384bdbb4b701164253a3dd519b9df04c6074dcb09009456a6382159780b5",
+        "bytes": 9485
+      },
+      "research/blocked-pitch/device34/capture/alternative_telemetry_probe.cpp": {
+        "sha256": "1e812c80cc56c9891d12c355d6b0d3121f84693f5f57297a5cdd696aad133f21",
+        "bytes": 7550
+      },
+      "evidence/blocked-pitch/qualification34/bindings-and-processes/native-plan34.json": {
+        "sha256": "4d06ff4e17238fa729b53c691f157b4858a3427929c440d150c90777f028cf99",
+        "bytes": 52479
+      }
+    },
+    "qualified31_definitions": [
+      "-DVOXSHIFT_RESEARCH_SKIP_NON_R4_METADATA=1",
+      "-DVOXSHIFT_RESEARCH_ENVELOPE_MAGNITUDE_CACHE=1",
+      "-DVOXSHIFT_RESEARCH_SETTLED_GENERATION_READS=0",
+      "-DVOXSHIFT_RESEARCH_INTERVAL_CAPTURE_ONLY=0",
+      "-DVOXSHIFT_RESEARCH_NEGATIVE_DIFFERENCE_REPAIR=0",
+      "-DVOXSHIFT_RESEARCH_PREPARED_FLOAT_DELTAS=0",
+      "-DVOXSHIFT_RESEARCH_PAIRED_CACHE_EVALUATION=0",
+      "-DVOXSHIFT_RESEARCH_POWER_CACHE_EVALUATION=2",
+      "-DVOXSHIFT_RESEARCH_CACHE_OWNS_GEOMETRY=1",
+      "-DVOXSHIFT_RESEARCH_ENVELOPE_INTERIOR_WEIGHTS=1",
+      "-DVOXSHIFT_RESEARCH_PITCH_BACKEND=6",
+      "-DVOXSHIFT_RESEARCH_CAPTURE_ENVELOPE_PEAK_REUSE=1",
+      "-DVOXSHIFT_RESEARCH_TARGET_MAGNITUDE_REUSE=1",
+      "-DVOXSHIFT_RESEARCH_NATURAL_SOURCE_MAGNITUDE=1",
+      "-DVOXSHIFT_RESEARCH_COMPACT_RNE_SPLINE_FACTORS=1",
+      "-DVOXSHIFT_RESEARCH_NATURAL_SINGLE_DIVIDE=1",
+      "-DVOXSHIFT_RESEARCH_BOUNDED_NATURAL_EXP=1",
+      "-DVOXSHIFT_RESEARCH_CONTROL_RATIO_MEMO=1",
+      "-DVOXSHIFT_STUDIO_RENDERER=0",
+      "-DVOXSHIFT_GUIDED_STEREO_RENDERER=0",
+      "-DVOXSHIFT_RUNTIME_PROFILE=3",
+      "-DVOXSHIFT_RESEARCH_PAIRED_REAL_FFT=1",
+      "-DVOXSHIFT_RESEARCH_CACHED_READ_SESSION=1",
+      "-DVOXSHIFT_RESEARCH_BINARY_SOURCE_PRODUCT=0",
+      "-DVOXSHIFT_RESEARCH_CERTIFIED_PERIODIC=0",
+      "-DVOXSHIFT_RESEARCH_BATCHED_PITCH_STARTUP=1",
+      "-DVOXSHIFT_RESEARCH_BOUNDED_COMPLEX_MAGNITUDE=1",
+      "-DVOXSHIFT_RESEARCH_CROSSING_RESULT_SNAPSHOT=1",
+      "-DVOXSHIFT_HOST_PROFILE=0",
+      "-DVOXSHIFT_HYBRID_ANALYSIS_WORKER=0",
+      "-DVOXSHIFT_RESEARCH_AGREEMENT_CENTS_MEMO=1"
+    ],
+    "roles": {
+      "frozen_reference": "Unpatched b27 + a78841f89c93baeea496ae19b5ce8a5354c995ee + exact qualified31 definitions.",
+      "baseline0": "Isolated b27 export with only this patch, future qualified published setup/placement pin, same31 definitions plus HEAP_STAGED_SETUP0; no placement call.",
+      "heap1": "Same isolated patched export, same exact future shared pin/compiler/support/inputs/31 definitions, only HEAP_STAGED_SETUP1; no placement call."
+    },
+    "required_bridges": [
+      "frozen_reference vs baseline0 for default/shared-pin preservation",
+      "baseline0 vs heap1 for setup-only preservation"
+    ],
+    "comparison_policy": {
+      "rate": 44100,
+      "block": 128,
+      "complete_frames17": 9881216,
+      "complete_frames20_per_case": 293120,
+      "original_warmup_callbacks_retained": 242,
+      "pcm_bytes_exact": true,
+      "controls_exact": true,
+      "caller_fp_exact": true,
+      "offset_samples": 0,
+      "fitting": "none",
+      "paced": false,
+      "elapsed_idle_waits": false,
+      "timing_scored": false,
+      "incidental_unpaced_clock_rows": "Inherited lifecycle probe records clocks; these are retained but never scored as performance"
+    },
+    "case17_count": 17,
+    "case20_count": 20,
+    "case20_total_frames_per_role": 5862400,
+    "complete_frames_per_role": 15743616,
+    "acceptance": [
+      "Complete float32 PCM bytes, all controls/readbacks and caller FP environment exact, zero fitting/offset.",
+      "All17 lifecycle/noise recipes retain9881216 frames; all20 static-control observers retain293120 frames each, including242 warmup callbacks and original quality thresholds.",
+      "Freeze full65-header identities for the eventual combined pin, published-pin provenance, compiler/production contraction, source/binary/probe/input hashes and actual depfiles before captures.",
+      "Use existing preserve40 fixture/generator/probe and DSP Lab build/transport/workspace mechanisms. Its current source/pin/header restrictions require a separately reviewed narrow adapter; do not bypass or edit the historical harness in place.",
+      "Existing17/20 cohorts do not cover in-stream automation/reset/Link. Keep that complete-consumer gate separate; no callback/CPU/device/current-project/latency/listening claim follows."
+    ],
+    "new_shared_pin": "PENDING independent shared qualification/publication; never substitute sibling checkout include fallback or alter current requirements.",
+    "shared_expected_setup_headers": [
+      "dsp_lab/runtime_resampling.hpp",
+      "dsp_lab/runtime_resampling_float.hpp",
+      "dsp_lab/runtime_cached_chebyshev_history.hpp",
+      "dsp_lab/runtime_cached_power9_history.hpp"
+    ],
+    "placement": "Remain optional, uncalled and unplaced by default; pool integration and actual ARM scheduling require separate approval/evidence."
+  },
+  "built": false,
+  "runtime_tests_run": false,
+  "device_action": false,
+  "timing": false,
+  "production_source_changed": false,
+  "requirements_changed": false,
+  "scope": "Reviewable consumer patch only; later application exclusively to an isolated candidate export after the new shared immutable pin qualifies. No build, callback/default/pin, install, restart or deployment authorization is implied."
+}

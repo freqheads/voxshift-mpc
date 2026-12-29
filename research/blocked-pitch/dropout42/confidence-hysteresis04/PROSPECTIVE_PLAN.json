@@ -1,0 +1,143 @@
+{
+  "schema": "voxshift-confidence-current-curve-release44-prospective-v1",
+  "status": "source_only_not_compiled_not_run",
+  "question": "Does current-curve confidence continuation reduce interruption of the 110-Hz correction from a 220-Hz input, without preserving an old note or processing lost/silent/stale evidence?",
+  "baseline": {
+    "selector": "earliestNearGlobalMinimum",
+    "render_gate_hz": 110,
+    "entry_confidence": 0.9,
+    "entry_stable_publications": 2,
+    "release_confidence": "unset inherits entry",
+    "gain_seconds": 0.00035,
+    "phase_flags": [
+      false,
+      false
+    ]
+  },
+  "candidate_only_changes": {
+    "minimumYinReleaseConfidence": 0.85,
+    "require_current_raw_voiced": true,
+    "minimum_raw_rms_exclusive": 1e-05,
+    "neighbor_cents": 35,
+    "maximum_publication_age_samples_exclusive": "same existing round(rate/1500) cadence",
+    "release_frequency": "same current-publication near-global CMNDF resolver, not previous confirmed frequency"
+  },
+  "preserved": [
+    "near-global entry selection and entry diagnostics",
+    "raw backend6 results and all CMNDF values",
+    "same crossing detector and publication cadence",
+    "gate110 and provisional policy",
+    "gain350us",
+    "capture1ms and table sizing/envelope",
+    "phase flags false/false and phase laws",
+    "compiler/FP/denormal policy",
+    "safety fallback and existing quality gates"
+  ],
+  "source_review_corrections_to_paused03": [
+    "Guard raw.samplesSeen and release.samplesSeen against current tracker clock; estimateSample nonzero, not future, same raw/release identity, and age strictly below existing YIN cadence. A cached publication is permitted only between its ordinary scheduled estimates.",
+    "Resolve release selection only on current raw updated publication with estimateSample==samplesSeen.",
+    "Compute release crossing agreement/conflict separately from the entry resolver; accepted confirmed diagnostics follow accepted candidate. Original entry flags remain unchanged.",
+    "Reset clears all release candidate, continuation, confirmation and epoch clocks. Optional unset inherits final custom entry at prepare; lower release requires established stable-YIN conflict precedence."
+  ],
+  "synthetic": {
+    "rates": [
+      44100,
+      48000
+    ],
+    "host_block_frames": 128,
+    "phase_cycles": [
+      0,
+      0.25
+    ],
+    "length_seconds": 1.2,
+    "tone": "0.2*sin(phase), Float-narrowed before exact production analysis sections; source frequency220Hz except named330Hz note changes; continuous source phase",
+    "noise": "fixed xorshift32 seed0x12345678 per case, uniform[-1,1), Float transport; independent of pitch estimator",
+    "burst_seconds": [
+      0.45,
+      0.75
+    ],
+    "burst_edges_seconds": 0.01,
+    "predeclared_noise_peak_levels": [
+      0,
+      0.04,
+      0.06,
+      0.07,
+      0.08,
+      0.09,
+      0.1,
+      0.12,
+      0.16
+    ],
+    "cases": [
+      "clean220",
+      "all nine weak-noise-burst220 levels",
+      "cold220-plus-noise010 without clean acquisition",
+      "220 then true silence .45-.95 then220",
+      "220 to330 at.60 clean",
+      "220 to330 at.60 during noise010 burst",
+      "explicit reset at.60 during noise010 burst",
+      "invalid NaN at.60 and out-of-range17 at.80",
+      "pure noise without tone"
+    ],
+    "confidence_qualification": "Retain all levels. Primary witness is the first listed nonzero noise level with clean baseline acquisition and at least three burst publications whose current raw/relaxed near-global evidence has confidence>=.85 and<.90 and frequency within35c of220. This chooses by input/current tracker evidence only, never by preferred output. No witness => inconclusive; no grid extension or hidden tuning.",
+    "observer_windows": {
+      "burst_inner150ms": [
+        0.525,
+        0.675
+      ],
+      "clean_pre150ms": [
+        0.225,
+        0.375
+      ],
+      "clean_post150ms": [
+        0.9,
+        1.05
+      ]
+    },
+    "known_synthetic_output_only": "If a later authorized full-engine run is allowed, use existing DSP Lab harmonic_trajectory_projection or harmonic_components on prospectively named windows: desired110Hz versus unwanted220Hz for Pitch-12; Formant-3 and other accepted Deep House controls fixed. Match same noisy input and report both stems/full output. Never pass generator F0 to natural-audio estimators."
+  },
+  "planned_checks": [
+    "Original source versus candidate unset/equal-entry: exact raw/curve/entry/confirmed/selected evidence and whole output in a later authorized same-recipe run.",
+    "Candidate release85 versus candidate unset: raw CMNDF values, raw first-threshold publication clocks and entry near-global fields exact; no changed backend/window/cadence.",
+    "At every hysteretic confirmation, confirmed frequency/period/confidence/evidence clock equals current release candidate exactly; no copied prior-note frequency. Publication age<existing cadence, raw/release clocks coherent, raw currently ready/voiced and rms>1e-5.",
+    "Cold below-entry current evidence cannot acquire confirmation. Losing raw voiced/readiness, confidence<.85, silence, numerical invalidity, real note non-neighbor or reset breaks continuation. Do not demand silence clearing before the unchanged finite analysis history has flushed.",
+    "On true330Hz change, retain all transient wrong/old220 counts and time to independently reacquired330Hz; release cannot carry old220 when current release candidate is330.",
+    "Explicit reset and invalid-input reset: immediate empty release/confirmation state and clock0; fresh epoch cannot inherit past selected note. Isolated helper controls test age=cadence-1 versus age=cadence, mismatched clocks, future/zero estimate, unvoiced, low rms and reset.",
+    "Later full-engine correction/state counts and burst110/220 harmonic levels, 10ms relative level-change tails, step/cancellation, quiet/tail artifacts, pitch/formant/stereo/automation/response gates. Keep failures/inconclusive results. No quality promotion from fewer gate exits alone."
+  ],
+  "execution_authorized": false,
+  "build_started": false,
+  "render_started": false,
+  "device_action": false,
+  "production_default_changed": false,
+  "source": {
+    "original": {
+      "AdaptiveVoiceTracker.h": {
+        "path": "plugins/VoxShift/src/AdaptiveVoiceTracker.h",
+        "sha256": "a049ffc11f0df3211e02a2f65f31b8915202a0562f218420a95a7c8a8c1d49cf",
+        "bytes": 24527
+      },
+      "LowLatencyVoiceEngine.h": {
+        "path": "plugins/VoxShift/src/LowLatencyVoiceEngine.h",
+        "sha256": "46bc0ba5c7a9d46fdaaf63d6046179c9fbfaea471509806a8efbfe1f44b2546f",
+        "bytes": 103141
+      }
+    },
+    "candidate": {
+      "AdaptiveVoiceTracker.h": {
+        "path": "research/blocked-pitch/dropout42/confidence-hysteresis04/candidate/src/AdaptiveVoiceTracker.h",
+        "sha256": "2e54332f650da7b3f376d84b9a0929b14c88f80ced26d05a0d3f93bd4ec4b83d",
+        "bytes": 34013
+      },
+      "LowLatencyVoiceEngine.h": {
+        "path": "research/blocked-pitch/dropout42/confidence-hysteresis04/candidate/src/LowLatencyVoiceEngine.h",
+        "sha256": "79cc31804d8d087cc36639610649f136600b63193bab9f83f1608df1ec80a550",
+        "bytes": 103195
+      }
+    }
+  },
+  "patch": {
+    "path": "research/blocked-pitch/dropout42/confidence-hysteresis04/current-curve-release85.patch",
+    "sha256": "d68acf93a2c27f361e7f40f8fa1cbf6063afc1d390af2ee510f1ef7cb86f2e1b"
+  }
+}

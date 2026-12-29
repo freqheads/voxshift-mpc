@@ -4,8 +4,10 @@ VoxShift selects its renderer at build time in
 [`VoxShiftRenderer.h`](../../plugins/VoxShift/src/VoxShiftRenderer.h).
 Studio remains the default for MPC, native verification and VST3. A renderer
 choice adds no plugin parameter, preset, saved-state field or runtime quality
-menu. The thirteen native IDs and eight VST3 audio-control IDs remain the
-[existing compatibility contract](parameters.md).
+menu. The fourteen native IDs preserve the original thirteen-ID prefix and
+append `live` at index 13. VST3 retains its eight audio-control IDs plus `live`
+at index 8; renderer selection does not change this
+[compatibility contract](parameters.md).
 
 ## Build choices
 
@@ -71,7 +73,7 @@ The internal `voxshift_detail` namespace supplies these setup-time facilities:
 | `rendererName` | Compile-time `const char*` naming `studio`, `rolling` or `rolling-independent`. |
 | `initialLatencySamples` | Initial latency metadata in samples. |
 | `declaredTailSamples` | Tail metadata using the SDK convention described below. |
-| `prepareSelectedEngine(SelectedEngine&, float sampleRate)` | Setup-only preparation with rate in Hz; returns `void`. |
+| `prepareSelectedEngine(SelectedEngine&, float sampleRate, unsigned channels = 2)` | Setup-only preparation with rate in Hz and 1 or 2 processing lanes; returns `void`. An invalid count throws before changing setup. |
 
 Minimal source integration, with selection supplied by compiler definitions:
 
@@ -102,6 +104,14 @@ and prepare the large engine object outside the callback and retain one owner
 for chronological processing. Reset, tick and threading contracts remain those
 of [the Studio engine](engine.md) or [the rolling engine](../REALTIME_RENDERER.md#source-api-and-observations).
 
+VST3 forwards its negotiated input-bus count to this helper. A mono layout
+consumes the left input only and runs one processing lane; the internal
+two-reference output API copies that result to both references. Stereo retains
+both audio channels. Callers that omit `channels` retain the previous two-lane
+behavior. Re-prepare on a layout change; `reset()` keeps the chosen layout.
+The fixed native MPC declaration remains two inputs/two outputs. Layout does
+not add a parameter, preset or saved-state field.
+
 For rolling builds, `rollingSettings()` returns the canonical setup snapshot:
 the natural source-line envelope, adaptive cycle transform and stable-energy
 analysis reference with provisional/stable-YIN policy, plus a 110 Hz confirmed
@@ -119,6 +129,15 @@ metadata is 2,048 samples; the native Studio wrapper can later select its
 documented immediate neutral route. A rolling tail metadata value of zero uses
 the SDK's unspecified-tail convention; it does not promise a zero-length tail.
 The desktop adapter retains its conservative tail estimate for that case.
+
+When `SelectedEngine` resolves to `vox::RealtimeEngine`, losing model eligibility retains the
+old tables while their correction releases. On successful recapture after
+`!cycleValid_ && voicedWeight_ == 0.`, the new model supplies both sides of the
+initial blend. A partial release, including a positive weight below `1e-9`,
+keeps the previous model in that blend. This internal ownership rule adds no
+control, state field, allocation or queued delay; it does not change pitch
+confirmation or establish that all transition artifacts are resolved. The
+focused regression is documented in [validation APIs](validation.md#rolling-model-re-entry).
 
 ## Stereo policy
 
@@ -145,13 +164,14 @@ one-sided vocal-like input. See [the declared stereo objectives](../ROLLING100_C
 
 | Method | Contract |
 | --- | --- |
-| `prepare(float rate, const RealtimeSettings& settings = {})` | Setup at a finite supported rate in Hz; synchronizes all three engines and can allocate. |
-| `reset(const Controls& controls = {}) noexcept` | Clears reference/lane histories and synchronizes their reset epochs; serialized against processing. |
-| `tick(float left, float right, float& outLeft, float& outRight, const Controls&) noexcept` | Consumes one chronological stereo frame, publishes current-frame guidance internally, and writes caller-owned output floats. |
+| `prepare(float rate, const RealtimeSettings& settings = {}, unsigned channels = 2)` | Setup at a finite supported rate in Hz. Prepares all three engine owners to keep their reset epochs synchronized; only the common engine renders mono audio. Channels must be 1 or 2. Can allocate. |
+| `unsigned processingChannels() const noexcept` | Configured host channel count; query at a serialized lifecycle boundary. |
+| `reset(const Controls& controls = {}) noexcept` | Clears all three engine owners' histories and advances their synchronized reset epochs; serialized against processing. Inactive stereo lanes do no per-frame work in mono. |
+| `tick(float left, float right, float& outLeft, float& outRight, const Controls&) noexcept` | Consumes one chronological frame and writes caller-owned output floats. Stereo publishes current-frame guidance internally. Mono consumes left only and copies the result to both outputs. |
 | `latencySamples() const noexcept` | Returns `0` fixed queued samples. |
 | `settings() const noexcept` | Returns a copied common `RealtimeSettings` snapshot; all prepared lanes use it. |
-| `common() const noexcept` | Returns a borrowed const reference to the analysis engine. |
-| `lane(std::size_t channel) const noexcept` | Returns a borrowed const reference to rendering lane `0` or `1`; the caller must supply one of those indices. |
+| `common() const noexcept` | Returns a borrowed const reference to the stereo analysis engine or sole mono renderer. |
+| `lane(std::size_t channel) const noexcept` | Stereo diagnostics only: returns a borrowed const reference to lane `0` or `1`. Both lanes are inactive in mono, so use `common()` for current mono diagnostics. Inactive lanes remain at their last setup/reset state. |
 | `stems() const noexcept` | Returns the audible left/right `RealtimeStems` value snapshot. |
 | `observation() const noexcept` | Returns a conservative compatibility projection; use the common and both lane observations for complete evidence. |
 
@@ -168,6 +188,11 @@ three component snapshots and cannot prove that either channel's pitch is
 correct. Current-frame guidance packets are tied to sample/rate/reset clocks;
 do not reuse one after its frame or across preparation/reset. Prefer the
 maintained composition to assembling those packets manually.
+
+In mono mode, `stems()` and `observation()` return the active common renderer's
+values, with audible right-channel scalars copied from left. Neither inactive
+lane contributes processing or aggregate counters. This selects no new pitch
+estimator or confirmation rule.
 
 ## Native metadata and research observers
 

@@ -57,6 +57,17 @@ mono-sum tracker input. Native direct monitoring is a separate documented
 output policy, not a smaller-window substitute for the shifted algorithm.
 Prepare/reset and ordinary control automation have different semantics.
 
+Channel layout is a serialized setup choice. VST3 prepares one processing lane
+for a mono bus and two for stereo; native MPC keeps its SDK stereo declaration.
+Default two-channel core calls retain their existing behavior. Mono processing must
+skip the second FFT/envelope/model/render lane, preserve controls and latency,
+and ignore the unused right input. It adds no control or saved-state field.
+Re-prepare and clear history on layout changes. Keep dry and Bypass consistent
+with the selected host layout; do not infer layout from equal sample values.
+The guided composition still prepares and resets all three retained engine
+owners, keeping their reset epochs synchronized. Only its common engine ticks
+in mono; reduced setup cost or memory use is not an acceptance claim.
+
 Do not introduce fast-math, a smaller window/hop, reduced quality, different
 Drive transfer or extra buffering as an unmeasured optimization. For a
 behavior-preserving change, require exact unfitted output in the declared
@@ -230,6 +241,13 @@ checks the exported bundle through the real shared host; this is separate from
 the C++ adapter test.
 MPC package validation, a Mac host render, on-device timing and listening are
 separate evidence; report which you actually performed.
+
+For rolling model release/re-entry changes, run
+`python tests/test_realtime_reentry.py --output measurements/reentry-001` with
+the [declared DSP Lab tools environment and scope](api/validation.md#rolling-model-re-entry).
+This focused check reads live engine source and keeps all full/partial-release,
+raw-route and legacy-setting cases; it does not replace complete-vocal,
+native-wrapper or device qualification.
 
 ## Optional research profiles
 
