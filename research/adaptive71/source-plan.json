@@ -1,0 +1,110 @@
+{
+  "schema": "voxshift-adaptive71-source-hypothesis-v1",
+  "status": "source_only_uncompiled_unexecuted_requires_root_review",
+  "baseline": {
+    "path": "plugins/VoxShift/src/AdaptiveVoiceTracker.h",
+    "sha256": "d0534bc85041d82897d0b4c1d97ba974b38f9f1451b6b92e355d7e4ec0aeb6c8",
+    "bytes": 27630
+  },
+  "candidate": {
+    "path": "research/adaptive71/src/AdaptiveVoiceTracker.h",
+    "sha256": "7bf88cd08b53e2fac8832d98bb2bfe2c28fc0fac05964c506f0101973dd7c615",
+    "bytes": 32925
+  },
+  "patch": {
+    "path": "research/adaptive71/AdaptiveVoiceTracker.h.patch",
+    "sha256": "2b6ceeafabb90393e00fad7fb064adfba4c58d7de25e1c371901fda5fee3a98f",
+    "bytes": 7131
+  },
+  "hypothesis": {
+    "path": "research/adaptive71/HYPOTHESIS.md",
+    "sha256": "e6f84450a0e0a9936dc3a70d40b0a0094c35ad1f6b8405c310833288f601eec5",
+    "bytes": 6262
+  },
+  "ancestor70": {
+    "src/AdaptiveVoiceTracker.h": {
+      "path": "research/adaptive70/src/AdaptiveVoiceTracker.h",
+      "sha256": "76e0ad3a74bed3f00bc426c9b801e20d3b2becd570e0f29eed2e8d8136224f1c",
+      "bytes": 30444
+    },
+    "AdaptiveVoiceTracker.h.patch": {
+      "path": "research/adaptive70/AdaptiveVoiceTracker.h.patch",
+      "sha256": "1f6bb9d402da64587f3d53250279864e6fe61c8bfd922b5534d6b6c82f52193d",
+      "bytes": 4052
+    },
+    "HYPOTHESIS.md": {
+      "path": "research/adaptive70/HYPOTHESIS.md",
+      "sha256": "a7a24513db12ca071d811042c0b02664c49e203c0509cf5758883c9d46b683b7",
+      "bytes": 7446
+    },
+    "source-plan.json": {
+      "path": "research/adaptive70/source-plan.json",
+      "sha256": "cfb2f1d3adefbe416f53d9f52ee861382375b078be46412e5becc0c3dd2606c4",
+      "bytes": 2141
+    }
+  },
+  "shared_fit": {
+    "path": "evidence/adaptive68/baseline-plan01/freeze/include/dsp_lab/runtime_parabolic_minimum.hpp",
+    "sha256": "ee4947406d4df89cc49e79071927c1af03705501188c78ceaf8e9085f70f20d8",
+    "bytes": 6962
+  },
+  "shared_runtime_commit": "58b0d3df78611089b80d910fad3a3295360c69d2",
+  "macro": "VOXSHIFT_RESEARCH_YIN_HARMONIC_DISTINCTIVENESS",
+  "default": 0,
+  "allowed": [
+    0,
+    1
+  ],
+  "policy": {
+    "score_factor": 4.0,
+    "strict_score_comparison": "short positive fitted score > 4 * later nonnegative raw center",
+    "period_multiple_range_inclusive": [
+      2,
+      8
+    ],
+    "period_multiple": "round(later refined period/original short period)",
+    "stability_cents": 35.0,
+    "stability_source": "existing settings_.stableCents via close()",
+    "later_candidates": "already original-eligible integer troughs; earliest qualifying later wins",
+    "post_capture_threshold_tuning_allowed": false
+  },
+  "shared_api": {
+    "signature": "ParabolicMinimumResult refineParabolicMinimum3Point(double left,double center,double right,double minimumOffset,double maximumOffset) noexcept",
+    "supported_offsets": [
+      -0.5,
+      0.5
+    ],
+    "requires_refined_finite_strictly_positive_score": true,
+    "strict_same_selected_period": true,
+    "unsupported_endpoint_behavior": "Count and abstain before helper; retain current69 result",
+    "endpoint_activation_gate": "PENDING_SHARED_API_SUPPORT_NOT_A_PASS"
+  },
+  "diagnostics": {
+    "api": "AdaptiveVoiceTracker::harmonicDistinctivenessDiagnostics() const noexcept",
+    "research_ON_only": true,
+    "units": "publications since prepare/reset",
+    "partition": "eligibleWinner = unsupportedSelectedOffset + refusedFit + periodMismatch + supportedFit",
+    "reranked_subset_of_supported": true,
+    "reference_lifetime": "borrowed; serialize with tick/reset and copy inside processing role"
+  },
+  "source_projection_proof": {
+    "method": "Reverse the six exact guarded additions literally; no existing baseline line changes",
+    "source_projection_byte_exact_to_current_qualified69": true,
+    "projected_sha256": "d0534bc85041d82897d0b4c1d97ba974b38f9f1451b6b92e355d7e4ec0aeb6c8",
+    "guarded_additions": 6,
+    "preprocessed_or_runtime_equivalence_claimed": false
+  },
+  "maintained_header_unchanged": true,
+  "qualified69_boundary_preserved": true,
+  "adaptive70_originals_modified": false,
+  "raw_provider_history_cadence_queue_changed": false,
+  "cache_default": 0,
+  "compiled": false,
+  "captured": false,
+  "CPU_timing": false,
+  "device": false,
+  "private_audio": false,
+  "pins_changed": false,
+  "future_gate": "Root/independent review before runtime; nonvacuous weak110H4 bothFP, endpoint caveat counted/pending, all original20+69 errors retained; HYPOTHESIS.md",
+  "cleanup": "No binary/audio/temporary experiment scratch created; only source proposal/patch/docs/plan retained"
+}

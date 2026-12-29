@@ -1,0 +1,52 @@
+{
+  "schema": "voxshift-adaptive72-render-floor-source-v1",
+  "status": "source_creation_record_before_compilation_or_execution",
+  "baseline": {
+    "path": "plugins/VoxShift/src/LowLatencyVoiceEngine.h",
+    "sha256": "eae77c548c5c4c4675f9be63e9fbe2bf039c47b89435d5dc980645d8e62c5440"
+  },
+  "candidate": {
+    "path": "research/adaptive72/src/LowLatencyVoiceEngine.h",
+    "sha256": "263cbf7f67d47507b7417445593971ad8c1230202cc8de07d91094371e1571ff"
+  },
+  "patch": {
+    "path": "research/adaptive72/LowLatencyVoiceEngine.h.patch",
+    "sha256": "c8a6656ba28869482e660cd9802a57576a029cf4878727e4a17b30c60d458a69"
+  },
+  "macro": "VOXSHIFT_RESEARCH_RENDER_FLOOR_HYSTERESIS",
+  "default": 0,
+  "allowed": [
+    0,
+    1
+  ],
+  "scope": "Separate consumer rendering gate hypothesis; the tracker71 source and retained failed gates are unchanged.",
+  "entry_hz": 110,
+  "release_cents": 35,
+  "release_policy": "configured entry floor * exp2(-AdaptiveVoiceSettings{}.stableCents/1200), setup only; previous eligible bit chooses threshold, current confirmed finite evidence still required",
+  "reset": "Original reset clears eligibility so reentry uses original entry threshold; release floor is setup state",
+  "source_projection_exact": true,
+  "guarded_source_additions": 5,
+  "no_new_audio_queue_or_history": true,
+  "no_previous_frequency_or_confirmation_anchor": true,
+  "filter_or_tracker_changed": false,
+  "compiled": false,
+  "captured": false,
+  "CPU_timing": false,
+  "device": false,
+  "production_edited": false,
+  "pins_changed": false,
+  "future_gates": [
+    "Independent source review",
+    "Actual71renderer results retained",
+    "Exact omitted/OFF projection and compiled PCM preservation under bothFP",
+    "Reset/unconfirmed/low-note/null and entry/release equality seams",
+    "Matched fullengine/noise/transition/vocal listening",
+    "Cold-inclusive complete callback/project deadlines"
+  ],
+  "cleanup": "Only unique source proposal and patch retained; no binaries/audio/scratch generated.",
+  "hypothesis": {
+    "path": "research/adaptive72/HYPOTHESIS.md",
+    "sha256": "53cafb0a40716889cf7004c0d62955a711b462b330f10f921b22634ba9983c71"
+  },
+  "release_api": "double RealtimeEngine::renderReleasePitchHz() const noexcept; suspended query, research ON only"
+}

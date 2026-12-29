@@ -1,0 +1,931 @@
+{
+  "schema": "voxshift-adaptive72-public-render-floor-summary-v1",
+  "status": "complete_engine_protocol_screen_quality_descriptive",
+  "scope": "Experimental complete-engine protocol/safety and descriptive render-gate continuity screen with all roles using tracker71 ON. No listening, CPU/deadline, device or production acceptance.",
+  "protocol_and_safety_passed": true,
+  "signal_quality_acceptance_claimed": false,
+  "listening_fix_claimed": false,
+  "tracker71_failed_gates_overridden": false,
+  "production_acceptance": false,
+  "provenance": {
+    "plan": {
+      "path": "evidence/adaptive72/engine-plan01/plan.json",
+      "sha256": "d7edf4cb7d96ecf604fe4a2cc8ee22c9527ceb14d4231a23fce5205a39182cbb",
+      "bytes": 136374
+    },
+    "result": {
+      "path": "evidence/adaptive72/engine-run01/result.json",
+      "sha256": "9ed1337e8eded5f99998c7b5acc74de5603d333cc9c4e6f8f17a41a158a90e50",
+      "bytes": 599868
+    },
+    "scalar_categorization": {
+      "path": "evidence/adaptive72/engine-run01/scalar-categorization.json",
+      "sha256": "3e4201f1a05d29c667fc69eb8c888eb3f6c43541c9b68ff96c6c1e8dc26893f2",
+      "bytes": 534729
+    },
+    "candidate_engine": {
+      "path": "research/adaptive72/src/LowLatencyVoiceEngine.h",
+      "sha256": "263cbf7f67d47507b7417445593971ad8c1230202cc8de07d91094371e1571ff",
+      "bytes": 109327
+    },
+    "candidate_patch": {
+      "path": "research/adaptive72/LowLatencyVoiceEngine.h.patch",
+      "sha256": "c8a6656ba28869482e660cd9802a57576a029cf4878727e4a17b30c60d458a69",
+      "bytes": 4144
+    },
+    "observer": {
+      "path": "research/adaptive72/observer72.cpp",
+      "sha256": "4ac32466dee2ba13c36ec0e2cbad82aad9075fe1f41dac7f27dbecd38ea6d066",
+      "bytes": 39169
+    },
+    "adapter_recipe": {
+      "path": "research/adaptive72/engine72.py",
+      "sha256": "9009c204f624028c0bfeac421e78325f37a5e39e7c8aeaa0003eeaa108563d69",
+      "bytes": 20173
+    },
+    "reused_runner": {
+      "path": "research/adaptive71/engine71.py",
+      "sha256": "ceb705d348f09bd06b5c1316b12326870bab4a3c322e6ef44de316f5fb9f4ca6",
+      "bytes": 32418
+    },
+    "tracker71": {
+      "path": "research/adaptive71/src/AdaptiveVoiceTracker.h",
+      "sha256": "7bf88cd08b53e2fac8832d98bb2bfe2c28fc0fac05964c506f0101973dd7c615",
+      "bytes": 32925
+    },
+    "parent71_result": {
+      "path": "evidence/adaptive71/engine-run01/result.json",
+      "sha256": "1aedf4a06d788bc60a11adfa3af4b050959f63e9fc0534b731f657849d30bb77",
+      "bytes": 339654
+    },
+    "DSP_Lab_tools_commit": "3160e600016fb92effabd4c3dd222598dac817c8",
+    "DSP_Lab_runtime_commit": "58b0d3df78611089b80d910fad3a3295360c69d2",
+    "raw_archive_availability": "Raw plan/result/case/scalar records are local research archives only, not public Git payloads. Public evidence contains only reviewed scalars, hashes and bounded frame indices.",
+    "reproduction_policy": "Historical plans preserve identities after disposable duplicate frozen sources are removed. Use a fresh prepare from maintained research/adaptive71 and research/adaptive72 source plus baseline Git revision d1b90b013ba8c431f11a0bb952126fcebc6a7c5c, then bind a new plan. Direct historical-plan execution is not promised after cleanup.",
+    "remaining_withdrawals": {
+      "path": "evidence/adaptive72/engine-run01/remaining-withdrawals.json",
+      "sha256": "3e222f0e8b2890fa42212a47292e380c063b7e947d76874d27ff5e50cec10965",
+      "bytes": 46721
+    },
+    "duplicate_source_cleanup": {
+      "path": "evidence/adaptive72/duplicate-source-cleanup01.json",
+      "sha256": "78aa82aaacc30797b6bb606d549dc07448684857ac49b9ccfa29ff113871f138",
+      "bytes": 992
+    },
+    "baseline_git_commit": "d1b90b013ba8c431f11a0bb952126fcebc6a7c5c",
+    "independent_audit": {
+      "path": "evidence/adaptive72/independent-audit01.json",
+      "sha256": "b9a1777ff6ca74ba25743c2b80e160e9bb275fa956b577bd43f1cb7ac1693d02",
+      "bytes": 203541
+    }
+  },
+  "counts": {
+    "fixture_recipes": 28,
+    "case_FP_cells": 56,
+    "FP_policies": [
+      "production",
+      "off"
+    ],
+    "roles": [
+      "literal-TRACE1",
+      "OFF-TRACE1",
+      "ON-TRACE0",
+      "ON-TRACE1"
+    ],
+    "builds": 8,
+    "captures_started": 224,
+    "captures_completed": 224,
+    "inherited_protocol_safety_checks": 1120,
+    "inherited_checks_passed": 1120,
+    "adapter72_checks": 1232,
+    "adapter72_checks_passed": 1232,
+    "failed_checks": 0,
+    "recorded_owned_runtime_workspaces": 57,
+    "recorded_owned_runtime_workspaces_physically_absent": 57
+  },
+  "source_policy": {
+    "default_enabled": false,
+    "selector": "VOXSHIFT_RESEARCH_RENDER_FLOOR_HYSTERESIS",
+    "scope": "Synchronous common rolling / profile 3 / backend 6 only",
+    "all_roles_tracker71_ON": true,
+    "changes": "Render-model eligibility gate only; detector, filter, history, adaptive71 thresholds and audio queue unchanged.",
+    "entry_hz": 110,
+    "actual_prepared_release_hz": 107.79848159931173,
+    "release_design": "configuredEntryHz * exp2(-stableCents/1200), computed once during preparation using the existing stableCents default of 35. Reported release is the actual producer getter value.",
+    "current_evidence_mandatory": true,
+    "current_evidence": "Ready, voiced, confirmed, finite, nonprovisional with the original 1,000 Hz upper bound; previous eligibility chooses the threshold only.",
+    "reset": "Clears eligibility; fresh entry still requires110Hz.",
+    "new_audio_queue": false,
+    "new_callback_allocation": false,
+    "production_source_edited": false,
+    "reentry": "Any eligibility loss invokes fresh entry at 110 Hz. Current confirmation between 107.79848159931173 and 110 Hz cannot reenter by itself. No previous frequency/confirmation is retained as a substitute."
+  },
+  "capture_controls": {
+    "pitch_semitones": -12,
+    "formant_semitones": -3,
+    "drive_percent": 0,
+    "mix_percent": 100,
+    "link": false,
+    "bypass": false,
+    "output_dB": -3,
+    "accepted_output_gain_by_FP": {
+      "production": 0.707945704460144,
+      "off": 0.7079457640647888
+    },
+    "sample_rate_hz": 44100,
+    "callback_frames": 128,
+    "input_stereo": "coherent stereo",
+    "gain_delay_phase_fitting": false,
+    "trim": false,
+    "private_audio": false
+  },
+  "controlled_equalities": {
+    "parent71_ON_full_payload_exact_cells": 56,
+    "literal_OFF_full_payload_exact_cells": 56,
+    "ON_TRACE0_TRACE1_complete_PCM_exact_cells": 56,
+    "upstream_exact_fields": 54,
+    "upstream_exact_field_scope": "All raw-provider/confidence/confirmed/provisional/selected/selection/evidence/clocks/reference fields declared in the frozen plan. Model-carrier source_hz is not an upstream invariant.",
+    "floor_OFF_ON_complete_payload_exact_cells": 26,
+    "complete_payload_definition": "Complete PCM, all169 observer columns, current tables and raw sidecars.",
+    "inherited_observer169_expressions_identical": true,
+    "inherited_PCM_tick_identical": true,
+    "legacy_earliest_markers": "Tracker71 ON reranks in every role; old earliest-choice mismatch markers remain descriptive and are not asserted zero."
+  },
+  "withdrawal_categorization": {
+    "complete_PCM_exact_cells": 26,
+    "all169_exact_cells": 26,
+    "current_tables_exact_cells": 26,
+    "raw_sidecar_exact_cells": 26,
+    "fewer_current_model_withdrawal_cells": 30,
+    "equal_current_model_withdrawal_cells": 26,
+    "more_current_model_withdrawal_cells": 0
+  },
+  "descriptive_case_findings": [
+    {
+      "id": "sine-110",
+      "FP": "production",
+      "case_identity": {
+        "path": "evidence/adaptive72/engine-run01/production-sine-110.json",
+        "sha256": "65b731fc2fe6202a668ccdec370764db6278ac098fa37a5642d26cdb6909bc1a",
+        "bytes": 211445
+      },
+      "floor_OFF": {
+        "model_carrier_active_frames": 51074,
+        "model_carrier_wrong_over35c_frames": 0,
+        "model_unavailable_on_active_frames": 1846,
+        "confirmation_withdrawals_whole_transport": 1,
+        "confirmed_below_entry_model_unavailable_frames": 435,
+        "current_model_active_withdrawals_inside_active_truth": 2,
+        "render_eligibility_withdrawals_inside_active_truth": 2,
+        "model_valid_withdrawals_inside_active_truth": 2,
+        "eligible_retained_below_entry_after_previous_eligibility_frames": 0,
+        "actual_decision_policy_mismatch_frames": 0,
+        "eligible_without_current_confirmation_frames": 0,
+        "eligible_below_actual_decision_threshold_frames": 0,
+        "ineligible_to_eligible_below_configured_entry_frames": 0,
+        "first12_current_model_active_withdrawal_frame_indices": [
+          1527,
+          1846
+        ]
+      },
+      "floor_ON": {
+        "model_carrier_active_frames": 51451,
+        "model_carrier_wrong_over35c_frames": 0,
+        "model_unavailable_on_active_frames": 1469,
+        "confirmation_withdrawals_whole_transport": 1,
+        "confirmed_below_entry_model_unavailable_frames": 58,
+        "current_model_active_withdrawals_inside_active_truth": 0,
+        "render_eligibility_withdrawals_inside_active_truth": 0,
+        "model_valid_withdrawals_inside_active_truth": 0,
+        "eligible_retained_below_entry_after_previous_eligibility_frames": 377,
+        "actual_decision_policy_mismatch_frames": 0,
+        "eligible_without_current_confirmation_frames": 0,
+        "eligible_below_actual_decision_threshold_frames": 0,
+        "ineligible_to_eligible_below_configured_entry_frames": 0,
+        "first12_current_model_active_withdrawal_frame_indices": []
+      }
+    },
+    {
+      "id": "weak-F0-dominant-H4-110",
+      "FP": "production",
+      "case_identity": {
+        "path": "evidence/adaptive72/engine-run01/production-weak-F0-dominant-H4-110.json",
+        "sha256": "cb08af5407366b8cdd5a6d9caa6e81706435e5f50f566b792c0d93193b3537e0",
+        "bytes": 211818
+      },
+      "floor_OFF": {
+        "model_carrier_active_frames": 51509,
+        "model_carrier_wrong_over35c_frames": 0,
+        "model_unavailable_on_active_frames": 1411,
+        "confirmation_withdrawals_whole_transport": 2,
+        "confirmed_below_entry_model_unavailable_frames": 0,
+        "current_model_active_withdrawals_inside_active_truth": 0,
+        "render_eligibility_withdrawals_inside_active_truth": 0,
+        "model_valid_withdrawals_inside_active_truth": 0,
+        "eligible_retained_below_entry_after_previous_eligibility_frames": 0,
+        "actual_decision_policy_mismatch_frames": 0,
+        "eligible_without_current_confirmation_frames": 0,
+        "eligible_below_actual_decision_threshold_frames": 0,
+        "ineligible_to_eligible_below_configured_entry_frames": 0,
+        "first12_current_model_active_withdrawal_frame_indices": []
+      },
+      "floor_ON": {
+        "model_carrier_active_frames": 51509,
+        "model_carrier_wrong_over35c_frames": 0,
+        "model_unavailable_on_active_frames": 1411,
+        "confirmation_withdrawals_whole_transport": 2,
+        "confirmed_below_entry_model_unavailable_frames": 0,
+        "current_model_active_withdrawals_inside_active_truth": 0,
+        "render_eligibility_withdrawals_inside_active_truth": 0,
+        "model_valid_withdrawals_inside_active_truth": 0,
+        "eligible_retained_below_entry_after_previous_eligibility_frames": 0,
+        "actual_decision_policy_mismatch_frames": 0,
+        "eligible_without_current_confirmation_frames": 0,
+        "eligible_below_actual_decision_threshold_frames": 0,
+        "ineligible_to_eligible_below_configured_entry_frames": 0,
+        "first12_current_model_active_withdrawal_frame_indices": []
+      }
+    },
+    {
+      "id": "held110-varying-H4-dominance",
+      "FP": "production",
+      "case_identity": {
+        "path": "evidence/adaptive72/engine-run01/production-held110-varying-H4-dominance.json",
+        "sha256": "597b89fd083929b1d0e4b9d039492944ffc336e737beed3ca2f48ab3837649ab",
+        "bytes": 221737
+      },
+      "floor_OFF": {
+        "model_carrier_active_frames": 41533,
+        "model_carrier_wrong_over35c_frames": 1943,
+        "model_unavailable_on_active_frames": 11387,
+        "confirmation_withdrawals_whole_transport": 7,
+        "confirmed_below_entry_model_unavailable_frames": 9802,
+        "current_model_active_withdrawals_inside_active_truth": 156,
+        "render_eligibility_withdrawals_inside_active_truth": 156,
+        "model_valid_withdrawals_inside_active_truth": 156,
+        "eligible_retained_below_entry_after_previous_eligibility_frames": 0,
+        "actual_decision_policy_mismatch_frames": 0,
+        "eligible_without_current_confirmation_frames": 0,
+        "eligible_below_actual_decision_threshold_frames": 0,
+        "ineligible_to_eligible_below_configured_entry_frames": 0,
+        "first12_current_model_active_withdrawal_frame_indices": [
+          1527,
+          1846,
+          11561,
+          11793,
+          11938,
+          12199,
+          12344,
+          12576,
+          12750,
+          12982,
+          13156,
+          13388
+        ]
+      },
+      "floor_ON": {
+        "model_carrier_active_frames": 51190,
+        "model_carrier_wrong_over35c_frames": 1943,
+        "model_unavailable_on_active_frames": 1730,
+        "confirmation_withdrawals_whole_transport": 7,
+        "confirmed_below_entry_model_unavailable_frames": 145,
+        "current_model_active_withdrawals_inside_active_truth": 6,
+        "render_eligibility_withdrawals_inside_active_truth": 6,
+        "model_valid_withdrawals_inside_active_truth": 6,
+        "eligible_retained_below_entry_after_previous_eligibility_frames": 9657,
+        "actual_decision_policy_mismatch_frames": 0,
+        "eligible_without_current_confirmation_frames": 0,
+        "eligible_below_actual_decision_threshold_frames": 0,
+        "ineligible_to_eligible_below_configured_entry_frames": 0,
+        "first12_current_model_active_withdrawal_frame_indices": [
+          21885,
+          22987,
+          37748,
+          38618,
+          38995,
+          39053
+        ]
+      }
+    },
+    {
+      "id": "weak110-to-pure440-noise0.001-fs44100-phase0",
+      "FP": "production",
+      "case_identity": {
+        "path": "evidence/adaptive72/engine-run01/production-weak110-to-pure440-noise0.001-fs44100-phase0.json",
+        "sha256": "40aa807ce57376810dc97078429c68eee307aa16ccd9832cdd7f81fb5f48f33b",
+        "bytes": 241438
+      },
+      "floor_OFF": {
+        "model_carrier_active_frames": 41098,
+        "model_carrier_wrong_over35c_frames": 384,
+        "model_unavailable_on_active_frames": 11822,
+        "confirmation_withdrawals_whole_transport": 10,
+        "confirmed_below_entry_model_unavailable_frames": 10121,
+        "current_model_active_withdrawals_inside_active_truth": 50,
+        "render_eligibility_withdrawals_inside_active_truth": 50,
+        "model_valid_withdrawals_inside_active_truth": 50,
+        "eligible_retained_below_entry_after_previous_eligibility_frames": 0,
+        "actual_decision_policy_mismatch_frames": 0,
+        "eligible_without_current_confirmation_frames": 0,
+        "eligible_below_actual_decision_threshold_frames": 0,
+        "ineligible_to_eligible_below_configured_entry_frames": 0,
+        "first12_current_model_active_withdrawal_frame_indices": [
+          1556,
+          2310,
+          3499,
+          4485,
+          4775,
+          4978,
+          5413,
+          5587,
+          5906,
+          6776,
+          8226,
+          8400
+        ]
+      },
+      "floor_ON": {
+        "model_carrier_active_frames": 50900,
+        "model_carrier_wrong_over35c_frames": 384,
+        "model_unavailable_on_active_frames": 2020,
+        "confirmation_withdrawals_whole_transport": 10,
+        "confirmed_below_entry_model_unavailable_frames": 319,
+        "current_model_active_withdrawals_inside_active_truth": 9,
+        "render_eligibility_withdrawals_inside_active_truth": 9,
+        "model_valid_withdrawals_inside_active_truth": 9,
+        "eligible_retained_below_entry_after_previous_eligibility_frames": 9802,
+        "actual_decision_policy_mismatch_frames": 0,
+        "eligible_without_current_confirmation_frames": 0,
+        "eligible_below_actual_decision_threshold_frames": 0,
+        "ineligible_to_eligible_below_configured_entry_frames": 0,
+        "first12_current_model_active_withdrawal_frame_indices": [
+          1556,
+          11938,
+          11996,
+          12170,
+          13359,
+          13417,
+          19159,
+          19217,
+          26612
+        ]
+      }
+    },
+    {
+      "id": "weak110-to-pure440-noise0.001-fs44100-phase0.37",
+      "FP": "production",
+      "case_identity": {
+        "path": "evidence/adaptive72/engine-run01/production-weak110-to-pure440-noise0.001-fs44100-phase0.37.json",
+        "sha256": "69c7f33fab93703c43bb15fde29462bd0497f8a3932a0e6b02e4398b5108bfca",
+        "bytes": 258724
+      },
+      "floor_OFF": {
+        "model_carrier_active_frames": 39677,
+        "model_carrier_wrong_over35c_frames": 812,
+        "model_unavailable_on_active_frames": 13243,
+        "confirmation_withdrawals_whole_transport": 37,
+        "confirmed_below_entry_model_unavailable_frames": 10556,
+        "current_model_active_withdrawals_inside_active_truth": 79,
+        "render_eligibility_withdrawals_inside_active_truth": 79,
+        "model_valid_withdrawals_inside_active_truth": 79,
+        "eligible_retained_below_entry_after_previous_eligibility_frames": 0,
+        "actual_decision_policy_mismatch_frames": 0,
+        "eligible_without_current_confirmation_frames": 0,
+        "eligible_below_actual_decision_threshold_frames": 0,
+        "ineligible_to_eligible_below_configured_entry_frames": 0,
+        "first12_current_model_active_withdrawal_frame_indices": [
+          1643,
+          1788,
+          2281,
+          2368,
+          2455,
+          2571,
+          2658,
+          2774,
+          2832,
+          2890,
+          2948,
+          3006
+        ]
+      },
+      "floor_ON": {
+        "model_carrier_active_frames": 50088,
+        "model_carrier_wrong_over35c_frames": 935,
+        "model_unavailable_on_active_frames": 2832,
+        "confirmation_withdrawals_whole_transport": 37,
+        "confirmed_below_entry_model_unavailable_frames": 145,
+        "current_model_active_withdrawals_inside_active_truth": 36,
+        "render_eligibility_withdrawals_inside_active_truth": 36,
+        "model_valid_withdrawals_inside_active_truth": 36,
+        "eligible_retained_below_entry_after_previous_eligibility_frames": 10411,
+        "actual_decision_policy_mismatch_frames": 0,
+        "eligible_without_current_confirmation_frames": 0,
+        "eligible_below_actual_decision_threshold_frames": 0,
+        "ineligible_to_eligible_below_configured_entry_frames": 0,
+        "first12_current_model_active_withdrawal_frame_indices": [
+          1643,
+          2368,
+          2455,
+          2571,
+          2658,
+          2774,
+          2832,
+          3557,
+          3673,
+          10604,
+          10662,
+          10778
+        ]
+      }
+    },
+    {
+      "id": "sine-110",
+      "FP": "off",
+      "case_identity": {
+        "path": "evidence/adaptive72/engine-run01/off-sine-110.json",
+        "sha256": "5248f585003a345b56981e799f791e55ed8b956f7379e3c46519ae5c409316e9",
+        "bytes": 211374
+      },
+      "floor_OFF": {
+        "model_carrier_active_frames": 51074,
+        "model_carrier_wrong_over35c_frames": 0,
+        "model_unavailable_on_active_frames": 1846,
+        "confirmation_withdrawals_whole_transport": 1,
+        "confirmed_below_entry_model_unavailable_frames": 435,
+        "current_model_active_withdrawals_inside_active_truth": 2,
+        "render_eligibility_withdrawals_inside_active_truth": 2,
+        "model_valid_withdrawals_inside_active_truth": 2,
+        "eligible_retained_below_entry_after_previous_eligibility_frames": 0,
+        "actual_decision_policy_mismatch_frames": 0,
+        "eligible_without_current_confirmation_frames": 0,
+        "eligible_below_actual_decision_threshold_frames": 0,
+        "ineligible_to_eligible_below_configured_entry_frames": 0,
+        "first12_current_model_active_withdrawal_frame_indices": [
+          1527,
+          1846
+        ]
+      },
+      "floor_ON": {
+        "model_carrier_active_frames": 51451,
+        "model_carrier_wrong_over35c_frames": 0,
+        "model_unavailable_on_active_frames": 1469,
+        "confirmation_withdrawals_whole_transport": 1,
+        "confirmed_below_entry_model_unavailable_frames": 58,
+        "current_model_active_withdrawals_inside_active_truth": 0,
+        "render_eligibility_withdrawals_inside_active_truth": 0,
+        "model_valid_withdrawals_inside_active_truth": 0,
+        "eligible_retained_below_entry_after_previous_eligibility_frames": 377,
+        "actual_decision_policy_mismatch_frames": 0,
+        "eligible_without_current_confirmation_frames": 0,
+        "eligible_below_actual_decision_threshold_frames": 0,
+        "ineligible_to_eligible_below_configured_entry_frames": 0,
+        "first12_current_model_active_withdrawal_frame_indices": []
+      }
+    },
+    {
+      "id": "weak-F0-dominant-H4-110",
+      "FP": "off",
+      "case_identity": {
+        "path": "evidence/adaptive72/engine-run01/off-weak-F0-dominant-H4-110.json",
+        "sha256": "605b0e7c55e1e0e367aef82d302754f98998a8f02406e299b69e91d784b1db94",
+        "bytes": 211817
+      },
+      "floor_OFF": {
+        "model_carrier_active_frames": 51509,
+        "model_carrier_wrong_over35c_frames": 0,
+        "model_unavailable_on_active_frames": 1411,
+        "confirmation_withdrawals_whole_transport": 2,
+        "confirmed_below_entry_model_unavailable_frames": 0,
+        "current_model_active_withdrawals_inside_active_truth": 0,
+        "render_eligibility_withdrawals_inside_active_truth": 0,
+        "model_valid_withdrawals_inside_active_truth": 0,
+        "eligible_retained_below_entry_after_previous_eligibility_frames": 0,
+        "actual_decision_policy_mismatch_frames": 0,
+        "eligible_without_current_confirmation_frames": 0,
+        "eligible_below_actual_decision_threshold_frames": 0,
+        "ineligible_to_eligible_below_configured_entry_frames": 0,
+        "first12_current_model_active_withdrawal_frame_indices": []
+      },
+      "floor_ON": {
+        "model_carrier_active_frames": 51509,
+        "model_carrier_wrong_over35c_frames": 0,
+        "model_unavailable_on_active_frames": 1411,
+        "confirmation_withdrawals_whole_transport": 2,
+        "confirmed_below_entry_model_unavailable_frames": 0,
+        "current_model_active_withdrawals_inside_active_truth": 0,
+        "render_eligibility_withdrawals_inside_active_truth": 0,
+        "model_valid_withdrawals_inside_active_truth": 0,
+        "eligible_retained_below_entry_after_previous_eligibility_frames": 0,
+        "actual_decision_policy_mismatch_frames": 0,
+        "eligible_without_current_confirmation_frames": 0,
+        "eligible_below_actual_decision_threshold_frames": 0,
+        "ineligible_to_eligible_below_configured_entry_frames": 0,
+        "first12_current_model_active_withdrawal_frame_indices": []
+      }
+    },
+    {
+      "id": "held110-varying-H4-dominance",
+      "FP": "off",
+      "case_identity": {
+        "path": "evidence/adaptive72/engine-run01/off-held110-varying-H4-dominance.json",
+        "sha256": "8a2b3d1e323b76a57d5c129b252f0b0073619e21e5a41cd265557893786536e6",
+        "bytes": 221615
+      },
+      "floor_OFF": {
+        "model_carrier_active_frames": 41533,
+        "model_carrier_wrong_over35c_frames": 1943,
+        "model_unavailable_on_active_frames": 11387,
+        "confirmation_withdrawals_whole_transport": 7,
+        "confirmed_below_entry_model_unavailable_frames": 9802,
+        "current_model_active_withdrawals_inside_active_truth": 156,
+        "render_eligibility_withdrawals_inside_active_truth": 156,
+        "model_valid_withdrawals_inside_active_truth": 156,
+        "eligible_retained_below_entry_after_previous_eligibility_frames": 0,
+        "actual_decision_policy_mismatch_frames": 0,
+        "eligible_without_current_confirmation_frames": 0,
+        "eligible_below_actual_decision_threshold_frames": 0,
+        "ineligible_to_eligible_below_configured_entry_frames": 0,
+        "first12_current_model_active_withdrawal_frame_indices": [
+          1527,
+          1846,
+          11561,
+          11793,
+          11938,
+          12199,
+          12344,
+          12576,
+          12750,
+          12982,
+          13156,
+          13388
+        ]
+      },
+      "floor_ON": {
+        "model_carrier_active_frames": 51190,
+        "model_carrier_wrong_over35c_frames": 1943,
+        "model_unavailable_on_active_frames": 1730,
+        "confirmation_withdrawals_whole_transport": 7,
+        "confirmed_below_entry_model_unavailable_frames": 145,
+        "current_model_active_withdrawals_inside_active_truth": 6,
+        "render_eligibility_withdrawals_inside_active_truth": 6,
+        "model_valid_withdrawals_inside_active_truth": 6,
+        "eligible_retained_below_entry_after_previous_eligibility_frames": 9657,
+        "actual_decision_policy_mismatch_frames": 0,
+        "eligible_without_current_confirmation_frames": 0,
+        "eligible_below_actual_decision_threshold_frames": 0,
+        "ineligible_to_eligible_below_configured_entry_frames": 0,
+        "first12_current_model_active_withdrawal_frame_indices": [
+          21885,
+          22987,
+          37748,
+          38618,
+          38995,
+          39053
+        ]
+      }
+    },
+    {
+      "id": "weak110-to-pure440-noise0.001-fs44100-phase0",
+      "FP": "off",
+      "case_identity": {
+        "path": "evidence/adaptive72/engine-run01/off-weak110-to-pure440-noise0.001-fs44100-phase0.json",
+        "sha256": "d0ece7cfea83bca101bf38498822956e5f29421dd2723b92a24ac58793c14bfb",
+        "bytes": 241383
+      },
+      "floor_OFF": {
+        "model_carrier_active_frames": 41098,
+        "model_carrier_wrong_over35c_frames": 384,
+        "model_unavailable_on_active_frames": 11822,
+        "confirmation_withdrawals_whole_transport": 10,
+        "confirmed_below_entry_model_unavailable_frames": 10121,
+        "current_model_active_withdrawals_inside_active_truth": 50,
+        "render_eligibility_withdrawals_inside_active_truth": 50,
+        "model_valid_withdrawals_inside_active_truth": 50,
+        "eligible_retained_below_entry_after_previous_eligibility_frames": 0,
+        "actual_decision_policy_mismatch_frames": 0,
+        "eligible_without_current_confirmation_frames": 0,
+        "eligible_below_actual_decision_threshold_frames": 0,
+        "ineligible_to_eligible_below_configured_entry_frames": 0,
+        "first12_current_model_active_withdrawal_frame_indices": [
+          1556,
+          2310,
+          3499,
+          4485,
+          4775,
+          4978,
+          5413,
+          5587,
+          5906,
+          6776,
+          8226,
+          8400
+        ]
+      },
+      "floor_ON": {
+        "model_carrier_active_frames": 50900,
+        "model_carrier_wrong_over35c_frames": 384,
+        "model_unavailable_on_active_frames": 2020,
+        "confirmation_withdrawals_whole_transport": 10,
+        "confirmed_below_entry_model_unavailable_frames": 319,
+        "current_model_active_withdrawals_inside_active_truth": 9,
+        "render_eligibility_withdrawals_inside_active_truth": 9,
+        "model_valid_withdrawals_inside_active_truth": 9,
+        "eligible_retained_below_entry_after_previous_eligibility_frames": 9802,
+        "actual_decision_policy_mismatch_frames": 0,
+        "eligible_without_current_confirmation_frames": 0,
+        "eligible_below_actual_decision_threshold_frames": 0,
+        "ineligible_to_eligible_below_configured_entry_frames": 0,
+        "first12_current_model_active_withdrawal_frame_indices": [
+          1556,
+          11938,
+          11996,
+          12170,
+          13359,
+          13417,
+          19159,
+          19217,
+          26612
+        ]
+      }
+    },
+    {
+      "id": "weak110-to-pure440-noise0.001-fs44100-phase0.37",
+      "FP": "off",
+      "case_identity": {
+        "path": "evidence/adaptive72/engine-run01/off-weak110-to-pure440-noise0.001-fs44100-phase0.37.json",
+        "sha256": "b080a205ad1b5b959265e20f2f4ad896b26b39298cda6dd010d0af0399b089e0",
+        "bytes": 258671
+      },
+      "floor_OFF": {
+        "model_carrier_active_frames": 39677,
+        "model_carrier_wrong_over35c_frames": 812,
+        "model_unavailable_on_active_frames": 13243,
+        "confirmation_withdrawals_whole_transport": 37,
+        "confirmed_below_entry_model_unavailable_frames": 10556,
+        "current_model_active_withdrawals_inside_active_truth": 79,
+        "render_eligibility_withdrawals_inside_active_truth": 79,
+        "model_valid_withdrawals_inside_active_truth": 79,
+        "eligible_retained_below_entry_after_previous_eligibility_frames": 0,
+        "actual_decision_policy_mismatch_frames": 0,
+        "eligible_without_current_confirmation_frames": 0,
+        "eligible_below_actual_decision_threshold_frames": 0,
+        "ineligible_to_eligible_below_configured_entry_frames": 0,
+        "first12_current_model_active_withdrawal_frame_indices": [
+          1643,
+          1788,
+          2281,
+          2368,
+          2455,
+          2571,
+          2658,
+          2774,
+          2832,
+          2890,
+          2948,
+          3006
+        ]
+      },
+      "floor_ON": {
+        "model_carrier_active_frames": 50088,
+        "model_carrier_wrong_over35c_frames": 935,
+        "model_unavailable_on_active_frames": 2832,
+        "confirmation_withdrawals_whole_transport": 37,
+        "confirmed_below_entry_model_unavailable_frames": 145,
+        "current_model_active_withdrawals_inside_active_truth": 36,
+        "render_eligibility_withdrawals_inside_active_truth": 36,
+        "model_valid_withdrawals_inside_active_truth": 36,
+        "eligible_retained_below_entry_after_previous_eligibility_frames": 10411,
+        "actual_decision_policy_mismatch_frames": 0,
+        "eligible_without_current_confirmation_frames": 0,
+        "eligible_below_actual_decision_threshold_frames": 0,
+        "ineligible_to_eligible_below_configured_entry_frames": 0,
+        "first12_current_model_active_withdrawal_frame_indices": [
+          1643,
+          2368,
+          2455,
+          2571,
+          2658,
+          2774,
+          2832,
+          3557,
+          3673,
+          10604,
+          10662,
+          10778
+        ]
+      }
+    }
+  ],
+  "interpretation": {
+    "supported": "The hysteretic render gate prevents repeated entry-floor revocations in these fixtures without changing upstream pitch tracking. Thirty cells have fewer current-model withdrawals, 26 are equal and none have more.",
+    "remaining": "The phase 0.37 noise RMS 0.001 weak-110-to-pure-440 fixture still has 36 active-truth current-model withdrawals. Its 37 whole-transport confirmation withdrawals include the tail; these are distinct counters.",
+    "error_coverage": "Aggregate model-carrier wrong-over-35-cent counts rise in 10 cells (five cases under both FP policies), while all upstream tracker evidence stays exact. Saved scalar counts do not independently isolate per-frame contributions from expanded availability and downstream smoothing; see retained_model_quality_costs.",
+    "no_listening_inference": "Observed gate/model continuity gains do not establish that audible pulses, transient kicks or delay are fixed.",
+    "current_model_active": "model_valid AND render_eligible AND pitch_voiced AND render_active AND voiced_weight>0; release weight or residual periodic samples alone are insufficient."
+  },
+  "inherited_unresolved_findings": {
+    "tracker71_quality_gate_passed": false,
+    "tracker71_failed_case_FP_cells": 12,
+    "tracker71_transition_recovery_unchanged": true,
+    "weak110_at48000Hz": "Supported fits but zero reranks and no correction remain unresolved in Adaptive71.",
+    "cold_weak110_first_correct_frames": 1411,
+    "cold_weak110_first_correct_ms": 31.99546485260771,
+    "pitch_confirmation_is_fixed_audio_queue": false
+  },
+  "independent_audit": {
+    "status": "complete_passed_protocol_policy_hash_cleanup_audit",
+    "path": "evidence/adaptive72/independent-audit01.json",
+    "sha256": "b9a1777ff6ca74ba25743c2b80e160e9bb275fa956b577bd43f1cb7ac1693d02",
+    "passed": true,
+    "case_FP_cells": 56,
+    "parent71_ON_full_payload_exact_bridges": 56,
+    "literal_OFF_full_payload_exact_cells": 56,
+    "ON_TRACE0_TRACE1_complete_PCM_exact_cells": 56,
+    "upstream54_fields_exact_cells": 56,
+    "inert_full_payload_exact_case_FP_cells": 26,
+    "policy_active_case_FP_cells": 30,
+    "recorded_owned_runtime_roots_physically_absent": 57,
+    "actual_prepared_release_hz_by_FP": {
+      "production": [
+        107.79848159931173
+      ],
+      "off": [
+        107.79848159931173
+      ]
+    },
+    "new_DSP_or_audio_execution": false,
+    "signal_quality_acceptance_claimed": false
+  },
+  "later_unrun_gates": [
+    "Entry/release equality and nextafter arithmetic seams",
+    "Eligible110 to below-release true change",
+    "Invalid selector/scope rejection and omitted/OFF full-TU projection",
+    "Independent fullcurve/choseneligibility/rerank proof",
+    "All45boundary69controls/modes",
+    "Naturalvocal/listening/pulsing",
+    "Native/VST3/MPC loading",
+    "CallbackCPU/deadlines/concurrentproject",
+    "Productionpromotion"
+  ],
+  "harness_elapsed_seconds": 252.5268951249891,
+  "elapsed_time_is_CPU_result": false,
+  "CPU_timing": false,
+  "callback_miss_measurement": null,
+  "algorithmic_audio_queue_measured": false,
+  "audio_renderer_called": true,
+  "private_audio": false,
+  "private_audio_transferred": false,
+  "waveform_samples_published": false,
+  "device": false,
+  "installed_plugin_changed": false,
+  "dependency_pins_changed": false,
+  "decision": "Retain as isolated default-OFF render-gating experiment. Complete protocol/safety checks pass and model withdrawals fall in the declared synthetic cohort; preserve remaining confirmation interruptions and all inherited tracker failures. Do not promote before unrun seams, true below-release changes, local vocals/listening, format loading and complete callback/concurrent-project qualification.",
+  "retained_model_quality_costs": {
+    "increased_aggregate_wrong35_case_FP_cells": 10,
+    "increased_aggregate_wrong35_cases": 5,
+    "increased_aggregate_wrong35_cells": [
+      {
+        "id": "true-octave110-220-110",
+        "FP": "production",
+        "floor_OFF_active_model_carrier_frames": 48957,
+        "floor_ON_active_model_carrier_frames": 49885,
+        "floor_OFF_wrong_over35c_model_carrier_frames": 362,
+        "floor_ON_wrong_over35c_model_carrier_frames": 391,
+        "aggregate_count_increase": 29
+      },
+      {
+        "id": "tone220-noise-burst",
+        "FP": "production",
+        "floor_OFF_active_model_carrier_frames": 38401,
+        "floor_ON_active_model_carrier_frames": 38430,
+        "floor_OFF_wrong_over35c_model_carrier_frames": 58,
+        "floor_ON_wrong_over35c_model_carrier_frames": 87,
+        "aggregate_count_increase": 29
+      },
+      {
+        "id": "weak110-to-pure440-noise0-fs44100-phase0.37",
+        "FP": "production",
+        "floor_OFF_active_model_carrier_frames": 51277,
+        "floor_ON_active_model_carrier_frames": 51451,
+        "floor_OFF_wrong_over35c_model_carrier_frames": 268,
+        "floor_ON_wrong_over35c_model_carrier_frames": 355,
+        "aggregate_count_increase": 87
+      },
+      {
+        "id": "weak110-to-pure440-noise1e-05-fs44100-phase0.37",
+        "FP": "production",
+        "floor_OFF_active_model_carrier_frames": 51277,
+        "floor_ON_active_model_carrier_frames": 51451,
+        "floor_OFF_wrong_over35c_model_carrier_frames": 268,
+        "floor_ON_wrong_over35c_model_carrier_frames": 355,
+        "aggregate_count_increase": 87
+      },
+      {
+        "id": "weak110-to-pure440-noise0.001-fs44100-phase0.37",
+        "FP": "production",
+        "floor_OFF_active_model_carrier_frames": 39677,
+        "floor_ON_active_model_carrier_frames": 50088,
+        "floor_OFF_wrong_over35c_model_carrier_frames": 812,
+        "floor_ON_wrong_over35c_model_carrier_frames": 935,
+        "aggregate_count_increase": 123
+      },
+      {
+        "id": "true-octave110-220-110",
+        "FP": "off",
+        "floor_OFF_active_model_carrier_frames": 48957,
+        "floor_ON_active_model_carrier_frames": 49885,
+        "floor_OFF_wrong_over35c_model_carrier_frames": 362,
+        "floor_ON_wrong_over35c_model_carrier_frames": 391,
+        "aggregate_count_increase": 29
+      },
+      {
+        "id": "tone220-noise-burst",
+        "FP": "off",
+        "floor_OFF_active_model_carrier_frames": 38401,
+        "floor_ON_active_model_carrier_frames": 38430,
+        "floor_OFF_wrong_over35c_model_carrier_frames": 58,
+        "floor_ON_wrong_over35c_model_carrier_frames": 87,
+        "aggregate_count_increase": 29
+      },
+      {
+        "id": "weak110-to-pure440-noise0-fs44100-phase0.37",
+        "FP": "off",
+        "floor_OFF_active_model_carrier_frames": 51277,
+        "floor_ON_active_model_carrier_frames": 51451,
+        "floor_OFF_wrong_over35c_model_carrier_frames": 268,
+        "floor_ON_wrong_over35c_model_carrier_frames": 355,
+        "aggregate_count_increase": 87
+      },
+      {
+        "id": "weak110-to-pure440-noise1e-05-fs44100-phase0.37",
+        "FP": "off",
+        "floor_OFF_active_model_carrier_frames": 51277,
+        "floor_ON_active_model_carrier_frames": 51451,
+        "floor_OFF_wrong_over35c_model_carrier_frames": 268,
+        "floor_ON_wrong_over35c_model_carrier_frames": 355,
+        "aggregate_count_increase": 87
+      },
+      {
+        "id": "weak110-to-pure440-noise0.001-fs44100-phase0.37",
+        "FP": "off",
+        "floor_OFF_active_model_carrier_frames": 39677,
+        "floor_ON_active_model_carrier_frames": 50088,
+        "floor_OFF_wrong_over35c_model_carrier_frames": 812,
+        "floor_ON_wrong_over35c_model_carrier_frames": 935,
+        "aggregate_count_increase": 123
+      }
+    ],
+    "newly_wrong_per_frame_masks_available": false,
+    "interpretation": "Upstream tracker evidence is unchanged. Aggregate active model-carrier error counts rise in these cells while coverage expands; saved scalar counts do not isolate per-frame contributions from availability and downstream smoothing. This is not a quality pass.",
+    "model_zero_tail_timing": [
+      {
+        "id": "missing-H2-H3-110",
+        "FP": "production",
+        "event_kind": "appended_zero_tail",
+        "event_frame": 52920,
+        "interpretation": "Model-carrier unavailable timing relative to the zero-tail start; not independent audible-tail or audio-queue evidence.",
+        "floor_OFF": {
+          "first_correct_or_unavailable_offset_frames": 24,
+          "first_10ms_stable_offset_frames": 256,
+          "final_correct_run_at_least10ms_offset_frames": 256
+        },
+        "floor_ON": {
+          "first_correct_or_unavailable_offset_frames": 285,
+          "first_10ms_stable_offset_frames": 285,
+          "final_correct_run_at_least10ms_offset_frames": 285
+        }
+      },
+      {
+        "id": "missing-H2-H3-110",
+        "FP": "off",
+        "event_kind": "appended_zero_tail",
+        "event_frame": 52920,
+        "interpretation": "Model-carrier unavailable timing relative to the zero-tail start; not independent audible-tail or audio-queue evidence.",
+        "floor_OFF": {
+          "first_correct_or_unavailable_offset_frames": 24,
+          "first_10ms_stable_offset_frames": 256,
+          "final_correct_run_at_least10ms_offset_frames": 256
+        },
+        "floor_ON": {
+          "first_correct_or_unavailable_offset_frames": 285,
+          "first_10ms_stable_offset_frames": 285,
+          "final_correct_run_at_least10ms_offset_frames": 285
+        }
+      }
+    ]
+  },
+  "remaining_withdrawal_witnesses": {
+    "source": "evidence/adaptive72/engine-run01/remaining-withdrawals.json",
+    "method": "Only saved first12 model and first12 confirmation withdrawal frame indices were compared; no new capture.",
+    "bounded_witness_result": "Saved model-loss witnesses coincide with saved confirmation-loss witnesses in the reviewed examples. Do not extrapolate to all events.",
+    "denominator_limit": "Confirmation withdrawals include whole transport/tail; current-model withdrawal counts are restricted to active truth.",
+    "attribution_limit": "Below-entry confirmed/model-inactive counts include cold acquisition and possible reentry waits; scalar evidence does not separate those causes per frame."
+  },
+  "cold65_null_control": {
+    "case_FP_cells": 2,
+    "model_active_frames_OFF": 0,
+    "model_active_frames_ON": 0,
+    "correct_confirmed_below_entry_still_ineligible_frames_per_cell": 51451,
+    "interpretation": "No fresh cold entry through release band in this finite65Hz null control."
+  }
+}

@@ -27,6 +27,12 @@ Current published records include:
 - [CI compatibility closure](../evidence/publication/rolling69-ci-repair.json),
   including exact GCC stereo preservation, the current Live schema, actual
   macOS VST3 host checks and a separately retained local suite timeout.
+- [Adaptive harmonic-selection measurements](../evidence/adaptive71/REPORT.md),
+  which retain the weak-fundamental accuracy gain, failed transition gates,
+  rate-specific limitations and separate renderer/CPU qualification status.
+- [Low-note model-gate experiment](../evidence/adaptive72/REPORT.md), which
+  separates fewer model interruptions from remaining carrier errors, tail
+  timing and unqualified listening/CPU behavior.
 
 Historical recipes and reports can refer to full local plans, source snapshots,
 captures or result files listed in the catalog. Those references establish
