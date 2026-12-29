@@ -78,12 +78,21 @@ struct Effect {
             plugin->attachHostProfileEntries(value);
 #endif
         }else value=mpc::detail::createEffect(plugin,host);
-        require(value&&value->numParams==13&&value->numPrograms==7,"Native13/7 contract changed");
+        require(value&&value->numParams==14&&value->numPrograms==7,"Native14/7 contract changed");
         require(value->uniqueID==MPC_FOURCC('F','z','h','R'),"Native identity changed");
         constexpr std::array<const char*,13> ids{"output","pitch","formant","link","mode","drive","mix","bypass",
             "meter_left","meter_right","preset","clip_left","clip_right"};
         constexpr std::array<const char*,7> programs{"Neutral","Deep House","High Double","Dark Formant","Hard Tune","Robot C5","Linked Tape"};
         for(std::size_t i=0;i<ids.size();++i)require(plugin->param(int(i)).id==ids[i],"Native ID/order changed");
+        // Live is appended; the thirteen released controls/telemetry above
+        // retain their exact indices. Legacy callback ABI selection is separate.
+        const auto& live=plugin->param(13);
+        require(live.id=="live"&&live.name=="Live"&&live.kind==mpc::Param::Kind::Bool&&
+            live.def==0.f&&!live.automatable,"Appended native Live schema changed");
+        require(plugin->getNormalised(13)==0.f&&value->getParameter(value,13)==0.f,
+            "Appended native Live must default off");
+        require(value->dispatcher(value,effCanBeAutomated,13,0,nullptr,0.f)==0,
+            "Appended native Live must remain non-automatable");
         for(std::size_t i=0;i<programs.size();++i)require(std::string(plugin->programName(int(i)))==programs[i],"Native program order changed");
         if(!legacyMode)require(value->process==nullptr,"Profiler invented a legacy ABI capability");
     }
@@ -139,12 +148,14 @@ int main(int argc,char** argv){
         effect.dispatch(effSetSampleRate,0,44100.f);effect.dispatch(effSetBlockSize,511);effect.dispatch(effMainsChanged,1);
         for(int program=0;program<7;++program){
             effect.dispatch(effSetProgram,program);
+            require(effect.plugin().getNormalised(13)==0.f,"Sound preset changed appended Live default");
             effect.value->setParameter(effect.value,3,1.f);effect.value->setParameter(effect.value,2,.625f);
             require(effect.plugin().getNormalised(1)==.625f&&effect.plugin().getNormalised(2)==.625f,"Read-only settings observation changed Link");
             effect.value->setParameter(effect.value,3,0.f);
             for(int block=0;block<24;++block)callback(std::array<int,4>{1,37,128,511}[std::size_t(block)%4],true);
             const auto state=effect.plugin().internalSaveState();
-            require(effect.plugin().internalLoadState(state.data(),state.size()),"Edited native state restore failed");callback(128,true);
+            require(effect.plugin().internalLoadState(state.data(),state.size()),"Edited native state restore failed");
+            require(effect.plugin().getNormalised(13)==0.f,"Native state restore changed appended Live default");callback(128,true);
         }
         effect.dispatch(effMainsChanged);callback(128,true); // Shutdown gap is counted, audio still follows its original delegate.
         effect.dispatch(effMainsChanged,1);callback(128,true);effect.dispatch(effMainsChanged);

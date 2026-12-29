@@ -16,17 +16,26 @@ from dsp_lab.metrics import harmonic_components
 ROOT = Path(__file__).resolve().parents[3]
 PROJECT = Path(__file__).resolve().parents[1]
 OUT = PROJECT / 'build' / 'verification'
+
+
+def parse_args(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--host', type=Path, default=ROOT / '.sdk-tools' / 'host_sim')
+    parser.add_argument('--plugin', type=Path, default=PROJECT / 'build' / 'native' / 'voxshift.so')
+    parser.add_argument('--renderer', choices=('studio', 'rolling', 'rolling-independent'), default='studio',
+                        help='Studio defaults to Live off with 2048 samples of delay; rolling renderers use 0')
+    parser.add_argument('--expected-neutral-latency', type=int,
+                        help='Declared neutral delay in samples; defaults to 2048 for Studio Live off, 0 for rolling. Explicit 0 retains adaptive-neutral diagnostics.')
+    args = parser.parse_args(argv)
+    if args.expected_neutral_latency is None:
+        args.expected_neutral_latency = 2048 if args.renderer == 'studio' else 0
+    if args.expected_neutral_latency < 0:
+        parser.error('--expected-neutral-latency must be nonnegative')
+    return args
+
+
+args = parse_args()
 OUT.mkdir(parents=True, exist_ok=True)
-parser = argparse.ArgumentParser(description=__doc__)
-parser.add_argument('--host', type=Path, default=ROOT / '.sdk-tools' / 'host_sim')
-parser.add_argument('--plugin', type=Path, default=PROJECT / 'build' / 'native' / 'voxshift.so')
-parser.add_argument('--renderer', choices=('studio', 'rolling', 'rolling-independent'), default='studio',
-                    help='Studio delay2048; rolling common-source stereo or rolling-independent guided stereo delay0')
-parser.add_argument('--expected-neutral-latency', type=int, default=0,
-                    help='Declared neutral delay in samples; current MPC builds use 0, legacy fixed builds use 2048')
-args = parser.parse_args()
-if args.expected_neutral_latency < 0:
-    parser.error('--expected-neutral-latency must be nonnegative')
 HOST, PLUGIN = args.host.resolve(), args.plugin.resolve()
 SHIFTED_LATENCY = 2048 if args.renderer == 'studio' else 0
 
@@ -203,7 +212,8 @@ silent=render('silence-driven',silence,sr,Drive=100,Mode='Robot')
 check('no self-generated output',np.max(np.abs(silent))==0,peak=float(np.max(np.abs(silent))))
 
 report={'kind':'functional signal verification of the native MPC adapter',
-        'renderer':args.renderer,'expected_shifted_latency_samples':SHIFTED_LATENCY,
+        'renderer':args.renderer,'expected_neutral_latency_samples':args.expected_neutral_latency,
+        'expected_shifted_latency_samples':SHIFTED_LATENCY,
         'stereo_policy':'common-source-stereo-v1' if args.renderer=='rolling' else 'independent-stereo',
         'observations':observations,'checks':checks}
 (OUT/'report.json').write_text(json.dumps(report,indent=2)+'\n')

@@ -97,7 +97,6 @@ class Engine {
         float dcX=0,dcY=0;
     };
     std::array<Channel,2> ch_{};std::array<float,N> win_{};
-    unsigned processingChannels_=2;
     std::array<float,2> immediateDcX_{},immediateDcY_{};
     FFT fft_;Tracker tracker_;
 #if VOXSHIFT_PITCH_GUARD_PROFILE > 0
@@ -232,6 +231,9 @@ class Engine {
     int pos_=0,outPos_=0,hop_=0;
     float sr_=44100,coef_=0.01f,frameCoef_=0.5f,dcCoef_=0.999f;
     float pitch_=0,formant_=0,mix_=1,gain_=1,drive_=0,bypass_=0;bool first_=true;
+    // Keep the established FFT/tracker/state offsets for stereo numerical
+    // preservation. The validated 1/2 layout selector fits the tail padding.
+    std::uint8_t processingChannels_=2;
     static float sample(const std::array<float,B>& a,float x){
         x=bound(x,0,B-1);int i=int(x);return a[i]+(a[std::min(i+1,B-1)]-a[i])*(x-i);
     }
@@ -254,7 +256,7 @@ class Engine {
 #endif
         float ratio=std::pow(2.f,bound(shift,-36,36)/12),fr=std::pow(2.f,bound(formant_,-24,24)/12);
         int radius=std::max(4,std::min(60,int((tracker_.voiced?tracker_.hz:180)*N/sr_*0.7f)));
-        for(unsigned channel=0;channel<processingChannels_;++channel){auto& s=ch_[channel];
+        for(auto& s:ch_){
             for(int j=0;j<N;++j)s.spectrum[j]={s.input[(pos_+j)%N]*win_[j],0};
             fft_.run(s.spectrum);
             for(int k=0;k<B;++k){
@@ -302,6 +304,7 @@ class Engine {
 #endif
             fft_.run(s.synth,true);
             for(int j=0;j<N;++j)s.ola[(outPos_+j)%(N*2)]+=s.synth[j].real()*win_[j]/3;
+            if(processingChannels_==1)break;
         }
         first_=false;
     }
