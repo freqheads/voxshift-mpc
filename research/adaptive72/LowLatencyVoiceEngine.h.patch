@@ -1,0 +1,73 @@
+--- a/LowLatencyVoiceEngine.h
++++ b/LowLatencyVoiceEngine.h
+@@ -30,6 +30,17 @@
+ #include <complex>
+ #include <cstdint>
+ #include <stdexcept>
++
++// Separate consumer gate experiment: current confirmation is still mandatory.
++#ifndef VOXSHIFT_RESEARCH_RENDER_FLOOR_HYSTERESIS
++#define VOXSHIFT_RESEARCH_RENDER_FLOOR_HYSTERESIS 0
++#endif
++#if VOXSHIFT_RESEARCH_RENDER_FLOOR_HYSTERESIS != 0 && VOXSHIFT_RESEARCH_RENDER_FLOOR_HYSTERESIS != 1
++#error Render_floor_hysteresis_requires_0_or_1
++#endif
++#if VOXSHIFT_RESEARCH_RENDER_FLOOR_HYSTERESIS && (VOXSHIFT_RUNTIME_PROFILE != 3 || VOXSHIFT_RESEARCH_PITCH_BACKEND != 6 || VOXSHIFT_HYBRID_ANALYSIS_WORKER || VOXSHIFT_STUDIO_RENDERER || VOXSHIFT_GUIDED_STEREO_RENDERER)
++#error Render_floor_hysteresis_first_trial_requires_synchronous_common_profile3_blocked6
++#endif
+ 
+ // Setup-only heap scratch is an explicit first-trial research selection.
+ // The shared API owns staging; zero retains every established prepare call.
+@@ -422,6 +433,9 @@
+     bool pitchVoiced_=false,cycleValid_=false,pitchInitialized_=false;
+     double renderEvidenceHz_=0.;
+     bool renderConfirmed_=false,renderEligible_=true;
++#if VOXSHIFT_RESEARCH_RENDER_FLOOR_HYSTERESIS
++    double renderFloorReleaseHz_=0.;
++#endif
+     RealtimePitchGuidance lastGuidance_{};
+     std::uint64_t guidanceAccepted_=0,guidanceRejected_=0,guidanceLocalDecisions_=0;
+     std::uint64_t guidanceCloseDisagreementSamples_=0;
+@@ -1226,6 +1240,12 @@
+             throw std::invalid_argument("Invalid RealtimeEngine setup settings");
+         processingChannels_=channels;
+         settings_=settings;
++#if VOXSHIFT_RESEARCH_RENDER_FLOOR_HYSTERESIS
++        // Use the existing adaptive stability band, calculated once at setup.
++        // This affects model eligibility only, never the signal or analysis band.
++        renderFloorReleaseHz_=settings_.minimumRenderPitchHz>0.
++            ?settings_.minimumRenderPitchHz*std::exp2(-AdaptiveVoiceSettings{}.stableCents/1200.):0.;
++#endif
+         if(settings_.cycleTransformMode==CycleTransformMode::adaptiveSourceOversampled
+             &&!adaptiveTransform_.prepare(settings_.cycleTransformMode))
+             throw std::invalid_argument("Invalid RealtimeEngine cycle transform");
+@@ -1369,6 +1389,11 @@
+     RealtimeSettings settings()const noexcept{return settings_;}
+     // Detached source API; query at a suspended boundary, like observation().
+     // active includes the short release of an old table correction into dry.
++#if VOXSHIFT_RESEARCH_RENDER_FLOOR_HYSTERESIS
++    // Suspended query, like settings()/renderRoute(). Configured entry floor
++    // remains renderRoute().minimumPitchHz; this is the separate release floor.
++    double renderReleasePitchHz()const noexcept{return renderFloorReleaseHz_;}
++#endif
+     RealtimeRenderRoute renderRoute()const noexcept{
+         return {settings_.minimumRenderPitchHz,renderEvidenceHz_,voicedWeight_,
+             renderConfirmed_,renderEligible_,voicedWeight_>0.};
+@@ -1550,8 +1575,17 @@
+         renderEvidenceHz_=estimate.frequencyHz;
+         renderConfirmed_=estimate.ready&&estimate.voiced&&observation_.pitchConfirmedAvailable
+             &&!observation_.pitchProvisional;
++#if VOXSHIFT_RESEARCH_RENDER_FLOOR_HYSTERESIS
++        // Use CURRENT confirmed evidence. The previous eligibility bit chooses
++        // a threshold, not an old frequency or retained confirmation. Losing
++        // current confirmation still releases immediately by the original law.
++        const double entryOrReleaseFloor=renderEligible_?renderFloorReleaseHz_:settings_.minimumRenderPitchHz;
++        renderEligible_=!gated||(renderConfirmed_&&std::isfinite(renderEvidenceHz_)
++            &&renderEvidenceHz_>=entryOrReleaseFloor&&renderEvidenceHz_<=1000.);
++#else
+         renderEligible_=!gated||(renderConfirmed_&&std::isfinite(renderEvidenceHz_)
+             &&renderEvidenceHz_>=settings_.minimumRenderPitchHz&&renderEvidenceHz_<=1000.);
++#endif
+         if(!renderEligible_){
+             // Keep the last audible tables for the bounded release, but forbid
+             // fresh capture/retune. Re-entry initializes a new carrier/model.

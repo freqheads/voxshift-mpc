@@ -1,0 +1,145 @@
+--- a/AdaptiveVoiceTracker.h
++++ b/AdaptiveVoiceTracker.h
+@@ -51,6 +51,17 @@
+ #endif
+ #if VOXSHIFT_RESEARCH_EVIDENCE_AGGREGATE_CACHE != 0 && VOXSHIFT_RESEARCH_EVIDENCE_AGGREGATE_CACHE != 1
+ #error Evidence_aggregate_cache_requires_0_or_1
++#endif
++
++// Isolated VoxShift selection-policy hypothesis, disabled by default.
++#ifndef VOXSHIFT_RESEARCH_YIN_HARMONIC_DISTINCTIVENESS
++#define VOXSHIFT_RESEARCH_YIN_HARMONIC_DISTINCTIVENESS 0
++#endif
++#if VOXSHIFT_RESEARCH_YIN_HARMONIC_DISTINCTIVENESS != 0 && VOXSHIFT_RESEARCH_YIN_HARMONIC_DISTINCTIVENESS != 1
++#error Yin_harmonic_distinctiveness_requires_0_or_1
++#endif
++#if VOXSHIFT_RESEARCH_YIN_HARMONIC_DISTINCTIVENESS
++#include <dsp_lab/runtime_parabolic_minimum.hpp>
+ #endif
+ 
+ namespace vox {
+@@ -137,6 +148,23 @@
+ // A failed prepare need not preserve prior preparation; prepare outside audio.
+ class AdaptiveVoiceTracker {
+ public:
++#if VOXSHIFT_RESEARCH_YIN_HARMONIC_DISTINCTIVENESS
++    // Diagnostic publication counts since prepare/reset, never policy input.
++    // The getter borrows instance state: serialize with tick/reset and copy
++    // before releasing this instance's processing role.
++    struct HarmonicDistinctivenessDiagnostics {
++        std::uint64_t eligibleWinnerPublications = 0;
++        std::uint64_t unsupportedSelectedOffsetPublications = 0;
++        std::uint64_t refusedFitPublications = 0;
++        std::uint64_t periodMismatchPublications = 0;
++        std::uint64_t supportedFitPublications = 0;
++        std::uint64_t rerankedPublications = 0;
++    };
++    const HarmonicDistinctivenessDiagnostics& harmonicDistinctivenessDiagnostics() const noexcept {
++        return harmonicDistinctivenessDiagnostics_;
++    }
++#endif
++
+     void prepare(const AdaptiveVoiceSettings& settings = {}) {
+         if (!std::isfinite(settings.sampleRate) || settings.sampleRate < 8000. ||
+             settings.sampleRate > 192000. || !std::isfinite(settings.crossingHysteresis) ||
+@@ -196,6 +224,9 @@
+     void reset() noexcept {
+ #if VOXSHIFT_RESEARCH_AGREEMENT_CENTS_MEMO
+         resetAgreementCentsMemo();
++#endif
++#if VOXSHIFT_RESEARCH_YIN_HARMONIC_DISTINCTIVENESS
++        harmonicDistinctivenessDiagnostics_ = {};
+ #endif
+         crossings_.reset(); fullRange_.reset();
+ #if VOXSHIFT_RESEARCH_NEGATIVE_DIFFERENCE_REPAIR
+@@ -372,6 +403,70 @@
+     std::size_t maximumYinLag() const noexcept {return fullRange_.maximumLag();}
+ 
+ private:
++#if VOXSHIFT_RESEARCH_YIN_HARMONIC_DISTINCTIVENESS
++    // Re-rank only already-eligible integer troughs at this publication. The
++    // generic fit is shared; this relative-evidence/period policy is VoxShift's.
++    void applyHarmonicDistinctiveness(std::size_t first, std::size_t last) noexcept {
++        auto& y = result_.fullRangeSelection;
++        const auto shortLag = result_.yinSelectedLag;
++        if (!y.voiced || shortLag < first || shortLag > last) return;
++        auto& diagnostics = harmonicDistinctivenessDiagnostics_;
++        ++diagnostics.eligibleWinnerPublications;
++        // Qualified69 can select a first-lag offset beyond half a sample.
++        // Runtime58 accepts only [-.5,.5]. Count and refuse such actual
++        // offsets BEFORE fitting; do not pass unsupported bounds or mistake
++        // this explicit abstention for a successful harmonic correction.
++        const double selectedOffset = y.periodSamples - double(shortLag);
++        if (!std::isfinite(selectedOffset) || selectedOffset < -.5 || selectedOffset > .5) {
++            ++diagnostics.unsupportedSelectedOffsetPublications;
++            return;
++        }
++        const auto fit = dsp_lab::runtime::experimental::refineParabolicMinimum3Point(
++            fullRange_.normalizedDifferenceAtLag(shortLag - 1),
++            fullRange_.normalizedDifferenceAtLag(shortLag),
++            fullRange_.normalizedDifferenceAtLag(shortLag + 1), -.5, .5);
++        // A refused, negative, zero or nonfinite fit supplies no new evidence.
++        if (!fit.refined() || !std::isfinite(fit.value) || !(fit.value > 0.)) {
++            ++diagnostics.refusedFitPublications;
++            return;
++        }
++        // The score must describe exactly the already-selected current69
++        // period. Physical clipping or different rounding is not fitted away.
++        if (double(shortLag) + fit.offset != y.periodSamples) {
++            ++diagnostics.periodMismatchPublications;
++            return;
++        }
++        ++diagnostics.supportedFitPublications;
++        const double shortPeriod = y.periodSamples;
++        double previous = fullRange_.normalizedDifferenceAtLag(shortLag);
++        double current = fullRange_.normalizedDifferenceAtLag(shortLag + 1);
++        for (std::size_t lag = shortLag + 1; lag <= last; ++lag) {
++            const double a = previous, b = current;
++            const double c = fullRange_.normalizedDifferenceAtLag(lag + 1);
++            previous = b; current = c;
++            const bool trough = (lag == first || b <= a) && (lag == last || b < c);
++            if (!trough || !std::isfinite(b) || b < 0. ||
++                b > result_.yinGlobalMinimum + settings_.yinGlobalMinimumAbsoluteGap ||
++                1. - b < settings_.minimumYinConfidence ||
++                !(fit.value > 4. * b)) continue;
++            const double denominator = a - 2. * b + c;
++            const double displacement = denominator > 0.
++                ? std::clamp(.5 * (a - c) / denominator, -.5, .5) : 0.;
++            const double period = std::clamp(double(lag) + displacement,
++                settings_.sampleRate / 1000., settings_.sampleRate / 65.);
++            const double multiple = std::round(period / shortPeriod);
++            if (multiple < 2. || multiple > 8. ||
++                !close(period, shortPeriod * multiple)) continue;
++            y.periodSamples = period;
++            y.frequencyHz = settings_.sampleRate / y.periodSamples;
++            y.confidence = std::clamp(1. - b, 0., 1.);
++            result_.yinSelectedLag = lag;
++            ++diagnostics.rerankedPublications;
++            return; // Earliest qualifying longer candidate; no renewable anchor.
++        }
++    }
++#endif
++
+     void selectFullCurve() noexcept {
+         auto& y = result_.fullRangeSelection;
+         y = result_.fullRange;
+@@ -424,6 +519,9 @@
+             y.voiced = true;
+             result_.yinSelectedLag = lag;
+         }
++#if VOXSHIFT_RESEARCH_YIN_HARMONIC_DISTINCTIVENESS
++        applyHarmonicDistinctiveness(first, last);
++#endif
+     }
+     bool close(double a, double b) const noexcept {
+         return a > 0. && b > 0. && std::fabs(1200. * std::log2(a / b)) <= settings_.stableCents;
+@@ -482,6 +580,9 @@
+     std::array<dsp_lab::runtime::RollingYinLiteralLagRepair, 32> negativeDifferenceRepairScratch_{};
+     dsp_lab::runtime::RollingYinNegativeDifferenceStatistics negativeDifferenceRepairStatistics_{};
+ #endif
++#if VOXSHIFT_RESEARCH_YIN_HARMONIC_DISTINCTIVENESS
++    HarmonicDistinctivenessDiagnostics harmonicDistinctivenessDiagnostics_{};
++#endif
+     AdaptiveVoiceResult result_{};
+     std::size_t window_ = 0, stable_ = 0;
+     std::uint64_t crossingEvidenceSample_ = 0;

@@ -20,6 +20,8 @@ for the content-free archive catalog and reproduction requirements.
 | Measured pitch, formant and output behavior | [Signal measurements](legacy-docs/SIGNAL_BEHAVIOR.md) |
 | MPC artwork, controls and image reuse | [Skin implementation history](legacy-docs/CONCEPT_SKIN.md) |
 | Callback CPU improvements | [Efficiency study](legacy-docs/CPU_EFFICIENCY20.md) |
+| Adaptive harmonic selection | [Experiment and API](adaptive71/README.md) · [Measured results and limits](../evidence/adaptive71/REPORT.md) |
+| Low-note model eligibility | [Experiment and API](adaptive72/README.md) · [Measured results and limits](../evidence/adaptive72/REPORT.md) |
 | Early formant work | [Study overview](legacy-docs/FORMANT_STUDY.md) |
 | First formant study | [Results](legacy-docs/FORMANT100_RESULTS.md) · [API](legacy-docs/FORMANT100_API.md) |
 | Second formant study | [Results](legacy-docs/FORMANT200_RESULTS.md) · [API](legacy-docs/FORMANT200_API.md) |
