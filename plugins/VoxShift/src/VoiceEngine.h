@@ -256,7 +256,7 @@ class Engine {
 #endif
         float ratio=std::pow(2.f,bound(shift,-36,36)/12),fr=std::pow(2.f,bound(formant_,-24,24)/12);
         int radius=std::max(4,std::min(60,int((tracker_.voiced?tracker_.hz:180)*N/sr_*0.7f)));
-        for(unsigned channel=0;channel<processingChannels_;++channel){auto& s=ch_[channel];
+        for(auto& s:ch_){
             for(int j=0;j<N;++j)s.spectrum[j]={s.input[(pos_+j)%N]*win_[j],0};
             fft_.run(s.spectrum);
             for(int k=0;k<B;++k){
@@ -304,6 +304,7 @@ class Engine {
 #endif
             fft_.run(s.synth,true);
             for(int j=0;j<N;++j)s.ola[(outPos_+j)%(N*2)]+=s.synth[j].real()*win_[j]/3;
+            if(processingChannels_==1)break;
         }
         first_=false;
     }
