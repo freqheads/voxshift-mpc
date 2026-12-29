@@ -17,6 +17,9 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont, __version__ as PILLOW_
 ROOT = Path(__file__).resolve().parents[2]
 PROJECT = ROOT/'plugins/VoxShift'
 SOURCE = ROOT/'mpc-skin/artwork-input/concept.png'
+BRAND_PLATE = ROOT/'mpc-skin/artwork-input/concept-logo-plate.png'
+BRAND_LOGO = ROOT/'mpc-skin/assets/freqheads-logo.png'
+BRAND_PLATE_BOX = (1148, 19, 1730, 147)
 SIZE = (1280, 628)
 FRAMES = 65
 FADER_FRAMES = 49
@@ -99,6 +102,27 @@ def bounds(box):
 
 def fit(image, box):
     return image.resize(bounds(box)[2:], Image.Resampling.LANCZOS)
+
+
+def apply_header_branding(background):
+    """Replace the baked logo while keeping the concept's frame and tagline."""
+    left, top, right, bottom = BRAND_PLATE_BOX
+    with Image.open(BRAND_PLATE) as plate:
+        if plate.size != (right-left, bottom-top):
+            raise ValueError('Unexpected FreqHeads header plate dimensions')
+        # The plate needs to cover the old headphones below the wordmark.
+        # Keep the lower-right tagline outside the feathered replacement.
+        with Image.new('L', plate.size) as mask:
+            ImageDraw.Draw(mask).polygon(
+                [(5, 5), (575, 5), (575, 99), (149, 99), (149, 122), (5, 122)],
+                fill=255)
+            with mask.filter(ImageFilter.GaussianBlur(1.5)) as edge:
+                background.paste(plate, (left, top), edge)
+    with Image.open(BRAND_LOGO) as source:
+        with source.getchannel('A').point(lambda alpha: 255 if alpha >= 32 else 0) as visible:
+            with source.crop(visible.getbbox()) as logo:
+                logo.thumbnail((460, 94), Image.Resampling.LANCZOS)
+                background.alpha_composite(logo, (1502-logo.width//2, 22))
 
 
 def desaturate_glow(image):
@@ -662,6 +686,7 @@ def build():
     if source.size != (1774, 887):
         raise ValueError('Unexpected concept dimensions: '+str(source.size))
     background = source.copy()
+    apply_header_branding(background)
     for box in READOUTS.values():
         clean_readout(background, box)
     background = background.resize(SIZE, Image.Resampling.LANCZOS)

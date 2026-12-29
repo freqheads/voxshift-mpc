@@ -146,6 +146,11 @@ the plugin and adapter test receive the same definitions. CMake writes
 outside the bundle. Non-strict policies reject an explicit replacement processor,
 guided stereo or Studio, rather than compiling an ineffective combination.
 
+For the exact source and compiler selections used by the latest installed
+MPC rolling trial, see [latest rolling build](LATEST_ROLLING_BUILD.md). It
+includes the optional heap-staged loading repair; it is distinct from the
+ordinary Studio build and the unqualified pitch-selector experiments.
+
 ## Build for MPC desktop
 
 ```sh
