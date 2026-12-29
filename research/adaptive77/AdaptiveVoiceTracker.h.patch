@@ -1,0 +1,148 @@
+--- adaptive75/AdaptiveVoiceTracker.h
++++ adaptive77/AdaptiveVoiceTracker.h
+@@ -84,6 +84,16 @@
+ #endif
+ #if VOXSHIFT_RESEARCH_VERIFIED_FAMILY_GUARD && (!VOXSHIFT_RESEARCH_YIN_HARMONIC_DISTINCTIVENESS || !VOXSHIFT_RESEARCH_YIN_REFINED_HARMONIC_EXTENSION)
+ #error Verified_family_guard_requires_harmonic_distinctiveness_1_and_refined_extension_1
++#endif
++// Prospective bounded follow-up. An original75 accepted proposal is unchanged.
++#ifndef VOXSHIFT_RESEARCH_NESTED_FAMILY_RECHECK
++#define VOXSHIFT_RESEARCH_NESTED_FAMILY_RECHECK 0
++#endif
++#if VOXSHIFT_RESEARCH_NESTED_FAMILY_RECHECK != 0 && VOXSHIFT_RESEARCH_NESTED_FAMILY_RECHECK != 1
++#error Nested_family_recheck_requires_0_or_1
++#endif
++#if VOXSHIFT_RESEARCH_NESTED_FAMILY_RECHECK && !VOXSHIFT_RESEARCH_VERIFIED_FAMILY_GUARD
++#error Nested_family_recheck_requires_verified_family_guard_1
+ #endif
+ #if VOXSHIFT_RESEARCH_VERIFIED_FAMILY_GUARD
+ #include <array>
+@@ -280,6 +290,27 @@
+     const std::array<double, 32>& verifiedFamilyReferenceAges() const noexcept {
+         return verifiedFamilyReferenceAges_;
+     }
++#if VOXSHIFT_RESEARCH_NESTED_FAMILY_RECHECK
++    struct NestedFamilyRecheckObservation {
++        bool attempted = false, rescued = false;
++        std::uint64_t samplesSeen = 0;
++        std::size_t readRequests = 0, successfulReads = 0;
++        dsp_lab::runtime::experimental::PeriodResidualComparison residual{};
++    };
++    struct NestedFamilyRecheckDiagnostics {
++        std::uint64_t attempts = 0, rescued = 0, retainedVeto = 0, refused = 0;
++        std::uint64_t readRequests = 0, successfulReads = 0;
++    };
++    const NestedFamilyRecheckObservation& nestedFamilyRecheckObservation() const noexcept {
++        return nestedFamilyRecheckObservation_;
++    }
++    const NestedFamilyRecheckDiagnostics& nestedFamilyRecheckDiagnostics() const noexcept {
++        return nestedFamilyRecheckDiagnostics_;
++    }
++    const std::array<double, 63>& nestedFamilyReferenceAges() const noexcept {
++        return nestedFamilyReferenceAges_;
++    }
++#endif
+     static constexpr double verifiedFamilyMinimumReferenceEnergy() noexcept { return 32. * 1.e-10; }
+     static constexpr double verifiedFamilyMinimumNormalizedShort() noexcept { return 1.e-6; }
+     static constexpr double verifiedFamilyScoreFactor() noexcept { return 4.; }
+@@ -336,6 +367,20 @@
+             throw std::length_error("Verified family age grid overflow");
+         for (std::size_t i = 0; i < verifiedFamilyPairCount_; ++i)
+             verifiedFamilyReferenceAges_[i] = double(firstAge + i * span / (verifiedFamilyPairCount_ - 1));
++#if VOXSHIFT_RESEARCH_NESTED_FAMILY_RECHECK
++        // Keep all32 original ages and add one integer midpoint per interval.
++        // Prepare, never the callback, checks all63 references are distinct.
++        for (std::size_t i = 0; i < verifiedFamilyPairCount_; ++i) {
++            nestedFamilyReferenceAges_[2 * i] = verifiedFamilyReferenceAges_[i];
++            if (i + 1 == verifiedFamilyPairCount_) continue;
++            const double midpoint = std::floor((verifiedFamilyReferenceAges_[i] +
++                verifiedFamilyReferenceAges_[i + 1]) * .5);
++            if (!(midpoint > verifiedFamilyReferenceAges_[i] &&
++                  midpoint < verifiedFamilyReferenceAges_[i + 1]))
++                throw std::invalid_argument("Nested family recheck requires63 distinct supported ages");
++            nestedFamilyReferenceAges_[2 * i + 1] = midpoint;
++        }
++#endif
+         verifiedFamilyHistory_.prepare(required + 2);
+         if (!verifiedFamilyReader_.prepareHeapStaged(1., dsp_lab::runtime::SincPhaseInterpolation::linear))
+             throw std::runtime_error("Verified family sinc preparation failed");
+@@ -376,6 +421,10 @@
+         verifiedFamilyHistory_.reset();
+         verifiedFamilyGuardDiagnostics_ = {};
+         verifiedFamilyGuardObservation_ = {};
++#if VOXSHIFT_RESEARCH_NESTED_FAMILY_RECHECK
++        nestedFamilyRecheckDiagnostics_ = {};
++        nestedFamilyRecheckObservation_ = {};
++#endif
+ #endif
+         crossings_.reset(); fullRange_.reset();
+ #if VOXSHIFT_RESEARCH_NEGATIVE_DIFFERENCE_REPAIR
+@@ -806,6 +855,46 @@
+         // floor, NOT a mathematical interpolation/period-error certificate.
+         if (!(score.normalizedShort > verifiedFamilyMinimumNormalizedShort() &&
+             score.normalizedShort > verifiedFamilyScoreFactor() * score.normalizedLong)) {
++#if VOXSHIFT_RESEARCH_NESTED_FAMILY_RECHECK
++            auto& extra = nestedFamilyRecheckObservation_;
++            auto& extraCounts = nestedFamilyRecheckDiagnostics_;
++            extra.attempted = true;
++            extra.samplesSeen = result_.samplesSeen;
++            ++extraCounts.attempts;
++            // Separate counters preserve original32-score/read observations.
++            // No padded history or independently extended readiness is allowed.
++            const auto readExtra = [&](double age, double& output) noexcept -> bool {
++                ++extra.readRequests;
++                ++extraCounts.readRequests;
++                if (!std::isfinite(age)) return false;
++                const double base = std::floor(age);
++                if (base < double(VerifiedFamilyReader::leftSupport + 1) ||
++                    base + double(VerifiedFamilyReader::rightSupport) > double(observation.writtenHistorySamples))
++                    return false;
++                if (!verifiedFamilyReader_.readHistory(verifiedFamilyHistory_,
++                        verifiedFamilyHistory_.capacity(), age, output)) return false;
++                ++extra.successfulReads;
++                ++extraCounts.successfulReads;
++                return true;
++            };
++            extra.residual = dsp_lab::runtime::experimental::comparePeriodResiduals<63>(
++                readExtra, nestedFamilyReferenceAges_.data(), nestedFamilyReferenceAges_.size(),
++                observation.derivedShortPeriodSamples, y.periodSamples, observation.maximumReadableAge);
++            const auto& dense = extra.residual;
++            if (!dense.usable()) ++extraCounts.refused;
++            // Same1e-5 RMS floor, scaled by the actual reference-pair count.
++            // The1e-6 score floor and factor4 are unchanged prospective policy.
++            if (dense.usable() && dense.referenceEnergy > 63. * 1.e-10 &&
++                dense.normalizedShort > verifiedFamilyMinimumNormalizedShort() &&
++                dense.normalizedShort > verifiedFamilyScoreFactor() * dense.normalizedLong) {
++                extra.rescued = true;
++                ++extraCounts.rescued;
++                observation.disposition = VerifiedFamilyGuardDisposition::accepted;
++                ++diagnostics.acceptedPublications;
++                return;
++            }
++            ++extraCounts.retainedVeto;
++#endif
+             observation.disposition = VerifiedFamilyGuardDisposition::vetoedResidual;
+             ++diagnostics.vetoedPublications;
+             restoreEarliest();
+@@ -819,6 +908,9 @@
+     void selectFullCurve() noexcept {
+ #if VOXSHIFT_RESEARCH_VERIFIED_FAMILY_GUARD
+         verifiedFamilyGuardObservation_ = {};
++#if VOXSHIFT_RESEARCH_NESTED_FAMILY_RECHECK
++        nestedFamilyRecheckObservation_ = {};
++#endif
+         verifiedFamilyGuardObservation_.publication = true;
+         verifiedFamilyGuardObservation_.samplesSeen = result_.samplesSeen;
+         verifiedFamilyGuardObservation_.estimateSample = result_.fullRange.estimateSample;
+@@ -965,6 +1057,11 @@
+     std::array<double, verifiedFamilyPairCount_> verifiedFamilyReferenceAges_{};
+     VerifiedFamilyGuardDiagnostics verifiedFamilyGuardDiagnostics_{};
+     VerifiedFamilyGuardObservation verifiedFamilyGuardObservation_{};
++#if VOXSHIFT_RESEARCH_NESTED_FAMILY_RECHECK
++    std::array<double, 63> nestedFamilyReferenceAges_{};
++    NestedFamilyRecheckObservation nestedFamilyRecheckObservation_{};
++    NestedFamilyRecheckDiagnostics nestedFamilyRecheckDiagnostics_{};
++#endif
+ #endif
+     AdaptiveVoiceResult result_{};
+     std::size_t window_ = 0, stable_ = 0;

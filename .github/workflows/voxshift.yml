@@ -2,7 +2,7 @@ name: Build VoxShift for MPC
 on:
   workflow_dispatch:
   push:
-    paths: ['plugins/VoxShift/**', 'framework/**', 'scripts/**', 'mpc-skin/**', 'comparison/**', 'tests/**', 'research/adaptive73/**', 'research/adaptive74/**', 'research/adaptive75/**', 'requirements-*.txt', 'BUILD_VOXSHIFT.py', '.github/workflows/voxshift.yml']
+    paths: ['plugins/VoxShift/**', 'framework/**', 'scripts/**', 'mpc-skin/**', 'comparison/**', 'tests/**', 'research/adaptive73/**', 'research/adaptive74/**', 'research/adaptive75/**', 'research/adaptive76/**', 'research/adaptive77/**', 'research/reference76/**', 'requirements-*.txt', 'BUILD_VOXSHIFT.py', '.github/workflows/voxshift.yml']
   pull_request:
 permissions:
   contents: read
@@ -47,6 +47,10 @@ jobs:
           python -I -B research/adaptive74/test_metadata74.py -v
           python -I -B research/adaptive75/test_observer75.py -v
           python -I -B research/adaptive75/test_audit75.py -v
+          python -I -B research/adaptive76/test_diagnose76.py -v
+          python -I -B research/adaptive76/test_summary76.py -v
+          python -I -B research/adaptive77/test_source77.py -v
+          python -I -B research/reference76/test_reference76.py -v
       - run: python -m unittest discover -s mpc-skin/tests -v
       - run: python -m dsp_lab check-no-audio --repo .
       - uses: actions/upload-artifact@v4

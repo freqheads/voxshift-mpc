@@ -66,6 +66,24 @@ the requested/observed state. Invalid input, controls or ABI raise an exception.
 `observation_callback`, when provided, is called at the adapter's suspended
 observation boundary; it is not a real-time audio callback.
 
+For a library exposing Studio's native latency-policy API version1, the manifest
+also records `latency_policy.before_audio` after accepted controls, mains-on and
+`startProcess`, and `latency_policy.after_audio` after the final processing call.
+Each detached snapshot contains the accepted policy, adaptive capability,
+applied timeline latency and host-reported latency in samples. It also contains
+the appended Live parameter's index13 and normalized0/1 readback when present.
+Older API-version1 libraries with thirteen parameters report those Live fields
+as `None`; qualification of the current Live control must require fourteen.
+
+The thin helper is
+`latency_observation(dispatch, get_parameter, parameter_count, reported_samples)`.
+Call it only at a serialized host boundary with the instance alive. It reads
+the existing VoxShift ABI, sets no parameter and returns owned scalar data.
+It raises `ValueError` for an unavailable API, invalid policy/applied-latency
+value or nonboolean Live readback. These are metadata observations, not measured
+audio onset, callback cost or physical monitoring delay. Libraries without this
+API retain their existing `legacy_as_built` observation path.
+
 The ABI adapter is a low-level in-process interface. For a test that needs crash
 isolation, invoke it through the existing shared process/float32 transport in
 DSP Lab rather than building another plugin-host framework. Validate the actual

@@ -203,6 +203,9 @@ capability required), and `native` (observe the compiled default without a
 setter). Its manifest records requested/effective policy, selection support,
 accepted controls, reported latency and applied latency after rendering.
 The worker CLI accepts the same `latency_policy` config key.
+Current API-version1 captures additionally retain accepted Live and policy
+snapshots immediately before the first audio call and after the last, as
+described in the [native rendering API](validation.md#native-plugin-rendering).
 
 For selector-less libraries, including rolling builds, `fixed`/`native` retain the library as built
 and record `effective: legacy_as_built`; they do not claim that a policy was

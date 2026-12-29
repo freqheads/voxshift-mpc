@@ -42,6 +42,32 @@ LATENCY_VENDOR_INDEX = 0x56784C74  # Native effVendorSpecific FOURCC 'VxLt'.
 LATENCY_POLICIES = {'fixed': 0, 'adaptive': 1}
 
 
+def latency_observation(dispatch, get_parameter, parameter_count, reported_samples):
+    """Detach VoxShift's accepted latency state at one serialized host boundary.
+
+    This is the existing own-plugin ``VxLt`` ABI, not latency measurement or a
+    setter. The appended Live parameter is observed when present; older ABI-1
+    libraries can legitimately have no such parameter. Callers deciding to
+    qualify the current Live control must explicitly require its presence.
+    ``reported_samples`` is the host-facing value at the same observation.
+    """
+    version = int(dispatch(50, index=LATENCY_VENDOR_INDEX, value=0))
+    if version != 1:
+        raise ValueError('Latency observation requires the native policy API version 1')
+    policy = int(dispatch(50, index=LATENCY_VENDOR_INDEX, value=1))
+    applied = int(dispatch(50, index=LATENCY_VENDOR_INDEX, value=3))
+    if policy not in LATENCY_POLICIES.values() or applied not in (0, 2048):
+        raise ValueError('Invalid native latency policy observation')
+    live = float(get_parameter(13)) if parameter_count > 13 else None
+    if live is not None and (not np.isfinite(live) or live not in (0., 1.)):
+        raise ValueError('Invalid native Live parameter observation')
+    return {'api_version': version, 'accepted_policy': policy,
+            'adaptive_capable': bool(dispatch(50, index=LATENCY_VENDOR_INDEX, value=4)),
+            'applied_latency_samples': applied, 'reported_latency_samples': int(reported_samples),
+            'live_parameter_index': 13 if parameter_count > 13 else None,
+            'live_normalized': live}
+
+
 def select_latency_policy(dispatch, policy='fixed'):
     """Select VoxShift's native latency policy while the instance is suspended.
 
@@ -230,6 +256,9 @@ def render(plugin, source, rate, block, controls, *, program=0, telemetry=False,
         dispatch(12, value=1)
         active = True
         dispatch(71)  # startProcess
+        if selected_latency['api_version'] == 1:
+            selected_latency['before_audio'] = latency_observation(
+                dispatch, lambda index: e.getParameter(effect, index), e.numParams, e.initialDelay)
         output = np.empty_like(source)
         pointers = C.POINTER(C.c_float) * 2
         for start in range(0, len(source), block):
@@ -262,6 +291,8 @@ def render(plugin, source, rate, block, controls, *, program=0, telemetry=False,
         if selected_latency['api_version'] == 1:
             manifest['latency_policy']['applied_latency_samples_after_render'] = int(
                 dispatch(50, index=LATENCY_VENDOR_INDEX, value=3))
+            manifest['latency_policy']['after_audio'] = latency_observation(
+                dispatch, lambda index: e.getParameter(effect, index), e.numParams, e.initialDelay)
         if control_order is not None:
             manifest.update(control_application_order=control_order,
                             control_application_trace=application_trace,

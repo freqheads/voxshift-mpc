@@ -113,6 +113,18 @@ transition and availability gates still fail, and complete-engine sound and
 concurrent-project callback deadlines remain unqualified; shipping DSP and
 defaults are unchanged.
 
+The [unchanged-tracker follow-up](../evidence/adaptive76/REPORT.md) reproduces
+all62 archived captures in its declared subset and independently reconstructs
+48,488 comparisons. Denser sampling helps some noisy evidence but also accepts
+stale pitch after real source changes; two proposed rescue rules are rejected.
+This diagnosis adds no production algorithm or callback-deadline claim.
+
+The separate [Studio Live comparison](../evidence/reference76/REPORT.md)
+completes24 local vocal captures with accepted controls checked before and after
+audio. All six shifted Live off/on pairs are identical; neutral timelines differ
+as intended. Level and envelope differences remain unresolved. These captures
+do not test rolling, concurrent MPC load or physical monitoring latency.
+
 The current rolling source limits pitch analysis to **70 Hz–15 kHz** while
 preserving the audible signal's bandwidth. Its model re-entry correction starts
 from a newly captured model when the previous correction has fully released;
