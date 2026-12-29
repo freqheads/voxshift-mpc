@@ -1,0 +1,103 @@
+{
+  "schema": "voxshift-adaptive74-positive-refined-extension-source-v1",
+  "status": "source_prepared_uncompiled_uncaptured_requires_independent_review",
+  "baseline": {
+    "path": "research/adaptive71/src/AdaptiveVoiceTracker.h",
+    "sha256": "7bf88cd08b53e2fac8832d98bb2bfe2c28fc0fac05964c506f0101973dd7c615",
+    "bytes": 32925
+  },
+  "candidate": {
+    "path": "research/adaptive74/src/AdaptiveVoiceTracker.h",
+    "sha256": "bf858ebe41c9b59811d411143ce24f2e39d6d53a280661644dcb2e0adb2318f0",
+    "bytes": 40332
+  },
+  "patch": {
+    "path": "research/adaptive74/AdaptiveVoiceTracker.h.patch",
+    "sha256": "2f5aebb8525ca7726abc4b903053ced1ab380ecdb233c2f079394cc4526a5d66",
+    "bytes": 9061
+  },
+  "macro": "VOXSHIFT_RESEARCH_YIN_REFINED_HARMONIC_EXTENSION",
+  "default": 0,
+  "allowed": [
+    0,
+    1
+  ],
+  "requires": "VOXSHIFT_RESEARCH_YIN_HARMONIC_DISTINCTIVENESS=1",
+  "shared_runtime_commit": "58b0d3df78611089b80d910fad3a3295360c69d2",
+  "shared_fit": "experimental::refineParabolicMinimum3Point(a,b,c,-.5,.5)",
+  "policy": {
+    "original71_code_unchanged": true,
+    "preserve_original71_reranks": true,
+    "never_revive_original71_abstention": true,
+    "eligibility": "Original integer trough/confidence/global-gap policy, period multiples2..8, existing35c agreement",
+    "short_and_long_fits": "refined(), finite strictlypositive, exact literal physicallyclamped-period equality; no raw fallback as refined evidence",
+    "score": "shortFit.value > 4. * longFit.value",
+    "score_factor": 4.0,
+    "post_capture_threshold_tuning_allowed": false,
+    "bounds": [
+      -0.5,
+      0.5
+    ],
+    "physical_bound_policy_changed": false,
+    "first_new_eligible_wins": true,
+    "old_frequency_anchor": false
+  },
+  "diagnostics": {
+    "getter": "refinedHarmonicExtensionDiagnostics() const noexcept",
+    "research_ON_only": true,
+    "old_six_counters": "Unmodified original71-stage counts only",
+    "total_final_reranks": "old.rerankedPublications + extension.acceptedPublications",
+    "reset": "prepare/reset zero all new counters",
+    "ownership": "Borrowed const reference; serialize reads with tick/reset and copy inside the processing role",
+    "partitions": [
+      "baseEligible=baseAbstained+baseReranked+supportedInert",
+      "supportedInert=refusedShort+shortPeriodMismatch+qualifiedShort",
+      "eligibleFamily=refusedLong+longPeriodMismatch+qualifiedLong",
+      "qualifiedLong=factorFourRejected+accepted"
+    ],
+    "old_six_control_flow_dependency": "Required same-call route witnesses under extensionON; original71 numeric meanings stay exact. The71-only never-policy-input comment does not apply to the added74 route guard. No optional elision or independent reset during processing.",
+    "new_thirteen_are_policy_inputs": false
+  },
+  "source_projection": {
+    "method": "Remove the new macro-declaration block, six EXT-only conditional blocks and their two added blank separators; recover original71 byte-exact",
+    "additions": 6,
+    "projected_sha256": "7bf88cd08b53e2fac8832d98bb2bfe2c28fc0fac05964c506f0101973dd7c615",
+    "byte_exact": true,
+    "compiled_or_preprocessed_equivalence_claimed": false,
+    "original71_function_substring_unchanged": true,
+    "original71_function_segment_sha256": "e2915dadca64febc18b8a41986d38427cdfbfefe01c6009502abdaa10df2f776",
+    "edit_sites": 6,
+    "EXT_only_conditional_blocks": 6,
+    "macro_declaration_blocks": 1,
+    "added_blank_separators": 2
+  },
+  "future_cohort": "All original74 plus separately versioned80 fractional-period pure nulls, bothFP; absolute baseline failures retained and newlywrong/lostcorrect masks required",
+  "no_new_history_queue_or_allocation_in_tick": true,
+  "compiled": false,
+  "captured": false,
+  "CPU_timing": false,
+  "device": false,
+  "private_audio": false,
+  "maintained_source_changed": false,
+  "pins_or_defaults_changed": false,
+  "cleanup": "Only unique source, patch and prospective policy records created; no executable/audio/trace/workspace generated.",
+  "hypothesis": {
+    "path": "research/adaptive74/HYPOTHESIS.md",
+    "sha256": "fc8d46a82f197f73d25dc2ebbca479e0a77bbd30885c9880fd36d9c6d7e88c48",
+    "bytes": 8165
+  },
+  "diagnostic_basis": {
+    "path": "evidence/adaptive73/diagnostic-run01/result.json",
+    "sha256": "b67053ca1eab89cec08bb3291b4e712f0103e634df0c96000e5d9983302a23b1",
+    "policy_changed": false,
+    "captures": 42
+  },
+  "future_null_panel": {
+    "module": "research/adaptive73/fractional_nulls73.py",
+    "module_sha256": "97505b44fe3c775b34bb94ab0a9f5e6bfaeed6541df496a01f1cc899a9bf0a4d",
+    "policy": "research/adaptive73/fractional-null-grid73.json",
+    "policy_sha256": "b38b8f4efebf53c2de88d5776dad40ee1c70b60676b32a038be54b8b32d854cd",
+    "cases": 80,
+    "captured": false
+  }
+}

@@ -1,0 +1,185 @@
+--- a/AdaptiveVoiceTracker.h
++++ b/AdaptiveVoiceTracker.h
+@@ -62,6 +62,17 @@
+ #endif
+ #if VOXSHIFT_RESEARCH_YIN_HARMONIC_DISTINCTIVENESS
+ #include <dsp_lab/runtime_parabolic_minimum.hpp>
++#endif
++
++// Separate default-off extension: never replace an accepted original71 rerank.
++#ifndef VOXSHIFT_RESEARCH_YIN_REFINED_HARMONIC_EXTENSION
++#define VOXSHIFT_RESEARCH_YIN_REFINED_HARMONIC_EXTENSION 0
++#endif
++#if VOXSHIFT_RESEARCH_YIN_REFINED_HARMONIC_EXTENSION != 0 && VOXSHIFT_RESEARCH_YIN_REFINED_HARMONIC_EXTENSION != 1
++#error Refined_harmonic_extension_requires_0_or_1
++#endif
++#if VOXSHIFT_RESEARCH_YIN_REFINED_HARMONIC_EXTENSION && !VOXSHIFT_RESEARCH_YIN_HARMONIC_DISTINCTIVENESS
++#error Refined_harmonic_extension_requires_harmonic_distinctiveness_1
+ #endif
+ 
+ namespace vox {
+@@ -165,6 +176,36 @@
+     }
+ #endif
+ 
++#if VOXSHIFT_RESEARCH_YIN_REFINED_HARMONIC_EXTENSION
++    // With this extension ON, the old six counters are required same-call
++    // route witnesses. Their "never policy input" contract applies to71 alone;
++    // do not optionally elide or independently reset them during processing.
++    // The new thirteen counters below remain purely observational.
++    // Publication/candidate counts since prepare/reset, never policy input.
++    // The old six counters keep describing ORIGINAL71 only; final reranks are
++    // old.rerankedPublications + extension.acceptedPublications.
++    struct RefinedHarmonicExtensionDiagnostics {
++        std::uint64_t baseEligibleWinnerPublications = 0;
++        std::uint64_t baseAbstainedPublications = 0;
++        std::uint64_t baseRerankedPublications = 0;
++        std::uint64_t supportedInertPublications = 0;
++        std::uint64_t refusedShortFitPublications = 0;
++        std::uint64_t shortPeriodMismatchPublications = 0;
++        std::uint64_t qualifiedShortFitPublications = 0;
++        std::uint64_t eligibleFamilyCandidates = 0;
++        std::uint64_t refusedLongFitCandidates = 0;
++        std::uint64_t longPeriodMismatchCandidates = 0;
++        std::uint64_t qualifiedLongFitCandidates = 0;
++        std::uint64_t factorFourRejectedCandidates = 0;
++        std::uint64_t acceptedPublications = 0;
++    };
++    // Borrowed state: serialize with tick/reset and copy inside its processing
++    // role. No allocation, I/O, synchronization or lifetime extension occurs.
++    const RefinedHarmonicExtensionDiagnostics& refinedHarmonicExtensionDiagnostics() const noexcept {
++        return refinedHarmonicExtensionDiagnostics_;
++    }
++#endif
++
+     void prepare(const AdaptiveVoiceSettings& settings = {}) {
+         if (!std::isfinite(settings.sampleRate) || settings.sampleRate < 8000. ||
+             settings.sampleRate > 192000. || !std::isfinite(settings.crossingHysteresis) ||
+@@ -227,6 +268,9 @@
+ #endif
+ #if VOXSHIFT_RESEARCH_YIN_HARMONIC_DISTINCTIVENESS
+         harmonicDistinctivenessDiagnostics_ = {};
++#endif
++#if VOXSHIFT_RESEARCH_YIN_REFINED_HARMONIC_EXTENSION
++        refinedHarmonicExtensionDiagnostics_ = {};
+ #endif
+         crossings_.reset(); fullRange_.reset();
+ #if VOXSHIFT_RESEARCH_NEGATIVE_DIFFERENCE_REPAIR
+@@ -463,6 +507,92 @@
+             result_.yinSelectedLag = lag;
+             ++diagnostics.rerankedPublications;
+             return; // Earliest qualifying longer candidate; no renewable anchor.
++        }
++    }
++#endif
++
++#if VOXSHIFT_RESEARCH_YIN_REFINED_HARMONIC_EXTENSION
++    // Extend only an original71 SUPPORTED but inert publication. The snapshot
++    // is from this same selectFullCurve call, not an old frequency/anchor.
++    void applyRefinedHarmonicExtension(std::size_t first, std::size_t last,
++            const HarmonicDistinctivenessDiagnostics& before71) noexcept {
++        const auto& after71 = harmonicDistinctivenessDiagnostics_;
++        if (after71.eligibleWinnerPublications == before71.eligibleWinnerPublications) return;
++        auto& diagnostics = refinedHarmonicExtensionDiagnostics_;
++        ++diagnostics.baseEligibleWinnerPublications;
++        // Original unsupported/refused/period-mismatched fits are NOT revived.
++        if (after71.supportedFitPublications != before71.supportedFitPublications + 1) {
++            ++diagnostics.baseAbstainedPublications;
++            return;
++        }
++        // Keep every accepted original71 winner, including raw-center evidence
++        // whose longer-period quadratic would be negative or otherwise refused.
++        if (after71.rerankedPublications != before71.rerankedPublications) {
++            ++diagnostics.baseRerankedPublications;
++            return;
++        }
++        ++diagnostics.supportedInertPublications;
++        auto& y = result_.fullRangeSelection;
++        const auto shortLag = result_.yinSelectedLag;
++        if (!y.voiced || shortLag < first || shortLag > last) {
++            ++diagnostics.refusedShortFitPublications;
++            return;
++        }
++        const auto shortFit = dsp_lab::runtime::experimental::refineParabolicMinimum3Point(
++            fullRange_.normalizedDifferenceAtLag(shortLag - 1),
++            fullRange_.normalizedDifferenceAtLag(shortLag),
++            fullRange_.normalizedDifferenceAtLag(shortLag + 1), -.5, .5);
++        if (!shortFit.refined() || !std::isfinite(shortFit.value) || !(shortFit.value > 0.)) {
++            ++diagnostics.refusedShortFitPublications;
++            return;
++        }
++        if (double(shortLag) + shortFit.offset != y.periodSamples) {
++            ++diagnostics.shortPeriodMismatchPublications;
++            return;
++        }
++        ++diagnostics.qualifiedShortFitPublications;
++        const double shortPeriod = y.periodSamples;
++        double previous = fullRange_.normalizedDifferenceAtLag(shortLag);
++        double current = fullRange_.normalizedDifferenceAtLag(shortLag + 1);
++        for (std::size_t lag = shortLag + 1; lag <= last; ++lag) {
++            const double a = previous, b = current;
++            const double c = fullRange_.normalizedDifferenceAtLag(lag + 1);
++            previous = b; current = c;
++            const bool trough = (lag == first || b <= a) && (lag == last || b < c);
++            if (!trough || !std::isfinite(b) || b < 0. ||
++                b > result_.yinGlobalMinimum + settings_.yinGlobalMinimumAbsoluteGap ||
++                1. - b < settings_.minimumYinConfidence) continue;
++            // Retain the literal existing candidate period arithmetic and its
++            // physical clamp; a differently rounded shared period must refuse.
++            const double denominator = a - 2. * b + c;
++            const double displacement = denominator > 0.
++                ? std::clamp(.5 * (a - c) / denominator, -.5, .5) : 0.;
++            const double period = std::clamp(double(lag) + displacement,
++                settings_.sampleRate / 1000., settings_.sampleRate / 65.);
++            const double multiple = std::round(period / shortPeriod);
++            if (multiple < 2. || multiple > 8. ||
++                !close(period, shortPeriod * multiple)) continue;
++            ++diagnostics.eligibleFamilyCandidates;
++            const auto longFit = dsp_lab::runtime::experimental::refineParabolicMinimum3Point(a, b, c, -.5, .5);
++            if (!longFit.refined() || !std::isfinite(longFit.value) || !(longFit.value > 0.)) {
++                ++diagnostics.refusedLongFitCandidates;
++                continue;
++            }
++            if (double(lag) + longFit.offset != period) {
++                ++diagnostics.longPeriodMismatchCandidates;
++                continue;
++            }
++            ++diagnostics.qualifiedLongFitCandidates;
++            if (!(shortFit.value > 4. * longFit.value)) {
++                ++diagnostics.factorFourRejectedCandidates;
++                continue;
++            }
++            y.periodSamples = period;
++            y.frequencyHz = settings_.sampleRate / y.periodSamples;
++            y.confidence = std::clamp(1. - b, 0., 1.);
++            result_.yinSelectedLag = lag;
++            ++diagnostics.acceptedPublications;
++            return; // Earliest NEW qualifying family; original71 chose none.
+         }
+     }
+ #endif
+@@ -519,8 +649,14 @@
+             y.voiced = true;
+             result_.yinSelectedLag = lag;
+         }
++#if VOXSHIFT_RESEARCH_YIN_REFINED_HARMONIC_EXTENSION
++        const auto before71 = harmonicDistinctivenessDiagnostics_;
++#endif
+ #if VOXSHIFT_RESEARCH_YIN_HARMONIC_DISTINCTIVENESS
+         applyHarmonicDistinctiveness(first, last);
++#endif
++#if VOXSHIFT_RESEARCH_YIN_REFINED_HARMONIC_EXTENSION
++        applyRefinedHarmonicExtension(first, last, before71);
+ #endif
+     }
+     bool close(double a, double b) const noexcept {
+@@ -583,6 +719,9 @@
+ #if VOXSHIFT_RESEARCH_YIN_HARMONIC_DISTINCTIVENESS
+     HarmonicDistinctivenessDiagnostics harmonicDistinctivenessDiagnostics_{};
+ #endif
++#if VOXSHIFT_RESEARCH_YIN_REFINED_HARMONIC_EXTENSION
++    RefinedHarmonicExtensionDiagnostics refinedHarmonicExtensionDiagnostics_{};
++#endif
+     AdaptiveVoiceResult result_{};
+     std::size_t window_ = 0, stable_ = 0;
+     std::uint64_t crossingEvidenceSample_ = 0;

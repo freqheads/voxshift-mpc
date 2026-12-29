@@ -1,0 +1,2681 @@
+{
+  "schema": "voxshift-adaptive73-public-diagnostic-summary-v1",
+  "status": "complete_diagnostic_no_policy_change",
+  "diagnostic_protocol_passed": true,
+  "policy_changed": false,
+  "quality_acceptance": false,
+  "CPU_timing": false,
+  "listening_acceptance": false,
+  "production_acceptance": false,
+  "counts": {
+    "fixtures": 7,
+    "FP_policies": [
+      "production",
+      "off"
+    ],
+    "case_FP_cells": 14,
+    "builds": 6,
+    "captures_started": 42,
+    "captures_completed": 42,
+    "checks": 126,
+    "failed_checks": 0,
+    "runtime_roots_removed": 15,
+    "independent_gap_accounting_tests": 4
+  },
+  "scope": "Unchanged Adaptive71 tracker observed through a passive C++ policy replay. Not a new selection policy or audio renderer. All old failed quality gates remain failed.",
+  "precision": "Per-publication clocks, originalOFFperiod and actualONchosenlag/period/confidence are exact. Full227fields/curves equal uninstrumentedON; original6stage counters match in aggregate. Authoritative per-publication short-fit reason identity is NOT separately checked against cumulative counter deltas.",
+  "provenance": {
+    "plan": {
+      "path": "evidence/adaptive73/diagnostic-plan03/plan.json",
+      "sha256": "001de065682a7d93afb0af8551d67a9938eb84e87544433555c085a944b6f64a",
+      "bytes": 58468
+    },
+    "result": {
+      "path": "evidence/adaptive73/diagnostic-run01/result.json",
+      "sha256": "b67053ca1eab89cec08bb3291b4e712f0103e634df0c96000e5d9983302a23b1",
+      "bytes": 106287
+    },
+    "recipe": {
+      "path": "research/adaptive73/diagnose73.py",
+      "sha256": "c4c2c224013a82109a370dd14fa49c0bd6401e970cef39f63994f8a5e9757531",
+      "bytes": 32229
+    },
+    "observer_generator": {
+      "path": "research/adaptive73/observer73.py",
+      "sha256": "c5fd43247fb39e291d124968f5e4689f7d0290fd00b2fd678987b4d64b4c21ac",
+      "bytes": 2836
+    },
+    "passive_probe": {
+      "path": "research/adaptive73/probe73.cpp",
+      "sha256": "39918b3a80d586cb19cc64f8c2ce399f007c775c1b6f19256f0b29e7f811de9d",
+      "bytes": 14847
+    },
+    "passive_policy": {
+      "path": "research/adaptive73/policy73.hpp",
+      "sha256": "cf624713be707cd6b210c8a1a19051a065f923556c09bb0c85669eadea064f70",
+      "bytes": 9585
+    },
+    "tracker_sha256": "7bf88cd08b53e2fac8832d98bb2bfe2c28fc0fac05964c506f0101973dd7c615",
+    "tools_commit": "3160e600016fb92effabd4c3dd222598dac817c8",
+    "runtime_commit": "58b0d3df78611089b80d910fad3a3295360c69d2",
+    "parent_result": {
+      "path": "evidence/adaptive71/tracker-run01/result.json",
+      "sha256": "6ea72a4c8b44610d36f2a309bf474d3cd262218c60efc075a9e9c2f5fdcf37c3",
+      "bytes": 554510
+    },
+    "gap_crosscheck": {
+      "path": "evidence/adaptive73/diagnostic-run01/confirmation-gap-source-crosscheck.json",
+      "sha256": "fd871244f6b79e09d87f8fb9144acee2737f60ea8ea99d9db701647de7fbbbe8",
+      "bytes": 2586
+    },
+    "cleanup": {
+      "path": "evidence/adaptive73/diagnostic-run01/cleanup-receipt.json",
+      "sha256": "99dfaf76d4f042e9d53cf111850ffbbefd5226beac60829d277bedeaa82fd1e2",
+      "bytes": 2526
+    }
+  },
+  "status_legend": {
+    "0": "refined",
+    "6": "rawNegativeValue",
+    "-1": "fit not attempted"
+  },
+  "cases": [
+    {
+      "id": "weak-F0-dominant-H4-110",
+      "FP": "production",
+      "rate": 44100,
+      "source_Float32_sha256": "18b8338e1867ca2ab5622135112579753c24140f7261285da704ee8952f3a1ad",
+      "truth_Float64_sha256": "8b0310a4bec61cab5adbbf909eca97cce7b8ff0d7c6538aeebfd5663ffae777e",
+      "publications": 1961,
+      "short_reasons": {
+        "supported": 1786,
+        "no_original_winner": 175
+      },
+      "counters": {
+        "publications": 1961,
+        "later_troughs": 10716,
+        "original_eligible_true": 8905,
+        "eligible_true": 8905,
+        "finite_true": 10716,
+        "nonnegative_true": 10716,
+        "near_true": 8905,
+        "confidence_true": 8910,
+        "score_applicable_true": 10716,
+        "score_pass_true": 1778,
+        "multiple_range_true": 10716,
+        "multiple_close_true": 8930,
+        "would_accept_true": 1778,
+        "scan_reached_true": 5382,
+        "fit_refined_true": 8937,
+        "fit_positive_true": 8937,
+        "fit_usable_true": 10716,
+        "fit_period_exact_true": 7153,
+        "eligible_family_candidates": 8905,
+        "eligible_family_score_rejected": 7127,
+        "eligible_family_long_fit_refused": 1778,
+        "actual_rerank_publications": 1778,
+        "publications_without_eligible_family": 5
+      },
+      "short_fit_status": {
+        "0": 1786
+      },
+      "family_long_fit_status": {
+        "0": 7127,
+        "6": 1778
+      },
+      "first_effective_later_reason": {
+        "relative_score": 3571,
+        "accepted": 1778,
+        "not_reached_after_acceptance": 5334,
+        "near_global_gap": 33
+      },
+      "confirmation_withdrawals": {
+        "total": 2,
+        "causes": {
+          "stable_estimates_below2": 1,
+          "selection_unvoiced_independent": 1,
+          "confidence_below_0.90_independent": 1,
+          "stable_estimates_below2_independent": 2,
+          "stable_count_exactly1": 1,
+          "raw_not_ready_independent": 0,
+          "crossing_conflict_observed_not_a_veto": 0,
+          "at_raw_publication": 2,
+          "withdrawals_with_changed_chosen_integer_lag": 2,
+          "withdrawals_with_selected_jump_over35c": 1,
+          "selection_unvoiced": 1
+        },
+        "retained_context_count": 2
+      },
+      "confirmation_gap_durations": {
+        "first_available_frame": 1411,
+        "never_acquired": false,
+        "cold_unconfirmed_prefix_frames": 1411,
+        "cold_unconfirmed_prefix_ms": 31.99546485260771,
+        "gap_runs_after_prior_availability": 2,
+        "runs_right_censored_at_transport_end": 1,
+        "partitions": {
+          "whole_transport": {
+            "start_frame": 0,
+            "stop_frame": 58240,
+            "available_frames": 51736,
+            "cold_unconfirmed_prefix_overlap_frames": 1411,
+            "gap_runs_started_here": 2,
+            "gap_runs_overlapping_here": 2,
+            "gap_total_frames": 5093,
+            "gap_maximum_frames": 5064,
+            "gap_total_ms": 115.4875283446712,
+            "gap_maximum_ms": 114.82993197278911,
+            "runs_continuing_past_partition_end": 0,
+            "runs_unavailable_through_partition_end": 1,
+            "runs_recovered_inside_partition": 1
+          },
+          "active_body": {
+            "start_frame": 0,
+            "stop_frame": 52920,
+            "available_frames": 51509,
+            "cold_unconfirmed_prefix_overlap_frames": 1411,
+            "gap_runs_started_here": 0,
+            "gap_runs_overlapping_here": 0,
+            "gap_total_frames": 0,
+            "gap_maximum_frames": 0,
+            "gap_total_ms": 0.0,
+            "gap_maximum_ms": 0.0,
+            "runs_continuing_past_partition_end": 0,
+            "runs_unavailable_through_partition_end": 0,
+            "runs_recovered_inside_partition": 0
+          },
+          "appended_tail_and_framing": {
+            "start_frame": 52920,
+            "stop_frame": 58240,
+            "available_frames": 227,
+            "cold_unconfirmed_prefix_overlap_frames": 0,
+            "gap_runs_started_here": 2,
+            "gap_runs_overlapping_here": 2,
+            "gap_total_frames": 5093,
+            "gap_maximum_frames": 5064,
+            "gap_total_ms": 115.4875283446712,
+            "gap_maximum_ms": 114.82993197278911,
+            "runs_continuing_past_partition_end": 0,
+            "runs_unavailable_through_partition_end": 1,
+            "runs_recovered_inside_partition": 1
+          }
+        },
+        "semantics": "Half-open source-frame intervals. Cold prefix ends at first available confirmation regardless of pitch accuracy. Gap start requires a previous available frame. Counts of overlapping body/tail runs are not additive. Appended-tail unavailable evidence is descriptive, not an active-signal failure.",
+        "gaps_are_not_audio_silence_or_callback_misses": true,
+        "quality_acceptance": false
+      },
+      "absolute_pitch_body": {
+        "selection": {
+          "total_frames": 52920,
+          "truth_active_frames": 52920,
+          "truth_inactive_frames": 0,
+          "pitch_available_on_active_frames": 51538,
+          "valid_pitch_available_on_active_frames": 51538,
+          "pitch_unavailable_on_active_frames": 1382,
+          "invalid_available_frequency_frames": 0,
+          "invalid_available_frequency_on_active_frames": 0,
+          "invalid_available_frequency_on_inactive_frames": 0,
+          "correct_within35c_frames": 51538,
+          "wrong_over35c_frames": 0,
+          "pitch_available_on_inactive_frames": 0
+        },
+        "confirmed": {
+          "total_frames": 52920,
+          "truth_active_frames": 52920,
+          "truth_inactive_frames": 0,
+          "pitch_available_on_active_frames": 51509,
+          "valid_pitch_available_on_active_frames": 51509,
+          "pitch_unavailable_on_active_frames": 1411,
+          "invalid_available_frequency_frames": 0,
+          "invalid_available_frequency_on_active_frames": 0,
+          "invalid_available_frequency_on_inactive_frames": 0,
+          "correct_within35c_frames": 51509,
+          "wrong_over35c_frames": 0,
+          "pitch_available_on_inactive_frames": 0
+        },
+        "selected": {
+          "total_frames": 52920,
+          "truth_active_frames": 52920,
+          "truth_inactive_frames": 0,
+          "pitch_available_on_active_frames": 52696,
+          "valid_pitch_available_on_active_frames": 52696,
+          "pitch_unavailable_on_active_frames": 224,
+          "invalid_available_frequency_frames": 0,
+          "invalid_available_frequency_on_active_frames": 0,
+          "invalid_available_frequency_on_inactive_frames": 0,
+          "correct_within35c_frames": 51509,
+          "wrong_over35c_frames": 1187,
+          "pitch_available_on_inactive_frames": 0
+        }
+      },
+      "bounded_witness_counts": {
+        "unsupported_offset": 0,
+        "refused_nonpositive_fit": 0,
+        "fit_period_mismatch": 0,
+        "eligible_family_score_rejected": 12,
+        "actual_rerank": 12,
+        "no_eligible_family": 5,
+        "long_fit_refused": 12
+      }
+    },
+    {
+      "id": "weak110-H4-fs48000-phase0",
+      "FP": "production",
+      "rate": 48000,
+      "source_Float32_sha256": "d014980412783b68a59ded4deda8f7451c37a66fe4d35f1dc8e9787ccb92b43c",
+      "truth_Float64_sha256": "70b2d2ce57422303c2db8e8b6e1930f85bf7d6ddf89f929846bae99b52763aad",
+      "publications": 1933,
+      "short_reasons": {
+        "supported": 1761,
+        "no_original_winner": 172
+      },
+      "counters": {
+        "publications": 1933,
+        "later_troughs": 10566,
+        "original_eligible_true": 8785,
+        "eligible_true": 8785,
+        "finite_true": 10566,
+        "nonnegative_true": 10566,
+        "near_true": 8785,
+        "confidence_true": 8790,
+        "score_applicable_true": 10566,
+        "score_pass_true": 0,
+        "multiple_range_true": 10566,
+        "multiple_close_true": 8805,
+        "would_accept_true": 0,
+        "scan_reached_true": 10566,
+        "fit_refined_true": 10565,
+        "fit_positive_true": 10565,
+        "fit_usable_true": 10566,
+        "fit_period_exact_true": 8806,
+        "eligible_family_candidates": 8785,
+        "eligible_family_score_rejected": 8785,
+        "publications_without_eligible_family": 4
+      },
+      "short_fit_status": {
+        "0": 1761
+      },
+      "family_long_fit_status": {
+        "0": 8785
+      },
+      "first_effective_later_reason": {
+        "relative_score": 8785,
+        "near_global_gap": 1781
+      },
+      "confirmation_withdrawals": {
+        "total": 1,
+        "causes": {
+          "selection_unvoiced": 1,
+          "selection_unvoiced_independent": 1,
+          "confidence_below_0.90_independent": 1,
+          "stable_estimates_below2_independent": 1,
+          "stable_count_exactly1": 0,
+          "raw_not_ready_independent": 0,
+          "crossing_conflict_observed_not_a_veto": 0,
+          "at_raw_publication": 1,
+          "withdrawals_with_changed_chosen_integer_lag": 1
+        },
+        "retained_context_count": 1
+      },
+      "confirmation_gap_durations": {
+        "first_available_frame": 1538,
+        "never_acquired": false,
+        "cold_unconfirmed_prefix_frames": 1538,
+        "cold_unconfirmed_prefix_ms": 32.041666666666664,
+        "gap_runs_after_prior_availability": 1,
+        "runs_right_censored_at_transport_end": 1,
+        "partitions": {
+          "whole_transport": {
+            "start_frame": 0,
+            "stop_frame": 63360,
+            "available_frames": 56320,
+            "cold_unconfirmed_prefix_overlap_frames": 1538,
+            "gap_runs_started_here": 1,
+            "gap_runs_overlapping_here": 1,
+            "gap_total_frames": 5502,
+            "gap_maximum_frames": 5502,
+            "gap_total_ms": 114.625,
+            "gap_maximum_ms": 114.625,
+            "runs_continuing_past_partition_end": 0,
+            "runs_unavailable_through_partition_end": 1,
+            "runs_recovered_inside_partition": 0
+          },
+          "active_body": {
+            "start_frame": 0,
+            "stop_frame": 57600,
+            "available_frames": 56062,
+            "cold_unconfirmed_prefix_overlap_frames": 1538,
+            "gap_runs_started_here": 0,
+            "gap_runs_overlapping_here": 0,
+            "gap_total_frames": 0,
+            "gap_maximum_frames": 0,
+            "gap_total_ms": 0.0,
+            "gap_maximum_ms": 0.0,
+            "runs_continuing_past_partition_end": 0,
+            "runs_unavailable_through_partition_end": 0,
+            "runs_recovered_inside_partition": 0
+          },
+          "appended_tail_and_framing": {
+            "start_frame": 57600,
+            "stop_frame": 63360,
+            "available_frames": 258,
+            "cold_unconfirmed_prefix_overlap_frames": 0,
+            "gap_runs_started_here": 1,
+            "gap_runs_overlapping_here": 1,
+            "gap_total_frames": 5502,
+            "gap_maximum_frames": 5502,
+            "gap_total_ms": 114.625,
+            "gap_maximum_ms": 114.625,
+            "runs_continuing_past_partition_end": 0,
+            "runs_unavailable_through_partition_end": 1,
+            "runs_recovered_inside_partition": 0
+          }
+        },
+        "semantics": "Half-open source-frame intervals. Cold prefix ends at first available confirmation regardless of pitch accuracy. Gap start requires a previous available frame. Counts of overlapping body/tail runs are not additive. Appended-tail unavailable evidence is descriptive, not an active-signal failure.",
+        "gaps_are_not_audio_silence_or_callback_misses": true,
+        "quality_acceptance": false
+      },
+      "absolute_pitch_body": {
+        "selection": {
+          "total_frames": 57600,
+          "truth_active_frames": 57600,
+          "truth_inactive_frames": 0,
+          "pitch_available_on_active_frames": 56094,
+          "valid_pitch_available_on_active_frames": 56094,
+          "pitch_unavailable_on_active_frames": 1506,
+          "invalid_available_frequency_frames": 0,
+          "invalid_available_frequency_on_active_frames": 0,
+          "invalid_available_frequency_on_inactive_frames": 0,
+          "correct_within35c_frames": 0,
+          "wrong_over35c_frames": 56094,
+          "pitch_available_on_inactive_frames": 0
+        },
+        "confirmed": {
+          "total_frames": 57600,
+          "truth_active_frames": 57600,
+          "truth_inactive_frames": 0,
+          "pitch_available_on_active_frames": 56062,
+          "valid_pitch_available_on_active_frames": 56062,
+          "pitch_unavailable_on_active_frames": 1538,
+          "invalid_available_frequency_frames": 0,
+          "invalid_available_frequency_on_active_frames": 0,
+          "invalid_available_frequency_on_inactive_frames": 0,
+          "correct_within35c_frames": 0,
+          "wrong_over35c_frames": 56062,
+          "pitch_available_on_inactive_frames": 0
+        },
+        "selected": {
+          "total_frames": 57600,
+          "truth_active_frames": 57600,
+          "truth_inactive_frames": 0,
+          "pitch_available_on_active_frames": 57283,
+          "valid_pitch_available_on_active_frames": 57283,
+          "pitch_unavailable_on_active_frames": 317,
+          "invalid_available_frequency_frames": 0,
+          "invalid_available_frequency_on_active_frames": 0,
+          "invalid_available_frequency_on_inactive_frames": 0,
+          "correct_within35c_frames": 0,
+          "wrong_over35c_frames": 57283,
+          "pitch_available_on_inactive_frames": 0
+        }
+      },
+      "bounded_witness_counts": {
+        "unsupported_offset": 0,
+        "refused_nonpositive_fit": 0,
+        "fit_period_mismatch": 0,
+        "eligible_family_score_rejected": 12,
+        "actual_rerank": 0,
+        "no_eligible_family": 4,
+        "long_fit_refused": 0
+      }
+    },
+    {
+      "id": "weak110-H4-fs48000-phase0.37",
+      "FP": "production",
+      "rate": 48000,
+      "source_Float32_sha256": "8d7d1e50dcfa61e7f12f5327dbcf807e078dd2c3e7725da4ec7e08ea2cfce09c",
+      "truth_Float64_sha256": "70b2d2ce57422303c2db8e8b6e1930f85bf7d6ddf89f929846bae99b52763aad",
+      "publications": 1933,
+      "short_reasons": {
+        "supported": 1761,
+        "no_original_winner": 172
+      },
+      "counters": {
+        "publications": 1933,
+        "later_troughs": 10566,
+        "original_eligible_true": 8785,
+        "eligible_true": 8785,
+        "finite_true": 10566,
+        "nonnegative_true": 10566,
+        "near_true": 8785,
+        "confidence_true": 8790,
+        "score_applicable_true": 10566,
+        "score_pass_true": 0,
+        "multiple_range_true": 10566,
+        "multiple_close_true": 8805,
+        "would_accept_true": 0,
+        "scan_reached_true": 10566,
+        "fit_refined_true": 10566,
+        "fit_positive_true": 10566,
+        "fit_usable_true": 10566,
+        "fit_period_exact_true": 8805,
+        "eligible_family_candidates": 8785,
+        "eligible_family_score_rejected": 8785,
+        "publications_without_eligible_family": 4
+      },
+      "short_fit_status": {
+        "0": 1761
+      },
+      "family_long_fit_status": {
+        "0": 8785
+      },
+      "first_effective_later_reason": {
+        "relative_score": 8785,
+        "near_global_gap": 1781
+      },
+      "confirmation_withdrawals": {
+        "total": 1,
+        "causes": {
+          "selection_unvoiced": 1,
+          "selection_unvoiced_independent": 1,
+          "confidence_below_0.90_independent": 1,
+          "stable_estimates_below2_independent": 1,
+          "stable_count_exactly1": 0,
+          "raw_not_ready_independent": 0,
+          "crossing_conflict_observed_not_a_veto": 0,
+          "at_raw_publication": 1,
+          "withdrawals_with_changed_chosen_integer_lag": 1
+        },
+        "retained_context_count": 1
+      },
+      "confirmation_gap_durations": {
+        "first_available_frame": 1538,
+        "never_acquired": false,
+        "cold_unconfirmed_prefix_frames": 1538,
+        "cold_unconfirmed_prefix_ms": 32.041666666666664,
+        "gap_runs_after_prior_availability": 1,
+        "runs_right_censored_at_transport_end": 1,
+        "partitions": {
+          "whole_transport": {
+            "start_frame": 0,
+            "stop_frame": 63360,
+            "available_frames": 56320,
+            "cold_unconfirmed_prefix_overlap_frames": 1538,
+            "gap_runs_started_here": 1,
+            "gap_runs_overlapping_here": 1,
+            "gap_total_frames": 5502,
+            "gap_maximum_frames": 5502,
+            "gap_total_ms": 114.625,
+            "gap_maximum_ms": 114.625,
+            "runs_continuing_past_partition_end": 0,
+            "runs_unavailable_through_partition_end": 1,
+            "runs_recovered_inside_partition": 0
+          },
+          "active_body": {
+            "start_frame": 0,
+            "stop_frame": 57600,
+            "available_frames": 56062,
+            "cold_unconfirmed_prefix_overlap_frames": 1538,
+            "gap_runs_started_here": 0,
+            "gap_runs_overlapping_here": 0,
+            "gap_total_frames": 0,
+            "gap_maximum_frames": 0,
+            "gap_total_ms": 0.0,
+            "gap_maximum_ms": 0.0,
+            "runs_continuing_past_partition_end": 0,
+            "runs_unavailable_through_partition_end": 0,
+            "runs_recovered_inside_partition": 0
+          },
+          "appended_tail_and_framing": {
+            "start_frame": 57600,
+            "stop_frame": 63360,
+            "available_frames": 258,
+            "cold_unconfirmed_prefix_overlap_frames": 0,
+            "gap_runs_started_here": 1,
+            "gap_runs_overlapping_here": 1,
+            "gap_total_frames": 5502,
+            "gap_maximum_frames": 5502,
+            "gap_total_ms": 114.625,
+            "gap_maximum_ms": 114.625,
+            "runs_continuing_past_partition_end": 0,
+            "runs_unavailable_through_partition_end": 1,
+            "runs_recovered_inside_partition": 0
+          }
+        },
+        "semantics": "Half-open source-frame intervals. Cold prefix ends at first available confirmation regardless of pitch accuracy. Gap start requires a previous available frame. Counts of overlapping body/tail runs are not additive. Appended-tail unavailable evidence is descriptive, not an active-signal failure.",
+        "gaps_are_not_audio_silence_or_callback_misses": true,
+        "quality_acceptance": false
+      },
+      "absolute_pitch_body": {
+        "selection": {
+          "total_frames": 57600,
+          "truth_active_frames": 57600,
+          "truth_inactive_frames": 0,
+          "pitch_available_on_active_frames": 56094,
+          "valid_pitch_available_on_active_frames": 56094,
+          "pitch_unavailable_on_active_frames": 1506,
+          "invalid_available_frequency_frames": 0,
+          "invalid_available_frequency_on_active_frames": 0,
+          "invalid_available_frequency_on_inactive_frames": 0,
+          "correct_within35c_frames": 0,
+          "wrong_over35c_frames": 56094,
+          "pitch_available_on_inactive_frames": 0
+        },
+        "confirmed": {
+          "total_frames": 57600,
+          "truth_active_frames": 57600,
+          "truth_inactive_frames": 0,
+          "pitch_available_on_active_frames": 56062,
+          "valid_pitch_available_on_active_frames": 56062,
+          "pitch_unavailable_on_active_frames": 1538,
+          "invalid_available_frequency_frames": 0,
+          "invalid_available_frequency_on_active_frames": 0,
+          "invalid_available_frequency_on_inactive_frames": 0,
+          "correct_within35c_frames": 0,
+          "wrong_over35c_frames": 56062,
+          "pitch_available_on_inactive_frames": 0
+        },
+        "selected": {
+          "total_frames": 57600,
+          "truth_active_frames": 57600,
+          "truth_inactive_frames": 0,
+          "pitch_available_on_active_frames": 57335,
+          "valid_pitch_available_on_active_frames": 57335,
+          "pitch_unavailable_on_active_frames": 265,
+          "invalid_available_frequency_frames": 0,
+          "invalid_available_frequency_on_active_frames": 0,
+          "invalid_available_frequency_on_inactive_frames": 0,
+          "correct_within35c_frames": 0,
+          "wrong_over35c_frames": 57335,
+          "pitch_available_on_inactive_frames": 0
+        }
+      },
+      "bounded_witness_counts": {
+        "unsupported_offset": 0,
+        "refused_nonpositive_fit": 0,
+        "fit_period_mismatch": 0,
+        "eligible_family_score_rejected": 12,
+        "actual_rerank": 0,
+        "no_eligible_family": 4,
+        "long_fit_refused": 0
+      }
+    },
+    {
+      "id": "weak110-to-pure440-noise0.001-fs44100-phase0.37",
+      "FP": "production",
+      "rate": 44100,
+      "source_Float32_sha256": "461e870fb57df086b91fe1983a077b81f3bcca85f9658960b5eec990b6b2e7f0",
+      "truth_Float64_sha256": "861e48a3138f59959556ba9d304e93fe7d18d2b101318f072aaac3670e283e36",
+      "publications": 1961,
+      "short_reasons": {
+        "supported": 1786,
+        "no_original_winner": 175
+      },
+      "counters": {
+        "publications": 1961,
+        "later_troughs": 10716,
+        "original_eligible_true": 8910,
+        "eligible_true": 8910,
+        "finite_true": 10716,
+        "nonnegative_true": 10716,
+        "near_true": 8910,
+        "confidence_true": 8910,
+        "score_applicable_true": 10716,
+        "score_pass_true": 821,
+        "multiple_range_true": 10716,
+        "multiple_close_true": 8930,
+        "would_accept_true": 821,
+        "scan_reached_true": 8253,
+        "fit_refined_true": 10716,
+        "fit_positive_true": 10716,
+        "fit_usable_true": 10716,
+        "fit_period_exact_true": 8930,
+        "eligible_family_candidates": 8910,
+        "eligible_family_score_rejected": 8089,
+        "actual_rerank_publications": 821,
+        "publications_without_eligible_family": 4
+      },
+      "short_fit_status": {
+        "0": 1786
+      },
+      "family_long_fit_status": {
+        "0": 8910
+      },
+      "first_effective_later_reason": {
+        "relative_score": 6447,
+        "near_global_gap": 985,
+        "accepted": 821,
+        "not_reached_after_acceptance": 2463
+      },
+      "confirmation_withdrawals": {
+        "total": 37,
+        "causes": {
+          "stable_estimates_below2": 36,
+          "selection_unvoiced_independent": 1,
+          "confidence_below_0.90_independent": 1,
+          "stable_estimates_below2_independent": 37,
+          "stable_count_exactly1": 36,
+          "raw_not_ready_independent": 0,
+          "crossing_conflict_observed_not_a_veto": 0,
+          "at_raw_publication": 37,
+          "withdrawals_with_changed_chosen_integer_lag": 37,
+          "withdrawals_with_selected_jump_over35c": 36,
+          "selection_unvoiced": 1
+        },
+        "retained_context_count": 12
+      },
+      "confirmation_gap_durations": {
+        "first_available_frame": 1411,
+        "never_acquired": false,
+        "cold_unconfirmed_prefix_frames": 1411,
+        "cold_unconfirmed_prefix_ms": 31.99546485260771,
+        "gap_runs_after_prior_availability": 37,
+        "runs_right_censored_at_transport_end": 1,
+        "partitions": {
+          "whole_transport": {
+            "start_frame": 0,
+            "stop_frame": 58240,
+            "available_frames": 50489,
+            "cold_unconfirmed_prefix_overlap_frames": 1411,
+            "gap_runs_started_here": 37,
+            "gap_runs_overlapping_here": 37,
+            "gap_total_frames": 6340,
+            "gap_maximum_frames": 5064,
+            "gap_total_ms": 143.7641723356009,
+            "gap_maximum_ms": 114.82993197278911,
+            "runs_continuing_past_partition_end": 0,
+            "runs_unavailable_through_partition_end": 1,
+            "runs_recovered_inside_partition": 36
+          },
+          "active_body": {
+            "start_frame": 0,
+            "stop_frame": 52920,
+            "available_frames": 50233,
+            "cold_unconfirmed_prefix_overlap_frames": 1411,
+            "gap_runs_started_here": 36,
+            "gap_runs_overlapping_here": 36,
+            "gap_total_frames": 1276,
+            "gap_maximum_frames": 58,
+            "gap_total_ms": 28.934240362811792,
+            "gap_maximum_ms": 1.3151927437641724,
+            "runs_continuing_past_partition_end": 0,
+            "runs_unavailable_through_partition_end": 0,
+            "runs_recovered_inside_partition": 36
+          },
+          "appended_tail_and_framing": {
+            "start_frame": 52920,
+            "stop_frame": 58240,
+            "available_frames": 256,
+            "cold_unconfirmed_prefix_overlap_frames": 0,
+            "gap_runs_started_here": 1,
+            "gap_runs_overlapping_here": 1,
+            "gap_total_frames": 5064,
+            "gap_maximum_frames": 5064,
+            "gap_total_ms": 114.82993197278911,
+            "gap_maximum_ms": 114.82993197278911,
+            "runs_continuing_past_partition_end": 0,
+            "runs_unavailable_through_partition_end": 1,
+            "runs_recovered_inside_partition": 0
+          }
+        },
+        "semantics": "Half-open source-frame intervals. Cold prefix ends at first available confirmation regardless of pitch accuracy. Gap start requires a previous available frame. Counts of overlapping body/tail runs are not additive. Appended-tail unavailable evidence is descriptive, not an active-signal failure.",
+        "gaps_are_not_audio_silence_or_callback_misses": true,
+        "quality_acceptance": false
+      },
+      "absolute_pitch_body": {
+        "selection": {
+          "total_frames": 52920,
+          "truth_active_frames": 52920,
+          "truth_inactive_frames": 0,
+          "pitch_available_on_active_frames": 51538,
+          "valid_pitch_available_on_active_frames": 51538,
+          "pitch_unavailable_on_active_frames": 1382,
+          "invalid_available_frequency_frames": 0,
+          "invalid_available_frequency_on_active_frames": 0,
+          "invalid_available_frequency_on_inactive_frames": 0,
+          "correct_within35c_frames": 49965,
+          "wrong_over35c_frames": 1573,
+          "pitch_available_on_inactive_frames": 0
+        },
+        "confirmed": {
+          "total_frames": 52920,
+          "truth_active_frames": 52920,
+          "truth_inactive_frames": 0,
+          "pitch_available_on_active_frames": 50233,
+          "valid_pitch_available_on_active_frames": 50233,
+          "pitch_unavailable_on_active_frames": 2687,
+          "invalid_available_frequency_frames": 0,
+          "invalid_available_frequency_on_active_frames": 0,
+          "invalid_available_frequency_on_inactive_frames": 0,
+          "correct_within35c_frames": 49298,
+          "wrong_over35c_frames": 935,
+          "pitch_available_on_inactive_frames": 0
+        },
+        "selected": {
+          "total_frames": 52920,
+          "truth_active_frames": 52920,
+          "truth_inactive_frames": 0,
+          "pitch_available_on_active_frames": 52677,
+          "valid_pitch_available_on_active_frames": 52677,
+          "pitch_unavailable_on_active_frames": 243,
+          "invalid_available_frequency_frames": 0,
+          "invalid_available_frequency_on_active_frames": 0,
+          "invalid_available_frequency_on_inactive_frames": 0,
+          "correct_within35c_frames": 49327,
+          "wrong_over35c_frames": 3350,
+          "pitch_available_on_inactive_frames": 0
+        }
+      },
+      "bounded_witness_counts": {
+        "unsupported_offset": 0,
+        "refused_nonpositive_fit": 0,
+        "fit_period_mismatch": 0,
+        "eligible_family_score_rejected": 12,
+        "actual_rerank": 12,
+        "no_eligible_family": 4,
+        "long_fit_refused": 0
+      }
+    },
+    {
+      "id": "weak110-to-pure440-noise0-fs44100-phase0.37",
+      "FP": "production",
+      "rate": 44100,
+      "source_Float32_sha256": "e84630c526b828f64317cf17ee5b41cd1bdc12470224479b8b48a70f3793b446",
+      "truth_Float64_sha256": "861e48a3138f59959556ba9d304e93fe7d18d2b101318f072aaac3670e283e36",
+      "publications": 1961,
+      "short_reasons": {
+        "supported": 1786,
+        "no_original_winner": 175
+      },
+      "counters": {
+        "publications": 1961,
+        "later_troughs": 10716,
+        "original_eligible_true": 8910,
+        "eligible_true": 8910,
+        "finite_true": 10716,
+        "nonnegative_true": 10716,
+        "near_true": 8910,
+        "confidence_true": 8910,
+        "score_applicable_true": 10716,
+        "score_pass_true": 872,
+        "multiple_range_true": 10716,
+        "multiple_close_true": 8930,
+        "would_accept_true": 872,
+        "scan_reached_true": 8100,
+        "fit_refined_true": 8116,
+        "fit_positive_true": 8116,
+        "fit_usable_true": 10716,
+        "fit_period_exact_true": 6330,
+        "eligible_family_candidates": 8910,
+        "eligible_family_score_rejected": 8038,
+        "actual_rerank_publications": 872,
+        "eligible_family_long_fit_refused": 2600,
+        "publications_without_eligible_family": 4
+      },
+      "short_fit_status": {
+        "0": 1786
+      },
+      "family_long_fit_status": {
+        "0": 6310,
+        "6": 2600
+      },
+      "first_effective_later_reason": {
+        "relative_score": 6294,
+        "near_global_gap": 934,
+        "accepted": 872,
+        "not_reached_after_acceptance": 2616
+      },
+      "confirmation_withdrawals": {
+        "total": 3,
+        "causes": {
+          "stable_estimates_below2": 2,
+          "selection_unvoiced_independent": 1,
+          "confidence_below_0.90_independent": 1,
+          "stable_estimates_below2_independent": 3,
+          "stable_count_exactly1": 2,
+          "raw_not_ready_independent": 0,
+          "crossing_conflict_observed_not_a_veto": 0,
+          "at_raw_publication": 3,
+          "withdrawals_with_changed_chosen_integer_lag": 3,
+          "withdrawals_with_selected_jump_over35c": 2,
+          "selection_unvoiced": 1
+        },
+        "retained_context_count": 3
+      },
+      "confirmation_gap_durations": {
+        "first_available_frame": 1411,
+        "never_acquired": false,
+        "cold_unconfirmed_prefix_frames": 1411,
+        "cold_unconfirmed_prefix_ms": 31.99546485260771,
+        "gap_runs_after_prior_availability": 3,
+        "runs_right_censored_at_transport_end": 1,
+        "partitions": {
+          "whole_transport": {
+            "start_frame": 0,
+            "stop_frame": 58240,
+            "available_frames": 51707,
+            "cold_unconfirmed_prefix_overlap_frames": 1411,
+            "gap_runs_started_here": 3,
+            "gap_runs_overlapping_here": 3,
+            "gap_total_frames": 5122,
+            "gap_maximum_frames": 5064,
+            "gap_total_ms": 116.14512471655328,
+            "gap_maximum_ms": 114.82993197278911,
+            "runs_continuing_past_partition_end": 0,
+            "runs_unavailable_through_partition_end": 1,
+            "runs_recovered_inside_partition": 2
+          },
+          "active_body": {
+            "start_frame": 0,
+            "stop_frame": 52920,
+            "available_frames": 51451,
+            "cold_unconfirmed_prefix_overlap_frames": 1411,
+            "gap_runs_started_here": 2,
+            "gap_runs_overlapping_here": 2,
+            "gap_total_frames": 58,
+            "gap_maximum_frames": 29,
+            "gap_total_ms": 1.3151927437641724,
+            "gap_maximum_ms": 0.6575963718820862,
+            "runs_continuing_past_partition_end": 0,
+            "runs_unavailable_through_partition_end": 0,
+            "runs_recovered_inside_partition": 2
+          },
+          "appended_tail_and_framing": {
+            "start_frame": 52920,
+            "stop_frame": 58240,
+            "available_frames": 256,
+            "cold_unconfirmed_prefix_overlap_frames": 0,
+            "gap_runs_started_here": 1,
+            "gap_runs_overlapping_here": 1,
+            "gap_total_frames": 5064,
+            "gap_maximum_frames": 5064,
+            "gap_total_ms": 114.82993197278911,
+            "gap_maximum_ms": 114.82993197278911,
+            "runs_continuing_past_partition_end": 0,
+            "runs_unavailable_through_partition_end": 1,
+            "runs_recovered_inside_partition": 0
+          }
+        },
+        "semantics": "Half-open source-frame intervals. Cold prefix ends at first available confirmation regardless of pitch accuracy. Gap start requires a previous available frame. Counts of overlapping body/tail runs are not additive. Appended-tail unavailable evidence is descriptive, not an active-signal failure.",
+        "gaps_are_not_audio_silence_or_callback_misses": true,
+        "quality_acceptance": false
+      },
+      "absolute_pitch_body": {
+        "selection": {
+          "total_frames": 52920,
+          "truth_active_frames": 52920,
+          "truth_inactive_frames": 0,
+          "pitch_available_on_active_frames": 51538,
+          "valid_pitch_available_on_active_frames": 51538,
+          "pitch_unavailable_on_active_frames": 1382,
+          "invalid_available_frequency_frames": 0,
+          "invalid_available_frequency_on_active_frames": 0,
+          "invalid_available_frequency_on_inactive_frames": 0,
+          "correct_within35c_frames": 51154,
+          "wrong_over35c_frames": 384,
+          "pitch_available_on_inactive_frames": 0
+        },
+        "confirmed": {
+          "total_frames": 52920,
+          "truth_active_frames": 52920,
+          "truth_inactive_frames": 0,
+          "pitch_available_on_active_frames": 51451,
+          "valid_pitch_available_on_active_frames": 51451,
+          "pitch_unavailable_on_active_frames": 1469,
+          "invalid_available_frequency_frames": 0,
+          "invalid_available_frequency_on_active_frames": 0,
+          "invalid_available_frequency_on_inactive_frames": 0,
+          "correct_within35c_frames": 51096,
+          "wrong_over35c_frames": 355,
+          "pitch_available_on_inactive_frames": 0
+        },
+        "selected": {
+          "total_frames": 52920,
+          "truth_active_frames": 52920,
+          "truth_inactive_frames": 0,
+          "pitch_available_on_active_frames": 52676,
+          "valid_pitch_available_on_active_frames": 52676,
+          "pitch_unavailable_on_active_frames": 244,
+          "invalid_available_frequency_frames": 0,
+          "invalid_available_frequency_on_active_frames": 0,
+          "invalid_available_frequency_on_inactive_frames": 0,
+          "correct_within35c_frames": 51125,
+          "wrong_over35c_frames": 1551,
+          "pitch_available_on_inactive_frames": 0
+        }
+      },
+      "bounded_witness_counts": {
+        "unsupported_offset": 0,
+        "refused_nonpositive_fit": 0,
+        "fit_period_mismatch": 0,
+        "eligible_family_score_rejected": 12,
+        "actual_rerank": 12,
+        "no_eligible_family": 4,
+        "long_fit_refused": 12
+      }
+    },
+    {
+      "id": "pure-H4-physical440",
+      "FP": "production",
+      "rate": 44100,
+      "source_Float32_sha256": "87790c69ee0892d5f6e37e9cfadf04dd7d9bacba895d9c93f707ae5cc2f608a1",
+      "truth_Float64_sha256": "a01c6bdaf8ba9eb65a1c970fc9c31172fd0f8a4f10b243fb696b8f28e8acd28e",
+      "publications": 1961,
+      "short_reasons": {
+        "supported": 1786,
+        "no_original_winner": 175
+      },
+      "counters": {
+        "publications": 1961,
+        "later_troughs": 10716,
+        "original_eligible_true": 8905,
+        "eligible_true": 8905,
+        "finite_true": 10716,
+        "nonnegative_true": 10716,
+        "near_true": 8905,
+        "confidence_true": 8910,
+        "score_applicable_true": 10716,
+        "score_pass_true": 0,
+        "multiple_range_true": 10716,
+        "multiple_close_true": 8930,
+        "would_accept_true": 0,
+        "scan_reached_true": 10716,
+        "fit_refined_true": 7159,
+        "fit_positive_true": 7159,
+        "fit_usable_true": 10716,
+        "fit_period_exact_true": 5375,
+        "eligible_family_candidates": 8905,
+        "eligible_family_score_rejected": 8905,
+        "eligible_family_long_fit_refused": 3556,
+        "publications_without_eligible_family": 5
+      },
+      "short_fit_status": {
+        "0": 1786
+      },
+      "family_long_fit_status": {
+        "0": 5349,
+        "6": 3556
+      },
+      "first_effective_later_reason": {
+        "relative_score": 8905,
+        "near_global_gap": 1811
+      },
+      "confirmation_withdrawals": {
+        "total": 1,
+        "causes": {
+          "selection_unvoiced": 1,
+          "selection_unvoiced_independent": 1,
+          "confidence_below_0.90_independent": 1,
+          "stable_estimates_below2_independent": 1,
+          "stable_count_exactly1": 0,
+          "raw_not_ready_independent": 0,
+          "crossing_conflict_observed_not_a_veto": 0,
+          "at_raw_publication": 1,
+          "withdrawals_with_changed_chosen_integer_lag": 1
+        },
+        "retained_context_count": 1
+      },
+      "confirmation_gap_durations": {
+        "first_available_frame": 1411,
+        "never_acquired": false,
+        "cold_unconfirmed_prefix_frames": 1411,
+        "cold_unconfirmed_prefix_ms": 31.99546485260771,
+        "gap_runs_after_prior_availability": 1,
+        "runs_right_censored_at_transport_end": 1,
+        "partitions": {
+          "whole_transport": {
+            "start_frame": 0,
+            "stop_frame": 58240,
+            "available_frames": 51765,
+            "cold_unconfirmed_prefix_overlap_frames": 1411,
+            "gap_runs_started_here": 1,
+            "gap_runs_overlapping_here": 1,
+            "gap_total_frames": 5064,
+            "gap_maximum_frames": 5064,
+            "gap_total_ms": 114.82993197278911,
+            "gap_maximum_ms": 114.82993197278911,
+            "runs_continuing_past_partition_end": 0,
+            "runs_unavailable_through_partition_end": 1,
+            "runs_recovered_inside_partition": 0
+          },
+          "active_body": {
+            "start_frame": 0,
+            "stop_frame": 52920,
+            "available_frames": 51509,
+            "cold_unconfirmed_prefix_overlap_frames": 1411,
+            "gap_runs_started_here": 0,
+            "gap_runs_overlapping_here": 0,
+            "gap_total_frames": 0,
+            "gap_maximum_frames": 0,
+            "gap_total_ms": 0.0,
+            "gap_maximum_ms": 0.0,
+            "runs_continuing_past_partition_end": 0,
+            "runs_unavailable_through_partition_end": 0,
+            "runs_recovered_inside_partition": 0
+          },
+          "appended_tail_and_framing": {
+            "start_frame": 52920,
+            "stop_frame": 58240,
+            "available_frames": 256,
+            "cold_unconfirmed_prefix_overlap_frames": 0,
+            "gap_runs_started_here": 1,
+            "gap_runs_overlapping_here": 1,
+            "gap_total_frames": 5064,
+            "gap_maximum_frames": 5064,
+            "gap_total_ms": 114.82993197278911,
+            "gap_maximum_ms": 114.82993197278911,
+            "runs_continuing_past_partition_end": 0,
+            "runs_unavailable_through_partition_end": 1,
+            "runs_recovered_inside_partition": 0
+          }
+        },
+        "semantics": "Half-open source-frame intervals. Cold prefix ends at first available confirmation regardless of pitch accuracy. Gap start requires a previous available frame. Counts of overlapping body/tail runs are not additive. Appended-tail unavailable evidence is descriptive, not an active-signal failure.",
+        "gaps_are_not_audio_silence_or_callback_misses": true,
+        "quality_acceptance": false
+      },
+      "absolute_pitch_body": {
+        "selection": {
+          "total_frames": 52920,
+          "truth_active_frames": 52920,
+          "truth_inactive_frames": 0,
+          "pitch_available_on_active_frames": 51538,
+          "valid_pitch_available_on_active_frames": 51538,
+          "pitch_unavailable_on_active_frames": 1382,
+          "invalid_available_frequency_frames": 0,
+          "invalid_available_frequency_on_active_frames": 0,
+          "invalid_available_frequency_on_inactive_frames": 0,
+          "correct_within35c_frames": 51538,
+          "wrong_over35c_frames": 0,
+          "pitch_available_on_inactive_frames": 0
+        },
+        "confirmed": {
+          "total_frames": 52920,
+          "truth_active_frames": 52920,
+          "truth_inactive_frames": 0,
+          "pitch_available_on_active_frames": 51509,
+          "valid_pitch_available_on_active_frames": 51509,
+          "pitch_unavailable_on_active_frames": 1411,
+          "invalid_available_frequency_frames": 0,
+          "invalid_available_frequency_on_active_frames": 0,
+          "invalid_available_frequency_on_inactive_frames": 0,
+          "correct_within35c_frames": 51509,
+          "wrong_over35c_frames": 0,
+          "pitch_available_on_inactive_frames": 0
+        },
+        "selected": {
+          "total_frames": 52920,
+          "truth_active_frames": 52920,
+          "truth_inactive_frames": 0,
+          "pitch_available_on_active_frames": 52696,
+          "valid_pitch_available_on_active_frames": 52696,
+          "pitch_unavailable_on_active_frames": 224,
+          "invalid_available_frequency_frames": 0,
+          "invalid_available_frequency_on_active_frames": 0,
+          "invalid_available_frequency_on_inactive_frames": 0,
+          "correct_within35c_frames": 52696,
+          "wrong_over35c_frames": 0,
+          "pitch_available_on_inactive_frames": 0
+        }
+      },
+      "bounded_witness_counts": {
+        "unsupported_offset": 0,
+        "refused_nonpositive_fit": 0,
+        "fit_period_mismatch": 0,
+        "eligible_family_score_rejected": 12,
+        "actual_rerank": 0,
+        "no_eligible_family": 5,
+        "long_fit_refused": 12
+      }
+    },
+    {
+      "id": "pure-440-fs48000-phase0.37",
+      "FP": "production",
+      "rate": 48000,
+      "source_Float32_sha256": "0feb83a862345275266846ba1e31822c11c6d0c5f832c170c14a79e1f8706aab",
+      "truth_Float64_sha256": "6affb87d5072a53da902bb4c4f0c10e27ef2740d716904a3b241256100e0c18a",
+      "publications": 1933,
+      "short_reasons": {
+        "supported": 1762,
+        "no_original_winner": 171
+      },
+      "counters": {
+        "publications": 1933,
+        "later_troughs": 10572,
+        "original_eligible_true": 8790,
+        "eligible_true": 8790,
+        "finite_true": 10572,
+        "nonnegative_true": 10572,
+        "near_true": 8790,
+        "confidence_true": 8790,
+        "score_applicable_true": 10572,
+        "score_pass_true": 0,
+        "multiple_range_true": 10572,
+        "multiple_close_true": 8810,
+        "would_accept_true": 0,
+        "scan_reached_true": 10572,
+        "fit_refined_true": 8835,
+        "fit_positive_true": 8835,
+        "fit_usable_true": 10572,
+        "fit_period_exact_true": 7073,
+        "eligible_family_candidates": 8790,
+        "eligible_family_score_rejected": 8790,
+        "eligible_family_long_fit_refused": 1737,
+        "publications_without_eligible_family": 4
+      },
+      "short_fit_status": {
+        "0": 1762
+      },
+      "family_long_fit_status": {
+        "0": 7053,
+        "6": 1737
+      },
+      "first_effective_later_reason": {
+        "relative_score": 8790,
+        "near_global_gap": 1782
+      },
+      "confirmation_withdrawals": {
+        "total": 1,
+        "causes": {
+          "selection_unvoiced": 1,
+          "selection_unvoiced_independent": 1,
+          "confidence_below_0.90_independent": 1,
+          "stable_estimates_below2_independent": 1,
+          "stable_count_exactly1": 0,
+          "raw_not_ready_independent": 0,
+          "crossing_conflict_observed_not_a_veto": 0,
+          "at_raw_publication": 1,
+          "withdrawals_with_changed_chosen_integer_lag": 1
+        },
+        "retained_context_count": 1
+      },
+      "confirmation_gap_durations": {
+        "first_available_frame": 1538,
+        "never_acquired": false,
+        "cold_unconfirmed_prefix_frames": 1538,
+        "cold_unconfirmed_prefix_ms": 32.041666666666664,
+        "gap_runs_after_prior_availability": 1,
+        "runs_right_censored_at_transport_end": 1,
+        "partitions": {
+          "whole_transport": {
+            "start_frame": 0,
+            "stop_frame": 63360,
+            "available_frames": 56352,
+            "cold_unconfirmed_prefix_overlap_frames": 1538,
+            "gap_runs_started_here": 1,
+            "gap_runs_overlapping_here": 1,
+            "gap_total_frames": 5470,
+            "gap_maximum_frames": 5470,
+            "gap_total_ms": 113.95833333333333,
+            "gap_maximum_ms": 113.95833333333333,
+            "runs_continuing_past_partition_end": 0,
+            "runs_unavailable_through_partition_end": 1,
+            "runs_recovered_inside_partition": 0
+          },
+          "active_body": {
+            "start_frame": 0,
+            "stop_frame": 57600,
+            "available_frames": 56062,
+            "cold_unconfirmed_prefix_overlap_frames": 1538,
+            "gap_runs_started_here": 0,
+            "gap_runs_overlapping_here": 0,
+            "gap_total_frames": 0,
+            "gap_maximum_frames": 0,
+            "gap_total_ms": 0.0,
+            "gap_maximum_ms": 0.0,
+            "runs_continuing_past_partition_end": 0,
+            "runs_unavailable_through_partition_end": 0,
+            "runs_recovered_inside_partition": 0
+          },
+          "appended_tail_and_framing": {
+            "start_frame": 57600,
+            "stop_frame": 63360,
+            "available_frames": 290,
+            "cold_unconfirmed_prefix_overlap_frames": 0,
+            "gap_runs_started_here": 1,
+            "gap_runs_overlapping_here": 1,
+            "gap_total_frames": 5470,
+            "gap_maximum_frames": 5470,
+            "gap_total_ms": 113.95833333333333,
+            "gap_maximum_ms": 113.95833333333333,
+            "runs_continuing_past_partition_end": 0,
+            "runs_unavailable_through_partition_end": 1,
+            "runs_recovered_inside_partition": 0
+          }
+        },
+        "semantics": "Half-open source-frame intervals. Cold prefix ends at first available confirmation regardless of pitch accuracy. Gap start requires a previous available frame. Counts of overlapping body/tail runs are not additive. Appended-tail unavailable evidence is descriptive, not an active-signal failure.",
+        "gaps_are_not_audio_silence_or_callback_misses": true,
+        "quality_acceptance": false
+      },
+      "absolute_pitch_body": {
+        "selection": {
+          "total_frames": 57600,
+          "truth_active_frames": 57600,
+          "truth_inactive_frames": 0,
+          "pitch_available_on_active_frames": 56094,
+          "valid_pitch_available_on_active_frames": 56094,
+          "pitch_unavailable_on_active_frames": 1506,
+          "invalid_available_frequency_frames": 0,
+          "invalid_available_frequency_on_active_frames": 0,
+          "invalid_available_frequency_on_inactive_frames": 0,
+          "correct_within35c_frames": 56094,
+          "wrong_over35c_frames": 0,
+          "pitch_available_on_inactive_frames": 0
+        },
+        "confirmed": {
+          "total_frames": 57600,
+          "truth_active_frames": 57600,
+          "truth_inactive_frames": 0,
+          "pitch_available_on_active_frames": 56062,
+          "valid_pitch_available_on_active_frames": 56062,
+          "pitch_unavailable_on_active_frames": 1538,
+          "invalid_available_frequency_frames": 0,
+          "invalid_available_frequency_on_active_frames": 0,
+          "invalid_available_frequency_on_inactive_frames": 0,
+          "correct_within35c_frames": 56062,
+          "wrong_over35c_frames": 0,
+          "pitch_available_on_inactive_frames": 0
+        },
+        "selected": {
+          "total_frames": 57600,
+          "truth_active_frames": 57600,
+          "truth_inactive_frames": 0,
+          "pitch_available_on_active_frames": 57316,
+          "valid_pitch_available_on_active_frames": 57316,
+          "pitch_unavailable_on_active_frames": 284,
+          "invalid_available_frequency_frames": 0,
+          "invalid_available_frequency_on_active_frames": 0,
+          "invalid_available_frequency_on_inactive_frames": 0,
+          "correct_within35c_frames": 57316,
+          "wrong_over35c_frames": 0,
+          "pitch_available_on_inactive_frames": 0
+        }
+      },
+      "bounded_witness_counts": {
+        "unsupported_offset": 0,
+        "refused_nonpositive_fit": 0,
+        "fit_period_mismatch": 0,
+        "eligible_family_score_rejected": 12,
+        "actual_rerank": 0,
+        "no_eligible_family": 4,
+        "long_fit_refused": 12
+      }
+    },
+    {
+      "id": "weak-F0-dominant-H4-110",
+      "FP": "off",
+      "rate": 44100,
+      "source_Float32_sha256": "18b8338e1867ca2ab5622135112579753c24140f7261285da704ee8952f3a1ad",
+      "truth_Float64_sha256": "8b0310a4bec61cab5adbbf909eca97cce7b8ff0d7c6538aeebfd5663ffae777e",
+      "publications": 1961,
+      "short_reasons": {
+        "supported": 1786,
+        "no_original_winner": 175
+      },
+      "counters": {
+        "publications": 1961,
+        "later_troughs": 10716,
+        "original_eligible_true": 8905,
+        "eligible_true": 8905,
+        "finite_true": 10716,
+        "nonnegative_true": 10716,
+        "near_true": 8905,
+        "confidence_true": 8910,
+        "score_applicable_true": 10716,
+        "score_pass_true": 1778,
+        "multiple_range_true": 10716,
+        "multiple_close_true": 8930,
+        "would_accept_true": 1778,
+        "scan_reached_true": 5382,
+        "fit_refined_true": 8937,
+        "fit_positive_true": 8937,
+        "fit_usable_true": 10716,
+        "fit_period_exact_true": 7153,
+        "eligible_family_candidates": 8905,
+        "eligible_family_score_rejected": 7127,
+        "eligible_family_long_fit_refused": 1778,
+        "actual_rerank_publications": 1778,
+        "publications_without_eligible_family": 5
+      },
+      "short_fit_status": {
+        "0": 1786
+      },
+      "family_long_fit_status": {
+        "0": 7127,
+        "6": 1778
+      },
+      "first_effective_later_reason": {
+        "relative_score": 3571,
+        "accepted": 1778,
+        "not_reached_after_acceptance": 5334,
+        "near_global_gap": 33
+      },
+      "confirmation_withdrawals": {
+        "total": 2,
+        "causes": {
+          "stable_estimates_below2": 1,
+          "selection_unvoiced_independent": 1,
+          "confidence_below_0.90_independent": 1,
+          "stable_estimates_below2_independent": 2,
+          "stable_count_exactly1": 1,
+          "raw_not_ready_independent": 0,
+          "crossing_conflict_observed_not_a_veto": 0,
+          "at_raw_publication": 2,
+          "withdrawals_with_changed_chosen_integer_lag": 2,
+          "withdrawals_with_selected_jump_over35c": 1,
+          "selection_unvoiced": 1
+        },
+        "retained_context_count": 2
+      },
+      "confirmation_gap_durations": {
+        "first_available_frame": 1411,
+        "never_acquired": false,
+        "cold_unconfirmed_prefix_frames": 1411,
+        "cold_unconfirmed_prefix_ms": 31.99546485260771,
+        "gap_runs_after_prior_availability": 2,
+        "runs_right_censored_at_transport_end": 1,
+        "partitions": {
+          "whole_transport": {
+            "start_frame": 0,
+            "stop_frame": 58240,
+            "available_frames": 51736,
+            "cold_unconfirmed_prefix_overlap_frames": 1411,
+            "gap_runs_started_here": 2,
+            "gap_runs_overlapping_here": 2,
+            "gap_total_frames": 5093,
+            "gap_maximum_frames": 5064,
+            "gap_total_ms": 115.4875283446712,
+            "gap_maximum_ms": 114.82993197278911,
+            "runs_continuing_past_partition_end": 0,
+            "runs_unavailable_through_partition_end": 1,
+            "runs_recovered_inside_partition": 1
+          },
+          "active_body": {
+            "start_frame": 0,
+            "stop_frame": 52920,
+            "available_frames": 51509,
+            "cold_unconfirmed_prefix_overlap_frames": 1411,
+            "gap_runs_started_here": 0,
+            "gap_runs_overlapping_here": 0,
+            "gap_total_frames": 0,
+            "gap_maximum_frames": 0,
+            "gap_total_ms": 0.0,
+            "gap_maximum_ms": 0.0,
+            "runs_continuing_past_partition_end": 0,
+            "runs_unavailable_through_partition_end": 0,
+            "runs_recovered_inside_partition": 0
+          },
+          "appended_tail_and_framing": {
+            "start_frame": 52920,
+            "stop_frame": 58240,
+            "available_frames": 227,
+            "cold_unconfirmed_prefix_overlap_frames": 0,
+            "gap_runs_started_here": 2,
+            "gap_runs_overlapping_here": 2,
+            "gap_total_frames": 5093,
+            "gap_maximum_frames": 5064,
+            "gap_total_ms": 115.4875283446712,
+            "gap_maximum_ms": 114.82993197278911,
+            "runs_continuing_past_partition_end": 0,
+            "runs_unavailable_through_partition_end": 1,
+            "runs_recovered_inside_partition": 1
+          }
+        },
+        "semantics": "Half-open source-frame intervals. Cold prefix ends at first available confirmation regardless of pitch accuracy. Gap start requires a previous available frame. Counts of overlapping body/tail runs are not additive. Appended-tail unavailable evidence is descriptive, not an active-signal failure.",
+        "gaps_are_not_audio_silence_or_callback_misses": true,
+        "quality_acceptance": false
+      },
+      "absolute_pitch_body": {
+        "selection": {
+          "total_frames": 52920,
+          "truth_active_frames": 52920,
+          "truth_inactive_frames": 0,
+          "pitch_available_on_active_frames": 51538,
+          "valid_pitch_available_on_active_frames": 51538,
+          "pitch_unavailable_on_active_frames": 1382,
+          "invalid_available_frequency_frames": 0,
+          "invalid_available_frequency_on_active_frames": 0,
+          "invalid_available_frequency_on_inactive_frames": 0,
+          "correct_within35c_frames": 51538,
+          "wrong_over35c_frames": 0,
+          "pitch_available_on_inactive_frames": 0
+        },
+        "confirmed": {
+          "total_frames": 52920,
+          "truth_active_frames": 52920,
+          "truth_inactive_frames": 0,
+          "pitch_available_on_active_frames": 51509,
+          "valid_pitch_available_on_active_frames": 51509,
+          "pitch_unavailable_on_active_frames": 1411,
+          "invalid_available_frequency_frames": 0,
+          "invalid_available_frequency_on_active_frames": 0,
+          "invalid_available_frequency_on_inactive_frames": 0,
+          "correct_within35c_frames": 51509,
+          "wrong_over35c_frames": 0,
+          "pitch_available_on_inactive_frames": 0
+        },
+        "selected": {
+          "total_frames": 52920,
+          "truth_active_frames": 52920,
+          "truth_inactive_frames": 0,
+          "pitch_available_on_active_frames": 52696,
+          "valid_pitch_available_on_active_frames": 52696,
+          "pitch_unavailable_on_active_frames": 224,
+          "invalid_available_frequency_frames": 0,
+          "invalid_available_frequency_on_active_frames": 0,
+          "invalid_available_frequency_on_inactive_frames": 0,
+          "correct_within35c_frames": 51509,
+          "wrong_over35c_frames": 1187,
+          "pitch_available_on_inactive_frames": 0
+        }
+      },
+      "bounded_witness_counts": {
+        "unsupported_offset": 0,
+        "refused_nonpositive_fit": 0,
+        "fit_period_mismatch": 0,
+        "eligible_family_score_rejected": 12,
+        "actual_rerank": 12,
+        "no_eligible_family": 5,
+        "long_fit_refused": 12
+      }
+    },
+    {
+      "id": "weak110-H4-fs48000-phase0",
+      "FP": "off",
+      "rate": 48000,
+      "source_Float32_sha256": "d014980412783b68a59ded4deda8f7451c37a66fe4d35f1dc8e9787ccb92b43c",
+      "truth_Float64_sha256": "70b2d2ce57422303c2db8e8b6e1930f85bf7d6ddf89f929846bae99b52763aad",
+      "publications": 1933,
+      "short_reasons": {
+        "supported": 1761,
+        "no_original_winner": 172
+      },
+      "counters": {
+        "publications": 1933,
+        "later_troughs": 10566,
+        "original_eligible_true": 8785,
+        "eligible_true": 8785,
+        "finite_true": 10566,
+        "nonnegative_true": 10566,
+        "near_true": 8785,
+        "confidence_true": 8790,
+        "score_applicable_true": 10566,
+        "score_pass_true": 0,
+        "multiple_range_true": 10566,
+        "multiple_close_true": 8805,
+        "would_accept_true": 0,
+        "scan_reached_true": 10566,
+        "fit_refined_true": 10565,
+        "fit_positive_true": 10565,
+        "fit_usable_true": 10566,
+        "fit_period_exact_true": 8806,
+        "eligible_family_candidates": 8785,
+        "eligible_family_score_rejected": 8785,
+        "publications_without_eligible_family": 4
+      },
+      "short_fit_status": {
+        "0": 1761
+      },
+      "family_long_fit_status": {
+        "0": 8785
+      },
+      "first_effective_later_reason": {
+        "relative_score": 8785,
+        "near_global_gap": 1781
+      },
+      "confirmation_withdrawals": {
+        "total": 1,
+        "causes": {
+          "selection_unvoiced": 1,
+          "selection_unvoiced_independent": 1,
+          "confidence_below_0.90_independent": 1,
+          "stable_estimates_below2_independent": 1,
+          "stable_count_exactly1": 0,
+          "raw_not_ready_independent": 0,
+          "crossing_conflict_observed_not_a_veto": 0,
+          "at_raw_publication": 1,
+          "withdrawals_with_changed_chosen_integer_lag": 1
+        },
+        "retained_context_count": 1
+      },
+      "confirmation_gap_durations": {
+        "first_available_frame": 1538,
+        "never_acquired": false,
+        "cold_unconfirmed_prefix_frames": 1538,
+        "cold_unconfirmed_prefix_ms": 32.041666666666664,
+        "gap_runs_after_prior_availability": 1,
+        "runs_right_censored_at_transport_end": 1,
+        "partitions": {
+          "whole_transport": {
+            "start_frame": 0,
+            "stop_frame": 63360,
+            "available_frames": 56320,
+            "cold_unconfirmed_prefix_overlap_frames": 1538,
+            "gap_runs_started_here": 1,
+            "gap_runs_overlapping_here": 1,
+            "gap_total_frames": 5502,
+            "gap_maximum_frames": 5502,
+            "gap_total_ms": 114.625,
+            "gap_maximum_ms": 114.625,
+            "runs_continuing_past_partition_end": 0,
+            "runs_unavailable_through_partition_end": 1,
+            "runs_recovered_inside_partition": 0
+          },
+          "active_body": {
+            "start_frame": 0,
+            "stop_frame": 57600,
+            "available_frames": 56062,
+            "cold_unconfirmed_prefix_overlap_frames": 1538,
+            "gap_runs_started_here": 0,
+            "gap_runs_overlapping_here": 0,
+            "gap_total_frames": 0,
+            "gap_maximum_frames": 0,
+            "gap_total_ms": 0.0,
+            "gap_maximum_ms": 0.0,
+            "runs_continuing_past_partition_end": 0,
+            "runs_unavailable_through_partition_end": 0,
+            "runs_recovered_inside_partition": 0
+          },
+          "appended_tail_and_framing": {
+            "start_frame": 57600,
+            "stop_frame": 63360,
+            "available_frames": 258,
+            "cold_unconfirmed_prefix_overlap_frames": 0,
+            "gap_runs_started_here": 1,
+            "gap_runs_overlapping_here": 1,
+            "gap_total_frames": 5502,
+            "gap_maximum_frames": 5502,
+            "gap_total_ms": 114.625,
+            "gap_maximum_ms": 114.625,
+            "runs_continuing_past_partition_end": 0,
+            "runs_unavailable_through_partition_end": 1,
+            "runs_recovered_inside_partition": 0
+          }
+        },
+        "semantics": "Half-open source-frame intervals. Cold prefix ends at first available confirmation regardless of pitch accuracy. Gap start requires a previous available frame. Counts of overlapping body/tail runs are not additive. Appended-tail unavailable evidence is descriptive, not an active-signal failure.",
+        "gaps_are_not_audio_silence_or_callback_misses": true,
+        "quality_acceptance": false
+      },
+      "absolute_pitch_body": {
+        "selection": {
+          "total_frames": 57600,
+          "truth_active_frames": 57600,
+          "truth_inactive_frames": 0,
+          "pitch_available_on_active_frames": 56094,
+          "valid_pitch_available_on_active_frames": 56094,
+          "pitch_unavailable_on_active_frames": 1506,
+          "invalid_available_frequency_frames": 0,
+          "invalid_available_frequency_on_active_frames": 0,
+          "invalid_available_frequency_on_inactive_frames": 0,
+          "correct_within35c_frames": 0,
+          "wrong_over35c_frames": 56094,
+          "pitch_available_on_inactive_frames": 0
+        },
+        "confirmed": {
+          "total_frames": 57600,
+          "truth_active_frames": 57600,
+          "truth_inactive_frames": 0,
+          "pitch_available_on_active_frames": 56062,
+          "valid_pitch_available_on_active_frames": 56062,
+          "pitch_unavailable_on_active_frames": 1538,
+          "invalid_available_frequency_frames": 0,
+          "invalid_available_frequency_on_active_frames": 0,
+          "invalid_available_frequency_on_inactive_frames": 0,
+          "correct_within35c_frames": 0,
+          "wrong_over35c_frames": 56062,
+          "pitch_available_on_inactive_frames": 0
+        },
+        "selected": {
+          "total_frames": 57600,
+          "truth_active_frames": 57600,
+          "truth_inactive_frames": 0,
+          "pitch_available_on_active_frames": 57283,
+          "valid_pitch_available_on_active_frames": 57283,
+          "pitch_unavailable_on_active_frames": 317,
+          "invalid_available_frequency_frames": 0,
+          "invalid_available_frequency_on_active_frames": 0,
+          "invalid_available_frequency_on_inactive_frames": 0,
+          "correct_within35c_frames": 0,
+          "wrong_over35c_frames": 57283,
+          "pitch_available_on_inactive_frames": 0
+        }
+      },
+      "bounded_witness_counts": {
+        "unsupported_offset": 0,
+        "refused_nonpositive_fit": 0,
+        "fit_period_mismatch": 0,
+        "eligible_family_score_rejected": 12,
+        "actual_rerank": 0,
+        "no_eligible_family": 4,
+        "long_fit_refused": 0
+      }
+    },
+    {
+      "id": "weak110-H4-fs48000-phase0.37",
+      "FP": "off",
+      "rate": 48000,
+      "source_Float32_sha256": "8d7d1e50dcfa61e7f12f5327dbcf807e078dd2c3e7725da4ec7e08ea2cfce09c",
+      "truth_Float64_sha256": "70b2d2ce57422303c2db8e8b6e1930f85bf7d6ddf89f929846bae99b52763aad",
+      "publications": 1933,
+      "short_reasons": {
+        "supported": 1761,
+        "no_original_winner": 172
+      },
+      "counters": {
+        "publications": 1933,
+        "later_troughs": 10566,
+        "original_eligible_true": 8785,
+        "eligible_true": 8785,
+        "finite_true": 10566,
+        "nonnegative_true": 10566,
+        "near_true": 8785,
+        "confidence_true": 8790,
+        "score_applicable_true": 10566,
+        "score_pass_true": 0,
+        "multiple_range_true": 10566,
+        "multiple_close_true": 8805,
+        "would_accept_true": 0,
+        "scan_reached_true": 10566,
+        "fit_refined_true": 10566,
+        "fit_positive_true": 10566,
+        "fit_usable_true": 10566,
+        "fit_period_exact_true": 8805,
+        "eligible_family_candidates": 8785,
+        "eligible_family_score_rejected": 8785,
+        "publications_without_eligible_family": 4
+      },
+      "short_fit_status": {
+        "0": 1761
+      },
+      "family_long_fit_status": {
+        "0": 8785
+      },
+      "first_effective_later_reason": {
+        "relative_score": 8785,
+        "near_global_gap": 1781
+      },
+      "confirmation_withdrawals": {
+        "total": 1,
+        "causes": {
+          "selection_unvoiced": 1,
+          "selection_unvoiced_independent": 1,
+          "confidence_below_0.90_independent": 1,
+          "stable_estimates_below2_independent": 1,
+          "stable_count_exactly1": 0,
+          "raw_not_ready_independent": 0,
+          "crossing_conflict_observed_not_a_veto": 0,
+          "at_raw_publication": 1,
+          "withdrawals_with_changed_chosen_integer_lag": 1
+        },
+        "retained_context_count": 1
+      },
+      "confirmation_gap_durations": {
+        "first_available_frame": 1538,
+        "never_acquired": false,
+        "cold_unconfirmed_prefix_frames": 1538,
+        "cold_unconfirmed_prefix_ms": 32.041666666666664,
+        "gap_runs_after_prior_availability": 1,
+        "runs_right_censored_at_transport_end": 1,
+        "partitions": {
+          "whole_transport": {
+            "start_frame": 0,
+            "stop_frame": 63360,
+            "available_frames": 56320,
+            "cold_unconfirmed_prefix_overlap_frames": 1538,
+            "gap_runs_started_here": 1,
+            "gap_runs_overlapping_here": 1,
+            "gap_total_frames": 5502,
+            "gap_maximum_frames": 5502,
+            "gap_total_ms": 114.625,
+            "gap_maximum_ms": 114.625,
+            "runs_continuing_past_partition_end": 0,
+            "runs_unavailable_through_partition_end": 1,
+            "runs_recovered_inside_partition": 0
+          },
+          "active_body": {
+            "start_frame": 0,
+            "stop_frame": 57600,
+            "available_frames": 56062,
+            "cold_unconfirmed_prefix_overlap_frames": 1538,
+            "gap_runs_started_here": 0,
+            "gap_runs_overlapping_here": 0,
+            "gap_total_frames": 0,
+            "gap_maximum_frames": 0,
+            "gap_total_ms": 0.0,
+            "gap_maximum_ms": 0.0,
+            "runs_continuing_past_partition_end": 0,
+            "runs_unavailable_through_partition_end": 0,
+            "runs_recovered_inside_partition": 0
+          },
+          "appended_tail_and_framing": {
+            "start_frame": 57600,
+            "stop_frame": 63360,
+            "available_frames": 258,
+            "cold_unconfirmed_prefix_overlap_frames": 0,
+            "gap_runs_started_here": 1,
+            "gap_runs_overlapping_here": 1,
+            "gap_total_frames": 5502,
+            "gap_maximum_frames": 5502,
+            "gap_total_ms": 114.625,
+            "gap_maximum_ms": 114.625,
+            "runs_continuing_past_partition_end": 0,
+            "runs_unavailable_through_partition_end": 1,
+            "runs_recovered_inside_partition": 0
+          }
+        },
+        "semantics": "Half-open source-frame intervals. Cold prefix ends at first available confirmation regardless of pitch accuracy. Gap start requires a previous available frame. Counts of overlapping body/tail runs are not additive. Appended-tail unavailable evidence is descriptive, not an active-signal failure.",
+        "gaps_are_not_audio_silence_or_callback_misses": true,
+        "quality_acceptance": false
+      },
+      "absolute_pitch_body": {
+        "selection": {
+          "total_frames": 57600,
+          "truth_active_frames": 57600,
+          "truth_inactive_frames": 0,
+          "pitch_available_on_active_frames": 56094,
+          "valid_pitch_available_on_active_frames": 56094,
+          "pitch_unavailable_on_active_frames": 1506,
+          "invalid_available_frequency_frames": 0,
+          "invalid_available_frequency_on_active_frames": 0,
+          "invalid_available_frequency_on_inactive_frames": 0,
+          "correct_within35c_frames": 0,
+          "wrong_over35c_frames": 56094,
+          "pitch_available_on_inactive_frames": 0
+        },
+        "confirmed": {
+          "total_frames": 57600,
+          "truth_active_frames": 57600,
+          "truth_inactive_frames": 0,
+          "pitch_available_on_active_frames": 56062,
+          "valid_pitch_available_on_active_frames": 56062,
+          "pitch_unavailable_on_active_frames": 1538,
+          "invalid_available_frequency_frames": 0,
+          "invalid_available_frequency_on_active_frames": 0,
+          "invalid_available_frequency_on_inactive_frames": 0,
+          "correct_within35c_frames": 0,
+          "wrong_over35c_frames": 56062,
+          "pitch_available_on_inactive_frames": 0
+        },
+        "selected": {
+          "total_frames": 57600,
+          "truth_active_frames": 57600,
+          "truth_inactive_frames": 0,
+          "pitch_available_on_active_frames": 57335,
+          "valid_pitch_available_on_active_frames": 57335,
+          "pitch_unavailable_on_active_frames": 265,
+          "invalid_available_frequency_frames": 0,
+          "invalid_available_frequency_on_active_frames": 0,
+          "invalid_available_frequency_on_inactive_frames": 0,
+          "correct_within35c_frames": 0,
+          "wrong_over35c_frames": 57335,
+          "pitch_available_on_inactive_frames": 0
+        }
+      },
+      "bounded_witness_counts": {
+        "unsupported_offset": 0,
+        "refused_nonpositive_fit": 0,
+        "fit_period_mismatch": 0,
+        "eligible_family_score_rejected": 12,
+        "actual_rerank": 0,
+        "no_eligible_family": 4,
+        "long_fit_refused": 0
+      }
+    },
+    {
+      "id": "weak110-to-pure440-noise0.001-fs44100-phase0.37",
+      "FP": "off",
+      "rate": 44100,
+      "source_Float32_sha256": "461e870fb57df086b91fe1983a077b81f3bcca85f9658960b5eec990b6b2e7f0",
+      "truth_Float64_sha256": "861e48a3138f59959556ba9d304e93fe7d18d2b101318f072aaac3670e283e36",
+      "publications": 1961,
+      "short_reasons": {
+        "supported": 1786,
+        "no_original_winner": 175
+      },
+      "counters": {
+        "publications": 1961,
+        "later_troughs": 10716,
+        "original_eligible_true": 8910,
+        "eligible_true": 8910,
+        "finite_true": 10716,
+        "nonnegative_true": 10716,
+        "near_true": 8910,
+        "confidence_true": 8910,
+        "score_applicable_true": 10716,
+        "score_pass_true": 821,
+        "multiple_range_true": 10716,
+        "multiple_close_true": 8930,
+        "would_accept_true": 821,
+        "scan_reached_true": 8253,
+        "fit_refined_true": 10716,
+        "fit_positive_true": 10716,
+        "fit_usable_true": 10716,
+        "fit_period_exact_true": 8930,
+        "eligible_family_candidates": 8910,
+        "eligible_family_score_rejected": 8089,
+        "actual_rerank_publications": 821,
+        "publications_without_eligible_family": 4
+      },
+      "short_fit_status": {
+        "0": 1786
+      },
+      "family_long_fit_status": {
+        "0": 8910
+      },
+      "first_effective_later_reason": {
+        "relative_score": 6447,
+        "near_global_gap": 985,
+        "accepted": 821,
+        "not_reached_after_acceptance": 2463
+      },
+      "confirmation_withdrawals": {
+        "total": 37,
+        "causes": {
+          "stable_estimates_below2": 36,
+          "selection_unvoiced_independent": 1,
+          "confidence_below_0.90_independent": 1,
+          "stable_estimates_below2_independent": 37,
+          "stable_count_exactly1": 36,
+          "raw_not_ready_independent": 0,
+          "crossing_conflict_observed_not_a_veto": 0,
+          "at_raw_publication": 37,
+          "withdrawals_with_changed_chosen_integer_lag": 37,
+          "withdrawals_with_selected_jump_over35c": 36,
+          "selection_unvoiced": 1
+        },
+        "retained_context_count": 12
+      },
+      "confirmation_gap_durations": {
+        "first_available_frame": 1411,
+        "never_acquired": false,
+        "cold_unconfirmed_prefix_frames": 1411,
+        "cold_unconfirmed_prefix_ms": 31.99546485260771,
+        "gap_runs_after_prior_availability": 37,
+        "runs_right_censored_at_transport_end": 1,
+        "partitions": {
+          "whole_transport": {
+            "start_frame": 0,
+            "stop_frame": 58240,
+            "available_frames": 50489,
+            "cold_unconfirmed_prefix_overlap_frames": 1411,
+            "gap_runs_started_here": 37,
+            "gap_runs_overlapping_here": 37,
+            "gap_total_frames": 6340,
+            "gap_maximum_frames": 5064,
+            "gap_total_ms": 143.7641723356009,
+            "gap_maximum_ms": 114.82993197278911,
+            "runs_continuing_past_partition_end": 0,
+            "runs_unavailable_through_partition_end": 1,
+            "runs_recovered_inside_partition": 36
+          },
+          "active_body": {
+            "start_frame": 0,
+            "stop_frame": 52920,
+            "available_frames": 50233,
+            "cold_unconfirmed_prefix_overlap_frames": 1411,
+            "gap_runs_started_here": 36,
+            "gap_runs_overlapping_here": 36,
+            "gap_total_frames": 1276,
+            "gap_maximum_frames": 58,
+            "gap_total_ms": 28.934240362811792,
+            "gap_maximum_ms": 1.3151927437641724,
+            "runs_continuing_past_partition_end": 0,
+            "runs_unavailable_through_partition_end": 0,
+            "runs_recovered_inside_partition": 36
+          },
+          "appended_tail_and_framing": {
+            "start_frame": 52920,
+            "stop_frame": 58240,
+            "available_frames": 256,
+            "cold_unconfirmed_prefix_overlap_frames": 0,
+            "gap_runs_started_here": 1,
+            "gap_runs_overlapping_here": 1,
+            "gap_total_frames": 5064,
+            "gap_maximum_frames": 5064,
+            "gap_total_ms": 114.82993197278911,
+            "gap_maximum_ms": 114.82993197278911,
+            "runs_continuing_past_partition_end": 0,
+            "runs_unavailable_through_partition_end": 1,
+            "runs_recovered_inside_partition": 0
+          }
+        },
+        "semantics": "Half-open source-frame intervals. Cold prefix ends at first available confirmation regardless of pitch accuracy. Gap start requires a previous available frame. Counts of overlapping body/tail runs are not additive. Appended-tail unavailable evidence is descriptive, not an active-signal failure.",
+        "gaps_are_not_audio_silence_or_callback_misses": true,
+        "quality_acceptance": false
+      },
+      "absolute_pitch_body": {
+        "selection": {
+          "total_frames": 52920,
+          "truth_active_frames": 52920,
+          "truth_inactive_frames": 0,
+          "pitch_available_on_active_frames": 51538,
+          "valid_pitch_available_on_active_frames": 51538,
+          "pitch_unavailable_on_active_frames": 1382,
+          "invalid_available_frequency_frames": 0,
+          "invalid_available_frequency_on_active_frames": 0,
+          "invalid_available_frequency_on_inactive_frames": 0,
+          "correct_within35c_frames": 49965,
+          "wrong_over35c_frames": 1573,
+          "pitch_available_on_inactive_frames": 0
+        },
+        "confirmed": {
+          "total_frames": 52920,
+          "truth_active_frames": 52920,
+          "truth_inactive_frames": 0,
+          "pitch_available_on_active_frames": 50233,
+          "valid_pitch_available_on_active_frames": 50233,
+          "pitch_unavailable_on_active_frames": 2687,
+          "invalid_available_frequency_frames": 0,
+          "invalid_available_frequency_on_active_frames": 0,
+          "invalid_available_frequency_on_inactive_frames": 0,
+          "correct_within35c_frames": 49298,
+          "wrong_over35c_frames": 935,
+          "pitch_available_on_inactive_frames": 0
+        },
+        "selected": {
+          "total_frames": 52920,
+          "truth_active_frames": 52920,
+          "truth_inactive_frames": 0,
+          "pitch_available_on_active_frames": 52677,
+          "valid_pitch_available_on_active_frames": 52677,
+          "pitch_unavailable_on_active_frames": 243,
+          "invalid_available_frequency_frames": 0,
+          "invalid_available_frequency_on_active_frames": 0,
+          "invalid_available_frequency_on_inactive_frames": 0,
+          "correct_within35c_frames": 49327,
+          "wrong_over35c_frames": 3350,
+          "pitch_available_on_inactive_frames": 0
+        }
+      },
+      "bounded_witness_counts": {
+        "unsupported_offset": 0,
+        "refused_nonpositive_fit": 0,
+        "fit_period_mismatch": 0,
+        "eligible_family_score_rejected": 12,
+        "actual_rerank": 12,
+        "no_eligible_family": 4,
+        "long_fit_refused": 0
+      }
+    },
+    {
+      "id": "weak110-to-pure440-noise0-fs44100-phase0.37",
+      "FP": "off",
+      "rate": 44100,
+      "source_Float32_sha256": "e84630c526b828f64317cf17ee5b41cd1bdc12470224479b8b48a70f3793b446",
+      "truth_Float64_sha256": "861e48a3138f59959556ba9d304e93fe7d18d2b101318f072aaac3670e283e36",
+      "publications": 1961,
+      "short_reasons": {
+        "supported": 1786,
+        "no_original_winner": 175
+      },
+      "counters": {
+        "publications": 1961,
+        "later_troughs": 10716,
+        "original_eligible_true": 8910,
+        "eligible_true": 8910,
+        "finite_true": 10716,
+        "nonnegative_true": 10716,
+        "near_true": 8910,
+        "confidence_true": 8910,
+        "score_applicable_true": 10716,
+        "score_pass_true": 872,
+        "multiple_range_true": 10716,
+        "multiple_close_true": 8930,
+        "would_accept_true": 872,
+        "scan_reached_true": 8100,
+        "fit_refined_true": 8116,
+        "fit_positive_true": 8116,
+        "fit_usable_true": 10716,
+        "fit_period_exact_true": 6330,
+        "eligible_family_candidates": 8910,
+        "eligible_family_score_rejected": 8038,
+        "actual_rerank_publications": 872,
+        "eligible_family_long_fit_refused": 2600,
+        "publications_without_eligible_family": 4
+      },
+      "short_fit_status": {
+        "0": 1786
+      },
+      "family_long_fit_status": {
+        "0": 6310,
+        "6": 2600
+      },
+      "first_effective_later_reason": {
+        "relative_score": 6294,
+        "near_global_gap": 934,
+        "accepted": 872,
+        "not_reached_after_acceptance": 2616
+      },
+      "confirmation_withdrawals": {
+        "total": 3,
+        "causes": {
+          "stable_estimates_below2": 2,
+          "selection_unvoiced_independent": 1,
+          "confidence_below_0.90_independent": 1,
+          "stable_estimates_below2_independent": 3,
+          "stable_count_exactly1": 2,
+          "raw_not_ready_independent": 0,
+          "crossing_conflict_observed_not_a_veto": 0,
+          "at_raw_publication": 3,
+          "withdrawals_with_changed_chosen_integer_lag": 3,
+          "withdrawals_with_selected_jump_over35c": 2,
+          "selection_unvoiced": 1
+        },
+        "retained_context_count": 3
+      },
+      "confirmation_gap_durations": {
+        "first_available_frame": 1411,
+        "never_acquired": false,
+        "cold_unconfirmed_prefix_frames": 1411,
+        "cold_unconfirmed_prefix_ms": 31.99546485260771,
+        "gap_runs_after_prior_availability": 3,
+        "runs_right_censored_at_transport_end": 1,
+        "partitions": {
+          "whole_transport": {
+            "start_frame": 0,
+            "stop_frame": 58240,
+            "available_frames": 51707,
+            "cold_unconfirmed_prefix_overlap_frames": 1411,
+            "gap_runs_started_here": 3,
+            "gap_runs_overlapping_here": 3,
+            "gap_total_frames": 5122,
+            "gap_maximum_frames": 5064,
+            "gap_total_ms": 116.14512471655328,
+            "gap_maximum_ms": 114.82993197278911,
+            "runs_continuing_past_partition_end": 0,
+            "runs_unavailable_through_partition_end": 1,
+            "runs_recovered_inside_partition": 2
+          },
+          "active_body": {
+            "start_frame": 0,
+            "stop_frame": 52920,
+            "available_frames": 51451,
+            "cold_unconfirmed_prefix_overlap_frames": 1411,
+            "gap_runs_started_here": 2,
+            "gap_runs_overlapping_here": 2,
+            "gap_total_frames": 58,
+            "gap_maximum_frames": 29,
+            "gap_total_ms": 1.3151927437641724,
+            "gap_maximum_ms": 0.6575963718820862,
+            "runs_continuing_past_partition_end": 0,
+            "runs_unavailable_through_partition_end": 0,
+            "runs_recovered_inside_partition": 2
+          },
+          "appended_tail_and_framing": {
+            "start_frame": 52920,
+            "stop_frame": 58240,
+            "available_frames": 256,
+            "cold_unconfirmed_prefix_overlap_frames": 0,
+            "gap_runs_started_here": 1,
+            "gap_runs_overlapping_here": 1,
+            "gap_total_frames": 5064,
+            "gap_maximum_frames": 5064,
+            "gap_total_ms": 114.82993197278911,
+            "gap_maximum_ms": 114.82993197278911,
+            "runs_continuing_past_partition_end": 0,
+            "runs_unavailable_through_partition_end": 1,
+            "runs_recovered_inside_partition": 0
+          }
+        },
+        "semantics": "Half-open source-frame intervals. Cold prefix ends at first available confirmation regardless of pitch accuracy. Gap start requires a previous available frame. Counts of overlapping body/tail runs are not additive. Appended-tail unavailable evidence is descriptive, not an active-signal failure.",
+        "gaps_are_not_audio_silence_or_callback_misses": true,
+        "quality_acceptance": false
+      },
+      "absolute_pitch_body": {
+        "selection": {
+          "total_frames": 52920,
+          "truth_active_frames": 52920,
+          "truth_inactive_frames": 0,
+          "pitch_available_on_active_frames": 51538,
+          "valid_pitch_available_on_active_frames": 51538,
+          "pitch_unavailable_on_active_frames": 1382,
+          "invalid_available_frequency_frames": 0,
+          "invalid_available_frequency_on_active_frames": 0,
+          "invalid_available_frequency_on_inactive_frames": 0,
+          "correct_within35c_frames": 51154,
+          "wrong_over35c_frames": 384,
+          "pitch_available_on_inactive_frames": 0
+        },
+        "confirmed": {
+          "total_frames": 52920,
+          "truth_active_frames": 52920,
+          "truth_inactive_frames": 0,
+          "pitch_available_on_active_frames": 51451,
+          "valid_pitch_available_on_active_frames": 51451,
+          "pitch_unavailable_on_active_frames": 1469,
+          "invalid_available_frequency_frames": 0,
+          "invalid_available_frequency_on_active_frames": 0,
+          "invalid_available_frequency_on_inactive_frames": 0,
+          "correct_within35c_frames": 51096,
+          "wrong_over35c_frames": 355,
+          "pitch_available_on_inactive_frames": 0
+        },
+        "selected": {
+          "total_frames": 52920,
+          "truth_active_frames": 52920,
+          "truth_inactive_frames": 0,
+          "pitch_available_on_active_frames": 52676,
+          "valid_pitch_available_on_active_frames": 52676,
+          "pitch_unavailable_on_active_frames": 244,
+          "invalid_available_frequency_frames": 0,
+          "invalid_available_frequency_on_active_frames": 0,
+          "invalid_available_frequency_on_inactive_frames": 0,
+          "correct_within35c_frames": 51125,
+          "wrong_over35c_frames": 1551,
+          "pitch_available_on_inactive_frames": 0
+        }
+      },
+      "bounded_witness_counts": {
+        "unsupported_offset": 0,
+        "refused_nonpositive_fit": 0,
+        "fit_period_mismatch": 0,
+        "eligible_family_score_rejected": 12,
+        "actual_rerank": 12,
+        "no_eligible_family": 4,
+        "long_fit_refused": 12
+      }
+    },
+    {
+      "id": "pure-H4-physical440",
+      "FP": "off",
+      "rate": 44100,
+      "source_Float32_sha256": "87790c69ee0892d5f6e37e9cfadf04dd7d9bacba895d9c93f707ae5cc2f608a1",
+      "truth_Float64_sha256": "a01c6bdaf8ba9eb65a1c970fc9c31172fd0f8a4f10b243fb696b8f28e8acd28e",
+      "publications": 1961,
+      "short_reasons": {
+        "supported": 1786,
+        "no_original_winner": 175
+      },
+      "counters": {
+        "publications": 1961,
+        "later_troughs": 10716,
+        "original_eligible_true": 8905,
+        "eligible_true": 8905,
+        "finite_true": 10716,
+        "nonnegative_true": 10716,
+        "near_true": 8905,
+        "confidence_true": 8910,
+        "score_applicable_true": 10716,
+        "score_pass_true": 0,
+        "multiple_range_true": 10716,
+        "multiple_close_true": 8930,
+        "would_accept_true": 0,
+        "scan_reached_true": 10716,
+        "fit_refined_true": 7159,
+        "fit_positive_true": 7159,
+        "fit_usable_true": 10716,
+        "fit_period_exact_true": 5375,
+        "eligible_family_candidates": 8905,
+        "eligible_family_score_rejected": 8905,
+        "eligible_family_long_fit_refused": 3556,
+        "publications_without_eligible_family": 5
+      },
+      "short_fit_status": {
+        "0": 1786
+      },
+      "family_long_fit_status": {
+        "0": 5349,
+        "6": 3556
+      },
+      "first_effective_later_reason": {
+        "relative_score": 8905,
+        "near_global_gap": 1811
+      },
+      "confirmation_withdrawals": {
+        "total": 1,
+        "causes": {
+          "selection_unvoiced": 1,
+          "selection_unvoiced_independent": 1,
+          "confidence_below_0.90_independent": 1,
+          "stable_estimates_below2_independent": 1,
+          "stable_count_exactly1": 0,
+          "raw_not_ready_independent": 0,
+          "crossing_conflict_observed_not_a_veto": 0,
+          "at_raw_publication": 1,
+          "withdrawals_with_changed_chosen_integer_lag": 1
+        },
+        "retained_context_count": 1
+      },
+      "confirmation_gap_durations": {
+        "first_available_frame": 1411,
+        "never_acquired": false,
+        "cold_unconfirmed_prefix_frames": 1411,
+        "cold_unconfirmed_prefix_ms": 31.99546485260771,
+        "gap_runs_after_prior_availability": 1,
+        "runs_right_censored_at_transport_end": 1,
+        "partitions": {
+          "whole_transport": {
+            "start_frame": 0,
+            "stop_frame": 58240,
+            "available_frames": 51765,
+            "cold_unconfirmed_prefix_overlap_frames": 1411,
+            "gap_runs_started_here": 1,
+            "gap_runs_overlapping_here": 1,
+            "gap_total_frames": 5064,
+            "gap_maximum_frames": 5064,
+            "gap_total_ms": 114.82993197278911,
+            "gap_maximum_ms": 114.82993197278911,
+            "runs_continuing_past_partition_end": 0,
+            "runs_unavailable_through_partition_end": 1,
+            "runs_recovered_inside_partition": 0
+          },
+          "active_body": {
+            "start_frame": 0,
+            "stop_frame": 52920,
+            "available_frames": 51509,
+            "cold_unconfirmed_prefix_overlap_frames": 1411,
+            "gap_runs_started_here": 0,
+            "gap_runs_overlapping_here": 0,
+            "gap_total_frames": 0,
+            "gap_maximum_frames": 0,
+            "gap_total_ms": 0.0,
+            "gap_maximum_ms": 0.0,
+            "runs_continuing_past_partition_end": 0,
+            "runs_unavailable_through_partition_end": 0,
+            "runs_recovered_inside_partition": 0
+          },
+          "appended_tail_and_framing": {
+            "start_frame": 52920,
+            "stop_frame": 58240,
+            "available_frames": 256,
+            "cold_unconfirmed_prefix_overlap_frames": 0,
+            "gap_runs_started_here": 1,
+            "gap_runs_overlapping_here": 1,
+            "gap_total_frames": 5064,
+            "gap_maximum_frames": 5064,
+            "gap_total_ms": 114.82993197278911,
+            "gap_maximum_ms": 114.82993197278911,
+            "runs_continuing_past_partition_end": 0,
+            "runs_unavailable_through_partition_end": 1,
+            "runs_recovered_inside_partition": 0
+          }
+        },
+        "semantics": "Half-open source-frame intervals. Cold prefix ends at first available confirmation regardless of pitch accuracy. Gap start requires a previous available frame. Counts of overlapping body/tail runs are not additive. Appended-tail unavailable evidence is descriptive, not an active-signal failure.",
+        "gaps_are_not_audio_silence_or_callback_misses": true,
+        "quality_acceptance": false
+      },
+      "absolute_pitch_body": {
+        "selection": {
+          "total_frames": 52920,
+          "truth_active_frames": 52920,
+          "truth_inactive_frames": 0,
+          "pitch_available_on_active_frames": 51538,
+          "valid_pitch_available_on_active_frames": 51538,
+          "pitch_unavailable_on_active_frames": 1382,
+          "invalid_available_frequency_frames": 0,
+          "invalid_available_frequency_on_active_frames": 0,
+          "invalid_available_frequency_on_inactive_frames": 0,
+          "correct_within35c_frames": 51538,
+          "wrong_over35c_frames": 0,
+          "pitch_available_on_inactive_frames": 0
+        },
+        "confirmed": {
+          "total_frames": 52920,
+          "truth_active_frames": 52920,
+          "truth_inactive_frames": 0,
+          "pitch_available_on_active_frames": 51509,
+          "valid_pitch_available_on_active_frames": 51509,
+          "pitch_unavailable_on_active_frames": 1411,
+          "invalid_available_frequency_frames": 0,
+          "invalid_available_frequency_on_active_frames": 0,
+          "invalid_available_frequency_on_inactive_frames": 0,
+          "correct_within35c_frames": 51509,
+          "wrong_over35c_frames": 0,
+          "pitch_available_on_inactive_frames": 0
+        },
+        "selected": {
+          "total_frames": 52920,
+          "truth_active_frames": 52920,
+          "truth_inactive_frames": 0,
+          "pitch_available_on_active_frames": 52696,
+          "valid_pitch_available_on_active_frames": 52696,
+          "pitch_unavailable_on_active_frames": 224,
+          "invalid_available_frequency_frames": 0,
+          "invalid_available_frequency_on_active_frames": 0,
+          "invalid_available_frequency_on_inactive_frames": 0,
+          "correct_within35c_frames": 52696,
+          "wrong_over35c_frames": 0,
+          "pitch_available_on_inactive_frames": 0
+        }
+      },
+      "bounded_witness_counts": {
+        "unsupported_offset": 0,
+        "refused_nonpositive_fit": 0,
+        "fit_period_mismatch": 0,
+        "eligible_family_score_rejected": 12,
+        "actual_rerank": 0,
+        "no_eligible_family": 5,
+        "long_fit_refused": 12
+      }
+    },
+    {
+      "id": "pure-440-fs48000-phase0.37",
+      "FP": "off",
+      "rate": 48000,
+      "source_Float32_sha256": "0feb83a862345275266846ba1e31822c11c6d0c5f832c170c14a79e1f8706aab",
+      "truth_Float64_sha256": "6affb87d5072a53da902bb4c4f0c10e27ef2740d716904a3b241256100e0c18a",
+      "publications": 1933,
+      "short_reasons": {
+        "supported": 1762,
+        "no_original_winner": 171
+      },
+      "counters": {
+        "publications": 1933,
+        "later_troughs": 10572,
+        "original_eligible_true": 8790,
+        "eligible_true": 8790,
+        "finite_true": 10572,
+        "nonnegative_true": 10572,
+        "near_true": 8790,
+        "confidence_true": 8790,
+        "score_applicable_true": 10572,
+        "score_pass_true": 0,
+        "multiple_range_true": 10572,
+        "multiple_close_true": 8810,
+        "would_accept_true": 0,
+        "scan_reached_true": 10572,
+        "fit_refined_true": 8835,
+        "fit_positive_true": 8835,
+        "fit_usable_true": 10572,
+        "fit_period_exact_true": 7073,
+        "eligible_family_candidates": 8790,
+        "eligible_family_score_rejected": 8790,
+        "eligible_family_long_fit_refused": 1737,
+        "publications_without_eligible_family": 4
+      },
+      "short_fit_status": {
+        "0": 1762
+      },
+      "family_long_fit_status": {
+        "0": 7053,
+        "6": 1737
+      },
+      "first_effective_later_reason": {
+        "relative_score": 8790,
+        "near_global_gap": 1782
+      },
+      "confirmation_withdrawals": {
+        "total": 1,
+        "causes": {
+          "selection_unvoiced": 1,
+          "selection_unvoiced_independent": 1,
+          "confidence_below_0.90_independent": 1,
+          "stable_estimates_below2_independent": 1,
+          "stable_count_exactly1": 0,
+          "raw_not_ready_independent": 0,
+          "crossing_conflict_observed_not_a_veto": 0,
+          "at_raw_publication": 1,
+          "withdrawals_with_changed_chosen_integer_lag": 1
+        },
+        "retained_context_count": 1
+      },
+      "confirmation_gap_durations": {
+        "first_available_frame": 1538,
+        "never_acquired": false,
+        "cold_unconfirmed_prefix_frames": 1538,
+        "cold_unconfirmed_prefix_ms": 32.041666666666664,
+        "gap_runs_after_prior_availability": 1,
+        "runs_right_censored_at_transport_end": 1,
+        "partitions": {
+          "whole_transport": {
+            "start_frame": 0,
+            "stop_frame": 63360,
+            "available_frames": 56352,
+            "cold_unconfirmed_prefix_overlap_frames": 1538,
+            "gap_runs_started_here": 1,
+            "gap_runs_overlapping_here": 1,
+            "gap_total_frames": 5470,
+            "gap_maximum_frames": 5470,
+            "gap_total_ms": 113.95833333333333,
+            "gap_maximum_ms": 113.95833333333333,
+            "runs_continuing_past_partition_end": 0,
+            "runs_unavailable_through_partition_end": 1,
+            "runs_recovered_inside_partition": 0
+          },
+          "active_body": {
+            "start_frame": 0,
+            "stop_frame": 57600,
+            "available_frames": 56062,
+            "cold_unconfirmed_prefix_overlap_frames": 1538,
+            "gap_runs_started_here": 0,
+            "gap_runs_overlapping_here": 0,
+            "gap_total_frames": 0,
+            "gap_maximum_frames": 0,
+            "gap_total_ms": 0.0,
+            "gap_maximum_ms": 0.0,
+            "runs_continuing_past_partition_end": 0,
+            "runs_unavailable_through_partition_end": 0,
+            "runs_recovered_inside_partition": 0
+          },
+          "appended_tail_and_framing": {
+            "start_frame": 57600,
+            "stop_frame": 63360,
+            "available_frames": 290,
+            "cold_unconfirmed_prefix_overlap_frames": 0,
+            "gap_runs_started_here": 1,
+            "gap_runs_overlapping_here": 1,
+            "gap_total_frames": 5470,
+            "gap_maximum_frames": 5470,
+            "gap_total_ms": 113.95833333333333,
+            "gap_maximum_ms": 113.95833333333333,
+            "runs_continuing_past_partition_end": 0,
+            "runs_unavailable_through_partition_end": 1,
+            "runs_recovered_inside_partition": 0
+          }
+        },
+        "semantics": "Half-open source-frame intervals. Cold prefix ends at first available confirmation regardless of pitch accuracy. Gap start requires a previous available frame. Counts of overlapping body/tail runs are not additive. Appended-tail unavailable evidence is descriptive, not an active-signal failure.",
+        "gaps_are_not_audio_silence_or_callback_misses": true,
+        "quality_acceptance": false
+      },
+      "absolute_pitch_body": {
+        "selection": {
+          "total_frames": 57600,
+          "truth_active_frames": 57600,
+          "truth_inactive_frames": 0,
+          "pitch_available_on_active_frames": 56094,
+          "valid_pitch_available_on_active_frames": 56094,
+          "pitch_unavailable_on_active_frames": 1506,
+          "invalid_available_frequency_frames": 0,
+          "invalid_available_frequency_on_active_frames": 0,
+          "invalid_available_frequency_on_inactive_frames": 0,
+          "correct_within35c_frames": 56094,
+          "wrong_over35c_frames": 0,
+          "pitch_available_on_inactive_frames": 0
+        },
+        "confirmed": {
+          "total_frames": 57600,
+          "truth_active_frames": 57600,
+          "truth_inactive_frames": 0,
+          "pitch_available_on_active_frames": 56062,
+          "valid_pitch_available_on_active_frames": 56062,
+          "pitch_unavailable_on_active_frames": 1538,
+          "invalid_available_frequency_frames": 0,
+          "invalid_available_frequency_on_active_frames": 0,
+          "invalid_available_frequency_on_inactive_frames": 0,
+          "correct_within35c_frames": 56062,
+          "wrong_over35c_frames": 0,
+          "pitch_available_on_inactive_frames": 0
+        },
+        "selected": {
+          "total_frames": 57600,
+          "truth_active_frames": 57600,
+          "truth_inactive_frames": 0,
+          "pitch_available_on_active_frames": 57316,
+          "valid_pitch_available_on_active_frames": 57316,
+          "pitch_unavailable_on_active_frames": 284,
+          "invalid_available_frequency_frames": 0,
+          "invalid_available_frequency_on_active_frames": 0,
+          "invalid_available_frequency_on_inactive_frames": 0,
+          "correct_within35c_frames": 57316,
+          "wrong_over35c_frames": 0,
+          "pitch_available_on_inactive_frames": 0
+        }
+      },
+      "bounded_witness_counts": {
+        "unsupported_offset": 0,
+        "refused_nonpositive_fit": 0,
+        "fit_period_mismatch": 0,
+        "eligible_family_score_rejected": 12,
+        "actual_rerank": 0,
+        "no_eligible_family": 4,
+        "long_fit_refused": 12
+      }
+    }
+  ],
+  "limits": [
+    "All cases synthetic and exact existing fixture bytes; no private vocal recording/listening or hardware",
+    "No policy/threshold/cadence/history/queue changes",
+    "First bounded numeric witnesses are early publications, not a steady-state proof",
+    "Long fitted scores are diagnostic only; all-long-fit-must-refine would remove existing44.1k rescues where helper refuses negative minima",
+    "No CPU/latency/zero-callback-miss or production acceptance",
+    "Future selection candidates require the whole74controls and additionalfractionalnulls; this7case diagnosis is not a no-regression qualification"
+  ],
+  "selected_early_witnesses": [
+    {
+      "id": "weak110-H4-fs48000-phase0.37",
+      "FP": "production",
+      "category": "eligible_family_score_rejected",
+      "witness": {
+        "frame": 1506,
+        "samples_seen": 1507,
+        "estimate_sample": 1507,
+        "original_short_lag": 109,
+        "actual_chosen_lag": 109,
+        "actual_selection_hz": 439.9816752234503,
+        "confirmed_available": false,
+        "confirmed_hz": 0,
+        "stable_estimates": 1,
+        "short_reason": "supported",
+        "short": {
+          "a": 0.002161247226542296,
+          "b": 0.0001950087974328438,
+          "c": 0.00153086088844869,
+          "period": 109.09545261316302,
+          "displacement": 0.09545261316302223,
+          "selected_offset": 0.0954526131630189,
+          "physical_clipped": false,
+          "offset_supported": true,
+          "fit_attempted": true,
+          "fit_status": 0,
+          "fit_refined": true,
+          "fit_usable": true,
+          "fit_value": 0.00017996579161451803,
+          "fit_offset": 0.09545261316302223,
+          "fit_positive": true,
+          "fit_period_exact": true
+        },
+        "global_minimum": 0.0001950087974328438,
+        "predicted_chosen_lag": 109,
+        "predicted_period": 109.09545261316302,
+        "predicted_confidence": 0.9998049912025672,
+        "actual_OFF_period": 109.09545261316302,
+        "later": {
+          "lag": 436,
+          "a": 0.0031712288380695386,
+          "b": 0.00028914547122816796,
+          "c": 0.0007122987851993156,
+          "finite": true,
+          "nonnegative": true,
+          "near": true,
+          "confidence": true,
+          "original_eligible": true,
+          "eligible": true,
+          "score_applicable": true,
+          "score_pass": false,
+          "four_center": 0.0011565818849126718,
+          "score_margin": -0.0009766160932981537,
+          "period": 436.37197488263774,
+          "displacement": 0.37197488263771633,
+          "physical_clipped": false,
+          "multiple": 4,
+          "fit_status": 0,
+          "fit_refined": true,
+          "fit_positive": true,
+          "fit_usable": true,
+          "fit_value": 6.0480416770479283e-05,
+          "fit_offset": 0.37197488263771633,
+          "fit_period_exact": true,
+          "multiple_range": true,
+          "distance_cents": 0.03902056682570605,
+          "multiple_close": true,
+          "would_accept": false,
+          "scan_reached": true,
+          "effective_reason": "relative_score"
+        }
+      }
+    },
+    {
+      "id": "pure-440-fs48000-phase0.37",
+      "FP": "production",
+      "category": "eligible_family_score_rejected",
+      "witness": {
+        "frame": 1506,
+        "samples_seen": 1507,
+        "estimate_sample": 1507,
+        "original_short_lag": 109,
+        "actual_chosen_lag": 109,
+        "actual_selection_hz": 440.01387745788236,
+        "confirmed_available": false,
+        "confirmed_hz": 0,
+        "stable_estimates": 1,
+        "short_reason": "supported",
+        "short": {
+          "a": 0.0019452405214890858,
+          "b": 1.4167394575253266e-05,
+          "c": 0.0013702034533145243,
+          "period": 109.08746850738703,
+          "displacement": 0.08746850738703246,
+          "selected_offset": 0.0874685073870296,
+          "physical_clipped": false,
+          "offset_supported": true,
+          "fit_attempted": true,
+          "fit_status": 0,
+          "fit_refined": true,
+          "fit_usable": true,
+          "fit_value": 1.5929860638922355e-06,
+          "fit_offset": 0.08746850738703246,
+          "fit_positive": true,
+          "fit_period_exact": true
+        },
+        "global_minimum": 1.4167394575253266e-05,
+        "predicted_chosen_lag": 109,
+        "predicted_period": 109.08746850738703,
+        "predicted_confidence": 0.9999858326054247,
+        "actual_OFF_period": 109.08746850738703,
+        "later": {
+          "lag": 436,
+          "a": 0.0031073438098456105,
+          "b": 0.00025204464987947005,
+          "c": 0.0006827921294329803,
+          "finite": true,
+          "nonnegative": true,
+          "near": true,
+          "confidence": true,
+          "original_eligible": true,
+          "eligible": true,
+          "score_applicable": true,
+          "score_pass": false,
+          "four_center": 0.0010081785995178802,
+          "score_margin": -0.001006585613453988,
+          "period": 436.3689162002836,
+          "displacement": 0.36891620028361005,
+          "physical_clipped": false,
+          "multiple": 4,
+          "fit_status": 0,
+          "fit_refined": true,
+          "fit_positive": true,
+          "fit_usable": true,
+          "fit_value": 2.8430551547202736e-05,
+          "fit_offset": 0.36891620028361005,
+          "fit_period_exact": true,
+          "multiple_range": true,
+          "distance_cents": 0.07554885885273699,
+          "multiple_close": true,
+          "would_accept": false,
+          "scan_reached": true,
+          "effective_reason": "relative_score"
+        }
+      }
+    }
+  ],
+  "public_summary_policy": "All per-case reason counts, gap durations, absolute pitch metrics and source/truth hashes retained. Full bounded witness sets and confirmation contexts are in ignored raw case records; only two early factor-four examples appear here and do not establish steady-state repair."
+}

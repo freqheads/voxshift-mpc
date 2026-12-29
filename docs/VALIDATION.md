@@ -100,6 +100,12 @@ passes its 270-capture synthetic cohort under both FP policies. It improves the
 Harmonic errors, unavailable evidence, listening and callback-budget acceptance
 remain separate; this result does not promote rolling to the default renderer.
 
+The separate [harmonic-selection diagnosis](../evidence/adaptive73/REPORT.md)
+and [refined-score experiment](../evidence/adaptive74/REPORT.md) examine known-F0
+accuracy and pitch-evidence continuity. Their source and failed quality gates
+remain in the research archive. They do not change the shipping selector or
+establish fewer callback misses, lower monitoring delay or an audible repair.
+
 The current rolling source limits pitch analysis to **70 Hz–15 kHz** while
 preserving the audible signal's bandwidth. Its model re-entry correction starts
 from a newly captured model when the previous correction has fully released;

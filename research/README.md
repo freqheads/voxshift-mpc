@@ -22,6 +22,8 @@ for the content-free archive catalog and reproduction requirements.
 | Callback CPU improvements | [Efficiency study](legacy-docs/CPU_EFFICIENCY20.md) |
 | Adaptive harmonic selection | [Experiment and API](adaptive71/README.md) · [Measured results and limits](../evidence/adaptive71/REPORT.md) |
 | Low-note model eligibility | [Experiment and API](adaptive72/README.md) · [Measured results and limits](../evidence/adaptive72/REPORT.md) |
+| Harmonic rejection and confirmation gaps | [Diagnostic API](adaptive73/README.md) · [Observed causes and limits](../evidence/adaptive73/REPORT.md) |
+| Refined harmonic-score extension | [Experiment and API](adaptive74/README.md) · [Rejection screen and retained failures](../evidence/adaptive74/REPORT.md) |
 | Early formant work | [Study overview](legacy-docs/FORMANT_STUDY.md) |
 | First formant study | [Results](legacy-docs/FORMANT100_RESULTS.md) · [API](legacy-docs/FORMANT100_API.md) |
 | Second formant study | [Results](legacy-docs/FORMANT200_RESULTS.md) · [API](legacy-docs/FORMANT200_API.md) |
