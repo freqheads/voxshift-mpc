@@ -160,6 +160,8 @@ after each completed case, including failures. See
 [published evidence policy](../../docs/RESEARCH_EVIDENCE.md).
 
 The separate [render-floor proposal](../adaptive72/HYPOTHESIS.md) investigates
-the model-boundary problem exposed by corrected low-note tracking. It is source
-reviewed only, uncompiled and untested, and does not change this experiment's
-source, thresholds or retained failed gates.
+the model-boundary problem exposed by corrected low-note tracking. Its
+[completed experimental measurements](../../evidence/adaptive72/REPORT.md)
+record the gate-policy gains, remaining model-carrier regressions and unrun
+qualification gates. They do not change this experiment's source, thresholds
+or retained failed tracker gates.
