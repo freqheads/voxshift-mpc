@@ -1,0 +1,150 @@
+{
+  "schema": "voxshift-adaptive73-prospective-fractional-null-grid-v1",
+  "status": "source_prepared_in_memory_checks_only_no_DSP_capture",
+  "scope": "Separate future candidate-qualification panel; does not alter the seven-case42-capture diagnostic73 scope.",
+  "module": {
+    "path": "research/adaptive73/fractional_nulls73.py",
+    "sha256": "97505b44fe3c775b34bb94ab0a9f5e6bfaeed6541df496a01f1cc899a9bf0a4d"
+  },
+  "guide": {
+    "path": "research/adaptive73/FRACTIONAL_NULLS.md",
+    "sha256": "d950fc9d1f2c9e35e68d7d97e9b30c51ba638310481ea06c2cbce80bf4af6ad2"
+  },
+  "tools": {
+    "package": "freqheads-dsp-lab",
+    "version": "1.2.0.dev36",
+    "source_commit": "3160e600016fb92effabd4c3dd222598dac817c8"
+  },
+  "API": {
+    "SPECS": "80 ordered named recipe dictionaries",
+    "generate": "generate(spec) -> contiguous little-endian Float32[frames,2], Float64[frames], finite JSON recipe",
+    "PURE400_CASES": [
+      "pure400-fs44100-phase0",
+      "pure400-fs44100-phase0.17",
+      "pure400-fs44100-phase0.37",
+      "pure400-fs44100-phase0.73"
+    ]
+  },
+  "grid": {
+    "main": {
+      "n": 80,
+      "phi_fractions": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          3,
+          8
+        ]
+      ],
+      "rates": [
+        44100,
+        48000
+      ],
+      "phase_cycles": [
+        0.0,
+        0.17,
+        0.37,
+        0.73
+      ],
+      "cases": 72,
+      "all_longer_period_multiples_2_to_8_in_search": true
+    },
+    "quarter_witness": {
+      "n": 110,
+      "phi_fraction": [
+        1,
+        4
+      ],
+      "rates": [
+        44100,
+        48000
+      ],
+      "phase_cycles": [
+        0.0,
+        0.17,
+        0.37,
+        0.73
+      ],
+      "cases": 8,
+      "in_search_multiples": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "out_of_search_multiples": [
+        7,
+        8
+      ],
+      "named400Hz44100": "T110.25,4T441 nominal samples; physicalF0 remains400Hz"
+    }
+  },
+  "signal": {
+    "body_seconds": 1.2,
+    "zero_tail_seconds": 0.12,
+    "block": 128,
+    "left_peak_amplitude": 0.2,
+    "right_gain_before_Float32": 0.81,
+    "noise": false,
+    "fade": false,
+    "normalization": false,
+    "phase_expression": "DSP Lab tone(time_axis(rate,body)+phase_cycles/Float64_hz,Float64_hz,.2)",
+    "frequency_expression": "Float64 rounding of exact rational Fs/(n+phi)",
+    "truth": "Authored physical sinusoidF0 in body,0 in appended zeros; neverFs/(k*(n+phi))",
+    "truth_sent_to_processor": false,
+    "integer_lag_geometry_descriptive_only": true,
+    "Float32_bitwise_periodicity_asserted": false
+  },
+  "in_memory_validation": {
+    "cases_generated": 80,
+    "generation_calls": 160,
+    "unique_source_hashes": 80,
+    "distinct_truth_hashes": 20,
+    "finite_JSON": true,
+    "contiguous_dtypes_and_shapes": true,
+    "exact_zero_tail_and_framing": true,
+    "deterministic_second_generation_exact": true,
+    "named400_controls_checked": 4,
+    "source_truth_identity_manifest_sha256": "a12d5cd2eafac9fad185039e8be0dbcf9632e46f3356fdaaaf93f4805a9ddeaf",
+    "arrays_written": false,
+    "compiled": false,
+    "captured": false,
+    "renderer_called": false,
+    "tracker_called": false,
+    "CPU_timing": false,
+    "device": false
+  },
+  "future_gate": "Freeze these80 recipes with all original74 controls before candidate qualification under bothFP; retain all startup/tail/unavailable/newly-wrong/lost-correct outcomes and require nonvacuous intended benefit.",
+  "cleanup": "All generated arrays existed only in one in-memory fixture-check operation. No audio/trace/binary files or process scratch were generated; only source, guide and this scalar policy record are retained."
+}

@@ -33,6 +33,14 @@ Current published records include:
 - [Low-note model-gate experiment](../evidence/adaptive72/REPORT.md), which
   separates fewer model interruptions from remaining carrier errors, tail
   timing and unqualified listening/CPU behavior.
+- [Harmonic-rejection and confirmation-gap diagnosis](../evidence/adaptive73/REPORT.md),
+  which observes the unchanged tracker, identifies the tested 48 kHz rejection
+  predicate and separates unavailable pitch evidence from audio or callback
+  interruptions.
+- [Refined harmonic-score extension](../evidence/adaptive74/REPORT.md), which
+  tests an isolated selector against known fundamentals and fractional-period
+  pure tones. Absolute errors, continuity regressions and the reporting-only
+  failed attempt remain visible; this is not production or deadline acceptance.
 
 Historical recipes and reports can refer to full local plans, source snapshots,
 captures or result files listed in the catalog. Those references establish
