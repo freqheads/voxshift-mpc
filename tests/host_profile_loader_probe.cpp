@@ -3,6 +3,7 @@
 #define main voxshift_unused_sdk_main
 #include "../scripts/host-sim/host_sim.cpp"
 #undef main
+#include <array>
 #include <stdexcept>
 #if !defined(_WIN32)
 #include <sys/resource.h>
@@ -18,7 +19,15 @@ VstIntPtr profile(Plug& plugin, int field) {
 }
 void check(Plug& plugin, bool enabled, int sessions, bool active) {
     require(plugin.e->uniqueID == (('F' << 24) | ('z' << 16) | ('h' << 8) | 'R'), "Native UID changed");
-    require(plugin.e->numParams == 13 && plugin.e->numPrograms == 7, "Native schema changed");
+    require(plugin.e->numParams == 14 && plugin.e->numPrograms == 7, "Native14/7 schema changed");
+    // The dynamic ABI exposes names/order, while the compiled native probe
+    // separately checks the original thirteen stable IDs and appended live ID.
+    constexpr std::array<const char*,14> names{"Output","Pitch","Formant","Link","Mode","Drive","Mix","Bypass",
+        "Output Meter L","Output Meter R","Preset","Output Clip L","Output Clip R","Live"};
+    for(std::size_t index=0;index<names.size();++index)
+        require(getStr(plugin.e,effGetParamName,VstInt32(index))==names[index],"Native parameter name/order changed");
+    require(getParam(plugin.e,13)==0.f,"Appended native Live must default off");
+    require(disp(plugin.e,effCanBeAutomated,13)==0,"Appended native Live must remain non-automatable");
     require(profile(plugin, 0) == (enabled ? 1 : 0), "Profile capability differs");
     if (!enabled) return;
     require(profile(plugin, 1) == (active ? 1 : 0), "Profile readiness differs");

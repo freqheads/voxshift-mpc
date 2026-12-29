@@ -16,6 +16,32 @@ import realtime_native
 
 
 class SelectedRendererTemplate(unittest.TestCase):
+    def test_known_mono_layout_recovers_exact_live_stereo_revision(self):
+        current = (ROOT / 'plugins/VoxShift/src/VoxShift.cpp').read_text()
+        stereo = realtime_native._research_pre_mono_wrapper_source(current)
+        self.assertEqual(hashlib.sha256(stereo.encode()).hexdigest(),
+                         '07d5682eb1fed33cb30010e7ad435d07e237490d975ba1c8a53ff740efc6607f')
+        self.assertNotIn('processingChannels_', stereo)
+        self.assertNotIn('prepareForChannels', stereo)
+        self.assertIn('auto live=mpc::boolParam("live","Live",false);', stereo)
+        self.assertEqual(realtime_native._research_pre_mono_wrapper_source(stereo), stereo)
+        for project in (realtime_native.research_host_macro0_wrapper_source,
+                        realtime_native.research_macro0_wrapper_source,
+                        realtime_native.research_wrapper_source):
+            with self.subTest(projection=project.__name__):
+                self.assertEqual(project(current), project(stereo))
+
+    def test_unknown_mono_layout_revision_is_rejected(self):
+        current = (ROOT / 'plugins/VoxShift/src/VoxShift.cpp').read_text()
+        for before, after in (
+                ('unsigned processingChannels_=2;', 'unsigned processingChannels_=1;'),
+                ('channels!=1&&channels!=2', 'channels!=1&&channels!=3'),
+                ('prepareForChannels(sr,maxFrames,processingChannels_);',
+                 'prepareForChannels(sr,maxFrames,2);')):
+            self.assertEqual(current.count(before), 1)
+            with self.subTest(anchor=before), self.assertRaises(ValueError):
+                realtime_native.research_wrapper_source(current.replace(before, after))
+
     def test_selected_wrapper_preserves_frozen_research_template(self):
         current = (ROOT / 'plugins/VoxShift/src/VoxShift.cpp').read_text()
         historical = realtime_native.research_wrapper_source(current)
@@ -67,10 +93,11 @@ class SelectedRendererTemplate(unittest.TestCase):
     def test_unknown_selector_revision_is_rejected(self):
         current = (ROOT / 'plugins/VoxShift/src/VoxShift.cpp').read_text()
         for before, after in (
-                ('voxshift_detail::prepareSelectedEngine(engine_,float(sr));',
-                 'voxshift_detail::anotherPreparation(engine_,float(sr));'),
+                ('voxshift_detail::prepareSelectedEngine(engine_,float(sr),channels);',
+                 'voxshift_detail::anotherPreparation(engine_,float(sr),channels);'),
                 ('voxshift_detail::declaredTailSamples', 'anotherTail'),
                 ('voxshift_detail::SelectedEngine engine_;', 'AnotherEngine engine_;')):
+            self.assertEqual(current.count(before), 1)
             with self.subTest(anchor=before), self.assertRaises(ValueError):
                 realtime_native.research_wrapper_source(current.replace(before, after))
 

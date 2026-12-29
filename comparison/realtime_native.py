@@ -425,8 +425,68 @@ def validate_observation(value, observer_version=1):
     return value
 
 
+def _research_pre_mono_wrapper_source(text):
+    """Recover the exact pre-mono Live wrapper from its one known revision.
+
+    Current native/VST3 layout setup belongs to production. Historical research
+    generation deliberately keeps its frozen stereo wrapper and thirteen-parameter
+    native ABI. This is an exact source projection, not a general C++ rewrite:
+    both the input revision and the recovered Live wrapper are hash-checked.
+    """
+    if 'void prepareForChannels(double sr,int maxFrames,unsigned channels){' not in text:
+        return text
+    if hashlib.sha256(text.encode()).hexdigest() != 'a81fe4131b93f1e570716a04b01b122efbd1e913a63bf28eb67c313db1c76ae9':
+        raise ValueError('Unexpected mono-layout wrapper revision')
+    replacements = (
+        ('#include <stdexcept>\n', ''),
+        ('    // Serialized host setup, not a sound parameter or saved-state field.\n'
+         '    // Native MPC advertises stereo; explicit mono hosts prepare one DSP lane.\n'
+         '    unsigned processingChannels_=2;\n', ''),
+        ('    void renderUnavailablePitchAnalysis(mpc::ProcessContext& ctx)const noexcept{',
+         '    static void renderUnavailablePitchAnalysis(mpc::ProcessContext& ctx)noexcept{'),
+        ('            // The prepared layout remains authoritative even if a caller\n'
+         '            // supplies an unused second pointer during failure containment.\n'
+         '            const float inputR=processingChannels_==1?inputL:\n'
+         '                (ctx.inputs&&ctx.numInputs>1&&ctx.inputs[1]?ctx.inputs[1][i]:inputL);',
+         '            const float inputR=ctx.inputs&&ctx.numInputs>1&&ctx.inputs[1]?ctx.inputs[1][i]:inputL;'),
+        ('            plugin->renderUnavailablePitchAnalysis(ctx);return;',
+         '            renderUnavailablePitchAnalysis(ctx);return;'),
+        ('    unsigned processingChannels()const noexcept{return processingChannels_;}\n'
+         '    // Call only with processing suspended. sr is Hz; maxFrames is the host\'s\n'
+         '    // maximum callback size; channels is exactly1 or2. Invalid channel counts\n'
+         '    // throw before changing state. A successful call prepares/resets the DSP,\n'
+         '    // route and meters; callbacks never select layouts from transient pointers.\n'
+         '    void prepareForChannels(double sr,int maxFrames,unsigned channels){\n'
+         '        if(channels!=1&&channels!=2)throw std::invalid_argument("VoxShift requires one or two processing channels");',
+         '    void prepare(double sr,int maxFrames)override{'),
+        ('        voxshift_detail::prepareSelectedEngine(engine_,float(sr),channels);\n'
+         '        processingChannels_=channels;',
+         '        voxshift_detail::prepareSelectedEngine(engine_,float(sr));'),
+        ('    void prepare(double sr,int maxFrames)override{\n'
+         '        // New SDK instances retain stereo. An SDK lazy rate reprepare after\n'
+         '        // explicit mono preparation must retain that configured layout.\n'
+         '        prepareForChannels(sr,maxFrames,processingChannels_);\n'
+         '    }\n', ''),
+        ('            const float r=processingChannels_==1?l:\n'
+         '                (ctx.inputs&&ctx.numInputs>1&&ctx.inputs[1]?ctx.inputs[1][i]:l);',
+         '            const float r=ctx.inputs&&ctx.numInputs>1&&ctx.inputs[1]?ctx.inputs[1][i]:l;'),
+        ('            if(processingChannels_==1)b=a;\n', ''),
+        ('            if(processingChannels_==1)directR=directL;\n', ''),
+        ('            if(ctx.outputs&&ctx.numOutputs>0&&ctx.outputs[0])ctx.outputs[0][i]=a;',
+         '            if(ctx.numOutputs>0&&ctx.outputs[0])ctx.outputs[0][i]=a;'),
+        ('            if(ctx.outputs&&ctx.numOutputs>1&&ctx.outputs[1])ctx.outputs[1][i]=b;',
+         '            if(ctx.numOutputs>1&&ctx.outputs[1])ctx.outputs[1][i]=b;'),
+    )
+    for before, after in replacements:
+        text = replace_once(text, before, after)
+    if hashlib.sha256(text.encode()).hexdigest() != '07d5682eb1fed33cb30010e7ad435d07e237490d975ba1c8a53ff740efc6607f':
+        raise ValueError('Unexpected pre-mono Live wrapper projection')
+    return text
+
+
 def research_host_macro0_wrapper_source(text):
     """Remove only the known ten flat native host38 diagnostic sections."""
+    text = _research_pre_mono_wrapper_source(text)
     # Production Live/state-v4 controls must not alter historical research
     # generation. Admit this exact revision, then use the explicit old freeze.
     if 'auto live=mpc::boolParam("live","Live",false);' in text:

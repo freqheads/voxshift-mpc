@@ -35,7 +35,14 @@ from candidate_host import DEFAULTS, PARAMETERS, render as render_native
 SUFFIX = '.dylib' if sys.platform == 'darwin' else '.dll' if sys.platform == 'win32' else '.so'
 BUNDLE = ROOT / 'desktop/build/VoxShift_artefacts/Release/VST3/VoxShift.vst3'
 NATIVE = ROOT / 'plugins/VoxShift/build/native' / ('voxshift' + SUFFIX)
-HOST_KEYS = ('output_db', 'pitch_st', 'formant_st', 'link', 'mode', 'drive', 'mix', 'bypass')
+AUDIO_HOST_KEYS = ('output_db', 'pitch_st', 'formant_st', 'link', 'mode', 'drive', 'mix', 'bypass')
+HOST_KEYS = (*AUDIO_HOST_KEYS, 'live')
+# The native renderer keeps its original eight physical sound controls. Live
+# uses its existing explicit latency selector and is read back at appended 13;
+# none of the released sound/control/telemetry indices move.
+NATIVE_PARAMETER_NAMES = (
+    'Output', 'Pitch', 'Formant', 'Link', 'Mode', 'Drive', 'Mix', 'Bypass',
+    'Output Meter L', 'Output Meter R', 'Preset', 'Output Clip L', 'Output Clip R', 'Live')
 CONTROL_ORDER = ['Link=0', 'Output', 'Pitch', 'Formant', 'Mode', 'Drive', 'Mix',
                  'Bypass', 'Link=requested', 'read_all']
 PROGRAMS = ('Neutral', 'Deep House', 'High Double', 'Dark Formant', 'Hard Tune', 'Robot C5', 'Linked Tape')
@@ -76,12 +83,19 @@ def fixture(rate):
 
 
 def normalized_controls(physical):
-    return {key: float(np.float32((physical[name] - lower) / (upper - lower)))
-            for key, (name, lower, upper) in zip(HOST_KEYS, PARAMETERS)}
+    controls = {key: float(np.float32((physical[name] - lower) / (upper - lower)))
+                for key, (name, lower, upper) in zip(AUDIO_HOST_KEYS, PARAMETERS)}
+    live = float(physical.get('Live', 0))
+    if live not in (0., 1.):
+        raise ValueError('Live must be explicitly Off or On')
+    controls['live'] = live
+    return controls
 
 
 def linked_snapshot(normalized):
     """Canonical bulk coordinates; enabling Link adopts Pitch for both knobs."""
+    if set(normalized) != set(HOST_KEYS):
+        raise ValueError('Every VST3 control, including Live, must be explicit')
     accepted = dict(normalized)
     if accepted['link'] >= .5:
         accepted['formant_st'] = accepted['pitch_st']
@@ -92,8 +106,69 @@ def native_controls(normalized):
     # The requested normalized Float is exactly representable in a Python
     # double. Decode it without display-text quantization; native render's
     # physical->normalized setter then delivers that same Float.
+    if set(normalized) != set(HOST_KEYS):
+        raise ValueError('Native comparison requires the accepted Live control')
     return {name: lower + normalized[key] * (upper - lower)
-            for key, (name, lower, upper) in zip(HOST_KEYS, PARAMETERS)}
+            for key, (name, lower, upper) in zip(AUDIO_HOST_KEYS, PARAMETERS)}
+
+
+def native_latency_policy(normalized):
+    if set(normalized) != set(HOST_KEYS) or normalized['live'] not in (0., 1.):
+        raise ValueError('Native comparison requires an accepted boolean Live control')
+    return 'adaptive' if normalized['live'] == 1. else 'fixed'
+
+
+def native_snapshot(manifest):
+    """Read the current native schema, preserving its original 13 fields."""
+    snapshot = manifest['ui_snapshot']
+    if tuple(item['index'] for item in snapshot) != tuple(range(14)):
+        raise ValueError('Current native snapshot must retain the original 13 fields and Live at 13')
+    if tuple(item['name'] for item in snapshot) != NATIVE_PARAMETER_NAMES:
+        raise ValueError('Native parameter names/order changed')
+    controls = {key: manifest['readback'][parameter[0]]['normalized']
+                for key, parameter in zip(AUDIO_HOST_KEYS, PARAMETERS)}
+    controls['live'] = float(snapshot[13]['normalized'])
+    return controls
+
+
+class HostControlContract(unittest.TestCase):
+    """Consumer mapping checks; actual plugin acceptance remains below."""
+
+    def test_live_is_explicit_without_changing_original_sound_controls(self):
+        fixed = normalized_controls(DEFAULTS)
+        live = normalized_controls({**DEFAULTS, 'Live': 1})
+        self.assertEqual(set(fixed), set(HOST_KEYS))
+        self.assertEqual(fixed['live'], 0.)
+        self.assertEqual(live['live'], 1.)
+        self.assertEqual({key: live[key] for key in AUDIO_HOST_KEYS},
+                         {key: fixed[key] for key in AUDIO_HOST_KEYS})
+        self.assertEqual(native_controls(fixed), native_controls(live))
+        self.assertEqual(set(native_controls(live)), set(DEFAULTS))
+        self.assertEqual(native_latency_policy(fixed), 'fixed')
+        self.assertEqual(native_latency_policy(live), 'adaptive')
+
+    def test_incomplete_or_nonboolean_live_is_not_silently_dropped(self):
+        incomplete = normalized_controls(DEFAULTS)
+        del incomplete['live']
+        for mapping in (linked_snapshot, native_controls, native_latency_policy):
+            with self.subTest(mapping=mapping.__name__), self.assertRaises(ValueError):
+                mapping(incomplete)
+        with self.assertRaises(ValueError):
+            normalized_controls({**DEFAULTS, 'Live': .5})
+
+    def test_native_snapshot_reads_appended_live_and_preserves_original13_order(self):
+        accepted = normalized_controls({**DEFAULTS, 'Live': 1})
+        manifest = {
+            'readback': {parameter[0]: {'normalized': accepted[key]}
+                         for key, parameter in zip(AUDIO_HOST_KEYS, PARAMETERS)},
+            'ui_snapshot': [dict(index=index, name=name, normalized=1. if index == 13 else 0.)
+                            for index, name in enumerate(NATIVE_PARAMETER_NAMES)]}
+        self.assertEqual(native_snapshot(manifest), accepted)
+        # This current-artifact check does not alter legacy 13-float saved-state
+        # readers. An old native binary cannot certify the new Live contract.
+        manifest['ui_snapshot'] = manifest['ui_snapshot'][:13]
+        with self.assertRaises(ValueError):
+            native_snapshot(manifest)
 
 
 @unittest.skipUnless(BUNDLE.is_dir() and NATIVE.is_file() and importlib.util.find_spec('pedalboard'),
@@ -116,9 +191,10 @@ class VST3Host(unittest.TestCase):
                               'pedalboard': importlib.metadata.version('pedalboard')},
             'native_sha256': cls.native_identity, 'vst3_bundle_sha256': cls.bundle_identity,
             'source_sha256': {name: sha256(ROOT / name) for name in files},
-            'acceptance': 'Native/export reset=False cohorts require exact complete interleaved little-endian float32 output bytes without gain/delay/polarity fitting or compensation, finite samples, exact normalized Float readbacks and declared 2048-sample latency. Saved-state replay separately requires exact complete output after the same public reset=True initialization; its actual callback delivery and reset policy are recorded in the state check.',
+            'acceptance': 'Native/export reset=False cohorts require exact complete interleaved little-endian float32 output bytes without gain/delay/polarity fitting or compensation, finite samples and exact normalized Float readbacks including Live. Live off requires 2048-sample latency. Separate Live-on controls require zero for neutral Transpose and 2048 for shifted processing, with the same accepted policy in both formats. Saved-state replay separately requires exact complete output after the same public reset=True initialization; its actual callback delivery and reset policy are recorded in the state check.',
             'input_policy': 'Locally generated synthetic asymmetric harmonic vocal-like stereo,4096 leading zero frames, half-second body,8192 chronological zero tail; no recordings/resampling/normalization',
             'link_policy': 'Link ON snaps visible Formant to exact normalized Pitch; a changed linked gesture makes both coordinates equal the primary control through full endpoints; Link OFF retains both positions. Bulk native/export cases use the explicitly recorded accepted equal-coordinate snapshot.',
+            'live_policy': 'Default Off; appended native index 13/VST3 audio index 8. Every current host/state snapshot includes Live; the native renderer keeps its original eight-control API and delivers Live through its explicit fixed/adaptive selector with actual index 13 readback. Legacy 13-float state readers are unchanged.',
             'scope': 'Actual exported VST3 hosted on this computer, compared with actual native library; no device, GUI touch, deadline or other-platform claim',
             'checks': [], 'failures': [], 'test_methods': [],
         }
@@ -168,8 +244,9 @@ class VST3Host(unittest.TestCase):
         self.assertEqual(plugin.name, 'VoxShift')
         parameters = plugin.parameters
         self.assertEqual(set(parameters), set(HOST_KEYS) | {'program'})
+        self.assertEqual(float(parameters['live'].raw_value), 0., 'Fresh VST3 must default Live off')
         # The host's synthetic program parameter is distinct from the eight
-        # audio controls and can overwrite them; select it before all setters.
+        # sound controls plus Live; select it before all setters.
         parameters['program'].raw_value = program / (len(PROGRAMS) - 1)
         self.assertEqual(parameters['program'].string_value, PROGRAMS[program])
         # Whole snapshots use equal linked coordinates before enabling Link.
@@ -184,12 +261,12 @@ class VST3Host(unittest.TestCase):
         self.assertEqual(delivered, accepted, 'Actual VST3 normalized delivery differs from the exact accepted linked snapshot')
         return plugin, delivered
 
-    def host_audio(self, plugin, source, rate, block, *, reset=False):
+    def host_audio(self, plugin, source, rate, block, *, reset=False, expected_latency=2048):
         output = plugin(source.T.copy(), rate, buffer_size=block, reset=reset)
         output = np.asarray(output, dtype=np.float32).T.copy()
         self.assertEqual(output.shape, source.shape)
         self.assertTrue(np.isfinite(output).all(), 'Nonfinite actual VST3 output')
-        self.assertEqual(plugin.reported_latency_samples, 2048)
+        self.assertEqual(plugin.reported_latency_samples, expected_latency)
         return output
 
     def state_replay_snapshot(self, plugin, restored):
@@ -206,28 +283,32 @@ class VST3Host(unittest.TestCase):
             'scope': 'Public complete-state restore into a second real instance; host stream ordering applies. '
                      'This is state-replay evidence, not a direct component-state decoder or proof from a live controller cache.'}
 
-    def compare_case(self, name, source, rate, block, normalized, program=0):
+    def compare_case(self, name, source, rate, block, normalized, program=0, *, expected_latency=2048):
         accepted = linked_snapshot(normalized)
         row = {'case': name, 'sample_rate': rate, 'block_size': block,
                'frames': len(source), 'program': program, 'input_sha256': audio_hash(source),
-               'requested_normalized': normalized, 'accepted_normalized': accepted}
+               'requested_normalized': normalized, 'accepted_normalized': accepted,
+               'expected_latency_samples': expected_latency,
+               'native_latency_policy_requested': native_latency_policy(accepted)}
         with audio_workspace() as temporary:
             try:
                 plugin, delivered = self.load(normalized, program)
-                actual = self.host_audio(plugin, source, rate, block)
+                actual = self.host_audio(plugin, source, rate, block, expected_latency=expected_latency)
                 expected, native = render_native(NATIVE, source, rate, block, native_controls(accepted),
-                                                 program=program, control_order=CONTROL_ORDER)
-                native_delivered = {key: native['readback'][parameter[0]]['normalized']
-                                    for key, parameter in zip(HOST_KEYS, PARAMETERS)}
+                                                 program=program, control_order=CONTROL_ORDER,
+                                                 latency_policy=native_latency_policy(accepted))
+                native_delivered = native_snapshot(native)
                 row.update(vst3_normalized=delivered, native_normalized=native_delivered,
                            vst3_latency_samples=int(plugin.reported_latency_samples),
                            native_latency_samples=native['reported_latency_samples'],
+                           native_latency_policy=native['latency_policy'],
                            vst3_output_sha256=audio_hash(actual), native_output_sha256=audio_hash(expected),
                            output_bytes=len(raw_bytes(actual)))
                 (temporary / 'vst3.f32').write_bytes(raw_bytes(actual))
                 (temporary / 'native.f32').write_bytes(raw_bytes(expected))
                 self.assertEqual(native_delivered, delivered, 'Native and VST3 normalized controls differ')
-                self.assertEqual(native['reported_latency_samples'], 2048)
+                self.assertEqual(native['latency_policy']['effective'], native_latency_policy(accepted))
+                self.assertEqual(native['reported_latency_samples'], expected_latency)
                 exact = raw_bytes(expected) == raw_bytes(actual)
                 row['exact'] = exact
                 if not exact:
@@ -287,8 +368,61 @@ class VST3Host(unittest.TestCase):
                 'neutral_precursor_nonzero_components': precursor_nonzero,
                 'bypassed_dry_exact_analytic_delay': True, 'analytic_dry_sha256': audio_hash(expected_dry)})
             self.save()
+            live = self.compare_case('live-neutral-impulse', source, 48000, 128,
+                                     normalized_controls({**DEFAULTS, 'Live': 1}), expected_latency=0)
+            captured['live_neutral'] = live
+            self.assertEqual([int(np.argmax(np.abs(live[:, channel]))) for channel in (0, 1)], [0, 0])
+            live_dry = self.compare_case('live-bypassed-impulse', source, 48000, 128,
+                normalized_controls({**DEFAULTS, 'Live': 1, 'Mix': 0, 'Bypass': 1}), expected_latency=0)
+            captured['live_dry'] = live_dry
+            self.assertEqual(raw_bytes(live_dry), raw_bytes(source),
+                             'Live-on neutral Bypass must have the exact unbuffered dry timeline')
+            captured['live_shifted'] = self.compare_case('live-shifted-impulse', source, 48000, 128,
+                normalized_controls({**DEFAULTS, 'Live': 1, 'Pitch': 7, 'Formant': -3}), expected_latency=2048)
+            self.report['checks'].append({'case': 'actual-host-live-analytic-latency', 'exact': True,
+                'accepted_live': 1., 'neutral_reported_samples': 0, 'neutral_peak_frames': [0, 0],
+                'bypassed_dry_exact_unbuffered': True, 'analytic_dry_sha256': audio_hash(source),
+                'shifted_reported_samples': 2048,
+                'native_comparison_policy': 'Explicit adaptive policy in native and accepted Live=1 in VST3; complete output bytes remain exact.'})
+            self.save()
         except BaseException as error:
             self.retain_postcondition_failure('latency', error, captured)
+            raise
+
+    def test_03_actual_host_live_state_roundtrip(self):
+        if current_thread() is not main_thread():
+            self.skipTest('Pedalboard controller/state delivery requires the main thread')
+        normalized = normalized_controls({**DEFAULTS, 'Live': 1})
+        first, delivered = self.load(normalized)
+        restored = load_plugin(BUNDLE)
+        captured = {}
+        try:
+            source = fixture(48000)
+            captured['delivery'] = self.host_audio(first, source, 48000, 128, expected_latency=0)
+            saved, replayed, probe = self.state_replay_snapshot(first, restored)
+            self.assertEqual(delivered, normalized)
+            self.assertEqual(replayed, normalized, 'Current VST3 state did not restore Live on')
+            self.assertGreater(len(saved), 0)
+            self.assertEqual(bytes(restored.raw_state), saved)
+            captured['first'] = self.host_audio(first, source, 48000, 128, reset=True, expected_latency=0)
+            captured['restored'] = self.host_audio(restored, source, 48000, 128, reset=True, expected_latency=0)
+            self.assertEqual(raw_bytes(captured['first']), raw_bytes(captured['restored']),
+                             'Live-on complete state changed output after identical public resets')
+            self.assertEqual(bytes(first.raw_state), saved)
+            self.assertEqual(bytes(restored.raw_state), saved)
+            self.report['checks'].append({'case': 'actual-host-live-state', 'exact': True,
+                'sample_rate': 48000, 'block_size': 128, 'frames': len(source),
+                'input_sha256': audio_hash(source), 'accepted_normalized': normalized,
+                'delivered_normalized': delivered, 'state_replayed_normalized': replayed,
+                'state_replay': probe, 'state_bytes': len(saved),
+                'state_sha256': hashlib.sha256(saved).hexdigest(),
+                'first_output_sha256': audio_hash(captured['first']),
+                'restored_output_sha256': audio_hash(captured['restored']),
+                'reported_latency_samples': 0,
+                'lifecycle': 'Live=1 set before first preparation; state serialized/replayed on main; both complete renders use reset=True with no fitted delay/gain.'})
+            self.save()
+        except BaseException as error:
+            self.retain_postcondition_failure('live-state', error, captured)
             raise
 
     def exercise_edited_state_roundtrip(self, first, restored):
@@ -741,11 +875,13 @@ class VST3Host(unittest.TestCase):
             self.assertTrue(np.isfinite(actual).all())
             self.assertEqual(plugin.reported_latency_samples, 2048)
             expected, native = render_native(NATIVE, duplicated, 48000, 128,
-                                            native_controls(normalized), control_order=CONTROL_ORDER)
+                                            native_controls(normalized), control_order=CONTROL_ORDER,
+                                            latency_policy=native_latency_policy(normalized))
             captured['native_stereo'] = expected
-            native_delivered = {key: native['readback'][parameter[0]]['normalized']
-                                for key, parameter in zip(HOST_KEYS, PARAMETERS)}
+            native_delivered = native_snapshot(native)
             self.assertEqual(delivered, native_delivered)
+            self.assertEqual(native['latency_policy']['effective'], native_latency_policy(normalized))
+            self.assertEqual(native['reported_latency_samples'], 2048)
             self.assertEqual(raw_bytes(actual), raw_bytes(expected[:, :1]),
                              'Actual mono VST3 differs from canonical duplicated-input native left output')
             self.report['checks'].append({'case': 'actual-host-mono', 'exact': True,
@@ -754,6 +890,7 @@ class VST3Host(unittest.TestCase):
                 'vst3_output_sha256': audio_hash(actual), 'native_left_output_sha256': audio_hash(expected[:, :1]),
                 'requested_normalized': normalized, 'vst3_normalized': delivered,
                 'native_normalized': native_delivered, 'reported_latency_samples': 2048,
+                'native_latency_policy': native['latency_policy'],
                 'channel_policy': 'mono VST3 input compared with native stereo input duplicated from mono; exact left output'})
             self.save()
         except BaseException as error:
