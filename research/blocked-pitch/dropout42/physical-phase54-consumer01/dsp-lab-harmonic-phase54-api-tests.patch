@@ -1,0 +1,75 @@
+--- /dev/null
++++ b/tests/runtime_harmonic_phase_alignment_api.cpp
+@@ -0,0 +1,72 @@
++// Direct public-API controls. Source prepared only; separate execution required.
++#include <dsp_lab/runtime_harmonic_phase_alignment.hpp>
++#include <array>
++#include <cmath>
++#include <complex>
++#include <cstdio>
++#include <cstdlib>
++#include <limits>
++
++namespace {
++using K=dsp_lab::runtime::HarmonicPhaseAlignment<2>;
++using C=K::Complex;
++using Values=std::array<C,2>;
++using Peaks=std::array<double,2>;
++void check(bool okay,const char* label){if(!okay){std::fprintf(stderr,"%s\n",label);std::exit(1);}}
++double residual(C reference,C raw,unsigned harmonic,double coordinate){
++    return std::abs(std::arg(raw*std::polar(1.,K::tau*harmonic*coordinate)*std::conj(reference))/K::tau);
++}
++} // namespace
++
++int main(){
++    const Peaks one{1.,1.};const Values reference{C{1.,0.},C{-1.,0.}};
++    const C unit=std::polar(1.,.37);const Values raw{unit,-unit};
++    const auto referenceCopy=reference,rawCopy=raw;
++    for(unsigned harmonic:{1u,2u,64u}){
++        const double seed=.137;
++        const auto a=K::align(reference,one,raw,one,harmonic,seed,K::Bounds{});
++        check(a.qualified()&&a.contributingChannels==2,"coherent antiphase");
++        check(std::abs(a.deltaCoordinate)<=.5/harmonic+1.e-14,"nearest-root interval");
++        for(unsigned ch=0;ch<2;++ch)
++            check(residual(reference[ch],raw[ch],harmonic,seed+a.deltaCoordinate)<2.e-12,"physical phase sign/root");
++    }
++    check(reference==referenceCopy&&raw==rawCopy,"input arrays unchanged");
++    for(double phase:{-.49,.49}){
++        const Values target{std::polar(1.,K::tau*phase),std::polar(1.,K::tau*phase)};
++        const Values zeroPhase{C{1.,0.},C{1.,0.}};
++        const auto a=K::align(target,one,zeroPhase,one,2,0.,K::Bounds{});
++        check(a.qualified()&&std::abs(a.deltaCoordinate-phase/2.)<1.e-14,"positive/negative root branch");
++    }
++    const Values silence{};const Peaks zero{};
++    check(K::align(silence,zero,silence,zero,1,0.,K::Bounds{}).status==K::Status::unavailable,"all silent unavailable");
++    const Values quietRight{C{1.,0.},C{0.,0.}};const Peaks quietRightPeak{1.,0.};
++    const auto oneChannel=K::align(quietRight,quietRightPeak,quietRight,quietRightPeak,1,.1,K::Bounds{});
++    check(oneChannel.qualified()&&oneChannel.contributingChannels==1,"both sides quiet channel skipped");
++    const Values same{C{1.,0.},C{1.,0.}};
++    check(K::align(same,one,quietRight,quietRightPeak,1,0.,K::Bounds{}).status==K::Status::unavailable,"one-sided missing channel unavailable");
++    const Values conflicting{C{1.,0.},C{0.,1.}};
++    check(K::align(same,one,conflicting,one,1,0.,K::Bounds{}).status==K::Status::incoherent,"conflicting stereo rejected");
++    check(K::align(silence,one,same,one,1,0.,K::Bounds{}).status==K::Status::unavailable,"cancelled old partial unavailable");
++    const Values weak{C{1.e-4,0.},C{1.e-4,0.}};
++    check(K::align(weak,one,weak,one,1,0.,K::Bounds{}).status==K::Status::unavailable,"relative floor");
++    const Values atFloor{C{1.e-12,0.},C{1.e-12,0.}};const Peaks floorPeak{1.e-12,1.e-12};
++    check(K::align(atFloor,floorPeak,atFloor,floorPeak,1,0.,K::Bounds{}).status==K::Status::unavailable,"absolute floor endpoint");
++    check(K::align(same,one,same,one,0,0.,K::Bounds{}).status==K::Status::invalidInput,"zero harmonic");
++    check(K::align(same,one,same,one,1,std::numeric_limits<double>::quiet_NaN(),K::Bounds{}).status==K::Status::invalidInput,"nonfinite seed");
++    Values bad=same;bad[1]=C{std::numeric_limits<double>::infinity(),0.};
++    check(K::align(bad,one,same,one,1,0.,K::Bounds{}).status==K::Status::invalidInput,"nonfinite coefficient");
++    Peaks negative=one;negative[0]=-1.;
++    check(K::align(same,negative,same,one,1,0.,K::Bounds{}).status==K::Status::invalidInput,"negative peak");
++    check(K::align(same,zero,same,one,1,0.,K::Bounds{}).status==K::Status::invalidInput,"peak must bound coefficient");
++    auto bounds=K::Bounds{};bounds.minimumMagnitude=-1.;
++    check(K::align(same,one,same,one,1,0.,bounds).status==K::Status::invalidInput,"negative magnitude bound");
++    bounds={};bounds.minimumRelativeMagnitude=0.;
++    check(K::align(same,one,same,one,1,0.,bounds).status==K::Status::invalidInput,"relative bound0");
++    bounds={};bounds.minimumRelativeMagnitude=1.1;
++    check(K::align(same,one,same,one,1,0.,bounds).status==K::Status::invalidInput,"relative bound above1");
++    bounds={};bounds.minimumCoherence=1.1;
++    check(K::align(same,one,same,one,1,0.,bounds).status==K::Status::invalidInput,"coherence above1");
++    bounds={};bounds.maximumChannelErrorCycles=.5;
++    check(K::align(same,one,same,one,1,0.,bounds).status==K::Status::invalidInput,"phase bound halfturn");
++    return 0;
++}

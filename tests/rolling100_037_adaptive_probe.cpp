@@ -1,5 +1,6 @@
 // Actual RealtimeEngine synthetic integration checks. No host or private audio.
 #include "LowLatencyVoiceEngine.h"
+#include "adaptive_upper_boundary_checks.h"
 #include <cstdlib>
 #include <cstring>
 #include <iomanip>
@@ -20,6 +21,7 @@ struct Fixture{
     std::string name;double rate=48000.,hz=220.,amplitude=.2,seconds=.12;
     Stereo stereo=Stereo::mono;bool adaptive=true,provisional=true,stableReference=false,weakFundamental=false;
 };
+
 struct Summary{
     std::string name;double rate=0.,truth=0.;
     std::uint64_t frames=0,firstModel=0,firstCorrectModel=0,firstProvisionalModel=0,firstConfirmedModel=0;
@@ -31,6 +33,7 @@ struct Summary{
     std::uint64_t futureReads=0,staleReads=0,filterFailures=0,modelFailures=0,referenceInvalid=0;
     std::uint64_t streamHash=1469598103934665603ULL,allocationCalls=0,deallocationCalls=0;
     int pitchWindow=0,latency=-1,finalReferenceChannel=0;bool adaptive=false,finite=true,supportHonest=true,scoreHonest=true;
+    UpperBoundaryPublications boundary;
     void print()const{
         std::cout<<"{\"name\":\""<<name<<"\",\"rate\":"<<rate<<",\"declared_source_fundamental_hz\":"<<truth
           <<",\"frames\":"<<frames<<",\"first_model_sample\":"<<firstModel<<",\"first_correct_model_sample\":"<<firstCorrectModel
@@ -51,7 +54,8 @@ struct Summary{
           <<",\"deallocation_calls\":"<<deallocationCalls<<",\"pitch_window\":"<<pitchWindow<<",\"latency_samples\":"<<latency
           <<",\"adaptive\":"<<(adaptive?"true":"false")<<",\"final_reference_channel\":"<<finalReferenceChannel
           <<",\"finite\":"<<(finite?"true":"false")<<",\"support_honest\":"<<(supportHonest?"true":"false")
-          <<",\"scores_honest\":"<<(scoreHonest?"true":"false")<<"}";
+          <<",\"scores_honest\":"<<(scoreHonest?"true":"false")<<",\"upper_boundary_publications\":";
+        boundary.print();std::cout<<"}";
     }
 };
 void input(const Fixture& f,std::size_t n,float& l,float& r){
@@ -81,6 +85,7 @@ Summary run(const Fixture& f,std::size_t block=37){
     for(std::size_t begin=0;begin<s.frames;begin+=block)for(std::size_t n=begin;n<std::min<std::size_t>(s.frames,begin+block);++n){
         float l,r,ol,orr;input(f,n,l,r);engine.tick(l,r,ol,orr,controls);
         const auto o=engine.observation();const auto stems=engine.stems();
+        if(f.adaptive)s.boundary.add(engine.lastLocalPitchEvidence(),f.hz,std::size_t(std::ceil(f.rate/1000.)));
         hash(s.streamHash,ol);hash(s.streamHash,orr);hash(s.streamHash,o.sourceHz);hash(s.streamHash,double(o.pitchSource));
         hash(s.streamHash,o.pitchEvidenceOldestAgeSamples);hash(s.streamHash,o.sourceSupportOldestAgeSamples);
         s.finite&=std::isfinite(ol)&&std::isfinite(orr)&&std::isfinite(o.sourceHz)&&std::isfinite(o.pitchEvidenceOldestAgeSamples);
@@ -159,6 +164,10 @@ int main(){
     {Fixture f;f.name="weak-fundamental-dominant-fourth";f.hz=110.;f.weakFundamental=true;cases.push_back(run(f));}
     {Fixture f;f.name="bounded-eight-transient";f.hz=187.5;f.stereo=Stereo::boundedTransient;f.stableReference=true;cases.push_back(run(f));}
     for(double rate:{8000.,44100.,96000.,192000.}){Fixture f;f.name="rate-"+std::to_string(int(rate))+"-800";f.rate=rate;f.hz=800.;f.seconds=.06;cases.push_back(run(f));}
+    for(double rate:{44100.,88200.}) {
+        Fixture f;f.name="upper-boundary-"+std::to_string(int(rate))+"-confirmed-only";
+        f.rate=rate;f.hz=1000.;f.provisional=false;f.stableReference=true;cases.push_back(run(f,128));
+    }
     bool finite=true,history=true,noAllocation=true,scores=true;
     for(const auto& s:cases){finite&=s.finite;history&=s.supportHonest&&!s.futureReads&&!s.staleReads&&!s.filterFailures&&!s.modelFailures&&s.latency==0;
         noAllocation&=!s.allocationCalls&&!s.deallocationCalls;scores&=s.scoreHonest;}

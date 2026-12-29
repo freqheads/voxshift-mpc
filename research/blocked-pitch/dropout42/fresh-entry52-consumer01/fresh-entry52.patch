@@ -1,0 +1,53 @@
+--- research/blocked-pitch/dropout42/natural-chronology50-consumer01/src/LowLatencyVoiceEngine.h
++++ research/blocked-pitch/dropout42/fresh-entry52-consumer01/src/LowLatencyVoiceEngine.h
+@@ -142,6 +142,28 @@
+ #endif
+ #if VOXSHIFT_RESEARCH_SETTLED_GENERATION_READS && (VOXSHIFT_RUNTIME_PROFILE == 0 || VOXSHIFT_RESEARCH_CERTIFIED_PERIODIC)
+ #error Settled_generation_reads_require_nonzero_runtime_profile_and_ordinary_periodic_tables
++#endif
++
++// SOURCE-ONLY fresh-entry52 ablation; no production default change.
++#ifndef VOXSHIFT_TEST_FRESH_ENTRY52
++#define VOXSHIFT_TEST_FRESH_ENTRY52 0
++#endif
++#if VOXSHIFT_TEST_FRESH_ENTRY52 != 0 && VOXSHIFT_TEST_FRESH_ENTRY52 != 1
++#error VOXSHIFT_TEST_FRESH_ENTRY52_requires_0_or_1
++#endif
++#if VOXSHIFT_TEST_FRESH_ENTRY52
++#if !defined(VOXSHIFT_REALTIME_TEST_ACCESS) || !VOXSHIFT_REALTIME_TEST_ACCESS || !VOXSHIFT_TEST_APPLIED_PITCH48
++#error Fresh_entry52_requires_explicit_realtime_test_access_and_applied48_views
++#endif
++#if VOXSHIFT_RUNTIME_PROFILE != 3 || VOXSHIFT_RESEARCH_PITCH_BACKEND != 6 || VOXSHIFT_HYBRID_ANALYSIS_WORKER
++#error Fresh_entry52_requires_profile3_backend6_without_hybrid_worker
++#endif
++#if VOXSHIFT_RESEARCH_CERTIFIED_PERIODIC || VOXSHIFT_RESEARCH_SETTLED_GENERATION_READS
++#error Fresh_entry52_requires_ordinary_periodic_tables_and_ordinary_generation_reads
++#endif
++#if VOXSHIFT_TEST_CAPTURE_REPRESENTATION50 || VOXSHIFT_TEST_SOURCE_CLOCK51
++#error Fresh_entry52_must_not_be_combined_with_capture50_or_source51
++#endif
+ #endif
+ 
+ namespace vox {
+@@ -824,6 +846,9 @@
+ #endif
+     }
+     bool captureCycle(double P,double F)noexcept{
++#if VOXSHIFT_TEST_FRESH_ENTRY52
++        const bool freshEntry52=!cycleValid_;
++#endif
+         const double period=rate_/hz_;
+         std::size_t selectedSize=Size;
+         if(settings_.cycleTransformMode==CycleTransformMode::adaptiveSourceOversampled
+@@ -1073,7 +1098,11 @@
+             }
+         }
+         generation.valid=true;generation.id=++nextGeneration_;
++#if VOXSHIFT_TEST_FRESH_ENTRY52
++        previous_=freshEntry52?next:current_;current_=next;blendPosition_=0;
++#else
+         previous_=current_;current_=next;blendPosition_=0;
++#endif
+         blendLength_=std::max(1,std::min(32,int(std::floor(period*.25))));
+         if(captureIntervalSamples_)blendLength_=std::min(blendLength_,int(captureIntervalSamples_));
+         lastCapture_=clock_;lastRetune_=clock_;cycleValid_=true;

@@ -1,0 +1,4309 @@
+{
+  "schema": "voxshift-adaptive-voice-tracker-v1",
+  "objective": "Observe frequency-dependent past support without hiding low-note fallback or harmonic ambiguity.",
+  "scope": "Synthetic chronological analysis only; no complete engine, private vocals, audio files, CPU timing, installs or hardware.",
+  "selection": {
+    "provisional": "Shortest strong crossing and waveform candidate; lower fundamental explicitly unexcluded.",
+    "confirmed": "Two stable >=0.90 full-range estimates, <=35 cents apart; earliest trough within absolute0.01 of global CMNDF minimum; strong crossing conflict withholds confirmation. This is policy confirmation, not octave certainty.",
+    "render_selection": "Use confirmed if available, otherwise explicitly provisional; engine chooses whether provisional trust permits capture.",
+    "filter": "Caller-owned 80 Hz HP then min(10 kHz,0.475*rate) LP; both mechanisms verify this same filtered stream.",
+    "full_range_hz": [
+      65,
+      1000
+    ],
+    "window_at_48k": 768,
+    "window_policy": "max(round(rate*512/48000),ceil((rate/65)/32)*32); baseline W selectable with minimumLowNoteWindowPeriods=0; original first-threshold selection separately selectable.",
+    "cadence_at_48k": 32,
+    "universal_under_5ms_claim": false
+  },
+  "python": "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-v0z6o272/ordinary-environment/bin/python",
+  "installed_include_directory": "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-v0z6o272/ordinary-environment/lib/python3.13/site-packages/dsp_lab/include",
+  "compiler_version": "Apple clang version 21.0.0 (clang-2100.3.34.2)\nTarget: arm64-apple-darwin25.6.0\nThread model: posix\nInstalledDir: /Library/Developer/CommandLineTools/usr/bin\n",
+  "source_sha256": {
+    "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/plugins/VoxShift/src/AdaptiveVoiceTracker.h": "d0534bc85041d82897d0b4c1d97ba974b38f9f1451b6b92e355d7e4ec0aeb6c8",
+    "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/tests/adaptive_voice_tracker_probe.cpp": "51a4e8ccce65fdddfa192b9c920b63b8022890c566bd8bf14d9daa33608b10f9",
+    "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/tests/adaptive_upper_boundary_checks.h": "d763967129379f27d825bea1b44a31f03113c9659f698de5bdab2a6c7a3d7144",
+    "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/tests/test_adaptive_voice_tracker.py": "0e717ef7056958064af58020226e9e21f6330607b0e5e5e52766ed8e16ebf228",
+    "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-v0z6o272/ordinary-environment/lib/python3.13/site-packages/dsp_lab/include/dsp_lab/runtime_period_hints.hpp": "5dcc077e719241373d8c58356f84ebb1766575167afce56517bd64184b5c7e22",
+    "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-v0z6o272/ordinary-environment/lib/python3.13/site-packages/dsp_lab/include/dsp_lab/runtime_pitch.hpp": "f14e39ef80b6ed0362702b4641a402b44ba116aa2ef1e91e02c7f53855a3b6ed",
+    "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-v0z6o272/ordinary-environment/lib/python3.13/site-packages/dsp_lab/include/dsp_lab/runtime_filters.hpp": "8b2236875fa898af216e7ef222681804b16ab59a05d8b53aeb1ccb223df8dc26"
+  },
+  "runs": {
+    "off": {
+      "build": {
+        "command": [
+          "c++",
+          "-std=c++17",
+          "-O2",
+          "-Wall",
+          "-Wextra",
+          "-pedantic",
+          "-isystem",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+          "-ffp-contract=off",
+          "-I/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-v0z6o272/ordinary-environment/lib/python3.13/site-packages/dsp_lab/include",
+          "-I/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/plugins/VoxShift/src",
+          "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/tests/adaptive_voice_tracker_probe.cpp",
+          "-o",
+          "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-v0z6o272/tracker/adaptive-voice-tracker-off"
+        ],
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "binary_sha256": "1853e0a357ef61eafedc03dcc05fc96a865322b66d36c5fe49b392c7ba1490f3"
+      },
+      "run": {
+        "returncode": 0,
+        "stderr": "",
+        "result": {
+          "contracts": {
+            "support_and_source_honest": true,
+            "below_threshold_full_range_fallback": true,
+            "noise_and_dc_unconfirmed": true,
+            "integer_multiple_ambiguity_retained": true,
+            "callback_independent": true,
+            "reset_invalid_input": true,
+            "invalid_settings_rejected": true,
+            "baseline_window_and_selection_selectable": true,
+            "first_threshold_raw_result_exact": true,
+            "no_processing_allocation": true
+          },
+          "allocations": 0,
+          "deallocations": 0,
+          "cases": [
+            {
+              "name": "sine-65",
+              "sample_rate": 48000,
+              "truth_hz": 65,
+              "first_provisional_sample": 1875,
+              "first_correct_provisional_sample": 1875,
+              "first_confirmed_sample": 1539,
+              "first_correct_confirmed_sample": 1635,
+              "provisional_samples": 3880,
+              "confirmed_samples": 4222,
+              "wrong_selected_samples": 96,
+              "wrong_confirmed_samples": 96,
+              "ambiguous_samples": 0,
+              "conflict_samples": 0,
+              "first_provisional_total_history": 1472,
+              "first_provisional_waveform_history": 1470,
+              "full_range_window": 768,
+              "full_range_required_history": 1507,
+              "raw_yin_wrong_samples": 128,
+              "selected_yin_wrong_samples": 128,
+              "confirmed_ambiguous_samples": 0,
+              "first_correct_after_change_sample": 0,
+              "first_confirmed_after_change_sample": 0,
+              "selected_during_silence_samples": 0,
+              "confirmed_during_silence_samples": 0,
+              "maximum_crossing_history": 2219,
+              "maximum_waveform_history": 1478,
+              "last_selected_hz": 65.0000244626,
+              "last_confirmed_hz": 65.0000244626,
+              "last_selected_error_cents": 0.000651545141259,
+              "stream_hash": "8954598515567744657",
+              "early_wrong": [
+                {
+                  "sample": 1539,
+                  "hz": 67.4782926992,
+                  "error_cents": 64.7805043474,
+                  "confirmed": true,
+                  "integer_multiple_ambiguity": false,
+                  "lower_fundamental_unexcluded": true,
+                  "yin_confidence": 0.963963675459,
+                  "crossing_consistency": 0,
+                  "waveform_agreement": 0
+                },
+                {
+                  "sample": 1571,
+                  "hz": 66.7268536576,
+                  "error_cents": 45.3933126488,
+                  "confirmed": true,
+                  "integer_multiple_ambiguity": false,
+                  "lower_fundamental_unexcluded": true,
+                  "yin_confidence": 0.978622269319,
+                  "crossing_consistency": 0,
+                  "waveform_agreement": 0
+                },
+                {
+                  "sample": 1603,
+                  "hz": 66.137056468,
+                  "error_cents": 30.0229433313,
+                  "confirmed": true,
+                  "integer_multiple_ambiguity": false,
+                  "lower_fundamental_unexcluded": true,
+                  "yin_confidence": 0.988958092085,
+                  "crossing_consistency": 0,
+                  "waveform_agreement": 0
+                }
+              ],
+              "upper_boundary_publications": {
+                "eligible_publications": 0,
+                "streams": {
+                  "near_global_selection": {
+                    "valid_publications": 0,
+                    "unavailable_publications": 0,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0
+                  },
+                  "selected": {
+                    "valid_publications": 0,
+                    "unavailable_publications": 0,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0
+                  },
+                  "confirmed": {
+                    "valid_publications": 0,
+                    "unavailable_publications": 0,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0
+                  }
+                }
+              }
+            },
+            {
+              "name": "sine-80",
+              "sample_rate": 48000,
+              "truth_hz": 80,
+              "first_provisional_sample": 1551,
+              "first_correct_provisional_sample": 1551,
+              "first_confirmed_sample": 1539,
+              "first_correct_confirmed_sample": 1539,
+              "provisional_samples": 4209,
+              "confirmed_samples": 4222,
+              "wrong_selected_samples": 0,
+              "wrong_confirmed_samples": 0,
+              "ambiguous_samples": 0,
+              "conflict_samples": 0,
+              "first_provisional_total_history": 1200,
+              "first_provisional_waveform_history": 1198,
+              "full_range_window": 768,
+              "full_range_required_history": 1507,
+              "raw_yin_wrong_samples": 0,
+              "selected_yin_wrong_samples": 0,
+              "confirmed_ambiguous_samples": 0,
+              "first_correct_after_change_sample": 0,
+              "first_confirmed_after_change_sample": 0,
+              "selected_during_silence_samples": 0,
+              "confirmed_during_silence_samples": 0,
+              "maximum_crossing_history": 1803,
+              "maximum_waveform_history": 1202,
+              "last_selected_hz": 80.0000344331,
+              "last_confirmed_hz": 80.0000344331,
+              "last_selected_error_cents": 0.00074514604571,
+              "stream_hash": "15732571947609368311",
+              "early_wrong": [],
+              "upper_boundary_publications": {
+                "eligible_publications": 0,
+                "streams": {
+                  "near_global_selection": {
+                    "valid_publications": 0,
+                    "unavailable_publications": 0,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0
+                  },
+                  "selected": {
+                    "valid_publications": 0,
+                    "unavailable_publications": 0,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0
+                  },
+                  "confirmed": {
+                    "valid_publications": 0,
+                    "unavailable_publications": 0,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0
+                  }
+                }
+              }
+            },
+            {
+              "name": "sine-110",
+              "sample_rate": 48000,
+              "truth_hz": 110,
+              "first_provisional_sample": 1158,
+              "first_correct_provisional_sample": 1158,
+              "first_confirmed_sample": 1539,
+              "first_correct_confirmed_sample": 1539,
+              "provisional_samples": 4603,
+              "confirmed_samples": 4222,
+              "wrong_selected_samples": 0,
+              "wrong_confirmed_samples": 0,
+              "ambiguous_samples": 0,
+              "conflict_samples": 0,
+              "first_provisional_total_history": 877,
+              "first_provisional_waveform_history": 876,
+              "full_range_window": 768,
+              "full_range_required_history": 1507,
+              "raw_yin_wrong_samples": 0,
+              "selected_yin_wrong_samples": 0,
+              "confirmed_ambiguous_samples": 0,
+              "first_correct_after_change_sample": 0,
+              "first_confirmed_after_change_sample": 0,
+              "selected_during_silence_samples": 0,
+              "confirmed_during_silence_samples": 0,
+              "maximum_crossing_history": 1314,
+              "maximum_waveform_history": 876,
+              "last_selected_hz": 110.000077899,
+              "last_confirmed_hz": 110.000077899,
+              "last_selected_error_cents": 0.0012260131917,
+              "stream_hash": "1260281696587214450",
+              "early_wrong": [],
+              "upper_boundary_publications": {
+                "eligible_publications": 0,
+                "streams": {
+                  "near_global_selection": {
+                    "valid_publications": 0,
+                    "unavailable_publications": 0,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0
+                  },
+                  "selected": {
+                    "valid_publications": 0,
+                    "unavailable_publications": 0,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0
+                  },
+                  "confirmed": {
+                    "valid_publications": 0,
+                    "unavailable_publications": 0,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0
+                  }
+                }
+              }
+            },
+            {
+              "name": "sine-220",
+              "sample_rate": 48000,
+              "truth_hz": 220,
+              "first_provisional_sample": 602,
+              "first_correct_provisional_sample": 602,
+              "first_confirmed_sample": 1539,
+              "first_correct_confirmed_sample": 1539,
+              "provisional_samples": 5159,
+              "confirmed_samples": 4222,
+              "wrong_selected_samples": 0,
+              "wrong_confirmed_samples": 0,
+              "ambiguous_samples": 4723,
+              "conflict_samples": 0,
+              "first_provisional_total_history": 440,
+              "first_provisional_waveform_history": 438,
+              "full_range_window": 768,
+              "full_range_required_history": 1507,
+              "raw_yin_wrong_samples": 0,
+              "selected_yin_wrong_samples": 0,
+              "confirmed_ambiguous_samples": 4222,
+              "first_correct_after_change_sample": 0,
+              "first_confirmed_after_change_sample": 0,
+              "selected_during_silence_samples": 0,
+              "confirmed_during_silence_samples": 0,
+              "maximum_crossing_history": 658,
+              "maximum_waveform_history": 438,
+              "last_selected_hz": 220.002103232,
+              "last_confirmed_hz": 220.002103232,
+              "last_selected_error_cents": 0.0165507705207,
+              "stream_hash": "18202406270723305625",
+              "early_wrong": [],
+              "upper_boundary_publications": {
+                "eligible_publications": 0,
+                "streams": {
+                  "near_global_selection": {
+                    "valid_publications": 0,
+                    "unavailable_publications": 0,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0
+                  },
+                  "selected": {
+                    "valid_publications": 0,
+                    "unavailable_publications": 0,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0
+                  },
+                  "confirmed": {
+                    "valid_publications": 0,
+                    "unavailable_publications": 0,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0
+                  }
+                }
+              }
+            },
+            {
+              "name": "sine-400",
+              "sample_rate": 48000,
+              "truth_hz": 400,
+              "first_provisional_sample": 336,
+              "first_correct_provisional_sample": 336,
+              "first_confirmed_sample": 1539,
+              "first_correct_confirmed_sample": 1539,
+              "provisional_samples": 5424,
+              "confirmed_samples": 4222,
+              "wrong_selected_samples": 0,
+              "wrong_confirmed_samples": 0,
+              "ambiguous_samples": 5184,
+              "conflict_samples": 0,
+              "first_provisional_total_history": 241,
+              "first_provisional_waveform_history": 240,
+              "full_range_window": 768,
+              "full_range_required_history": 1507,
+              "raw_yin_wrong_samples": 0,
+              "selected_yin_wrong_samples": 0,
+              "confirmed_ambiguous_samples": 4222,
+              "first_correct_after_change_sample": 0,
+              "first_confirmed_after_change_sample": 0,
+              "selected_during_silence_samples": 0,
+              "confirmed_during_silence_samples": 0,
+              "maximum_crossing_history": 363,
+              "maximum_waveform_history": 242,
+              "last_selected_hz": 400.013684446,
+              "last_confirmed_hz": 400.013684446,
+              "last_selected_error_cents": 0.0592264337639,
+              "stream_hash": "10538966033744249322",
+              "early_wrong": [],
+              "upper_boundary_publications": {
+                "eligible_publications": 0,
+                "streams": {
+                  "near_global_selection": {
+                    "valid_publications": 0,
+                    "unavailable_publications": 0,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0
+                  },
+                  "selected": {
+                    "valid_publications": 0,
+                    "unavailable_publications": 0,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0
+                  },
+                  "confirmed": {
+                    "valid_publications": 0,
+                    "unavailable_publications": 0,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0
+                  }
+                }
+              }
+            },
+            {
+              "name": "sine-800",
+              "sample_rate": 48000,
+              "truth_hz": 800,
+              "first_provisional_sample": 171,
+              "first_correct_provisional_sample": 171,
+              "first_confirmed_sample": 1539,
+              "first_correct_confirmed_sample": 1539,
+              "provisional_samples": 5590,
+              "confirmed_samples": 4222,
+              "wrong_selected_samples": 0,
+              "wrong_confirmed_samples": 0,
+              "ambiguous_samples": 5470,
+              "conflict_samples": 0,
+              "first_provisional_total_history": 122,
+              "first_provisional_waveform_history": 120,
+              "full_range_window": 768,
+              "full_range_required_history": 1507,
+              "raw_yin_wrong_samples": 0,
+              "selected_yin_wrong_samples": 0,
+              "confirmed_ambiguous_samples": 4222,
+              "first_correct_after_change_sample": 0,
+              "first_confirmed_after_change_sample": 0,
+              "selected_during_silence_samples": 0,
+              "confirmed_during_silence_samples": 0,
+              "maximum_crossing_history": 182,
+              "maximum_waveform_history": 122,
+              "last_selected_hz": 800.114341545,
+              "last_confirmed_hz": 800.114341545,
+              "last_selected_error_cents": 0.247422288865,
+              "stream_hash": "14654358597085477786",
+              "early_wrong": [],
+              "upper_boundary_publications": {
+                "eligible_publications": 0,
+                "streams": {
+                  "near_global_selection": {
+                    "valid_publications": 0,
+                    "unavailable_publications": 0,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0
+                  },
+                  "selected": {
+                    "valid_publications": 0,
+                    "unavailable_publications": 0,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0
+                  },
+                  "confirmed": {
+                    "valid_publications": 0,
+                    "unavailable_publications": 0,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0
+                  }
+                }
+              }
+            },
+            {
+              "name": "sine-1000",
+              "sample_rate": 48000,
+              "truth_hz": 1000,
+              "first_provisional_sample": 138,
+              "first_correct_provisional_sample": 138,
+              "first_confirmed_sample": 1539,
+              "first_correct_confirmed_sample": 1539,
+              "provisional_samples": 5623,
+              "confirmed_samples": 4222,
+              "wrong_selected_samples": 0,
+              "wrong_confirmed_samples": 0,
+              "ambiguous_samples": 5528,
+              "conflict_samples": 0,
+              "first_provisional_total_history": 98,
+              "first_provisional_waveform_history": 96,
+              "full_range_window": 768,
+              "full_range_required_history": 1507,
+              "raw_yin_wrong_samples": 0,
+              "selected_yin_wrong_samples": 0,
+              "confirmed_ambiguous_samples": 4222,
+              "first_correct_after_change_sample": 0,
+              "first_confirmed_after_change_sample": 0,
+              "selected_during_silence_samples": 0,
+              "confirmed_during_silence_samples": 0,
+              "maximum_crossing_history": 146,
+              "maximum_waveform_history": 98,
+              "last_selected_hz": 1000,
+              "last_confirmed_hz": 1000,
+              "last_selected_error_cents": 0,
+              "stream_hash": "2016095868229981789",
+              "early_wrong": [],
+              "upper_boundary_publications": {
+                "eligible_publications": 133,
+                "streams": {
+                  "near_global_selection": {
+                    "valid_publications": 133,
+                    "unavailable_publications": 0,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0
+                  },
+                  "selected": {
+                    "valid_publications": 133,
+                    "unavailable_publications": 0,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0.000225297666345
+                  },
+                  "confirmed": {
+                    "valid_publications": 132,
+                    "unavailable_publications": 1,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0
+                  }
+                }
+              }
+            },
+            {
+              "name": "rate-8000-65",
+              "sample_rate": 8000,
+              "truth_hz": 65,
+              "first_provisional_sample": 314,
+              "first_correct_provisional_sample": 314,
+              "first_confirmed_sample": 257,
+              "first_correct_confirmed_sample": 272,
+              "provisional_samples": 647,
+              "confirmed_samples": 704,
+              "wrong_selected_samples": 15,
+              "wrong_confirmed_samples": 15,
+              "ambiguous_samples": 0,
+              "conflict_samples": 0,
+              "first_provisional_total_history": 247,
+              "first_provisional_waveform_history": 246,
+              "full_range_window": 128,
+              "full_range_required_history": 252,
+              "raw_yin_wrong_samples": 20,
+              "selected_yin_wrong_samples": 20,
+              "confirmed_ambiguous_samples": 0,
+              "first_correct_after_change_sample": 0,
+              "first_confirmed_after_change_sample": 0,
+              "selected_during_silence_samples": 0,
+              "confirmed_during_silence_samples": 0,
+              "maximum_crossing_history": 372,
+              "maximum_waveform_history": 248,
+              "last_selected_hz": 65.0023286161,
+              "last_confirmed_hz": 65.0023286161,
+              "last_selected_error_cents": 0.0620201128432,
+              "stream_hash": "17695341599750439358",
+              "early_wrong": [
+                {
+                  "sample": 257,
+                  "hz": 67.359360705,
+                  "error_cents": 61.7264735781,
+                  "confirmed": true,
+                  "integer_multiple_ambiguity": false,
+                  "lower_fundamental_unexcluded": true,
+                  "yin_confidence": 0.966329265017,
+                  "crossing_consistency": 0,
+                  "waveform_agreement": 0
+                },
+                {
+                  "sample": 262,
+                  "hz": 66.6895729845,
+                  "error_cents": 44.4257920211,
+                  "confirmed": true,
+                  "integer_multiple_ambiguity": false,
+                  "lower_fundamental_unexcluded": true,
+                  "yin_confidence": 0.979331403317,
+                  "crossing_consistency": 0,
+                  "waveform_agreement": 0
+                },
+                {
+                  "sample": 267,
+                  "hz": 66.1439234687,
+                  "error_cents": 30.2026877727,
+                  "confirmed": true,
+                  "integer_multiple_ambiguity": false,
+                  "lower_fundamental_unexcluded": true,
+                  "yin_confidence": 0.988711524683,
+                  "crossing_consistency": 0,
+                  "waveform_agreement": 0
+                }
+              ],
+              "upper_boundary_publications": {
+                "eligible_publications": 0,
+                "streams": {
+                  "near_global_selection": {
+                    "valid_publications": 0,
+                    "unavailable_publications": 0,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0
+                  },
+                  "selected": {
+                    "valid_publications": 0,
+                    "unavailable_publications": 0,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0
+                  },
+                  "confirmed": {
+                    "valid_publications": 0,
+                    "unavailable_publications": 0,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0
+                  }
+                }
+              }
+            },
+            {
+              "name": "rate-8000-1000",
+              "sample_rate": 8000,
+              "truth_hz": 1000,
+              "first_provisional_sample": 24,
+              "first_correct_provisional_sample": 24,
+              "first_confirmed_sample": 257,
+              "first_correct_confirmed_sample": 257,
+              "provisional_samples": 937,
+              "confirmed_samples": 704,
+              "wrong_selected_samples": 0,
+              "wrong_confirmed_samples": 0,
+              "ambiguous_samples": 929,
+              "conflict_samples": 0,
+              "first_provisional_total_history": 18,
+              "first_provisional_waveform_history": 16,
+              "full_range_window": 128,
+              "full_range_required_history": 252,
+              "raw_yin_wrong_samples": 0,
+              "selected_yin_wrong_samples": 0,
+              "confirmed_ambiguous_samples": 704,
+              "first_correct_after_change_sample": 0,
+              "first_confirmed_after_change_sample": 0,
+              "selected_during_silence_samples": 0,
+              "confirmed_during_silence_samples": 0,
+              "maximum_crossing_history": 26,
+              "maximum_waveform_history": 18,
+              "last_selected_hz": 1000,
+              "last_confirmed_hz": 1000,
+              "last_selected_error_cents": 0,
+              "stream_hash": "16169385481041574291",
+              "early_wrong": [],
+              "upper_boundary_publications": {
+                "eligible_publications": 142,
+                "streams": {
+                  "near_global_selection": {
+                    "valid_publications": 142,
+                    "unavailable_publications": 0,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0
+                  },
+                  "selected": {
+                    "valid_publications": 142,
+                    "unavailable_publications": 0,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0.00035500712957
+                  },
+                  "confirmed": {
+                    "valid_publications": 141,
+                    "unavailable_publications": 1,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0
+                  }
+                }
+              }
+            },
+            {
+              "name": "rate-44100-65",
+              "sample_rate": 44100,
+              "truth_hz": 65,
+              "first_provisional_sample": 1723,
+              "first_correct_provisional_sample": 1723,
+              "first_confirmed_sample": 1412,
+              "first_correct_confirmed_sample": 1499,
+              "provisional_samples": 3565,
+              "confirmed_samples": 3881,
+              "wrong_selected_samples": 87,
+              "wrong_confirmed_samples": 87,
+              "ambiguous_samples": 0,
+              "conflict_samples": 0,
+              "first_provisional_total_history": 1353,
+              "first_provisional_waveform_history": 1350,
+              "full_range_window": 704,
+              "full_range_required_history": 1383,
+              "raw_yin_wrong_samples": 116,
+              "selected_yin_wrong_samples": 116,
+              "confirmed_ambiguous_samples": 0,
+              "first_correct_after_change_sample": 0,
+              "first_confirmed_after_change_sample": 0,
+              "selected_during_silence_samples": 0,
+              "confirmed_during_silence_samples": 0,
+              "maximum_crossing_history": 2039,
+              "maximum_waveform_history": 1358,
+              "last_selected_hz": 65.0000283754,
+              "last_confirmed_hz": 65.0000283754,
+              "last_selected_error_cents": 0.0007557610246,
+              "stream_hash": "18272101508359271326",
+              "early_wrong": [
+                {
+                  "sample": 1412,
+                  "hz": 67.4925175218,
+                  "error_cents": 65.1454202487,
+                  "confirmed": true,
+                  "integer_multiple_ambiguity": false,
+                  "lower_fundamental_unexcluded": true,
+                  "yin_confidence": 0.9638321281,
+                  "crossing_consistency": 0,
+                  "waveform_agreement": 0
+                },
+                {
+                  "sample": 1441,
+                  "hz": 66.7466062468,
+                  "error_cents": 45.9057194617,
+                  "confirmed": true,
+                  "integer_multiple_ambiguity": false,
+                  "lower_fundamental_unexcluded": true,
+                  "yin_confidence": 0.978312434689,
+                  "crossing_consistency": 0,
+                  "waveform_agreement": 0
+                },
+                {
+                  "sample": 1470,
+                  "hz": 66.1578245682,
+                  "error_cents": 30.5664933498,
+                  "confirmed": true,
+                  "integer_multiple_ambiguity": false,
+                  "lower_fundamental_unexcluded": true,
+                  "yin_confidence": 0.988615541004,
+                  "crossing_consistency": 0,
+                  "waveform_agreement": 0
+                }
+              ],
+              "upper_boundary_publications": {
+                "eligible_publications": 0,
+                "streams": {
+                  "near_global_selection": {
+                    "valid_publications": 0,
+                    "unavailable_publications": 0,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0
+                  },
+                  "selected": {
+                    "valid_publications": 0,
+                    "unavailable_publications": 0,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0
+                  },
+                  "confirmed": {
+                    "valid_publications": 0,
+                    "unavailable_publications": 0,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0
+                  }
+                }
+              }
+            },
+            {
+              "name": "rate-44100-1000",
+              "sample_rate": 44100,
+              "truth_hz": 1000,
+              "first_provisional_sample": 126,
+              "first_correct_provisional_sample": 126,
+              "first_confirmed_sample": 1412,
+              "first_correct_confirmed_sample": 1412,
+              "provisional_samples": 5167,
+              "confirmed_samples": 3881,
+              "wrong_selected_samples": 0,
+              "wrong_confirmed_samples": 0,
+              "ambiguous_samples": 5078,
+              "conflict_samples": 0,
+              "first_provisional_total_history": 90,
+              "first_provisional_waveform_history": 90,
+              "full_range_window": 704,
+              "full_range_required_history": 1383,
+              "raw_yin_wrong_samples": 0,
+              "selected_yin_wrong_samples": 0,
+              "confirmed_ambiguous_samples": 3881,
+              "first_correct_after_change_sample": 0,
+              "first_confirmed_after_change_sample": 0,
+              "selected_during_silence_samples": 0,
+              "confirmed_during_silence_samples": 0,
+              "maximum_crossing_history": 135,
+              "maximum_waveform_history": 90,
+              "last_selected_hz": 999.745091435,
+              "last_confirmed_hz": 999.745091435,
+              "last_selected_error_cents": -0.441362643028,
+              "stream_hash": "2350567828552812595",
+              "early_wrong": [],
+              "upper_boundary_publications": {
+                "eligible_publications": 135,
+                "streams": {
+                  "near_global_selection": {
+                    "valid_publications": 135,
+                    "unavailable_publications": 0,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0.458569253496
+                  },
+                  "selected": {
+                    "valid_publications": 135,
+                    "unavailable_publications": 0,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0.458569253496
+                  },
+                  "confirmed": {
+                    "valid_publications": 134,
+                    "unavailable_publications": 1,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0.458569253496
+                  }
+                }
+              }
+            },
+            {
+              "name": "rate-96000-65",
+              "sample_rate": 96000,
+              "truth_hz": 65,
+              "first_provisional_sample": 3749,
+              "first_correct_provisional_sample": 3749,
+              "first_confirmed_sample": 3045,
+              "first_correct_confirmed_sample": 3237,
+              "provisional_samples": 7761,
+              "confirmed_samples": 8476,
+              "wrong_selected_samples": 192,
+              "wrong_confirmed_samples": 192,
+              "ambiguous_samples": 0,
+              "conflict_samples": 0,
+              "first_provisional_total_history": 2943,
+              "first_provisional_waveform_history": 2940,
+              "full_range_window": 1504,
+              "full_range_required_history": 2981,
+              "raw_yin_wrong_samples": 256,
+              "selected_yin_wrong_samples": 256,
+              "confirmed_ambiguous_samples": 0,
+              "first_correct_after_change_sample": 0,
+              "first_confirmed_after_change_sample": 0,
+              "selected_during_silence_samples": 0,
+              "confirmed_during_silence_samples": 0,
+              "maximum_crossing_history": 4435,
+              "maximum_waveform_history": 2954,
+              "last_selected_hz": 65.018625127,
+              "last_confirmed_hz": 65.018625127,
+              "last_selected_error_cents": 0.495997465002,
+              "stream_hash": "1726084396549191478",
+              "early_wrong": [
+                {
+                  "sample": 3045,
+                  "hz": 67.5511245379,
+                  "error_cents": 66.6480821516,
+                  "confirmed": true,
+                  "integer_multiple_ambiguity": false,
+                  "lower_fundamental_unexcluded": true,
+                  "yin_confidence": 0.964140570361,
+                  "crossing_consistency": 0,
+                  "waveform_agreement": 0
+                },
+                {
+                  "sample": 3109,
+                  "hz": 66.7738246366,
+                  "error_cents": 46.6115500772,
+                  "confirmed": true,
+                  "integer_multiple_ambiguity": false,
+                  "lower_fundamental_unexcluded": true,
+                  "yin_confidence": 0.97841503216,
+                  "crossing_consistency": 0,
+                  "waveform_agreement": 0
+                },
+                {
+                  "sample": 3173,
+                  "hz": 66.1630558028,
+                  "error_cents": 30.7033801571,
+                  "confirmed": true,
+                  "integer_multiple_ambiguity": false,
+                  "lower_fundamental_unexcluded": true,
+                  "yin_confidence": 0.98868163543,
+                  "crossing_consistency": 0,
+                  "waveform_agreement": 0
+                }
+              ],
+              "upper_boundary_publications": {
+                "eligible_publications": 0,
+                "streams": {
+                  "near_global_selection": {
+                    "valid_publications": 0,
+                    "unavailable_publications": 0,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0
+                  },
+                  "selected": {
+                    "valid_publications": 0,
+                    "unavailable_publications": 0,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0
+                  },
+                  "confirmed": {
+                    "valid_publications": 0,
+                    "unavailable_publications": 0,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0
+                  }
+                }
+              }
+            },
+            {
+              "name": "rate-96000-1000",
+              "sample_rate": 96000,
+              "truth_hz": 1000,
+              "first_provisional_sample": 466,
+              "first_correct_provisional_sample": 466,
+              "first_confirmed_sample": 3045,
+              "first_correct_confirmed_sample": 3045,
+              "provisional_samples": 11055,
+              "confirmed_samples": 8476,
+              "wrong_selected_samples": 0,
+              "wrong_confirmed_samples": 0,
+              "ambiguous_samples": 11055,
+              "conflict_samples": 0,
+              "first_provisional_total_history": 290,
+              "first_provisional_waveform_history": 192,
+              "full_range_window": 1504,
+              "full_range_required_history": 2981,
+              "raw_yin_wrong_samples": 0,
+              "selected_yin_wrong_samples": 0,
+              "confirmed_ambiguous_samples": 8476,
+              "first_correct_after_change_sample": 0,
+              "first_confirmed_after_change_sample": 0,
+              "selected_during_silence_samples": 0,
+              "confirmed_during_silence_samples": 0,
+              "maximum_crossing_history": 291,
+              "maximum_waveform_history": 194,
+              "last_selected_hz": 1000,
+              "last_confirmed_hz": 1000,
+              "last_selected_error_cents": 0,
+              "stream_hash": "5657969969552786614",
+              "early_wrong": [],
+              "upper_boundary_publications": {
+                "eligible_publications": 134,
+                "streams": {
+                  "near_global_selection": {
+                    "valid_publications": 134,
+                    "unavailable_publications": 0,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0
+                  },
+                  "selected": {
+                    "valid_publications": 134,
+                    "unavailable_publications": 0,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0.000211874492327
+                  },
+                  "confirmed": {
+                    "valid_publications": 133,
+                    "unavailable_publications": 1,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0
+                  }
+                }
+              }
+            },
+            {
+              "name": "rate-192000-65",
+              "sample_rate": 192000,
+              "truth_hz": 65,
+              "first_provisional_sample": 7496,
+              "first_correct_provisional_sample": 7496,
+              "first_confirmed_sample": 6058,
+              "first_correct_confirmed_sample": 6442,
+              "provisional_samples": 15521,
+              "confirmed_samples": 16983,
+              "wrong_selected_samples": 384,
+              "wrong_confirmed_samples": 384,
+              "ambiguous_samples": 0,
+              "conflict_samples": 0,
+              "first_provisional_total_history": 5883,
+              "first_provisional_waveform_history": 5878,
+              "full_range_window": 2976,
+              "full_range_required_history": 5930,
+              "raw_yin_wrong_samples": 512,
+              "selected_yin_wrong_samples": 512,
+              "confirmed_ambiguous_samples": 0,
+              "first_correct_after_change_sample": 0,
+              "first_confirmed_after_change_sample": 0,
+              "selected_during_silence_samples": 0,
+              "confirmed_during_silence_samples": 0,
+              "maximum_crossing_history": 8868,
+              "maximum_waveform_history": 5908,
+              "last_selected_hz": 65.0076180802,
+              "last_confirmed_hz": 65.0076180802,
+              "last_selected_error_cents": 0.202890878495,
+              "stream_hash": "9036487977186805810",
+              "early_wrong": [
+                {
+                  "sample": 6058,
+                  "hz": 67.5833775082,
+                  "error_cents": 67.474480156,
+                  "confirmed": true,
+                  "integer_multiple_ambiguity": false,
+                  "lower_fundamental_unexcluded": true,
+                  "yin_confidence": 0.964442101202,
+                  "crossing_consistency": 0,
+                  "waveform_agreement": 0
+                },
+                {
+                  "sample": 6186,
+                  "hz": 66.7941926133,
+                  "error_cents": 47.1395467596,
+                  "confirmed": true,
+                  "integer_multiple_ambiguity": false,
+                  "lower_fundamental_unexcluded": true,
+                  "yin_confidence": 0.97846953653,
+                  "crossing_consistency": 0,
+                  "waveform_agreement": 0
+                },
+                {
+                  "sample": 6314,
+                  "hz": 66.1736659922,
+                  "error_cents": 30.9809859633,
+                  "confirmed": true,
+                  "integer_multiple_ambiguity": false,
+                  "lower_fundamental_unexcluded": true,
+                  "yin_confidence": 0.988637546984,
+                  "crossing_consistency": 0,
+                  "waveform_agreement": 0
+                }
+              ],
+              "upper_boundary_publications": {
+                "eligible_publications": 0,
+                "streams": {
+                  "near_global_selection": {
+                    "valid_publications": 0,
+                    "unavailable_publications": 0,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0
+                  },
+                  "selected": {
+                    "valid_publications": 0,
+                    "unavailable_publications": 0,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0
+                  },
+                  "confirmed": {
+                    "valid_publications": 0,
+                    "unavailable_publications": 0,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0
+                  }
+                }
+              }
+            },
+            {
+              "name": "rate-192000-1000",
+              "sample_rate": 192000,
+              "truth_hz": 1000,
+              "first_provisional_sample": 930,
+              "first_correct_provisional_sample": 1122,
+              "first_confirmed_sample": 6058,
+              "first_correct_confirmed_sample": 6058,
+              "provisional_samples": 22111,
+              "confirmed_samples": 16983,
+              "wrong_selected_samples": 192,
+              "wrong_confirmed_samples": 0,
+              "ambiguous_samples": 21919,
+              "conflict_samples": 0,
+              "first_provisional_total_history": 768,
+              "first_provisional_waveform_history": 768,
+              "full_range_window": 2976,
+              "full_range_required_history": 5930,
+              "raw_yin_wrong_samples": 0,
+              "selected_yin_wrong_samples": 0,
+              "confirmed_ambiguous_samples": 16983,
+              "first_correct_after_change_sample": 0,
+              "first_confirmed_after_change_sample": 0,
+              "selected_during_silence_samples": 0,
+              "confirmed_during_silence_samples": 0,
+              "maximum_crossing_history": 578,
+              "maximum_waveform_history": 768,
+              "last_selected_hz": 1000,
+              "last_confirmed_hz": 1000,
+              "last_selected_error_cents": 0,
+              "stream_hash": "9161765042431043383",
+              "early_wrong": [
+                {
+                  "sample": 930,
+                  "hz": 500.574175632,
+                  "error_cents": -1198.01307582,
+                  "confirmed": false,
+                  "integer_multiple_ambiguity": false,
+                  "lower_fundamental_unexcluded": true,
+                  "yin_confidence": 0,
+                  "crossing_consistency": 0.99381354993,
+                  "waveform_agreement": 0.999539840547
+                }
+              ],
+              "upper_boundary_publications": {
+                "eligible_publications": 134,
+                "streams": {
+                  "near_global_selection": {
+                    "valid_publications": 134,
+                    "unavailable_publications": 0,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0
+                  },
+                  "selected": {
+                    "valid_publications": 134,
+                    "unavailable_publications": 0,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0.000205146846675
+                  },
+                  "confirmed": {
+                    "valid_publications": 133,
+                    "unavailable_publications": 1,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0
+                  }
+                }
+              }
+            },
+            {
+              "name": "harmonic-rich",
+              "sample_rate": 48000,
+              "truth_hz": 110,
+              "first_provisional_sample": 0,
+              "first_correct_provisional_sample": 0,
+              "first_confirmed_sample": 1539,
+              "first_correct_confirmed_sample": 1539,
+              "provisional_samples": 0,
+              "confirmed_samples": 4222,
+              "wrong_selected_samples": 0,
+              "wrong_confirmed_samples": 0,
+              "ambiguous_samples": 0,
+              "conflict_samples": 0,
+              "first_provisional_total_history": 0,
+              "first_provisional_waveform_history": 0,
+              "full_range_window": 768,
+              "full_range_required_history": 1507,
+              "raw_yin_wrong_samples": 0,
+              "selected_yin_wrong_samples": 0,
+              "confirmed_ambiguous_samples": 0,
+              "first_correct_after_change_sample": 0,
+              "first_confirmed_after_change_sample": 0,
+              "selected_during_silence_samples": 0,
+              "confirmed_during_silence_samples": 0,
+              "maximum_crossing_history": 0,
+              "maximum_waveform_history": 0,
+              "last_selected_hz": 110.000175782,
+              "last_confirmed_hz": 110.000175782,
+              "last_selected_error_cents": 0.00276654816355,
+              "stream_hash": "12107170078796664217",
+              "early_wrong": [],
+              "upper_boundary_publications": {
+                "eligible_publications": 0,
+                "streams": {
+                  "near_global_selection": {
+                    "valid_publications": 0,
+                    "unavailable_publications": 0,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0
+                  },
+                  "selected": {
+                    "valid_publications": 0,
+                    "unavailable_publications": 0,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0
+                  },
+                  "confirmed": {
+                    "valid_publications": 0,
+                    "unavailable_publications": 0,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0
+                  }
+                }
+              }
+            },
+            {
+              "name": "missing-fundamental",
+              "sample_rate": 48000,
+              "truth_hz": 110,
+              "first_provisional_sample": 0,
+              "first_correct_provisional_sample": 0,
+              "first_confirmed_sample": 1539,
+              "first_correct_confirmed_sample": 1539,
+              "provisional_samples": 0,
+              "confirmed_samples": 4222,
+              "wrong_selected_samples": 0,
+              "wrong_confirmed_samples": 0,
+              "ambiguous_samples": 0,
+              "conflict_samples": 0,
+              "first_provisional_total_history": 0,
+              "first_provisional_waveform_history": 0,
+              "full_range_window": 768,
+              "full_range_required_history": 1507,
+              "raw_yin_wrong_samples": 0,
+              "selected_yin_wrong_samples": 0,
+              "confirmed_ambiguous_samples": 0,
+              "first_correct_after_change_sample": 0,
+              "first_confirmed_after_change_sample": 0,
+              "selected_during_silence_samples": 0,
+              "confirmed_during_silence_samples": 0,
+              "maximum_crossing_history": 0,
+              "maximum_waveform_history": 0,
+              "last_selected_hz": 110.00015438,
+              "last_confirmed_hz": 110.00015438,
+              "last_selected_error_cents": 0.00242970669654,
+              "stream_hash": "3061298339289487279",
+              "early_wrong": [],
+              "upper_boundary_publications": {
+                "eligible_publications": 0,
+                "streams": {
+                  "near_global_selection": {
+                    "valid_publications": 0,
+                    "unavailable_publications": 0,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0
+                  },
+                  "selected": {
+                    "valid_publications": 0,
+                    "unavailable_publications": 0,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0
+                  },
+                  "confirmed": {
+                    "valid_publications": 0,
+                    "unavailable_publications": 0,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0
+                  }
+                }
+              }
+            },
+            {
+              "name": "weak-fundamental-dominant-fourth",
+              "sample_rate": 48000,
+              "truth_hz": 110,
+              "first_provisional_sample": 244,
+              "first_correct_provisional_sample": 0,
+              "first_confirmed_sample": 1539,
+              "first_correct_confirmed_sample": 0,
+              "provisional_samples": 5517,
+              "confirmed_samples": 4217,
+              "wrong_selected_samples": 5517,
+              "wrong_confirmed_samples": 4217,
+              "ambiguous_samples": 5298,
+              "conflict_samples": 5,
+              "first_provisional_total_history": 220,
+              "first_provisional_waveform_history": 220,
+              "full_range_window": 768,
+              "full_range_required_history": 1507,
+              "raw_yin_wrong_samples": 4254,
+              "selected_yin_wrong_samples": 4254,
+              "confirmed_ambiguous_samples": 4217,
+              "first_correct_after_change_sample": 0,
+              "first_confirmed_after_change_sample": 0,
+              "selected_during_silence_samples": 0,
+              "confirmed_during_silence_samples": 0,
+              "maximum_crossing_history": 330,
+              "maximum_waveform_history": 436,
+              "last_selected_hz": 440.042638839,
+              "last_confirmed_hz": 440.042638839,
+              "last_selected_error_cents": 2400.16775962,
+              "stream_hash": "15637589189932119018",
+              "early_wrong": [
+                {
+                  "sample": 244,
+                  "hz": 439.89152071,
+                  "error_cents": 2399.57312228,
+                  "confirmed": false,
+                  "integer_multiple_ambiguity": false,
+                  "lower_fundamental_unexcluded": true,
+                  "yin_confidence": 0,
+                  "crossing_consistency": 0.980010544937,
+                  "waveform_agreement": 0.999936702805
+                },
+                {
+                  "sample": 353,
+                  "hz": 440.443164892,
+                  "error_cents": 2401.74280918,
+                  "confirmed": false,
+                  "integer_multiple_ambiguity": false,
+                  "lower_fundamental_unexcluded": true,
+                  "yin_confidence": 0,
+                  "crossing_consistency": 0.967445017682,
+                  "waveform_agreement": 0.999562583835
+                },
+                {
+                  "sample": 462,
+                  "hz": 440.710219319,
+                  "error_cents": 2402.79219227,
+                  "confirmed": false,
+                  "integer_multiple_ambiguity": true,
+                  "lower_fundamental_unexcluded": true,
+                  "yin_confidence": 0,
+                  "crossing_consistency": 0.979551902318,
+                  "waveform_agreement": 0.999744884126
+                },
+                {
+                  "sample": 571,
+                  "hz": 220.35510966,
+                  "error_cents": 1202.79219227,
+                  "confirmed": false,
+                  "integer_multiple_ambiguity": false,
+                  "lower_fundamental_unexcluded": true,
+                  "yin_confidence": 0,
+                  "crossing_consistency": 0.979551902318,
+                  "waveform_agreement": 0.999047523592
+                },
+                {
+                  "sample": 572,
+                  "hz": 440.015375316,
+                  "error_cents": 2400.06049501,
+                  "confirmed": false,
+                  "integer_multiple_ambiguity": true,
+                  "lower_fundamental_unexcluded": true,
+                  "yin_confidence": 0,
+                  "crossing_consistency": 0.965230733437,
+                  "waveform_agreement": 0.999779871276
+                },
+                {
+                  "sample": 681,
+                  "hz": 439.577589558,
+                  "error_cents": 2398.33717592,
+                  "confirmed": false,
+                  "integer_multiple_ambiguity": true,
+                  "lower_fundamental_unexcluded": true,
+                  "yin_confidence": 0,
+                  "crossing_consistency": 0.979859427617,
+                  "waveform_agreement": 0.999836094751
+                },
+                {
+                  "sample": 789,
+                  "hz": 440.066179841,
+                  "error_cents": 2400.26037313,
+                  "confirmed": false,
+                  "integer_multiple_ambiguity": true,
+                  "lower_fundamental_unexcluded": true,
+                  "yin_confidence": 0,
+                  "crossing_consistency": 0.968722046115,
+                  "waveform_agreement": 0.999783530101
+                },
+                {
+                  "sample": 899,
+                  "hz": 440.420292322,
+                  "error_cents": 2401.65290246,
+                  "confirmed": false,
+                  "integer_multiple_ambiguity": true,
+                  "lower_fundamental_unexcluded": true,
+                  "yin_confidence": 0,
+                  "crossing_consistency": 0.980484196658,
+                  "waveform_agreement": 0.999842188476
+                },
+                {
+                  "sample": 1008,
+                  "hz": 439.912201981,
+                  "error_cents": 2399.65451344,
+                  "confirmed": false,
+                  "integer_multiple_ambiguity": true,
+                  "lower_fundamental_unexcluded": true,
+                  "yin_confidence": 0,
+                  "crossing_consistency": 0.968970223061,
+                  "waveform_agreement": 0.99977644561
+                },
+                {
+                  "sample": 1117,
+                  "hz": 439.571087317,
+                  "error_cents": 2398.31156729,
+                  "confirmed": false,
+                  "integer_multiple_ambiguity": true,
+                  "lower_fundamental_unexcluded": true,
+                  "yin_confidence": 0,
+                  "crossing_consistency": 0.980401089713,
+                  "waveform_agreement": 0.999841325887
+                },
+                {
+                  "sample": 1226,
+                  "hz": 440.082844638,
+                  "error_cents": 2400.32593172,
+                  "confirmed": false,
+                  "integer_multiple_ambiguity": true,
+                  "lower_fundamental_unexcluded": true,
+                  "yin_confidence": 0,
+                  "crossing_consistency": 0.968736075249,
+                  "waveform_agreement": 0.99977495859
+                },
+                {
+                  "sample": 1335,
+                  "hz": 440.431964124,
+                  "error_cents": 2401.69878217,
+                  "confirmed": false,
+                  "integer_multiple_ambiguity": true,
+                  "lower_fundamental_unexcluded": true,
+                  "yin_confidence": 0,
+                  "crossing_consistency": 0.980520641045,
+                  "waveform_agreement": 0.999838784357
+                },
+                {
+                  "sample": 1539,
+                  "hz": 440.08699438,
+                  "error_cents": 2400.34225624,
+                  "confirmed": true,
+                  "integer_multiple_ambiguity": true,
+                  "lower_fundamental_unexcluded": true,
+                  "yin_confidence": 0.999815015181,
+                  "crossing_consistency": 0,
+                  "waveform_agreement": 0
+                },
+                {
+                  "sample": 1553,
+                  "hz": 440.08699438,
+                  "error_cents": 2400.34225624,
+                  "confirmed": true,
+                  "integer_multiple_ambiguity": true,
+                  "lower_fundamental_unexcluded": true,
+                  "yin_confidence": 0.999815015181,
+                  "crossing_consistency": 0,
+                  "waveform_agreement": 0
+                },
+                {
+                  "sample": 1571,
+                  "hz": 440.016359289,
+                  "error_cents": 2400.06436643,
+                  "confirmed": true,
+                  "integer_multiple_ambiguity": true,
+                  "lower_fundamental_unexcluded": true,
+                  "yin_confidence": 0.999822595181,
+                  "crossing_consistency": 0,
+                  "waveform_agreement": 0
+                },
+                {
+                  "sample": 1603,
+                  "hz": 439.994596969,
+                  "error_cents": 2399.97874098,
+                  "confirmed": true,
+                  "integer_multiple_ambiguity": true,
+                  "lower_fundamental_unexcluded": true,
+                  "yin_confidence": 0.999823775384,
+                  "crossing_consistency": 0,
+                  "waveform_agreement": 0
+                },
+                {
+                  "sample": 1635,
+                  "hz": 439.972785629,
+                  "error_cents": 2399.8929184,
+                  "confirmed": true,
+                  "integer_multiple_ambiguity": true,
+                  "lower_fundamental_unexcluded": true,
+                  "yin_confidence": 0.99981425621,
+                  "crossing_consistency": 0,
+                  "waveform_agreement": 0
+                },
+                {
+                  "sample": 1662,
+                  "hz": 439.972785629,
+                  "error_cents": 2399.8929184,
+                  "confirmed": true,
+                  "integer_multiple_ambiguity": true,
+                  "lower_fundamental_unexcluded": true,
+                  "yin_confidence": 0.99981425621,
+                  "crossing_consistency": 0,
+                  "waveform_agreement": 0
+                },
+                {
+                  "sample": 1667,
+                  "hz": 440.055643546,
+                  "error_cents": 2400.21892252,
+                  "confirmed": true,
+                  "integer_multiple_ambiguity": true,
+                  "lower_fundamental_unexcluded": true,
+                  "yin_confidence": 0.999804988902,
+                  "crossing_consistency": 0,
+                  "waveform_agreement": 0
+                },
+                {
+                  "sample": 1699,
+                  "hz": 440.100950331,
+                  "error_cents": 2400.39715592,
+                  "confirmed": true,
+                  "integer_multiple_ambiguity": true,
+                  "lower_fundamental_unexcluded": true,
+                  "yin_confidence": 0.999801209433,
+                  "crossing_consistency": 0,
+                  "waveform_agreement": 0
+                },
+                {
+                  "sample": 1731,
+                  "hz": 439.976883841,
+                  "error_cents": 2399.90904424,
+                  "confirmed": true,
+                  "integer_multiple_ambiguity": true,
+                  "lower_fundamental_unexcluded": true,
+                  "yin_confidence": 0.999795716797,
+                  "crossing_consistency": 0,
+                  "waveform_agreement": 0
+                },
+                {
+                  "sample": 1763,
+                  "hz": 439.970857022,
+                  "error_cents": 2399.88532958,
+                  "confirmed": true,
+                  "integer_multiple_ambiguity": true,
+                  "lower_fundamental_unexcluded": true,
+                  "yin_confidence": 0.999808265493,
+                  "crossing_consistency": 0,
+                  "waveform_agreement": 0
+                },
+                {
+                  "sample": 1771,
+                  "hz": 439.970857022,
+                  "error_cents": 2399.88532958,
+                  "confirmed": true,
+                  "integer_multiple_ambiguity": true,
+                  "lower_fundamental_unexcluded": true,
+                  "yin_confidence": 0.999808265493,
+                  "crossing_consistency": 0,
+                  "waveform_agreement": 0
+                },
+                {
+                  "sample": 1795,
+                  "hz": 440.037589154,
+                  "error_cents": 2400.14789283,
+                  "confirmed": true,
+                  "integer_multiple_ambiguity": true,
+                  "lower_fundamental_unexcluded": true,
+                  "yin_confidence": 0.999825759583,
+                  "crossing_consistency": 0,
+                  "waveform_agreement": 0
+                }
+              ],
+              "upper_boundary_publications": {
+                "eligible_publications": 0,
+                "streams": {
+                  "near_global_selection": {
+                    "valid_publications": 0,
+                    "unavailable_publications": 0,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0
+                  },
+                  "selected": {
+                    "valid_publications": 0,
+                    "unavailable_publications": 0,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0
+                  },
+                  "confirmed": {
+                    "valid_publications": 0,
+                    "unavailable_publications": 0,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0
+                  }
+                }
+              }
+            },
+            {
+              "name": "noise",
+              "sample_rate": 48000,
+              "truth_hz": 220,
+              "first_provisional_sample": 0,
+              "first_correct_provisional_sample": 0,
+              "first_confirmed_sample": 0,
+              "first_correct_confirmed_sample": 0,
+              "provisional_samples": 0,
+              "confirmed_samples": 0,
+              "wrong_selected_samples": 0,
+              "wrong_confirmed_samples": 0,
+              "ambiguous_samples": 0,
+              "conflict_samples": 0,
+              "first_provisional_total_history": 0,
+              "first_provisional_waveform_history": 0,
+              "full_range_window": 768,
+              "full_range_required_history": 1507,
+              "raw_yin_wrong_samples": 0,
+              "selected_yin_wrong_samples": 0,
+              "confirmed_ambiguous_samples": 0,
+              "first_correct_after_change_sample": 0,
+              "first_confirmed_after_change_sample": 0,
+              "selected_during_silence_samples": 0,
+              "confirmed_during_silence_samples": 0,
+              "maximum_crossing_history": 0,
+              "maximum_waveform_history": 0,
+              "last_selected_hz": 0,
+              "last_confirmed_hz": 0,
+              "last_selected_error_cents": 0,
+              "stream_hash": "6983561707777564803",
+              "early_wrong": [],
+              "upper_boundary_publications": {
+                "eligible_publications": 0,
+                "streams": {
+                  "near_global_selection": {
+                    "valid_publications": 0,
+                    "unavailable_publications": 0,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0
+                  },
+                  "selected": {
+                    "valid_publications": 0,
+                    "unavailable_publications": 0,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0
+                  },
+                  "confirmed": {
+                    "valid_publications": 0,
+                    "unavailable_publications": 0,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0
+                  }
+                }
+              }
+            },
+            {
+              "name": "constant-dc",
+              "sample_rate": 48000,
+              "truth_hz": 220,
+              "first_provisional_sample": 0,
+              "first_correct_provisional_sample": 0,
+              "first_confirmed_sample": 0,
+              "first_correct_confirmed_sample": 0,
+              "provisional_samples": 0,
+              "confirmed_samples": 0,
+              "wrong_selected_samples": 0,
+              "wrong_confirmed_samples": 0,
+              "ambiguous_samples": 0,
+              "conflict_samples": 0,
+              "first_provisional_total_history": 0,
+              "first_provisional_waveform_history": 0,
+              "full_range_window": 768,
+              "full_range_required_history": 1507,
+              "raw_yin_wrong_samples": 0,
+              "selected_yin_wrong_samples": 0,
+              "confirmed_ambiguous_samples": 0,
+              "first_correct_after_change_sample": 0,
+              "first_confirmed_after_change_sample": 0,
+              "selected_during_silence_samples": 0,
+              "confirmed_during_silence_samples": 0,
+              "maximum_crossing_history": 0,
+              "maximum_waveform_history": 0,
+              "last_selected_hz": 0,
+              "last_confirmed_hz": 0,
+              "last_selected_error_cents": 0,
+              "stream_hash": "6983561707777564803",
+              "early_wrong": [],
+              "upper_boundary_publications": {
+                "eligible_publications": 0,
+                "streams": {
+                  "near_global_selection": {
+                    "valid_publications": 0,
+                    "unavailable_publications": 0,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0
+                  },
+                  "selected": {
+                    "valid_publications": 0,
+                    "unavailable_publications": 0,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0
+                  },
+                  "confirmed": {
+                    "valid_publications": 0,
+                    "unavailable_publications": 0,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0
+                  }
+                }
+              }
+            },
+            {
+              "name": "dc-plus-sine",
+              "sample_rate": 48000,
+              "truth_hz": 220,
+              "first_provisional_sample": 1158,
+              "first_correct_provisional_sample": 1158,
+              "first_confirmed_sample": 1539,
+              "first_correct_confirmed_sample": 1539,
+              "provisional_samples": 4603,
+              "confirmed_samples": 4222,
+              "wrong_selected_samples": 0,
+              "wrong_confirmed_samples": 0,
+              "ambiguous_samples": 4603,
+              "conflict_samples": 0,
+              "first_provisional_total_history": 656,
+              "first_provisional_waveform_history": 438,
+              "full_range_window": 768,
+              "full_range_required_history": 1507,
+              "raw_yin_wrong_samples": 0,
+              "selected_yin_wrong_samples": 0,
+              "confirmed_ambiguous_samples": 4222,
+              "first_correct_after_change_sample": 0,
+              "first_confirmed_after_change_sample": 0,
+              "selected_during_silence_samples": 0,
+              "confirmed_during_silence_samples": 0,
+              "maximum_crossing_history": 657,
+              "maximum_waveform_history": 438,
+              "last_selected_hz": 220.002058778,
+              "last_confirmed_hz": 220.002058778,
+              "last_selected_error_cents": 0.0162009554727,
+              "stream_hash": "3422833776614907339",
+              "early_wrong": [],
+              "upper_boundary_publications": {
+                "eligible_publications": 0,
+                "streams": {
+                  "near_global_selection": {
+                    "valid_publications": 0,
+                    "unavailable_publications": 0,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0
+                  },
+                  "selected": {
+                    "valid_publications": 0,
+                    "unavailable_publications": 0,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0
+                  },
+                  "confirmed": {
+                    "valid_publications": 0,
+                    "unavailable_publications": 0,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0
+                  }
+                }
+              }
+            },
+            {
+              "name": "amplitude-low",
+              "sample_rate": 48000,
+              "truth_hz": 800,
+              "first_provisional_sample": 136,
+              "first_correct_provisional_sample": 136,
+              "first_confirmed_sample": 1539,
+              "first_correct_confirmed_sample": 1539,
+              "provisional_samples": 5625,
+              "confirmed_samples": 4222,
+              "wrong_selected_samples": 0,
+              "wrong_confirmed_samples": 0,
+              "ambiguous_samples": 5505,
+              "conflict_samples": 0,
+              "first_provisional_total_history": 125,
+              "first_provisional_waveform_history": 120,
+              "full_range_window": 768,
+              "full_range_required_history": 1507,
+              "raw_yin_wrong_samples": 0,
+              "selected_yin_wrong_samples": 0,
+              "confirmed_ambiguous_samples": 4222,
+              "first_correct_after_change_sample": 0,
+              "first_confirmed_after_change_sample": 0,
+              "selected_during_silence_samples": 0,
+              "confirmed_during_silence_samples": 0,
+              "maximum_crossing_history": 186,
+              "maximum_waveform_history": 122,
+              "last_selected_hz": 800.117520275,
+              "last_confirmed_hz": 800.117520275,
+              "last_selected_error_cents": 0.25430019949,
+              "stream_hash": "2011117855843900113",
+              "early_wrong": [],
+              "upper_boundary_publications": {
+                "eligible_publications": 0,
+                "streams": {
+                  "near_global_selection": {
+                    "valid_publications": 0,
+                    "unavailable_publications": 0,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0
+                  },
+                  "selected": {
+                    "valid_publications": 0,
+                    "unavailable_publications": 0,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0
+                  },
+                  "confirmed": {
+                    "valid_publications": 0,
+                    "unavailable_publications": 0,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0
+                  }
+                }
+              }
+            },
+            {
+              "name": "amplitude-below-hysteresis",
+              "sample_rate": 48000,
+              "truth_hz": 800,
+              "first_provisional_sample": 0,
+              "first_correct_provisional_sample": 0,
+              "first_confirmed_sample": 1539,
+              "first_correct_confirmed_sample": 1539,
+              "provisional_samples": 0,
+              "confirmed_samples": 4222,
+              "wrong_selected_samples": 0,
+              "wrong_confirmed_samples": 0,
+              "ambiguous_samples": 0,
+              "conflict_samples": 0,
+              "first_provisional_total_history": 0,
+              "first_provisional_waveform_history": 0,
+              "full_range_window": 768,
+              "full_range_required_history": 1507,
+              "raw_yin_wrong_samples": 0,
+              "selected_yin_wrong_samples": 0,
+              "confirmed_ambiguous_samples": 4222,
+              "first_correct_after_change_sample": 0,
+              "first_confirmed_after_change_sample": 0,
+              "selected_during_silence_samples": 0,
+              "confirmed_during_silence_samples": 0,
+              "maximum_crossing_history": 0,
+              "maximum_waveform_history": 0,
+              "last_selected_hz": 800.117520275,
+              "last_confirmed_hz": 800.117520275,
+              "last_selected_error_cents": 0.25430019949,
+              "stream_hash": "8379573354671874371",
+              "early_wrong": [],
+              "upper_boundary_publications": {
+                "eligible_publications": 0,
+                "streams": {
+                  "near_global_selection": {
+                    "valid_publications": 0,
+                    "unavailable_publications": 0,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0
+                  },
+                  "selected": {
+                    "valid_publications": 0,
+                    "unavailable_publications": 0,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0
+                  },
+                  "confirmed": {
+                    "valid_publications": 0,
+                    "unavailable_publications": 0,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0
+                  }
+                }
+              }
+            },
+            {
+              "name": "amplitude-modulated",
+              "sample_rate": 48000,
+              "truth_hz": 220,
+              "first_provisional_sample": 601,
+              "first_correct_provisional_sample": 601,
+              "first_confirmed_sample": 2371,
+              "first_correct_confirmed_sample": 2371,
+              "provisional_samples": 1309,
+              "confirmed_samples": 2496,
+              "wrong_selected_samples": 0,
+              "wrong_confirmed_samples": 0,
+              "ambiguous_samples": 0,
+              "conflict_samples": 0,
+              "first_provisional_total_history": 439,
+              "first_provisional_waveform_history": 438,
+              "full_range_window": 768,
+              "full_range_required_history": 1507,
+              "raw_yin_wrong_samples": 224,
+              "selected_yin_wrong_samples": 0,
+              "confirmed_ambiguous_samples": 0,
+              "first_correct_after_change_sample": 0,
+              "first_confirmed_after_change_sample": 0,
+              "selected_during_silence_samples": 0,
+              "confirmed_during_silence_samples": 0,
+              "maximum_crossing_history": 658,
+              "maximum_waveform_history": 438,
+              "last_selected_hz": 221.721164327,
+              "last_confirmed_hz": 221.721164327,
+              "last_selected_error_cents": 13.4915580578,
+              "stream_hash": "13192634393598226752",
+              "early_wrong": [],
+              "upper_boundary_publications": {
+                "eligible_publications": 0,
+                "streams": {
+                  "near_global_selection": {
+                    "valid_publications": 0,
+                    "unavailable_publications": 0,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0
+                  },
+                  "selected": {
+                    "valid_publications": 0,
+                    "unavailable_publications": 0,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0
+                  },
+                  "confirmed": {
+                    "valid_publications": 0,
+                    "unavailable_publications": 0,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0
+                  }
+                }
+              }
+            },
+            {
+              "name": "transition-110-to-800",
+              "sample_rate": 48000,
+              "truth_hz": 110,
+              "first_provisional_sample": 1158,
+              "first_correct_provisional_sample": 1158,
+              "first_confirmed_sample": 1539,
+              "first_correct_confirmed_sample": 1539,
+              "provisional_samples": 4419,
+              "confirmed_samples": 3518,
+              "wrong_selected_samples": 250,
+              "wrong_confirmed_samples": 130,
+              "ambiguous_samples": 2506,
+              "conflict_samples": 0,
+              "first_provisional_total_history": 877,
+              "first_provisional_waveform_history": 876,
+              "full_range_window": 768,
+              "full_range_required_history": 1507,
+              "raw_yin_wrong_samples": 130,
+              "selected_yin_wrong_samples": 130,
+              "confirmed_ambiguous_samples": 2046,
+              "first_correct_after_change_sample": 3255,
+              "first_confirmed_after_change_sample": 3715,
+              "selected_during_silence_samples": 0,
+              "confirmed_during_silence_samples": 0,
+              "maximum_crossing_history": 1314,
+              "maximum_waveform_history": 876,
+              "last_selected_hz": 800.119019157,
+              "last_confirmed_hz": 800.119019157,
+              "last_selected_error_cents": 0.257543363417,
+              "stream_hash": "17814641950106857940",
+              "early_wrong": [
+                {
+                  "sample": 2883,
+                  "hz": 110.001219935,
+                  "error_cents": -3434.97657167,
+                  "confirmed": true,
+                  "integer_multiple_ambiguity": false,
+                  "lower_fundamental_unexcluded": true,
+                  "yin_confidence": 0.999987125782,
+                  "crossing_consistency": 0,
+                  "waveform_agreement": 0
+                },
+                {
+                  "sample": 2888,
+                  "hz": 110.001219935,
+                  "error_cents": -3434.97657167,
+                  "confirmed": true,
+                  "integer_multiple_ambiguity": false,
+                  "lower_fundamental_unexcluded": true,
+                  "yin_confidence": 0.999987125782,
+                  "crossing_consistency": 0,
+                  "waveform_agreement": 0
+                },
+                {
+                  "sample": 2915,
+                  "hz": 111.71162471,
+                  "error_cents": -3408.26481545,
+                  "confirmed": true,
+                  "integer_multiple_ambiguity": false,
+                  "lower_fundamental_unexcluded": true,
+                  "yin_confidence": 0.943732349605,
+                  "crossing_consistency": 0,
+                  "waveform_agreement": 0
+                },
+                {
+                  "sample": 2947,
+                  "hz": 111.407888932,
+                  "error_cents": -3412.9783256,
+                  "confirmed": true,
+                  "integer_multiple_ambiguity": false,
+                  "lower_fundamental_unexcluded": true,
+                  "yin_confidence": 0.911497123524,
+                  "crossing_consistency": 0,
+                  "waveform_agreement": 0
+                },
+                {
+                  "sample": 2951,
+                  "hz": 111.407888932,
+                  "error_cents": -3412.9783256,
+                  "confirmed": true,
+                  "integer_multiple_ambiguity": false,
+                  "lower_fundamental_unexcluded": true,
+                  "yin_confidence": 0.911497123524,
+                  "crossing_consistency": 0,
+                  "waveform_agreement": 0
+                },
+                {
+                  "sample": 2979,
+                  "hz": 111.562636261,
+                  "error_cents": -3410.57528253,
+                  "confirmed": true,
+                  "integer_multiple_ambiguity": false,
+                  "lower_fundamental_unexcluded": true,
+                  "yin_confidence": 0.904789956828,
+                  "crossing_consistency": 0,
+                  "waveform_agreement": 0
+                },
+                {
+                  "sample": 3135,
+                  "hz": 782.071354226,
+                  "error_cents": -39.2397103083,
+                  "confirmed": false,
+                  "integer_multiple_ambiguity": false,
+                  "lower_fundamental_unexcluded": true,
+                  "yin_confidence": 0,
+                  "crossing_consistency": 0.872252680425,
+                  "waveform_agreement": 0.980668628992
+                },
+                {
+                  "sample": 3139,
+                  "hz": 782.071354226,
+                  "error_cents": -39.2397103083,
+                  "confirmed": false,
+                  "integer_multiple_ambiguity": false,
+                  "lower_fundamental_unexcluded": true,
+                  "yin_confidence": 0,
+                  "crossing_consistency": 0.872252680425,
+                  "waveform_agreement": 0.980668628992
+                },
+                {
+                  "sample": 3171,
+                  "hz": 782.071354226,
+                  "error_cents": -39.2397103083,
+                  "confirmed": false,
+                  "integer_multiple_ambiguity": false,
+                  "lower_fundamental_unexcluded": true,
+                  "yin_confidence": 0,
+                  "crossing_consistency": 0.872252680425,
+                  "waveform_agreement": 0.980668628992
+                },
+                {
+                  "sample": 3195,
+                  "hz": 790.325377008,
+                  "error_cents": -21.0639201242,
+                  "confirmed": false,
+                  "integer_multiple_ambiguity": false,
+                  "lower_fundamental_unexcluded": true,
+                  "yin_confidence": 0,
+                  "crossing_consistency": 0.905666375324,
+                  "waveform_agreement": 0.995049425495
+                },
+                {
+                  "sample": 3203,
+                  "hz": 790.325377008,
+                  "error_cents": -21.0639201242,
+                  "confirmed": false,
+                  "integer_multiple_ambiguity": false,
+                  "lower_fundamental_unexcluded": true,
+                  "yin_confidence": 0,
+                  "crossing_consistency": 0.905666375324,
+                  "waveform_agreement": 0.995049425495
+                },
+                {
+                  "sample": 3235,
+                  "hz": 790.325377008,
+                  "error_cents": -21.0639201242,
+                  "confirmed": false,
+                  "integer_multiple_ambiguity": false,
+                  "lower_fundamental_unexcluded": true,
+                  "yin_confidence": 0,
+                  "crossing_consistency": 0.905666375324,
+                  "waveform_agreement": 0.995049425495
+                }
+              ],
+              "upper_boundary_publications": {
+                "eligible_publications": 0,
+                "streams": {
+                  "near_global_selection": {
+                    "valid_publications": 0,
+                    "unavailable_publications": 0,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0
+                  },
+                  "selected": {
+                    "valid_publications": 0,
+                    "unavailable_publications": 0,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0
+                  },
+                  "confirmed": {
+                    "valid_publications": 0,
+                    "unavailable_publications": 0,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0
+                  }
+                }
+              }
+            },
+            {
+              "name": "reacquisition-220-gap-660",
+              "sample_rate": 48000,
+              "truth_hz": 220,
+              "first_provisional_sample": 602,
+              "first_correct_provisional_sample": 602,
+              "first_confirmed_sample": 1539,
+              "first_correct_confirmed_sample": 1539,
+              "provisional_samples": 4188,
+              "confirmed_samples": 2558,
+              "wrong_selected_samples": 0,
+              "wrong_confirmed_samples": 0,
+              "ambiguous_samples": 3388,
+              "conflict_samples": 0,
+              "first_provisional_total_history": 440,
+              "first_provisional_waveform_history": 438,
+              "full_range_window": 768,
+              "full_range_required_history": 1507,
+              "raw_yin_wrong_samples": 0,
+              "selected_yin_wrong_samples": 0,
+              "confirmed_ambiguous_samples": 2558,
+              "first_correct_after_change_sample": 3537,
+              "first_confirmed_after_change_sample": 3779,
+              "selected_during_silence_samples": 645,
+              "confirmed_during_silence_samples": 194,
+              "maximum_crossing_history": 658,
+              "maximum_waveform_history": 1310,
+              "last_selected_hz": 660.048328943,
+              "last_confirmed_hz": 660.048328943,
+              "last_selected_error_cents": 0.126766133656,
+              "stream_hash": "14804155653721308967",
+              "early_wrong": [],
+              "upper_boundary_publications": {
+                "eligible_publications": 0,
+                "streams": {
+                  "near_global_selection": {
+                    "valid_publications": 0,
+                    "unavailable_publications": 0,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0
+                  },
+                  "selected": {
+                    "valid_publications": 0,
+                    "unavailable_publications": 0,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0
+                  },
+                  "confirmed": {
+                    "valid_publications": 0,
+                    "unavailable_publications": 0,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0
+                  }
+                }
+              }
+            },
+            {
+              "name": "rate-88200-1000",
+              "sample_rate": 88200,
+              "truth_hz": 1000,
+              "first_provisional_sample": 428,
+              "first_correct_provisional_sample": 428,
+              "first_confirmed_sample": 2792,
+              "first_correct_confirmed_sample": 2792,
+              "provisional_samples": 10157,
+              "confirmed_samples": 7793,
+              "wrong_selected_samples": 0,
+              "wrong_confirmed_samples": 0,
+              "ambiguous_samples": 10157,
+              "conflict_samples": 0,
+              "first_provisional_total_history": 266,
+              "first_provisional_waveform_history": 178,
+              "full_range_window": 1376,
+              "full_range_required_history": 2733,
+              "raw_yin_wrong_samples": 0,
+              "selected_yin_wrong_samples": 0,
+              "confirmed_ambiguous_samples": 7793,
+              "first_correct_after_change_sample": 0,
+              "first_confirmed_after_change_sample": 0,
+              "selected_during_silence_samples": 0,
+              "confirmed_during_silence_samples": 0,
+              "maximum_crossing_history": 267,
+              "maximum_waveform_history": 178,
+              "last_selected_hz": 999.947346413,
+              "last_confirmed_hz": 999.947346413,
+              "last_selected_error_cents": -0.091158083321,
+              "stream_hash": "2100833122303059750",
+              "early_wrong": [],
+              "upper_boundary_publications": {
+                "eligible_publications": 134,
+                "streams": {
+                  "near_global_selection": {
+                    "valid_publications": 134,
+                    "unavailable_publications": 0,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0.0924757250455
+                  },
+                  "selected": {
+                    "valid_publications": 134,
+                    "unavailable_publications": 0,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0.0924757250455
+                  },
+                  "confirmed": {
+                    "valid_publications": 133,
+                    "unavailable_publications": 1,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0.0924757250455
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "fast": {
+      "build": {
+        "command": [
+          "c++",
+          "-std=c++17",
+          "-O2",
+          "-Wall",
+          "-Wextra",
+          "-pedantic",
+          "-isystem",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+          "-ffp-contract=fast",
+          "-I/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-v0z6o272/ordinary-environment/lib/python3.13/site-packages/dsp_lab/include",
+          "-I/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/plugins/VoxShift/src",
+          "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/tests/adaptive_voice_tracker_probe.cpp",
+          "-o",
+          "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-v0z6o272/tracker/adaptive-voice-tracker-fast"
+        ],
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "binary_sha256": "3b2db723d4bae0ab87f5257dcc4cb613a1502519576c85334effa0340db1779c"
+      },
+      "run": {
+        "returncode": 0,
+        "stderr": "",
+        "result": {
+          "contracts": {
+            "support_and_source_honest": true,
+            "below_threshold_full_range_fallback": true,
+            "noise_and_dc_unconfirmed": true,
+            "integer_multiple_ambiguity_retained": true,
+            "callback_independent": true,
+            "reset_invalid_input": true,
+            "invalid_settings_rejected": true,
+            "baseline_window_and_selection_selectable": true,
+            "first_threshold_raw_result_exact": true,
+            "no_processing_allocation": true
+          },
+          "allocations": 0,
+          "deallocations": 0,
+          "cases": [
+            {
+              "name": "sine-65",
+              "sample_rate": 48000,
+              "truth_hz": 65,
+              "first_provisional_sample": 1875,
+              "first_correct_provisional_sample": 1875,
+              "first_confirmed_sample": 1539,
+              "first_correct_confirmed_sample": 1635,
+              "provisional_samples": 3880,
+              "confirmed_samples": 4222,
+              "wrong_selected_samples": 96,
+              "wrong_confirmed_samples": 96,
+              "ambiguous_samples": 0,
+              "conflict_samples": 0,
+              "first_provisional_total_history": 1472,
+              "first_provisional_waveform_history": 1470,
+              "full_range_window": 768,
+              "full_range_required_history": 1507,
+              "raw_yin_wrong_samples": 128,
+              "selected_yin_wrong_samples": 128,
+              "confirmed_ambiguous_samples": 0,
+              "first_correct_after_change_sample": 0,
+              "first_confirmed_after_change_sample": 0,
+              "selected_during_silence_samples": 0,
+              "confirmed_during_silence_samples": 0,
+              "maximum_crossing_history": 2219,
+              "maximum_waveform_history": 1478,
+              "last_selected_hz": 65.0000244626,
+              "last_confirmed_hz": 65.0000244626,
+              "last_selected_error_cents": 0.000651545136261,
+              "stream_hash": "16967287376793901104",
+              "early_wrong": [
+                {
+                  "sample": 1539,
+                  "hz": 67.4782926992,
+                  "error_cents": 64.7805043474,
+                  "confirmed": true,
+                  "integer_multiple_ambiguity": false,
+                  "lower_fundamental_unexcluded": true,
+                  "yin_confidence": 0.963963675459,
+                  "crossing_consistency": 0,
+                  "waveform_agreement": 0
+                },
+                {
+                  "sample": 1571,
+                  "hz": 66.7268536576,
+                  "error_cents": 45.3933126487,
+                  "confirmed": true,
+                  "integer_multiple_ambiguity": false,
+                  "lower_fundamental_unexcluded": true,
+                  "yin_confidence": 0.978622269319,
+                  "crossing_consistency": 0,
+                  "waveform_agreement": 0
+                },
+                {
+                  "sample": 1603,
+                  "hz": 66.137056468,
+                  "error_cents": 30.0229433312,
+                  "confirmed": true,
+                  "integer_multiple_ambiguity": false,
+                  "lower_fundamental_unexcluded": true,
+                  "yin_confidence": 0.988958092085,
+                  "crossing_consistency": 0,
+                  "waveform_agreement": 0
+                }
+              ],
+              "upper_boundary_publications": {
+                "eligible_publications": 0,
+                "streams": {
+                  "near_global_selection": {
+                    "valid_publications": 0,
+                    "unavailable_publications": 0,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0
+                  },
+                  "selected": {
+                    "valid_publications": 0,
+                    "unavailable_publications": 0,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0
+                  },
+                  "confirmed": {
+                    "valid_publications": 0,
+                    "unavailable_publications": 0,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0
+                  }
+                }
+              }
+            },
+            {
+              "name": "sine-80",
+              "sample_rate": 48000,
+              "truth_hz": 80,
+              "first_provisional_sample": 1551,
+              "first_correct_provisional_sample": 1551,
+              "first_confirmed_sample": 1539,
+              "first_correct_confirmed_sample": 1539,
+              "provisional_samples": 4209,
+              "confirmed_samples": 4222,
+              "wrong_selected_samples": 0,
+              "wrong_confirmed_samples": 0,
+              "ambiguous_samples": 0,
+              "conflict_samples": 0,
+              "first_provisional_total_history": 1200,
+              "first_provisional_waveform_history": 1198,
+              "full_range_window": 768,
+              "full_range_required_history": 1507,
+              "raw_yin_wrong_samples": 0,
+              "selected_yin_wrong_samples": 0,
+              "confirmed_ambiguous_samples": 0,
+              "first_correct_after_change_sample": 0,
+              "first_confirmed_after_change_sample": 0,
+              "selected_during_silence_samples": 0,
+              "confirmed_during_silence_samples": 0,
+              "maximum_crossing_history": 1803,
+              "maximum_waveform_history": 1202,
+              "last_selected_hz": 80.0000344331,
+              "last_confirmed_hz": 80.0000344331,
+              "last_selected_error_cents": 0.000745146018032,
+              "stream_hash": "6750725435371527295",
+              "early_wrong": [],
+              "upper_boundary_publications": {
+                "eligible_publications": 0,
+                "streams": {
+                  "near_global_selection": {
+                    "valid_publications": 0,
+                    "unavailable_publications": 0,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0
+                  },
+                  "selected": {
+                    "valid_publications": 0,
+                    "unavailable_publications": 0,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0
+                  },
+                  "confirmed": {
+                    "valid_publications": 0,
+                    "unavailable_publications": 0,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0
+                  }
+                }
+              }
+            },
+            {
+              "name": "sine-110",
+              "sample_rate": 48000,
+              "truth_hz": 110,
+              "first_provisional_sample": 1158,
+              "first_correct_provisional_sample": 1158,
+              "first_confirmed_sample": 1539,
+              "first_correct_confirmed_sample": 1539,
+              "provisional_samples": 4603,
+              "confirmed_samples": 4222,
+              "wrong_selected_samples": 0,
+              "wrong_confirmed_samples": 0,
+              "ambiguous_samples": 0,
+              "conflict_samples": 0,
+              "first_provisional_total_history": 877,
+              "first_provisional_waveform_history": 876,
+              "full_range_window": 768,
+              "full_range_required_history": 1507,
+              "raw_yin_wrong_samples": 0,
+              "selected_yin_wrong_samples": 0,
+              "confirmed_ambiguous_samples": 0,
+              "first_correct_after_change_sample": 0,
+              "first_confirmed_after_change_sample": 0,
+              "selected_during_silence_samples": 0,
+              "confirmed_during_silence_samples": 0,
+              "maximum_crossing_history": 1314,
+              "maximum_waveform_history": 876,
+              "last_selected_hz": 110.000077899,
+              "last_confirmed_hz": 110.000077899,
+              "last_selected_error_cents": 0.00122601319785,
+              "stream_hash": "7458390907718764177",
+              "early_wrong": [],
+              "upper_boundary_publications": {
+                "eligible_publications": 0,
+                "streams": {
+                  "near_global_selection": {
+                    "valid_publications": 0,
+                    "unavailable_publications": 0,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0
+                  },
+                  "selected": {
+                    "valid_publications": 0,
+                    "unavailable_publications": 0,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0
+                  },
+                  "confirmed": {
+                    "valid_publications": 0,
+                    "unavailable_publications": 0,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0
+                  }
+                }
+              }
+            },
+            {
+              "name": "sine-220",
+              "sample_rate": 48000,
+              "truth_hz": 220,
+              "first_provisional_sample": 602,
+              "first_correct_provisional_sample": 602,
+              "first_confirmed_sample": 1539,
+              "first_correct_confirmed_sample": 1539,
+              "provisional_samples": 5159,
+              "confirmed_samples": 4222,
+              "wrong_selected_samples": 0,
+              "wrong_confirmed_samples": 0,
+              "ambiguous_samples": 4723,
+              "conflict_samples": 0,
+              "first_provisional_total_history": 440,
+              "first_provisional_waveform_history": 438,
+              "full_range_window": 768,
+              "full_range_required_history": 1507,
+              "raw_yin_wrong_samples": 0,
+              "selected_yin_wrong_samples": 0,
+              "confirmed_ambiguous_samples": 4222,
+              "first_correct_after_change_sample": 0,
+              "first_confirmed_after_change_sample": 0,
+              "selected_during_silence_samples": 0,
+              "confirmed_during_silence_samples": 0,
+              "maximum_crossing_history": 658,
+              "maximum_waveform_history": 438,
+              "last_selected_hz": 220.002103232,
+              "last_confirmed_hz": 220.002103232,
+              "last_selected_error_cents": 0.0165507705215,
+              "stream_hash": "7331463052671212324",
+              "early_wrong": [],
+              "upper_boundary_publications": {
+                "eligible_publications": 0,
+                "streams": {
+                  "near_global_selection": {
+                    "valid_publications": 0,
+                    "unavailable_publications": 0,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0
+                  },
+                  "selected": {
+                    "valid_publications": 0,
+                    "unavailable_publications": 0,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0
+                  },
+                  "confirmed": {
+                    "valid_publications": 0,
+                    "unavailable_publications": 0,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0
+                  }
+                }
+              }
+            },
+            {
+              "name": "sine-400",
+              "sample_rate": 48000,
+              "truth_hz": 400,
+              "first_provisional_sample": 336,
+              "first_correct_provisional_sample": 336,
+              "first_confirmed_sample": 1539,
+              "first_correct_confirmed_sample": 1539,
+              "provisional_samples": 5424,
+              "confirmed_samples": 4222,
+              "wrong_selected_samples": 0,
+              "wrong_confirmed_samples": 0,
+              "ambiguous_samples": 5184,
+              "conflict_samples": 0,
+              "first_provisional_total_history": 241,
+              "first_provisional_waveform_history": 240,
+              "full_range_window": 768,
+              "full_range_required_history": 1507,
+              "raw_yin_wrong_samples": 0,
+              "selected_yin_wrong_samples": 0,
+              "confirmed_ambiguous_samples": 4222,
+              "first_correct_after_change_sample": 0,
+              "first_confirmed_after_change_sample": 0,
+              "selected_during_silence_samples": 0,
+              "confirmed_during_silence_samples": 0,
+              "maximum_crossing_history": 363,
+              "maximum_waveform_history": 242,
+              "last_selected_hz": 400.013684446,
+              "last_confirmed_hz": 400.013684446,
+              "last_selected_error_cents": 0.0592264337643,
+              "stream_hash": "2076853394720093020",
+              "early_wrong": [],
+              "upper_boundary_publications": {
+                "eligible_publications": 0,
+                "streams": {
+                  "near_global_selection": {
+                    "valid_publications": 0,
+                    "unavailable_publications": 0,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0
+                  },
+                  "selected": {
+                    "valid_publications": 0,
+                    "unavailable_publications": 0,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0
+                  },
+                  "confirmed": {
+                    "valid_publications": 0,
+                    "unavailable_publications": 0,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0
+                  }
+                }
+              }
+            },
+            {
+              "name": "sine-800",
+              "sample_rate": 48000,
+              "truth_hz": 800,
+              "first_provisional_sample": 171,
+              "first_correct_provisional_sample": 171,
+              "first_confirmed_sample": 1539,
+              "first_correct_confirmed_sample": 1539,
+              "provisional_samples": 5590,
+              "confirmed_samples": 4222,
+              "wrong_selected_samples": 0,
+              "wrong_confirmed_samples": 0,
+              "ambiguous_samples": 5470,
+              "conflict_samples": 0,
+              "first_provisional_total_history": 122,
+              "first_provisional_waveform_history": 120,
+              "full_range_window": 768,
+              "full_range_required_history": 1507,
+              "raw_yin_wrong_samples": 0,
+              "selected_yin_wrong_samples": 0,
+              "confirmed_ambiguous_samples": 4222,
+              "first_correct_after_change_sample": 0,
+              "first_confirmed_after_change_sample": 0,
+              "selected_during_silence_samples": 0,
+              "confirmed_during_silence_samples": 0,
+              "maximum_crossing_history": 182,
+              "maximum_waveform_history": 122,
+              "last_selected_hz": 800.114341545,
+              "last_confirmed_hz": 800.114341545,
+              "last_selected_error_cents": 0.247422288865,
+              "stream_hash": "3881284637632510418",
+              "early_wrong": [],
+              "upper_boundary_publications": {
+                "eligible_publications": 0,
+                "streams": {
+                  "near_global_selection": {
+                    "valid_publications": 0,
+                    "unavailable_publications": 0,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0
+                  },
+                  "selected": {
+                    "valid_publications": 0,
+                    "unavailable_publications": 0,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0
+                  },
+                  "confirmed": {
+                    "valid_publications": 0,
+                    "unavailable_publications": 0,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0
+                  }
+                }
+              }
+            },
+            {
+              "name": "sine-1000",
+              "sample_rate": 48000,
+              "truth_hz": 1000,
+              "first_provisional_sample": 138,
+              "first_correct_provisional_sample": 138,
+              "first_confirmed_sample": 1539,
+              "first_correct_confirmed_sample": 1539,
+              "provisional_samples": 5623,
+              "confirmed_samples": 4222,
+              "wrong_selected_samples": 0,
+              "wrong_confirmed_samples": 0,
+              "ambiguous_samples": 5528,
+              "conflict_samples": 0,
+              "first_provisional_total_history": 98,
+              "first_provisional_waveform_history": 96,
+              "full_range_window": 768,
+              "full_range_required_history": 1507,
+              "raw_yin_wrong_samples": 0,
+              "selected_yin_wrong_samples": 0,
+              "confirmed_ambiguous_samples": 4222,
+              "first_correct_after_change_sample": 0,
+              "first_confirmed_after_change_sample": 0,
+              "selected_during_silence_samples": 0,
+              "confirmed_during_silence_samples": 0,
+              "maximum_crossing_history": 146,
+              "maximum_waveform_history": 98,
+              "last_selected_hz": 1000,
+              "last_confirmed_hz": 1000,
+              "last_selected_error_cents": 0,
+              "stream_hash": "14409009475535280997",
+              "early_wrong": [],
+              "upper_boundary_publications": {
+                "eligible_publications": 133,
+                "streams": {
+                  "near_global_selection": {
+                    "valid_publications": 133,
+                    "unavailable_publications": 0,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0
+                  },
+                  "selected": {
+                    "valid_publications": 133,
+                    "unavailable_publications": 0,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0.000225297664807
+                  },
+                  "confirmed": {
+                    "valid_publications": 132,
+                    "unavailable_publications": 1,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0
+                  }
+                }
+              }
+            },
+            {
+              "name": "rate-8000-65",
+              "sample_rate": 8000,
+              "truth_hz": 65,
+              "first_provisional_sample": 314,
+              "first_correct_provisional_sample": 314,
+              "first_confirmed_sample": 257,
+              "first_correct_confirmed_sample": 272,
+              "provisional_samples": 647,
+              "confirmed_samples": 704,
+              "wrong_selected_samples": 15,
+              "wrong_confirmed_samples": 15,
+              "ambiguous_samples": 0,
+              "conflict_samples": 0,
+              "first_provisional_total_history": 247,
+              "first_provisional_waveform_history": 246,
+              "full_range_window": 128,
+              "full_range_required_history": 252,
+              "raw_yin_wrong_samples": 20,
+              "selected_yin_wrong_samples": 20,
+              "confirmed_ambiguous_samples": 0,
+              "first_correct_after_change_sample": 0,
+              "first_confirmed_after_change_sample": 0,
+              "selected_during_silence_samples": 0,
+              "confirmed_during_silence_samples": 0,
+              "maximum_crossing_history": 372,
+              "maximum_waveform_history": 248,
+              "last_selected_hz": 65.0023286161,
+              "last_confirmed_hz": 65.0023286161,
+              "last_selected_error_cents": 0.0620201128424,
+              "stream_hash": "1721724838463565667",
+              "early_wrong": [
+                {
+                  "sample": 257,
+                  "hz": 67.359360705,
+                  "error_cents": 61.7264735781,
+                  "confirmed": true,
+                  "integer_multiple_ambiguity": false,
+                  "lower_fundamental_unexcluded": true,
+                  "yin_confidence": 0.966329265017,
+                  "crossing_consistency": 0,
+                  "waveform_agreement": 0
+                },
+                {
+                  "sample": 262,
+                  "hz": 66.6895729845,
+                  "error_cents": 44.4257920211,
+                  "confirmed": true,
+                  "integer_multiple_ambiguity": false,
+                  "lower_fundamental_unexcluded": true,
+                  "yin_confidence": 0.979331403317,
+                  "crossing_consistency": 0,
+                  "waveform_agreement": 0
+                },
+                {
+                  "sample": 267,
+                  "hz": 66.1439234687,
+                  "error_cents": 30.2026877727,
+                  "confirmed": true,
+                  "integer_multiple_ambiguity": false,
+                  "lower_fundamental_unexcluded": true,
+                  "yin_confidence": 0.988711524683,
+                  "crossing_consistency": 0,
+                  "waveform_agreement": 0
+                }
+              ],
+              "upper_boundary_publications": {
+                "eligible_publications": 0,
+                "streams": {
+                  "near_global_selection": {
+                    "valid_publications": 0,
+                    "unavailable_publications": 0,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0
+                  },
+                  "selected": {
+                    "valid_publications": 0,
+                    "unavailable_publications": 0,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0
+                  },
+                  "confirmed": {
+                    "valid_publications": 0,
+                    "unavailable_publications": 0,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0
+                  }
+                }
+              }
+            },
+            {
+              "name": "rate-8000-1000",
+              "sample_rate": 8000,
+              "truth_hz": 1000,
+              "first_provisional_sample": 24,
+              "first_correct_provisional_sample": 24,
+              "first_confirmed_sample": 257,
+              "first_correct_confirmed_sample": 257,
+              "provisional_samples": 937,
+              "confirmed_samples": 704,
+              "wrong_selected_samples": 0,
+              "wrong_confirmed_samples": 0,
+              "ambiguous_samples": 929,
+              "conflict_samples": 0,
+              "first_provisional_total_history": 18,
+              "first_provisional_waveform_history": 16,
+              "full_range_window": 128,
+              "full_range_required_history": 252,
+              "raw_yin_wrong_samples": 0,
+              "selected_yin_wrong_samples": 0,
+              "confirmed_ambiguous_samples": 704,
+              "first_correct_after_change_sample": 0,
+              "first_confirmed_after_change_sample": 0,
+              "selected_during_silence_samples": 0,
+              "confirmed_during_silence_samples": 0,
+              "maximum_crossing_history": 26,
+              "maximum_waveform_history": 18,
+              "last_selected_hz": 1000,
+              "last_confirmed_hz": 1000,
+              "last_selected_error_cents": 0,
+              "stream_hash": "18431627247874719271",
+              "early_wrong": [],
+              "upper_boundary_publications": {
+                "eligible_publications": 142,
+                "streams": {
+                  "near_global_selection": {
+                    "valid_publications": 142,
+                    "unavailable_publications": 0,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0
+                  },
+                  "selected": {
+                    "valid_publications": 142,
+                    "unavailable_publications": 0,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0.000355007129186
+                  },
+                  "confirmed": {
+                    "valid_publications": 141,
+                    "unavailable_publications": 1,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0
+                  }
+                }
+              }
+            },
+            {
+              "name": "rate-44100-65",
+              "sample_rate": 44100,
+              "truth_hz": 65,
+              "first_provisional_sample": 1723,
+              "first_correct_provisional_sample": 1723,
+              "first_confirmed_sample": 1412,
+              "first_correct_confirmed_sample": 1499,
+              "provisional_samples": 3565,
+              "confirmed_samples": 3881,
+              "wrong_selected_samples": 87,
+              "wrong_confirmed_samples": 87,
+              "ambiguous_samples": 0,
+              "conflict_samples": 0,
+              "first_provisional_total_history": 1353,
+              "first_provisional_waveform_history": 1350,
+              "full_range_window": 704,
+              "full_range_required_history": 1383,
+              "raw_yin_wrong_samples": 116,
+              "selected_yin_wrong_samples": 116,
+              "confirmed_ambiguous_samples": 0,
+              "first_correct_after_change_sample": 0,
+              "first_confirmed_after_change_sample": 0,
+              "selected_during_silence_samples": 0,
+              "confirmed_during_silence_samples": 0,
+              "maximum_crossing_history": 2039,
+              "maximum_waveform_history": 1358,
+              "last_selected_hz": 65.0000283754,
+              "last_confirmed_hz": 65.0000283754,
+              "last_selected_error_cents": 0.000755761101867,
+              "stream_hash": "16316003570344743902",
+              "early_wrong": [
+                {
+                  "sample": 1412,
+                  "hz": 67.4925175218,
+                  "error_cents": 65.1454202487,
+                  "confirmed": true,
+                  "integer_multiple_ambiguity": false,
+                  "lower_fundamental_unexcluded": true,
+                  "yin_confidence": 0.9638321281,
+                  "crossing_consistency": 0,
+                  "waveform_agreement": 0
+                },
+                {
+                  "sample": 1441,
+                  "hz": 66.7466062468,
+                  "error_cents": 45.9057194617,
+                  "confirmed": true,
+                  "integer_multiple_ambiguity": false,
+                  "lower_fundamental_unexcluded": true,
+                  "yin_confidence": 0.978312434689,
+                  "crossing_consistency": 0,
+                  "waveform_agreement": 0
+                },
+                {
+                  "sample": 1470,
+                  "hz": 66.1578245682,
+                  "error_cents": 30.5664933499,
+                  "confirmed": true,
+                  "integer_multiple_ambiguity": false,
+                  "lower_fundamental_unexcluded": true,
+                  "yin_confidence": 0.988615541004,
+                  "crossing_consistency": 0,
+                  "waveform_agreement": 0
+                }
+              ],
+              "upper_boundary_publications": {
+                "eligible_publications": 0,
+                "streams": {
+                  "near_global_selection": {
+                    "valid_publications": 0,
+                    "unavailable_publications": 0,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0
+                  },
+                  "selected": {
+                    "valid_publications": 0,
+                    "unavailable_publications": 0,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0
+                  },
+                  "confirmed": {
+                    "valid_publications": 0,
+                    "unavailable_publications": 0,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0
+                  }
+                }
+              }
+            },
+            {
+              "name": "rate-44100-1000",
+              "sample_rate": 44100,
+              "truth_hz": 1000,
+              "first_provisional_sample": 126,
+              "first_correct_provisional_sample": 126,
+              "first_confirmed_sample": 1412,
+              "first_correct_confirmed_sample": 1412,
+              "provisional_samples": 5167,
+              "confirmed_samples": 3881,
+              "wrong_selected_samples": 0,
+              "wrong_confirmed_samples": 0,
+              "ambiguous_samples": 5078,
+              "conflict_samples": 0,
+              "first_provisional_total_history": 90,
+              "first_provisional_waveform_history": 90,
+              "full_range_window": 704,
+              "full_range_required_history": 1383,
+              "raw_yin_wrong_samples": 0,
+              "selected_yin_wrong_samples": 0,
+              "confirmed_ambiguous_samples": 3881,
+              "first_correct_after_change_sample": 0,
+              "first_confirmed_after_change_sample": 0,
+              "selected_during_silence_samples": 0,
+              "confirmed_during_silence_samples": 0,
+              "maximum_crossing_history": 135,
+              "maximum_waveform_history": 90,
+              "last_selected_hz": 999.745091435,
+              "last_confirmed_hz": 999.745091435,
+              "last_selected_error_cents": -0.441362643028,
+              "stream_hash": "8361387657174922148",
+              "early_wrong": [],
+              "upper_boundary_publications": {
+                "eligible_publications": 135,
+                "streams": {
+                  "near_global_selection": {
+                    "valid_publications": 135,
+                    "unavailable_publications": 0,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0.458569253496
+                  },
+                  "selected": {
+                    "valid_publications": 135,
+                    "unavailable_publications": 0,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0.458569253496
+                  },
+                  "confirmed": {
+                    "valid_publications": 134,
+                    "unavailable_publications": 1,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0.458569253496
+                  }
+                }
+              }
+            },
+            {
+              "name": "rate-96000-65",
+              "sample_rate": 96000,
+              "truth_hz": 65,
+              "first_provisional_sample": 3749,
+              "first_correct_provisional_sample": 3749,
+              "first_confirmed_sample": 3045,
+              "first_correct_confirmed_sample": 3237,
+              "provisional_samples": 7761,
+              "confirmed_samples": 8476,
+              "wrong_selected_samples": 192,
+              "wrong_confirmed_samples": 192,
+              "ambiguous_samples": 0,
+              "conflict_samples": 0,
+              "first_provisional_total_history": 2943,
+              "first_provisional_waveform_history": 2940,
+              "full_range_window": 1504,
+              "full_range_required_history": 2981,
+              "raw_yin_wrong_samples": 256,
+              "selected_yin_wrong_samples": 256,
+              "confirmed_ambiguous_samples": 0,
+              "first_correct_after_change_sample": 0,
+              "first_confirmed_after_change_sample": 0,
+              "selected_during_silence_samples": 0,
+              "confirmed_during_silence_samples": 0,
+              "maximum_crossing_history": 4435,
+              "maximum_waveform_history": 2954,
+              "last_selected_hz": 65.018625127,
+              "last_confirmed_hz": 65.018625127,
+              "last_selected_error_cents": 0.495997465002,
+              "stream_hash": "15169704802222239785",
+              "early_wrong": [
+                {
+                  "sample": 3045,
+                  "hz": 67.5511245379,
+                  "error_cents": 66.6480821516,
+                  "confirmed": true,
+                  "integer_multiple_ambiguity": false,
+                  "lower_fundamental_unexcluded": true,
+                  "yin_confidence": 0.964140570361,
+                  "crossing_consistency": 0,
+                  "waveform_agreement": 0
+                },
+                {
+                  "sample": 3109,
+                  "hz": 66.7738246366,
+                  "error_cents": 46.6115500773,
+                  "confirmed": true,
+                  "integer_multiple_ambiguity": false,
+                  "lower_fundamental_unexcluded": true,
+                  "yin_confidence": 0.97841503216,
+                  "crossing_consistency": 0,
+                  "waveform_agreement": 0
+                },
+                {
+                  "sample": 3173,
+                  "hz": 66.1630558028,
+                  "error_cents": 30.7033801572,
+                  "confirmed": true,
+                  "integer_multiple_ambiguity": false,
+                  "lower_fundamental_unexcluded": true,
+                  "yin_confidence": 0.98868163543,
+                  "crossing_consistency": 0,
+                  "waveform_agreement": 0
+                }
+              ],
+              "upper_boundary_publications": {
+                "eligible_publications": 0,
+                "streams": {
+                  "near_global_selection": {
+                    "valid_publications": 0,
+                    "unavailable_publications": 0,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0
+                  },
+                  "selected": {
+                    "valid_publications": 0,
+                    "unavailable_publications": 0,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0
+                  },
+                  "confirmed": {
+                    "valid_publications": 0,
+                    "unavailable_publications": 0,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0
+                  }
+                }
+              }
+            },
+            {
+              "name": "rate-96000-1000",
+              "sample_rate": 96000,
+              "truth_hz": 1000,
+              "first_provisional_sample": 466,
+              "first_correct_provisional_sample": 466,
+              "first_confirmed_sample": 3045,
+              "first_correct_confirmed_sample": 3045,
+              "provisional_samples": 11055,
+              "confirmed_samples": 8476,
+              "wrong_selected_samples": 0,
+              "wrong_confirmed_samples": 0,
+              "ambiguous_samples": 11055,
+              "conflict_samples": 0,
+              "first_provisional_total_history": 290,
+              "first_provisional_waveform_history": 192,
+              "full_range_window": 1504,
+              "full_range_required_history": 2981,
+              "raw_yin_wrong_samples": 0,
+              "selected_yin_wrong_samples": 0,
+              "confirmed_ambiguous_samples": 8476,
+              "first_correct_after_change_sample": 0,
+              "first_confirmed_after_change_sample": 0,
+              "selected_during_silence_samples": 0,
+              "confirmed_during_silence_samples": 0,
+              "maximum_crossing_history": 291,
+              "maximum_waveform_history": 194,
+              "last_selected_hz": 1000,
+              "last_confirmed_hz": 1000,
+              "last_selected_error_cents": 0,
+              "stream_hash": "10862030059540761222",
+              "early_wrong": [],
+              "upper_boundary_publications": {
+                "eligible_publications": 134,
+                "streams": {
+                  "near_global_selection": {
+                    "valid_publications": 134,
+                    "unavailable_publications": 0,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0
+                  },
+                  "selected": {
+                    "valid_publications": 134,
+                    "unavailable_publications": 0,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0.000211874519044
+                  },
+                  "confirmed": {
+                    "valid_publications": 133,
+                    "unavailable_publications": 1,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0
+                  }
+                }
+              }
+            },
+            {
+              "name": "rate-192000-65",
+              "sample_rate": 192000,
+              "truth_hz": 65,
+              "first_provisional_sample": 7496,
+              "first_correct_provisional_sample": 7496,
+              "first_confirmed_sample": 6058,
+              "first_correct_confirmed_sample": 6442,
+              "provisional_samples": 15521,
+              "confirmed_samples": 16983,
+              "wrong_selected_samples": 384,
+              "wrong_confirmed_samples": 384,
+              "ambiguous_samples": 0,
+              "conflict_samples": 0,
+              "first_provisional_total_history": 5883,
+              "first_provisional_waveform_history": 5878,
+              "full_range_window": 2976,
+              "full_range_required_history": 5930,
+              "raw_yin_wrong_samples": 512,
+              "selected_yin_wrong_samples": 512,
+              "confirmed_ambiguous_samples": 0,
+              "first_correct_after_change_sample": 0,
+              "first_confirmed_after_change_sample": 0,
+              "selected_during_silence_samples": 0,
+              "confirmed_during_silence_samples": 0,
+              "maximum_crossing_history": 8868,
+              "maximum_waveform_history": 5908,
+              "last_selected_hz": 65.0076180802,
+              "last_confirmed_hz": 65.0076180802,
+              "last_selected_error_cents": 0.202890878495,
+              "stream_hash": "15068837695627414322",
+              "early_wrong": [
+                {
+                  "sample": 6058,
+                  "hz": 67.5833775082,
+                  "error_cents": 67.4744801561,
+                  "confirmed": true,
+                  "integer_multiple_ambiguity": false,
+                  "lower_fundamental_unexcluded": true,
+                  "yin_confidence": 0.964442101202,
+                  "crossing_consistency": 0,
+                  "waveform_agreement": 0
+                },
+                {
+                  "sample": 6186,
+                  "hz": 66.7941926133,
+                  "error_cents": 47.1395467596,
+                  "confirmed": true,
+                  "integer_multiple_ambiguity": false,
+                  "lower_fundamental_unexcluded": true,
+                  "yin_confidence": 0.978469536529,
+                  "crossing_consistency": 0,
+                  "waveform_agreement": 0
+                },
+                {
+                  "sample": 6314,
+                  "hz": 66.1736659922,
+                  "error_cents": 30.9809859633,
+                  "confirmed": true,
+                  "integer_multiple_ambiguity": false,
+                  "lower_fundamental_unexcluded": true,
+                  "yin_confidence": 0.988637546983,
+                  "crossing_consistency": 0,
+                  "waveform_agreement": 0
+                }
+              ],
+              "upper_boundary_publications": {
+                "eligible_publications": 0,
+                "streams": {
+                  "near_global_selection": {
+                    "valid_publications": 0,
+                    "unavailable_publications": 0,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0
+                  },
+                  "selected": {
+                    "valid_publications": 0,
+                    "unavailable_publications": 0,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0
+                  },
+                  "confirmed": {
+                    "valid_publications": 0,
+                    "unavailable_publications": 0,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0
+                  }
+                }
+              }
+            },
+            {
+              "name": "rate-192000-1000",
+              "sample_rate": 192000,
+              "truth_hz": 1000,
+              "first_provisional_sample": 930,
+              "first_correct_provisional_sample": 1122,
+              "first_confirmed_sample": 6058,
+              "first_correct_confirmed_sample": 6058,
+              "provisional_samples": 22111,
+              "confirmed_samples": 16983,
+              "wrong_selected_samples": 192,
+              "wrong_confirmed_samples": 0,
+              "ambiguous_samples": 21919,
+              "conflict_samples": 0,
+              "first_provisional_total_history": 768,
+              "first_provisional_waveform_history": 768,
+              "full_range_window": 2976,
+              "full_range_required_history": 5930,
+              "raw_yin_wrong_samples": 0,
+              "selected_yin_wrong_samples": 0,
+              "confirmed_ambiguous_samples": 16983,
+              "first_correct_after_change_sample": 0,
+              "first_confirmed_after_change_sample": 0,
+              "selected_during_silence_samples": 0,
+              "confirmed_during_silence_samples": 0,
+              "maximum_crossing_history": 578,
+              "maximum_waveform_history": 768,
+              "last_selected_hz": 1000,
+              "last_confirmed_hz": 1000,
+              "last_selected_error_cents": 0,
+              "stream_hash": "7431269345724449511",
+              "early_wrong": [
+                {
+                  "sample": 930,
+                  "hz": 500.574175632,
+                  "error_cents": -1198.01307582,
+                  "confirmed": false,
+                  "integer_multiple_ambiguity": false,
+                  "lower_fundamental_unexcluded": true,
+                  "yin_confidence": 0,
+                  "crossing_consistency": 0.99381354993,
+                  "waveform_agreement": 0.999539840547
+                }
+              ],
+              "upper_boundary_publications": {
+                "eligible_publications": 134,
+                "streams": {
+                  "near_global_selection": {
+                    "valid_publications": 134,
+                    "unavailable_publications": 0,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0
+                  },
+                  "selected": {
+                    "valid_publications": 134,
+                    "unavailable_publications": 0,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0.000205146868778
+                  },
+                  "confirmed": {
+                    "valid_publications": 133,
+                    "unavailable_publications": 1,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0
+                  }
+                }
+              }
+            },
+            {
+              "name": "harmonic-rich",
+              "sample_rate": 48000,
+              "truth_hz": 110,
+              "first_provisional_sample": 0,
+              "first_correct_provisional_sample": 0,
+              "first_confirmed_sample": 1539,
+              "first_correct_confirmed_sample": 1539,
+              "provisional_samples": 0,
+              "confirmed_samples": 4222,
+              "wrong_selected_samples": 0,
+              "wrong_confirmed_samples": 0,
+              "ambiguous_samples": 0,
+              "conflict_samples": 0,
+              "first_provisional_total_history": 0,
+              "first_provisional_waveform_history": 0,
+              "full_range_window": 768,
+              "full_range_required_history": 1507,
+              "raw_yin_wrong_samples": 0,
+              "selected_yin_wrong_samples": 0,
+              "confirmed_ambiguous_samples": 0,
+              "first_correct_after_change_sample": 0,
+              "first_confirmed_after_change_sample": 0,
+              "selected_during_silence_samples": 0,
+              "confirmed_during_silence_samples": 0,
+              "maximum_crossing_history": 0,
+              "maximum_waveform_history": 0,
+              "last_selected_hz": 110.000175782,
+              "last_confirmed_hz": 110.000175782,
+              "last_selected_error_cents": 0.00276654816355,
+              "stream_hash": "17984279961246122105",
+              "early_wrong": [],
+              "upper_boundary_publications": {
+                "eligible_publications": 0,
+                "streams": {
+                  "near_global_selection": {
+                    "valid_publications": 0,
+                    "unavailable_publications": 0,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0
+                  },
+                  "selected": {
+                    "valid_publications": 0,
+                    "unavailable_publications": 0,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0
+                  },
+                  "confirmed": {
+                    "valid_publications": 0,
+                    "unavailable_publications": 0,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0
+                  }
+                }
+              }
+            },
+            {
+              "name": "missing-fundamental",
+              "sample_rate": 48000,
+              "truth_hz": 110,
+              "first_provisional_sample": 0,
+              "first_correct_provisional_sample": 0,
+              "first_confirmed_sample": 1539,
+              "first_correct_confirmed_sample": 1539,
+              "provisional_samples": 0,
+              "confirmed_samples": 4222,
+              "wrong_selected_samples": 0,
+              "wrong_confirmed_samples": 0,
+              "ambiguous_samples": 0,
+              "conflict_samples": 0,
+              "first_provisional_total_history": 0,
+              "first_provisional_waveform_history": 0,
+              "full_range_window": 768,
+              "full_range_required_history": 1507,
+              "raw_yin_wrong_samples": 0,
+              "selected_yin_wrong_samples": 0,
+              "confirmed_ambiguous_samples": 0,
+              "first_correct_after_change_sample": 0,
+              "first_confirmed_after_change_sample": 0,
+              "selected_during_silence_samples": 0,
+              "confirmed_during_silence_samples": 0,
+              "maximum_crossing_history": 0,
+              "maximum_waveform_history": 0,
+              "last_selected_hz": 110.00015438,
+              "last_confirmed_hz": 110.00015438,
+              "last_selected_error_cents": 0.00242970669769,
+              "stream_hash": "3582419111089175483",
+              "early_wrong": [],
+              "upper_boundary_publications": {
+                "eligible_publications": 0,
+                "streams": {
+                  "near_global_selection": {
+                    "valid_publications": 0,
+                    "unavailable_publications": 0,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0
+                  },
+                  "selected": {
+                    "valid_publications": 0,
+                    "unavailable_publications": 0,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0
+                  },
+                  "confirmed": {
+                    "valid_publications": 0,
+                    "unavailable_publications": 0,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0
+                  }
+                }
+              }
+            },
+            {
+              "name": "weak-fundamental-dominant-fourth",
+              "sample_rate": 48000,
+              "truth_hz": 110,
+              "first_provisional_sample": 244,
+              "first_correct_provisional_sample": 0,
+              "first_confirmed_sample": 1539,
+              "first_correct_confirmed_sample": 0,
+              "provisional_samples": 5517,
+              "confirmed_samples": 4217,
+              "wrong_selected_samples": 5517,
+              "wrong_confirmed_samples": 4217,
+              "ambiguous_samples": 5298,
+              "conflict_samples": 5,
+              "first_provisional_total_history": 220,
+              "first_provisional_waveform_history": 220,
+              "full_range_window": 768,
+              "full_range_required_history": 1507,
+              "raw_yin_wrong_samples": 4254,
+              "selected_yin_wrong_samples": 4254,
+              "confirmed_ambiguous_samples": 4217,
+              "first_correct_after_change_sample": 0,
+              "first_confirmed_after_change_sample": 0,
+              "selected_during_silence_samples": 0,
+              "confirmed_during_silence_samples": 0,
+              "maximum_crossing_history": 330,
+              "maximum_waveform_history": 436,
+              "last_selected_hz": 440.042638839,
+              "last_confirmed_hz": 440.042638839,
+              "last_selected_error_cents": 2400.16775962,
+              "stream_hash": "203774492079935263",
+              "early_wrong": [
+                {
+                  "sample": 244,
+                  "hz": 439.89152071,
+                  "error_cents": 2399.57312228,
+                  "confirmed": false,
+                  "integer_multiple_ambiguity": false,
+                  "lower_fundamental_unexcluded": true,
+                  "yin_confidence": 0,
+                  "crossing_consistency": 0.980010544937,
+                  "waveform_agreement": 0.999936702805
+                },
+                {
+                  "sample": 353,
+                  "hz": 440.443164892,
+                  "error_cents": 2401.74280918,
+                  "confirmed": false,
+                  "integer_multiple_ambiguity": false,
+                  "lower_fundamental_unexcluded": true,
+                  "yin_confidence": 0,
+                  "crossing_consistency": 0.967445017682,
+                  "waveform_agreement": 0.999562583835
+                },
+                {
+                  "sample": 462,
+                  "hz": 440.710219319,
+                  "error_cents": 2402.79219227,
+                  "confirmed": false,
+                  "integer_multiple_ambiguity": true,
+                  "lower_fundamental_unexcluded": true,
+                  "yin_confidence": 0,
+                  "crossing_consistency": 0.979551902318,
+                  "waveform_agreement": 0.999744884126
+                },
+                {
+                  "sample": 571,
+                  "hz": 220.35510966,
+                  "error_cents": 1202.79219227,
+                  "confirmed": false,
+                  "integer_multiple_ambiguity": false,
+                  "lower_fundamental_unexcluded": true,
+                  "yin_confidence": 0,
+                  "crossing_consistency": 0.979551902318,
+                  "waveform_agreement": 0.999047523592
+                },
+                {
+                  "sample": 572,
+                  "hz": 440.015375316,
+                  "error_cents": 2400.06049501,
+                  "confirmed": false,
+                  "integer_multiple_ambiguity": true,
+                  "lower_fundamental_unexcluded": true,
+                  "yin_confidence": 0,
+                  "crossing_consistency": 0.965230733437,
+                  "waveform_agreement": 0.999779871276
+                },
+                {
+                  "sample": 681,
+                  "hz": 439.577589558,
+                  "error_cents": 2398.33717592,
+                  "confirmed": false,
+                  "integer_multiple_ambiguity": true,
+                  "lower_fundamental_unexcluded": true,
+                  "yin_confidence": 0,
+                  "crossing_consistency": 0.979859427617,
+                  "waveform_agreement": 0.999836094751
+                },
+                {
+                  "sample": 789,
+                  "hz": 440.066179841,
+                  "error_cents": 2400.26037313,
+                  "confirmed": false,
+                  "integer_multiple_ambiguity": true,
+                  "lower_fundamental_unexcluded": true,
+                  "yin_confidence": 0,
+                  "crossing_consistency": 0.968722046116,
+                  "waveform_agreement": 0.999783530101
+                },
+                {
+                  "sample": 899,
+                  "hz": 440.420292322,
+                  "error_cents": 2401.65290246,
+                  "confirmed": false,
+                  "integer_multiple_ambiguity": true,
+                  "lower_fundamental_unexcluded": true,
+                  "yin_confidence": 0,
+                  "crossing_consistency": 0.980484196658,
+                  "waveform_agreement": 0.999842188476
+                },
+                {
+                  "sample": 1008,
+                  "hz": 439.912201981,
+                  "error_cents": 2399.65451344,
+                  "confirmed": false,
+                  "integer_multiple_ambiguity": true,
+                  "lower_fundamental_unexcluded": true,
+                  "yin_confidence": 0,
+                  "crossing_consistency": 0.968970223061,
+                  "waveform_agreement": 0.99977644561
+                },
+                {
+                  "sample": 1117,
+                  "hz": 439.571087317,
+                  "error_cents": 2398.31156729,
+                  "confirmed": false,
+                  "integer_multiple_ambiguity": true,
+                  "lower_fundamental_unexcluded": true,
+                  "yin_confidence": 0,
+                  "crossing_consistency": 0.980401089713,
+                  "waveform_agreement": 0.999841325887
+                },
+                {
+                  "sample": 1226,
+                  "hz": 440.082844638,
+                  "error_cents": 2400.32593172,
+                  "confirmed": false,
+                  "integer_multiple_ambiguity": true,
+                  "lower_fundamental_unexcluded": true,
+                  "yin_confidence": 0,
+                  "crossing_consistency": 0.968736075249,
+                  "waveform_agreement": 0.99977495859
+                },
+                {
+                  "sample": 1335,
+                  "hz": 440.431964124,
+                  "error_cents": 2401.69878217,
+                  "confirmed": false,
+                  "integer_multiple_ambiguity": true,
+                  "lower_fundamental_unexcluded": true,
+                  "yin_confidence": 0,
+                  "crossing_consistency": 0.980520641045,
+                  "waveform_agreement": 0.999838784357
+                },
+                {
+                  "sample": 1539,
+                  "hz": 440.08699438,
+                  "error_cents": 2400.34225624,
+                  "confirmed": true,
+                  "integer_multiple_ambiguity": true,
+                  "lower_fundamental_unexcluded": true,
+                  "yin_confidence": 0.999815015181,
+                  "crossing_consistency": 0,
+                  "waveform_agreement": 0
+                },
+                {
+                  "sample": 1553,
+                  "hz": 440.08699438,
+                  "error_cents": 2400.34225624,
+                  "confirmed": true,
+                  "integer_multiple_ambiguity": true,
+                  "lower_fundamental_unexcluded": true,
+                  "yin_confidence": 0.999815015181,
+                  "crossing_consistency": 0,
+                  "waveform_agreement": 0
+                },
+                {
+                  "sample": 1571,
+                  "hz": 440.016359289,
+                  "error_cents": 2400.06436643,
+                  "confirmed": true,
+                  "integer_multiple_ambiguity": true,
+                  "lower_fundamental_unexcluded": true,
+                  "yin_confidence": 0.999822595181,
+                  "crossing_consistency": 0,
+                  "waveform_agreement": 0
+                },
+                {
+                  "sample": 1603,
+                  "hz": 439.994596969,
+                  "error_cents": 2399.97874098,
+                  "confirmed": true,
+                  "integer_multiple_ambiguity": true,
+                  "lower_fundamental_unexcluded": true,
+                  "yin_confidence": 0.999823775384,
+                  "crossing_consistency": 0,
+                  "waveform_agreement": 0
+                },
+                {
+                  "sample": 1635,
+                  "hz": 439.972785629,
+                  "error_cents": 2399.8929184,
+                  "confirmed": true,
+                  "integer_multiple_ambiguity": true,
+                  "lower_fundamental_unexcluded": true,
+                  "yin_confidence": 0.99981425621,
+                  "crossing_consistency": 0,
+                  "waveform_agreement": 0
+                },
+                {
+                  "sample": 1662,
+                  "hz": 439.972785629,
+                  "error_cents": 2399.8929184,
+                  "confirmed": true,
+                  "integer_multiple_ambiguity": true,
+                  "lower_fundamental_unexcluded": true,
+                  "yin_confidence": 0.99981425621,
+                  "crossing_consistency": 0,
+                  "waveform_agreement": 0
+                },
+                {
+                  "sample": 1667,
+                  "hz": 440.055643546,
+                  "error_cents": 2400.21892252,
+                  "confirmed": true,
+                  "integer_multiple_ambiguity": true,
+                  "lower_fundamental_unexcluded": true,
+                  "yin_confidence": 0.999804988902,
+                  "crossing_consistency": 0,
+                  "waveform_agreement": 0
+                },
+                {
+                  "sample": 1699,
+                  "hz": 440.100950331,
+                  "error_cents": 2400.39715592,
+                  "confirmed": true,
+                  "integer_multiple_ambiguity": true,
+                  "lower_fundamental_unexcluded": true,
+                  "yin_confidence": 0.999801209433,
+                  "crossing_consistency": 0,
+                  "waveform_agreement": 0
+                },
+                {
+                  "sample": 1731,
+                  "hz": 439.976883841,
+                  "error_cents": 2399.90904424,
+                  "confirmed": true,
+                  "integer_multiple_ambiguity": true,
+                  "lower_fundamental_unexcluded": true,
+                  "yin_confidence": 0.999795716797,
+                  "crossing_consistency": 0,
+                  "waveform_agreement": 0
+                },
+                {
+                  "sample": 1763,
+                  "hz": 439.970857022,
+                  "error_cents": 2399.88532958,
+                  "confirmed": true,
+                  "integer_multiple_ambiguity": true,
+                  "lower_fundamental_unexcluded": true,
+                  "yin_confidence": 0.999808265493,
+                  "crossing_consistency": 0,
+                  "waveform_agreement": 0
+                },
+                {
+                  "sample": 1771,
+                  "hz": 439.970857022,
+                  "error_cents": 2399.88532958,
+                  "confirmed": true,
+                  "integer_multiple_ambiguity": true,
+                  "lower_fundamental_unexcluded": true,
+                  "yin_confidence": 0.999808265493,
+                  "crossing_consistency": 0,
+                  "waveform_agreement": 0
+                },
+                {
+                  "sample": 1795,
+                  "hz": 440.037589154,
+                  "error_cents": 2400.14789283,
+                  "confirmed": true,
+                  "integer_multiple_ambiguity": true,
+                  "lower_fundamental_unexcluded": true,
+                  "yin_confidence": 0.999825759583,
+                  "crossing_consistency": 0,
+                  "waveform_agreement": 0
+                }
+              ],
+              "upper_boundary_publications": {
+                "eligible_publications": 0,
+                "streams": {
+                  "near_global_selection": {
+                    "valid_publications": 0,
+                    "unavailable_publications": 0,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0
+                  },
+                  "selected": {
+                    "valid_publications": 0,
+                    "unavailable_publications": 0,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0
+                  },
+                  "confirmed": {
+                    "valid_publications": 0,
+                    "unavailable_publications": 0,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0
+                  }
+                }
+              }
+            },
+            {
+              "name": "noise",
+              "sample_rate": 48000,
+              "truth_hz": 220,
+              "first_provisional_sample": 0,
+              "first_correct_provisional_sample": 0,
+              "first_confirmed_sample": 0,
+              "first_correct_confirmed_sample": 0,
+              "provisional_samples": 0,
+              "confirmed_samples": 0,
+              "wrong_selected_samples": 0,
+              "wrong_confirmed_samples": 0,
+              "ambiguous_samples": 0,
+              "conflict_samples": 0,
+              "first_provisional_total_history": 0,
+              "first_provisional_waveform_history": 0,
+              "full_range_window": 768,
+              "full_range_required_history": 1507,
+              "raw_yin_wrong_samples": 0,
+              "selected_yin_wrong_samples": 0,
+              "confirmed_ambiguous_samples": 0,
+              "first_correct_after_change_sample": 0,
+              "first_confirmed_after_change_sample": 0,
+              "selected_during_silence_samples": 0,
+              "confirmed_during_silence_samples": 0,
+              "maximum_crossing_history": 0,
+              "maximum_waveform_history": 0,
+              "last_selected_hz": 0,
+              "last_confirmed_hz": 0,
+              "last_selected_error_cents": 0,
+              "stream_hash": "6983561707777564803",
+              "early_wrong": [],
+              "upper_boundary_publications": {
+                "eligible_publications": 0,
+                "streams": {
+                  "near_global_selection": {
+                    "valid_publications": 0,
+                    "unavailable_publications": 0,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0
+                  },
+                  "selected": {
+                    "valid_publications": 0,
+                    "unavailable_publications": 0,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0
+                  },
+                  "confirmed": {
+                    "valid_publications": 0,
+                    "unavailable_publications": 0,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0
+                  }
+                }
+              }
+            },
+            {
+              "name": "constant-dc",
+              "sample_rate": 48000,
+              "truth_hz": 220,
+              "first_provisional_sample": 0,
+              "first_correct_provisional_sample": 0,
+              "first_confirmed_sample": 0,
+              "first_correct_confirmed_sample": 0,
+              "provisional_samples": 0,
+              "confirmed_samples": 0,
+              "wrong_selected_samples": 0,
+              "wrong_confirmed_samples": 0,
+              "ambiguous_samples": 0,
+              "conflict_samples": 0,
+              "first_provisional_total_history": 0,
+              "first_provisional_waveform_history": 0,
+              "full_range_window": 768,
+              "full_range_required_history": 1507,
+              "raw_yin_wrong_samples": 0,
+              "selected_yin_wrong_samples": 0,
+              "confirmed_ambiguous_samples": 0,
+              "first_correct_after_change_sample": 0,
+              "first_confirmed_after_change_sample": 0,
+              "selected_during_silence_samples": 0,
+              "confirmed_during_silence_samples": 0,
+              "maximum_crossing_history": 0,
+              "maximum_waveform_history": 0,
+              "last_selected_hz": 0,
+              "last_confirmed_hz": 0,
+              "last_selected_error_cents": 0,
+              "stream_hash": "6983561707777564803",
+              "early_wrong": [],
+              "upper_boundary_publications": {
+                "eligible_publications": 0,
+                "streams": {
+                  "near_global_selection": {
+                    "valid_publications": 0,
+                    "unavailable_publications": 0,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0
+                  },
+                  "selected": {
+                    "valid_publications": 0,
+                    "unavailable_publications": 0,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0
+                  },
+                  "confirmed": {
+                    "valid_publications": 0,
+                    "unavailable_publications": 0,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0
+                  }
+                }
+              }
+            },
+            {
+              "name": "dc-plus-sine",
+              "sample_rate": 48000,
+              "truth_hz": 220,
+              "first_provisional_sample": 1158,
+              "first_correct_provisional_sample": 1158,
+              "first_confirmed_sample": 1539,
+              "first_correct_confirmed_sample": 1539,
+              "provisional_samples": 4603,
+              "confirmed_samples": 4222,
+              "wrong_selected_samples": 0,
+              "wrong_confirmed_samples": 0,
+              "ambiguous_samples": 4603,
+              "conflict_samples": 0,
+              "first_provisional_total_history": 656,
+              "first_provisional_waveform_history": 438,
+              "full_range_window": 768,
+              "full_range_required_history": 1507,
+              "raw_yin_wrong_samples": 0,
+              "selected_yin_wrong_samples": 0,
+              "confirmed_ambiguous_samples": 4222,
+              "first_correct_after_change_sample": 0,
+              "first_confirmed_after_change_sample": 0,
+              "selected_during_silence_samples": 0,
+              "confirmed_during_silence_samples": 0,
+              "maximum_crossing_history": 657,
+              "maximum_waveform_history": 438,
+              "last_selected_hz": 220.002058778,
+              "last_confirmed_hz": 220.002058778,
+              "last_selected_error_cents": 0.0162009554658,
+              "stream_hash": "14339482686725980029",
+              "early_wrong": [],
+              "upper_boundary_publications": {
+                "eligible_publications": 0,
+                "streams": {
+                  "near_global_selection": {
+                    "valid_publications": 0,
+                    "unavailable_publications": 0,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0
+                  },
+                  "selected": {
+                    "valid_publications": 0,
+                    "unavailable_publications": 0,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0
+                  },
+                  "confirmed": {
+                    "valid_publications": 0,
+                    "unavailable_publications": 0,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0
+                  }
+                }
+              }
+            },
+            {
+              "name": "amplitude-low",
+              "sample_rate": 48000,
+              "truth_hz": 800,
+              "first_provisional_sample": 136,
+              "first_correct_provisional_sample": 136,
+              "first_confirmed_sample": 1539,
+              "first_correct_confirmed_sample": 1539,
+              "provisional_samples": 5625,
+              "confirmed_samples": 4222,
+              "wrong_selected_samples": 0,
+              "wrong_confirmed_samples": 0,
+              "ambiguous_samples": 5505,
+              "conflict_samples": 0,
+              "first_provisional_total_history": 125,
+              "first_provisional_waveform_history": 120,
+              "full_range_window": 768,
+              "full_range_required_history": 1507,
+              "raw_yin_wrong_samples": 0,
+              "selected_yin_wrong_samples": 0,
+              "confirmed_ambiguous_samples": 4222,
+              "first_correct_after_change_sample": 0,
+              "first_confirmed_after_change_sample": 0,
+              "selected_during_silence_samples": 0,
+              "confirmed_during_silence_samples": 0,
+              "maximum_crossing_history": 186,
+              "maximum_waveform_history": 122,
+              "last_selected_hz": 800.117520275,
+              "last_confirmed_hz": 800.117520275,
+              "last_selected_error_cents": 0.254300199491,
+              "stream_hash": "11003298659275912787",
+              "early_wrong": [],
+              "upper_boundary_publications": {
+                "eligible_publications": 0,
+                "streams": {
+                  "near_global_selection": {
+                    "valid_publications": 0,
+                    "unavailable_publications": 0,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0
+                  },
+                  "selected": {
+                    "valid_publications": 0,
+                    "unavailable_publications": 0,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0
+                  },
+                  "confirmed": {
+                    "valid_publications": 0,
+                    "unavailable_publications": 0,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0
+                  }
+                }
+              }
+            },
+            {
+              "name": "amplitude-below-hysteresis",
+              "sample_rate": 48000,
+              "truth_hz": 800,
+              "first_provisional_sample": 0,
+              "first_correct_provisional_sample": 0,
+              "first_confirmed_sample": 1539,
+              "first_correct_confirmed_sample": 1539,
+              "provisional_samples": 0,
+              "confirmed_samples": 4222,
+              "wrong_selected_samples": 0,
+              "wrong_confirmed_samples": 0,
+              "ambiguous_samples": 0,
+              "conflict_samples": 0,
+              "first_provisional_total_history": 0,
+              "first_provisional_waveform_history": 0,
+              "full_range_window": 768,
+              "full_range_required_history": 1507,
+              "raw_yin_wrong_samples": 0,
+              "selected_yin_wrong_samples": 0,
+              "confirmed_ambiguous_samples": 4222,
+              "first_correct_after_change_sample": 0,
+              "first_confirmed_after_change_sample": 0,
+              "selected_during_silence_samples": 0,
+              "confirmed_during_silence_samples": 0,
+              "maximum_crossing_history": 0,
+              "maximum_waveform_history": 0,
+              "last_selected_hz": 800.117520275,
+              "last_confirmed_hz": 800.117520275,
+              "last_selected_error_cents": 0.25430019949,
+              "stream_hash": "1175990748514520169",
+              "early_wrong": [],
+              "upper_boundary_publications": {
+                "eligible_publications": 0,
+                "streams": {
+                  "near_global_selection": {
+                    "valid_publications": 0,
+                    "unavailable_publications": 0,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0
+                  },
+                  "selected": {
+                    "valid_publications": 0,
+                    "unavailable_publications": 0,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0
+                  },
+                  "confirmed": {
+                    "valid_publications": 0,
+                    "unavailable_publications": 0,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0
+                  }
+                }
+              }
+            },
+            {
+              "name": "amplitude-modulated",
+              "sample_rate": 48000,
+              "truth_hz": 220,
+              "first_provisional_sample": 601,
+              "first_correct_provisional_sample": 601,
+              "first_confirmed_sample": 2371,
+              "first_correct_confirmed_sample": 2371,
+              "provisional_samples": 1309,
+              "confirmed_samples": 2496,
+              "wrong_selected_samples": 0,
+              "wrong_confirmed_samples": 0,
+              "ambiguous_samples": 0,
+              "conflict_samples": 0,
+              "first_provisional_total_history": 439,
+              "first_provisional_waveform_history": 438,
+              "full_range_window": 768,
+              "full_range_required_history": 1507,
+              "raw_yin_wrong_samples": 224,
+              "selected_yin_wrong_samples": 0,
+              "confirmed_ambiguous_samples": 0,
+              "first_correct_after_change_sample": 0,
+              "first_confirmed_after_change_sample": 0,
+              "selected_during_silence_samples": 0,
+              "confirmed_during_silence_samples": 0,
+              "maximum_crossing_history": 658,
+              "maximum_waveform_history": 438,
+              "last_selected_hz": 221.721164327,
+              "last_confirmed_hz": 221.721164327,
+              "last_selected_error_cents": 13.4915580578,
+              "stream_hash": "3356427623966179110",
+              "early_wrong": [],
+              "upper_boundary_publications": {
+                "eligible_publications": 0,
+                "streams": {
+                  "near_global_selection": {
+                    "valid_publications": 0,
+                    "unavailable_publications": 0,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0
+                  },
+                  "selected": {
+                    "valid_publications": 0,
+                    "unavailable_publications": 0,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0
+                  },
+                  "confirmed": {
+                    "valid_publications": 0,
+                    "unavailable_publications": 0,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0
+                  }
+                }
+              }
+            },
+            {
+              "name": "transition-110-to-800",
+              "sample_rate": 48000,
+              "truth_hz": 110,
+              "first_provisional_sample": 1158,
+              "first_correct_provisional_sample": 1158,
+              "first_confirmed_sample": 1539,
+              "first_correct_confirmed_sample": 1539,
+              "provisional_samples": 4419,
+              "confirmed_samples": 3518,
+              "wrong_selected_samples": 250,
+              "wrong_confirmed_samples": 130,
+              "ambiguous_samples": 2506,
+              "conflict_samples": 0,
+              "first_provisional_total_history": 877,
+              "first_provisional_waveform_history": 876,
+              "full_range_window": 768,
+              "full_range_required_history": 1507,
+              "raw_yin_wrong_samples": 130,
+              "selected_yin_wrong_samples": 130,
+              "confirmed_ambiguous_samples": 2046,
+              "first_correct_after_change_sample": 3255,
+              "first_confirmed_after_change_sample": 3715,
+              "selected_during_silence_samples": 0,
+              "confirmed_during_silence_samples": 0,
+              "maximum_crossing_history": 1314,
+              "maximum_waveform_history": 876,
+              "last_selected_hz": 800.119019157,
+              "last_confirmed_hz": 800.119019157,
+              "last_selected_error_cents": 0.257543363417,
+              "stream_hash": "11795540848726985836",
+              "early_wrong": [
+                {
+                  "sample": 2883,
+                  "hz": 110.001219935,
+                  "error_cents": -3434.97657167,
+                  "confirmed": true,
+                  "integer_multiple_ambiguity": false,
+                  "lower_fundamental_unexcluded": true,
+                  "yin_confidence": 0.999987125782,
+                  "crossing_consistency": 0,
+                  "waveform_agreement": 0
+                },
+                {
+                  "sample": 2888,
+                  "hz": 110.001219935,
+                  "error_cents": -3434.97657167,
+                  "confirmed": true,
+                  "integer_multiple_ambiguity": false,
+                  "lower_fundamental_unexcluded": true,
+                  "yin_confidence": 0.999987125782,
+                  "crossing_consistency": 0,
+                  "waveform_agreement": 0
+                },
+                {
+                  "sample": 2915,
+                  "hz": 111.71162471,
+                  "error_cents": -3408.26481545,
+                  "confirmed": true,
+                  "integer_multiple_ambiguity": false,
+                  "lower_fundamental_unexcluded": true,
+                  "yin_confidence": 0.943732349605,
+                  "crossing_consistency": 0,
+                  "waveform_agreement": 0
+                },
+                {
+                  "sample": 2947,
+                  "hz": 111.407888932,
+                  "error_cents": -3412.9783256,
+                  "confirmed": true,
+                  "integer_multiple_ambiguity": false,
+                  "lower_fundamental_unexcluded": true,
+                  "yin_confidence": 0.911497123524,
+                  "crossing_consistency": 0,
+                  "waveform_agreement": 0
+                },
+                {
+                  "sample": 2951,
+                  "hz": 111.407888932,
+                  "error_cents": -3412.9783256,
+                  "confirmed": true,
+                  "integer_multiple_ambiguity": false,
+                  "lower_fundamental_unexcluded": true,
+                  "yin_confidence": 0.911497123524,
+                  "crossing_consistency": 0,
+                  "waveform_agreement": 0
+                },
+                {
+                  "sample": 2979,
+                  "hz": 111.562636261,
+                  "error_cents": -3410.57528253,
+                  "confirmed": true,
+                  "integer_multiple_ambiguity": false,
+                  "lower_fundamental_unexcluded": true,
+                  "yin_confidence": 0.904789956828,
+                  "crossing_consistency": 0,
+                  "waveform_agreement": 0
+                },
+                {
+                  "sample": 3135,
+                  "hz": 782.071354226,
+                  "error_cents": -39.2397103083,
+                  "confirmed": false,
+                  "integer_multiple_ambiguity": false,
+                  "lower_fundamental_unexcluded": true,
+                  "yin_confidence": 0,
+                  "crossing_consistency": 0.872252680425,
+                  "waveform_agreement": 0.980668628992
+                },
+                {
+                  "sample": 3139,
+                  "hz": 782.071354226,
+                  "error_cents": -39.2397103083,
+                  "confirmed": false,
+                  "integer_multiple_ambiguity": false,
+                  "lower_fundamental_unexcluded": true,
+                  "yin_confidence": 0,
+                  "crossing_consistency": 0.872252680425,
+                  "waveform_agreement": 0.980668628992
+                },
+                {
+                  "sample": 3171,
+                  "hz": 782.071354226,
+                  "error_cents": -39.2397103083,
+                  "confirmed": false,
+                  "integer_multiple_ambiguity": false,
+                  "lower_fundamental_unexcluded": true,
+                  "yin_confidence": 0,
+                  "crossing_consistency": 0.872252680425,
+                  "waveform_agreement": 0.980668628992
+                },
+                {
+                  "sample": 3195,
+                  "hz": 790.325377008,
+                  "error_cents": -21.0639201242,
+                  "confirmed": false,
+                  "integer_multiple_ambiguity": false,
+                  "lower_fundamental_unexcluded": true,
+                  "yin_confidence": 0,
+                  "crossing_consistency": 0.905666375324,
+                  "waveform_agreement": 0.995049425495
+                },
+                {
+                  "sample": 3203,
+                  "hz": 790.325377008,
+                  "error_cents": -21.0639201242,
+                  "confirmed": false,
+                  "integer_multiple_ambiguity": false,
+                  "lower_fundamental_unexcluded": true,
+                  "yin_confidence": 0,
+                  "crossing_consistency": 0.905666375324,
+                  "waveform_agreement": 0.995049425495
+                },
+                {
+                  "sample": 3235,
+                  "hz": 790.325377008,
+                  "error_cents": -21.0639201242,
+                  "confirmed": false,
+                  "integer_multiple_ambiguity": false,
+                  "lower_fundamental_unexcluded": true,
+                  "yin_confidence": 0,
+                  "crossing_consistency": 0.905666375324,
+                  "waveform_agreement": 0.995049425495
+                }
+              ],
+              "upper_boundary_publications": {
+                "eligible_publications": 0,
+                "streams": {
+                  "near_global_selection": {
+                    "valid_publications": 0,
+                    "unavailable_publications": 0,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0
+                  },
+                  "selected": {
+                    "valid_publications": 0,
+                    "unavailable_publications": 0,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0
+                  },
+                  "confirmed": {
+                    "valid_publications": 0,
+                    "unavailable_publications": 0,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0
+                  }
+                }
+              }
+            },
+            {
+              "name": "reacquisition-220-gap-660",
+              "sample_rate": 48000,
+              "truth_hz": 220,
+              "first_provisional_sample": 602,
+              "first_correct_provisional_sample": 602,
+              "first_confirmed_sample": 1539,
+              "first_correct_confirmed_sample": 1539,
+              "provisional_samples": 4188,
+              "confirmed_samples": 2558,
+              "wrong_selected_samples": 0,
+              "wrong_confirmed_samples": 0,
+              "ambiguous_samples": 3388,
+              "conflict_samples": 0,
+              "first_provisional_total_history": 440,
+              "first_provisional_waveform_history": 438,
+              "full_range_window": 768,
+              "full_range_required_history": 1507,
+              "raw_yin_wrong_samples": 0,
+              "selected_yin_wrong_samples": 0,
+              "confirmed_ambiguous_samples": 2558,
+              "first_correct_after_change_sample": 3537,
+              "first_confirmed_after_change_sample": 3779,
+              "selected_during_silence_samples": 645,
+              "confirmed_during_silence_samples": 194,
+              "maximum_crossing_history": 658,
+              "maximum_waveform_history": 1310,
+              "last_selected_hz": 660.048328943,
+              "last_confirmed_hz": 660.048328943,
+              "last_selected_error_cents": 0.126766133656,
+              "stream_hash": "2522190727856858701",
+              "early_wrong": [],
+              "upper_boundary_publications": {
+                "eligible_publications": 0,
+                "streams": {
+                  "near_global_selection": {
+                    "valid_publications": 0,
+                    "unavailable_publications": 0,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0
+                  },
+                  "selected": {
+                    "valid_publications": 0,
+                    "unavailable_publications": 0,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0
+                  },
+                  "confirmed": {
+                    "valid_publications": 0,
+                    "unavailable_publications": 0,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0
+                  }
+                }
+              }
+            },
+            {
+              "name": "rate-88200-1000",
+              "sample_rate": 88200,
+              "truth_hz": 1000,
+              "first_provisional_sample": 428,
+              "first_correct_provisional_sample": 428,
+              "first_confirmed_sample": 2792,
+              "first_correct_confirmed_sample": 2792,
+              "provisional_samples": 10157,
+              "confirmed_samples": 7793,
+              "wrong_selected_samples": 0,
+              "wrong_confirmed_samples": 0,
+              "ambiguous_samples": 10157,
+              "conflict_samples": 0,
+              "first_provisional_total_history": 266,
+              "first_provisional_waveform_history": 178,
+              "full_range_window": 1376,
+              "full_range_required_history": 2733,
+              "raw_yin_wrong_samples": 0,
+              "selected_yin_wrong_samples": 0,
+              "confirmed_ambiguous_samples": 7793,
+              "first_correct_after_change_sample": 0,
+              "first_confirmed_after_change_sample": 0,
+              "selected_during_silence_samples": 0,
+              "confirmed_during_silence_samples": 0,
+              "maximum_crossing_history": 267,
+              "maximum_waveform_history": 178,
+              "last_selected_hz": 999.947346413,
+              "last_confirmed_hz": 999.947346413,
+              "last_selected_error_cents": -0.091158083321,
+              "stream_hash": "14321816266964942540",
+              "early_wrong": [],
+              "upper_boundary_publications": {
+                "eligible_publications": 134,
+                "streams": {
+                  "near_global_selection": {
+                    "valid_publications": 134,
+                    "unavailable_publications": 0,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0.0924757250455
+                  },
+                  "selected": {
+                    "valid_publications": 134,
+                    "unavailable_publications": 0,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0.0924757250455
+                  },
+                  "confirmed": {
+                    "valid_publications": 133,
+                    "unavailable_publications": 1,
+                    "invalid_available_publications": 0,
+                    "maximum_absolute_error_cents": 0.0924757250455
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}

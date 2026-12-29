@@ -1,0 +1,249 @@
+--- a/tests/adaptive_voice_tracker_probe.cpp
++++ b/tests/adaptive_voice_tracker_probe.cpp
+@@ -1,6 +1,7 @@
+ // Synthetic streaming analysis contracts; no engine/audio/device rendering.
+ #include "AdaptiveVoiceTracker.h"
+ #include <dsp_lab/runtime_filters.hpp>
++#include <array>
+ #include <cstdlib>
+ #include <cstring>
+ #include <iomanip>
+@@ -48,6 +49,35 @@
+     std::size_t sample=0;double hz=0,error=0;bool confirmed=false,ambiguous=false,lowerUnexcluded=false;
+     double yinConfidence=0.,crossingConsistency=0.,waveformAgreement=0.;
+ };
++// Consumer regression policy: every actual eligible first-lag publication at
++// known1kHz is counted, without a warmup/time/error exclusion. Missing evidence
++// and invalid available frequencies stay separate from measured pitch error.
++struct UpperBoundaryPublications {
++    std::size_t publications=0;
++    std::array<std::size_t,3> valid{},unavailable{},invalid{};
++    std::array<double,3> maximumErrorCents{};
++    void add(const vox::AdaptiveVoiceResult& r,double truth,std::size_t firstLag) {
++        if(truth!=1000. || !r.fullRange.updated || !r.fullRangeSelection.voiced || r.yinSelectedLag!=firstLag)return;
++        ++publications;
++        const std::array<bool,3> available{r.fullRangeSelection.voiced,r.selected.available,r.confirmed.available};
++        const std::array<double,3> hz{r.fullRangeSelection.frequencyHz,r.selected.frequencyHz,r.confirmed.frequencyHz};
++        for(std::size_t i=0;i<hz.size();++i) {
++            if(!available[i]){++unavailable[i];continue;}
++            if(!std::isfinite(hz[i]) || hz[i]<=0.){++invalid[i];continue;}
++            ++valid[i];maximumErrorCents[i]=std::max(maximumErrorCents[i],std::abs(1200.*std::log2(hz[i]/truth)));
++        }
++    }
++    void print()const {
++        constexpr const char* names[]{"near_global_selection","selected","confirmed"};
++        std::cout<<"{\"eligible_publications\":"<<publications<<",\"streams\":{";
++        for(std::size_t i=0;i<valid.size();++i){if(i)std::cout<<",";
++            std::cout<<"\""<<names[i]<<"\":{\"valid_publications\":"<<valid[i]
++                <<",\"unavailable_publications\":"<<unavailable[i]<<",\"invalid_available_publications\":"<<invalid[i]
++                <<",\"maximum_absolute_error_cents\":"<<maximumErrorCents[i]<<"}";}
++        std::cout<<"}}";
++    }
++};
++
+ struct Summary {
+     std::string name;
+     double rate=48000.,truth=0.;
+@@ -63,12 +93,14 @@
+     std::vector<Snapshot> earlyWrong;
+     std::uint64_t hash=1469598103934665603ULL;
+     bool supportHonest=true,sourceHonest=true;
+-    void add(const Result& r,std::size_t n,double target) {
++    UpperBoundaryPublications boundary;
++    void add(const Result& r,std::size_t n,double target,std::size_t firstLag) {
+         hashValue(hash,r.samplesSeen);hashEvidence(hash,r.provisional);hashEvidence(hash,r.confirmed);
+         hashEvidence(hash,r.selected);hashValue(hash,r.crossingYinConflict);
+         hashValue(hash,r.strongCrossingCandidates);hashDouble(hash,r.fullRange.frequencyHz);
+         const auto& p=r.provisional; const auto& f=r.confirmed;
+         fullRangeWindow=r.fullRangeWindowSamples;fullRangeRequired=r.fullRangeRequiredHistorySamples;
++        boundary.add(r,target,firstLag);
+         if(target>0.) {
+             rawWrongSamples+=r.fullRange.voiced&&std::fabs(cents(r.fullRange.frequencyHz,target))>20.;
+             selectedYinWrongSamples+=r.fullRangeSelection.voiced&&std::fabs(cents(r.fullRangeSelection.frequencyHz,target))>20.;
+@@ -140,7 +172,7 @@
+               <<",\"lower_fundamental_unexcluded\":"<<(e.lowerUnexcluded?"true":"false")
+               <<",\"yin_confidence\":"<<e.yinConfidence<<",\"crossing_consistency\":"<<e.crossingConsistency
+               <<",\"waveform_agreement\":"<<e.waveformAgreement<<"}";}
+-        std::cout<<"]}";
++        std::cout<<"],\"upper_boundary_publications\":";boundary.print();std::cout<<"}";
+     }
+ };
+ 
+@@ -176,7 +208,7 @@
+         if(phase>=1.)phase-=std::floor(phase);
+         x=level*x+fixture.dc;
+         const auto& r=tracker.tick(filter.tick(x));
+-        s.add(r,n+1,level==0.?0.:target);
++        s.add(r,n+1,level==0.?0.:target,tracker.minimumYinLag());
+         if(level==0.) {s.selectedDuringSilence+=r.selected.available;s.confirmedDuringSilence+=r.confirmed.available;}
+         const bool changed=(fixture.kind==Kind::transition && t>=.06) || (fixture.kind==Kind::reacquisition && t>=.07);
+         if(changed && r.selected.available && std::fabs(cents(r.selected.frequencyHz,target))<=20. && !s.firstCorrectAfterChange)
+@@ -213,6 +245,8 @@
+     reports.push_back(run({"amplitude-modulated",Kind::am,48000.,220.}));
+     reports.push_back(run({"transition-110-to-800",Kind::transition,48000.,110.}));
+     reports.push_back(run({"reacquisition-220-gap-660",Kind::reacquisition,48000.,220.}));
++    // Append to retain every original positional fixture index below.
++    reports.push_back(run({"rate-88200-1000",Kind::sine,88200.,1000.}));
+     for(const auto& r:reports)honest&=r.supportHonest&&r.sourceHonest;
+     amplitude &= reports[22].provisionalSamples==0 && reports[22].confirmedSamples>0; // Below Schmitt, full-range fallback remains.
+     quiet &= reports[18].confirmedSamples==0 && reports[19].confirmedSamples==0;
+@@ -244,6 +278,21 @@
+     tracker.prepare(baseline);
+     const bool baselineSelectable=tracker.result().fullRangeWindowSamples==512 &&
+         tracker.result().fullRangeRequiredHistorySamples==1251;
++    bool firstThresholdExact=true;
++    AnalysisFilter baselineFilter(48000.);
++    for(std::size_t i=0;i<5760;++i) {
++        const auto& r=tracker.tick(baselineFilter.tick(.2*std::sin(tau*(1000.*double(i)/48000.+.17))));
++        firstThresholdExact &= r.fullRangeSelection.frequencyHz==r.fullRange.frequencyHz
++            && r.fullRangeSelection.periodSamples==r.fullRange.periodSamples
++            && r.fullRangeSelection.confidence==r.fullRange.confidence
++            && r.fullRangeSelection.rms==r.fullRange.rms
++            && r.fullRangeSelection.voiced==r.fullRange.voiced
++            && r.fullRangeSelection.ready==r.fullRange.ready
++            && r.fullRangeSelection.updated==r.fullRange.updated
++            && r.fullRangeSelection.samplesSeen==r.fullRange.samplesSeen
++            && r.fullRangeSelection.estimateSample==r.fullRange.estimateSample
++            && r.yinSelectedLag==0 && r.yinNearMinimumTroughs==0;
++    }
+     bool invalid=false;
+     try {vox::AdaptiveVoiceSettings s;s.sampleRate=0.;tracker.prepare(s);}catch(const std::invalid_argument&){invalid=true;}
+     const bool noAllocation=allocations==0&&deallocations==0;
+@@ -255,9 +304,10 @@
+       <<",\"reset_invalid_input\":"<<(reset?"true":"false")
+       <<",\"invalid_settings_rejected\":"<<(invalid?"true":"false")
+       <<",\"baseline_window_and_selection_selectable\":"<<(baselineSelectable?"true":"false")
++      <<",\"first_threshold_raw_result_exact\":"<<(firstThresholdExact?"true":"false")
+       <<",\"no_processing_allocation\":"<<(noAllocation?"true":"false")<<"},\"allocations\":"<<allocations
+       <<",\"deallocations\":"<<deallocations<<",\"cases\":[";
+     for(std::size_t i=0;i<reports.size();++i){if(i)std::cout<<",";reports[i].print();}
+     std::cout<<"]}\n";
+-    return honest&&amplitude&&quiet&&ambiguity&&callback&&reset&&invalid&&noAllocation&&baselineSelectable?0:1;
++    return honest&&amplitude&&quiet&&ambiguity&&callback&&reset&&invalid&&noAllocation&&baselineSelectable&&firstThresholdExact?0:1;
+ }
+--- a/tests/test_adaptive_voice_tracker.py
++++ b/tests/test_adaptive_voice_tracker.py
+@@ -107,6 +107,23 @@
+                     self.assertGreaterEqual(case['first_provisional_total_history'], case['first_provisional_waveform_history'])
+                     self.assertLessEqual(case['first_provisional_total_history'], case['first_provisional_sample'])
+ 
++    def test_upper_boundary_actual_publications_are_accurate(self):
++        for mode, result in self.results.items():
++            cases = {case['name']: case for case in result['cases']}
++            # 48k is the existing integer-period control;44.1/88.2k exercise
++            # a physical1000Hz period below the first integer search lag.
++            for name in ('sine-1000', 'rate-44100-1000', 'rate-88200-1000'):
++                population = cases[name]['upper_boundary_publications']
++                with self.subTest(mode=mode, case=name):
++                    self.assertGreater(population['eligible_publications'], 0)
++                for stream, values in population['streams'].items():
++                    with self.subTest(mode=mode, case=name, stream=stream):
++                        self.assertGreater(values['valid_publications'], 0)
++                        self.assertEqual(values['invalid_available_publications'], 0)
++                        self.assertEqual(values['valid_publications'] + values['unavailable_publications']
++                                         + values['invalid_available_publications'], population['eligible_publications'])
++                        self.assertLess(values['maximum_absolute_error_cents'], 5.)
++
+     def test_ambiguous_and_wrong_early_estimates_are_retained(self):
+         for mode, result in self.results.items():
+             cases = {case['name']: case for case in result['cases']}
+--- a/tests/rolling100_037_adaptive_probe.cpp
++++ b/tests/rolling100_037_adaptive_probe.cpp
+@@ -1,5 +1,6 @@
+ // Actual RealtimeEngine synthetic integration checks. No host or private audio.
+ #include "LowLatencyVoiceEngine.h"
++#include <array>
+ #include <cstdlib>
+ #include <cstring>
+ #include <iomanip>
+@@ -20,6 +21,35 @@
+     std::string name;double rate=48000.,hz=220.,amplitude=.2,seconds=.12;
+     Stereo stereo=Stereo::mono;bool adaptive=true,provisional=true,stableReference=false,weakFundamental=false;
+ };
++// Consumer regression policy: every actual eligible first-lag publication at
++// known1kHz is counted, without a warmup/time/error exclusion. Missing evidence
++// and invalid available frequencies stay separate from measured pitch error.
++struct UpperBoundaryPublications {
++    std::size_t publications=0;
++    std::array<std::size_t,3> valid{},unavailable{},invalid{};
++    std::array<double,3> maximumErrorCents{};
++    void add(const vox::AdaptiveVoiceResult& r,double truth,std::size_t firstLag) {
++        if(truth!=1000. || !r.fullRange.updated || !r.fullRangeSelection.voiced || r.yinSelectedLag!=firstLag)return;
++        ++publications;
++        const std::array<bool,3> available{r.fullRangeSelection.voiced,r.selected.available,r.confirmed.available};
++        const std::array<double,3> hz{r.fullRangeSelection.frequencyHz,r.selected.frequencyHz,r.confirmed.frequencyHz};
++        for(std::size_t i=0;i<hz.size();++i) {
++            if(!available[i]){++unavailable[i];continue;}
++            if(!std::isfinite(hz[i]) || hz[i]<=0.){++invalid[i];continue;}
++            ++valid[i];maximumErrorCents[i]=std::max(maximumErrorCents[i],std::abs(1200.*std::log2(hz[i]/truth)));
++        }
++    }
++    void print()const {
++        constexpr const char* names[]{"near_global_selection","selected","confirmed"};
++        std::cout<<"{\"eligible_publications\":"<<publications<<",\"streams\":{";
++        for(std::size_t i=0;i<valid.size();++i){if(i)std::cout<<",";
++            std::cout<<"\""<<names[i]<<"\":{\"valid_publications\":"<<valid[i]
++                <<",\"unavailable_publications\":"<<unavailable[i]<<",\"invalid_available_publications\":"<<invalid[i]
++                <<",\"maximum_absolute_error_cents\":"<<maximumErrorCents[i]<<"}";}
++        std::cout<<"}}";
++    }
++};
++
+ struct Summary{
+     std::string name;double rate=0.,truth=0.;
+     std::uint64_t frames=0,firstModel=0,firstCorrectModel=0,firstProvisionalModel=0,firstConfirmedModel=0;
+@@ -31,6 +61,7 @@
+     std::uint64_t futureReads=0,staleReads=0,filterFailures=0,modelFailures=0,referenceInvalid=0;
+     std::uint64_t streamHash=1469598103934665603ULL,allocationCalls=0,deallocationCalls=0;
+     int pitchWindow=0,latency=-1,finalReferenceChannel=0;bool adaptive=false,finite=true,supportHonest=true,scoreHonest=true;
++    UpperBoundaryPublications boundary;
+     void print()const{
+         std::cout<<"{\"name\":\""<<name<<"\",\"rate\":"<<rate<<",\"declared_source_fundamental_hz\":"<<truth
+           <<",\"frames\":"<<frames<<",\"first_model_sample\":"<<firstModel<<",\"first_correct_model_sample\":"<<firstCorrectModel
+@@ -51,7 +82,8 @@
+           <<",\"deallocation_calls\":"<<deallocationCalls<<",\"pitch_window\":"<<pitchWindow<<",\"latency_samples\":"<<latency
+           <<",\"adaptive\":"<<(adaptive?"true":"false")<<",\"final_reference_channel\":"<<finalReferenceChannel
+           <<",\"finite\":"<<(finite?"true":"false")<<",\"support_honest\":"<<(supportHonest?"true":"false")
+-          <<",\"scores_honest\":"<<(scoreHonest?"true":"false")<<"}";
++          <<",\"scores_honest\":"<<(scoreHonest?"true":"false")<<",\"upper_boundary_publications\":";
++        boundary.print();std::cout<<"}";
+     }
+ };
+ void input(const Fixture& f,std::size_t n,float& l,float& r){
+@@ -81,6 +113,7 @@
+     for(std::size_t begin=0;begin<s.frames;begin+=block)for(std::size_t n=begin;n<std::min<std::size_t>(s.frames,begin+block);++n){
+         float l,r,ol,orr;input(f,n,l,r);engine.tick(l,r,ol,orr,controls);
+         const auto o=engine.observation();const auto stems=engine.stems();
++        if(f.adaptive)s.boundary.add(engine.lastLocalPitchEvidence(),f.hz,std::size_t(std::ceil(f.rate/1000.)));
+         hash(s.streamHash,ol);hash(s.streamHash,orr);hash(s.streamHash,o.sourceHz);hash(s.streamHash,double(o.pitchSource));
+         hash(s.streamHash,o.pitchEvidenceOldestAgeSamples);hash(s.streamHash,o.sourceSupportOldestAgeSamples);
+         s.finite&=std::isfinite(ol)&&std::isfinite(orr)&&std::isfinite(o.sourceHz)&&std::isfinite(o.pitchEvidenceOldestAgeSamples);
+@@ -159,6 +192,10 @@
+     {Fixture f;f.name="weak-fundamental-dominant-fourth";f.hz=110.;f.weakFundamental=true;cases.push_back(run(f));}
+     {Fixture f;f.name="bounded-eight-transient";f.hz=187.5;f.stereo=Stereo::boundedTransient;f.stableReference=true;cases.push_back(run(f));}
+     for(double rate:{8000.,44100.,96000.,192000.}){Fixture f;f.name="rate-"+std::to_string(int(rate))+"-800";f.rate=rate;f.hz=800.;f.seconds=.06;cases.push_back(run(f));}
++    for(double rate:{44100.,88200.}) {
++        Fixture f;f.name="upper-boundary-"+std::to_string(int(rate))+"-confirmed-only";
++        f.rate=rate;f.hz=1000.;f.provisional=false;f.stableReference=true;cases.push_back(run(f,128));
++    }
+     bool finite=true,history=true,noAllocation=true,scores=true;
+     for(const auto& s:cases){finite&=s.finite;history&=s.supportHonest&&!s.futureReads&&!s.staleReads&&!s.filterFailures&&!s.modelFailures&&s.latency==0;
+         noAllocation&=!s.allocationCalls&&!s.deallocationCalls;scores&=s.scoreHonest;}
+--- a/tests/rolling100_037_adaptive_integration.py
++++ b/tests/rolling100_037_adaptive_integration.py
+@@ -63,6 +63,15 @@
+             legacy=cases[f'legacy-{hz}'];early=cases[f'provisional-{hz}'];confirmed=cases[f'confirmed-only-{hz}']
+             checks[f'earlier_supported_model_{hz}']=0<early['first_correct_model_sample']<legacy['first_correct_model_sample']
+             checks[f'provisional_explicit_{hz}']=early['first_provisional_model_sample']>0 and confirmed['first_provisional_model_sample']==0 and confirmed['first_confirmed_model_sample']>0
++        for rate in (44100,88200):
++            c=cases[f'upper-boundary-{rate}-confirmed-only']
++            population=c['upper_boundary_publications']
++            checks[f'upper_boundary_{rate}_nonvacuous']=population['eligible_publications']>0 and c['first_confirmed_model_sample']>0 and c['first_provisional_model_sample']==0
++            for stream,values in population['streams'].items():
++                checks[f'upper_boundary_{rate}_{stream}_publications']=(values['valid_publications']>0
++                    and values['invalid_available_publications']==0
++                    and values['valid_publications']+values['unavailable_publications']+values['invalid_available_publications']==population['eligible_publications']
++                    and values['maximum_absolute_error_cents']<5.)
+         low=cases['provisional-65']
+         checks['low65_steady_after_window_floor']=low['pitch_window']>=739 and abs(low['last_error_cents'])<20 and low['first_correct_model_sample']>0
+         checks['antiphase_mid_unmodelled']=cases['antiphase-mid']['model_samples']==0

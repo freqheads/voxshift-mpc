@@ -25,6 +25,8 @@ effect for MPC standalone and VST3, with an optional MPC desktop build.
 | Select Studio or evaluate a rolling build | [Renderer selection API](api/renderers.md) |
 | Review rolling qualification and remaining blockers | [Rolling campaign status](ROLLING100_STATUS.md) |
 | Review the latest adaptive DSP and analysis-thread measurements | [Adaptive CPU follow-up](ROLLING_BUDGET36.md) |
+| Review the adaptive 1,000 Hz interpolation correction | [Upper-bound pitch accuracy](ROLLING_YIN_BOUNDARY.md) |
+| Find published summaries and local archive identities | [Research evidence](RESEARCH_EVIDENCE.md) |
 | Check startup, continuous processing and silence/resume timing | [Practical rolling lifecycle checks](ROLLING_PRACTICAL35.md) |
 | Evaluate the optional analysis worker and source-time replay | [Hybrid analysis experiment](ROLLING_HYBRID37.md) |
 | Observe actual MPC callback scheduling without changing DSP | [Installed callback diagnostic](ROLLING_HOST38.md) |

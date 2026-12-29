@@ -1,0 +1,11 @@
+--- research/blocked-pitch/dropout42/capture50-consumer01/src/LowLatencyVoiceEngine.h
++++ research/blocked-pitch/dropout42/natural51-consumer-bridge01/capture50/src/LowLatencyVoiceEngine.h
+@@ -1414,8 +1414,6 @@
+         if(settings_.adaptivePitchAnalysis){
+             AdaptiveVoiceSettings adaptive;
+             adaptive.sampleRate=rate_;
+-            // Explicit synchronous-only research opt-in; Hybrid still rejects this enum.
+-            adaptive.yinSelection=VoiceYinSelection::earliestNearRefinedGlobalMinimum;
+             adaptive.preferStableYinOnCrossingConflict=settings_.preferStableYinOnCrossingConflict;
+             // The adaptive path retains a complete 65..1000-Hz search and
+             // the helper's one-low-note-period window floor. The legacy

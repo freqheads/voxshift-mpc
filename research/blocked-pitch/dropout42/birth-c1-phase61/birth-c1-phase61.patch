@@ -1,0 +1,171 @@
+--- literal2cd/LowLatencyVoiceEngine.h
++++ birth-c1-phase61/LowLatencyVoiceEngine.h
+@@ -44,6 +44,31 @@
+     !defined(VOXSHIFT_STUDIO_RENDERER) || VOXSHIFT_STUDIO_RENDERER || \
+     !defined(VOXSHIFT_GUIDED_STEREO_RENDERER) || VOXSHIFT_GUIDED_STEREO_RENDERER)
+ #error Heap_staged_setup_first_trial_requires_common_rolling_profile3_backend6_nohybrid
++#endif
++
++// Isolated target-offset-only birth diagnostic. Normal settings remain false.
++#ifndef VOXSHIFT_TEST_BIRTH_C1_PHASE61
++#define VOXSHIFT_TEST_BIRTH_C1_PHASE61 0
++#endif
++#if VOXSHIFT_TEST_BIRTH_C1_PHASE61 != 0 && VOXSHIFT_TEST_BIRTH_C1_PHASE61 != 1
++#error Birth_C1_phase61_requires_explicit0_or1
++#endif
++#define VOXSHIFT_BIRTH_C1_PHASE61_OBSERVER_SCHEMA 1
++#if VOXSHIFT_TEST_BIRTH_C1_PHASE61
++#if !defined(VOXSHIFT_REALTIME_TEST_ACCESS) || VOXSHIFT_REALTIME_TEST_ACCESS != 1
++#error Birth_C1_phase61_requires_explicit_test_access
++#endif
++#if VOXSHIFT_RUNTIME_PROFILE != 3 || VOXSHIFT_RESEARCH_PITCH_BACKEND != 6 || VOXSHIFT_HYBRID_ANALYSIS_WORKER || \
++    !defined(VOXSHIFT_STUDIO_RENDERER) || VOXSHIFT_STUDIO_RENDERER || \
++    !defined(VOXSHIFT_GUIDED_STEREO_RENDERER) || VOXSHIFT_GUIDED_STEREO_RENDERER || \
++    !defined(VOXSHIFT_RESEARCH_PAIRED_REAL_FFT) || VOXSHIFT_RESEARCH_PAIRED_REAL_FFT != 1 || \
++    !VOXSHIFT_RESEARCH_HEAP_STAGED_SETUP
++#error Birth_C1_phase61_requires_common_rolling_profile3_backend6_paired1_heap1_nohybrid
++#endif
++#if (defined(VOXSHIFT_RESEARCH_CERTIFIED_PERIODIC) && VOXSHIFT_RESEARCH_CERTIFIED_PERIODIC) || \
++    (defined(VOXSHIFT_RESEARCH_SETTLED_GENERATION_READS) && VOXSHIFT_RESEARCH_SETTLED_GENERATION_READS)
++#error Birth_C1_phase61_requires_ordinary_tables_and_generation_reads
++#endif
+ #endif
+ 
+ // Optional exact reuse of bit-identical pure control-ratio calculations.
+@@ -246,6 +271,19 @@
+     // Test-only state access: no fault hook, branch or storage in normal builds.
+     friend struct RealtimeEngineTestAccess;
+ #endif
++#if VOXSHIFT_TEST_BIRTH_C1_PHASE61
++    // Test-only detached evidence; no shadow predictor or additional DSP clock.
++    struct BirthC1Phase61Observation {
++        std::uint64_t sample=0,generation=0;
++        bool attempted=false,accepted=false,fullyReleased=false,partialRelease=false;
++        bool referenceExamined=false,referenceRequested=false,referenceAvailable=false;
++        bool alignmentAttempted=false;
++        double priorVoicedWeight=0.,referenceWeight=0.,seedOffset=0.,appliedOffset=0.;
++        CyclePhasePolicy::StereoC1 reference{},candidate{};
++        CyclePhasePolicy::Alignment alignment{};
++    };
++    BirthC1Phase61Observation birthC1Phase61_{};
++#endif
+     static constexpr int Delay=0,Size=2048,MaximumSize=int(CycleTransformPolicy::maximumSize),
+         Bins=MaximumSize/2+1,RetuneCadence=64;
+     static constexpr int HistoryGuard=34;
+@@ -778,6 +816,12 @@
+         // Fully released tables must not become an audible re-entry source.
+         // A partial release keeps its existing crossfade into the new cycle.
+         const bool fullyReleasedEntry=!cycleValid_&&voicedWeight_==0.;
++#if VOXSHIFT_TEST_BIRTH_C1_PHASE61
++        birthC1Phase61_={};birthC1Phase61_.sample=clock_;birthC1Phase61_.attempted=true;
++        birthC1Phase61_.fullyReleased=fullyReleasedEntry;
++        birthC1Phase61_.partialRelease=!cycleValid_&&voicedWeight_>0.;
++        birthC1Phase61_.priorVoicedWeight=voicedWeight_;
++#endif
+         const double period=rate_/hz_;
+         std::size_t selectedSize=Size;
+         if(settings_.cycleTransformMode==CycleTransformMode::adaptiveSourceOversampled
+@@ -794,6 +838,21 @@
+ #endif
+         CyclePhasePolicy::StereoC1 oldAudible{};
+         bool haveOldAudible=false;
++#if VOXSHIFT_TEST_BIRTH_C1_PHASE61
++        birthC1Phase61_.referenceExamined=true;
++        birthC1Phase61_.referenceRequested=voicedWeight_>0.;
++        birthC1Phase61_.referenceWeight=blendWeight();
++        if(voicedWeight_>0.){
++            const auto& old=generations_[std::size_t(previous_)];
++            const auto& now=generations_[std::size_t(current_)];
++            // Would-be old render on THIS tick, before inactive-slot overwrite.
++            // The common global h1 carrier cancels; offsets enter exactly once.
++            haveOldAudible=CyclePhasePolicy::audible({old.targetC1,old.targetPhaseOffset,old.valid},
++                {now.targetC1,now.targetPhaseOffset,now.valid},blendWeight(),oldAudible);
++        }
++        birthC1Phase61_.referenceAvailable=haveOldAudible;
++        birthC1Phase61_.reference=oldAudible;
++#else
+         if(settings_.stabilizeTargetPhase&&!residualPhaseEnabled()&&cycleValid_){
+             const auto& old=generations_[std::size_t(previous_)];
+             const auto& now=generations_[std::size_t(current_)];
+@@ -802,6 +861,7 @@
+             haveOldAudible=CyclePhasePolicy::audible({old.targetC1,old.targetPhaseOffset,old.valid},
+                 {now.targetC1,now.targetPhaseOffset,now.valid},oldWeight,oldAudible);
+         }
++#endif
+         const int next=generations_[std::size_t(current_)].valid?1-current_:current_;
+         auto& generation=generations_[std::size_t(next)];generation.valid=false;
+         generation.start=double(clock_)-HistoryGuard-period;generation.period=period;
+@@ -1016,8 +1076,17 @@
+             return false;
+         }
+         if(residualPhaseEnabled())applySourceResidualPhase(generation);
++#if VOXSHIFT_TEST_BIRTH_C1_PHASE61
++        birthC1Phase61_.candidate=generation.targetC1;
++        birthC1Phase61_.seedOffset=generation.phaseOffset;
++        if(haveOldAudible){
++#else
+         if(settings_.stabilizeTargetPhase&&!residualPhaseEnabled()&&haveOldAudible){
++#endif
+             const auto alignment=CyclePhasePolicy::align(oldAudible,generation.targetC1);
++#if VOXSHIFT_TEST_BIRTH_C1_PHASE61
++            birthC1Phase61_.alignmentAttempted=true;birthC1Phase61_.alignment=alignment;
++#endif
+             if(alignment.qualified()){
+                 generation.targetPhaseOffset=alignment.targetOffset;++observation_.targetPhaseAlignments;
+             }else{
+@@ -1027,6 +1096,10 @@
+             }
+         }
+         generation.valid=true;generation.id=++nextGeneration_;
++#if VOXSHIFT_TEST_BIRTH_C1_PHASE61
++        birthC1Phase61_.accepted=true;birthC1Phase61_.generation=generation.id;
++        birthC1Phase61_.appliedOffset=generation.targetPhaseOffset;
++#endif
+         previous_=fullyReleasedEntry?next:current_;current_=next;blendPosition_=0;
+         blendLength_=std::max(1,std::min(32,int(std::floor(period*.25))));
+         if(captureIntervalSamples_)blendLength_=std::min(blendLength_,int(captureIntervalSamples_));
+@@ -1038,7 +1111,11 @@
+         const auto& model=generation.channel[std::size_t(channel)];
+         const auto& table=target?model.target:model.source;
+         double value=0;
++#if VOXSHIFT_TEST_BIRTH_C1_PHASE61
++        const double offset=target?generation.targetPhaseOffset:generation.phaseOffset;
++#else
+         const double offset=target&&settings_.stabilizeTargetPhase?generation.targetPhaseOffset:generation.phaseOffset;
++#endif
+ #if VOXSHIFT_RUNTIME_PROFILE != 0
+         const double coordinate=wrapPhase(phase+offset)*generation.tableSize;
+ #if VOXSHIFT_RUNTIME_PROFILE >= 3
+@@ -1062,7 +1139,11 @@
+         const std::array<const Table*,2> tables{
+             target?&generation.channel[0].target:&generation.channel[0].source,
+             target?&generation.channel[1].target:&generation.channel[1].source};
++#if VOXSHIFT_TEST_BIRTH_C1_PHASE61
++        const double offset=target?generation.targetPhaseOffset:generation.phaseOffset;
++#else
+         const double offset=target&&settings_.stabilizeTargetPhase?generation.targetPhaseOffset:generation.phaseOffset;
++#endif
+         const double coordinate=wrapPhase(phase+offset)*generation.tableSize;
+         const bool matchingSize=tables[0]->size()==std::size_t(generation.tableSize)&&
+             tables[1]->size()==std::size_t(generation.tableSize);
+@@ -1171,6 +1252,10 @@
+ #endif
+ #endif
+     void prepare(float sampleRate,const RealtimeSettings& settings={}){
++#if VOXSHIFT_TEST_BIRTH_C1_PHASE61
++        if(settings.stabilizeTargetPhase||settings.scaleSourcePhaseResiduals)
++            throw std::invalid_argument("Birth C1 phase61 requires both existing phase settings false");
++#endif
+ #if VOXSHIFT_HYBRID_ANALYSIS_WORKER
+         if(adaptivePitchTracker_.ready()||!settings.adaptivePitchAnalysis)
+             throw std::invalid_argument("Hybrid analysis requires suspended adaptive preparation");
+@@ -1279,6 +1364,9 @@
+         reset();
+     }
+     void reset(const Controls& controls=Controls{})noexcept{
++#if VOXSHIFT_TEST_BIRTH_C1_PHASE61
++        birthC1Phase61_={};
++#endif
+ #if VOXSHIFT_RESEARCH_CONTROL_RATIO_MEMO
+         pitchRatioMemo_.reset();formantRatioMemo_.reset();
+ #endif

@@ -41,6 +41,10 @@ what each control does, how Link works, and some useful starting settings.
 VoxShift is currently available as a source build. Follow the [build guide](docs/BUILD.md)
 to create the MPC package or VST3 bundle.
 
+VST3 supports mono and stereo tracks. A mono bus uses one processing lane;
+stereo buses preserve their left and right channels. The MPC build uses the
+SDK's stereo insert layout. See [audio routing](docs/USER_GUIDE.md#audio-routing).
+
 ## Quick start
 
 1. Add VoxShift as an insert on a dry vocal track, before reverb or delay.

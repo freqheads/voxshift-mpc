@@ -1,0 +1,127 @@
+{
+  "schema": "voxshift-natural51-old-global-source-bridge-v1",
+  "status": "source_only_not_preprocessed_compiled_rendered_or_executed",
+  "generator": {
+    "path": "research/blocked-pitch/dropout42/natural51-consumer-bridge01/prepare.py",
+    "sha256": "f7ab74bbf7bdc151dfdc9f24bb047a5c2e8c6886997c97b1625fbcaa039604c4",
+    "bytes": 6412
+  },
+  "contract": {
+    "path": "research/blocked-pitch/dropout42/natural51-consumer-bridge01/CONTRACT.md",
+    "sha256": "1c55a625bcbc6561db4f46b98cdb9f6a2f54bc54a04f6d404507fe7b61bed74b",
+    "bytes": 5625
+  },
+  "tools": {
+    "package": "freqheads-dsp-lab",
+    "version": "1.2.0.dev36",
+    "source_commit": "3160e600016fb92effabd4c3dd222598dac817c8"
+  },
+  "original_handoff48": {
+    "path": "research/blocked-pitch/dropout42/handoff48-consumer01/src/LowLatencyVoiceEngine.h",
+    "sha256": "0955f56604c5afb5525164445c98a4d3773c6c900c8225e3f7d903613f197a1f",
+    "bytes": 109724
+  },
+  "natural_baseline": {
+    "path": "research/blocked-pitch/dropout42/natural-chronology50-consumer01/src/LowLatencyVoiceEngine.h",
+    "sha256": "bcf60804fc809bf2ac9ed65a8f8839f19140815a756b397ae3ef5de2b9e571e7",
+    "bytes": 109547
+  },
+  "natural_baseline_exact_same_two_line_removal": true,
+  "unchanged_request_off_observer": {
+    "path": "research/blocked-pitch/dropout42/natural-chronology50-observer01/observer50.cpp",
+    "sha256": "ee55c41a5649d7097cf4bb72378106e755166fa1cfdb49f510f14b1f23219f17",
+    "bytes": 30978
+  },
+  "observer_columns": 197,
+  "selector": "earliestNearGlobalMinimum via unchanged AdaptiveVoiceSettings default",
+  "removed_literal_lines": [
+    "            // Explicit synchronous-only research opt-in; Hybrid still rejects this enum.",
+    "            adaptive.yinSelection=VoiceYinSelection::earliestNearRefinedGlobalMinimum;"
+  ],
+  "variants": {
+    "capture50": {
+      "source": {
+        "path": "research/blocked-pitch/dropout42/capture50-consumer01/src/LowLatencyVoiceEngine.h",
+        "sha256": "fd29e0e2abd4283fe6ced6727bb4b62427ac40b038197d71da45b4bc5f64c81f",
+        "bytes": 116731
+      },
+      "engine": {
+        "path": "research/blocked-pitch/dropout42/natural51-consumer-bridge01/capture50/src/LowLatencyVoiceEngine.h",
+        "sha256": "e8383e2c123576b61097c71fef67c21cf05a69146ff430e1c9883f7db103cefb",
+        "bytes": 116554
+      },
+      "tracker": {
+        "path": "research/blocked-pitch/dropout42/natural51-consumer-bridge01/capture50/src/AdaptiveVoiceTracker.h",
+        "sha256": "244125e1278c1d916da1e2d544dd45f7021685f03510f5197ef568bb3a747b1d",
+        "bytes": 28726
+      },
+      "patch": {
+        "path": "research/blocked-pitch/dropout42/natural51-consumer-bridge01/capture50-old-global.patch",
+        "sha256": "2860263db9b60cd1e052e307cd4903a00be55c7e10e843826c1a9762dc1d5831",
+        "bytes": 772
+      },
+      "removed_lines": 2,
+      "added_lines": 0,
+      "reversible_exact_removal": true,
+      "inherited_feature_default_zero": true
+    },
+    "source51": {
+      "source": {
+        "path": "research/blocked-pitch/dropout42/source-clock51-consumer01/src/LowLatencyVoiceEngine.h",
+        "sha256": "3a44f5c2f31a4b2fb76e678a8e12e7cac196a7532ec00f98e55340edfdac4ae9",
+        "bytes": 118946
+      },
+      "engine": {
+        "path": "research/blocked-pitch/dropout42/natural51-consumer-bridge01/source51/src/LowLatencyVoiceEngine.h",
+        "sha256": "a0b02b9f5add375c800edf160ec98288c8d66c69a679ac3ee284933efb4060fb",
+        "bytes": 118769
+      },
+      "tracker": {
+        "path": "research/blocked-pitch/dropout42/natural51-consumer-bridge01/source51/src/AdaptiveVoiceTracker.h",
+        "sha256": "244125e1278c1d916da1e2d544dd45f7021685f03510f5197ef568bb3a747b1d",
+        "bytes": 28726
+      },
+      "patch": {
+        "path": "research/blocked-pitch/dropout42/natural51-consumer-bridge01/source51-old-global.patch",
+        "sha256": "1d331eee91f68fd48c0d83e2f4eef9e76790e24215374008dcf0162e4b860f39",
+        "bytes": 776
+      },
+      "removed_lines": 2,
+      "added_lines": 0,
+      "reversible_exact_removal": true,
+      "inherited_feature_default_zero": true
+    }
+  },
+  "future_compile_roles": {
+    "natural-baseline": {
+      "engine": "natural50",
+      "capture50": 0,
+      "source51": 0
+    },
+    "capture50-disabled": {
+      "engine": "capture50",
+      "capture50": 0,
+      "source51": 0
+    },
+    "capture50-enabled": {
+      "engine": "capture50",
+      "capture50": 1,
+      "source51": 0
+    },
+    "source51-disabled": {
+      "engine": "source51",
+      "capture50": 1,
+      "source51": 0
+    },
+    "source51-enabled": {
+      "engine": "source51",
+      "capture50": 1,
+      "source51": 1
+    }
+  },
+  "future_role_flags_only": true,
+  "observer_publication_retention": "Existing197 rows where full_range_updated==1 from reset through first body model entry, preserving frame and source clocks; no curve observer added",
+  "numerical_or_listening_result": false,
+  "production_default_or_preview_changed": false,
+  "audio_read_render_compile_device_action": false
+}

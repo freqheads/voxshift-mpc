@@ -1,0 +1,45 @@
+--- literal2cd/LowLatencyVoiceEngine.h
++++ target-only-unity/LowLatencyVoiceEngine.h
+@@ -44,6 +44,30 @@
+     !defined(VOXSHIFT_STUDIO_RENDERER) || VOXSHIFT_STUDIO_RENDERER || \
+     !defined(VOXSHIFT_GUIDED_STEREO_RENDERER) || VOXSHIFT_GUIDED_STEREO_RENDERER)
+ #error Heap_staged_setup_first_trial_requires_common_rolling_profile3_backend6_nohybrid
++#endif
++
++// Diagnostic target-only unity applied gain. Default0 retains the literal path.
++#ifndef VOXSHIFT_TEST_TARGET_GAIN
++#define VOXSHIFT_TEST_TARGET_GAIN 0
++#endif
++#if VOXSHIFT_TEST_TARGET_GAIN < 0 || VOXSHIFT_TEST_TARGET_GAIN > 1
++#error Target_gain_diagnostic_requires_0_or1
++#endif
++#if VOXSHIFT_TEST_TARGET_GAIN
++#if !defined(VOXSHIFT_REALTIME_TEST_ACCESS) || VOXSHIFT_REALTIME_TEST_ACCESS != 1
++#error Target_gain_diagnostic_requires_explicit_test_friend
++#endif
++#if VOXSHIFT_RUNTIME_PROFILE != 3 || VOXSHIFT_RESEARCH_PITCH_BACKEND != 6 || VOXSHIFT_HYBRID_ANALYSIS_WORKER || \
++    !defined(VOXSHIFT_STUDIO_RENDERER) || VOXSHIFT_STUDIO_RENDERER || \
++    !defined(VOXSHIFT_GUIDED_STEREO_RENDERER) || VOXSHIFT_GUIDED_STEREO_RENDERER || \
++    !defined(VOXSHIFT_RESEARCH_PAIRED_REAL_FFT) || VOXSHIFT_RESEARCH_PAIRED_REAL_FFT != 1 || \
++    !VOXSHIFT_RESEARCH_HEAP_STAGED_SETUP
++#error Target_gain_diagnostic_requires_common_rolling_profile3_backend6_paired1_heap1_nohybrid
++#endif
++#if (defined(VOXSHIFT_RESEARCH_CERTIFIED_PERIODIC) && VOXSHIFT_RESEARCH_CERTIFIED_PERIODIC) || \
++    (defined(VOXSHIFT_RESEARCH_SETTLED_GENERATION_READS) && VOXSHIFT_RESEARCH_SETTLED_GENERATION_READS)
++#error Target_gain_diagnostic_requires_ordinary_tables_and_generation_reads
++#endif
+ #endif
+ 
+ // Optional exact reuse of bit-identical pure control-ratio calculations.
+@@ -1648,7 +1672,11 @@
+             state.reference=dsp_lab::runtime::smooth(state.reference,inModel*inModel,gainCoefficient_);
+             if(state.reference>1.e-12)state.modelGain=std::clamp(state.correlation/state.reference,0.,4.);
+             const double predicted=voicedWeight_*state.modelGain*inModel;
++#if VOXSHIFT_TEST_TARGET_GAIN == 1
++            double periodic=voicedWeight_*outModel,innovation=input[channel]-predicted;
++#else
+             double periodic=voicedWeight_*state.modelGain*outModel,innovation=input[channel]-predicted;
++#endif
+             if(!std::isfinite(periodic+innovation)||std::abs(periodic+innovation)>64.){
+                 ++observation_.filterFailures;periodic=0.;innovation=input[channel];
+             }

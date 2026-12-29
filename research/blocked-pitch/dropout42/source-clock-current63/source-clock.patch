@@ -1,0 +1,89 @@
+--- current2cd/LowLatencyVoiceEngine.h
++++ generation-source-clock/LowLatencyVoiceEngine.h
+@@ -44,6 +44,30 @@
+     !defined(VOXSHIFT_STUDIO_RENDERER) || VOXSHIFT_STUDIO_RENDERER || \
+     !defined(VOXSHIFT_GUIDED_STEREO_RENDERER) || VOXSHIFT_GUIDED_STEREO_RENDERER)
+ #error Heap_staged_setup_first_trial_requires_common_rolling_profile3_backend6_nohybrid
++#endif
++
++// Test-only generation-owned source-read clocks. Default0 is literal current DSP.
++#ifndef VOXSHIFT_TEST_GENERATION_SOURCE_CLOCK
++#define VOXSHIFT_TEST_GENERATION_SOURCE_CLOCK 0
++#endif
++#if VOXSHIFT_TEST_GENERATION_SOURCE_CLOCK != 0 && VOXSHIFT_TEST_GENERATION_SOURCE_CLOCK != 1
++#error Generation_source_clock_requires_0_or1
++#endif
++#if VOXSHIFT_TEST_GENERATION_SOURCE_CLOCK
++#if !defined(VOXSHIFT_REALTIME_TEST_ACCESS) || VOXSHIFT_REALTIME_TEST_ACCESS != 1
++#error Generation_source_clock_requires_explicit_test_friend
++#endif
++#if VOXSHIFT_RUNTIME_PROFILE != 3 || VOXSHIFT_RESEARCH_PITCH_BACKEND != 6 || VOXSHIFT_HYBRID_ANALYSIS_WORKER || \
++    !defined(VOXSHIFT_STUDIO_RENDERER) || VOXSHIFT_STUDIO_RENDERER || \
++    !defined(VOXSHIFT_GUIDED_STEREO_RENDERER) || VOXSHIFT_GUIDED_STEREO_RENDERER || \
++    !defined(VOXSHIFT_RESEARCH_PAIRED_REAL_FFT) || VOXSHIFT_RESEARCH_PAIRED_REAL_FFT != 1 || \
++    !VOXSHIFT_RESEARCH_HEAP_STAGED_SETUP
++#error Generation_source_clock_requires_common_profile3_backend6_paired1_heap1_nohybrid
++#endif
++#if (defined(VOXSHIFT_RESEARCH_CERTIFIED_PERIODIC) && VOXSHIFT_RESEARCH_CERTIFIED_PERIODIC) || \
++    (defined(VOXSHIFT_RESEARCH_SETTLED_GENERATION_READS) && VOXSHIFT_RESEARCH_SETTLED_GENERATION_READS)
++#error Generation_source_clock_requires_ordinary_tables_and_generation_reads
++#endif
+ #endif
+ 
+ // Optional exact reuse of bit-identical pure control-ratio calculations.
+@@ -293,6 +317,10 @@
+         std::array<ModelChannel,2> channel;
+         double start=0,period=0,phaseOffset=0,sourceHz=0,pitchRatio=1,formantRatio=1;
+         double targetPhaseOffset=0;
++#if VOXSHIFT_TEST_GENERATION_SOURCE_CLOCK
++        // Raw carrier in cycles; tableSample adds the existing offset once.
++        double sourceReadPhase=0.;
++#endif
+         CyclePhasePolicy::StereoC1 sourceC1{},targetC1{};
+         std::uint64_t captureSample=0,targetSample=0,id=0;
+         int maximumHarmonic=0,tableSize=Size;
+@@ -1026,6 +1054,11 @@
+                 ++observation_.targetPhaseUnqualified;
+             }
+         }
++#if VOXSHIFT_TEST_GENERATION_SOURCE_CLOCK
++        // All capture acceptance succeeded. The global carrier advanced above;
++        // a newborn starts here and first advances on the next ordinary tick.
++        generation.sourceReadPhase=inputPhase_;
++#endif
+         generation.valid=true;generation.id=++nextGeneration_;
+         previous_=fullyReleasedEntry?next:current_;current_=next;blendPosition_=0;
+         blendLength_=std::max(1,std::min(32,int(std::floor(period*.25))));
+@@ -1305,6 +1338,9 @@
+ #if VOXSHIFT_RUNTIME_PROFILE != 0
+         for(auto& generation:generations_){
+             generation.valid=false;
++#if VOXSHIFT_TEST_GENERATION_SOURCE_CLOCK
++            generation.sourceReadPhase=0.;
++#endif
+ #if VOXSHIFT_RESEARCH_CERTIFIED_PERIODIC
+             for(auto& model:generation.channel){model.source.reset();model.target.reset();}
+ #endif
+@@ -1573,6 +1609,12 @@
+         inputPhase_+=hz_/rate_;outputPhase_+=std::min(.45,P*hz_/rate_);
+         bool crossing=inputPhase_>=1.;inputPhase_=wrapPhase(inputPhase_);outputPhase_=wrapPhase(outputPhase_);
+         if(useExternal){inputPhase_=external->inputPhase;outputPhase_=external->outputPhase;crossing=external->crossing;}
++#if VOXSHIFT_TEST_GENERATION_SOURCE_CLOCK
++        // Distinct valid array slots advance once, even through silent release.
++        // The successful-capture seed below occurs after this loop.
++        for(auto& generation:generations_)if(generation.valid)
++            generation.sourceReadPhase=wrapPhase(generation.sourceReadPhase+generation.sourceHz/rate_);
++#endif
+         lastGuidance_.sampleIndex=clock_;lastGuidance_.resetEpoch=resetEpoch_;lastGuidance_.sampleRate=rate_;
+         lastGuidance_.capture=canonicalCaptureAttempt(crossing);
+         if(useExternal)lastGuidance_.capture=external->capture;
+@@ -1629,6 +1671,9 @@
+ #else
+ #if VOXSHIFT_RESEARCH_CERTIFIED_PERIODIC && VOXSHIFT_RUNTIME_PROFILE != 0
+             const double newSource=newSources[std::size_t(channel)],oldSource=oldSources[std::size_t(channel)];
++#elif VOXSHIFT_TEST_GENERATION_SOURCE_CLOCK
++            const double newSource=readTables?tableSample(current,channel,current.sourceReadPhase,false):0.,
++                oldSource=readTables?tableSample(previous,channel,previous.sourceReadPhase,false):0.;
+ #else
+             const double newSource=readTables?tableSample(current,channel,inputPhase_,false):0.,
+                 oldSource=readTables?tableSample(previous,channel,inputPhase_,false):0.;

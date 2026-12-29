@@ -1,0 +1,168 @@
+--- /dev/null
++++ b/src/dsp_lab/include/dsp_lab/runtime_harmonic_phase_alignment.hpp
+@@ -0,0 +1,101 @@
++// DSP Lab explicit harmonic-coordinate phase alignment experiment.
++// SPDX-License-Identifier: MIT
++#pragma once
++#include <array>
++#include <cmath>
++#include <complex>
++#include <cstddef>
++
++namespace dsp_lab::runtime {
++
++// Pure, bounded, allocation-free root selection. Callers own physical-frequency
++// correspondence, coefficient normalization, significance and audible weights.
++// reference is the actual complex partial at the desired sample, not raw C_h.
++// candidateRaw uses exp(-i*2*pi*h*q) forward-FFT convention. Reading at q rotates
++// it by exp(+i*2*pi*h*q). No phase, frequency or quality fallback is invented.
++template<std::size_t Channels>
++struct HarmonicPhaseAlignment {
++    using Complex=std::complex<double>;
++    static constexpr double tau=6.283185307179586476925286766559;
++    struct Bounds {
++        double minimumMagnitude=1.e-12;
++        double minimumRelativeMagnitude=.001;
++        double minimumCoherence=.99;
++        double maximumChannelErrorCycles=1./36.;
++    };
++    enum class Status { qualified,invalidInput,unavailable,incoherent };
++    struct Result {
++        Status status=Status::unavailable;
++        double deltaCoordinate=0.,physicalDeltaCycles=0.,coherence=0.,strength=0.;
++        unsigned contributingChannels=0;
++        bool qualified()const noexcept{return status==Status::qualified;}
++    };
++    static Result align(const std::array<Complex,Channels>& reference,
++                        const std::array<double,Channels>& referencePeak,
++                        const std::array<Complex,Channels>& candidateRaw,
++                        const std::array<double,Channels>& candidatePeak,
++                        unsigned harmonic,double seedCoordinate,const Bounds& bounds)noexcept {
++        Result result;
++        if(!harmonic||!std::isfinite(seedCoordinate)||!validBounds(bounds)){
++            result.status=Status::invalidInput;return result;
++        }
++        double referenceScale=0.,candidateScale=0.;
++        for(std::size_t ch=0;ch<Channels;++ch){
++            if(!finite(reference[ch])||!finite(candidateRaw[ch])
++                ||!std::isfinite(referencePeak[ch])||referencePeak[ch]<0.
++                ||!std::isfinite(candidatePeak[ch])||candidatePeak[ch]<0.){
++                result.status=Status::invalidInput;return result;
++            }
++            if(std::abs(reference[ch])>referencePeak[ch]*(1.+1.e-12)
++                ||std::abs(candidateRaw[ch])>candidatePeak[ch]*(1.+1.e-12)){
++                result.status=Status::invalidInput;return result;
++            }
++            referenceScale=std::fmax(referenceScale,referencePeak[ch]);
++            candidateScale=std::fmax(candidateScale,candidatePeak[ch]);
++        }
++        if(!(referenceScale>bounds.minimumMagnitude)||!(candidateScale>bounds.minimumMagnitude))return result;
++        const double seed=seedCoordinate-std::floor(seedCoordinate);
++        const Complex seedRotation=std::polar(1.,-tau*double(harmonic)*seed);
++        Complex sum{};double weight=0.;
++        std::array<Complex,Channels> direction{};
++        std::array<bool,Channels> used{};
++        for(std::size_t ch=0;ch<Channels;++ch){
++            const double a=std::abs(reference[ch]),b=std::abs(candidateRaw[ch]);
++            const bool oldSilent=referencePeak[ch]<=bounds.minimumMagnitude;
++            const bool newSilent=candidatePeak[ch]<=bounds.minimumMagnitude;
++            if(oldSilent&&newSilent)continue;
++            if(oldSilent||newSilent||!(a>bounds.minimumMagnitude)||!(b>bounds.minimumMagnitude)
++                ||a/referencePeak[ch]<bounds.minimumRelativeMagnitude
++                ||b/candidatePeak[ch]<bounds.minimumRelativeMagnitude)return result;
++            const double w=(a/referenceScale)*(b/candidateScale);
++            if(!(w>0.)||!std::isfinite(w)){result.status=Status::invalidInput;return result;}
++            direction[ch]=(reference[ch]/a)*std::conj(candidateRaw[ch]/b)*seedRotation;
++            sum+=direction[ch]*w;weight+=w;used[ch]=true;++result.contributingChannels;
++        }
++        const double magnitude=std::abs(sum);
++        if(!(weight>0.))return result;
++        if(!(magnitude>0.)||!std::isfinite(magnitude)){result.status=Status::incoherent;return result;}
++        result.coherence=magnitude/weight;result.strength=weight;
++        if(result.coherence<bounds.minimumCoherence){result.status=Status::incoherent;return result;}
++        const Complex common=sum/magnitude;
++        const double agreement=std::cos(tau*bounds.maximumChannelErrorCycles);
++        for(std::size_t ch=0;ch<Channels;++ch)if(used[ch]
++            &&(direction[ch]*std::conj(common)).real()<agreement){
++            result.status=Status::incoherent;return result;
++        }
++        // atan2 chooses the nearest physical phase change in [-.5,.5]. Dividing
++        // by h selects the h-th root nearest the caller's seed coordinate.
++        result.physicalDeltaCycles=std::arg(sum)/tau;
++        result.deltaCoordinate=result.physicalDeltaCycles/double(harmonic);
++        result.status=Status::qualified;return result;
++    }
++private:
++    static bool finite(Complex x)noexcept{return std::isfinite(x.real())&&std::isfinite(x.imag());}
++    static bool validBounds(const Bounds& b)noexcept{
++        return std::isfinite(b.minimumMagnitude)&&b.minimumMagnitude>=0.
++            &&std::isfinite(b.minimumRelativeMagnitude)&&b.minimumRelativeMagnitude>0.&&b.minimumRelativeMagnitude<=1.
++            &&std::isfinite(b.minimumCoherence)&&b.minimumCoherence>0.&&b.minimumCoherence<=1.
++            &&std::isfinite(b.maximumChannelErrorCycles)&&b.maximumChannelErrorCycles>0.&&b.maximumChannelErrorCycles<.5;
++    }
++};
++} // namespace dsp_lab::runtime
+--- /dev/null
++++ b/docs/RUNTIME_HARMONIC_PHASE_ALIGNMENT_EXPERIMENT.md
+@@ -0,0 +1,61 @@
++# Explicit harmonic-coordinate phase alignment
++
++`dsp_lab::runtime::HarmonicPhaseAlignment<Channels>` is an experimental pure
++header. It is not installed or published and changes no existing DSP Lab API.
++
++`align(reference, referencePeak, candidateRaw, candidatePeak, harmonic,
++seedCoordinate, bounds)` returns a status, nearest-root coordinate adjustment,
++physical phase adjustment, stereo coherence, normalized strength and number of
++contributing channels. Complex arrays and peak bounds have `Channels` elements.
++Coefficients must use the same physical amplitude normalization across
++generations before the caller forms an audible reference blend.
++
++`reference[ch]` is the actual positive-frequency complex partial at the desired
++sample, already including the old carrier, offset and audible blend weights.
++`candidateRaw[ch]` is a raw positive-frequency coefficient at harmonic `h>0` of
++the new table. With the exp(-i*2*pi*h*q) forward convention, reading at coordinate
++q rotates this coefficient by exp(+i*2*pi*h*q). Seed coordinates and returned
++adjustments are in table cycles; physical deltas are in partial cycles.
++
++The solver correlates per-channel unit phasors rather than summing stereo audio.
++It therefore supports coherent antiphase stereo. Significant one-sided missing
++channels or conflicting channel phase changes remain unavailable/incoherent.
++Peak-relative magnitude, absolute magnitude, coherence and maximum channel
++phase-error bounds are explicit arguments. Invalid bounds/input return a status;
++the function never changes caller state or invents a fallback.
++
++For a qualified correlation Q, the physical delta is arg(Q)/(2*pi) in
++[-0.5,0.5]. The table-coordinate delta is that value divided by h. Adding it to
++the seed chooses the h-th root nearest that seed. A half-turn tie follows the
++standard complex-argument branch. This does not prove a unique waveform origin:
++the caller must establish physical-frequency correspondence and resolve or
++reject significant harmonics that do not share the selected phase lattice.
++
++The function is bounded by `Channels`, allocates nothing, takes no locks, owns
++no state and adds no audio delay. It uses complex magnitude/argument and
++trigonometric functions; no CPU/deadline claim is made. It does not perform
++pitch tracking, choose harmonics, certify frequency identity, normalize audio,
++fit gain/delay, unwrap a time history or align unrelated notes.
++
++Source-level use:
++
++```cpp
++#include <dsp_lab/runtime_harmonic_phase_alignment.hpp>
++using Align=dsp_lab::runtime::HarmonicPhaseAlignment<2>;
++int main(){
++    const Align::Complex raw=std::polar(1.,.8);
++    std::array<Align::Complex,2> oldAtBirth{Align::Complex{1.,0.},Align::Complex{-1.,0.}};
++    std::array<Align::Complex,2> newRaw{raw,-raw};
++    std::array<double,2> oldPeaks{1.,1.},newPeaks{1.,1.};
++    const double seedCoordinate=.07;
++    const auto result=Align::align(oldAtBirth,oldPeaks,newRaw,newPeaks,
++                                  2,seedCoordinate,Align::Bounds{});
++    if(!result.qualified())return 1; // Caller owns the declared fallback.
++    const double newCoordinate=seedCoordinate+result.deltaCoordinate;
++    return std::abs(std::arg(raw*std::polar(1.,Align::tau*2.*newCoordinate)))<1.e-12?0:2;
++}
++```
++
++No compilation, test execution, audio rendering or production integration has
++been performed for this source package. Consumer closure/FP/output, positive and
++null controls and complete quality/deadline gates remain required.

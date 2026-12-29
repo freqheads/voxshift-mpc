@@ -1,0 +1,102 @@
+{
+  "schema": "voxshift-short-gap46-source-plan-v1",
+  "status": "source_only_not_compiled_not_run",
+  "question": "Does short-gap retention of initialized pitch smoother reduce re-entry level/phase jolts while preserving current evidence/gating and long-loss initialization?",
+  "source": {
+    "LowLatencyVoiceEngine.h": {
+      "original": {
+        "path": "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/plugins/VoxShift/src/LowLatencyVoiceEngine.h",
+        "sha256": "46bc0ba5c7a9d46fdaaf63d6046179c9fbfaea471509806a8efbfe1f44b2546f"
+      },
+      "candidate": {
+        "path": "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/research/blocked-pitch/dropout42/short-gap46/candidate/src/LowLatencyVoiceEngine.h",
+        "sha256": "659197939c5eef998340eb55ef36dd2fa76c81709e920e9c2ac26f9477898021"
+      }
+    },
+    "VoxShiftRenderer.h": {
+      "original": {
+        "path": "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/plugins/VoxShift/src/VoxShiftRenderer.h",
+        "sha256": "ac467f921214a0fe57414529b230c9e234fe537c6fb76d382d5b10ee5f56a01b"
+      },
+      "candidate": {
+        "path": "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/research/blocked-pitch/dropout42/short-gap46/candidate/src/VoxShiftRenderer.h",
+        "sha256": "7d14eb5f5218a2eb8165d0f41ad9d14c36dcf96ad401667a1cd9de042a017908"
+      }
+    }
+  },
+  "patch": {
+    "path": "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/research/blocked-pitch/dropout42/short-gap46/short-gap-smoother46.patch",
+    "sha256": "81b48218aa43037bc888657469b81680b8b97aa38eb69c7810389af82febc9f9"
+  },
+  "unit": {
+    "path": "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/research/blocked-pitch/dropout42/short-gap46/short_gap46_probe.cpp",
+    "sha256": "455e7a2b181a15d25fd8eec86fda6351ed752343fdf4de712dae9633ffd77dad"
+  },
+  "assessment": {
+    "path": "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/research/blocked-pitch/dropout42/short-gap46/ASSESSMENT.md",
+    "sha256": "5d39769f7112a84cc59de86bedd4d8db16de4334fd96837af4ed5b2f1955b1e8"
+  },
+  "settings": {
+    "name": "pitchSmootherReentryMaxGapMs",
+    "units": "milliseconds",
+    "default": 0.0,
+    "candidate_renderer": 5.0,
+    "range_inclusive": [
+      0.0,
+      5.0
+    ],
+    "positive_requires": [
+      "adaptivePitchAnalysis",
+      "initializePitchFromFirstEstimate",
+      "invalidateModelOnUnvoiced",
+      "minimumRenderPitchHz>0"
+    ]
+  },
+  "state": {
+    "max_samples": "max(1,ceil(clampedRate*milliseconds*.001)) prepared once; zero disabled",
+    "gap_samples": "Closed render-route source samples, increments once per tick, saturates at max",
+    "armed": "Only prior eligible initialized sample; cold below-gate voiced estimate cannot arm",
+    "retention_predicate": "enabled && armed && pitchInitialized && closedSamples+1<maxSamples",
+    "strict_elapsed": "k closed samples imply earliest return at k+1 intervals after prior eligible; conservative one-sample reserve",
+    "examples": [
+      {
+        "rate": 44100,
+        "prepared_samples": 221,
+        "last_retained_reentry_intervals": 220,
+        "last_retained_ms": 4.988662131519274
+      },
+      {
+        "rate": 48000,
+        "prepared_samples": 240,
+        "last_retained_reentry_intervals": 239,
+        "last_retained_ms": 4.979166666666667
+      }
+    ],
+    "reset": "Counter0, armedfalse, initializedfalse; existing hz220 and all other resets unchanged"
+  },
+  "literal_default_branches": true,
+  "unchanged": [
+    "Detector/confirmation/evidence clocks",
+    "Gate predicate and threshold110",
+    "Model/canonical invalidation",
+    "1ms voicedWeight release",
+    "350us model gain",
+    "Existing2ms pitch coefficient and lastAdaptivePitchUpdate clock",
+    "Capture/phase flags",
+    "Controls/parameter IDs",
+    "Audio queue/latency"
+  ],
+  "existing_contracts": [
+    "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/tests/realtime_voicing_release_probe.cpp",
+    "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/tests/realtime_settings_probe.cpp",
+    "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/tests/rolling110_gate_probe.cpp"
+  ],
+  "test_scope": "Current-guidance friend state controls only; guidance overrides sourceHz, so natural smoother trajectory/audio quality are unproven.",
+  "anticipated_tradeoff": "Short true-note changes may glide from previous smoothed hz; unchanged detector and gate do not establish audible pitch correctness.",
+  "further_checks": "Root-reviewed default0 exact installed SDK output, per-role TRACE0/1,2native vocals plus existing steady/AM/identity controls; no new generic harness.",
+  "build_started": false,
+  "render_started": false,
+  "device_action": false,
+  "production_files_changed": false,
+  "production_default_changed": false
+}

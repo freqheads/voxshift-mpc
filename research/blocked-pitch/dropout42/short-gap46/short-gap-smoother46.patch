@@ -1,0 +1,123 @@
+--- a/plugins/VoxShift/src/LowLatencyVoiceEngine.h
++++ b/plugins/VoxShift/src/LowLatencyVoiceEngine.h
+@@ -143,6 +143,10 @@
+     bool scaleSourcePhaseResiduals=false;
+     bool initializePitchFromFirstEstimate=false;
+     bool invalidateModelOnUnvoiced=false;
++    // Opt-in smoother state only. Zero keeps literal loss/reentry behavior.
++    // Positive values require adaptive confirmed rendering and first-estimate
++    // initialization. No old evidence/model eligibility is retained.
++    double pitchSmootherReentryMaxGapMs=0.;
+     bool adaptivePitchAnalysis=false;
+     bool allowProvisionalPitch=false; // Explicit permission; not octave certainty.
+     bool preferStableYinOnCrossingConflict=false; // Keep contrary evidence visible.
+@@ -409,6 +413,8 @@
+     std::size_t historyCapacity_=0;
+     std::uint64_t clock_=0,lastCapture_=0,lastRetune_=0,nextGeneration_=0;
+     std::uint64_t captureIntervalSamples_=0;
++    std::uint64_t pitchSmootherReentryMaxGapSamples_=0,pitchSmootherReentryGapSamples_=0;
++    bool pitchSmootherReentryArmed_=false;
+     std::uint64_t adaptiveEvidenceSample_=0,lastAdaptivePitchUpdate_=0;
+     VoicePitchSource adaptiveEvidenceSource_=VoicePitchSource::none;
+     bool adaptiveEvidenceAvailable_=false;
+@@ -424,6 +430,14 @@
+     int canonicalBlendPosition_=0,canonicalBlendLength_=1;
+     bool canonicalValid_=false;
+     RealtimeCaptureScheduleObservation captureSchedule_{};
++
++    bool retainPitchSmootherOnLoss()const noexcept{
++        return pitchSmootherReentryMaxGapSamples_&&pitchSmootherReentryArmed_&&pitchInitialized_
++            // Reserve the next source-sample interval: k CLOSED samples
++            // imply earliest re-entry k+1 intervals after the prior eligible
++            // sample. This conservative one-sample guard keeps elapsed<gap.
++            &&pitchSmootherReentryGapSamples_+1<pitchSmootherReentryMaxGapSamples_;
++    }
+ 
+     RealtimeCaptureAttempt canonicalCaptureAttempt(bool crossing)noexcept{
+         RealtimeCaptureAttempt result;
+@@ -1175,6 +1189,11 @@
+         if(!std::isfinite(sampleRate)||!std::isfinite(settings.maxCaptureIntervalMs)
+             ||settings.maxCaptureIntervalMs<0.||settings.maxCaptureIntervalMs>5.
+             ||!std::isfinite(settings.modelGainTimeSeconds)||settings.modelGainTimeSeconds<=0.
++            ||!std::isfinite(settings.pitchSmootherReentryMaxGapMs)
++            ||settings.pitchSmootherReentryMaxGapMs<0.||settings.pitchSmootherReentryMaxGapMs>5.
++            ||(settings.pitchSmootherReentryMaxGapMs>0.&&(!settings.adaptivePitchAnalysis
++                ||!settings.initializePitchFromFirstEstimate||!settings.invalidateModelOnUnvoiced
++                ||!(settings.minimumRenderPitchHz>0.)))
+             ||!std::isfinite(settings.minimumPitchWindowPeriods)||settings.minimumPitchWindowPeriods<0.||settings.minimumPitchWindowPeriods>2.
+             ||!std::isfinite(settings.maximumFormantSemitones)||settings.maximumFormantSemitones<12.||settings.maximumFormantSemitones>24.
+             ||(settings.envelopeProfile!=CycleEnvelopeProfile::r4SignificantLines
+@@ -1194,6 +1213,12 @@
+             &&!adaptiveTransform_.prepare(settings_.cycleTransformMode))
+             throw std::invalid_argument("Invalid RealtimeEngine cycle transform");
+         rate_=std::clamp(double(sampleRate),8000.,192000.);
++        // Count closed-route source samples, not callbacks or YIN publications.
++        // The loss predicate reserves the next re-entry interval and expires
++        // before elapsed reaches this ceil(rate*gap) bound. Reuse ONLY smoother
++        // state, never a detector/model decision.
++        pitchSmootherReentryMaxGapSamples_=settings_.pitchSmootherReentryMaxGapMs>0.
++            ?std::uint64_t(std::max(1.,std::ceil(rate_*settings_.pitchSmootherReentryMaxGapMs*.001))):0;
+         sourcePhase_=CycleResidualPhasePolicy({std::uint64_t(std::max(1.,std::floor(rate_*ResidualMaximumGapSeconds))),
+             ResidualMaximumIncrementCycles});
+         // Round down so the configured deadline is never extended by sample
+@@ -1308,6 +1333,7 @@
+ #endif
+         clock_=lastCapture_=lastRetune_=nextGeneration_=0;
+         adaptiveEvidenceSample_=lastAdaptivePitchUpdate_=0;
++        pitchSmootherReentryGapSamples_=0;pitchSmootherReentryArmed_=false;
+         adaptiveEvidenceSource_=VoicePitchSource::none;adaptiveEvidenceAvailable_=false;
+         current_=0;previous_=1;blendPosition_=0;blendLength_=1;
+         hz_=220;confidence_=inputPhase_=outputPhase_=0;
+@@ -1483,9 +1509,14 @@
+             if(settings_.invalidateModelOnUnvoiced&&!estimate.voiced){
+                 // Revoke eligibility for reuse, but keep the audible tables:
+                 // voicedWeight_ releases their correction over its 1 ms law.
+-                // The next voiced estimate must initialize pitch and capture
+-                // a fresh cycle before the model can become eligible again.
+-                cycleValid_=pitchInitialized_=false;
++                // A fresh cycle is still required for model eligibility.
++                // Literal default0 reinitializes pitch; opt-in short gaps may
++                // keep only its existing smoother after a prior eligible sample.
++                if(!pitchSmootherReentryMaxGapSamples_)cycleValid_=pitchInitialized_=false;
++                else{
++                    cycleValid_=false;
++                    if(!retainPitchSmootherOnLoss())pitchInitialized_=false;
++                }
+             }
+             if(estimate.voiced&&estimate.frequencyHz>=65.&&estimate.frequencyHz<=1000.){
+                 if(settings_.initializePitchFromFirstEstimate&&!pitchInitialized_)hz_=estimate.frequencyHz;
+@@ -1511,8 +1542,22 @@
+             &&renderEvidenceHz_>=settings_.minimumRenderPitchHz&&renderEvidenceHz_<=1000.);
+         if(!renderEligible_){
+             // Keep the last audible tables for the bounded release, but forbid
+-            // fresh capture/retune. Re-entry initializes a new carrier/model.
+-            cycleValid_=pitchInitialized_=canonicalValid_=false;
++            // fresh capture/retune. Default0 retains literal reinitialization.
++            if(!pitchSmootherReentryMaxGapSamples_)cycleValid_=pitchInitialized_=canonicalValid_=false;
++            else{
++                cycleValid_=canonicalValid_=false;
++                // Exactly one increment per ineligible source sample, including
++                // cached/unupdated analysis and below-gate voiced estimates.
++                if(pitchSmootherReentryGapSamples_<pitchSmootherReentryMaxGapSamples_)
++                    ++pitchSmootherReentryGapSamples_;
++                if(!retainPitchSmootherOnLoss()){
++                    pitchInitialized_=false;pitchSmootherReentryArmed_=false;
++                }
++            }
++        }else if(pitchSmootherReentryMaxGapSamples_){
++            pitchSmootherReentryGapSamples_=0;
++            // A cold sub-gate estimate must not arm continuation.
++            pitchSmootherReentryArmed_=pitchInitialized_;
+         }
+         pitch_=dsp_lab::runtime::smooth(pitch_,double(controls.pitch),controlCoefficient_);
+         formant_=dsp_lab::runtime::smooth(formant_,double(controls.formant+(controls.link?controls.pitch:0.f)),controlCoefficient_);
+--- a/plugins/VoxShift/src/VoxShiftRenderer.h
++++ b/plugins/VoxShift/src/VoxShiftRenderer.h
+@@ -89,6 +89,7 @@
+     settings.maximumFormantSemitones = 24.;
+     settings.initializePitchFromFirstEstimate = true;
+     settings.invalidateModelOnUnvoiced = true;
++    settings.pitchSmootherReentryMaxGapMs = 5.; // Isolated short-gap smoother-only candidate.
+     settings.adaptivePitchAnalysis = true;
+     settings.allowProvisionalPitch = true;
+     settings.analysisReference = vox::VoiceAnalysisReferencePolicy::stableEnergyChannel;

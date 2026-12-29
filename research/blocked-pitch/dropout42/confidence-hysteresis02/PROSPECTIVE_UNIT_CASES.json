@@ -1,0 +1,75 @@
+{
+  "status": "not_executed",
+  "cases": [
+    {
+      "id": "default-equality",
+      "policy": "release=entry=.90, either precedence",
+      "expected": "All existing fields/curves/counters and complete outputs exact; no release resolver or new libm"
+    },
+    {
+      "id": "validation",
+      "policy": "release NaN/Inf/nonpositive/>entry, or release<entry with preferStableYinOnCrossingConflict=false",
+      "expected": "prepare rejects; equality remains valid with either precedence"
+    },
+    {
+      "id": "cold-low-confidence",
+      "events": "Only current .85..below.90 candidates from cold",
+      "expected": "No acquired confirmation"
+    },
+    {
+      "id": "entry",
+      "events": "Two ordinary .90+ stable estimates",
+      "expected": "Original entry counter and confirmation unchanged"
+    },
+    {
+      "id": "continued-low-confidence",
+      "events": "Prior actual confirmed, entry selection absent, current raw voiced/non-silent, release .85..below.90, same neighbor within35c",
+      "expected": "Release continuation with fresh frequency/evidence clock; raw entry remains unavailable and entry counter resets"
+    },
+    {
+      "id": "inclusive-release",
+      "events": "Current release confidence exactly.85 while raw YIN remains voiced",
+      "expected": "May continue, inclusive boundary; exact raw-voiced refusal still wins"
+    },
+    {
+      "id": "release-and-no-reentry",
+      "events": "Confidence below.85 then .85..below.90",
+      "expected": "Drop confirmation, then cannot reacquire without original entry sequence"
+    },
+    {
+      "id": "new-note",
+      "events": "Fresh entry-selected or release-selected neighbor >35c away",
+      "expected": "Drop; no held old frequency; raw entry counter behaves literally"
+    },
+    {
+      "id": "new-strong-entry-priority",
+      "events": "Fresh entry-selected new note plus lower-confidence old-neighbor alternative",
+      "expected": "Use fresh strong entry selection for neighbor test; never substitute lower candidate to avoid note change"
+    },
+    {
+      "id": "lost-evidence",
+      "events": "raw unvoiced/not-ready/silence/numerical failure/reset",
+      "expected": "No release candidate or continuation"
+    },
+    {
+      "id": "same-publication",
+      "events": "Ordinary samples between YIN updates",
+      "expected": "No new cents work; preserve evidence age/publication cadence and current prior-actual-confirmation requirement"
+    },
+    {
+      "id": "diagnostics-separate",
+      "events": "Relaxed resolver finds multiple lower-confidence near-global troughs",
+      "expected": "Only release fields count them; raw entry y/lag/near-minimum/global-minimum/crossings/stability remain original"
+    },
+    {
+      "id": "raw-crossing-diagnostics",
+      "events": "Release selected while entry unavailable",
+      "expected": "Raw crossing agreement fields remain entry-derived; releaseCrossingAgreementAssessed=false; opt-in requires existing stable-YIN precedence"
+    },
+    {
+      "id": "source-clock-replay",
+      "events": "Approved development clips/current traces",
+      "expected": "Count exact eligible confidence-only continuation opportunities without ground-truth claim; retain all failures"
+    }
+  ]
+}

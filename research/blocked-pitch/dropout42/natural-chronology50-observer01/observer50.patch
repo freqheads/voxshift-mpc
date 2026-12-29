@@ -1,0 +1,77 @@
+--- a/observer48.cpp
++++ b/observer50.cpp
+@@ -1,4 +1,4 @@
+-// Source-only Dropout42 observer. No callback timing or device transport.
++// Source-only natural50 observer. No callback timing or device transport.
+ // The complete SDK PCM must match this engine before interpreting its trace.
+ // Build only with the recipe's explicit frozen support/source include roots.
+ #ifndef VOXSHIFT_REALTIME_TEST_ACCESS
+@@ -9,6 +9,9 @@
+ #endif
+ #ifndef VOXSHIFT_TEST_APPLIED_PITCH48
+ #error handoff48_requires_explicit_compile_role_0_or_1
++#endif
++#if VOXSHIFT_TEST_APPLIED_PITCH48 != 1
++#error Natural50_requires_diagnostic_views_enabled_but_requests_always_off
+ #endif
+ #include "mpc_plugin.h"
+ #include "VoxShiftRenderer.h"
+@@ -41,13 +44,13 @@
+ #if VOXSHIFT_TEST_APPLIED_PITCH48
+         auto& request=e.appliedPitch48Request_;
+         request.sampleIndex=e.clock_;request.resetEpoch=e.resetEpoch_;request.sampleRate=e.rate_;
+-        request.enabled=arm!=0 && frame>=11025 && frame<220500;
+-        request.targetHz=arm==2?110.:(arm==3&&frame>=66167&&frame<132323?110.:220.);
++        request.enabled=false; // Natural50 never supplies pitch guidance.
++        request.targetHz=0.; // Disabled request; not source-frequency evidence.
+ #else
+         (void)e;(void)arm;(void)frame;
+ #endif
+     }
+-    static std::array<double,99> snapshot(const RealtimeEngine& e) noexcept {
++    static std::array<double,99> snapshot48(const RealtimeEngine& e) noexcept {
+         const auto& newer=e.generations_[std::size_t(e.current_)];
+         const auto& older=e.generations_[std::size_t(e.previous_)];
+ #if VOXSHIFT_TEST_APPLIED_PITCH48
+@@ -252,6 +255,13 @@
+             std::numeric_limits<double>::quiet_NaN(),
+             std::numeric_limits<double>::quiet_NaN()};
+ #endif
++    }
++    static std::array<double,100> snapshot(const RealtimeEngine& e) noexcept {
++        const auto prefix=snapshot48(e);
++        std::array<double,100> result{};
++        for(std::size_t i=0;i<prefix.size();++i)result[i]=prefix[i];
++        result[99]=e.gain_;
++        return result;
+     }
+ };
+ }
+@@ -506,7 +516,8 @@
+  X("h48_read_in_model_l",handoff[95]) \
+  X("h48_read_in_model_r",handoff[96]) \
+  X("h48_read_out_model_l",handoff[97]) \
+- X("h48_read_out_model_r",handoff[98])
++ X("h48_read_out_model_r",handoff[98]) \
++ X("n50_output_gain",handoff[99])
+ #define DROPOUT42_NAME(name,value) name,
+ constexpr const char* TraceColumns[]{DROPOUT42_FIELDS(DROPOUT42_NAME)};
+ #undef DROPOUT42_NAME
+@@ -539,7 +550,7 @@
+             require(std::isfinite(normalized[i])&&normalized[i]>=0.f&&normalized[i]<=1.f,"Invalid accepted normalized control");
+         }
+         const double gate=std::stod(argv[13]),am=std::stod(argv[14]);
+-        const int arm=std::stoi(argv[15]);require(arm>=0&&arm<=3,"Only off/220/110/script arms planned");
++        const int arm=std::stoi(argv[15]);require(arm==0,"Natural50 forbids synthetic guidance");
+ #if !VOXSHIFT_TEST_APPLIED_PITCH48
+         require(arm==0,"Unmodified original/macro0 observer permits only request-off");
+ #endif
+@@ -597,7 +608,7 @@
+         std::ofstream meta(metaPath);require(bool(meta),"Cannot open metadata");
+         meta.imbue(std::locale::classic());meta<<std::setprecision(17);
+         meta<<"{\"schema\":\"voxshift-dropout42-engine-trace-v1\",\"rate\":"<<rate<<",\"block\":"<<Block
+-            <<",\"handoff48_arm\":"<<arm<<",\"handoff48_compile_enabled\":"<<VOXSHIFT_TEST_APPLIED_PITCH48<<",\"frames\":"<<frames<<",\"callbacks\":"<<frames/Block<<",\"latency_samples\":0,\"timed\":false"
++            <<",\"handoff48_arm\":"<<arm<<",\"handoff48_compile_enabled\":"<<VOXSHIFT_TEST_APPLIED_PITCH48<<",\"natural50_readonly_observer\":true,\"frames\":"<<frames<<",\"callbacks\":"<<frames/Block<<",\"latency_samples\":0,\"timed\":false"
+             <<",\"trace_enabled\":"<<(VOXSHIFT_DROPOUT42_TRACE?"true":"false")
+             <<",\"trace_dtype\":\"native_float64\",\"trace_byte_order\":\"native\",\"trace_rows\":"<<(VOXSHIFT_DROPOUT42_TRACE?frames:0)
+             <<",\"trace_column_count\":"<<Columns<<",\"trace_columns\":[";

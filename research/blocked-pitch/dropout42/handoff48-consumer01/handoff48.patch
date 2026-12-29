@@ -1,0 +1,167 @@
+--- a/src/LowLatencyVoiceEngine.h
++++ b/src/LowLatencyVoiceEngine.h
+@@ -30,6 +30,23 @@
+ #include <complex>
+ #include <cstdint>
+ #include <stdexcept>
++
++// SOURCE-ONLY handoff48 causal intervention; absent from normal builds.
++// A confirmed synthetic APPLIED target is not tracker evidence or a gate bypass.
++#ifndef VOXSHIFT_TEST_APPLIED_PITCH48
++#define VOXSHIFT_TEST_APPLIED_PITCH48 0
++#endif
++#if VOXSHIFT_TEST_APPLIED_PITCH48 != 0 && VOXSHIFT_TEST_APPLIED_PITCH48 != 1
++#error VOXSHIFT_TEST_APPLIED_PITCH48_requires_0_or_1
++#endif
++#if VOXSHIFT_TEST_APPLIED_PITCH48
++#if !defined(VOXSHIFT_REALTIME_TEST_ACCESS) || !VOXSHIFT_REALTIME_TEST_ACCESS
++#error Applied_pitch48_requires_explicit_realtime_test_access
++#endif
++#if VOXSHIFT_RUNTIME_PROFILE != 3 || VOXSHIFT_RESEARCH_PITCH_BACKEND != 6 || VOXSHIFT_HYBRID_ANALYSIS_WORKER
++#error Applied_pitch48_requires_profile3_backend6_without_hybrid_worker
++#endif
++#endif
+ 
+ // Setup-only heap scratch is an explicit first-trial research selection.
+ // The shared API owns staging; zero retains every established prepare call.
+@@ -425,6 +442,38 @@
+     bool canonicalValid_=false;
+     RealtimeCaptureScheduleObservation captureSchedule_{};
+ 
++#if VOXSHIFT_TEST_APPLIED_PITCH48
++    // Controller writes one request BEFORE tick(n); observers read AFTER tick(n).
++    // Serialization is the caller's test-only responsibility. No public setter.
++    struct AppliedPitch48Request {
++        std::uint64_t sampleIndex=0,resetEpoch=0;
++        double sampleRate=0,targetHz=0;
++        bool enabled=false;
++    };
++    enum class AppliedPitch48Status : unsigned {
++        off=0,applied=1,rejectedSample=2,rejectedEpoch=3,rejectedRate=4,
++        rejectedTarget=5,rejectedExternal=6,rejectedAnalysisOnly=7,rejectedPolicy=8
++    };
++    struct AppliedPitch48View {
++        AppliedPitch48Status status=AppliedPitch48Status::off;
++        std::uint64_t sampleIndex=0,resetEpoch=0,lastSyntheticPublicationSample=0;
++        double sampleRate=0,targetHz=0,periodSamples=0,confidence=0;
++        dsp_lab::runtime::RollingYinResult localEstimate{},arbitratedEstimate{},effectiveEstimate{};
++        bool requestEnabled=false,synthetic=false,hasSyntheticPublication=false;
++        bool naturalConfirmedAvailable=false,naturalProvisional=false;
++        bool effectiveConfirmedAvailable=false,effectiveProvisional=false;
++    };
++    struct AppliedPitch48Reads {
++        std::uint64_t sampleIndex=0;
++        double weight=0;
++        std::array<double,2> newSource{},oldSource{},newTarget{},oldTarget{},inModel{},outModel{};
++        bool readTables=false,separateReadsAvailable=false;
++    };
++    AppliedPitch48Request appliedPitch48Request_{};
++    AppliedPitch48View appliedPitch48View_{};
++    AppliedPitch48Reads appliedPitch48Reads_{};
++#endif
++
+     RealtimeCaptureAttempt canonicalCaptureAttempt(bool crossing)noexcept{
+         RealtimeCaptureAttempt result;
+         result.intervalSamples=captureIntervalSamples_;
+@@ -1324,6 +1373,9 @@
+         ++resetEpoch_;canonicalLastCapture_=canonicalSerial_=0;
+         canonicalBlendPosition_=0;canonicalBlendLength_=1;canonicalValid_=false;captureSchedule_={};
+         lastGuidance_={};guidanceAccepted_=guidanceRejected_=guidanceLocalDecisions_=0;guidanceUsed_=false;guidanceCloseDisagreementSamples_=0;
++#if VOXSHIFT_TEST_APPLIED_PITCH48
++        appliedPitch48Request_={};appliedPitch48View_={};appliedPitch48Reads_={};
++#endif
+     }
+     RealtimeStems stems()const noexcept{return stems_;}
+     RealtimeObservation observation()const noexcept{return observation_;}
+@@ -1476,6 +1528,50 @@
+             }
+         }
+         guidanceUsed_=useExternal;
++#if VOXSHIFT_TEST_APPLIED_PITCH48
++        // This is AFTER unchanged local analysis/arbitration and BEFORE the
++        // existing estimate.updated / 2-ms smoothing path. Never assign hz_.
++        // Preserve all natural publication/sample fields, including updated.
++        const auto priorSyntheticSample=appliedPitch48View_.lastSyntheticPublicationSample;
++        const bool priorSyntheticPublication=appliedPitch48View_.hasSyntheticPublication;
++        appliedPitch48View_={};
++        auto& applied48=appliedPitch48View_;
++        applied48.sampleIndex=clock_;applied48.resetEpoch=resetEpoch_;applied48.sampleRate=rate_;
++        applied48.lastSyntheticPublicationSample=priorSyntheticSample;
++        applied48.hasSyntheticPublication=priorSyntheticPublication;
++        applied48.localEstimate=localEstimate;applied48.arbitratedEstimate=estimate;
++        applied48.naturalConfirmedAvailable=observation_.pitchConfirmedAvailable;
++        applied48.naturalProvisional=observation_.pitchProvisional;
++        bool applied48Confirmed=observation_.pitchConfirmedAvailable;
++        bool applied48Provisional=observation_.pitchProvisional;
++        const auto& request48=appliedPitch48Request_;
++        applied48.requestEnabled=request48.enabled;
++        if(request48.enabled){
++            if(request48.sampleIndex!=clock_)applied48.status=AppliedPitch48Status::rejectedSample;
++            else if(request48.resetEpoch!=resetEpoch_)applied48.status=AppliedPitch48Status::rejectedEpoch;
++            else if(request48.sampleRate!=rate_)applied48.status=AppliedPitch48Status::rejectedRate;
++            else if(!std::isfinite(request48.targetHz)||(request48.targetHz!=110.&&request48.targetHz!=220.))
++                applied48.status=AppliedPitch48Status::rejectedTarget;
++            else if(external)applied48.status=AppliedPitch48Status::rejectedExternal;
++            else if(analysisOnly)applied48.status=AppliedPitch48Status::rejectedAnalysisOnly;
++            else if(!settings_.adaptivePitchAnalysis||settings_.stabilizeTargetPhase||settings_.scaleSourcePhaseResiduals)
++                applied48.status=AppliedPitch48Status::rejectedPolicy;
++            else{
++                applied48.status=AppliedPitch48Status::applied;applied48.synthetic=true;
++                applied48.targetHz=request48.targetHz;applied48.periodSamples=rate_/request48.targetHz;
++                applied48.confidence=.99;
++                estimate.ready=true;estimate.voiced=true;estimate.frequencyHz=request48.targetHz;
++                estimate.periodSamples=applied48.periodSamples;estimate.confidence=applied48.confidence;
++                applied48Confirmed=true;applied48Provisional=false;
++                if(estimate.updated){
++                    applied48.lastSyntheticPublicationSample=clock_;applied48.hasSyntheticPublication=true;
++                }
++            }
++        }
++        applied48.effectiveEstimate=estimate;
++        applied48.effectiveConfirmedAvailable=applied48Confirmed;applied48.effectiveProvisional=applied48Provisional;
++        appliedPitch48Reads_={};appliedPitch48Reads_.sampleIndex=clock_;
++#endif
+         if(estimate.updated){
+             ++observation_.pitchUpdates;confidence_=estimate.confidence;pitchVoiced_=estimate.voiced;
+             if(residualPhaseEnabled()&&!estimate.voiced){
+@@ -1507,8 +1603,12 @@
+         if(useExternal){hz_=external->sourceHz;pitchVoiced_=external->observation.voiced;}
+         const bool gated=settings_.minimumRenderPitchHz>0.;
+         renderEvidenceHz_=estimate.frequencyHz;
++#if VOXSHIFT_TEST_APPLIED_PITCH48
++        renderConfirmed_=estimate.ready&&estimate.voiced&&applied48Confirmed&&!applied48Provisional;
++#else
+         renderConfirmed_=estimate.ready&&estimate.voiced&&observation_.pitchConfirmedAvailable
+             &&!observation_.pitchProvisional;
++#endif
+         renderEligible_=!gated||(renderConfirmed_&&std::isfinite(renderEvidenceHz_)
+             &&renderEvidenceHz_>=settings_.minimumRenderPitchHz&&renderEvidenceHz_<=1000.);
+         if(!renderEligible_){
+@@ -1611,6 +1711,9 @@
+         if(modelled)++observation_.voicedSamples;else ++observation_.unmodelledSamples;
+         const auto& current=generations_[std::size_t(current_)];const auto& previous=generations_[std::size_t(previous_)];
+         const double weight=blendWeight();
++#if VOXSHIFT_TEST_APPLIED_PITCH48
++        appliedPitch48Reads_.readTables=readTables;appliedPitch48Reads_.weight=weight;
++#endif
+ #if VOXSHIFT_RESEARCH_CERTIFIED_PERIODIC && VOXSHIFT_RUNTIME_PROFILE != 0
+         const auto newSources=readTables?stereoTableSample(current,inputPhase_,false):std::array<double,2>{};
+         const auto oldSources=readTables?stereoTableSample(previous,inputPhase_,false):std::array<double,2>{};
+@@ -1637,6 +1740,17 @@
+                 oldTarget=readTables?tableSample(previous,channel,outputPhase_,true):0.;
+ #endif
+             const double outModel=oldTarget+(newTarget-oldTarget)*weight;
++#if VOXSHIFT_TEST_APPLIED_PITCH48
++            appliedPitch48Reads_.separateReadsAvailable=true;
++            appliedPitch48Reads_.newSource[std::size_t(channel)]=newSource;
++            appliedPitch48Reads_.oldSource[std::size_t(channel)]=oldSource;
++            appliedPitch48Reads_.newTarget[std::size_t(channel)]=newTarget;
++            appliedPitch48Reads_.oldTarget[std::size_t(channel)]=oldTarget;
++#endif
++#endif
++#if VOXSHIFT_TEST_APPLIED_PITCH48
++            appliedPitch48Reads_.inModel[std::size_t(channel)]=inModel;
++            appliedPitch48Reads_.outModel[std::size_t(channel)]=outModel;
+ #endif
+             // Raw audio/reference, NOT whitened LPC residual. One scalar fast
+             // AM estimate multiplies both coherent source and target models.

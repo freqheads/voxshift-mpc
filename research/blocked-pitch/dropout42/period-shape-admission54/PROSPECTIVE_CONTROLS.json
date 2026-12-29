@@ -1,0 +1,87 @@
+{
+  "schema": "voxshift-period-shape-admission54-prospective-component-v1",
+  "status": "source_only_not_authorized_for_compilation_or_execution",
+  "first_phase": "DSP Lab query unit controls plus isolated tracker/engine-policy component, no natural audio, host, rendering or device",
+  "rate": 44100,
+  "block": 128,
+  "phases_cycles": [0, 0.25],
+  "sample_transport": "Float32 chronological samples; actual existing80Hz/10kHz engine analysis sections including float-pi arithmetic; no F0 supplied to estimator",
+  "source_baseline": "SDK-oldglobal natural50 bcf60804/244125e1",
+  "roles": ["original", "query-added-macro0", "period-shape54-on"],
+  "unchanged_existing68_recipes": [
+    "clean220",
+    "burst220-0.120000",
+    "burst220-0.160000",
+    "cold220-noise010",
+    "true-silence-reacquisition",
+    "true-note330",
+    "true-note330-in-noise",
+    "pure-noise",
+    "explicit-reset-in-noise",
+    "invalid-epoch-reset"
+  ],
+  "recipe_source": "research/blocked-pitch/dropout42/confidence-hysteresis04/confidence_release44.cpp; preserve fixture and RNG definitions/order for selected recipes",
+  "new_positive_control": {
+    "id": "ramped440-shape",
+    "generator": "DSP Lab tone plus declared sample-wise envelope; Float32 transport",
+    "frequency_hz": 440,
+    "frames": 8820,
+    "onset_frame": 882,
+    "ramp_end_frame": 3528,
+    "active_end_frame": 6174,
+    "amplitude": "0 before onset; 0.002*pow(125,(frame-882)/2646) during ramp;0.25 to active_end;0 afterward",
+    "noise": "none",
+    "purpose": "Different positive cycle amplitudes with repeated shape; report earlier period evidence separately from correct-F0 confirmation"
+  },
+  "new_negative_controls": [
+    {
+      "id": "weak220-strong440",
+      "frames": 8820,
+      "active_support": [882, 6174],
+      "partials": [[220, 0.03], [440, 0.30]],
+      "purpose": "A high correlation at the short440Hz period must not hide the nonzero220Hz component"
+    },
+    {
+      "id": "absent220-only440",
+      "frames": 8820,
+      "active_support": [882, 6174],
+      "partials": [[440, 0.30]],
+      "nominal_family_hz": 220,
+      "observable_primitive_hz": 440,
+      "purpose": "Retain nominal-family and observable-waveform distinctions; do not invent a missing fundamental"
+    },
+    {
+      "id": "weak80-strong240-below-gate",
+      "frames": 8820,
+      "active_support": [882, 6174],
+      "partials": [[80, 0.03], [240, 0.30]],
+      "purpose": "Retain65Hz search competition and110Hz render policy; do not admit an overtone by hiding a better below-gate period"
+    }
+  ],
+  "query_unit_controls": [
+    "zero/constant/negative-correlation unavailable-or-policy-rejected",
+    "positive scaled and DC-offset paired shapes with finite centered statistics",
+    "insufficient history and maxPairs one below required reject without shortening span",
+    "fractional and integer period bounds,reset,invalid sample andsourceclock",
+    "const query leaves original crossing result,history and following sample stream unchanged"
+  ],
+  "prospective_observations": [
+    "rawYIN,CMNDF,fullRangeSelection,stable count and legacyconfirmed bit equality",
+    "current crossing sample,query count,pair count,source support,centered RMS/correlation",
+    "shapePeriod availability and expiry,observed period,fundamental ambiguity",
+    "enginechoice mode0 versus Quantize/Robot and legacy-confirmed precedence",
+    "all newly selected period states classified correctF0,physically-valid-longer-period,physically-invalid,silent-source,noise-only; retain joint baseline/candidate masks"
+  ],
+  "error_policy": "Keep original35cent F0 criterion. Longer integer-period representation is a separate label,not a correctF0 pass. Validate all nonzero generated partials; do not ignore weak fundamentals to claim physical validity. New physical period support does not establish rendered output accuracy.",
+  "lifetime_gate": "No support withoutfreshobservedcrossing; cached age strictly belowperiod; reject latestbadcrossing immediately;reset/invalidclear;neverrenew fromoldconfirmedanchor",
+  "negative_gate": "Any newly selected physically invalid,noise-only or silent-source support is a retained component failure and blocks promotion; no favorable threshold tuning or retry",
+  "positive_gate": "At least one declared known-period positive needs earlier useful current period support than legacy admission,otherwise mark no demonstrated benefit and stop this axis",
+  "next_stages_only_after_root_review": [
+    "full unchanged68 grid; current subset is not a replacement",
+    "known partials complete renderer with requested pitch/formant and both physical-frequency and raw-level checks",
+    "full existing04/06 without F0 ground truth or reserved07/08 tuning",
+    "production arithmetic/contraction/reset/automation/stereo and completecallback budget under concurrent load"
+  ],
+  "shared_API_ownership": "New const query belongs in DSP Lab with API docs/tests and immutable integration pin; no plugin-local shared fallback",
+  "scratch": "DSP Lab-owned workspaces; retain only concise scalars/provenance/failures; no private audio or device transfer"
+}

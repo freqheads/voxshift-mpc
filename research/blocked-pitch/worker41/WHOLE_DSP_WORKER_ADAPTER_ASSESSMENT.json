@@ -1,0 +1,67 @@
+{
+  "schema": "voxshift-worker41-production-worker-source-assessment-v1",
+  "status": "prospective_source_audit_only",
+  "repo_head": "b27b59324434160e18bab48422ba5090aed27d95",
+  "setup_pin": "58b0d3df78611089b80d910fad3a3295360c69d2",
+  "placement_pin": "a9277c1d4c81fc82f339a5fa2758dcaf3e33e3a0",
+  "assessment_sha256": "b29c0fc28ee1bcde96efaf295d88480f1345c245277e183e5521a10484e9e79b",
+  "source_files": {
+    "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/plugins/VoxShift/src/VoxShift.cpp": {
+      "sha256": "af2f2e8532998957e83175b517bc284248302623021a10c615c112904e3ea779",
+      "bytes": 42982
+    },
+    "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/plugins/VoxShift/src/LowLatencyVoiceEngine.h": {
+      "sha256": "46bc0ba5c7a9d46fdaaf63d6046179c9fbfaea471509806a8efbfe1f44b2546f",
+      "bytes": 103141
+    },
+    "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/plugins/VoxShift/src/VoxShiftRenderer.h": {
+      "sha256": "ac467f921214a0fe57414529b230c9e234fe537c6fb76d382d5b10ee5f56a01b",
+      "bytes": 4840
+    },
+    "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/framework/mpc_plugin.h": {
+      "sha256": "5d23a58bcb2b3b0641747835a7081c7891f8d159b07e78cd6db259fc074933fe",
+      "bytes": 56565
+    },
+    "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/desktop/PluginProcessor.cpp": {
+      "sha256": "565c22444486c421eee492462e3cfe5ddee49d8419a989fc1f84bc8266174dab",
+      "bytes": 25274
+    },
+    "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/research/blocked-pitch/worker41/whole_worker41_probe.cpp": {
+      "sha256": "9bed69abaa1e1003c4174757844e0ae48577defbf60a00c12cfa337f20092818",
+      "bytes": 35428
+    },
+    "/private/tmp/voxshift-worker41-heap-git-env/lib/python3.13/site-packages/dsp_lab/include/dsp_lab/rt_bounded_worker.hpp": {
+      "sha256": "23b105a1defd6ef4e692eb45425a17631ab913ff3aac48b385e8cbcac8805b5f",
+      "bytes": 7500
+    },
+    "/private/tmp/voxshift-worker41-heap-git-env/lib/python3.13/site-packages/dsp_lab/include/dsp_lab/rt_spsc_queue.hpp": {
+      "sha256": "122cfddaa6a6bb87eaa6a6fdba75d2f706473da03f29d7c4fd83beb1dad8c70a",
+      "bytes": 3303
+    },
+    "/private/tmp/voxshift-worker41-heap-git-env/lib/python3.13/site-packages/dsp_lab/include/dsp_lab/runtime_profile.hpp": {
+      "sha256": "f20cd1c3128e09625f09dede93d0221eeb32731710a1a333d8483e53d6fe81e7",
+      "bytes": 19695
+    },
+    "/private/tmp/voxshift-worker41-dsp-lab/src/dsp_lab/include/dsp_lab/runtime_thread_placement.hpp": {
+      "sha256": "2cfec10c157e152d16d251c841caa92f4a0b4e0c304375c40882bb0c68c372a4",
+      "bytes": 12694
+    }
+  },
+  "findings": [
+    "internal Bypass still executes rollingDSP; audible gaps alone do not establish CPUmisses",
+    "use frontend +worker-owned rendercore, not nested production SDK",
+    "preserve acceptedControls/Linkoffset/reset-source order; do not ack-write stale values to UI",
+    "exact128 actual callback partition must be verified; ALSA128 is insufficient",
+    "existing BoundedWorker publishes after processor return and lacks publication hook; polling has no deadline guarantee",
+    "shared optional publication traces must not mutate published response slots",
+    "optional performance pool affects only live effect-ownedworker with explicit restore; no host mask/priority change/core reservation",
+    "wholepool avoids first-core concentration but Nper-instanceworkers can still oversubscribe",
+    "no default promotion or deadline claim from functional oracles"
+  ],
+  "implementation": false,
+  "builds_or_tests_run": false,
+  "device_action": false,
+  "production_source_changed": false,
+  "shared_source_changed": false,
+  "permission_scope": "source-only prospective thread assessment under root assignment"
+}

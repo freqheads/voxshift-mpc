@@ -1,0 +1,50 @@
+--- source-clock51/LowLatencyVoiceEngine.h
++++ source-oracle54/LowLatencyVoiceEngine.h
+@@ -79,6 +79,33 @@
+ #endif
+ #if VOXSHIFT_RUNTIME_PROFILE != 3 || VOXSHIFT_RESEARCH_PITCH_BACKEND != 6 || VOXSHIFT_HYBRID_ANALYSIS_WORKER
+ #error Source_clock51_requires_profile3_backend6_without_hybrid_worker
++#endif
++#endif
++
++// SOURCE-ONLY current-input predictor oracle; not a production renderer.
++#ifndef VOXSHIFT_TEST_CURRENT_SOURCE_ORACLE54
++#define VOXSHIFT_TEST_CURRENT_SOURCE_ORACLE54 0
++#endif
++#if VOXSHIFT_TEST_CURRENT_SOURCE_ORACLE54 != 0 && VOXSHIFT_TEST_CURRENT_SOURCE_ORACLE54 != 1
++#error VOXSHIFT_TEST_CURRENT_SOURCE_ORACLE54_requires_0_or_1
++#endif
++#if VOXSHIFT_TEST_CURRENT_SOURCE_ORACLE54
++#if !defined(VOXSHIFT_REALTIME_TEST_ACCESS) || !VOXSHIFT_REALTIME_TEST_ACCESS || !VOXSHIFT_TEST_APPLIED_PITCH48
++#error Current_source_oracle54_requires_explicit_test_access_and_applied48_views
++#endif
++#if VOXSHIFT_RUNTIME_PROFILE != 3 || VOXSHIFT_RESEARCH_PITCH_BACKEND != 6 || VOXSHIFT_HYBRID_ANALYSIS_WORKER
++#error Current_source_oracle54_requires_profile3_backend6_nohybrid
++#endif
++#if !VOXSHIFT_TEST_CAPTURE_REPRESENTATION50 || !VOXSHIFT_TEST_SOURCE_CLOCK51
++#error Current_source_oracle54_requires_capture50_and_source51_enabled_baseline
++#endif
++#if VOXSHIFT_RESEARCH_CERTIFIED_PERIODIC || VOXSHIFT_RESEARCH_SETTLED_GENERATION_READS
++#error Current_source_oracle54_requires_ordinary_tables_and_reads
++#endif
++#if (defined(VOXSHIFT_TEST_PHYSICAL_PHASE54) && VOXSHIFT_TEST_PHYSICAL_PHASE54) || \
++    (defined(VOXSHIFT_TEST_FRESH_ENTRY52) && VOXSHIFT_TEST_FRESH_ENTRY52) || \
++    (defined(VOXSHIFT_TEST_RELEASED_ENTRY53) && VOXSHIFT_TEST_RELEASED_ENTRY53)
++#error Current_source_oracle54_is_separate_from_phase54_and_entry52_53
+ #endif
+ #endif
+ 
+@@ -1918,7 +1945,13 @@
+             const double newSource=readTables?tableSample(current,channel,inputPhase_,false):0.,
+                 oldSource=readTables?tableSample(previous,channel,inputPhase_,false):0.;
+ #endif
++#if VOXSHIFT_TEST_CURRENT_SOURCE_ORACLE54
++            // Oracle diagnostic deliberately absorbs every current input component,
++            // including unvoiced noise. Actual raw source reads remain observed.
++            const double inModel=input[channel];
++#else
+             const double inModel=oldSource+(newSource-oldSource)*weight;
++#endif
+ #if VOXSHIFT_RESEARCH_CERTIFIED_PERIODIC && VOXSHIFT_RUNTIME_PROFILE != 0
+             const double newTarget=newTargets[std::size_t(channel)],oldTarget=oldTargets[std::size_t(channel)];
+ #else

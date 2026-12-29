@@ -7,6 +7,7 @@
 #endif
 #include <chrono>
 #include <limits>
+#include <stdexcept>
 #include <thread>
 #include <type_traits>
 #include <utility>
@@ -60,6 +61,9 @@ public:
 #endif
 private:
     enum{Output,Pitch,Formant,Link,Mode,Drive,Mix,Bypass,MeterL,MeterR,Preset,ClipL,ClipR,Live};voxshift_detail::SelectedEngine engine_;
+    // Serialized host setup, not a sound parameter or saved-state field.
+    // Native MPC advertises stereo; explicit mono hosts prepare one DSP lane.
+    unsigned processingChannels_=2;
     std::atomic<int> latencyPolicy_{int(LatencyPolicy::FixedStudio)};
     std::atomic<int> appliedLatency_{voxshift_detail::initialLatencySamples},publishedLatency_{voxshift_detail::initialLatencySamples};
     std::atomic<bool> suspended_{true},processing_{false},nativeOpened_{false},stopLatencyWorker_{false};
@@ -435,10 +439,13 @@ public:
     // Explicit failure containment only: current-time sanitized dry audio,
     // independent of unprepared DSP, worker availability and mutable controls.
     // Every use is an unqualified lifecycle failure, not a sonic/CPU pass.
-    static void renderUnavailablePitchAnalysis(mpc::ProcessContext& ctx)noexcept{
+    void renderUnavailablePitchAnalysis(mpc::ProcessContext& ctx)const noexcept{
         for(int i=0;i<ctx.numFrames;++i){
             const float inputL=ctx.inputs&&ctx.numInputs>0&&ctx.inputs[0]?ctx.inputs[0][i]:0.f;
-            const float inputR=ctx.inputs&&ctx.numInputs>1&&ctx.inputs[1]?ctx.inputs[1][i]:inputL;
+            // The prepared layout remains authoritative even if a caller
+            // supplies an unused second pointer during failure containment.
+            const float inputR=processingChannels_==1?inputL:
+                (ctx.inputs&&ctx.numInputs>1&&ctx.inputs[1]?ctx.inputs[1][i]:inputL);
             const float left=std::isfinite(inputL)?std::clamp(inputL,-8.f,8.f):0.f;
             const float right=std::isfinite(inputR)?std::clamp(inputR,-8.f,8.f):0.f;
             if(ctx.outputs&&ctx.numOutputs>0&&ctx.outputs[0])ctx.outputs[0][i]=left;
@@ -452,7 +459,7 @@ public:
         if(!plugin->beginPitchAnalysisCallbackImpl(0.,int(frames),true)){
             mpc::ProcessContext ctx;ctx.inputs=inputs;ctx.outputs=outputs;
             ctx.numInputs=plugin->info().numInputs;ctx.numOutputs=plugin->info().numOutputs;ctx.numFrames=int(frames);
-            renderUnavailablePitchAnalysis(ctx);return;
+            plugin->renderUnavailablePitchAnalysis(ctx);return;
         }
         struct Scope{VoxShift& plugin;~Scope(){plugin.endPitchAnalysisCallback();}}scope{*plugin};
         mpc::detail::processReplacing(effect,inputs,outputs,frames);
@@ -570,7 +577,13 @@ public:
         }
         return mpc::detail::dispatcher(effect,opcode,index,value,ptr,opt);
     }
-    void prepare(double sr,int maxFrames)override{
+    unsigned processingChannels()const noexcept{return processingChannels_;}
+    // Call only with processing suspended. sr is Hz; maxFrames is the host's
+    // maximum callback size; channels is exactly1 or2. Invalid channel counts
+    // throw before changing state. A successful call prepares/resets the DSP,
+    // route and meters; callbacks never select layouts from transient pointers.
+    void prepareForChannels(double sr,int maxFrames,unsigned channels){
+        if(channels!=1&&channels!=2)throw std::invalid_argument("VoxShift requires one or two processing channels");
 #if VOXSHIFT_HYBRID_ANALYSIS_WORKER
         // SDK hosts can reach this method lazily inside internalProcess().
         // Never allocate/resize the local engine or touch thread lifecycle there.
@@ -582,7 +595,8 @@ public:
             failPitchAnalysis(PitchAnalysisLifecycleStatus::unsupportedConfiguration);return;
         }
 #endif
-        voxshift_detail::prepareSelectedEngine(engine_,float(sr));
+        voxshift_detail::prepareSelectedEngine(engine_,float(sr),channels);
+        processingChannels_=channels;
 #if !VOXSHIFT_STUDIO_RENDERER
         setLatency(engine_.latencySamples());
 #endif
@@ -592,6 +606,11 @@ public:
 #if VOXSHIFT_HYBRID_ANALYSIS_WORKER
         pitchAnalysisPreparedRate_=sr;pitchAnalysisPreparedBlock_=maxFrames;pitchAnalysisPrepared_=true;
 #endif
+    }
+    void prepare(double sr,int maxFrames)override{
+        // New SDK instances retain stereo. An SDK lazy rate reprepare after
+        // explicit mono preparation must retain that configured layout.
+        prepareForChannels(sr,maxFrames,processingChannels_);
     }
     void reset()override{
         latencyPolicy_.store(int(supportsAdaptiveLatency()&&getBool(Live)?LatencyPolicy::AdaptiveNeutral:LatencyPolicy::FixedStudio),std::memory_order_release);
@@ -696,10 +715,13 @@ public:
         if(supportsAdaptiveLatency())beginStudioIfRequested(c);
         for(int i=0;i<ctx.numFrames;++i){
             const float l=ctx.inputs&&ctx.numInputs>0&&ctx.inputs[0]?ctx.inputs[0][i]:0;
-            const float r=ctx.inputs&&ctx.numInputs>1&&ctx.inputs[1]?ctx.inputs[1][i]:l;
+            const float r=processingChannels_==1?l:
+                (ctx.inputs&&ctx.numInputs>1&&ctx.inputs[1]?ctx.inputs[1][i]:l);
             float a,b;engine_.tick(l,r,a,b,c);
+            if(processingChannels_==1)b=a;
             float directL=0,directR=0;
             if(supportsAdaptiveLatency())voxshift_detail::immediate(engine_,directL,directR);
+            if(processingChannels_==1)directR=directL;
             if(supportsAdaptiveLatency()&&(adaptive||route_!=Route::Studio)){
                 const float inputPeak=std::isfinite(l)&&std::isfinite(r)?std::max(std::fabs(l),std::fabs(r))
                     :std::numeric_limits<float>::infinity();
@@ -720,8 +742,8 @@ public:
                     }
                 }
             }
-            if(ctx.numOutputs>0&&ctx.outputs[0])ctx.outputs[0][i]=a;
-            if(ctx.numOutputs>1&&ctx.outputs[1])ctx.outputs[1][i]=b;
+            if(ctx.outputs&&ctx.numOutputs>0&&ctx.outputs[0])ctx.outputs[0][i]=a;
+            if(ctx.outputs&&ctx.numOutputs>1&&ctx.outputs[1])ctx.outputs[1][i]=b;
             meterL_=std::max(std::fabs(a),meterL_*meterRelease_);
             meterR_=std::max(std::fabs(b),meterR_*meterRelease_);
             meterClipL_=meterClipL_||std::fabs(a)>=1.f;

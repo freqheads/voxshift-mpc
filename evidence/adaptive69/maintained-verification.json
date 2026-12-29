@@ -1,0 +1,190 @@
+{
+  "schema": "voxshift-adaptive69-maintained-verification-v1",
+  "passed": true,
+  "accepted_scope": "Integrated adaptive upper-bound correction with ordinary pinned dependency; no promotion of rolling renderer.",
+  "integrated_sources": [
+    {
+      "path": "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/plugins/VoxShift/src/AdaptiveVoiceTracker.h",
+      "sha256": "d0534bc85041d82897d0b4c1d97ba974b38f9f1451b6b92e355d7e4ec0aeb6c8",
+      "bytes": 27630
+    },
+    {
+      "path": "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/tests/adaptive_upper_boundary_checks.h",
+      "sha256": "d763967129379f27d825bea1b44a31f03113c9659f698de5bdab2a6c7a3d7144",
+      "bytes": 1866
+    },
+    {
+      "path": "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/tests/adaptive_voice_tracker_probe.cpp",
+      "sha256": "51a4e8ccce65fdddfa192b9c920b63b8022890c566bd8bf14d9daa33608b10f9",
+      "bytes": 18171
+    },
+    {
+      "path": "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/tests/test_adaptive_voice_tracker.py",
+      "sha256": "0e717ef7056958064af58020226e9e21f6330607b0e5e5e52766ed8e16ebf228",
+      "bytes": 9936
+    },
+    {
+      "path": "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/tests/rolling100_037_adaptive_probe.cpp",
+      "sha256": "aeb0dc198733aebc6227d5b3eba11c2c7e22c2d9bedababaa0fc35256002dd43",
+      "bytes": 14699
+    },
+    {
+      "path": "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/tests/rolling100_037_adaptive_integration.py",
+      "sha256": "e8aead7822badec9e65e6df4686e7d6166ea705045955c15304e300ddb9e7167",
+      "bytes": 7427
+    },
+    {
+      "path": "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/tests/test_renderer_selection.py",
+      "sha256": "1d8ce53391a6b1410117e252c2703495608d96967a646cf20f52cd1a4da83dca",
+      "bytes": 7122
+    }
+  ],
+  "source_patch": {
+    "path": "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/research/adaptive69/integrated-header.patch",
+    "sha256": "8e369c5e55b12c966d45302d28ff876d5de0b78aa08565310e91070da8357575",
+    "bytes": 1165
+  },
+  "test_patch": {
+    "path": "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/research/adaptive69/integrated-tests.patch",
+    "sha256": "883bcc8b37ed3a249e0573241749f1de583910e22e6d20c53e04ea9044572227",
+    "bytes": 16697
+  },
+  "ordinary_runtime_commit": "a78841f89c93baeea496ae19b5ce8a5354c995ee",
+  "research_tools_commit": "3160e600016fb92effabd4c3dd222598dac817c8",
+  "full_observer_preprocessing": {
+    "runtime_commit": "58b0d3df78611089b80d910fad3a3295360c69d2",
+    "qualified_research_ON_and_integrated_exact_both_FP": true,
+    "evidence": {
+      "path": "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/evidence/adaptive69/maintained-run04/result.json",
+      "sha256": "22adae7d1d284ead9bc55161bd084f0bf9b4fc29c420e86c5e9e24fb44a6292c",
+      "bytes": 12671
+    }
+  },
+  "tracker": {
+    "evidence": {
+      "path": "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/evidence/adaptive69/maintained-run02/tracker-summary.json",
+      "sha256": "c035e19974d9d28a21d3fe7c5bae04aca663b561de93767e9ad9c66a64db20c8",
+      "bytes": 184638
+    },
+    "python_methods": 6,
+    "FP": [
+      {
+        "id": "off",
+        "cases": 27,
+        "contracts": 10,
+        "returncode": 0
+      },
+      {
+        "id": "fast",
+        "cases": 27,
+        "contracts": 10,
+        "returncode": 0
+      }
+    ]
+  },
+  "engine": {
+    "evidence": {
+      "path": "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/evidence/adaptive69/maintained-run02/engine-summary.json",
+      "sha256": "40ab404bebad538150dcd5925031333797bebb670ebba89c5e55a3e3f314c7b5",
+      "bytes": 174900
+    },
+    "FP": [
+      {
+        "id": "off",
+        "cases": 27,
+        "checks": 29,
+        "passed": true,
+        "returncode": 0
+      },
+      {
+        "id": "fast",
+        "cases": 27,
+        "checks": 29,
+        "passed": true,
+        "returncode": 0
+      }
+    ]
+  },
+  "renderer": {
+    "evidence": {
+      "path": "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/evidence/adaptive69/maintained-run04/result.json",
+      "sha256": "22adae7d1d284ead9bc55161bd084f0bf9b4fc29c420e86c5e9e24fb44a6292c",
+      "bytes": 12671
+    },
+    "returncode": 0,
+    "executed_without_skip": true,
+    "note": "Actual C++ syntax/type selection checks; the earlier run03 skip is not accepted."
+  },
+  "retained_attempts": [
+    {
+      "id": 1,
+      "evidence": {
+        "path": "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/evidence/adaptive69/maintained-run01/result.json",
+        "sha256": "768ffc0cb667d841560990d1899e2696947d86afef187304ff9f5e91c4ed8854",
+        "bytes": 12307
+      },
+      "accepted_tests": [],
+      "outcome": "Launcher cwd conflict before tests; isolated install and preprocessing had succeeded.",
+      "owned_workspace": "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-thte_z3x",
+      "owned_workspace_physically_absent": true
+    },
+    {
+      "id": 2,
+      "evidence": {
+        "path": "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/evidence/adaptive69/maintained-run02/result.json",
+        "sha256": "367c25b8e58c2a02205c9193802f0974043873ef90aeffe1d23bbce0d835466b",
+        "bytes": 17414
+      },
+      "accepted_tests": [
+        "tracker",
+        "engine"
+      ],
+      "outcome": "Tracker and engine passed; renderer compilation lacked macOS standard-library path.",
+      "owned_workspace": "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-v0z6o272",
+      "owned_workspace_physically_absent": true
+    },
+    {
+      "id": 3,
+      "evidence": {
+        "path": "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/evidence/adaptive69/maintained-run03/result.json",
+        "sha256": "5f609f7cdb3f7e9572eec0a9cd4839f2363e7ff0e21ee2c23fc104f6ff289ab0",
+        "bytes": 12597
+      },
+      "accepted_tests": [],
+      "outcome": "Renderer test skipped because compiler detection checked compiler plus flags as one filename; NOT a compiled pass.",
+      "owned_workspace": "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-emg1gwh3",
+      "owned_workspace_physically_absent": true
+    },
+    {
+      "id": 4,
+      "evidence": {
+        "path": "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/evidence/adaptive69/maintained-run04/result.json",
+        "sha256": "22adae7d1d284ead9bc55161bd084f0bf9b4fc29c420e86c5e9e24fb44a6292c",
+        "bytes": 12671
+      },
+      "accepted_tests": [
+        "renderer"
+      ],
+      "outcome": "Compiler detection fixed; renderer executed and passed with the recorded SDK path.",
+      "owned_workspace": "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-jga6xibv",
+      "owned_workspace_physically_absent": true
+    }
+  ],
+  "independent_audit": {
+    "path": "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/evidence/adaptive69/maintained-independent-audit02.json",
+    "sha256": "5d45e8dbcbd34c64e878dc48bc7cdc18bcee773466a841e6b64d8fda951564f2",
+    "bytes": 25477
+  },
+  "default_renderer": "Studio unchanged",
+  "analysis_filter": "70Hz..min(15kHz,.475*rate), analysis only; unchanged",
+  "private_audio": false,
+  "device": false,
+  "install": false,
+  "restart": false,
+  "CPU_timing": false,
+  "callback_deadline_acceptance": false,
+  "listening_acceptance": false,
+  "harmonic_pulsing_repair_claimed": false,
+  "dependency_pins_changed": false,
+  "existing_environments_changed": false
+}

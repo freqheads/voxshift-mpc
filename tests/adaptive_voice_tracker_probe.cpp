@@ -1,6 +1,7 @@
 // Synthetic streaming analysis contracts; no engine/audio/device rendering.
 #include "AdaptiveVoiceTracker.h"
 #include <dsp_lab/runtime_filters.hpp>
+#include "adaptive_upper_boundary_checks.h"
 #include <cstdlib>
 #include <cstring>
 #include <iomanip>
@@ -48,6 +49,7 @@ struct Snapshot {
     std::size_t sample=0;double hz=0,error=0;bool confirmed=false,ambiguous=false,lowerUnexcluded=false;
     double yinConfidence=0.,crossingConsistency=0.,waveformAgreement=0.;
 };
+
 struct Summary {
     std::string name;
     double rate=48000.,truth=0.;
@@ -63,12 +65,14 @@ struct Summary {
     std::vector<Snapshot> earlyWrong;
     std::uint64_t hash=1469598103934665603ULL;
     bool supportHonest=true,sourceHonest=true;
-    void add(const Result& r,std::size_t n,double target) {
+    UpperBoundaryPublications boundary;
+    void add(const Result& r,std::size_t n,double target,std::size_t firstLag) {
         hashValue(hash,r.samplesSeen);hashEvidence(hash,r.provisional);hashEvidence(hash,r.confirmed);
         hashEvidence(hash,r.selected);hashValue(hash,r.crossingYinConflict);
         hashValue(hash,r.strongCrossingCandidates);hashDouble(hash,r.fullRange.frequencyHz);
         const auto& p=r.provisional; const auto& f=r.confirmed;
         fullRangeWindow=r.fullRangeWindowSamples;fullRangeRequired=r.fullRangeRequiredHistorySamples;
+        boundary.add(r,target,firstLag);
         if(target>0.) {
             rawWrongSamples+=r.fullRange.voiced&&std::fabs(cents(r.fullRange.frequencyHz,target))>20.;
             selectedYinWrongSamples+=r.fullRangeSelection.voiced&&std::fabs(cents(r.fullRangeSelection.frequencyHz,target))>20.;
@@ -140,7 +144,7 @@ struct Summary {
               <<",\"lower_fundamental_unexcluded\":"<<(e.lowerUnexcluded?"true":"false")
               <<",\"yin_confidence\":"<<e.yinConfidence<<",\"crossing_consistency\":"<<e.crossingConsistency
               <<",\"waveform_agreement\":"<<e.waveformAgreement<<"}";}
-        std::cout<<"]}";
+        std::cout<<"],\"upper_boundary_publications\":";boundary.print();std::cout<<"}";
     }
 };
 
@@ -176,7 +180,7 @@ Summary run(const Fixture& fixture,std::size_t block=37) {
         if(phase>=1.)phase-=std::floor(phase);
         x=level*x+fixture.dc;
         const auto& r=tracker.tick(filter.tick(x));
-        s.add(r,n+1,level==0.?0.:target);
+        s.add(r,n+1,level==0.?0.:target,tracker.minimumYinLag());
         if(level==0.) {s.selectedDuringSilence+=r.selected.available;s.confirmedDuringSilence+=r.confirmed.available;}
         const bool changed=(fixture.kind==Kind::transition && t>=.06) || (fixture.kind==Kind::reacquisition && t>=.07);
         if(changed && r.selected.available && std::fabs(cents(r.selected.frequencyHz,target))<=20. && !s.firstCorrectAfterChange)
@@ -213,6 +217,8 @@ int main() {
     reports.push_back(run({"amplitude-modulated",Kind::am,48000.,220.}));
     reports.push_back(run({"transition-110-to-800",Kind::transition,48000.,110.}));
     reports.push_back(run({"reacquisition-220-gap-660",Kind::reacquisition,48000.,220.}));
+    // Append to retain every original positional fixture index below.
+    reports.push_back(run({"rate-88200-1000",Kind::sine,88200.,1000.}));
     for(const auto& r:reports)honest&=r.supportHonest&&r.sourceHonest;
     amplitude &= reports[22].provisionalSamples==0 && reports[22].confirmedSamples>0; // Below Schmitt, full-range fallback remains.
     quiet &= reports[18].confirmedSamples==0 && reports[19].confirmedSamples==0;
@@ -244,6 +250,21 @@ int main() {
     tracker.prepare(baseline);
     const bool baselineSelectable=tracker.result().fullRangeWindowSamples==512 &&
         tracker.result().fullRangeRequiredHistorySamples==1251;
+    bool firstThresholdExact=true;
+    AnalysisFilter baselineFilter(48000.);
+    for(std::size_t i=0;i<5760;++i) {
+        const auto& r=tracker.tick(baselineFilter.tick(.2*std::sin(tau*(1000.*double(i)/48000.+.17))));
+        firstThresholdExact &= r.fullRangeSelection.frequencyHz==r.fullRange.frequencyHz
+            && r.fullRangeSelection.periodSamples==r.fullRange.periodSamples
+            && r.fullRangeSelection.confidence==r.fullRange.confidence
+            && r.fullRangeSelection.rms==r.fullRange.rms
+            && r.fullRangeSelection.voiced==r.fullRange.voiced
+            && r.fullRangeSelection.ready==r.fullRange.ready
+            && r.fullRangeSelection.updated==r.fullRange.updated
+            && r.fullRangeSelection.samplesSeen==r.fullRange.samplesSeen
+            && r.fullRangeSelection.estimateSample==r.fullRange.estimateSample
+            && r.yinSelectedLag==0 && r.yinNearMinimumTroughs==0;
+    }
     bool invalid=false;
     try {vox::AdaptiveVoiceSettings s;s.sampleRate=0.;tracker.prepare(s);}catch(const std::invalid_argument&){invalid=true;}
     const bool noAllocation=allocations==0&&deallocations==0;
@@ -255,9 +276,10 @@ int main() {
       <<",\"reset_invalid_input\":"<<(reset?"true":"false")
       <<",\"invalid_settings_rejected\":"<<(invalid?"true":"false")
       <<",\"baseline_window_and_selection_selectable\":"<<(baselineSelectable?"true":"false")
+      <<",\"first_threshold_raw_result_exact\":"<<(firstThresholdExact?"true":"false")
       <<",\"no_processing_allocation\":"<<(noAllocation?"true":"false")<<"},\"allocations\":"<<allocations
       <<",\"deallocations\":"<<deallocations<<",\"cases\":[";
     for(std::size_t i=0;i<reports.size();++i){if(i)std::cout<<",";reports[i].print();}
     std::cout<<"]}\n";
-    return honest&&amplitude&&quiet&&ambiguity&&callback&&reset&&invalid&&noAllocation&&baselineSelectable?0:1;
+    return honest&&amplitude&&quiet&&ambiguity&&callback&&reset&&invalid&&noAllocation&&baselineSelectable&&firstThresholdExact?0:1;
 }

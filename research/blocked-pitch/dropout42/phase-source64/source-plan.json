@@ -1,0 +1,103 @@
+{
+  "schema": "voxshift-phase-source64-text-composition-v1",
+  "status": "prepared_not_compiled_or_rendered",
+  "recipe": {
+    "path": "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/research/blocked-pitch/dropout42/phase-source64/prepare64.py",
+    "sha256": "1485d1f7e363f1d7770fe2891f4ef20e662596d095dc88a5ca4d96671ce338e5",
+    "bytes": 5333
+  },
+  "baseline": {
+    "path": "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/plugins/VoxShift/src/LowLatencyVoiceEngine.h",
+    "sha256": "2cd820ee369c8d115713b16988a8322a5d155863c72ef41aa3136df90ecb4b3e",
+    "bytes": 103627
+  },
+  "candidate": {
+    "path": "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/research/blocked-pitch/dropout42/phase-source64/src/LowLatencyVoiceEngine.h",
+    "sha256": "62e997b78271661f6cc6fad3782e61e3a5b025ae675472785108bab62cd84945",
+    "bytes": 110302
+  },
+  "observer": {
+    "path": "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/research/blocked-pitch/dropout42/phase-source64/observer64.cpp",
+    "sha256": "a1fdd4f9ee9af01b092b12a3d28c250c3c029634c73a7b678812ace95db09b91",
+    "bytes": 29483
+  },
+  "inherited_observer": {
+    "path": "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/research/blocked-pitch/dropout42/source-clock-current63/observer63.cpp",
+    "sha256": "c03c823a1cbd3d18a21f59ad6aa048baa147ef2c911cf0cd9d24c81efbb2e8bc",
+    "bytes": 29169
+  },
+  "patch": {
+    "path": "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/research/blocked-pitch/dropout42/phase-source64/composition.patch",
+    "sha256": "4aa7b4dda7ad3ff90a598fa3f4ab95cf9435261825ab5c4e9759e1faf1e08106",
+    "bytes": 8756
+  },
+  "component_plans": [
+    {
+      "path": "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/research/blocked-pitch/dropout42/birth-c1-phase61/source-plan.json",
+      "sha256": "1161e91a1615241011f77173685a2a479f992f446aaebe6fe60459aee88325ff",
+      "bytes": 3531
+    },
+    {
+      "path": "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/research/blocked-pitch/dropout42/source-clock-current63/source-plan.json",
+      "sha256": "a8b91bd459071130ad07ed8d4bcaeb3454bf515f134938ab5c9fb696740d5b57",
+      "bytes": 9180
+    }
+  ],
+  "component_recipes": [
+    {
+      "path": "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/research/blocked-pitch/dropout42/birth-c1-phase61/prepare61.py",
+      "sha256": "a152da2a03967ace448e5e3ddb6d57ac4e63f06bb116955426aafc121568b507",
+      "bytes": 9968
+    },
+    {
+      "path": "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/research/blocked-pitch/dropout42/source-clock-current63/prepare63.py",
+      "sha256": "2b7f442eb852305fd6ffa4cd869d94ac9edf631741e2a87f245988730e534202",
+      "bytes": 9348
+    }
+  ],
+  "exact_reversal_to_source63": true,
+  "birth_edit_sites": 9,
+  "selectors": {
+    "birth": "VOXSHIFT_TEST_BIRTH_C1_PHASE61",
+    "source": "VOXSHIFT_TEST_GENERATION_SOURCE_CLOCK"
+  },
+  "defaults": [
+    0,
+    0
+  ],
+  "proposed_roles": [
+    [
+      0,
+      0
+    ],
+    [
+      1,
+      0
+    ],
+    [
+      0,
+      1
+    ],
+    [
+      1,
+      1
+    ]
+  ],
+  "invariant_scope": [
+    "Tracker/admission/70-15k analysis and raw inputs",
+    "Controls/global carriers/capture geometry/schedule and table bytes",
+    "Original gain/voicing laws, released56 rule and output chain"
+  ],
+  "dependent_scope": [
+    "Source reads, correlation/reference/gain and innovation when source clock is enabled",
+    "Target offsets/raw reads/outModel when birth phase is enabled",
+    "Periodic/wet/output and detached phase metadata as implied by each role"
+  ],
+  "observer_policy": "Actual generation source carrier and target offset each enter once; original169 columns and source63 direct clock sidecar retained. Birth selector comes from frozen build argv; no new sidecar schema is claimed.",
+  "prohibited": [
+    "Execution before separate reviewed bounded plan",
+    "Private audio/key access in this preparation",
+    "Production/default/runtime-pin or device changes",
+    "Claiming an audible pulsing fix from text composition"
+  ]
+}

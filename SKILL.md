@@ -125,6 +125,19 @@ Any queued worker must report its actual fixed delay and retain every missing
 output as a failure; do not hide misses through waits, rescue processing or an
 undeclared deeper queue.
 
+The optional [aggregate evidence cache](docs/ROLLING_EVIDENCE_CACHE.md) remains
+default off. Preserve exact candidate-expiry boundaries, per-sample evidence
+ages and the original public update predicate when caching this policy.
+Its exact synthetic/natural output checks are separate from its mixed,
+uncontrolled shared-host CPU observations; those ratios do not authorize
+default promotion or establish MPC deadlines or a pulsing repair.
+
+The maintained adaptive [upper-bound interpolation correction](docs/ROLLING_YIN_BOUNDARY.md)
+extends only the already-selected first lag's lower displacement toward the
+physical 1,000 Hz period. Preserve integer ranking, confidence and provider
+curves; keep unavailable results visible. Its qualified endpoint accuracy is
+separate from unresolved harmonic errors, listening and callback deadlines.
+
 The optional [hybrid analysis experiment](docs/ROLLING_HYBRID37.md) keeps fast
 crossings local and transfers every full-range estimate with source clocks.
 Its same-sample test oracle matches complete output, but actual asynchronous
@@ -174,8 +187,9 @@ temporary scratch and is cleaned up after its run.
 
 ## Preserve product contracts
 
-Preserve all thirteen native parameter IDs/order, seven programs, native/VST3
-identities and accepted saved-state formats. Link snaps Formant to Pitch and
+Preserve the thirteen original native parameter IDs/order and the appended
+`live` parameter at index 13 (fourteen parameters total), seven programs,
+native/VST3 identities and accepted saved-state formats. Link snaps Formant to Pitch and
 mirrors the exact same accepted Float from either gesture. Keep legacy static
 offset migration separate from interactive setters and bulk restores.
 
@@ -183,6 +197,25 @@ User-facing docs explain the plugin's purpose, supported formats, screenshot
 and linked guides. Do not name the comparison effect in user-facing docs or
 describe visible skin materials. Preserve the approved artwork/cache and verify
 actual firmware controls separately from a browser preview.
+
+VST3 mono/mono buses prepare one actual DSP lane; stereo/stereo buses retain
+separate channels. Native MPC keeps its SDK two-input/two-output declaration.
+Host layout is setup state, not a parameter or preset field; re-prepare on
+layout changes and never infer mono from equal audio samples. Core preparation
+accepts only channel counts 1 or 2, with 2 the compatibility default. Mono
+consumes left and mirrors audible output/stems; it must skip the second heavy
+processing lane. In guided mono, only the common engine runs and its diagnostics
+are authoritative; inactive stereo lanes are not current observations. Prepare
+and reset all three guided owners even in mono so their monotonic reset epochs
+remain synchronized across later layout changes; inactive lanes do no per-frame
+work.
+
+The optional two-wide source cache can borrow the same mono history in both
+SIMD slots using the shared duplicate-const-borrow contract. Do not mistake a
+template's tap-count argument for a channel-count argument or silently replace
+its arithmetic. Ordinary mono transforms and paired stereo transforms need
+complete consumer checks with declared numerical limits; mono alone establishes
+neither a 50% CPU gain nor an audible pulsing/deadline repair.
 
 Keep this skill with a stable source checkout or a complete instruction
 snapshot, not a temporary experiment worktree. Update its linked guides when

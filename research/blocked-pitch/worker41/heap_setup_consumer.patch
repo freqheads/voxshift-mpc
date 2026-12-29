@@ -1,0 +1,63 @@
+diff --git a/plugins/VoxShift/src/LowLatencyVoiceEngine.h b/plugins/VoxShift/src/LowLatencyVoiceEngine.h
+--- a/plugins/VoxShift/src/LowLatencyVoiceEngine.h
++++ b/plugins/VoxShift/src/LowLatencyVoiceEngine.h
+@@ -30,6 +30,21 @@
+ #include <complex>
+ #include <cstdint>
+ #include <stdexcept>
++
++// Setup-only heap scratch is an explicit first-trial research selection.
++// The shared API owns staging; zero retains every established prepare call.
++#ifndef VOXSHIFT_RESEARCH_HEAP_STAGED_SETUP
++#define VOXSHIFT_RESEARCH_HEAP_STAGED_SETUP 0
++#endif
++#if VOXSHIFT_RESEARCH_HEAP_STAGED_SETUP != 0 && VOXSHIFT_RESEARCH_HEAP_STAGED_SETUP != 1
++#error VOXSHIFT_RESEARCH_HEAP_STAGED_SETUP_requires_0_or_1
++#endif
++#if VOXSHIFT_RESEARCH_HEAP_STAGED_SETUP && (VOXSHIFT_RUNTIME_PROFILE != 3 || \
++    VOXSHIFT_RESEARCH_PITCH_BACKEND != 6 || VOXSHIFT_HYBRID_ANALYSIS_WORKER || \
++    !defined(VOXSHIFT_STUDIO_RENDERER) || VOXSHIFT_STUDIO_RENDERER || \
++    !defined(VOXSHIFT_GUIDED_STEREO_RENDERER) || VOXSHIFT_GUIDED_STEREO_RENDERER)
++#error Heap_staged_setup_first_trial_requires_common_rolling_profile3_backend6_nohybrid
++#endif
+ 
+ // Optional exact reuse of bit-identical pure control-ratio calculations.
+ #ifndef VOXSHIFT_RESEARCH_CONTROL_RATIO_MEMO
+@@ -1190,12 +1205,23 @@
+         if(settings_.minimumPitchWindowPeriods>0.)
+             pitchWindow_=std::max(pitchWindow_,int(std::ceil(rate_/65.*settings_.minimumPitchWindowPeriods/32.))*32);
+         historyCapacity_=std::size_t(std::ceil(2.*rate_/65.))+2*Sinc::rightSupport+32;
++#if VOXSHIFT_RESEARCH_HEAP_STAGED_SETUP
++#if VOXSHIFT_RESEARCH_PREPARED_FLOAT_DELTAS
++        if(!reader_.prepareHeapStaged(1.,dsp_lab::runtime::SincPhaseInterpolation::linear,
++                dsp_lab::runtime::SincFloatDeltaPolicy::roundToNearestLifetime))
++            throw std::invalid_argument("Cannot prepare heap-staged sinc coefficient differences");
++#else
++        if(!reader_.prepareHeapStaged(1.,dsp_lab::runtime::SincPhaseInterpolation::linear))
++            throw std::invalid_argument("Cannot prepare heap-staged sinc reader");
++#endif
++#else
+ #if VOXSHIFT_RESEARCH_PREPARED_FLOAT_DELTAS
+         if(!reader_.prepare(1.,dsp_lab::runtime::SincPhaseInterpolation::linear,
+                 dsp_lab::runtime::SincFloatDeltaPolicy::roundToNearestLifetime))
+             throw std::invalid_argument("Cannot prepare sinc coefficient differences");
+ #else
+         reader_.prepare(1.,dsp_lab::runtime::SincPhaseInterpolation::linear);
++#endif
+ #endif
+         dsp_lab::runtime::RollingYinConfig config;
+         config.sampleRate=rate_;config.minHz=65.;config.maxHz=1000.;config.windowSamples=std::size_t(pitchWindow_);
+@@ -1236,8 +1262,13 @@
+         for(auto& channel:channels_)channel.raw.prepare(historyCapacity_);
+ #endif
+ #if VOXSHIFT_RUNTIME_PROFILE >= 3
++#if VOXSHIFT_RESEARCH_HEAP_STAGED_SETUP
++        if(!cachedSource_.prepareHeapStaged(sourceHistories(),8.f,reader_))
++            throw std::invalid_argument("Cannot prepare heap-staged cached source basis");
++#else
+         if(!cachedSource_.prepare(sourceHistories(),8.f,reader_))
+             throw std::invalid_argument("Cannot prepare cached source basis");
++#endif
+ #endif
+         reset();
+     }

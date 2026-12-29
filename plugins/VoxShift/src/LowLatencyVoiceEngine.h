@@ -31,6 +31,21 @@
 #include <cstdint>
 #include <stdexcept>
 
+// Setup-only heap scratch is an explicit first-trial research selection.
+// The shared API owns staging; zero retains every established prepare call.
+#ifndef VOXSHIFT_RESEARCH_HEAP_STAGED_SETUP
+#define VOXSHIFT_RESEARCH_HEAP_STAGED_SETUP 0
+#endif
+#if VOXSHIFT_RESEARCH_HEAP_STAGED_SETUP != 0 && VOXSHIFT_RESEARCH_HEAP_STAGED_SETUP != 1
+#error VOXSHIFT_RESEARCH_HEAP_STAGED_SETUP_requires_0_or_1
+#endif
+#if VOXSHIFT_RESEARCH_HEAP_STAGED_SETUP && (VOXSHIFT_RUNTIME_PROFILE != 3 || \
+    VOXSHIFT_RESEARCH_PITCH_BACKEND != 6 || VOXSHIFT_HYBRID_ANALYSIS_WORKER || \
+    !defined(VOXSHIFT_STUDIO_RENDERER) || VOXSHIFT_STUDIO_RENDERER || \
+    !defined(VOXSHIFT_GUIDED_STEREO_RENDERER) || VOXSHIFT_GUIDED_STEREO_RENDERER)
+#error Heap_staged_setup_first_trial_requires_common_rolling_profile3_backend6_nohybrid
+#endif
+
 // Optional exact reuse of bit-identical pure control-ratio calculations.
 #ifndef VOXSHIFT_RESEARCH_CONTROL_RATIO_MEMO
 #define VOXSHIFT_RESEARCH_CONTROL_RATIO_MEMO 0
@@ -292,6 +307,7 @@ class RealtimeEngine {
         double correlation=0,reference=0,modelGain=1,dcX=0,dcY=0;
     };
     std::array<Channel,2> channels_;
+    unsigned processingChannels_=2;
     std::array<Generation,2> generations_;
     Spectrum scratch_{};
     WideSpectrum wideScratch_{};
@@ -325,14 +341,17 @@ class RealtimeEngine {
             dsp_lab::runtime::SincGeometryPolicy::exactIntegerWhenAvailable,
             dsp_lab::runtime::SincPeriodicWrapPolicy::skipWrappedNormal>();
     }
-    runtime_policy::CachedSource::Histories sourceHistories()const noexcept{return {&channels_[0].raw,&channels_[1].raw};}
+    // The shared cache uses two SIMD lanes. Mono broadcasts one read-only
+    // history into both lanes; it does not write or render a second channel.
+    runtime_policy::CachedSource::Histories sourceHistories()const noexcept{return {&channels_[0].raw,&channels_[processingChannels_==1?0:1].raw};}
     bool cachedOrOriginalSource(double age,std::array<double,2>& output)const noexcept{
         const auto histories=sourceHistories();
         if(cachedSource_.tryRead(histories,age,output))return true;
         // A cache miss adds no failure; stage both complete original double-bank reads.
         std::array<double,2> next{};
-        for(std::size_t c=0;c<2;++c)
+        for(std::size_t c=0;c<processingChannels_;++c)
             if(!selectedReader().readHistory(histories[c]->underlying(),historyCapacity_,age,next[c]))return false;
+        if(processingChannels_==1)next[1]=next[0];
         output=next;return true;
     }
 #if VOXSHIFT_RESEARCH_CACHED_READ_SESSION
@@ -341,8 +360,9 @@ class RealtimeEngine {
         if(session.tryReadTentative(age,output))return true;
         // A cache miss adds no failure; stage both complete original double-bank reads.
         std::array<double,2> next{};
-        for(std::size_t c=0;c<2;++c)
+        for(std::size_t c=0;c<processingChannels_;++c)
             if(!selectedReader().readHistory(histories[c]->underlying(),historyCapacity_,age,next[c]))return false;
+        if(processingChannels_==1)next[1]=next[0];
         output=next;return true;
     }
 #if VOXSHIFT_RESEARCH_PAIRED_CACHE_EVALUATION
@@ -351,8 +371,9 @@ class RealtimeEngine {
         if(session.tryReadTentative(age,output))return true;
         // A cache miss adds no failure; stage both complete original double-bank reads.
         std::array<double,2> next{};
-        for(std::size_t c=0;c<2;++c)
+        for(std::size_t c=0;c<processingChannels_;++c)
             if(!selectedReader().readHistory(histories[c]->underlying(),historyCapacity_,age,next[c]))return false;
+        if(processingChannels_==1)next[1]=next[0];
         output=next;return true;
     }
 #endif
@@ -515,6 +536,18 @@ class RealtimeEngine {
         else{s.b0=(1.-c)*.5*r;s.b1=(1.-c)*r;s.b2=s.b0;}
         s.a1=-2.*c*r;s.a2=(1.-alpha)*r;return s;
     }
+    double monoFilteredAnalysis(double input)noexcept{
+        const double filtered=pitchLowpass_.tick(pitchHighpass_.tick(input));
+        if(settings_.analysisReference==VoiceAnalysisReferencePolicy::legacyMid)return filtered;
+        // One physical input/filter chain, with the same selector/energy law
+        // as two equal stereo inputs. Broadcasting avoids a policy change.
+        const double sample=analysisReference_.tick(filtered,filtered);
+        const auto reference=analysisReference_.observation();
+        observation_.analysisReferenceChannel=reference.selected;
+        observation_.analysisReferenceSwitches=reference.channelSwitches;
+        observation_.analysisReferenceInvalidFrames=reference.invalidFrames;
+        return sample;
+    }
     double stableFilteredAnalysis(double left,double right)noexcept{
         // Selection sees analysis-band energy, so a raw DC/off-band channel
         // cannot win merely by bypassing the pitch filters. Each side retains
@@ -530,6 +563,13 @@ class RealtimeEngine {
         return sample;
     }
 #if VOXSHIFT_RUNTIME_PROFILE != 0
+    bool monoCertifiedSource(double age,std::array<double,2>& output)const noexcept{
+        const std::array<const dsp_lab::runtime::CertifiedDelayHistory<float>*,1> history{&channels_[0].raw};
+        std::array<double,1> value{};
+        if(!reader_.readCertifiedFloatHistoriesWithPolicy<dsp_lab::runtime::SincMixedPrecision::float32Fma,
+            dsp_lab::runtime::SincMixedBackend::neon4,1>(history,age,value))return false;
+        output={value[0],value[0]};return true;
+    }
     double historySample(int channel,double sourceSample,bool forceLegacy=false)noexcept{
 #else
     double historySample(int channel,double sourceSample)noexcept{
@@ -574,13 +614,14 @@ class RealtimeEngine {
     }
 #if VOXSHIFT_RESEARCH_PAIRED_REAL_FFT && VOXSHIFT_RUNTIME_PROFILE != 0
     bool tuneTargetPacked(Generation& generation,double P,double F)noexcept{
+        if(processingChannels_!=2)return false;
         // A generation can already be audible during control retuning. Build
         // and validate both channels before replacing any active table or its
         // metadata. Fixed member scratch keeps rejection allocation-free.
         CyclePhasePolicy::StereoC1 nextC1{};
         const int n=generation.tableSize;
         Complex* transformed=nullptr;
-        for(int channel=0;channel<2;++channel){
+        for(unsigned channel=0;channel<processingChannels_;++channel){
             auto& model=generation.channel[std::size_t(channel)];
             auto& target=channel==0?wideScratch_:pairedWideScratch_;
             transformed=target.data();
@@ -631,7 +672,7 @@ class RealtimeEngine {
             if(!adaptiveTransform_.inverseCommon(wideScratch_,std::size_t(n))||
                !adaptiveTransform_.inverseCommon(pairedWideScratch_,std::size_t(n)))return false;
         }
-        for(int channel=0;channel<2;++channel){
+        for(unsigned channel=0;channel<processingChannels_;++channel){
             transformed=(channel==0?wideScratch_:pairedWideScratch_).data();
             for(int i=0;i<n;++i){
                 const double value=transformed[std::size_t(i)].real();
@@ -648,14 +689,14 @@ class RealtimeEngine {
         // below cannot fail after this shared capacity precheck, even at epoch
         // exhaustion (which disables only the optimization).
         if(!decltype(ModelChannel::target)::acceptsSize(std::size_t(n)))return false;
-        for(auto& model:generation.channel)(void)model.target.beginWrite(std::size_t(n));
-        for(int channel=0;channel<2;++channel)
+        for(unsigned channel=0;channel<processingChannels_;++channel)(void)generation.channel[channel].target.beginWrite(std::size_t(n));
+        for(unsigned channel=0;channel<processingChannels_;++channel)
             for(int i=0;i<n;++i)(void)generation.channel[std::size_t(channel)].target.append(targetScratch_[std::size_t(channel)][std::size_t(i)]);
 #else
-        for(int channel=0;channel<2;++channel)
+        for(unsigned channel=0;channel<processingChannels_;++channel)
             for(int i=0;i<n;++i)generation.channel[std::size_t(channel)].target[std::size_t(i)]=targetScratch_[std::size_t(channel)][std::size_t(i)];
 #endif
-        observation_.targetTableUpdates+=2;
+        observation_.targetTableUpdates+=processingChannels_;
         generation.targetC1=nextC1;
 #if VOXSHIFT_RUNTIME_PROFILE != 0
         generation.pitchRatio=P;generation.formantRatio=F;generation.targetSample=clock_;
@@ -667,7 +708,7 @@ class RealtimeEngine {
 #endif
     bool tuneTarget(Generation& generation,double P,double F)noexcept{
 #if VOXSHIFT_RESEARCH_PAIRED_REAL_FFT && VOXSHIFT_RUNTIME_PROFILE != 0
-        if(settings_.cycleTransformMode==CycleTransformMode::adaptiveSourceOversampled)
+        if(processingChannels_==2&&settings_.cycleTransformMode==CycleTransformMode::adaptiveSourceOversampled)
             return tuneTargetPacked(generation,P,F);
 #endif
         // A generation can already be audible during control retuning. Build
@@ -677,7 +718,7 @@ class RealtimeEngine {
         const int n=generation.tableSize;
         const bool adaptive=settings_.cycleTransformMode==CycleTransformMode::adaptiveSourceOversampled;
         Complex* transformed=adaptive?wideScratch_.data():scratch_.data();
-        for(int channel=0;channel<2;++channel){
+        for(unsigned channel=0;channel<processingChannels_;++channel){
             auto& model=generation.channel[std::size_t(channel)];
 #if VOXSHIFT_RUNTIME_PROFILE != 0
             if(adaptive)std::fill_n(wideScratch_.begin(),n,Complex{});else scratch_.fill(Complex{});
@@ -743,14 +784,14 @@ class RealtimeEngine {
         // below cannot fail after this shared capacity precheck, even at epoch
         // exhaustion (which disables only the optimization).
         if(!decltype(ModelChannel::target)::acceptsSize(std::size_t(n)))return false;
-        for(auto& model:generation.channel)(void)model.target.beginWrite(std::size_t(n));
-        for(int channel=0;channel<2;++channel)
+        for(unsigned channel=0;channel<processingChannels_;++channel)(void)generation.channel[channel].target.beginWrite(std::size_t(n));
+        for(unsigned channel=0;channel<processingChannels_;++channel)
             for(int i=0;i<n;++i)(void)generation.channel[std::size_t(channel)].target.append(targetScratch_[std::size_t(channel)][std::size_t(i)]);
 #else
-        for(int channel=0;channel<2;++channel)
+        for(unsigned channel=0;channel<processingChannels_;++channel)
             for(int i=0;i<n;++i)generation.channel[std::size_t(channel)].target[std::size_t(i)]=targetScratch_[std::size_t(channel)][std::size_t(i)];
 #endif
-        observation_.targetTableUpdates+=2;
+        observation_.targetTableUpdates+=processingChannels_;
         generation.targetC1=nextC1;
 #if VOXSHIFT_RUNTIME_PROFILE != 0
         generation.pitchRatio=P;generation.formantRatio=F;generation.targetSample=clock_;
@@ -760,6 +801,9 @@ class RealtimeEngine {
 #endif
     }
     bool captureCycle(double P,double F)noexcept{
+        // Fully released tables must not become an audible re-entry source.
+        // A partial release keeps its existing crossfade into the new cycle.
+        const bool fullyReleasedEntry=!cycleValid_&&voicedWeight_==0.;
         const double period=rate_/hz_;
         std::size_t selectedSize=Size;
         if(settings_.cycleTransformMode==CycleTransformMode::adaptiveSourceOversampled
@@ -807,7 +851,7 @@ class RealtimeEngine {
         // transactional per coordinate. Reject the WHOLE prefill on any failure;
         // the original per-channel legacy path below then owns all counters.
         const std::array<const dsp_lab::runtime::CertifiedDelayHistory<float>*,2> histories{
-            &channels_[0].raw,&channels_[1].raw};
+            &channels_[0].raw,&channels_[processingChannels_==1?0:1].raw};
 #if VOXSHIFT_RESEARCH_CACHED_READ_SESSION && VOXSHIFT_RUNTIME_PROFILE >= 3
 #if VOXSHIFT_RESEARCH_PAIRED_CACHE_EVALUATION
         // The view borrows this engine's cache and raw owners for this call only.
@@ -820,8 +864,8 @@ class RealtimeEngine {
 #endif
         bool sourcesPrepared=true;
 #if VOXSHIFT_RESEARCH_CERTIFIED_PERIODIC
-        for(auto& model:generation.channel)
-            if(!model.source.beginWrite(std::size_t(n)))return false;
+        for(unsigned channel=0;channel<processingChannels_;++channel)
+            if(!generation.channel[channel].source.beginWrite(std::size_t(n)))return false;
 #endif
         for(int i=0;i<n;++i){
 #if VOXSHIFT_RESEARCH_BINARY_SOURCE_PRODUCT
@@ -846,12 +890,13 @@ class RealtimeEngine {
                 !cachedOrOriginalSource(age,values)){
 #endif
 #else
-                !reader_.readCertifiedFloatHistoriesWithPolicy<dsp_lab::runtime::SincMixedPrecision::float32Fma,
-                    dsp_lab::runtime::SincMixedBackend::neon4,2>(histories,age,values)){
+                !(processingChannels_==1?monoCertifiedSource(age,values):
+                    reader_.readCertifiedFloatHistoriesWithPolicy<dsp_lab::runtime::SincMixedPrecision::float32Fma,
+                    dsp_lab::runtime::SincMixedBackend::neon4,2>(histories,age,values))){
 #endif
                 sourcesPrepared=false;break;
             }
-            for(int channel=0;channel<2;++channel){
+            for(unsigned channel=0;channel<processingChannels_;++channel){
                 auto& model=generation.channel[std::size_t(channel)];
 #if VOXSHIFT_RESEARCH_CERTIFIED_PERIODIC
                 float stored;
@@ -872,12 +917,12 @@ class RealtimeEngine {
 #if VOXSHIFT_RESEARCH_PAIRED_REAL_FFT && VOXSHIFT_RUNTIME_PROFILE != 0
         // Paired prefill is already transactional for BOTH histories. If it
         // failed, keep the entire old per-channel failure/counter route.
-        const bool pairTransformed=sourcesPrepared&&
+        const bool pairTransformed=processingChannels_==2&&sourcesPrepared&&
             settings_.cycleTransformMode==CycleTransformMode::adaptiveSourceOversampled&&
             adaptiveTransform_.forwardRealPair(generation.channel[0].spectrum,
                 generation.channel[1].spectrum,selectedSize);
 #endif
-        for(int channel=0;channel<2;++channel){
+        for(unsigned channel=0;channel<processingChannels_;++channel){
             auto& model=generation.channel[std::size_t(channel)];
 #if VOXSHIFT_RUNTIME_PROFILE != 0
 #if VOXSHIFT_RESEARCH_CERTIFIED_PERIODIC
@@ -1009,11 +1054,11 @@ class RealtimeEngine {
             }
         }
         generation.valid=true;generation.id=++nextGeneration_;
-        previous_=current_;current_=next;blendPosition_=0;
+        previous_=fullyReleasedEntry?next:current_;current_=next;blendPosition_=0;
         blendLength_=std::max(1,std::min(32,int(std::floor(period*.25))));
         if(captureIntervalSamples_)blendLength_=std::min(blendLength_,int(captureIntervalSamples_));
         lastCapture_=clock_;lastRetune_=clock_;cycleValid_=true;
-        ++observation_.templateUpdates;observation_.modelUpdates+=2;return true;
+        ++observation_.templateUpdates;observation_.modelUpdates+=processingChannels_;return true;
     }
     double tableSample(const Generation& generation,int channel,double phase,bool target)noexcept{
         if(!generation.valid)return 0.;
@@ -1040,6 +1085,10 @@ class RealtimeEngine {
     std::array<double,2> stereoTableSample(const Generation& generation,double phase,bool target)noexcept{
         std::array<double,2> values{};
         if(!generation.valid)return values;
+        if(processingChannels_==1){
+            const double value=tableSample(generation,0,phase,target);
+            return {value,value};
+        }
         using Table=dsp_lab::runtime::CertifiedFloatPeriodicTable<MaximumSize>;
         const std::array<const Table*,2> tables{
             target?&generation.channel[0].target:&generation.channel[0].source,
@@ -1152,7 +1201,8 @@ class RealtimeEngine {
     }
 #endif
 #endif
-    void prepare(float sampleRate,const RealtimeSettings& settings={}){
+    void prepare(float sampleRate,const RealtimeSettings& settings={},unsigned channels=2){
+        if(channels!=1&&channels!=2)throw std::invalid_argument("VoxShift requires one or two processing channels");
 #if VOXSHIFT_HYBRID_ANALYSIS_WORKER
         if(adaptivePitchTracker_.ready()||!settings.adaptivePitchAnalysis)
             throw std::invalid_argument("Hybrid analysis requires suspended adaptive preparation");
@@ -1174,6 +1224,7 @@ class RealtimeEngine {
             ||settings.minimumRenderPitchHz>1000.
             ||(settings.minimumRenderPitchHz>0.&&(!settings.adaptivePitchAnalysis||settings.minimumRenderPitchHz<65.)))
             throw std::invalid_argument("Invalid RealtimeEngine setup settings");
+        processingChannels_=channels;
         settings_=settings;
         if(settings_.cycleTransformMode==CycleTransformMode::adaptiveSourceOversampled
             &&!adaptiveTransform_.prepare(settings_.cycleTransformMode))
@@ -1190,12 +1241,23 @@ class RealtimeEngine {
         if(settings_.minimumPitchWindowPeriods>0.)
             pitchWindow_=std::max(pitchWindow_,int(std::ceil(rate_/65.*settings_.minimumPitchWindowPeriods/32.))*32);
         historyCapacity_=std::size_t(std::ceil(2.*rate_/65.))+2*Sinc::rightSupport+32;
+#if VOXSHIFT_RESEARCH_HEAP_STAGED_SETUP
+#if VOXSHIFT_RESEARCH_PREPARED_FLOAT_DELTAS
+        if(!reader_.prepareHeapStaged(1.,dsp_lab::runtime::SincPhaseInterpolation::linear,
+                dsp_lab::runtime::SincFloatDeltaPolicy::roundToNearestLifetime))
+            throw std::invalid_argument("Cannot prepare heap-staged sinc coefficient differences");
+#else
+        if(!reader_.prepareHeapStaged(1.,dsp_lab::runtime::SincPhaseInterpolation::linear))
+            throw std::invalid_argument("Cannot prepare heap-staged sinc reader");
+#endif
+#else
 #if VOXSHIFT_RESEARCH_PREPARED_FLOAT_DELTAS
         if(!reader_.prepare(1.,dsp_lab::runtime::SincPhaseInterpolation::linear,
                 dsp_lab::runtime::SincFloatDeltaPolicy::roundToNearestLifetime))
             throw std::invalid_argument("Cannot prepare sinc coefficient differences");
 #else
         reader_.prepare(1.,dsp_lab::runtime::SincPhaseInterpolation::linear);
+#endif
 #endif
         dsp_lab::runtime::RollingYinConfig config;
         config.sampleRate=rate_;config.minHz=65.;config.maxHz=1000.;config.windowSamples=std::size_t(pitchWindow_);
@@ -1212,10 +1274,13 @@ class RealtimeEngine {
             adaptivePitchTracker_.prepare(adaptive);
             pitchWindow_=int(adaptivePitchTracker_.result().fullRangeWindowSamples);
         }
-        pitchHighpass_=section(rate_,80.,true);pitchLowpass_=section(rate_,std::min(10000.,rate_*.475),false);
+        // Pitch detection alone uses this band. Raw source capture, current
+        // innovation and audible output retain the complete input bandwidth.
+        // Retain the same two sections/cadence; this changes coefficients only.
+        pitchHighpass_=section(rate_,70.,true);pitchLowpass_=section(rate_,std::min(15000.,rate_*.475),false);
         for(std::size_t i=0;i<referenceHighpass_.size();++i){
-            referenceHighpass_[i]=section(rate_,80.,true);
-            referenceLowpass_[i]=section(rate_,std::min(10000.,rate_*.475),false);
+            referenceHighpass_[i]=section(rate_,70.,true);
+            referenceLowpass_[i]=section(rate_,std::min(15000.,rate_*.475),false);
         }
         VoiceAnalysisReferenceSettings reference;
         reference.policy=settings_.analysisReference;reference.sampleRate=rate_;
@@ -1230,14 +1295,19 @@ class RealtimeEngine {
         // Raw inputs originate in float, are sanitized and clamped to8 by tick.
         // Bit classification rejects stored subnormals/nonfinite independently
         // of FTZ while allowing both signs of exact zero. Samples stay unchanged.
-        for(auto& channel:channels_)if(!channel.raw.prepare(historyCapacity_,8.f))
+        for(unsigned channel=0;channel<processingChannels_;++channel)if(!channels_[channel].raw.prepare(historyCapacity_,8.f))
             throw std::invalid_argument("Cannot prepare certified float history");
 #else
-        for(auto& channel:channels_)channel.raw.prepare(historyCapacity_);
+        for(unsigned channel=0;channel<processingChannels_;++channel)channels_[channel].raw.prepare(historyCapacity_);
 #endif
 #if VOXSHIFT_RUNTIME_PROFILE >= 3
+#if VOXSHIFT_RESEARCH_HEAP_STAGED_SETUP
+        if(!cachedSource_.prepareHeapStaged(sourceHistories(),8.f,reader_))
+            throw std::invalid_argument("Cannot prepare heap-staged cached source basis");
+#else
         if(!cachedSource_.prepare(sourceHistories(),8.f,reader_))
             throw std::invalid_argument("Cannot prepare cached source basis");
+#endif
 #endif
         reset();
     }
@@ -1253,7 +1323,7 @@ class RealtimeEngine {
 #if VOXSHIFT_RUNTIME_PROFILE != 0
         std::uint64_t rawResetFailures=0;
 #endif
-        for(auto& channel:channels_){
+        for(unsigned index=0;index<processingChannels_;++index){auto& channel=channels_[index];
 #if VOXSHIFT_RUNTIME_PROFILE != 0
             if(!channel.raw.reset())++rawResetFailures;
 #else
@@ -1294,6 +1364,7 @@ class RealtimeEngine {
     }
     RealtimeStems stems()const noexcept{return stems_;}
     RealtimeObservation observation()const noexcept{return observation_;}
+    unsigned processingChannels()const noexcept{return processingChannels_;}
     // Detached setup-policy snapshot; query only at a suspended boundary.
     RealtimeSettings settings()const noexcept{return settings_;}
     // Detached source API; query at a suspended boundary, like observation().
@@ -1333,11 +1404,13 @@ class RealtimeEngine {
     void tick(float left,float right,float& outLeft,float& outRight,const Controls& controls,
               const RealtimePitchGuidance* external=nullptr,bool analysisOnly=false)noexcept{
         const double input[2]={std::isfinite(left)?std::clamp(double(left),-8.,8.):0.,
-                               std::isfinite(right)?std::clamp(double(right),-8.,8.):0.};
+                               processingChannels_==1?(std::isfinite(left)?std::clamp(double(left),-8.,8.):0.):
+                               (std::isfinite(right)?std::clamp(double(right),-8.,8.):0.)};
         ++observation_.samples;
         dsp_lab::runtime::RollingYinResult estimate;
         if(settings_.adaptivePitchAnalysis){
-            const double analysis=settings_.analysisReference==VoiceAnalysisReferencePolicy::legacyMid
+            const double analysis=processingChannels_==1?monoFilteredAnalysis(input[0]):
+                settings_.analysisReference==VoiceAnalysisReferencePolicy::legacyMid
                 ?pitchLowpass_.tick(pitchHighpass_.tick(.5*(input[0]+input[1])))
                 :stableFilteredAnalysis(input[0],input[1]);
             const auto& adaptive=adaptivePitchTracker_.tick(analysis);
@@ -1370,7 +1443,8 @@ class RealtimeEngine {
             if(estimate.updated&&adaptive.confirmedDespiteCrossingConflict)
                 ++observation_.pitchConflictOverrides;
         }else{
-            if(settings_.analysisReference==VoiceAnalysisReferencePolicy::legacyMid)
+            if(processingChannels_==1)estimate=pitchTracker_.push(monoFilteredAnalysis(input[0]));
+            else if(settings_.analysisReference==VoiceAnalysisReferencePolicy::legacyMid)
                 estimate=pitchTracker_.push(pitchLowpass_.tick(pitchHighpass_.tick(.5*(input[0]+input[1]))));
             else estimate=pitchTracker_.push(stableFilteredAnalysis(input[0],input[1]));
             observation_.pitchSource=estimate.voiced?VoicePitchSource::fullRangeYin:VoicePitchSource::none;
@@ -1525,10 +1599,10 @@ class RealtimeEngine {
 #if VOXSHIFT_RUNTIME_PROFILE != 0
         // No borrow escapes a reader invocation. Refused mutations, including
         // exhausted epoch, retain storage and are counted as filter failures.
-        if(!analysisOnly)for(int channel=0;channel<2;++channel)
+        if(!analysisOnly)for(unsigned channel=0;channel<processingChannels_;++channel)
             if(!channels_[std::size_t(channel)].raw.write(float(input[channel])))++observation_.filterFailures;
 #else
-        if(!analysisOnly)for(int channel=0;channel<2;++channel)channels_[std::size_t(channel)].raw.write(input[channel]);
+        if(!analysisOnly)for(unsigned channel=0;channel<processingChannels_;++channel)channels_[std::size_t(channel)].raw.write(input[channel]);
 #endif
 #if VOXSHIFT_RUNTIME_PROFILE >= 3
         if(!analysisOnly)(void)cachedSource_.pushAfterWrite(sourceHistories());
@@ -1584,7 +1658,7 @@ class RealtimeEngine {
         const auto newTargets=readTables?stereoTableSample(current,outputPhase_,true):std::array<double,2>{};
         const auto oldTargets=readTables?stereoTableSample(previous,outputPhase_,true):std::array<double,2>{};
 #endif
-        for(int channel=0;channel<2;++channel){
+        for(unsigned channel=0;channel<processingChannels_;++channel){
             auto& state=channels_[std::size_t(channel)];
 #if VOXSHIFT_RESEARCH_SETTLED_GENERATION_READS
             const auto models=readTables?readGenerationModels(current,previous,channel,weight):std::array<double,2>{};
@@ -1626,6 +1700,14 @@ class RealtimeEngine {
                 observation_.periodicExcitationL=periodic;observation_.innovationExcitationL=innovation;observation_.modelGainL=state.modelGain;}
             else{stems_.periodicR=float(periodicOut);stems_.innovationR=float(innovationOut);stems_.wetR=float(wet);stems_.dryR=float(dry);stems_.outputR=float(output);
                 observation_.periodicExcitationR=periodic;observation_.innovationExcitationR=innovation;observation_.modelGainR=state.modelGain;}
+        }
+        if(processingChannels_==1){
+            stems_.periodicR=stems_.periodicL;stems_.innovationR=stems_.innovationL;
+            stems_.wetR=stems_.wetL;stems_.dryR=stems_.dryL;stems_.outputR=stems_.outputL;
+            observation_.periodicExcitationR=observation_.periodicExcitationL;
+            observation_.innovationExcitationR=observation_.innovationExcitationL;
+            observation_.analysisModelErrorR=observation_.analysisModelErrorL;
+            observation_.modelGainR=observation_.modelGainL;
         }
         if(blendPosition_<blendLength_)++blendPosition_;
         observation_.sourceHz=hz_;observation_.confidence=confidence_;observation_.pitchRatio=P;observation_.formantRatio=F;

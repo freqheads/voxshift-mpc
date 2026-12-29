@@ -1,0 +1,21 @@
+--- a/plugins/VoxShift/src/LowLatencyVoiceEngine.h
++++ b/plugins/VoxShift/src/LowLatencyVoiceEngine.h
+@@ -775,6 +775,9 @@
+ #endif
+     }
+     bool captureCycle(double P,double F)noexcept{
++        // Fully released tables must not become an audible re-entry source.
++        // A partial release keeps its existing crossfade into the new cycle.
++        const bool fullyReleasedEntry=!cycleValid_&&voicedWeight_==0.;
+         const double period=rate_/hz_;
+         std::size_t selectedSize=Size;
+         if(settings_.cycleTransformMode==CycleTransformMode::adaptiveSourceOversampled
+@@ -1024,7 +1027,7 @@
+             }
+         }
+         generation.valid=true;generation.id=++nextGeneration_;
+-        previous_=current_;current_=next;blendPosition_=0;
++        previous_=fullyReleasedEntry?next:current_;current_=next;blendPosition_=0;
+         blendLength_=std::max(1,std::min(32,int(std::floor(period*.25))));
+         if(captureIntervalSamples_)blendLength_=std::min(blendLength_,int(captureIntervalSamples_));
+         lastCapture_=clock_;lastRetune_=clock_;cycleValid_=true;

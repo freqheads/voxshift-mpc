@@ -1,0 +1,145 @@
+{
+  "schema": "voxshift-analysis-band70-15k-independent-audit-v1",
+  "status": "passed",
+  "attempts": [
+    {
+      "source": {
+        "path": "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/evidence/analysis-band70-15k-run01/result.json",
+        "sha256": "5f825cc26ab2a8530beea3e22a410956cdb33439046144946661ffb7743b7e66",
+        "bytes": 6178
+      },
+      "status": "failed",
+      "error": "Command '['/usr/bin/c++', '-std=c++17', '-O2', '-fno-fast-math', '-DVOXSHIFT_REALTIME_TEST_ACCESS=1', '-DVOXSHIFT_RUNTIME_PROFILE=3', '-DVOXSHIFT_RESEARCH_PITCH_BACKEND=6', '-DVOXSHIFT_RESEARCH_BATCHED_PITCH_STARTUP=1', '-DVOXSHIFT_STUDIO_RENDERER=0', '-DVOXSHIFT_GUIDED_STEREO_RENDERER=0', '-DVOXSHIFT_RESEARCH_HEAP_STAGED_SETUP=1', '-isystem', '/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1', '-I/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/plugins/VoxShift/src', '-I/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/.sdk-tools/continuity50-env/lib/python3.13/site-packages/dsp_lab/include', '/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/tests/realtime_analysis_band_probe.cpp', '-o', '/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-4xzcgu2y/analysis-band-default']' returned non-zero exit status 1.",
+      "build_returncodes": [
+        1
+      ],
+      "probe_returncodes": [],
+      "owned_workspace_removed": true
+    },
+    {
+      "source": {
+        "path": "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/evidence/analysis-band70-15k-run02/result.json",
+        "sha256": "cfac8547aae131f361871bd8c114e338dc8064a0b93bffdc2706bc65ae962a3b",
+        "bytes": 5421
+      },
+      "status": "failed",
+      "error": "Command '['/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-heey24ki/analysis-band-default']' died with <Signals.SIGABRT: 6>.",
+      "build_returncodes": [
+        0
+      ],
+      "probe_returncodes": [
+        -6
+      ],
+      "owned_workspace_removed": true
+    },
+    {
+      "source": {
+        "path": "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/evidence/analysis-band70-15k-run03/result.json",
+        "sha256": "e41282d0d63cc7a29da11cc4906db4d11d695ee8b866fb15b619af270d99e3a8",
+        "bytes": 84312
+      },
+      "status": "passed",
+      "error": null,
+      "build_returncodes": [
+        0,
+        0
+      ],
+      "probe_returncodes": [
+        0,
+        0
+      ],
+      "owned_workspace_removed": true
+    }
+  ],
+  "result03": {
+    "path": "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/evidence/analysis-band70-15k-run03/result.json",
+    "sha256": "e41282d0d63cc7a29da11cc4906db4d11d695ee8b866fb15b619af270d99e3a8",
+    "bytes": 84312
+  },
+  "executed_sources_manifest": {
+    "path": "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/evidence/analysis-band70-15k-run03/executed-sources/manifest.json",
+    "sha256": "950792ede8f352c47132329da3ee6be18a56c497c9e0edb058ddf4f4e9f870c6",
+    "bytes": 832
+  },
+  "maintained_runner": {
+    "path": "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/tests/test_realtime_analysis_band.py",
+    "sha256": "2a23550cba0ac24d5e32957f92b9368e2a9b4292f45b8c3c8ee3a0f0d860c16a",
+    "bytes": 4535
+  },
+  "executed_probe": {
+    "path": "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/tests/realtime_analysis_band_probe.cpp",
+    "sha256": "902345d4c37b06f0661d10fe7174950553ca4124678223e7bf4077ca9d86e418",
+    "bytes": 10679
+  },
+  "live_engine": {
+    "path": "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/plugins/VoxShift/src/LowLatencyVoiceEngine.h",
+    "sha256": "ac695370085c10a9fbe198e8167992d04551e21467b29bb351375c23d795ebfa",
+    "bytes": 103377
+  },
+  "response_assertions": 10,
+  "transport_assertions": 60,
+  "neutral_exact_cases": 20,
+  "shifted_model_cases": 40,
+  "corner_error_max": 3.7540562491944485e-07,
+  "original_heap31_literal_postimages": {
+    "patch": {
+      "path": "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/research/blocked-pitch/worker41/heap_setup_consumer.patch",
+      "sha256": "06155bf0cc3e9d3cf5672b3cb7efc9a774e9a89f8e96a756526470b57e2c4227",
+      "bytes": 3198
+    },
+    "hunks": 3,
+    "additions": 31,
+    "preserved": true
+  },
+  "import_only_maintenance": [
+    {
+      "name": "module_import",
+      "argv": [
+        "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/.sdk-tools/continuity50-env/bin/python",
+        "-I",
+        "-B",
+        "-c",
+        "import importlib.util,sys; sys.modules[\"resource\"]=None; p=sys.argv[1]; s=importlib.util.spec_from_file_location(\"analysis_band_import_only\",p); m=importlib.util.module_from_spec(s); s.loader.exec_module(m); print(\"import_ok_without_resource\")",
+        "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/tests/test_realtime_analysis_band.py"
+      ],
+      "returncode": 0,
+      "stdout": "import_ok_without_resource\n",
+      "stderr": ""
+    },
+    {
+      "name": "help",
+      "argv": [
+        "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/.sdk-tools/continuity50-env/bin/python",
+        "-I",
+        "-B",
+        "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/tests/test_realtime_analysis_band.py",
+        "--help"
+      ],
+      "returncode": 0,
+      "stdout": "usage: test_realtime_analysis_band.py [-h] --output OUTPUT\n\nOpt-in actual-engine70Hz/15kHz analysis-only regression, synthetic only. Run\nthis file with --output NEW_DIRECTORY from the immutable DSP Lab tools\nenvironment. Merely importing it performs no work. No CPU or device claim.\nExecution uses native POSIX resource limits; module import and --help do not.\n\noptions:\n  -h, --help       show this help message and exit\n  --output OUTPUT\n",
+      "stderr": ""
+    }
+  ],
+  "docs": [
+    {
+      "path": "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/docs/REALTIME_RENDERER.md",
+      "sha256": "e6324cb935a4500bf12dae42740e695f06c152e1a7b8e1812a95383b77d5dc3c",
+      "bytes": 17695
+    },
+    {
+      "path": "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/docs/ROLLING100_ADAPTIVE_ANALYSIS.md",
+      "sha256": "5655b0997a3407cb69b8dbd042726cb9d09cc941014887fecdaf881a67f73528",
+      "bytes": 7436
+    }
+  ],
+  "limits": [
+    "Full-band raw means every written latest sample and final128 history samples matched supplied finite synthetic input; no analysis filter was inserted into those histories.",
+    "Neutral gain1/mix1/drive0 output matches each current stereo input sample bitwise at five rates; this is an independent neutral no-queue observation.",
+    "Nonidentity\u00b112 proves raw-history preservation and nonzero actual periodic processing, not pitch/formant accuracy or full-band output spectral equality.",
+    "Reported zero output queue is distinct from transformed response, acquisition delay and physical monitoring latency.",
+    "Silence assertions cover reset followed by128 zeros; they do not qualify long unreset Stop/Play recovery.",
+    "No timing, callback misses, concurrent project, ARM/MPC, listening, load-crash or production qualification.",
+    "Two setup failures remain failed and retained; run03 uses the documented backend flags and one-low-note-period preparation.",
+    "Executed run03 Python source is preserved; maintained runner differs only in documented POSIX import/help maintenance. No DSP cases were repeated."
+  ]
+}

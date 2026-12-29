@@ -341,8 +341,17 @@ each other's saved bytes. Host sessions preserve controls through the adapter's
 state API.
 
 VST3 processing supports matching mono/mono or stereo/stereo bus layouts and
-float32 audio, with no MIDI input/output. For mono input, the canonical wrapper duplicates the source into the engine's
-two input channels and returns the left result; the core's stereo API is unchanged.
+float32 audio, with no MIDI input/output. A mono layout prepares one processing
+lane; a stereo layout prepares two and preserves both channels. Layout is
+host-owned and is not an audio parameter or part of the plugin's control state.
+Current canonical processors expose serialized
+`prepareForChannels(double sampleRate, int maximumBlockSize, unsigned channels)`
+and `processingChannels()`. Valid counts are 1 and 2; an invalid count throws
+before changing setup. Re-prepare with processing suspended when changing
+layouts. Ordinary SDK preparation retains the configured count, initially 2.
+The native MPC declaration remains two inputs/two outputs because its SDK
+exposes a fixed stereo insert. Frozen processor-source overrides without this
+optional API retain their original preparation behavior.
 The default Studio VST3 declares a fixed 2,048-sample latency, including during
 Bypass; native Studio MPC uses the adaptive policy described above. Explicit
 rolling builds report zero fixed queued samples in both formats and require

@@ -1,0 +1,30 @@
+--- research/blocked-pitch/dropout42/source-clock51-observer01/observer51.cpp
++++ research/blocked-pitch/dropout42/natural51-consumer-bridge01/observer/natural51.cpp
+@@ -53,8 +53,8 @@
+ #if VOXSHIFT_TEST_APPLIED_PITCH48
+         auto& request=e.appliedPitch48Request_;
+         request.sampleIndex=e.clock_;request.resetEpoch=e.resetEpoch_;request.sampleRate=e.rate_;
+-        request.enabled=arm!=0 && frame>=11025 && frame<220500;
+-        request.targetHz=arm==2?110.:(arm==3&&frame>=66167&&frame<132323?110.:220.);
++        request.enabled=false;
++        request.targetHz=0.;
+ #else
+         (void)e;(void)arm;(void)frame;
+ #endif
+@@ -740,7 +740,7 @@
+             require(std::isfinite(normalized[i])&&normalized[i]>=0.f&&normalized[i]<=1.f,"Invalid accepted normalized control");
+         }
+         const double gate=std::stod(argv[13]),am=std::stod(argv[14]);
+-        const int arm=std::stoi(argv[15]);require(arm>=0&&arm<=3,"Only off/220/110/script arms planned");
++        const int arm=std::stoi(argv[15]);require(arm==0,"Natural51 forbids synthetic guidance");
+ #if !VOXSHIFT_TEST_APPLIED_PITCH48
+         require(arm==0,"Unmodified original/macro0 observer permits only request-off");
+ #endif
+@@ -798,6 +798,7 @@
+         std::ofstream meta(metaPath);require(bool(meta),"Cannot open metadata");
+         meta.imbue(std::locale::classic());meta<<std::setprecision(17);
+         meta<<"{\"schema\":\"voxshift-dropout42-engine-trace-v1\",\"rate\":"<<rate<<",\"block\":"<<Block
++            <<",\"natural51_readonly\":true,\"synthetic_guidance_allowed\":false"
+             <<",\"handoff48_arm\":"<<arm<<",\"handoff48_compile_enabled\":"<<VOXSHIFT_TEST_APPLIED_PITCH48<<",\"capture_representation50_compile_enabled\":"<<VOXSHIFT_TEST_CAPTURE_REPRESENTATION50<<",\"capture_stage50_available\":"<<VOXSHIFT_CAPTURE_STAGE50_AVAILABLE<<",\"source_clock51_compile_enabled\":"<<VOXSHIFT_TEST_SOURCE_CLOCK51<<",\"frames\":"<<frames<<",\"callbacks\":"<<frames/Block<<",\"latency_samples\":0,\"timed\":false"
+             <<",\"trace_enabled\":"<<(VOXSHIFT_DROPOUT42_TRACE?"true":"false")
+             <<",\"trace_dtype\":\"native_float64\",\"trace_byte_order\":\"native\",\"trace_rows\":"<<(VOXSHIFT_DROPOUT42_TRACE?frames:0)

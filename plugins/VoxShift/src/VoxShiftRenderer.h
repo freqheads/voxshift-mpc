@@ -54,8 +54,8 @@ using SelectedEngine = vox::Engine;
 inline constexpr const char* rendererName = "studio";
 inline constexpr int initialLatencySamples = vox::N;
 inline constexpr int declaredTailSamples = vox::N;
-inline void prepareSelectedEngine(SelectedEngine& engine, float sampleRate) {
-    engine.prepare(sampleRate);
+inline void prepareSelectedEngine(SelectedEngine& engine, float sampleRate, unsigned channels = 2) {
+    engine.prepare(sampleRate, channels);
 }
 }
 #else
@@ -102,8 +102,8 @@ inline vox::RealtimeSettings rollingSettings() noexcept {
     settings.minimumRenderPitchHz = 110.;
     return settings;
 }
-inline void prepareSelectedEngine(SelectedEngine& engine, float sampleRate) {
-    engine.prepare(sampleRate, rollingSettings());
+inline void prepareSelectedEngine(SelectedEngine& engine, float sampleRate, unsigned channels = 2) {
+    engine.prepare(sampleRate, rollingSettings(), channels);
 }
 }
 #endif

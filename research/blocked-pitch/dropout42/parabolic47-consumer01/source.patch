@@ -1,0 +1,145 @@
+--- a/plugins/VoxShift/src/AdaptiveVoiceTracker.h
++++ b/plugins/VoxShift/src/AdaptiveVoiceTracker.h
+@@ -3,6 +3,7 @@
+ #include "VoxShiftRuntimePolicy.h"
+ #include <dsp_lab/runtime_period_hints.hpp>
+ #include <dsp_lab/runtime_pitch.hpp>
++#include <dsp_lab/runtime_parabolic_minimum.hpp>
+ #include <algorithm>
+ #if VOXSHIFT_RESEARCH_NEGATIVE_DIFFERENCE_REPAIR
+ #include <array>
+@@ -45,7 +46,7 @@
+ namespace vox {
+ 
+ enum class VoicePitchSource { none, crossingProvisional, fullRangeYin };
+-enum class VoiceYinSelection { firstThreshold, earliestNearGlobalMinimum };
++enum class VoiceYinSelection { firstThreshold, earliestNearGlobalMinimum, earliestNearRefinedGlobalMinimum };
+ 
+ // Setup-only VoxShift policy; these scores are not calibrated probabilities.
+ struct AdaptiveVoiceSettings {
+@@ -101,6 +102,8 @@
+     // complete history, estimate clock, RMS and curve. It is not a new tracker.
+     dsp_lab::runtime::RollingYinResult fullRangeSelection{};
+     double yinGlobalMinimum = std::numeric_limits<double>::quiet_NaN();
++    // Eligible ranking minimum for the explicit refined policy; raw fallbacks count.
++    double yinRefinedGlobalMinimum = std::numeric_limits<double>::quiet_NaN();
+     std::size_t yinSelectedLag = 0, yinNearMinimumTroughs = 0;
+     std::size_t fullRangeRequiredHistorySamples = 0, fullRangeWindowSamples = 0;
+     std::size_t stableYinEstimates = 0, strongCrossingCandidates = 0;
+@@ -125,6 +128,9 @@
+ // perform no I/O and throw no exceptions. Serialize operations per instance.
+ // A failed prepare need not preserve prior preparation; prepare outside audio.
+ class AdaptiveVoiceTracker {
++#if defined(VOXSHIFT_REALTIME_TEST_ACCESS) && VOXSHIFT_REALTIME_TEST_ACCESS
++    friend struct AdaptiveVoiceTrackerTestAccess;
++#endif
+ public:
+     void prepare(const AdaptiveVoiceSettings& settings = {}) {
+         if (!std::isfinite(settings.sampleRate) || settings.sampleRate < 8000. ||
+@@ -144,7 +150,8 @@
+             settings.minimumLowNoteWindowPeriods < 0. || settings.minimumLowNoteWindowPeriods > 4. ||
+             settings.lowNoteWindowQuantumSamples < 1 || settings.lowNoteWindowQuantumSamples > 1024 ||
+             (settings.yinSelection != VoiceYinSelection::firstThreshold &&
+-             settings.yinSelection != VoiceYinSelection::earliestNearGlobalMinimum))
++             settings.yinSelection != VoiceYinSelection::earliestNearGlobalMinimum &&
++             settings.yinSelection != VoiceYinSelection::earliestNearRefinedGlobalMinimum))
+             throw std::invalid_argument("Invalid VoxShift adaptive voice analysis settings");
+         prepared_ = false;
+ #if VOXSHIFT_RESEARCH_AGREEMENT_CENTS_MEMO
+@@ -326,11 +333,72 @@
+     std::size_t maximumYinLag() const noexcept {return fullRange_.maximumLag();}
+ 
+ private:
++    // Consumer-only ranking policy. Generic fitting stays in DSP Lab; the
++    // returned offset never replaces the existing selected-period arithmetic.
++    double refinedTroughRankingScore(std::size_t lag, double a, double b, double c) const noexcept {
++        // Finite-negative backend drift retains its old raw-score semantics.
++        // The generic helper deliberately declares a negative center invalid.
++        if (b < 0.) return b;
++        const auto fit = dsp_lab::runtime::experimental::refineParabolicMinimum3Point(
++            a, b, c, -.5, .5);
++        if (!fit.refined()) return b;
++        const double period = double(lag) + fit.offset;
++        // A score for an out-of-range period would not describe the period
++        // actually returned by the old final clamp. Exact comparison, no epsilon.
++        if (std::clamp(period, settings_.sampleRate / 1000., settings_.sampleRate / 65.) != period) return b;
++        return fit.value;
++    }
++    // The getter is used immediately and never retained. It permits finite
++    // policy-unit curves without altering the tracker/backend or its clocks.
++    template<class CurveAtLag>
++    void selectRefinedFullCurve(std::size_t first, std::size_t last, CurveAtLag&& curveAtLag) noexcept {
++        auto& y = result_.fullRangeSelection;
++        double minimum = std::numeric_limits<double>::infinity();
++        double previous = curveAtLag(first - 1);
++        double current = curveAtLag(first);
++        for (std::size_t lag = first; lag <= last; ++lag) {
++            const double a = previous;
++            const double b = current;
++            const double c = curveAtLag(lag + 1);
++            previous = b;
++            current = c;
++            const bool trough = (lag == first || b <= a) && (lag == last || b < c);
++            if (!trough || 1. - b < settings_.minimumYinConfidence) continue;
++            minimum = std::min(minimum, refinedTroughRankingScore(lag, a, b, c));
++        }
++        if (!std::isfinite(minimum)) return;
++        result_.yinRefinedGlobalMinimum = minimum;
++        previous = curveAtLag(first - 1);
++        current = curveAtLag(first);
++        for (std::size_t lag = first; lag <= last; ++lag) {
++            const double a = previous;
++            const double b = current;
++            const double c = curveAtLag(lag + 1);
++            previous = b;
++            current = c;
++            const bool trough = (lag == first || b <= a) && (lag == last || b < c);
++            if (!trough || 1. - b < settings_.minimumYinConfidence) continue;
++            const double score = refinedTroughRankingScore(lag, a, b, c);
++            if (score > minimum + settings_.yinGlobalMinimumAbsoluteGap) continue;
++            ++result_.yinNearMinimumTroughs;
++            if (y.voiced) continue; // Earliest qualifying period wins; count all alternatives.
++            const double denominator = a - 2. * b + c;
++            const double displacement = denominator > 0.
++                ? std::clamp(.5 * (a - c) / denominator, -.5, .5) : 0.;
++            y.periodSamples = std::clamp(double(lag) + displacement,
++                settings_.sampleRate / 1000., settings_.sampleRate / 65.);
++            y.frequencyHz = settings_.sampleRate / y.periodSamples;
++            y.confidence = std::clamp(1. - b, 0., 1.);
++            y.voiced = true;
++            result_.yinSelectedLag = lag;
++        }
++    }
+     void selectFullCurve() noexcept {
+         auto& y = result_.fullRangeSelection;
+         y = result_.fullRange;
+         result_.yinSelectedLag = result_.yinNearMinimumTroughs = 0;
+         result_.yinGlobalMinimum = std::numeric_limits<double>::quiet_NaN();
++        result_.yinRefinedGlobalMinimum = std::numeric_limits<double>::quiet_NaN();
+         if (settings_.yinSelection == VoiceYinSelection::firstThreshold) return;
+         y.voiced = false; y.frequencyHz = y.periodSamples = y.confidence = 0.;
+         if (!y.ready || y.rms <= 1.e-5) return;
+@@ -345,6 +413,12 @@
+         // Keep the original confidence subtraction and its rounding boundary.
+         // Every finite selectable value is >= minimum, so none can pass here.
+         if (1. - minimum < settings_.minimumYinConfidence) return;
++        if (settings_.yinSelection == VoiceYinSelection::earliestNearRefinedGlobalMinimum) {
++            selectRefinedFullCurve(first, last, [this](std::size_t lag) noexcept {
++                return fullRange_.normalizedDifferenceAtLag(lag);
++            });
++            return;
++        }
+         double previous = fullRange_.normalizedDifferenceAtLag(first - 1);
+         double current = fullRange_.normalizedDifferenceAtLag(first);
+         for (std::size_t lag = first; lag <= last; ++lag) {
+--- a/plugins/VoxShift/src/LowLatencyVoiceEngine.h
++++ b/plugins/VoxShift/src/LowLatencyVoiceEngine.h
+@@ -1231,6 +1231,8 @@
+         if(settings_.adaptivePitchAnalysis){
+             AdaptiveVoiceSettings adaptive;
+             adaptive.sampleRate=rate_;
++            // Explicit synchronous-only research opt-in; Hybrid still rejects this enum.
++            adaptive.yinSelection=VoiceYinSelection::earliestNearRefinedGlobalMinimum;
+             adaptive.preferStableYinOnCrossingConflict=settings_.preferStableYinOnCrossingConflict;
+             // The adaptive path retains a complete 65..1000-Hz search and
+             // the helper's one-low-note-period window floor. The legacy

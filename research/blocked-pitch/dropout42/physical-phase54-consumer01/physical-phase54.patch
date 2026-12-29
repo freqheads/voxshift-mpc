@@ -1,0 +1,225 @@
+--- a/src/LowLatencyVoiceEngine.h
++++ b/src/LowLatencyVoiceEngine.h
+@@ -82,6 +82,35 @@
+ #endif
+ #endif
+ 
++// SOURCE-ONLY physical-phase54 increment to capture50 + source51.
++#ifndef VOXSHIFT_OBSERVE_PHYSICAL_PHASE54
++#define VOXSHIFT_OBSERVE_PHYSICAL_PHASE54 0
++#endif
++#ifndef VOXSHIFT_TEST_PHYSICAL_PHASE54
++#define VOXSHIFT_TEST_PHYSICAL_PHASE54 0
++#endif
++#if (VOXSHIFT_OBSERVE_PHYSICAL_PHASE54 != 0 && VOXSHIFT_OBSERVE_PHYSICAL_PHASE54 != 1) || (VOXSHIFT_TEST_PHYSICAL_PHASE54 != 0 && VOXSHIFT_TEST_PHYSICAL_PHASE54 != 1)
++#error Physical_phase54_flags_require_0_or_1
++#endif
++#if VOXSHIFT_OBSERVE_PHYSICAL_PHASE54 || VOXSHIFT_TEST_PHYSICAL_PHASE54
++#if !defined(VOXSHIFT_REALTIME_TEST_ACCESS) || !VOXSHIFT_REALTIME_TEST_ACCESS || !VOXSHIFT_TEST_APPLIED_PITCH48
++#error Physical_phase54_requires_explicit_test_access_and_applied48_views
++#endif
++#if VOXSHIFT_RUNTIME_PROFILE != 3 || VOXSHIFT_RESEARCH_PITCH_BACKEND != 6 || VOXSHIFT_HYBRID_ANALYSIS_WORKER
++#error Physical_phase54_requires_profile3_backend6_without_hybrid
++#endif
++#if !VOXSHIFT_TEST_CAPTURE_REPRESENTATION50 || !VOXSHIFT_TEST_SOURCE_CLOCK51
++#error Physical_phase54_requires_capture50_and_source51
++#endif
++#if VOXSHIFT_TEST_TARGET_CLOCK49 || VOXSHIFT_TEST_FRESH_ENTRY52 || VOXSHIFT_TEST_RELEASED_ENTRY53 || VOXSHIFT_TEST_CURRENT_SOURCE_ORACLE54
++#error Physical_phase54_is_separate_from_other_clock_entry_and_source_oracles
++#endif
++#include "PhysicalPhaseBirth54.h"
++#endif
++#if VOXSHIFT_TEST_PHYSICAL_PHASE54 && !VOXSHIFT_OBSERVE_PHYSICAL_PHASE54
++#error Physical_phase54_requires_its_actual_coefficient_observation_cache
++#endif
++
+ // Read-only test instrumentation is present in both derivative roles. Original
+ // header0955 has no marker, so its observer reports these fields unavailable.
+ #if defined(VOXSHIFT_REALTIME_TEST_ACCESS) && VOXSHIFT_REALTIME_TEST_ACCESS
+@@ -192,6 +221,9 @@
+ 
+ #if VOXSHIFT_TEST_SOURCE_CLOCK51 && (VOXSHIFT_RESEARCH_CERTIFIED_PERIODIC || VOXSHIFT_RESEARCH_SETTLED_GENERATION_READS)
+ #error Source_clock51_requires_certified_periodic0_and_settled_generation_reads0
++#endif
++#if (VOXSHIFT_OBSERVE_PHYSICAL_PHASE54 || VOXSHIFT_TEST_PHYSICAL_PHASE54) && (VOXSHIFT_RESEARCH_CERTIFIED_PERIODIC || VOXSHIFT_RESEARCH_SETTLED_GENERATION_READS)
++#error Physical_phase54_requires_ordinary_periodic_storage_and_generation_reads
+ #endif
+ 
+ namespace vox {
+@@ -364,6 +396,16 @@
+         // Raw carrier, not a final coordinate: the existing reader adds offset.
+         double sourcePhase51=0;
+ #endif
++#if VOXSHIFT_OBSERVE_PHYSICAL_PHASE54
++        // Actual target coefficients retain CycleTransformPolicy::commonSize=2048 scale.
++        PhysicalPhaseBirth54::Lines targetLines54{};
++#endif
++#if VOXSHIFT_TEST_PHYSICAL_PHASE54
++        double targetPhase54=0.;
++        std::array<double,2> sourcePeak54{};
++        unsigned sourceLattice54=0;
++        PhysicalPhaseBirth54::Alignment birth54{};
++#endif
+         CyclePhasePolicy::StereoC1 sourceC1{},targetC1{};
+         std::uint64_t captureSample=0,targetSample=0,id=0;
+         int maximumHarmonic=0,tableSize=Size;
+@@ -379,6 +421,9 @@
+     };
+     std::array<Channel,2> channels_;
+     std::array<Generation,2> generations_;
++#if VOXSHIFT_OBSERVE_PHYSICAL_PHASE54
++    PhysicalPhaseBirth54::Lines targetLinesScratch54_{};
++#endif
+     Spectrum scratch_{};
+     WideSpectrum wideScratch_{};
+ #if VOXSHIFT_RESEARCH_PAIRED_REAL_FFT && VOXSHIFT_RUNTIME_PROFILE != 0
+@@ -712,6 +757,9 @@
+         Complex* transformed=nullptr;
+         for(int channel=0;channel<2;++channel){
+             auto& model=generation.channel[std::size_t(channel)];
++#if VOXSHIFT_OBSERVE_PHYSICAL_PHASE54
++            targetLinesScratch54_[std::size_t(channel)].fill(Complex{});
++#endif
+             auto& target=channel==0?wideScratch_:pairedWideScratch_;
+             transformed=target.data();
+             std::fill_n(target.begin(),n,Complex{});
+@@ -748,6 +796,10 @@
+                 }else if(!model.envelope.targetCoefficient(model.spectrum[std::size_t(h)],h,P,F,value))return false;
+ #endif
+                 if(!std::isfinite(value.real())||!std::isfinite(value.imag()))return false;
++#if VOXSHIFT_OBSERVE_PHYSICAL_PHASE54
++                if(h<=int(PhysicalPhaseBirth54::maximumHarmonic))
++                    targetLinesScratch54_[std::size_t(channel)][std::size_t(h)]=value;
++#endif
+                 if(h==1)nextC1.coefficient[std::size_t(channel)]=value;
+ #if VOXSHIFT_RESEARCH_BOUNDED_COMPLEX_MAGNITUDE
+                 nextC1.peakMagnitude[std::size_t(channel)]=std::max(nextC1.peakMagnitude[std::size_t(channel)],cycleEnvelopeMeasuredMagnitude(value,settings_.envelopeProfile));
+@@ -787,6 +839,9 @@
+ #endif
+         observation_.targetTableUpdates+=2;
+         generation.targetC1=nextC1;
++#if VOXSHIFT_OBSERVE_PHYSICAL_PHASE54
++        generation.targetLines54=targetLinesScratch54_;
++#endif
+ #if VOXSHIFT_RUNTIME_PROFILE != 0
+         generation.pitchRatio=P;generation.formantRatio=F;generation.targetSample=clock_;
+         return true;
+@@ -809,6 +864,9 @@
+         Complex* transformed=adaptive?wideScratch_.data():scratch_.data();
+         for(int channel=0;channel<2;++channel){
+             auto& model=generation.channel[std::size_t(channel)];
++#if VOXSHIFT_OBSERVE_PHYSICAL_PHASE54
++            targetLinesScratch54_[std::size_t(channel)].fill(Complex{});
++#endif
+ #if VOXSHIFT_RUNTIME_PROFILE != 0
+             if(adaptive)std::fill_n(wideScratch_.begin(),n,Complex{});else scratch_.fill(Complex{});
+ #else
+@@ -847,6 +905,10 @@
+                 }else if(!model.envelope.targetCoefficient(model.spectrum[std::size_t(h)],h,P,F,value))return false;
+ #endif
+                 if(!std::isfinite(value.real())||!std::isfinite(value.imag()))return false;
++#if VOXSHIFT_OBSERVE_PHYSICAL_PHASE54
++                if(h<=int(PhysicalPhaseBirth54::maximumHarmonic))
++                    targetLinesScratch54_[std::size_t(channel)][std::size_t(h)]=value;
++#endif
+                 if(h==1)nextC1.coefficient[std::size_t(channel)]=value;
+ #if VOXSHIFT_RESEARCH_BOUNDED_COMPLEX_MAGNITUDE
+                 nextC1.peakMagnitude[std::size_t(channel)]=std::max(nextC1.peakMagnitude[std::size_t(channel)],cycleEnvelopeMeasuredMagnitude(value,settings_.envelopeProfile));
+@@ -882,6 +944,9 @@
+ #endif
+         observation_.targetTableUpdates+=2;
+         generation.targetC1=nextC1;
++#if VOXSHIFT_OBSERVE_PHYSICAL_PHASE54
++        generation.targetLines54=targetLinesScratch54_;
++#endif
+ #if VOXSHIFT_RUNTIME_PROFILE != 0
+         generation.pitchRatio=P;generation.formantRatio=F;generation.targetSample=clock_;
+         return true;
+@@ -889,6 +954,12 @@
+         generation.pitchRatio=P;generation.formantRatio=F;generation.targetSample=clock_;return true;
+ #endif
+     }
++#if VOXSHIFT_TEST_PHYSICAL_PHASE54
++    PhysicalPhaseBirth54::View physicalView54(const Generation& generation)const noexcept{
++        return {&generation.targetLines54,generation.targetC1.peakMagnitude,generation.sourceHz,
++            generation.targetPhase54+generation.phaseOffset,generation.sourceLattice54,generation.valid};
++    }
++#endif
+     bool captureCycle(double P,double F)noexcept{
+ #if VOXSHIFT_CAPTURE_STAGE50_AVAILABLE
+         const bool captureQualified50=renderConfirmed_&&std::isfinite(renderEvidenceHz_)
+@@ -937,6 +1008,14 @@
+         dsp_lab::runtime::PreparedBinaryScaleProduct<double> sourceProduct;
+         const bool sourceProductPrepared=settings_.cycleTransformMode==CycleTransformMode::adaptiveSourceOversampled
+             &&sourceProduct.prepare(period,selectedSize);
++#endif
++#if VOXSHIFT_TEST_PHYSICAL_PHASE54
++        // Snapshot the old physical partials BEFORE tentative reuse destroys a slot.
++        // blendWeight() is this tick's would-be old render weight, after clocks advanced.
++        const auto reference54=PhysicalPhaseBirth54::reference(
++            physicalView54(generations_[std::size_t(previous_)]),
++            physicalView54(generations_[std::size_t(current_)]),blendWeight(),captureHz50,P,rate_,
++            cycleValid_&&voicedWeight_>0.);
+ #endif
+         CyclePhasePolicy::StereoC1 oldAudible{};
+         bool haveOldAudible=false;
+@@ -1139,6 +1218,9 @@
+                 generation.sourceC1.coefficient[std::size_t(channel)]=model.spectrum[1];
+                 generation.sourceC1.peakMagnitude[std::size_t(channel)]=peak;
+             }
++#if VOXSHIFT_TEST_PHYSICAL_PHASE54
++            generation.sourcePeak54[std::size_t(channel)]=peak;
++#endif
+             model.magnitudeFloor=peak*SignificantAmplitude;model.significantCount=0;
+ #if VOXSHIFT_RUNTIME_PROFILE != 0
+ #else
+@@ -1221,6 +1303,17 @@
+                 ++observation_.targetPhaseUnqualified;
+             }
+         }
++#if VOXSHIFT_TEST_PHYSICAL_PHASE54
++        // All original target construction accepted. No clock seed or alignment on failure.
++        generation.sourceLattice54=PhysicalPhaseBirth54::sourceLattice(
++            {generation.channel[0].spectrum.data(),generation.channel[1].spectrum.data()},
++            generation.sourcePeak54,generation.maximumHarmonic);
++        generation.targetPhase54=outputPhase_;
++        auto candidate54=physicalView54(generation);candidate54.valid=true;
++        generation.birth54=PhysicalPhaseBirth54::align(reference54,candidate54);
++        if(generation.birth54.qualified())
++            generation.targetPhase54=wrapPhase(generation.targetPhase54+generation.birth54.deltaCoordinate);
++#endif
+ #if VOXSHIFT_TEST_SOURCE_CLOCK51
+         // All construction/acceptance work succeeded. This tick's global input
+         // carrier has already advanced; a newborn advances next tick only.
+@@ -1516,6 +1609,10 @@
+ #if VOXSHIFT_RUNTIME_PROFILE != 0
+         for(auto& generation:generations_){
+             generation.valid=false;
++#if VOXSHIFT_TEST_PHYSICAL_PHASE54
++            generation.targetPhase54=0.;generation.sourceLattice54=0;generation.sourcePeak54.fill(0.);
++            generation.birth54={};
++#endif
+ #if VOXSHIFT_TEST_SOURCE_CLOCK51
+             generation.sourcePhase51=0.;
+ #endif
+@@ -1852,6 +1949,10 @@
+         for(auto& generation:generations_)if(generation.valid)
+             generation.sourcePhase51=wrapPhase(generation.sourcePhase51+generation.sourceHz/rate_);
+ #endif
++#if VOXSHIFT_TEST_PHYSICAL_PHASE54
++        for(auto& generation:generations_)if(generation.valid)
++            generation.targetPhase54=wrapPhase(generation.targetPhase54+std::min(.45,P*generation.sourceHz/rate_));
++#endif
+         lastGuidance_.sampleIndex=clock_;lastGuidance_.resetEpoch=resetEpoch_;lastGuidance_.sampleRate=rate_;
+         lastGuidance_.capture=canonicalCaptureAttempt(crossing);
+         if(useExternal)lastGuidance_.capture=external->capture;
+@@ -1921,6 +2022,9 @@
+             const double inModel=oldSource+(newSource-oldSource)*weight;
+ #if VOXSHIFT_RESEARCH_CERTIFIED_PERIODIC && VOXSHIFT_RUNTIME_PROFILE != 0
+             const double newTarget=newTargets[std::size_t(channel)],oldTarget=oldTargets[std::size_t(channel)];
++#elif VOXSHIFT_TEST_PHYSICAL_PHASE54
++            const double newTarget=readTables?tableSample(current,channel,current.targetPhase54,true):0.,
++                oldTarget=readTables?tableSample(previous,channel,previous.targetPhase54,true):0.;
+ #else
+             const double newTarget=readTables?tableSample(current,channel,outputPhase_,true):0.,
+                 oldTarget=readTables?tableSample(previous,channel,outputPhase_,true):0.;

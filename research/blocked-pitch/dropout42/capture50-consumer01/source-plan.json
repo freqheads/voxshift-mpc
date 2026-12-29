@@ -1,0 +1,91 @@
+{
+  "schema": "voxshift-capture-representation50-source-v1",
+  "status": "source_only_not_preprocessed_compiled_or_run",
+  "macro": "VOXSHIFT_TEST_CAPTURE_REPRESENTATION50",
+  "macro_default": 0,
+  "baseline": {
+    "path": "research/blocked-pitch/dropout42/handoff48-consumer01/src/LowLatencyVoiceEngine.h",
+    "sha256": "0955f56604c5afb5525164445c98a4d3773c6c900c8225e3f7d903613f197a1f",
+    "bytes": 109724
+  },
+  "sources": [
+    {
+      "path": "research/blocked-pitch/dropout42/capture50-consumer01/src/LowLatencyVoiceEngine.h",
+      "sha256": "fd29e0e2abd4283fe6ced6727bb4b62427ac40b038197d71da45b4bc5f64c81f",
+      "bytes": 116731
+    },
+    {
+      "path": "research/blocked-pitch/dropout42/capture50-consumer01/src/AdaptiveVoiceTracker.h",
+      "sha256": "244125e1278c1d916da1e2d544dd45f7021685f03510f5197ef568bb3a747b1d",
+      "bytes": 28726
+    }
+  ],
+  "patch": {
+    "path": "research/blocked-pitch/dropout42/capture50-consumer01/capture-representation50.patch",
+    "sha256": "459f5929c09127164d3e4831b283c500f123040fc3aa1d59a5cd67e307c15aec",
+    "bytes": 12741
+  },
+  "contract": {
+    "path": "research/blocked-pitch/dropout42/capture50-consumer01/CONTRACT.md",
+    "sha256": "3dddcd34f0a2adaa25dd8429314c6044386db1b71a90531c7a20f0df4b92f3bd",
+    "bytes": 6764
+  },
+  "selection": {
+    "effective_field": "renderEvidenceHz_",
+    "confirmation_field": "renderConfirmed_",
+    "range_hz_inclusive": [
+      65,
+      1000
+    ],
+    "invalid_fallback": "legacy hz_, no gate/capture-opportunity change"
+  },
+  "unchanged": [
+    "tuneTargetPacked and tuneTarget whole function bodies",
+    "canonicalCaptureAttempt whole function body",
+    "pitch smoothing and global phase/control/gate/caller paths",
+    "retune laws",
+    "live output-Nyquist predicate",
+    "dimensionless P/F coefficient laws",
+    "capture blend-length timing based on legacy rate_/hz_"
+  ],
+  "stage_marker": "VOXSHIFT_CAPTURE_STAGE50_AVAILABLE",
+  "stage_private_member": "captureRepresentation50Observation_",
+  "stage_fields": {
+    "uint64": [
+      "sampleIndex",
+      "attemptSerial",
+      "beforeGeneration",
+      "afterGeneration",
+      "beforeLastCapture"
+    ],
+    "double": [
+      "smoothedHz",
+      "effectiveHz",
+      "basisHz",
+      "period",
+      "beforePeriod"
+    ],
+    "int": [
+      "selectedSize",
+      "beforeSize"
+    ],
+    "bool": [
+      "available",
+      "attempted",
+      "accepted",
+      "qualifiedEffective",
+      "usedConfirmedEvidence",
+      "legacyFallback",
+      "beforeValid"
+    ]
+  },
+  "text_checks": {
+    "preprocessor_directive_nesting_balanced": true,
+    "all_original_engine_lines_remain_in_order": true,
+    "named_unchanged_function_bodies_exact": true,
+    "cpp_preprocessor_invoked": false,
+    "compile_or_renderer_invoked": false
+  },
+  "no_own_generation_clock49": true,
+  "production_head_pin_or_device_changed": false
+}

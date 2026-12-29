@@ -94,6 +94,61 @@ check on Python 3.12, other hosts, GUI touch or hardware.
 
 ## Experimental rolling builds
 
+The maintained adaptive [upper-bound interpolation correction](ROLLING_YIN_BOUNDARY.md)
+passes its 270-capture synthetic cohort under both FP policies. It improves the
+44.1 kHz/1,000 Hz endpoint while preserving raw curves and integer selection.
+Harmonic errors, unavailable evidence, listening and callback-budget acceptance
+remain separate; this result does not promote rolling to the default renderer.
+
+The current rolling source limits pitch analysis to **70 Hz–15 kHz** while
+preserving the audible signal's bandwidth. Its model re-entry correction starts
+from a newly captured model when the previous correction has fully released;
+any positive release weight retains the existing generation crossfade. It adds
+no output queue and does not change pitch acquisition, eligibility or attack
+timing.
+
+The [current actual-engine regression](../evidence/reentry56-maintained58-run01/result.json)
+passes all 24 cases at 44.1/48 kHz under ordinary and disabled FP contraction,
+with explicitly recorded DSP Lab runtime headers. It covers fully released,
+partial, tiny-positive and valid-cycle boundaries, silence/reacquisition,
+sample-exact neutral/Mix0/Bypass routes and the legacy settings path. Arranged
+internal boundary cases do not measure natural pitch acquisition.
+
+The [complete local vocal check](../evidence/blocked-pitch/dropout42/production-entry56-vocals-run02/result.json)
+compares two full development clips at 44.1 kHz/128 frames, with Pitch −12,
+Formant −3, Drive 0 and Mix 100%, under ordinary FP contraction. Tracker and
+capture decisions, current model tables and the declared protected fields
+remain exact; all 64 fully released entries select the fresh model, while all
+356 partial entries retain their previous generation. Observed safety counters
+are zero. These checks validate the specific state correction; audible pulsing
+and late transformed onsets remain unresolved. Raw wet peaks still reach
+1.429 FS, and some local peaks increase. Lower peaks alone do not establish
+better continuity or sound.
+
+Neither the unit check nor the vocal check alone establishes format or ARM
+qualification, callback deadline capacity, installed-project performance or
+listening acceptance. Studio remains the default.
+
+Separate [current Mac native qualification](../evidence/blocked-pitch/dropout42/production-entry56-native-run04/result.json)
+passes four Studio/rolling builds under ordinary and disabled FP contraction,
+12 SDK host cells with 20 checks each and no warnings/failures, plus 28 Studio
+and 32 rolling functional signal checks under ordinary contraction. Both
+[current VST3 builds and compiled adapter tests](../evidence/blocked-pitch/dropout42/reentry56-vst3-run03/result.json)
+also pass. The receipts verify the selected source, runtime headers and all 32
+rolling compile definitions. These are separate format checks; they do not
+establish exported VST3 hosting, ARM/device operation, callback CPU capacity or
+listening acceptance.
+
+Separate [current rolling ARM32/ARM64 cross-compiles](../evidence/blocked-pitch/dropout42/production-entry56-arm-run02/result.json)
+pass the declared architecture, ELF entry-export and actual dependency checks,
+with a native control build confirming the 14-parameter/seven-preset contract.
+The ARM artifacts were neither executed nor installed; compilation does not
+establish hardware loading, sound or callback deadlines.
+
+The earlier diagnostics below retain their original sources, installed-trial
+status and acceptance limits; they do not qualify the current source or
+establish its present hardware installation.
+
 The separate [practical lifecycle diagnostic](ROLLING_PRACTICAL35.md) completes
 all 30 paced ARM scenario/build combinations and their own output oracles.
 Output, control and caller-FP comparisons are exact, but the candidate has
@@ -258,6 +313,21 @@ Other operating systems and architectures remain unqualified. Use the
 [build guide](BUILD.md) for the current desktop build procedure and the
 [installation guide](INSTALL.md) for available formats. MPC results do not
 establish compatibility with every VST3 host or operating system.
+
+## Mono and stereo layouts
+
+The current channel-layout update passes 440 focused checks across fourteen
+builds/runs, including exact stereo preservation and mono-to-stereo reprepare.
+Studio, common rolling and guided VST3 builds each pass their full compiled
+adapter suite. The exported bundles also pass 63 actual-host routing captures
+and 252 checks across mono and stereo wet, dry and Bypass paths.
+
+VST3 mono buses execute one audible processing lane. Stereo buses preserve
+their separate channels; the native MPC SDK insert remains stereo. These checks
+do not establish a CPU percentage, callback deadline or fix for audible pulsing.
+See the [layout verification report](../evidence/mono/REPORT.md) for source
+identities, the corrected guided lifecycle defect, retained failed attempts and
+cleanup. These builds have not been installed by this validation run.
 
 ## Evidence for contributors
 

@@ -12,6 +12,8 @@
 #include <memory>
 #include <stdexcept>
 #include <string>
+#include <type_traits>
+#include <utility>
 #if JUCE_MAC
 #include <CoreFoundation/CoreFoundation.h>
 #endif
@@ -31,6 +33,80 @@
 
 juce::AudioProcessor* JUCE_CALLTYPE createPluginFilter();
 static void require(bool condition, const char* message) { if (!condition) throw std::runtime_error(message); }
+
+// Match the adapter's optional native capability without requiring newer APIs
+// from frozen processor sources used by the same comparison tests.
+template<class T, class = void> struct AdaptiveLatencySupport : std::false_type {};
+template<class T> struct AdaptiveLatencySupport<T, std::void_t<
+    decltype(T::supportsAdaptiveLatency()), decltype(std::declval<const T&>().appliedLatencySamples())>>
+    : std::bool_constant<T::supportsAdaptiveLatency()> {};
+
+// Frozen processor overrides retain their original preparation contract. The
+// canonical processor explicitly prepares the host layout before processing.
+template<class T, class = void> struct MonoPreparationSupport : std::false_type {};
+template<class T> struct MonoPreparationSupport<T, std::void_t<
+    decltype(std::declval<T&>().prepareForChannels(48000.,128,1u)),
+    decltype(std::declval<const T&>().processingChannels())>> : std::true_type {};
+template<class T> static void prepareNativeLayout(T& source,double rate,int block,unsigned channels) {
+    if constexpr(MonoPreparationSupport<T>::value) {
+        source.prepareForChannels(rate,block,channels);
+        require(source.processingChannels()==channels,"Canonical native processing layout differs from host bus");
+    } else source.prepare(rate,block);
+}
+
+template<class T> static void checkMonoContractIds(const T& source) {
+    if constexpr(MonoPreparationSupport<T>::value) {
+        const std::array<const char*,14> ids{{"output","pitch","formant","link","mode","drive","mix","bypass",
+            "meter_left","meter_right","preset","clip_left","clip_right","live"}};
+        require(source.numParams()==14&&source.numPrograms()==7,"Mono support changed the native control/program count");
+        for(size_t n=0;n<ids.size();++n)require(source.param(int(n)).id==ids[n],"Mono support changed native parameter order");
+        require(source.info().numInputs==2&&source.info().numOutputs==2,"Native MPC stereo registration changed");
+    }
+}
+
+static void checkLayoutTransitions() {
+    auto processor=std::unique_ptr<juce::AudioProcessor>(createPluginFilter());
+    auto native=std::make_unique<VoxShift>();
+    require(processor->getTotalNumInputChannels()==2&&processor->getTotalNumOutputChannels()==2,
+        "New VST3 instances must retain the established stereo default");
+    // The host owns layout. State restores and audio pointers must not create
+    // a hidden fold-down or reuse the previous right-channel DSP history.
+    for(int channels:{1,2,1}) {
+        auto layout=processor->getBusesLayout();
+        layout.inputBuses.set(0,juce::AudioChannelSet::canonicalChannelSet(channels));
+        layout.outputBuses.set(0,juce::AudioChannelSet::canonicalChannelSet(channels));
+        require(processor->setBusesLayout(layout),"Host layout transition rejected");
+        processor->setCurrentProgram(1);native->setProgram(1);
+        processor->setRateAndBufferSizeDetails(48000,128);processor->prepareToPlay(48000,128);
+        prepareNativeLayout(*native,48000,128,unsigned(channels));
+        juce::MemoryBlock state;processor->getStateInformation(state);
+        processor->setStateInformation(state.getData(),int(state.getSize()));
+        juce::AudioBuffer<float> audio(channels,128);juce::MidiBuffer midi;
+        std::array<std::array<float,128>,2> expected{};
+        double energy=0.;
+        for(int cursor=0;cursor<8192;cursor+=128) {
+            for(int ch=0;ch<channels;++ch)for(int sample=0;sample<128;++sample) {
+                const float value=float(.13*std::sin((cursor+sample)*.071))*(ch==1?-1.f:1.f);
+                audio.setSample(ch,sample,value);expected[size_t(ch)][size_t(sample)]=value;
+            }
+            const float* inputs[]{expected[0].data(),channels==2?expected[1].data():nullptr};
+            float* outputs[]{expected[0].data(),channels==2?expected[1].data():nullptr};
+            mpc::ProcessContext ctx;ctx.inputs=inputs;ctx.outputs=outputs;ctx.numInputs=channels;ctx.numOutputs=channels;
+            ctx.numFrames=128;ctx.sampleRate=48000;
+            {mpc::ScopedDenormalsOff noDenormals;native->process(ctx);}
+            processor->processBlock(audio,midi);
+            for(int ch=0;ch<channels;++ch)for(int sample=0;sample<128;++sample) {
+                require(std::isfinite(audio.getSample(ch,sample)),"Nonfinite layout-transition output");
+                require(std::memcmp(audio.getReadPointer(ch)+sample,expected[size_t(ch)].data()+sample,sizeof(float))==0,
+                    "Mono/stereo transition or state recall differs from fresh canonical layout");
+                energy+=double(audio.getSample(ch,sample))*audio.getSample(ch,sample);
+            }
+        }
+        require(energy>1.e-8,"Layout transition suppressed an audible synthetic source");
+        processor->releaseResources();
+    }
+    std::cout<<"PASS explicit mono/stereo/mono preparation and state recall with separate stereo antiphase input\n";
+}
 
 class ProgramChangeRecorder final : public juce::AudioProcessorListener {
 public:
@@ -178,10 +254,12 @@ int main(int argc, char** argv) {
         require(processor->getName() == "VoxShift", "Wrong product name");
         require(processor->getNumPrograms() == 7, "Seven factory programs required");
         VoxShift native;
+        checkMonoContractIds(native);
         require(processor->getParameters().size() == (native.numParams()>13 ? 9 : 8), "Stable sound controls plus optional Live required");
         require(processor->getLatencySamples()==native.info().latencySamples,"Constructor latency differs from selected native processor");
 #if VOXSHIFT_DEFAULT_PROCESSOR
         require(native.info().latencySamples==2048,"Changed default Studio constructor latency");
+        require(AdaptiveLatencySupport<VoxShift>::value,"Default Studio processor must support adaptive latency");
 #endif
         for (int i = 0; i < 8; ++i) {
             auto* parameter = dynamic_cast<juce::AudioProcessorParameterWithID*>(processor->getParameters()[i]);
@@ -295,6 +373,13 @@ int main(int argc, char** argv) {
         }
         std::cout << "PASS deferred message-thread program/state notifications preserve edited settings\n";
 
+        for(const auto counts:std::array<std::array<int,2>,3>{{{{1,2}},{{2,1}},{{3,3}}}}) {
+            auto rejected=processor->getBusesLayout();
+            rejected.inputBuses.set(0,juce::AudioChannelSet::canonicalChannelSet(counts[0]));
+            rejected.outputBuses.set(0,juce::AudioChannelSet::canonicalChannelSet(counts[1]));
+            require(!processor->checkBusesLayoutSupported(rejected),"Unsupported or mismatched bus layout accepted");
+        }
+
         int comparisons = 0;
         for (int channels : {1, 2}) for (int rate : {8000, 44100, 48000, 96000, 192000}) for (int block : {1, 37, 128, 511}) {
             auto layout = processor->getBusesLayout();
@@ -304,7 +389,7 @@ int main(int argc, char** argv) {
             for (int program : {0, 1, 4, 5, 6}) {
                 processor->setCurrentProgram(program); native.setProgram(program);
                 processor->setRateAndBufferSizeDetails(rate, block); processor->prepareToPlay(rate, block);
-                native.prepare(rate, block);
+                prepareNativeLayout(native,rate,block,unsigned(channels));
                 require(processor->getLatencySamples() == native.info().latencySamples, "Latency differs from selected native processor");
 #if VOXSHIFT_DEFAULT_PROCESSOR
                 require(processor->getLatencySamples() == 2048, "Changed default Studio declared latency");
@@ -344,6 +429,7 @@ int main(int argc, char** argv) {
             processor->releaseResources();
         }
         std::cout << "PASS " << comparisons << " exact canonical/VST3-adapter audio cohorts, including latency, silence tails, nonfinite input and mono/stereo\n";
+        checkLayoutTransitions();
         auto normalized = [&](int index) { return processor->getParameters()[index]->getValue(); };
         auto set = [&](int index, float value) { processor->getParameters()[index]->setValueNotifyingHost(value); };
         auto pair = [&](float pitch,float formant) {
@@ -591,16 +677,31 @@ int main(int argc, char** argv) {
         require(!button("LINK").getToggleState() && processor->getParameters()[3]->getValue() == 0.0f,
                 "Second Link click did not clear the light and native control");
         if (processor->getParameters().size() > 8) {
-        require(normalized(8)==0,"New instances must default to Offline");
-        button("LIVE").triggerClick(); pump();
-        require(normalized(8)==1,"Live switch did not enable adaptive mode");
-        juce::MemoryBlock liveState;
-        processor->getStateInformation(liveState);
-        button("LIVE").triggerClick(); pump();
-        require(normalized(8)==0,"Live switch did not return to Offline");
-        processor->setStateInformation(liveState.getData(),int(liveState.getSize())); pump();
-        require(normalized(8)==1,"Project recall lost Live mode");
-        set(8,0); pump();
+            auto& liveButton=button("LIVE");
+            require(normalized(8)==0&&!liveButton.getToggleState(),"New instances must default to Offline");
+            require(liveButton.isEnabled()==AdaptiveLatencySupport<VoxShift>::value,
+                    "Live editor availability differs from the native latency capability");
+            if constexpr (AdaptiveLatencySupport<VoxShift>::value) {
+                liveButton.triggerClick(); pump();
+                require(normalized(8)==1&&liveButton.getToggleState(),"Live switch did not enable adaptive mode");
+                juce::MemoryBlock liveState;
+                processor->getStateInformation(liveState);
+                liveButton.triggerClick(); pump();
+                require(normalized(8)==0&&!liveButton.getToggleState(),"Live switch did not return to Offline");
+                processor->setStateInformation(liveState.getData(),int(liveState.getSize())); pump();
+                require(normalized(8)==1&&liveButton.getToggleState(),"Project recall lost Live mode");
+                set(8,0); pump();
+            } else {
+                // Rolling has no immediate-output latency-policy API. The
+                // parameter's host/state compatibility is checked above;
+                // clicking its disabled editor control must change neither.
+                for (int attempt=0;attempt<2;++attempt) {
+                    liveButton.triggerClick(); pump();
+                    require(!liveButton.isEnabled()&&!liveButton.getToggleState()&&normalized(8)==0,
+                            "Disabled Live switch changed the selected renderer's control state");
+                }
+                std::cout << "PASS unsupported adaptive latency keeps Live disabled and ignores editor clicks; host/state compatibility checked separately\n";
+            }
         }
         button("BYPASS").triggerClick(); pump();
         require(button("BYPASS").getToggleState() && processor->getParameters()[7]->getValue() == 1.0f,

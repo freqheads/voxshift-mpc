@@ -1,0 +1,1550 @@
+{
+  "schema": "voxshift-mono-hybrid-adapter-result-v1",
+  "status": "five_commands_passed_native_hybrid_mono_adapter_scope",
+  "plan": {
+    "path": "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/evidence/mono-host/hybrid-adapter-plan02/plan.json",
+    "sha256": "5b4df5e485cb311542fa211a5700cbca937f490d94a03e8d0d0f4d3c1272dce0"
+  },
+  "tools": {
+    "package": "freqheads-dsp-lab",
+    "version": "1.2.0.dev36",
+    "source_commit": "3160e600016fb92effabd4c3dd222598dac817c8"
+  },
+  "commands": [
+    {
+      "ordinal": 0,
+      "argv": [
+        "/usr/bin/clang++",
+        "-fvisibility-inlines-hidden",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-Wall",
+        "-Wextra",
+        "-std=c++17",
+        "-O2",
+        "-fno-fast-math",
+        "-pthread",
+        "-isystem",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+        "-DVOXSHIFT_RESEARCH_SKIP_NON_R4_METADATA=1",
+        "-DVOXSHIFT_RESEARCH_ENVELOPE_MAGNITUDE_CACHE=1",
+        "-DVOXSHIFT_RESEARCH_SETTLED_GENERATION_READS=0",
+        "-DVOXSHIFT_RESEARCH_INTERVAL_CAPTURE_ONLY=0",
+        "-DVOXSHIFT_RESEARCH_NEGATIVE_DIFFERENCE_REPAIR=0",
+        "-DVOXSHIFT_RESEARCH_PREPARED_FLOAT_DELTAS=0",
+        "-DVOXSHIFT_RESEARCH_PAIRED_CACHE_EVALUATION=0",
+        "-DVOXSHIFT_RESEARCH_POWER_CACHE_EVALUATION=2",
+        "-DVOXSHIFT_RESEARCH_CACHE_OWNS_GEOMETRY=1",
+        "-DVOXSHIFT_RESEARCH_ENVELOPE_INTERIOR_WEIGHTS=1",
+        "-DVOXSHIFT_RESEARCH_PITCH_BACKEND=6",
+        "-DVOXSHIFT_RESEARCH_CAPTURE_ENVELOPE_PEAK_REUSE=1",
+        "-DVOXSHIFT_RESEARCH_TARGET_MAGNITUDE_REUSE=1",
+        "-DVOXSHIFT_RESEARCH_NATURAL_SOURCE_MAGNITUDE=1",
+        "-DVOXSHIFT_RESEARCH_COMPACT_RNE_SPLINE_FACTORS=1",
+        "-DVOXSHIFT_RESEARCH_NATURAL_SINGLE_DIVIDE=1",
+        "-DVOXSHIFT_RESEARCH_BOUNDED_NATURAL_EXP=1",
+        "-DVOXSHIFT_RESEARCH_CONTROL_RATIO_MEMO=1",
+        "-DVOXSHIFT_STUDIO_RENDERER=0",
+        "-DVOXSHIFT_GUIDED_STEREO_RENDERER=0",
+        "-DVOXSHIFT_RUNTIME_PROFILE=3",
+        "-DVOXSHIFT_RESEARCH_PAIRED_REAL_FFT=1",
+        "-DVOXSHIFT_RESEARCH_CACHED_READ_SESSION=1",
+        "-DVOXSHIFT_RESEARCH_BINARY_SOURCE_PRODUCT=0",
+        "-DVOXSHIFT_RESEARCH_CERTIFIED_PERIODIC=0",
+        "-DVOXSHIFT_RESEARCH_BATCHED_PITCH_STARTUP=1",
+        "-DVOXSHIFT_RESEARCH_BOUNDED_COMPLEX_MAGNITUDE=1",
+        "-DVOXSHIFT_RESEARCH_CROSSING_RESULT_SNAPSHOT=1",
+        "-DVOXSHIFT_HOST_PROFILE=0",
+        "-DVOXSHIFT_HYBRID_ANALYSIS_WORKER=1",
+        "-DVOXSHIFT_RESEARCH_AGREEMENT_CENTS_MEMO=1",
+        "-DVOXSHIFT_RESEARCH_HEAP_STAGED_SETUP=0",
+        "-I/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/framework",
+        "-I/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/plugins/VoxShift/src",
+        "-I/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/evidence/blocked-pitch/dropout42/source-clock63-controlled-plan02/freeze/include",
+        "-fPIC",
+        "-shared",
+        "-fvisibility=hidden",
+        "-dynamiclib",
+        "-MD",
+        "-MF",
+        "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/evidence/mono-host/hybrid-adapter-run01/library.d",
+        "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/plugins/VoxShift/src/VoxShift.cpp",
+        "-o",
+        "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-7j8buaed/voxshift-hybrid.dylib"
+      ],
+      "returncode": 0,
+      "stdout": {
+        "path": "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/evidence/mono-host/hybrid-adapter-run01/command0.stdout.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/evidence/mono-host/hybrid-adapter-run01/command0.stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "binary_sha256": "636abfe0e4552fa8e8fa2c5e57707be987792f9d5607dc94a2fd0bd14c5cda78",
+      "dependencies": {
+        "depfile_sha256": "6cd458d63fee3eda750f939655bb7e3f223c4a42e0be44b94ee6856885d611f6",
+        "runtime58_headers": {
+          "dsp_lab/runtime_pitch_neumaier.hpp": {
+            "sha256": "50184ad11b2b6bd6d9a0a4125cbb81d50d41a5463f4d1c113907abdc2a28782c",
+            "bytes": 59720
+          },
+          "dsp_lab/runtime_pitch.hpp": {
+            "sha256": "f14e39ef80b6ed0362702b4641a402b44ba116aa2ef1e91e02c7f53855a3b6ed",
+            "bytes": 14665
+          },
+          "dsp_lab/runtime_blocked_yin.hpp": {
+            "sha256": "93d49aaf828814023476cae04ea6b5a4b13135bfaa856d3fbd25f1f9ba912645",
+            "bytes": 17954
+          },
+          "dsp_lab/runtime_resampling_float.hpp": {
+            "sha256": "f8382f2562c3f79604e819aa4aea8bbb7d069bc559ee2074be71d2f5aa9cc97a",
+            "bytes": 69178
+          },
+          "dsp_lab/runtime_resampling.hpp": {
+            "sha256": "5beff57b6c62b3d6e06b6799c618de9789706d8d4e4409edb238a02ebbb1cf9b",
+            "bytes": 8771
+          },
+          "dsp_lab/runtime_delay.hpp": {
+            "sha256": "f316899ceb1f50aea5218088e51dc0b16f7e673bd56440083b70326f9927618e",
+            "bytes": 7958
+          },
+          "dsp_lab/runtime_certified_history.hpp": {
+            "sha256": "6c76f284455c523796cf3f0efb3800be50705b97c558ae3a2b6387b5cd42bcff",
+            "bytes": 8395
+          },
+          "dsp_lab/runtime_certified_periodic.hpp": {
+            "sha256": "a85bdb803e4a4d0936c6094fc8374c844a9bf5ddac467c1ff9b81730e3430b4d",
+            "bytes": 4347
+          },
+          "dsp_lab/runtime_resampling_coordinates.hpp": {
+            "sha256": "5b1a8216cde16aa54fac7ad2fb15f83f58efe8f4677e3db93752f5b7787b4a5c",
+            "bytes": 1918
+          },
+          "dsp_lab/runtime_cached_chebyshev_history.hpp": {
+            "sha256": "53b8a54b0da7555ac5b4aed0dcc8df6fd1164f7f3aa97138fc95d77d6cc7dcbf",
+            "bytes": 28277
+          },
+          "dsp_lab/runtime_cached_power9_history.hpp": {
+            "sha256": "5d9371c1d41b7dcabe2f61ba6deb80e6056f85f30b572fa8407b3f67973c8b61",
+            "bytes": 9427
+          },
+          "dsp_lab/runtime_power9_fir.hpp": {
+            "sha256": "5bb2398342f75bcb3f3b5342fd4419a97f933338ef7b8f77cf483aca4deb5bfd",
+            "bytes": 8634
+          },
+          "dsp_lab/runtime_fft.hpp": {
+            "sha256": "d5057c6d565673268d227895c7befe7b6dc361fcc87cab156c0ba432b86e81b3",
+            "bytes": 4310
+          },
+          "dsp_lab/runtime_dynamics.hpp": {
+            "sha256": "4a6236ea2270d8d3efb7a0e2ca9a3331b9d6ebc6808f059201d87b0d88783726",
+            "bytes": 2922
+          },
+          "dsp_lab/runtime_smoothing.hpp": {
+            "sha256": "604a824ec3980adf16dd5854e87f898e5eea53d26c53f58ade0cafb61301ad13",
+            "bytes": 2002
+          },
+          "dsp_lab/runtime_filters.hpp": {
+            "sha256": "8b2236875fa898af216e7ef222681804b16ab59a05d8b53aeb1ccb223df8dc26",
+            "bytes": 2782
+          },
+          "dsp_lab/runtime_spline.hpp": {
+            "sha256": "783c6e8a82026aada3bc75fe1cd357941f1179f5ddd7ed0f3a73400a88423ce0",
+            "bytes": 13042
+          },
+          "dsp_lab/runtime_bounded_hypot.hpp": {
+            "sha256": "1704233e38b2b9e37d92478031145c161ed6a55971f9940d180adbef32d3da60",
+            "bytes": 2560
+          },
+          "dsp_lab/runtime_bounded_exp.hpp": {
+            "sha256": "7e03f3471672680fc21de1f82133d4a63f604f2f191b8448aaba99673bdcc4d3",
+            "bytes": 9313
+          },
+          "dsp_lab/runtime_prepared_fft.hpp": {
+            "sha256": "4d4972cd5ce374cc274ab95bc16696d8dd2246394240dbd05d44f9b8c0d64d42",
+            "bytes": 6264
+          },
+          "dsp_lab/runtime_paired_real_fft.hpp": {
+            "sha256": "b05caa88442bffabd571405804fc2e4ecbec1a0a97fcc7c456a4ca75faa2e2a7",
+            "bytes": 6536
+          },
+          "dsp_lab/runtime_period_hints.hpp": {
+            "sha256": "5dcc077e719241373d8c58356f84ebb1766575167afce56517bd64184b5c7e22",
+            "bytes": 17264
+          },
+          "dsp_lab/runtime_exact_unary_cache.hpp": {
+            "sha256": "7a389b9cfef51f295067e24c0c30665ac7ea811dcd8965b49930f3056f23b7b0",
+            "bytes": 3217
+          },
+          "dsp_lab/rt_bounded_worker.hpp": {
+            "sha256": "23b105a1defd6ef4e692eb45425a17631ab913ff3aac48b385e8cbcac8805b5f",
+            "bytes": 7500
+          },
+          "dsp_lab/rt_spsc_queue.hpp": {
+            "sha256": "122cfddaa6a6bb87eaa6a6fdba75d2f706473da03f29d7c4fd83beb1dad8c70a",
+            "bytes": 3303
+          }
+        },
+        "actual_repo_sources": {
+          "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/plugins/VoxShift/src/VoxShift.cpp": {
+            "sha256": "a81fe4131b93f1e570716a04b01b122efbd1e913a63bf28eb67c313db1c76ae9",
+            "bytes": 45276
+          },
+          "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/framework/mpc_plugin.h": {
+            "sha256": "5d23a58bcb2b3b0641747835a7081c7891f8d159b07e78cd6db259fc074933fe",
+            "bytes": 56565
+          },
+          "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/framework/mpc_vst2_abi.h": {
+            "sha256": "92a6dd115535ed15f355790807543b48eeda5cb78a1918422ffae205b3ec786b",
+            "bytes": 16842
+          },
+          "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/framework/mpc_resources.h": {
+            "sha256": "fe6e8a06d565d661bbde8c36e5bac1476f22662cc05279372950aa3864bbf19f",
+            "bytes": 7894
+          },
+          "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/framework/mpc_mpe.h": {
+            "sha256": "e825a42345f3fc62307c8b39d9433b30efa87c505d02f32d2e2cee69cb3e8c35",
+            "bytes": 9601
+          },
+          "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/plugins/VoxShift/src/VoxShiftRenderer.h": {
+            "sha256": "cda15f3d07506044eebaea37e358addde8eafc7e5e30f1721d96aa15a8b3a71b",
+            "bytes": 4906
+          },
+          "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/plugins/VoxShift/src/VoxShiftRuntimePolicy.h": {
+            "sha256": "405be469fc454243f00eeb2aeff9bff1061cf0415bc00e8de425f3e9b5158594",
+            "bytes": 22560
+          },
+          "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/evidence/blocked-pitch/dropout42/source-clock63-controlled-plan02/freeze/include/dsp_lab/runtime_pitch_neumaier.hpp": {
+            "sha256": "50184ad11b2b6bd6d9a0a4125cbb81d50d41a5463f4d1c113907abdc2a28782c",
+            "bytes": 59720
+          },
+          "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/evidence/blocked-pitch/dropout42/source-clock63-controlled-plan02/freeze/include/dsp_lab/runtime_pitch.hpp": {
+            "sha256": "f14e39ef80b6ed0362702b4641a402b44ba116aa2ef1e91e02c7f53855a3b6ed",
+            "bytes": 14665
+          },
+          "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/evidence/blocked-pitch/dropout42/source-clock63-controlled-plan02/freeze/include/dsp_lab/runtime_blocked_yin.hpp": {
+            "sha256": "93d49aaf828814023476cae04ea6b5a4b13135bfaa856d3fbd25f1f9ba912645",
+            "bytes": 17954
+          },
+          "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/evidence/blocked-pitch/dropout42/source-clock63-controlled-plan02/freeze/include/dsp_lab/runtime_resampling_float.hpp": {
+            "sha256": "f8382f2562c3f79604e819aa4aea8bbb7d069bc559ee2074be71d2f5aa9cc97a",
+            "bytes": 69178
+          },
+          "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/evidence/blocked-pitch/dropout42/source-clock63-controlled-plan02/freeze/include/dsp_lab/runtime_resampling.hpp": {
+            "sha256": "5beff57b6c62b3d6e06b6799c618de9789706d8d4e4409edb238a02ebbb1cf9b",
+            "bytes": 8771
+          },
+          "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/evidence/blocked-pitch/dropout42/source-clock63-controlled-plan02/freeze/include/dsp_lab/runtime_delay.hpp": {
+            "sha256": "f316899ceb1f50aea5218088e51dc0b16f7e673bd56440083b70326f9927618e",
+            "bytes": 7958
+          },
+          "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/evidence/blocked-pitch/dropout42/source-clock63-controlled-plan02/freeze/include/dsp_lab/runtime_certified_history.hpp": {
+            "sha256": "6c76f284455c523796cf3f0efb3800be50705b97c558ae3a2b6387b5cd42bcff",
+            "bytes": 8395
+          },
+          "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/evidence/blocked-pitch/dropout42/source-clock63-controlled-plan02/freeze/include/dsp_lab/runtime_certified_periodic.hpp": {
+            "sha256": "a85bdb803e4a4d0936c6094fc8374c844a9bf5ddac467c1ff9b81730e3430b4d",
+            "bytes": 4347
+          },
+          "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/evidence/blocked-pitch/dropout42/source-clock63-controlled-plan02/freeze/include/dsp_lab/runtime_resampling_coordinates.hpp": {
+            "sha256": "5b1a8216cde16aa54fac7ad2fb15f83f58efe8f4677e3db93752f5b7787b4a5c",
+            "bytes": 1918
+          },
+          "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/evidence/blocked-pitch/dropout42/source-clock63-controlled-plan02/freeze/include/dsp_lab/runtime_cached_chebyshev_history.hpp": {
+            "sha256": "53b8a54b0da7555ac5b4aed0dcc8df6fd1164f7f3aa97138fc95d77d6cc7dcbf",
+            "bytes": 28277
+          },
+          "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/evidence/blocked-pitch/dropout42/source-clock63-controlled-plan02/freeze/include/dsp_lab/runtime_cached_power9_history.hpp": {
+            "sha256": "5d9371c1d41b7dcabe2f61ba6deb80e6056f85f30b572fa8407b3f67973c8b61",
+            "bytes": 9427
+          },
+          "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/evidence/blocked-pitch/dropout42/source-clock63-controlled-plan02/freeze/include/dsp_lab/runtime_power9_fir.hpp": {
+            "sha256": "5bb2398342f75bcb3f3b5342fd4419a97f933338ef7b8f77cf483aca4deb5bfd",
+            "bytes": 8634
+          },
+          "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/plugins/VoxShift/src/LowLatencyVoiceEngine.h": {
+            "sha256": "eae77c548c5c4c4675f9be63e9fbe2bf039c47b89435d5dc980645d8e62c5440",
+            "bytes": 107333
+          },
+          "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/plugins/VoxShift/src/VoiceEngine.h": {
+            "sha256": "75fd1fcc6235009c7e0b805fd84d4dfb80e9264b85f7379821663c5d0284a852",
+            "bytes": 27789
+          },
+          "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/evidence/blocked-pitch/dropout42/source-clock63-controlled-plan02/freeze/include/dsp_lab/runtime_fft.hpp": {
+            "sha256": "d5057c6d565673268d227895c7befe7b6dc361fcc87cab156c0ba432b86e81b3",
+            "bytes": 4310
+          },
+          "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/evidence/blocked-pitch/dropout42/source-clock63-controlled-plan02/freeze/include/dsp_lab/runtime_dynamics.hpp": {
+            "sha256": "4a6236ea2270d8d3efb7a0e2ca9a3331b9d6ebc6808f059201d87b0d88783726",
+            "bytes": 2922
+          },
+          "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/evidence/blocked-pitch/dropout42/source-clock63-controlled-plan02/freeze/include/dsp_lab/runtime_smoothing.hpp": {
+            "sha256": "604a824ec3980adf16dd5854e87f898e5eea53d26c53f58ade0cafb61301ad13",
+            "bytes": 2002
+          },
+          "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/evidence/blocked-pitch/dropout42/source-clock63-controlled-plan02/freeze/include/dsp_lab/runtime_filters.hpp": {
+            "sha256": "8b2236875fa898af216e7ef222681804b16ab59a05d8b53aeb1ccb223df8dc26",
+            "bytes": 2782
+          },
+          "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/plugins/VoxShift/src/PitchCorrectionGuard.h": {
+            "sha256": "d5cf0c7c272bc4a8669cd634a5b02131d2daa555ad011c0126994732b667fcb1",
+            "bytes": 20105
+          },
+          "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/plugins/VoxShift/src/CycleEnvelopePolicy.h": {
+            "sha256": "9952469ab956c39a72789e3495f76294162831ce4ac64632b28940b1cf88ea9c",
+            "bytes": 38969
+          },
+          "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/evidence/blocked-pitch/dropout42/source-clock63-controlled-plan02/freeze/include/dsp_lab/runtime_spline.hpp": {
+            "sha256": "783c6e8a82026aada3bc75fe1cd357941f1179f5ddd7ed0f3a73400a88423ce0",
+            "bytes": 13042
+          },
+          "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/evidence/blocked-pitch/dropout42/source-clock63-controlled-plan02/freeze/include/dsp_lab/runtime_bounded_hypot.hpp": {
+            "sha256": "1704233e38b2b9e37d92478031145c161ed6a55971f9940d180adbef32d3da60",
+            "bytes": 2560
+          },
+          "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/evidence/blocked-pitch/dropout42/source-clock63-controlled-plan02/freeze/include/dsp_lab/runtime_bounded_exp.hpp": {
+            "sha256": "7e03f3471672680fc21de1f82133d4a63f604f2f191b8448aaba99673bdcc4d3",
+            "bytes": 9313
+          },
+          "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/plugins/VoxShift/src/CycleTransformPolicy.h": {
+            "sha256": "5452d5101db49e69e18d62133232a2b377e8747b62b95c02572aafbfb7cf245a",
+            "bytes": 10177
+          },
+          "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/evidence/blocked-pitch/dropout42/source-clock63-controlled-plan02/freeze/include/dsp_lab/runtime_prepared_fft.hpp": {
+            "sha256": "4d4972cd5ce374cc274ab95bc16696d8dd2246394240dbd05d44f9b8c0d64d42",
+            "bytes": 6264
+          },
+          "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/evidence/blocked-pitch/dropout42/source-clock63-controlled-plan02/freeze/include/dsp_lab/runtime_paired_real_fft.hpp": {
+            "sha256": "b05caa88442bffabd571405804fc2e4ecbec1a0a97fcc7c456a4ca75faa2e2a7",
+            "bytes": 6536
+          },
+          "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/plugins/VoxShift/src/CyclePhasePolicy.h": {
+            "sha256": "5cfc1ec51d326f80acb1513ee095e704572b121ac467e24fb2a63569f35cd639",
+            "bytes": 7998
+          },
+          "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/plugins/VoxShift/src/CycleResidualPhasePolicy.h": {
+            "sha256": "824c85b1e440c78fb11121e10917734e864d3e6c1c7f6c42e45be9ab4bc29f77",
+            "bytes": 10702
+          },
+          "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/plugins/VoxShift/src/AdaptiveVoiceTracker.h": {
+            "sha256": "a049ffc11f0df3211e02a2f65f31b8915202a0562f218420a95a7c8a8c1d49cf",
+            "bytes": 24527
+          },
+          "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/evidence/blocked-pitch/dropout42/source-clock63-controlled-plan02/freeze/include/dsp_lab/runtime_period_hints.hpp": {
+            "sha256": "5dcc077e719241373d8c58356f84ebb1766575167afce56517bd64184b5c7e22",
+            "bytes": 17264
+          },
+          "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/evidence/blocked-pitch/dropout42/source-clock63-controlled-plan02/freeze/include/dsp_lab/runtime_exact_unary_cache.hpp": {
+            "sha256": "7a389b9cfef51f295067e24c0c30665ac7ea811dcd8965b49930f3056f23b7b0",
+            "bytes": 3217
+          },
+          "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/plugins/VoxShift/src/HybridVoiceTracker.h": {
+            "sha256": "d80a5fb1c53f72a6333278f917f14d7c40ed865e6a0798bdd85e5ddd1c4e9205",
+            "bytes": 35790
+          },
+          "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/evidence/blocked-pitch/dropout42/source-clock63-controlled-plan02/freeze/include/dsp_lab/rt_bounded_worker.hpp": {
+            "sha256": "23b105a1defd6ef4e692eb45425a17631ab913ff3aac48b385e8cbcac8805b5f",
+            "bytes": 7500
+          },
+          "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/evidence/blocked-pitch/dropout42/source-clock63-controlled-plan02/freeze/include/dsp_lab/rt_spsc_queue.hpp": {
+            "sha256": "122cfddaa6a6bb87eaa6a6fdba75d2f706473da03f29d7c4fd83beb1dad8c70a",
+            "bytes": 3303
+          },
+          "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/plugins/VoxShift/src/VoiceAnalysisReference.h": {
+            "sha256": "d1b75a7060bb8aea00e400711b677968791e0133ed6bf6dca497135ab615eed4",
+            "bytes": 9479
+          }
+        }
+      }
+    },
+    {
+      "ordinal": 1,
+      "argv": [
+        "/usr/bin/clang++",
+        "-std=c++17",
+        "-O2",
+        "-fno-fast-math",
+        "-isystem",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+        "-I/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/framework",
+        "-I/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/scripts/host-sim",
+        "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/scripts/host-sim/host_sim.cpp",
+        "-o",
+        "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-7j8buaed/host_sim"
+      ],
+      "returncode": 0,
+      "stdout": {
+        "path": "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/evidence/mono-host/hybrid-adapter-run01/command1.stdout.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/evidence/mono-host/hybrid-adapter-run01/command1.stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "binary_sha256": "8fa0b21cd0ee962b7f270dddfc40f9440bfa46549860c7abeb4d1d15575617e5"
+    },
+    {
+      "ordinal": 2,
+      "argv": [
+        "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-7j8buaed/host_sim",
+        "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-7j8buaed/voxshift-hybrid.dylib",
+        "describe"
+      ],
+      "returncode": 0,
+      "stdout": {
+        "path": "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/evidence/mono-host/hybrid-adapter-run01/command2.stdout.txt",
+        "sha256": "f2ba312e798c1ef1273ed6b978a3bb92aadaf2ba939079bd9fdc09925bcda45b"
+      },
+      "stderr": {
+        "path": "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/evidence/mono-host/hybrid-adapter-run01/command2.stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "ordinal": 3,
+      "argv": [
+        "/usr/bin/clang++",
+        "-std=c++17",
+        "-O2",
+        "-fno-fast-math",
+        "-pthread",
+        "-isystem",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+        "-DVOXSHIFT_RESEARCH_SKIP_NON_R4_METADATA=1",
+        "-DVOXSHIFT_RESEARCH_ENVELOPE_MAGNITUDE_CACHE=1",
+        "-DVOXSHIFT_RESEARCH_SETTLED_GENERATION_READS=0",
+        "-DVOXSHIFT_RESEARCH_INTERVAL_CAPTURE_ONLY=0",
+        "-DVOXSHIFT_RESEARCH_NEGATIVE_DIFFERENCE_REPAIR=0",
+        "-DVOXSHIFT_RESEARCH_PREPARED_FLOAT_DELTAS=0",
+        "-DVOXSHIFT_RESEARCH_PAIRED_CACHE_EVALUATION=0",
+        "-DVOXSHIFT_RESEARCH_POWER_CACHE_EVALUATION=2",
+        "-DVOXSHIFT_RESEARCH_CACHE_OWNS_GEOMETRY=1",
+        "-DVOXSHIFT_RESEARCH_ENVELOPE_INTERIOR_WEIGHTS=1",
+        "-DVOXSHIFT_RESEARCH_PITCH_BACKEND=6",
+        "-DVOXSHIFT_RESEARCH_CAPTURE_ENVELOPE_PEAK_REUSE=1",
+        "-DVOXSHIFT_RESEARCH_TARGET_MAGNITUDE_REUSE=1",
+        "-DVOXSHIFT_RESEARCH_NATURAL_SOURCE_MAGNITUDE=1",
+        "-DVOXSHIFT_RESEARCH_COMPACT_RNE_SPLINE_FACTORS=1",
+        "-DVOXSHIFT_RESEARCH_NATURAL_SINGLE_DIVIDE=1",
+        "-DVOXSHIFT_RESEARCH_BOUNDED_NATURAL_EXP=1",
+        "-DVOXSHIFT_RESEARCH_CONTROL_RATIO_MEMO=1",
+        "-DVOXSHIFT_STUDIO_RENDERER=0",
+        "-DVOXSHIFT_GUIDED_STEREO_RENDERER=0",
+        "-DVOXSHIFT_RUNTIME_PROFILE=3",
+        "-DVOXSHIFT_RESEARCH_PAIRED_REAL_FFT=1",
+        "-DVOXSHIFT_RESEARCH_CACHED_READ_SESSION=1",
+        "-DVOXSHIFT_RESEARCH_BINARY_SOURCE_PRODUCT=0",
+        "-DVOXSHIFT_RESEARCH_CERTIFIED_PERIODIC=0",
+        "-DVOXSHIFT_RESEARCH_BATCHED_PITCH_STARTUP=1",
+        "-DVOXSHIFT_RESEARCH_BOUNDED_COMPLEX_MAGNITUDE=1",
+        "-DVOXSHIFT_RESEARCH_CROSSING_RESULT_SNAPSHOT=1",
+        "-DVOXSHIFT_HOST_PROFILE=0",
+        "-DVOXSHIFT_HYBRID_ANALYSIS_WORKER=1",
+        "-DVOXSHIFT_RESEARCH_AGREEMENT_CENTS_MEMO=1",
+        "-DVOXSHIFT_RESEARCH_HEAP_STAGED_SETUP=0",
+        "-I/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/framework",
+        "-I/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/plugins/VoxShift/src",
+        "-I/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/evidence/blocked-pitch/dropout42/source-clock63-controlled-plan02/freeze/include",
+        "-MD",
+        "-MF",
+        "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/evidence/mono-host/hybrid-adapter-run01/probe.d",
+        "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/research/mono-host/hybrid-adapter-probe.cpp",
+        "-o",
+        "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-7j8buaed/hybrid-adapter-probe"
+      ],
+      "returncode": 0,
+      "stdout": {
+        "path": "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/evidence/mono-host/hybrid-adapter-run01/command3.stdout.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/evidence/mono-host/hybrid-adapter-run01/command3.stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "binary_sha256": "684d289ce67502d5556aeb73cfdfbe8ec04f5d3c67232a0de2091981ae9ce679",
+      "dependencies": {
+        "depfile_sha256": "fa4e61c988c67cd48c558a654038fa6c3a48d11391626b33231697275fe57a54",
+        "runtime58_headers": {
+          "dsp_lab/runtime_pitch_neumaier.hpp": {
+            "sha256": "50184ad11b2b6bd6d9a0a4125cbb81d50d41a5463f4d1c113907abdc2a28782c",
+            "bytes": 59720
+          },
+          "dsp_lab/runtime_pitch.hpp": {
+            "sha256": "f14e39ef80b6ed0362702b4641a402b44ba116aa2ef1e91e02c7f53855a3b6ed",
+            "bytes": 14665
+          },
+          "dsp_lab/runtime_blocked_yin.hpp": {
+            "sha256": "93d49aaf828814023476cae04ea6b5a4b13135bfaa856d3fbd25f1f9ba912645",
+            "bytes": 17954
+          },
+          "dsp_lab/runtime_resampling_float.hpp": {
+            "sha256": "f8382f2562c3f79604e819aa4aea8bbb7d069bc559ee2074be71d2f5aa9cc97a",
+            "bytes": 69178
+          },
+          "dsp_lab/runtime_resampling.hpp": {
+            "sha256": "5beff57b6c62b3d6e06b6799c618de9789706d8d4e4409edb238a02ebbb1cf9b",
+            "bytes": 8771
+          },
+          "dsp_lab/runtime_delay.hpp": {
+            "sha256": "f316899ceb1f50aea5218088e51dc0b16f7e673bd56440083b70326f9927618e",
+            "bytes": 7958
+          },
+          "dsp_lab/runtime_certified_history.hpp": {
+            "sha256": "6c76f284455c523796cf3f0efb3800be50705b97c558ae3a2b6387b5cd42bcff",
+            "bytes": 8395
+          },
+          "dsp_lab/runtime_certified_periodic.hpp": {
+            "sha256": "a85bdb803e4a4d0936c6094fc8374c844a9bf5ddac467c1ff9b81730e3430b4d",
+            "bytes": 4347
+          },
+          "dsp_lab/runtime_resampling_coordinates.hpp": {
+            "sha256": "5b1a8216cde16aa54fac7ad2fb15f83f58efe8f4677e3db93752f5b7787b4a5c",
+            "bytes": 1918
+          },
+          "dsp_lab/runtime_cached_chebyshev_history.hpp": {
+            "sha256": "53b8a54b0da7555ac5b4aed0dcc8df6fd1164f7f3aa97138fc95d77d6cc7dcbf",
+            "bytes": 28277
+          },
+          "dsp_lab/runtime_cached_power9_history.hpp": {
+            "sha256": "5d9371c1d41b7dcabe2f61ba6deb80e6056f85f30b572fa8407b3f67973c8b61",
+            "bytes": 9427
+          },
+          "dsp_lab/runtime_power9_fir.hpp": {
+            "sha256": "5bb2398342f75bcb3f3b5342fd4419a97f933338ef7b8f77cf483aca4deb5bfd",
+            "bytes": 8634
+          },
+          "dsp_lab/runtime_fft.hpp": {
+            "sha256": "d5057c6d565673268d227895c7befe7b6dc361fcc87cab156c0ba432b86e81b3",
+            "bytes": 4310
+          },
+          "dsp_lab/runtime_dynamics.hpp": {
+            "sha256": "4a6236ea2270d8d3efb7a0e2ca9a3331b9d6ebc6808f059201d87b0d88783726",
+            "bytes": 2922
+          },
+          "dsp_lab/runtime_smoothing.hpp": {
+            "sha256": "604a824ec3980adf16dd5854e87f898e5eea53d26c53f58ade0cafb61301ad13",
+            "bytes": 2002
+          },
+          "dsp_lab/runtime_filters.hpp": {
+            "sha256": "8b2236875fa898af216e7ef222681804b16ab59a05d8b53aeb1ccb223df8dc26",
+            "bytes": 2782
+          },
+          "dsp_lab/runtime_spline.hpp": {
+            "sha256": "783c6e8a82026aada3bc75fe1cd357941f1179f5ddd7ed0f3a73400a88423ce0",
+            "bytes": 13042
+          },
+          "dsp_lab/runtime_bounded_hypot.hpp": {
+            "sha256": "1704233e38b2b9e37d92478031145c161ed6a55971f9940d180adbef32d3da60",
+            "bytes": 2560
+          },
+          "dsp_lab/runtime_bounded_exp.hpp": {
+            "sha256": "7e03f3471672680fc21de1f82133d4a63f604f2f191b8448aaba99673bdcc4d3",
+            "bytes": 9313
+          },
+          "dsp_lab/runtime_prepared_fft.hpp": {
+            "sha256": "4d4972cd5ce374cc274ab95bc16696d8dd2246394240dbd05d44f9b8c0d64d42",
+            "bytes": 6264
+          },
+          "dsp_lab/runtime_paired_real_fft.hpp": {
+            "sha256": "b05caa88442bffabd571405804fc2e4ecbec1a0a97fcc7c456a4ca75faa2e2a7",
+            "bytes": 6536
+          },
+          "dsp_lab/runtime_period_hints.hpp": {
+            "sha256": "5dcc077e719241373d8c58356f84ebb1766575167afce56517bd64184b5c7e22",
+            "bytes": 17264
+          },
+          "dsp_lab/runtime_exact_unary_cache.hpp": {
+            "sha256": "7a389b9cfef51f295067e24c0c30665ac7ea811dcd8965b49930f3056f23b7b0",
+            "bytes": 3217
+          },
+          "dsp_lab/rt_bounded_worker.hpp": {
+            "sha256": "23b105a1defd6ef4e692eb45425a17631ab913ff3aac48b385e8cbcac8805b5f",
+            "bytes": 7500
+          },
+          "dsp_lab/rt_spsc_queue.hpp": {
+            "sha256": "122cfddaa6a6bb87eaa6a6fdba75d2f706473da03f29d7c4fd83beb1dad8c70a",
+            "bytes": 3303
+          }
+        },
+        "actual_repo_sources": {
+          "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/research/mono-host/hybrid-adapter-probe.cpp": {
+            "sha256": "25958d07a8240769263cfc8601ad733ff0dd9b7cfb094e401881b2f6f12e42a1",
+            "bytes": 2694
+          },
+          "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/framework/mpc_plugin.h": {
+            "sha256": "5d23a58bcb2b3b0641747835a7081c7891f8d159b07e78cd6db259fc074933fe",
+            "bytes": 56565
+          },
+          "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/framework/mpc_vst2_abi.h": {
+            "sha256": "92a6dd115535ed15f355790807543b48eeda5cb78a1918422ffae205b3ec786b",
+            "bytes": 16842
+          },
+          "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/framework/mpc_resources.h": {
+            "sha256": "fe6e8a06d565d661bbde8c36e5bac1476f22662cc05279372950aa3864bbf19f",
+            "bytes": 7894
+          },
+          "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/framework/mpc_mpe.h": {
+            "sha256": "e825a42345f3fc62307c8b39d9433b30efa87c505d02f32d2e2cee69cb3e8c35",
+            "bytes": 9601
+          },
+          "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/plugins/VoxShift/src/VoxShift.cpp": {
+            "sha256": "a81fe4131b93f1e570716a04b01b122efbd1e913a63bf28eb67c313db1c76ae9",
+            "bytes": 45276
+          },
+          "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/plugins/VoxShift/src/VoxShiftRenderer.h": {
+            "sha256": "cda15f3d07506044eebaea37e358addde8eafc7e5e30f1721d96aa15a8b3a71b",
+            "bytes": 4906
+          },
+          "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/plugins/VoxShift/src/VoxShiftRuntimePolicy.h": {
+            "sha256": "405be469fc454243f00eeb2aeff9bff1061cf0415bc00e8de425f3e9b5158594",
+            "bytes": 22560
+          },
+          "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/evidence/blocked-pitch/dropout42/source-clock63-controlled-plan02/freeze/include/dsp_lab/runtime_pitch_neumaier.hpp": {
+            "sha256": "50184ad11b2b6bd6d9a0a4125cbb81d50d41a5463f4d1c113907abdc2a28782c",
+            "bytes": 59720
+          },
+          "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/evidence/blocked-pitch/dropout42/source-clock63-controlled-plan02/freeze/include/dsp_lab/runtime_pitch.hpp": {
+            "sha256": "f14e39ef80b6ed0362702b4641a402b44ba116aa2ef1e91e02c7f53855a3b6ed",
+            "bytes": 14665
+          },
+          "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/evidence/blocked-pitch/dropout42/source-clock63-controlled-plan02/freeze/include/dsp_lab/runtime_blocked_yin.hpp": {
+            "sha256": "93d49aaf828814023476cae04ea6b5a4b13135bfaa856d3fbd25f1f9ba912645",
+            "bytes": 17954
+          },
+          "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/evidence/blocked-pitch/dropout42/source-clock63-controlled-plan02/freeze/include/dsp_lab/runtime_resampling_float.hpp": {
+            "sha256": "f8382f2562c3f79604e819aa4aea8bbb7d069bc559ee2074be71d2f5aa9cc97a",
+            "bytes": 69178
+          },
+          "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/evidence/blocked-pitch/dropout42/source-clock63-controlled-plan02/freeze/include/dsp_lab/runtime_resampling.hpp": {
+            "sha256": "5beff57b6c62b3d6e06b6799c618de9789706d8d4e4409edb238a02ebbb1cf9b",
+            "bytes": 8771
+          },
+          "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/evidence/blocked-pitch/dropout42/source-clock63-controlled-plan02/freeze/include/dsp_lab/runtime_delay.hpp": {
+            "sha256": "f316899ceb1f50aea5218088e51dc0b16f7e673bd56440083b70326f9927618e",
+            "bytes": 7958
+          },
+          "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/evidence/blocked-pitch/dropout42/source-clock63-controlled-plan02/freeze/include/dsp_lab/runtime_certified_history.hpp": {
+            "sha256": "6c76f284455c523796cf3f0efb3800be50705b97c558ae3a2b6387b5cd42bcff",
+            "bytes": 8395
+          },
+          "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/evidence/blocked-pitch/dropout42/source-clock63-controlled-plan02/freeze/include/dsp_lab/runtime_certified_periodic.hpp": {
+            "sha256": "a85bdb803e4a4d0936c6094fc8374c844a9bf5ddac467c1ff9b81730e3430b4d",
+            "bytes": 4347
+          },
+          "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/evidence/blocked-pitch/dropout42/source-clock63-controlled-plan02/freeze/include/dsp_lab/runtime_resampling_coordinates.hpp": {
+            "sha256": "5b1a8216cde16aa54fac7ad2fb15f83f58efe8f4677e3db93752f5b7787b4a5c",
+            "bytes": 1918
+          },
+          "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/evidence/blocked-pitch/dropout42/source-clock63-controlled-plan02/freeze/include/dsp_lab/runtime_cached_chebyshev_history.hpp": {
+            "sha256": "53b8a54b0da7555ac5b4aed0dcc8df6fd1164f7f3aa97138fc95d77d6cc7dcbf",
+            "bytes": 28277
+          },
+          "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/evidence/blocked-pitch/dropout42/source-clock63-controlled-plan02/freeze/include/dsp_lab/runtime_cached_power9_history.hpp": {
+            "sha256": "5d9371c1d41b7dcabe2f61ba6deb80e6056f85f30b572fa8407b3f67973c8b61",
+            "bytes": 9427
+          },
+          "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/evidence/blocked-pitch/dropout42/source-clock63-controlled-plan02/freeze/include/dsp_lab/runtime_power9_fir.hpp": {
+            "sha256": "5bb2398342f75bcb3f3b5342fd4419a97f933338ef7b8f77cf483aca4deb5bfd",
+            "bytes": 8634
+          },
+          "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/plugins/VoxShift/src/LowLatencyVoiceEngine.h": {
+            "sha256": "eae77c548c5c4c4675f9be63e9fbe2bf039c47b89435d5dc980645d8e62c5440",
+            "bytes": 107333
+          },
+          "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/plugins/VoxShift/src/VoiceEngine.h": {
+            "sha256": "75fd1fcc6235009c7e0b805fd84d4dfb80e9264b85f7379821663c5d0284a852",
+            "bytes": 27789
+          },
+          "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/evidence/blocked-pitch/dropout42/source-clock63-controlled-plan02/freeze/include/dsp_lab/runtime_fft.hpp": {
+            "sha256": "d5057c6d565673268d227895c7befe7b6dc361fcc87cab156c0ba432b86e81b3",
+            "bytes": 4310
+          },
+          "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/evidence/blocked-pitch/dropout42/source-clock63-controlled-plan02/freeze/include/dsp_lab/runtime_dynamics.hpp": {
+            "sha256": "4a6236ea2270d8d3efb7a0e2ca9a3331b9d6ebc6808f059201d87b0d88783726",
+            "bytes": 2922
+          },
+          "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/evidence/blocked-pitch/dropout42/source-clock63-controlled-plan02/freeze/include/dsp_lab/runtime_smoothing.hpp": {
+            "sha256": "604a824ec3980adf16dd5854e87f898e5eea53d26c53f58ade0cafb61301ad13",
+            "bytes": 2002
+          },
+          "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/evidence/blocked-pitch/dropout42/source-clock63-controlled-plan02/freeze/include/dsp_lab/runtime_filters.hpp": {
+            "sha256": "8b2236875fa898af216e7ef222681804b16ab59a05d8b53aeb1ccb223df8dc26",
+            "bytes": 2782
+          },
+          "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/plugins/VoxShift/src/PitchCorrectionGuard.h": {
+            "sha256": "d5cf0c7c272bc4a8669cd634a5b02131d2daa555ad011c0126994732b667fcb1",
+            "bytes": 20105
+          },
+          "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/plugins/VoxShift/src/CycleEnvelopePolicy.h": {
+            "sha256": "9952469ab956c39a72789e3495f76294162831ce4ac64632b28940b1cf88ea9c",
+            "bytes": 38969
+          },
+          "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/evidence/blocked-pitch/dropout42/source-clock63-controlled-plan02/freeze/include/dsp_lab/runtime_spline.hpp": {
+            "sha256": "783c6e8a82026aada3bc75fe1cd357941f1179f5ddd7ed0f3a73400a88423ce0",
+            "bytes": 13042
+          },
+          "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/evidence/blocked-pitch/dropout42/source-clock63-controlled-plan02/freeze/include/dsp_lab/runtime_bounded_hypot.hpp": {
+            "sha256": "1704233e38b2b9e37d92478031145c161ed6a55971f9940d180adbef32d3da60",
+            "bytes": 2560
+          },
+          "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/evidence/blocked-pitch/dropout42/source-clock63-controlled-plan02/freeze/include/dsp_lab/runtime_bounded_exp.hpp": {
+            "sha256": "7e03f3471672680fc21de1f82133d4a63f604f2f191b8448aaba99673bdcc4d3",
+            "bytes": 9313
+          },
+          "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/plugins/VoxShift/src/CycleTransformPolicy.h": {
+            "sha256": "5452d5101db49e69e18d62133232a2b377e8747b62b95c02572aafbfb7cf245a",
+            "bytes": 10177
+          },
+          "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/evidence/blocked-pitch/dropout42/source-clock63-controlled-plan02/freeze/include/dsp_lab/runtime_prepared_fft.hpp": {
+            "sha256": "4d4972cd5ce374cc274ab95bc16696d8dd2246394240dbd05d44f9b8c0d64d42",
+            "bytes": 6264
+          },
+          "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/evidence/blocked-pitch/dropout42/source-clock63-controlled-plan02/freeze/include/dsp_lab/runtime_paired_real_fft.hpp": {
+            "sha256": "b05caa88442bffabd571405804fc2e4ecbec1a0a97fcc7c456a4ca75faa2e2a7",
+            "bytes": 6536
+          },
+          "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/plugins/VoxShift/src/CyclePhasePolicy.h": {
+            "sha256": "5cfc1ec51d326f80acb1513ee095e704572b121ac467e24fb2a63569f35cd639",
+            "bytes": 7998
+          },
+          "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/plugins/VoxShift/src/CycleResidualPhasePolicy.h": {
+            "sha256": "824c85b1e440c78fb11121e10917734e864d3e6c1c7f6c42e45be9ab4bc29f77",
+            "bytes": 10702
+          },
+          "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/plugins/VoxShift/src/AdaptiveVoiceTracker.h": {
+            "sha256": "a049ffc11f0df3211e02a2f65f31b8915202a0562f218420a95a7c8a8c1d49cf",
+            "bytes": 24527
+          },
+          "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/evidence/blocked-pitch/dropout42/source-clock63-controlled-plan02/freeze/include/dsp_lab/runtime_period_hints.hpp": {
+            "sha256": "5dcc077e719241373d8c58356f84ebb1766575167afce56517bd64184b5c7e22",
+            "bytes": 17264
+          },
+          "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/evidence/blocked-pitch/dropout42/source-clock63-controlled-plan02/freeze/include/dsp_lab/runtime_exact_unary_cache.hpp": {
+            "sha256": "7a389b9cfef51f295067e24c0c30665ac7ea811dcd8965b49930f3056f23b7b0",
+            "bytes": 3217
+          },
+          "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/plugins/VoxShift/src/HybridVoiceTracker.h": {
+            "sha256": "d80a5fb1c53f72a6333278f917f14d7c40ed865e6a0798bdd85e5ddd1c4e9205",
+            "bytes": 35790
+          },
+          "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/evidence/blocked-pitch/dropout42/source-clock63-controlled-plan02/freeze/include/dsp_lab/rt_bounded_worker.hpp": {
+            "sha256": "23b105a1defd6ef4e692eb45425a17631ab913ff3aac48b385e8cbcac8805b5f",
+            "bytes": 7500
+          },
+          "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/evidence/blocked-pitch/dropout42/source-clock63-controlled-plan02/freeze/include/dsp_lab/rt_spsc_queue.hpp": {
+            "sha256": "122cfddaa6a6bb87eaa6a6fdba75d2f706473da03f29d7c4fd83beb1dad8c70a",
+            "bytes": 3303
+          },
+          "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/plugins/VoxShift/src/VoiceAnalysisReference.h": {
+            "sha256": "d1b75a7060bb8aea00e400711b677968791e0133ed6bf6dca497135ab615eed4",
+            "bytes": 9479
+          }
+        }
+      }
+    },
+    {
+      "ordinal": 4,
+      "argv": [
+        "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-7j8buaed/hybrid-adapter-probe"
+      ],
+      "returncode": 0,
+      "stdout": {
+        "path": "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/evidence/mono-host/hybrid-adapter-run01/command4.stdout.txt",
+        "sha256": "f9cff08ab3ceb7902ba19d67e4e062b5853c2b21eabc002c718b331dcd8e8d4b"
+      },
+      "stderr": {
+        "path": "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/evidence/mono-host/hybrid-adapter-run01/command4.stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "checks": [
+    {
+      "label": "Exact released plan02",
+      "passed": true
+    },
+    {
+      "label": "Immutable tools316",
+      "passed": true
+    },
+    {
+      "label": "Bound input /Users/cnolet/Documents/ChatGPT/VoxShift Plugin/plugins/VoxShift/src/AdaptiveVoiceTracker.h",
+      "passed": true
+    },
+    {
+      "label": "Bound input /Users/cnolet/Documents/ChatGPT/VoxShift Plugin/plugins/VoxShift/src/CycleEnvelopePolicy.h",
+      "passed": true
+    },
+    {
+      "label": "Bound input /Users/cnolet/Documents/ChatGPT/VoxShift Plugin/plugins/VoxShift/src/CyclePhasePolicy.h",
+      "passed": true
+    },
+    {
+      "label": "Bound input /Users/cnolet/Documents/ChatGPT/VoxShift Plugin/plugins/VoxShift/src/CycleResidualPhasePolicy.h",
+      "passed": true
+    },
+    {
+      "label": "Bound input /Users/cnolet/Documents/ChatGPT/VoxShift Plugin/plugins/VoxShift/src/CycleTransformPolicy.h",
+      "passed": true
+    },
+    {
+      "label": "Bound input /Users/cnolet/Documents/ChatGPT/VoxShift Plugin/plugins/VoxShift/src/GuidedStereoRealtimeEngine.h",
+      "passed": true
+    },
+    {
+      "label": "Bound input /Users/cnolet/Documents/ChatGPT/VoxShift Plugin/plugins/VoxShift/src/HybridVoiceTracker.h",
+      "passed": true
+    },
+    {
+      "label": "Bound input /Users/cnolet/Documents/ChatGPT/VoxShift Plugin/plugins/VoxShift/src/InnovationFormantPolicy.h",
+      "passed": true
+    },
+    {
+      "label": "Bound input /Users/cnolet/Documents/ChatGPT/VoxShift Plugin/plugins/VoxShift/src/LowLatencyVoiceEngine.h",
+      "passed": true
+    },
+    {
+      "label": "Bound input /Users/cnolet/Documents/ChatGPT/VoxShift Plugin/plugins/VoxShift/src/PitchCorrectionGuard.h",
+      "passed": true
+    },
+    {
+      "label": "Bound input /Users/cnolet/Documents/ChatGPT/VoxShift Plugin/plugins/VoxShift/src/VoiceAnalysisReference.h",
+      "passed": true
+    },
+    {
+      "label": "Bound input /Users/cnolet/Documents/ChatGPT/VoxShift Plugin/plugins/VoxShift/src/VoiceEngine.h",
+      "passed": true
+    },
+    {
+      "label": "Bound input /Users/cnolet/Documents/ChatGPT/VoxShift Plugin/plugins/VoxShift/src/VoxShift.cpp",
+      "passed": true
+    },
+    {
+      "label": "Bound input /Users/cnolet/Documents/ChatGPT/VoxShift Plugin/plugins/VoxShift/src/VoxShiftHostProfile.h",
+      "passed": true
+    },
+    {
+      "label": "Bound input /Users/cnolet/Documents/ChatGPT/VoxShift Plugin/plugins/VoxShift/src/VoxShiftRenderer.h",
+      "passed": true
+    },
+    {
+      "label": "Bound input /Users/cnolet/Documents/ChatGPT/VoxShift Plugin/plugins/VoxShift/src/VoxShiftRuntimePolicy.h",
+      "passed": true
+    },
+    {
+      "label": "Bound input /Users/cnolet/Documents/ChatGPT/VoxShift Plugin/framework/mpc_plugin.h",
+      "passed": true
+    },
+    {
+      "label": "Bound input /Users/cnolet/Documents/ChatGPT/VoxShift Plugin/framework/mpc_vst2_abi.h",
+      "passed": true
+    },
+    {
+      "label": "Bound input /Users/cnolet/Documents/ChatGPT/VoxShift Plugin/scripts/host-sim/host_sim.cpp",
+      "passed": true
+    },
+    {
+      "label": "Bound input /Users/cnolet/Documents/ChatGPT/VoxShift Plugin/research/mono-host/hybrid-adapter-probe.cpp",
+      "passed": true
+    },
+    {
+      "label": "Bound input /usr/bin/clang++",
+      "passed": true
+    },
+    {
+      "label": "Exact runtime58/65 header inventory",
+      "passed": true
+    },
+    {
+      "label": "SDK macOS entry exports retained",
+      "passed": true
+    },
+    {
+      "label": "Selected runtime dependency dsp_lab/runtime_pitch_neumaier.hpp",
+      "passed": true
+    },
+    {
+      "label": "Selected runtime dependency dsp_lab/runtime_pitch.hpp",
+      "passed": true
+    },
+    {
+      "label": "Selected runtime dependency dsp_lab/runtime_blocked_yin.hpp",
+      "passed": true
+    },
+    {
+      "label": "Selected runtime dependency dsp_lab/runtime_resampling_float.hpp",
+      "passed": true
+    },
+    {
+      "label": "Selected runtime dependency dsp_lab/runtime_resampling.hpp",
+      "passed": true
+    },
+    {
+      "label": "Selected runtime dependency dsp_lab/runtime_delay.hpp",
+      "passed": true
+    },
+    {
+      "label": "Selected runtime dependency dsp_lab/runtime_certified_history.hpp",
+      "passed": true
+    },
+    {
+      "label": "Selected runtime dependency dsp_lab/runtime_certified_periodic.hpp",
+      "passed": true
+    },
+    {
+      "label": "Selected runtime dependency dsp_lab/runtime_resampling_coordinates.hpp",
+      "passed": true
+    },
+    {
+      "label": "Selected runtime dependency dsp_lab/runtime_cached_chebyshev_history.hpp",
+      "passed": true
+    },
+    {
+      "label": "Selected runtime dependency dsp_lab/runtime_cached_power9_history.hpp",
+      "passed": true
+    },
+    {
+      "label": "Selected runtime dependency dsp_lab/runtime_power9_fir.hpp",
+      "passed": true
+    },
+    {
+      "label": "Selected runtime dependency dsp_lab/runtime_fft.hpp",
+      "passed": true
+    },
+    {
+      "label": "Selected runtime dependency dsp_lab/runtime_dynamics.hpp",
+      "passed": true
+    },
+    {
+      "label": "Selected runtime dependency dsp_lab/runtime_smoothing.hpp",
+      "passed": true
+    },
+    {
+      "label": "Selected runtime dependency dsp_lab/runtime_filters.hpp",
+      "passed": true
+    },
+    {
+      "label": "Selected runtime dependency dsp_lab/runtime_spline.hpp",
+      "passed": true
+    },
+    {
+      "label": "Selected runtime dependency dsp_lab/runtime_bounded_hypot.hpp",
+      "passed": true
+    },
+    {
+      "label": "Selected runtime dependency dsp_lab/runtime_bounded_exp.hpp",
+      "passed": true
+    },
+    {
+      "label": "Selected runtime dependency dsp_lab/runtime_prepared_fft.hpp",
+      "passed": true
+    },
+    {
+      "label": "Selected runtime dependency dsp_lab/runtime_paired_real_fft.hpp",
+      "passed": true
+    },
+    {
+      "label": "Selected runtime dependency dsp_lab/runtime_period_hints.hpp",
+      "passed": true
+    },
+    {
+      "label": "Selected runtime dependency dsp_lab/runtime_exact_unary_cache.hpp",
+      "passed": true
+    },
+    {
+      "label": "Selected runtime dependency dsp_lab/rt_bounded_worker.hpp",
+      "passed": true
+    },
+    {
+      "label": "Selected runtime dependency dsp_lab/rt_spsc_queue.hpp",
+      "passed": true
+    },
+    {
+      "label": "Actual production processor and selected runtime dependencies",
+      "passed": true
+    },
+    {
+      "label": "Native2x2/14parameters/7programs",
+      "passed": true
+    },
+    {
+      "label": "Stable14 parameter IDs/order",
+      "passed": true
+    },
+    {
+      "label": "Selected runtime dependency dsp_lab/runtime_pitch_neumaier.hpp",
+      "passed": true
+    },
+    {
+      "label": "Selected runtime dependency dsp_lab/runtime_pitch.hpp",
+      "passed": true
+    },
+    {
+      "label": "Selected runtime dependency dsp_lab/runtime_blocked_yin.hpp",
+      "passed": true
+    },
+    {
+      "label": "Selected runtime dependency dsp_lab/runtime_resampling_float.hpp",
+      "passed": true
+    },
+    {
+      "label": "Selected runtime dependency dsp_lab/runtime_resampling.hpp",
+      "passed": true
+    },
+    {
+      "label": "Selected runtime dependency dsp_lab/runtime_delay.hpp",
+      "passed": true
+    },
+    {
+      "label": "Selected runtime dependency dsp_lab/runtime_certified_history.hpp",
+      "passed": true
+    },
+    {
+      "label": "Selected runtime dependency dsp_lab/runtime_certified_periodic.hpp",
+      "passed": true
+    },
+    {
+      "label": "Selected runtime dependency dsp_lab/runtime_resampling_coordinates.hpp",
+      "passed": true
+    },
+    {
+      "label": "Selected runtime dependency dsp_lab/runtime_cached_chebyshev_history.hpp",
+      "passed": true
+    },
+    {
+      "label": "Selected runtime dependency dsp_lab/runtime_cached_power9_history.hpp",
+      "passed": true
+    },
+    {
+      "label": "Selected runtime dependency dsp_lab/runtime_power9_fir.hpp",
+      "passed": true
+    },
+    {
+      "label": "Selected runtime dependency dsp_lab/runtime_fft.hpp",
+      "passed": true
+    },
+    {
+      "label": "Selected runtime dependency dsp_lab/runtime_dynamics.hpp",
+      "passed": true
+    },
+    {
+      "label": "Selected runtime dependency dsp_lab/runtime_smoothing.hpp",
+      "passed": true
+    },
+    {
+      "label": "Selected runtime dependency dsp_lab/runtime_filters.hpp",
+      "passed": true
+    },
+    {
+      "label": "Selected runtime dependency dsp_lab/runtime_spline.hpp",
+      "passed": true
+    },
+    {
+      "label": "Selected runtime dependency dsp_lab/runtime_bounded_hypot.hpp",
+      "passed": true
+    },
+    {
+      "label": "Selected runtime dependency dsp_lab/runtime_bounded_exp.hpp",
+      "passed": true
+    },
+    {
+      "label": "Selected runtime dependency dsp_lab/runtime_prepared_fft.hpp",
+      "passed": true
+    },
+    {
+      "label": "Selected runtime dependency dsp_lab/runtime_paired_real_fft.hpp",
+      "passed": true
+    },
+    {
+      "label": "Selected runtime dependency dsp_lab/runtime_period_hints.hpp",
+      "passed": true
+    },
+    {
+      "label": "Selected runtime dependency dsp_lab/runtime_exact_unary_cache.hpp",
+      "passed": true
+    },
+    {
+      "label": "Selected runtime dependency dsp_lab/rt_bounded_worker.hpp",
+      "passed": true
+    },
+    {
+      "label": "Selected runtime dependency dsp_lab/rt_spsc_queue.hpp",
+      "passed": true
+    },
+    {
+      "label": "Actual production processor and selected runtime dependencies",
+      "passed": true
+    },
+    {
+      "label": "No-worker mono setup/fallback proof",
+      "passed": true
+    },
+    {
+      "label": "Source unchanged at completion /Users/cnolet/Documents/ChatGPT/VoxShift Plugin/plugins/VoxShift/src/AdaptiveVoiceTracker.h",
+      "passed": true
+    },
+    {
+      "label": "Source unchanged at completion /Users/cnolet/Documents/ChatGPT/VoxShift Plugin/plugins/VoxShift/src/CycleEnvelopePolicy.h",
+      "passed": true
+    },
+    {
+      "label": "Source unchanged at completion /Users/cnolet/Documents/ChatGPT/VoxShift Plugin/plugins/VoxShift/src/CyclePhasePolicy.h",
+      "passed": true
+    },
+    {
+      "label": "Source unchanged at completion /Users/cnolet/Documents/ChatGPT/VoxShift Plugin/plugins/VoxShift/src/CycleResidualPhasePolicy.h",
+      "passed": true
+    },
+    {
+      "label": "Source unchanged at completion /Users/cnolet/Documents/ChatGPT/VoxShift Plugin/plugins/VoxShift/src/CycleTransformPolicy.h",
+      "passed": true
+    },
+    {
+      "label": "Source unchanged at completion /Users/cnolet/Documents/ChatGPT/VoxShift Plugin/plugins/VoxShift/src/GuidedStereoRealtimeEngine.h",
+      "passed": true
+    },
+    {
+      "label": "Source unchanged at completion /Users/cnolet/Documents/ChatGPT/VoxShift Plugin/plugins/VoxShift/src/HybridVoiceTracker.h",
+      "passed": true
+    },
+    {
+      "label": "Source unchanged at completion /Users/cnolet/Documents/ChatGPT/VoxShift Plugin/plugins/VoxShift/src/InnovationFormantPolicy.h",
+      "passed": true
+    },
+    {
+      "label": "Source unchanged at completion /Users/cnolet/Documents/ChatGPT/VoxShift Plugin/plugins/VoxShift/src/LowLatencyVoiceEngine.h",
+      "passed": true
+    },
+    {
+      "label": "Source unchanged at completion /Users/cnolet/Documents/ChatGPT/VoxShift Plugin/plugins/VoxShift/src/PitchCorrectionGuard.h",
+      "passed": true
+    },
+    {
+      "label": "Source unchanged at completion /Users/cnolet/Documents/ChatGPT/VoxShift Plugin/plugins/VoxShift/src/VoiceAnalysisReference.h",
+      "passed": true
+    },
+    {
+      "label": "Source unchanged at completion /Users/cnolet/Documents/ChatGPT/VoxShift Plugin/plugins/VoxShift/src/VoiceEngine.h",
+      "passed": true
+    },
+    {
+      "label": "Source unchanged at completion /Users/cnolet/Documents/ChatGPT/VoxShift Plugin/plugins/VoxShift/src/VoxShift.cpp",
+      "passed": true
+    },
+    {
+      "label": "Source unchanged at completion /Users/cnolet/Documents/ChatGPT/VoxShift Plugin/plugins/VoxShift/src/VoxShiftHostProfile.h",
+      "passed": true
+    },
+    {
+      "label": "Source unchanged at completion /Users/cnolet/Documents/ChatGPT/VoxShift Plugin/plugins/VoxShift/src/VoxShiftRenderer.h",
+      "passed": true
+    },
+    {
+      "label": "Source unchanged at completion /Users/cnolet/Documents/ChatGPT/VoxShift Plugin/plugins/VoxShift/src/VoxShiftRuntimePolicy.h",
+      "passed": true
+    },
+    {
+      "label": "Source unchanged at completion /Users/cnolet/Documents/ChatGPT/VoxShift Plugin/framework/mpc_plugin.h",
+      "passed": true
+    },
+    {
+      "label": "Source unchanged at completion /Users/cnolet/Documents/ChatGPT/VoxShift Plugin/framework/mpc_vst2_abi.h",
+      "passed": true
+    },
+    {
+      "label": "Source unchanged at completion /Users/cnolet/Documents/ChatGPT/VoxShift Plugin/scripts/host-sim/host_sim.cpp",
+      "passed": true
+    },
+    {
+      "label": "Source unchanged at completion /Users/cnolet/Documents/ChatGPT/VoxShift Plugin/research/mono-host/hybrid-adapter-probe.cpp",
+      "passed": true
+    }
+  ],
+  "private_audio": false,
+  "device_action": false,
+  "worker_started": false,
+  "audio_callbacks": 0,
+  "CPU_timing": false,
+  "runtime_source_commit": "58b0d3df78611089b80d910fad3a3295360c69d2",
+  "profile_flags": [
+    "-DVOXSHIFT_RESEARCH_SKIP_NON_R4_METADATA=1",
+    "-DVOXSHIFT_RESEARCH_ENVELOPE_MAGNITUDE_CACHE=1",
+    "-DVOXSHIFT_RESEARCH_SETTLED_GENERATION_READS=0",
+    "-DVOXSHIFT_RESEARCH_INTERVAL_CAPTURE_ONLY=0",
+    "-DVOXSHIFT_RESEARCH_NEGATIVE_DIFFERENCE_REPAIR=0",
+    "-DVOXSHIFT_RESEARCH_PREPARED_FLOAT_DELTAS=0",
+    "-DVOXSHIFT_RESEARCH_PAIRED_CACHE_EVALUATION=0",
+    "-DVOXSHIFT_RESEARCH_POWER_CACHE_EVALUATION=2",
+    "-DVOXSHIFT_RESEARCH_CACHE_OWNS_GEOMETRY=1",
+    "-DVOXSHIFT_RESEARCH_ENVELOPE_INTERIOR_WEIGHTS=1",
+    "-DVOXSHIFT_RESEARCH_PITCH_BACKEND=6",
+    "-DVOXSHIFT_RESEARCH_CAPTURE_ENVELOPE_PEAK_REUSE=1",
+    "-DVOXSHIFT_RESEARCH_TARGET_MAGNITUDE_REUSE=1",
+    "-DVOXSHIFT_RESEARCH_NATURAL_SOURCE_MAGNITUDE=1",
+    "-DVOXSHIFT_RESEARCH_COMPACT_RNE_SPLINE_FACTORS=1",
+    "-DVOXSHIFT_RESEARCH_NATURAL_SINGLE_DIVIDE=1",
+    "-DVOXSHIFT_RESEARCH_BOUNDED_NATURAL_EXP=1",
+    "-DVOXSHIFT_RESEARCH_CONTROL_RATIO_MEMO=1",
+    "-DVOXSHIFT_STUDIO_RENDERER=0",
+    "-DVOXSHIFT_GUIDED_STEREO_RENDERER=0",
+    "-DVOXSHIFT_RUNTIME_PROFILE=3",
+    "-DVOXSHIFT_RESEARCH_PAIRED_REAL_FFT=1",
+    "-DVOXSHIFT_RESEARCH_CACHED_READ_SESSION=1",
+    "-DVOXSHIFT_RESEARCH_BINARY_SOURCE_PRODUCT=0",
+    "-DVOXSHIFT_RESEARCH_CERTIFIED_PERIODIC=0",
+    "-DVOXSHIFT_RESEARCH_BATCHED_PITCH_STARTUP=1",
+    "-DVOXSHIFT_RESEARCH_BOUNDED_COMPLEX_MAGNITUDE=1",
+    "-DVOXSHIFT_RESEARCH_CROSSING_RESULT_SNAPSHOT=1",
+    "-DVOXSHIFT_HOST_PROFILE=0",
+    "-DVOXSHIFT_HYBRID_ANALYSIS_WORKER=1",
+    "-DVOXSHIFT_RESEARCH_AGREEMENT_CENTS_MEMO=1",
+    "-DVOXSHIFT_RESEARCH_HEAP_STAGED_SETUP=0"
+  ],
+  "scope": "Optional common hybrid/profile3/backend6, HEAP_STAGED_SETUP0 because its supported guard rejects hybrid1/heap1; distinct from current nonhybrid/heap1 configuration. NativeMac build, SDK metadata and no-worker fallback/setup checks only.",
+  "owned_workspace": "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-7j8buaed",
+  "exports": [
+    "_VSTPluginMain",
+    "_main_macho"
+  ],
+  "native_metadata": {
+    "sdkTools": 1,
+    "name": "VoxShift",
+    "vendor": "FreqHeads",
+    "uniqueId": 1182427218,
+    "version": 200,
+    "isInstrument": false,
+    "mpe": false,
+    "numInputs": 2,
+    "numOutputs": 2,
+    "params": [
+      {
+        "index": 0,
+        "id": "output",
+        "name": "Output",
+        "unit": "dB",
+        "kind": "float",
+        "min": -24,
+        "max": 12,
+        "default": 0,
+        "skew": 1,
+        "log": false,
+        "decimals": 1,
+        "choices": []
+      },
+      {
+        "index": 1,
+        "id": "pitch",
+        "name": "Pitch",
+        "unit": "st",
+        "kind": "float",
+        "min": -12,
+        "max": 12,
+        "default": 0,
+        "skew": 1,
+        "log": false,
+        "decimals": 2,
+        "choices": []
+      },
+      {
+        "index": 2,
+        "id": "formant",
+        "name": "Formant",
+        "unit": "st",
+        "kind": "float",
+        "min": -12,
+        "max": 12,
+        "default": 0,
+        "skew": 1,
+        "log": false,
+        "decimals": 2,
+        "choices": []
+      },
+      {
+        "index": 3,
+        "id": "link",
+        "name": "Link",
+        "unit": "",
+        "kind": "bool",
+        "min": 0,
+        "max": 1,
+        "default": 0,
+        "skew": 1,
+        "log": false,
+        "decimals": 2,
+        "choices": []
+      },
+      {
+        "index": 4,
+        "id": "mode",
+        "name": "Mode",
+        "unit": "",
+        "kind": "choice",
+        "min": 0,
+        "max": 2,
+        "default": 0,
+        "skew": 1,
+        "log": false,
+        "decimals": 2,
+        "choices": [
+          "Transpose",
+          "Quantize",
+          "Robot"
+        ]
+      },
+      {
+        "index": 5,
+        "id": "drive",
+        "name": "Drive",
+        "unit": "%",
+        "kind": "float",
+        "min": 0,
+        "max": 100,
+        "default": 0,
+        "skew": 1,
+        "log": false,
+        "decimals": 1,
+        "choices": []
+      },
+      {
+        "index": 6,
+        "id": "mix",
+        "name": "Mix",
+        "unit": "%",
+        "kind": "float",
+        "min": 0,
+        "max": 100,
+        "default": 100,
+        "skew": 1,
+        "log": false,
+        "decimals": 1,
+        "choices": []
+      },
+      {
+        "index": 7,
+        "id": "bypass",
+        "name": "Bypass",
+        "unit": "",
+        "kind": "bool",
+        "min": 0,
+        "max": 1,
+        "default": 0,
+        "skew": 1,
+        "log": false,
+        "decimals": 2,
+        "choices": []
+      },
+      {
+        "index": 8,
+        "id": "meter_left",
+        "name": "Output Meter L",
+        "unit": "",
+        "kind": "float",
+        "min": 0,
+        "max": 1,
+        "default": 0,
+        "skew": 1,
+        "log": false,
+        "decimals": 3,
+        "choices": []
+      },
+      {
+        "index": 9,
+        "id": "meter_right",
+        "name": "Output Meter R",
+        "unit": "",
+        "kind": "float",
+        "min": 0,
+        "max": 1,
+        "default": 0,
+        "skew": 1,
+        "log": false,
+        "decimals": 3,
+        "choices": []
+      },
+      {
+        "index": 10,
+        "id": "preset",
+        "name": "Preset",
+        "unit": "",
+        "kind": "choice",
+        "min": 0,
+        "max": 6,
+        "default": 0,
+        "skew": 1,
+        "log": false,
+        "decimals": 2,
+        "choices": [
+          "Neutral",
+          "Deep House",
+          "High Double",
+          "Dark Formant",
+          "Hard Tune",
+          "Robot C5",
+          "Linked Tape"
+        ]
+      },
+      {
+        "index": 11,
+        "id": "clip_left",
+        "name": "Output Clip L",
+        "unit": "",
+        "kind": "bool",
+        "min": 0,
+        "max": 1,
+        "default": 0,
+        "skew": 1,
+        "log": false,
+        "decimals": 2,
+        "choices": []
+      },
+      {
+        "index": 12,
+        "id": "clip_right",
+        "name": "Output Clip R",
+        "unit": "",
+        "kind": "bool",
+        "min": 0,
+        "max": 1,
+        "default": 0,
+        "skew": 1,
+        "log": false,
+        "decimals": 2,
+        "choices": []
+      },
+      {
+        "index": 13,
+        "id": "live",
+        "name": "Live",
+        "unit": "",
+        "kind": "bool",
+        "min": 0,
+        "max": 1,
+        "default": 0,
+        "skew": 1,
+        "log": false,
+        "decimals": 2,
+        "choices": []
+      }
+    ],
+    "programs": [
+      {
+        "name": "Neutral",
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          100,
+          0
+        ]
+      },
+      {
+        "name": "Deep House",
+        "values": [
+          -3,
+          -12,
+          -3,
+          0,
+          0,
+          15,
+          55,
+          0
+        ]
+      },
+      {
+        "name": "High Double",
+        "values": [
+          -3,
+          12,
+          2,
+          0,
+          0,
+          5,
+          35,
+          0
+        ]
+      },
+      {
+        "name": "Dark Formant",
+        "values": [
+          0,
+          0,
+          -3,
+          0,
+          0,
+          10,
+          100,
+          0
+        ]
+      },
+      {
+        "name": "Hard Tune",
+        "values": [
+          -3,
+          0,
+          0,
+          0,
+          1,
+          35,
+          100,
+          0
+        ]
+      },
+      {
+        "name": "Robot C5",
+        "values": [
+          -3,
+          0,
+          0,
+          0,
+          2,
+          25,
+          100,
+          0
+        ]
+      },
+      {
+        "name": "Linked Tape",
+        "values": [
+          -3,
+          -5,
+          -5,
+          1,
+          0,
+          10,
+          100,
+          0
+        ]
+      }
+    ],
+    "vst": {
+      "uniqueID": 1182427218,
+      "version": 200,
+      "numPrograms": 7,
+      "numParams": 14,
+      "hasChunks": true
+    }
+  },
+  "probe": {
+    "passed": true,
+    "native_channels": [
+      2,
+      2
+    ],
+    "parameters": 14,
+    "programs": 7,
+    "configured_processing_channels": 1,
+    "invalid_layout_rejections": 2,
+    "unused_right_ignored": true,
+    "fallback_sanitized": true,
+    "null_outputs_safe": true,
+    "SDK_reprepare_retains_mono": true,
+    "worker_started": false,
+    "audio_callbacks": 0
+  },
+  "elapsed_seconds": 7.553921458005789,
+  "owned_workspace_removed": true
+}

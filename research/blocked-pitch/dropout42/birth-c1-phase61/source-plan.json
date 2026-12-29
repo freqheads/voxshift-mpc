@@ -1,0 +1,83 @@
+{
+  "schema": "voxshift-birth-c1-phase61-source-v1",
+  "status": "source_only_no_compile_render_audio_or_promotion",
+  "baseline": {
+    "path": "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/plugins/VoxShift/src/LowLatencyVoiceEngine.h",
+    "sha256": "2cd820ee369c8d115713b16988a8322a5d155863c72ef41aa3136df90ecb4b3e",
+    "bytes": 103627
+  },
+  "candidate": {
+    "path": "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/research/blocked-pitch/dropout42/birth-c1-phase61/src/LowLatencyVoiceEngine.h",
+    "sha256": "056d235698a9a023502b33e59878008c5c089cc70b61bb10993622b0f1fd9bc1",
+    "bytes": 107854
+  },
+  "generator": {
+    "path": "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/research/blocked-pitch/dropout42/birth-c1-phase61/prepare61.py",
+    "sha256": "a152da2a03967ace448e5e3ddb6d57ac4e63f06bb116955426aafc121568b507",
+    "bytes": 9968
+  },
+  "patch": {
+    "path": "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/research/blocked-pitch/dropout42/birth-c1-phase61/birth-c1-phase61.patch",
+    "sha256": "cd1fc5b24e4623986f7b0a281bf41f1df72b8b63935d103012c417e730ad2391",
+    "bytes": 8754
+  },
+  "maintained_policy": {
+    "path": "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/plugins/VoxShift/src/CyclePhasePolicy.h",
+    "sha256": "5cfc1ec51d326f80acb1513ee095e704572b121ac467e24fb2a63569f35cd639",
+    "bytes": 7998
+  },
+  "contract": {
+    "path": "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/research/blocked-pitch/dropout42/birth-c1-phase61/CONTRACT.md",
+    "sha256": "96ecb7596f3c90a1e08085099915675d5b0fef8218f84532888b8df0491cfe44",
+    "bytes": 3480
+  },
+  "control_plan": {
+    "path": "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/research/blocked-pitch/dropout42/birth-c1-phase61/CONTROL_PLAN.md",
+    "sha256": "6055d92f7b5f2c96aa3e922a0237ca7052c4eb6e0f4971dd367417ce0735f71c",
+    "bytes": 4888
+  },
+  "macro": "VOXSHIFT_TEST_BIRTH_C1_PHASE61",
+  "default": 0,
+  "policies": {
+    "0": "literal maintained path",
+    "1": "birth-only common-h1 target offset"
+  },
+  "text_reversal_exact": true,
+  "edit_sites": 9,
+  "old_reference": "Would-be current-tick blendWeight after global advance before storage reuse; W>0 includes partial release; W0 has no old anchor",
+  "target_only": true,
+  "new_solver": false,
+  "new_shared_dependency": false,
+  "new_generation_clock": false,
+  "new_capture_basis": false,
+  "new_gain_or_voicing_law": false,
+  "new_capture_scheduling": false,
+  "observer": {
+    "schema": 1,
+    "available_only_when_active": true,
+    "private_field": "birthC1Phase61_",
+    "alignment_status_valid_only_if_alignmentAttempted": true,
+    "preoverwrite_C1_reference": true,
+    "no_preinverse_full_coefficient_hook": true
+  },
+  "unchanged": [
+    "analysis70-15k",
+    "current original selector/admission",
+    "released56 exact predicate and previous rule",
+    "source/target table bytes and geometry",
+    "all source reads and inModel",
+    "gain and voicing trajectories when safety remains unchanged",
+    "global clocks and capture/retune schedule",
+    "original predictor/innovation",
+    "Float/output chain",
+    "zero queue"
+  ],
+  "expected_changes": [
+    "new target offset and target reads",
+    "outModel and periodic/wet/output",
+    "phase alignment counters and detached test metadata"
+  ],
+  "separate_lifecycle_issue": "Partial !cycleValid capture can bypass canReplace; no schedule fix included; actual04/06 interruption unproved",
+  "source_preparation_only": true,
+  "execution_requires_reviewed_executor_and_parent_instruction": true
+}

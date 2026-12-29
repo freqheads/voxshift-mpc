@@ -1,0 +1,119 @@
+{
+  "schema": "voxshift-render-gate-helper-source-plan-v1",
+  "status": "source_only_no_function_execution_render_audio_or_keys",
+  "helper": {
+    "path": "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/research/blocked-pitch/dropout42/render-gate-scalar01/gate_reasons.py",
+    "sha256": "04672b52b44d4a99484da9a087746cc827a587396ad374aea937fdc604ccd73d",
+    "bytes": 8182
+  },
+  "contract": {
+    "path": "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/research/blocked-pitch/dropout42/render-gate-scalar01/CONTRACT.md",
+    "sha256": "9f216ac5b37d7d9bb430f870d232bdf1bea9b2445d92991e8b9bdc9e1c066ff2",
+    "bytes": 3647
+  },
+  "sources": [
+    {
+      "path": "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/plugins/VoxShift/src/LowLatencyVoiceEngine.h",
+      "sha256": "2cd820ee369c8d115713b16988a8322a5d155863c72ef41aa3136df90ecb4b3e",
+      "bytes": 103627
+    },
+    {
+      "path": "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/plugins/VoxShift/src/VoxShiftRenderer.h",
+      "sha256": "ac467f921214a0fe57414529b230c9e234fe537c6fb76d382d5b10ee5f56a01b",
+      "bytes": 4840
+    },
+    {
+      "path": "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/research/blocked-pitch/dropout42/production-released-entry56-vocals/columns.json",
+      "sha256": "63207245039139605cf108ff151e85e0766bad911dd09a896910aa6919df6048",
+      "bytes": 6053
+    },
+    {
+      "path": "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/research/blocked-pitch/dropout42/prediction60/context60.py",
+      "sha256": "1e6a6796f4eb4dccdea533e86bc9cb63e068c22b7653b68c06744a7a8d393958",
+      "bytes": 6660
+    },
+    {
+      "path": "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/research/blocked-pitch/dropout42/prediction60/CAUSAL_CONTEXT.md",
+      "sha256": "4905629d4c23621c22d08e35eaa286eacbf64d3f40a48145b932bb00708f2631",
+      "bytes": 3612
+    },
+    {
+      "path": "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/evidence/blocked-pitch/dropout42/prediction60-context02/result.json",
+      "sha256": "8830a81ed717120b363f29d26c10bf5dd7e2e5aa83955526ca3eeedcebe8cab5",
+      "bytes": 12650
+    }
+  ],
+  "API": "summarize(trace,index,body_frames,clip_id,rate=44100)",
+  "input": "Caller-owned original169 trace/memmap and exact index; body starts0 and excludes padded suffix",
+  "return_value": "Detached finite-JSON-compatible scalar dictionary",
+  "fatal_mismatch": "GatePredicateMismatch.details contains interpretation_blocked, mismatch_count and first clock rows; caller must retain and block interpretation",
+  "required_original169_columns": {
+    "frame": 0,
+    "render_minimum_hz": 43,
+    "render_evidence_hz": 44,
+    "render_confirmed": 45,
+    "render_eligible": 46,
+    "dry_l": 87,
+    "dry_r": 88
+  },
+  "raw_context_columns": {
+    "pitch_ready": 8,
+    "pitch_voiced": 9,
+    "pitch_source": 10,
+    "pitch_provisional": 11,
+    "pitch_evidence_age_samples": 12,
+    "pitch_updates": 67,
+    "local_updated": 24,
+    "full_range_ready": 27,
+    "full_range_voiced": 28,
+    "full_range_updated": 29,
+    "full_range_estimate_sample": 31,
+    "selection_hz": 32,
+    "selection_voiced": 34,
+    "selection_updated": 35,
+    "stable_yin_estimates": 36,
+    "confirmed_available": 37,
+    "confirmed_hz": 38,
+    "provisional_available": 39,
+    "provisional_hz": 40,
+    "selected_available": 41,
+    "selected_hz": 42,
+    "render_minimum_hz": 43,
+    "render_evidence_hz": 44,
+    "render_confirmed": 45,
+    "render_eligible": 46,
+    "render_active": 47,
+    "voiced_weight": 48,
+    "model_valid": 49,
+    "h56_reset_epoch": 105,
+    "h56_last_adaptive_update": 108,
+    "h56_last_capture": 109,
+    "h56_last_retune": 110,
+    "model_failures": 66,
+    "filter_failures": 71
+  },
+  "reasons": [
+    "eligible",
+    "confirmed_below_floor",
+    "confirmed_above_1000",
+    "confirmed_nonfinite",
+    "unconfirmed"
+  ],
+  "source_energy_activity_cutoff": null,
+  "zero_denominator": null,
+  "fixed04_windows": [
+    [
+      230018,
+      230888
+    ],
+    [
+      226233,
+      231525
+    ]
+  ],
+  "existing04_06_cause_attribution": "Unknown from retained entry/coverage/context records; full direct gate columns were not retained there",
+  "no_runner_crossedit": true,
+  "no_threshold_change": true,
+  "no_file_or_audio_open_in_helper": true,
+  "no_input_mutation": true
+}

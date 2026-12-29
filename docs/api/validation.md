@@ -74,6 +74,38 @@ render as a VST3 result.
 
 ## Experimental streaming renderer
 
+### Rolling model re-entry
+
+Run the opt-in actual-engine regression from an interpreter containing immutable
+DSP Lab tools commit `3160e600016fb92effabd4c3dd222598dac817c8`:
+
+```sh
+python tests/test_realtime_reentry.py --output measurements/reentry-001
+```
+
+The destination must be new. POSIX execution needs a C++17 compiler; `CXX`
+selects it. Importing the module, test discovery and `--help` do not compile or
+process audio. The runner uses live source, records source/header/compiler and
+artifact hashes, and removes its DSP Lab-owned synthetic outputs and binaries.
+The default runtime headers are those installed with that tools package. To
+qualify a different runtime revision, supply both
+`--runtime-include /path/to/include` and `--runtime-source-commit FULL_40_HEX_COMMIT`.
+The report separates the immutable tools pin from that explicit runtime identity,
+records the complete header inventory and verifies actual compiler dependencies.
+An incompatible header set fails without falling back to another installation
+or changing the declared heap/backend composition. A tools-header result does
+not qualify headers installed on hardware or used by another plugin build.
+
+The 24-case matrix covers 44.1/48 kHz under ordinary and disabled FP contraction.
+It checks actual captures at fully released, partial, tiny-positive and
+valid-cycle boundaries; actual silence/reacquisition; and sample-exact neutral,
+Mix0 and Bypass paths. The existing friend hook arranges labelled internal
+boundaries; those cases do not measure pitch acquisition. A separate ungated,
+nonadaptive settings case covers the legacy path in the declared rolling
+composition. The probe requires zero reported queued samples and finite safe
+history, without claiming immediate transformed audio, callback deadlines,
+native-wrapper/ARM qualification or listening acceptance.
+
 For the current 110 Hz eligibility policy, `tests/rolling110_gate.py` compiles
 the actual engine with the installed DSP Lab pin and compares complete streams
 under 1/128 tick grouping. It accepts a fresh `--output` directory, optional
@@ -143,6 +175,31 @@ adapter passes its frozen 0/64-sample alignment explicitly. This alignment is
 a declared dropout-comparison policy, not a fitted latency estimate. Peaks
 above full scale remain visible. The independent natural F0 proxy is retained
 as evidence with all inconclusive windows; it does not supply a sonic verdict.
+
+## Channel-layout checks
+
+The [mono/stereo verification report](../../evidence/mono/REPORT.md) documents
+the focused core/native probes and exported-format routing recipe. It covers
+actual single-lane execution, ignored unused input, state and layout reprepare,
+meters, dry/Bypass timelines, current control IDs/programs, and exact existing
+stereo output under two contraction policies. Known synthetic pitch checks use
+DSP Lab's independent estimator with fixed support and no target-guided fit.
+
+`research/mono/run_checks.py prepare --output <fresh-plan-directory>` records
+the immutable source/header identities and prospective bounds without running
+audio. `execute --plan <plan.json> --reviewed-plan-sha <sha256> --output
+<fresh-result-directory>` enforces that plan. Use its declared interpreter and
+dependencies with `-I -B`, and an outer process allowance at least as long as
+the plan's bound. Preserve failed and interrupted attempts.
+
+`research/mono/build_formats.py --output <fresh-evidence> --bundles
+<fresh-uninstalled-bundles>` builds all three VST3 selections and runs compiled
+adapter/signature checks. Repeatable `--renderer studio|rolling|guided` selects
+affected builds. The exported routing recipe accepts explicit qualification,
+bundle and evidence paths and admits only bundles with passing build, CTest and
+signature receipts. These are consumer policies composed with DSP Lab's shared
+workspace, process, provenance, host, signal and metric APIs; they do not install
+anything or operate an audio device.
 
 ## Exported VST3 host checks
 

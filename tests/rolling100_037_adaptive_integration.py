@@ -25,6 +25,8 @@ def main():
     for header in args.source.glob('*.h'):
         shutil.copy2(header,frozen/header.name);sources[str(header)]=digest(header)
     source=Path(__file__).with_name('rolling100_037_adaptive_probe.cpp');shutil.copy2(source,out/source.name)
+    policy=Path(__file__).with_name('adaptive_upper_boundary_checks.h')
+    shutil.copy2(policy,out/policy.name);sources[str(policy)]=digest(policy)
     shutil.copy2(Path(__file__),out/Path(__file__).name)
     include=get_include();package=toolchain()
     if package.get('editable_install') or len(package.get('source_commit',''))!=40:
@@ -63,6 +65,15 @@ def main():
             legacy=cases[f'legacy-{hz}'];early=cases[f'provisional-{hz}'];confirmed=cases[f'confirmed-only-{hz}']
             checks[f'earlier_supported_model_{hz}']=0<early['first_correct_model_sample']<legacy['first_correct_model_sample']
             checks[f'provisional_explicit_{hz}']=early['first_provisional_model_sample']>0 and confirmed['first_provisional_model_sample']==0 and confirmed['first_confirmed_model_sample']>0
+        for rate in (44100,88200):
+            c=cases[f'upper-boundary-{rate}-confirmed-only']
+            population=c['upper_boundary_publications']
+            checks[f'upper_boundary_{rate}_nonvacuous']=population['eligible_publications']>0 and c['first_confirmed_model_sample']>0 and c['first_provisional_model_sample']==0
+            for stream,values in population['streams'].items():
+                checks[f'upper_boundary_{rate}_{stream}_publications']=(values['valid_publications']>0
+                    and values['invalid_available_publications']==0
+                    and values['valid_publications']+values['unavailable_publications']+values['invalid_available_publications']==population['eligible_publications']
+                    and values['maximum_absolute_error_cents']<5.)
         low=cases['provisional-65']
         checks['low65_steady_after_window_floor']=low['pitch_window']>=739 and abs(low['last_error_cents'])<20 and low['first_correct_model_sample']>0
         checks['antiphase_mid_unmodelled']=cases['antiphase-mid']['model_samples']==0

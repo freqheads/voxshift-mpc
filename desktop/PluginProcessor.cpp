@@ -31,6 +31,23 @@ template<class T> struct LatencyAdapter<T, std::void_t<
     static int samples(const T& source) { return source.appliedLatencySamples(); }
 };
 
+// Older frozen processors retain their original preparation API. Current
+// processors explicitly prepare one DSP lane for a mono host bus.
+template<class T, class = void> struct ChannelAdapter {
+    static constexpr bool supported = false;
+    static void prepare(T& source, double rate, int blockSize, unsigned) {
+        source.prepare(rate, blockSize);
+    }
+};
+template<class T> struct ChannelAdapter<T, std::void_t<
+    decltype(std::declval<T&>().prepareForChannels(double{}, int{}, unsigned{})),
+    decltype(std::declval<const T&>().processingChannels())>> {
+    static constexpr bool supported = true;
+    static void prepare(T& source, double rate, int blockSize, unsigned channels) {
+        source.prepareForChannels(rate, blockSize, channels);
+    }
+};
+
 // Native control state is authoritative, including same-value linked movement.
 // No per-block write-back may overwrite it.
 // Retaining normalized Float transport avoids another plain-value roundtrip.
@@ -135,7 +152,8 @@ public:
         // hooks require suspended processing; no callback creates/joins a worker.
         if (!dsp.stopPitchAnalysisWorker()) return;
 #endif
-        dsp.prepare(sampleRate, maximumBlockSize);
+        ChannelAdapter<VoxShift>::prepare(dsp, sampleRate, maximumBlockSize,
+            static_cast<unsigned>(getMainBusNumInputChannels()));
         resetPending.store(false, std::memory_order_release);
         setLatencySamples(LatencyAdapter<VoxShift>::samples(dsp));
 #if VOXSHIFT_HYBRID_ANALYSIS_WORKER

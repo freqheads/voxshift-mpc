@@ -1,0 +1,121 @@
+{
+  "schema": "voxshift-adaptive69-range-boundary-source-review-v1",
+  "status": "source_only_awaiting_root_review_no_compile_capture_or_timer",
+  "objective": "Test first-allowed-lag displacement bound only; do not change integer candidate admission or ranking.",
+  "baseline_header": {
+    "path": "evidence/adaptive68/baseline-plan01/freeze/source/AdaptiveVoiceTracker.h",
+    "sha256": "6caeaece5e89748e851f4841f8a81d5ae9444ec901de90939d476cc74475be5e",
+    "bytes": 27210
+  },
+  "maintained_header": {
+    "path": "plugins/VoxShift/src/AdaptiveVoiceTracker.h",
+    "sha256": "6caeaece5e89748e851f4841f8a81d5ae9444ec901de90939d476cc74475be5e",
+    "bytes": 27210
+  },
+  "candidate_header": {
+    "path": "research/adaptive69/src/AdaptiveVoiceTracker.h",
+    "sha256": "864d966f2cfc56628806bfee0aa52a780adc1925d31e60d130259e41046beede",
+    "bytes": 28290
+  },
+  "patch": {
+    "path": "research/adaptive69/AdaptiveVoiceTracker.h.patch",
+    "sha256": "25ae331897b525618f010689c9e563749411f61f638f2471275c696305492f60",
+    "bytes": 1932
+  },
+  "source_review": {
+    "path": "research/adaptive69/SOURCE_REVIEW.md",
+    "sha256": "37f6a6ec36d5fc6d18d75889e8834d8a003c8baa2958804b8e0bcdab432c2788",
+    "bytes": 6168
+  },
+  "frozen_engine_plan": {
+    "path": "evidence/adaptive68/baseline-plan01/plan.json",
+    "sha256": "65a63cc4fab67ce3b14440a3d0885106d5de426f5c5fca34db63b5b44c6b2a91",
+    "bytes": 52754
+  },
+  "macro": {
+    "name": "VOXSHIFT_RESEARCH_YIN_RANGE_BOUNDARY",
+    "default": 0,
+    "allowed": [
+      0,
+      1
+    ],
+    "other_values": "preprocessor #error; compile rejection not yet run"
+  },
+  "formula": {
+    "selected_lag": "original earliest eligible integer lag, unchanged",
+    "denominator": "a - 2. * b + c",
+    "guard": "denominator > 0.",
+    "raw_displacement": ".5 * (a - c) / denominator",
+    "lower_bound": "lag == first ? min(-.5, max(-1., sampleRate / 1000. - double(first))) : -.5",
+    "upper_bound": 0.5,
+    "final_period_bound_hz": [
+      65.0,
+      1000.0
+    ]
+  },
+  "source_projection_proof": {
+    "declaration_occurrences_removed": 1,
+    "enabled_branch_occurrences_removed": 1,
+    "retained_OFF_branch_is_literal_original": true,
+    "source_projection_byte_exact_to_frozen_original": true,
+    "projected_sha256": "6caeaece5e89748e851f4841f8a81d5ae9444ec901de90939d476cc74475be5e",
+    "production_source_matches_frozen_baseline": true,
+    "scope": "Textual source review only, not preprocessed/compiled/runtime equivalence."
+  },
+  "state_and_provider_policy": {
+    "raw_shared_provider_changed": false,
+    "integer_lags_changed": false,
+    "history_or_cadence_changed": false,
+    "confidence_or_rank_changed": false,
+    "new_result_fields": false,
+    "new_audio_queue": false,
+    "production_header_edited": false,
+    "downstream_confirmation_source_and_PCM_may_change": true
+  },
+  "minimum_validation": {
+    "owner": "adaptive_validation",
+    "recipe_status": "separate root-reviewed prospective plan required",
+    "rates_hz": [
+      22050,
+      44100,
+      48000,
+      88200
+    ],
+    "block_frames": 128,
+    "FP_policies": [
+      "production",
+      "ffp-contract=off"
+    ],
+    "contrasts": [
+      "original vs omitted switch",
+      "original vs explicit OFF",
+      "OFF vs ON"
+    ],
+    "original20_replay": {
+      "path": "research/adaptive68/fixtures68.py",
+      "sha256": "6636fcbb8a6698870a9707f989adf3e5c84c2ba205a0d607eebff1765fc43806",
+      "bytes": 5778
+    },
+    "observer68_base": {
+      "path": "research/adaptive68/observer68.cpp",
+      "sha256": "5e03c56112dcb587d12b14b45c3d5a5fac8d6f315a1b59108074847733049f6e",
+      "bytes": 38145
+    },
+    "raw_provider_curves_clocks_counts_and_integer_ranking_exact": true,
+    "prospective_target": "44.1k pure near1000 first-eligible actual publications: absolute median and maximum error <5 cents, with coverage and all cold/body/tail outcomes reported",
+    "negative_result_policy": "Retain original20 failures and all other-rate unavailable/later/multiple-lag selections; 22.05k reachability does not force first-lag selection."
+  },
+  "executions_performed": {
+    "source_only_reconstruction": true,
+    "compilation": false,
+    "preprocessor": false,
+    "DSP_capture": false,
+    "audio_decode": false,
+    "CPU_timing": false,
+    "device": false,
+    "install": false,
+    "private_audio": false
+  },
+  "execution_gate": "No compilation/capture until root reviews source and final immutable validation plan hashes.",
+  "cleanup": "No generated binary or audio scratch created. Retain this research source/patch/proof as owned review artifacts."
+}

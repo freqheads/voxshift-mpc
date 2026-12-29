@@ -37,6 +37,7 @@
 #include <complex>
 #include <cstdint>
 #include <limits>
+#include <stdexcept>
 namespace vox {
 constexpr float pi=3.14159265358979323846f;
 constexpr int N=2048,H=256,B=N/2+1;
@@ -84,6 +85,9 @@ public:
 };
 struct Controls{float pitch=0,formant=0,drive=0,mix=1,gain=1;int mode=0;bool link=false,bypass=false;};
 class Engine {
+#if defined(VOXSHIFT_MONO_TEST_ACCESS) && VOXSHIFT_MONO_TEST_ACCESS
+    friend struct MonoEngineTestAccess;
+#endif
     struct Channel{
         std::array<float,N> input{},dry{};
         std::array<float,N*2> ola{};
@@ -93,6 +97,7 @@ class Engine {
         float dcX=0,dcY=0;
     };
     std::array<Channel,2> ch_{};std::array<float,N> win_{};
+    unsigned processingChannels_=2;
     std::array<float,2> immediateDcX_{},immediateDcY_{};
     FFT fft_;Tracker tracker_;
 #if VOXSHIFT_PITCH_GUARD_PROFILE > 0
@@ -249,7 +254,7 @@ class Engine {
 #endif
         float ratio=std::pow(2.f,bound(shift,-36,36)/12),fr=std::pow(2.f,bound(formant_,-24,24)/12);
         int radius=std::max(4,std::min(60,int((tracker_.voiced?tracker_.hz:180)*N/sr_*0.7f)));
-        for(auto& s:ch_){
+        for(unsigned channel=0;channel<processingChannels_;++channel){auto& s=ch_[channel];
             for(int j=0;j<N;++j)s.spectrum[j]={s.input[(pos_+j)%N]*win_[j],0};
             fft_.run(s.spectrum);
             for(int k=0;k<B;++k){
@@ -314,7 +319,7 @@ class Engine {
         float ratio=std::pow(2.f,bound(shift,-36,36)/12),fr=std::pow(2.f,bound(formant_,-24,24)/12);
         int radius=std::max(4,std::min(60,int((tracker_.voiced?tracker_.hz:180)*N/sr_*0.7f)));
         const bool identity=std::fabs(shift)<1.e-5f&&std::fabs(formant_)<1.e-5f;
-        for(auto& s:ch_){
+        for(unsigned channel=0;channel<processingChannels_;++channel){auto& s=ch_[channel];
             for(int j=0;j<N;++j)s.spectrum[j]={s.input[(pos_+j)%N]*win_[j],0};
             fft_.run(s.spectrum);
             for(int k=0;k<B;++k){
@@ -382,7 +387,11 @@ class Engine {
     }
 public:
     static constexpr int latency=N;
-    void prepare(float sr){
+    // Select the host layout at setup. Mono consumes left only and runs one
+    // spectral/output lane; the second storage slot is retained for reprepare.
+    void prepare(float sr,unsigned channels=2){
+        if(channels!=1&&channels!=2)throw std::invalid_argument("VoxShift requires one or two processing channels");
+        processingChannels_=channels;
         sr_=bound(sr,8000,192000);coef_=1-std::exp(-1/(0.01f*sr_));frameCoef_=1-std::exp(-H/(0.01f*sr_));dcCoef_=std::exp(-2*pi*10/sr_);
         for(int j=0;j<N;++j)win_[j]=0.5f-0.5f*std::cos(2*pi*j/N);
         tracker_.prepare(sr_);
@@ -411,6 +420,7 @@ public:
 #endif
         pitch_=c.pitch;formant_=c.formant+(c.link?c.pitch:0);mix_=c.mix;gain_=c.gain;drive_=c.drive;bypass_=c.bypass?1:0;
     }
+    unsigned processingChannels()const noexcept{return processingChannels_;}
     float trackedHz()const{return tracker_.hz;}bool voiced()const{return tracker_.voiced;}
     static constexpr int pitchCorrectionProfile()noexcept{return VOXSHIFT_PITCH_GUARD_PROFILE;}
     PitchCorrectionDiagnostics pitchCorrectionDiagnostics()const noexcept{
@@ -421,17 +431,17 @@ public:
 #endif
     }
     void tick(float left,float right,float& outL,float& outR,const Controls& c){
-        left=std::isfinite(left)?bound(left,-8,8):0;right=std::isfinite(right)?bound(right,-8,8):0;
+        left=std::isfinite(left)?bound(left,-8,8):0;right=processingChannels_==1?left:(std::isfinite(right)?bound(right,-8,8):0);
         tracker_.push((left+right)*0.5f);
 #if VOXSHIFT_PITCH_GUARD_PROFILE > 0
         correctionGuard_.push((left+right)*0.5f);
 #endif
 #if VOXSHIFT_EXPERIMENTAL_FORMANT == 2
-        history_[0][clock_%History]=left;history_[1][clock_%History]=right;
-        grainTrackers_[0].push(left);grainTrackers_[1].push(right);
-        pitchMarks(0);pitchMarks(1);
+        history_[0][clock_%History]=left;if(processingChannels_==2)history_[1][clock_%History]=right;
+        grainTrackers_[0].push(left);if(processingChannels_==2)grainTrackers_[1].push(right);
+        pitchMarks(0);if(processingChannels_==2)pitchMarks(1);
         float ratio=std::pow(2.f,bound(formant_,-12,12)/12);
-        for(int ch=0;ch<2;++ch){
+        for(unsigned ch=0;ch<processingChannels_;++ch){
             const auto& tracker=grainTrackers_[ch];
             const float period=sr_/std::max(65.f,tracker.hz);
 #if F100_SUPPORT == 0 && F100_INTERPOLATION == 0 && F100_EPOCH == 0
@@ -452,7 +462,7 @@ public:
 #endif
         mix_=dsp_lab::runtime::smooth(mix_,float(c.mix),coef_);gain_=dsp_lab::runtime::smooth(gain_,float(c.gain),coef_);drive_=dsp_lab::runtime::smooth(drive_,float(c.drive),coef_);bypass_=dsp_lab::runtime::smooth(bypass_,float((c.bypass?1.f:0)),coef_);
         const float in[2]={left,right};float out[2];
-        for(int ch=0;ch<2;++ch){auto& s=ch_[ch];float dry=dsp_lab::runtime::exchangeDelay(s.dry,std::size_t(pos_),in[ch]);s.input[pos_]=in[ch];
+        for(unsigned ch=0;ch<processingChannels_;++ch){auto& s=ch_[ch];float dry=dsp_lab::runtime::exchangeDelay(s.dry,std::size_t(pos_),in[ch]);s.input[pos_]=in[ch];
             float wet=s.ola[outPos_];s.ola[outPos_]=0;
 #if VOXSHIFT_EXPERIMENTAL_FORMANT == 2
             if(grainMix_[ch]>1.e-7f)wet+=(grainSample(ch,ratio)-wet)*grainMix_[ch];
@@ -460,7 +470,7 @@ public:
             float driven=saturate(wet,drive_);
             float dc=dsp_lab::runtime::dcBlock(driven,s.dcX,s.dcY,dcCoef_);wet+=(dc-wet)*drive_;
             float effect=(dry+(wet-dry)*mix_)*gain_;out[ch]=effect+(dry-effect)*bypass_;}
-        outL=out[0];outR=out[1];
+        outL=out[0];outR=processingChannels_==1?out[0]:out[1];
 #if VOXSHIFT_EXPERIMENTAL_FORMANT == 2
         ++clock_;
 #endif
@@ -477,7 +487,7 @@ public:
 #if VOXSHIFT_EXPERIMENTAL_FORMANT == 2
         // Grain history can outlive the visible/raw Formant target and OLA.
         // Match tick()'s actual >1e-7 active test before allowing a handoff.
-        for(float mix:grainMix_)if(!std::isfinite(mix)||mix>1.e-7f)return false;
+        for(unsigned channel=0;channel<processingChannels_;++channel){const float mix=grainMix_[channel];if(!std::isfinite(mix)||mix>1.e-7f)return false;}
 #endif
         return neutralTransposeTargets(c)&&std::fabs(pitch_)<1.e-5f&&std::fabs(formant_)<1.e-5f;
     }
@@ -490,7 +500,7 @@ public:
     void immediateOutput(float& left,float& right) noexcept {
         const int current=(pos_+N-1)%N;
         float result[2];
-        for(int channel=0;channel<2;++channel){
+        for(unsigned channel=0;channel<processingChannels_;++channel){
             const float dry=ch_[channel].input[current];
             float wet=dry;
             const float driven=saturate(wet,drive_);
@@ -499,10 +509,10 @@ public:
             const float effect=(dry+(wet-dry)*mix_)*gain_;
             result[channel]=effect+(dry-effect)*bypass_;
         }
-        left=result[0];right=result[1];
+        left=result[0];right=processingChannels_==1?result[0]:result[1];
     }
     // Conservative peak across queued analysis input, future overlap/add and
-    // BOTH post-DSP DC histories, in their pre-output amplitude units. This
+    // active post-DSP DC histories, in their pre-output amplitude units. This
     // O(N) scan allocates nothing; call only at a candidate quiet handoff,
     // serialized with processing. Any nonfinite state prevents a quiet result.
     // Thresholds/cadence and the required quiet duration remain caller policy.
@@ -510,20 +520,20 @@ public:
 #if VOXSHIFT_EXPERIMENTAL_FORMANT == 2
         // Do not infer safety from an empty input/OLA ring while old grain
         // history is still mixed. Conservatively defer until it is inactive.
-        for(float mix:grainMix_)if(!std::isfinite(mix)||mix>1.e-7f)return std::numeric_limits<float>::infinity();
+        for(unsigned channel=0;channel<processingChannels_;++channel){const float mix=grainMix_[channel];if(!std::isfinite(mix)||mix>1.e-7f)return std::numeric_limits<float>::infinity();}
 #endif
         float peak=0;
         const auto include=[&peak](float value){
             if(!std::isfinite(value))peak=std::numeric_limits<float>::infinity();
             else peak=std::max(peak,std::fabs(value));
         };
-        for(const auto& channel:ch_){
+        for(unsigned index=0;index<processingChannels_;++index){const auto& channel=ch_[index];
             for(float value:channel.input)include(value);
             for(float value:channel.ola)include(value);
             include(channel.dcX);include(channel.dcY);
         }
-        for(float value:immediateDcX_)include(value);
-        for(float value:immediateDcY_)include(value);
+        for(unsigned channel=0;channel<processingChannels_;++channel)include(immediateDcX_[channel]);
+        for(unsigned channel=0;channel<processingChannels_;++channel)include(immediateDcY_[channel]);
         return peak;
     }
 };

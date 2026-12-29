@@ -1,0 +1,100 @@
+--- research/blocked-pitch/dropout42/natural-chronology50-consumer01/src/AdaptiveVoiceTracker.h
++++ research/blocked-pitch/dropout42/period-shape-admission54/src/AdaptiveVoiceTracker.h
+@@ -43,9 +43,29 @@
+ #include <dsp_lab/runtime_exact_unary_cache.hpp>
+ #endif
+ 
++// Default-off VoxShift period-support experiment; no altered YIN confidence.
++#ifndef VOXSHIFT_TEST_PERIOD_SHAPE_ADMISSION54
++#define VOXSHIFT_TEST_PERIOD_SHAPE_ADMISSION54 0
++#endif
++#if VOXSHIFT_TEST_PERIOD_SHAPE_ADMISSION54 != 0 && VOXSHIFT_TEST_PERIOD_SHAPE_ADMISSION54 != 1
++#error Period_shape_admission54_requires_0_or_1
++#endif
++#if VOXSHIFT_TEST_PERIOD_SHAPE_ADMISSION54
++#if VOXSHIFT_RUNTIME_PROFILE != 3 || VOXSHIFT_RESEARCH_PITCH_BACKEND != 6 || VOXSHIFT_HYBRID_ANALYSIS_WORKER
++#error Period_shape_admission54_requires_synchronous_runtime3_backend6
++#endif
++#if !defined(DSP_LAB_PERIOD_SHAPE_QUERY_V1) || DSP_LAB_PERIOD_SHAPE_QUERY_V1 != 1
++#error Period_shape_admission54_requires_the_reviewed_DSP_Lab_query_no_local_fallback
++#endif
++#endif
++
+ namespace vox {
+ 
+-enum class VoicePitchSource { none, crossingProvisional, fullRangeYin };
++enum class VoicePitchSource { none, crossingProvisional, fullRangeYin
++#if VOXSHIFT_TEST_PERIOD_SHAPE_ADMISSION54
++    , periodShapeSupport54
++#endif
++};
+ enum class VoiceYinSelection { firstThreshold, earliestNearGlobalMinimum, earliestNearRefinedGlobalMinimum };
+ 
+ // Setup-only VoxShift policy; these scores are not calibrated probabilities.
+@@ -95,6 +115,11 @@
+     bool updated = false;
+     std::uint64_t samplesSeen = 0;
+     AdaptivePitchEvidence provisional{}, confirmed{}, selected{};
++#if VOXSHIFT_TEST_PERIOD_SHAPE_ADMISSION54
++    AdaptivePitchEvidence shapePeriod54{};
++    dsp_lab::runtime::PeriodShapeEvidence shapePeriod54Statistics{};
++    std::size_t shapePeriod54Queries = 0;
++#endif
+     dsp_lab::runtime::CrossingPeriodResult crossings{};
+     dsp_lab::runtime::RollingYinResult fullRange{};
+     // Original first-threshold estimate above is preserved. This separate
+@@ -310,6 +335,54 @@
+             f.lowerFundamentalUnexcluded = true;
+             result_.confirmedDespiteCrossingConflict = result_.crossingYinConflict;
+         }
++#if VOXSHIFT_TEST_PERIOD_SHAPE_ADMISSION54
++        // Only new observed crossings can create/renew this certificate. No
++        // old confirmed-frequency anchor or neighboring-candidate chain exists.
++        result_.shapePeriod54Queries = 0;
++        if (c.updated) {
++            result_.shapePeriod54 = {};
++            result_.shapePeriod54Statistics = {};
++            if (c.crossingDetected && c.samplesSeen == result_.samplesSeen) {
++                double best = -1.;
++                for (std::size_t i = 0; i < c.candidateCount; ++i) {
++                    const auto& candidate = c.candidates[i];
++                    if (!candidate.crossingSupported ||
++                        candidate.crossingConfidence < settings_.minimumCrossingConsistency ||
++                        candidate.frequencyHz < 65. || candidate.frequencyHz > 1000.) continue;
++                    ++result_.shapePeriod54Queries;
++                    const auto shape = crossings_.periodShapeEvidence(candidate.periodSamples, candidate.requiredComparisonPairs);
++                    if (!shape.available || shape.newestRms <= 1.e-5 || shape.delayedRms <= 1.e-5 ||
++                        shape.correlation < 1. - settings_.maximumWaveformDifference || shape.correlation <= best) continue;
++                    best = shape.correlation;
++                    auto evidence = crossingView(candidate);
++                    evidence.source = VoicePitchSource::periodShapeSupport54;
++                    evidence.yinConfidence = 0.; // Never manufacture a YIN score/F0 confirmation.
++                    evidence.waveformAgreement = shape.correlation;
++                    evidence.waveformRequiredHistorySamples = shape.requiredHistorySamples;
++                    evidence.totalRequiredHistorySamples = std::max(evidence.crossingHistorySamples, shape.requiredHistorySamples);
++                    evidence.supportOldestAgeSamples = double(evidence.totalRequiredHistorySamples - 1);
++                    evidence.integerMultipleAmbiguity = true; evidence.lowerFundamentalUnexcluded = true;
++                    result_.shapePeriod54 = evidence; result_.shapePeriod54Statistics = shape;
++                }
++                // Preserve full low-note competition. A better below-gate
++                // period vetoes the alternative; never hide it by narrowing.
++                if (result_.shapePeriod54.available && result_.shapePeriod54.frequencyHz < 110.)
++                    result_.shapePeriod54 = {};
++            }
++        }
++        auto& shapePeriod54 = result_.shapePeriod54;
++        if (shapePeriod54.available) {
++            if (result_.samplesSeen < shapePeriod54.evidenceSample ||
++                double(result_.samplesSeen - shapePeriod54.evidenceSample) >= shapePeriod54.periodSamples) {
++                shapePeriod54 = {};
++            } else {
++                shapePeriod54.evidenceAgeSamples = result_.samplesSeen - shapePeriod54.evidenceSample;
++                shapePeriod54.supportNewestAgeSamples = double(shapePeriod54.evidenceAgeSamples);
++                shapePeriod54.supportOldestAgeSamples = double(shapePeriod54.totalRequiredHistorySamples - 1) +
++                    shapePeriod54.supportNewestAgeSamples;
++            }
++        }
++#endif
+         result_.selected = result_.confirmed.available ? result_.confirmed : result_.provisional;
+         result_.updated = result_.updated || previousSelected.available != result_.selected.available ||
+             previousSelected.source != result_.selected.source ||

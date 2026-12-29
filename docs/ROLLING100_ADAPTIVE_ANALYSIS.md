@@ -25,15 +25,22 @@ retains audible tables so their correction releases through the existing
 
 ## Analysis composition
 
-`legacyMid` keeps the old `.5*(left+right)` expression followed by the existing
-80 Hz high-pass and `min(10000, rate*.475)` low-pass. Its default tracker and
-pitch-update arithmetic remain selected when adaptive analysis is disabled.
+`legacyMid` keeps the `.5*(left+right)` expression followed by one 70 Hz
+high-pass and one `min(15000, rate*.475)` low-pass in the current source. Its
+default tracker and pitch-update arithmetic remain selected when adaptive
+analysis is disabled. The cutoff change keeps the existing section count and
+sample cadence; it adds no audio-output queue.
 
 `stableEnergyChannel` gives left and right independent copies of those filters
 **before** energy selection. Both chains run continuously. The selector returns
 one current, already-filtered sample; the engine does not filter it again.
 Full-band audible input and model histories remain separate from analysis.
 The reference can be selected independently of the adaptive pitch option.
+
+The retained integration results below were captured with the older 80 Hz /
+10 kHz coefficients. Those frozen runs and their limitations remain unchanged.
+The current 70 Hz / 15 kHz band requires its own signal and CPU/deadline
+qualification; a coefficient change alone does not establish fewer underruns.
 
 The selector uses its existing 10 ms squared-energy time constant, strict 6 dB
 advantage and 10 ms consecutive-sample switch hold. Its explicit
@@ -63,6 +70,17 @@ with the existing 2 ms time law. No event labels or generator F0 enter the
 engine. Tick and reset allocate no storage.
 
 ## Observation semantics
+
+The near-global selector's [upper-bound interpolation correction](ROLLING_YIN_BOUNDARY.md)
+lets the already-selected first integer lag reach the physical 1,000 Hz period
+at fractional sample-rate boundaries. It preserves integer ranking, confidence
+and raw-provider observations. This localized precision result does not resolve
+harmonic ambiguity, unavailable evidence or callback-budget qualification.
+
+An optional [aggregate evidence cache](ROLLING_EVIDENCE_CACHE.md) can skip
+unchanged policy projections between detector publications and candidate
+expiries. It keeps the per-sample ages and public update predicate live and
+does not change the selection or confirmation rules described above.
 
 | Field | Meaning |
 | --- | --- |

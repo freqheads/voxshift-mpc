@@ -53,9 +53,10 @@ offset and add Pitch a second time. See
 | API | Contract |
 | --- | --- |
 | `Engine()` | Constructs fixed storage and FFT tables. Construct outside processing. |
-| `void prepare(float sampleRate)` | Prepares coefficients/window/tracker and resets history. Supply a finite rate matching the audio; the supported core range is 8,000…192,000 Hz. Opt-in pitch-guard profiles also allocate their analysis histories here, outside processing. |
+| `void prepare(float sampleRate, unsigned channels = 2)` | Prepares coefficients/window/tracker and resets history. `channels` must be 1 or 2; another value throws `std::invalid_argument` before changing the prepared state. Supply a finite rate matching the audio; the supported core range is 8,000…192,000 Hz. Opt-in pitch-guard profiles also allocate their analysis histories here, outside processing. |
+| `unsigned processingChannels() const noexcept` | Returns the configured processing-lane count. Query at a serialized lifecycle boundary. |
 | `void reset(const Controls& controls = Controls{})` | Clears audio, phase and tracking history; starts control smoothing from the supplied snapshot. Perform at a serialized lifecycle boundary. |
-| `void tick(float left, float right, float& outLeft, float& outRight, const Controls& controls)` | Consumes one stereo frame and writes one stereo frame. Output references must refer to valid writable floats. |
+| `void tick(float left, float right, float& outLeft, float& outRight, const Controls& controls)` | Consumes one chronological frame. With one prepared channel, only `left` is consumed and the result is copied to both output references. With two, left/right remain separate. Output references must refer to valid writable floats. |
 | `float trackedHz() const` | Returns the original envelope tracker's last frequency estimate in Hz; interpret only together with `voiced()`. Opt-in automatic-correction diagnostics are separate. |
 | `bool voiced() const` | Indicates whether the original envelope tracker's current result is voiced. |
 | `static constexpr int pitchCorrectionProfile() noexcept` | Compile-time automatic-correction profile: default `0` legacy, `1` estimator/smoothing control, or `2` guarded candidate. |
@@ -74,6 +75,13 @@ opt-in pitch-guard profiles additionally own shared analysis buffers allocated
 by `prepare`. Tick, reset and diagnostic readback do not allocate. Its large
 object belongs in an owner allocated during setup, not as a temporary on a
 small audio-thread stack.
+
+Channel count is setup state, not a control or saved preset field. Call
+`prepare(rate, 1)` for a genuine mono processing lane; supplying identical
+left/right samples to a two-channel engine does not select it. Re-prepare when
+changing layouts so old channel histories are discarded. `reset()` retains the
+prepared channel count. Mono `immediateOutput()` also copies its result to both
+references. Existing callers omitting the argument retain two-channel behavior.
 
 The production algorithm uses an FFT size of 2,048 and hop of 256 samples.
 Pitch/Formant smoothing updates at the hop cadence. Mix, gain, Drive and Bypass

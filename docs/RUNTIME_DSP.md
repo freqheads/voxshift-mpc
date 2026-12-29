@@ -19,6 +19,30 @@ The [engine API](api/engine.md) documents controls, lifecycle and buffer rules.
 The [DSP Lab runtime reference](https://github.com/freqheads/dsp-lab/blob/a78841f89c93baeea496ae19b5ce8a5354c995ee/docs/RUNTIME_DSP.md)
 describes each shared block's arithmetic, ownership and preconditions.
 
+## Mono processing
+
+Host channel count is VoxShift composition policy, selected during preparation.
+Mono runs one spectral/model/output lane; stereo runs two. The experimental
+paired rolling transform remains a two-channel optimization, so mono uses the
+existing ordinary transform. No shared FFT, filter, smoothing or interpolation
+implementation is copied or replaced for mono.
+
+The optional Power9 source cache keeps its existing two SIMD lanes. Mono passes
+the same certified history owner in both read-only slots and consumes lane 0.
+DSP Lab permits duplicate concurrent const borrows; normal owner/epoch/session
+validation remains active. This broadcasts one mono history and does not write
+or synthesize a second audio channel. It requires no shared API or pin change.
+The same mechanism is tested through actual cache-session and consumer output
+checks. One processing lane does not imply a measured 50% whole-plugin CPU gain.
+
+The guided composition prepares and resets all three retained engine owners
+even in mono, preserving synchronized reset epochs across layout changes. Only
+the common engine processes mono frames; the two stereo lanes remain idle.
+This does not establish reduced allocation or setup cost.
+
+Layouts and source APIs are documented in [renderer selection](api/renderers.md)
+and the [engine guide](api/engine.md).
+
 Both current requirements select DSP Lab commit
 `a78841f89c93baeea496ae19b5ce8a5354c995ee` (`1.2.0.dev36`). It preserves the
 paired-FFT's mirror indices with masks in place of four integer remainders.
