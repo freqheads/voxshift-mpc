@@ -24,6 +24,7 @@ for the content-free archive catalog and reproduction requirements.
 | Low-note model eligibility | [Experiment and API](adaptive72/README.md) · [Measured results and limits](../evidence/adaptive72/REPORT.md) |
 | Harmonic rejection and confirmation gaps | [Diagnostic API](adaptive73/README.md) · [Observed causes and limits](../evidence/adaptive73/REPORT.md) |
 | Refined harmonic-score extension | [Experiment and API](adaptive74/README.md) · [Rejection screen and retained failures](../evidence/adaptive74/REPORT.md) |
+| Verification of harmonic proposals | [Experiment and API](adaptive75/README.md) · [Accuracy gains and transition limits](../evidence/adaptive75/REPORT.md) |
 | Early formant work | [Study overview](legacy-docs/FORMANT_STUDY.md) |
 | First formant study | [Results](legacy-docs/FORMANT100_RESULTS.md) · [API](legacy-docs/FORMANT100_API.md) |
 | Second formant study | [Results](legacy-docs/FORMANT200_RESULTS.md) · [API](legacy-docs/FORMANT200_API.md) |

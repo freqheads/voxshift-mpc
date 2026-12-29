@@ -41,6 +41,12 @@ Current published records include:
   tests an isolated selector against known fundamentals and fractional-period
   pure tones. Absolute errors, continuity regressions and the reporting-only
   failed attempt remain visible; this is not production or deadline acceptance.
+- [Harmonic proposal verification](../evidence/adaptive75/REPORT.md), which
+  substantially reduces false lower-pitch choices while retaining failed
+  transition, availability and zero-tail gates. The accompanying
+  [header-origin correction](../evidence/adaptive75/HEADER_ORIGINS.md) identifies
+  the historical parabolic helper's published source without changing earlier
+  measurements or raw records.
 
 Historical recipes and reports can refer to full local plans, source snapshots,
 captures or result files listed in the catalog. Those references establish

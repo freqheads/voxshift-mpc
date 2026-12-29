@@ -133,3 +133,10 @@ accounting, failed prior gates, raw identities and the bounded early witnesses
 remain visible. Any new selector must be separately frozen and tested against
 all previous controls plus fractional-period nulls. There is no new policy,
 listening, zero-miss, host/device or production acceptance from this study.
+
+## Dependency-origin addendum
+
+The historical whole-tree runtime58 label above omits one additional header.
+[Fresh installation and origin verification](../adaptive75/HEADER_ORIGINS.md)
+identify the byte-exact parabolic helper as published tools316. Original
+source, result hashes, measurements and failed gates remain unchanged.

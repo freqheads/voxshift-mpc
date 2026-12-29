@@ -172,3 +172,10 @@ Complete-engine PCM, natural-vocal/listening continuity, mono/stereo adapters,
 ARM/MPC loading, callback deadlines under concurrent projects and audio latency
 remain unrun for this candidate. No zero-miss, CPU, listening or production
 acceptance is established by this tracker-only screen.
+
+## Dependency-origin addendum
+
+The historical whole-tree runtime58 label above omits one additional header.
+[Fresh installation and origin verification](../adaptive75/HEADER_ORIGINS.md)
+identify the byte-exact parabolic helper as published tools316. Original
+source, result hashes, measurements and failed gates remain unchanged.

@@ -1,0 +1,311 @@
+--- a/AdaptiveVoiceTracker.h
++++ b/AdaptiveVoiceTracker.h
+@@ -73,6 +73,23 @@
+ #endif
+ #if VOXSHIFT_RESEARCH_YIN_REFINED_HARMONIC_EXTENSION && !VOXSHIFT_RESEARCH_YIN_HARMONIC_DISTINCTIVENESS
+ #error Refined_harmonic_extension_requires_harmonic_distinctiveness_1
++#endif
++
++// Separately versioned raw-analysis guard; the original policies propose only.
++#ifndef VOXSHIFT_RESEARCH_VERIFIED_FAMILY_GUARD
++#define VOXSHIFT_RESEARCH_VERIFIED_FAMILY_GUARD 0
++#endif
++#if VOXSHIFT_RESEARCH_VERIFIED_FAMILY_GUARD != 0 && VOXSHIFT_RESEARCH_VERIFIED_FAMILY_GUARD != 1
++#error Verified_family_guard_requires_0_or_1
++#endif
++#if VOXSHIFT_RESEARCH_VERIFIED_FAMILY_GUARD && (!VOXSHIFT_RESEARCH_YIN_HARMONIC_DISTINCTIVENESS || !VOXSHIFT_RESEARCH_YIN_REFINED_HARMONIC_EXTENSION)
++#error Verified_family_guard_requires_harmonic_distinctiveness_1_and_refined_extension_1
++#endif
++#if VOXSHIFT_RESEARCH_VERIFIED_FAMILY_GUARD
++#include <array>
++#include <dsp_lab/runtime_delay.hpp>
++#include <dsp_lab/runtime_resampling.hpp>
++#include <dsp_lab/runtime_period_residual.hpp>
+ #endif
+ 
+ namespace vox {
+@@ -206,6 +223,68 @@
+     }
+ #endif
+ 
++#if VOXSHIFT_RESEARCH_VERIFIED_FAMILY_GUARD
++    enum class VerifiedFamilyGuardDisposition {
++        notProposed, accepted, vetoedResidual, refusedFamily,
++        refusedSupport, refusedScorer, refusedReferenceEnergy
++    };
++    // All counters below are observational and never guard inputs. Original71
++    // six/extension74 thirteen counters describe PROPOSALS under guard75;
++    // their old unguarded final-acceptance interpretation must not be reused.
++    struct VerifiedFamilyGuardDiagnostics {
++        std::uint64_t proposedPublications = 0;
++        std::uint64_t proposed71Publications = 0;
++        std::uint64_t proposed74Publications = 0;
++        std::uint64_t acceptedPublications = 0;
++        std::uint64_t vetoedPublications = 0;
++        std::uint64_t refusedPublications = 0;
++        std::uint64_t refusedFamilyPublications = 0;
++        std::uint64_t refusedSupportPublications = 0;
++        std::uint64_t refusedScorerPublications = 0;
++        std::uint64_t refusedReferenceEnergyPublications = 0;
++        std::uint64_t readRequests = 0;
++        std::uint64_t successfulReads = 0;
++        std::array<std::uint64_t, 7> periodMultipleProposals{}; // Indices0..6 mean m2..8.
++    };
++    // Last full-range publication, not this nonpublication tick. Ages1..N refer
++    // to filtered-analysis history after writing current input: age1=current.
++    struct VerifiedFamilyGuardObservation {
++        bool publication = false;
++        bool proposedBy71 = false;
++        std::uint64_t samplesSeen = 0, estimateSample = 0;
++        std::size_t earliestLag = 0, proposedLag = 0, periodMultiple = 0;
++        std::size_t referencePairs = 0, writtenHistorySamples = 0;
++        std::size_t readRequests = 0, successfulReads = 0;
++        std::size_t minimumTapAge = 0, maximumTapAge = 0;
++        double earliestPeriodSamples = 0., proposedLongPeriodSamples = 0.;
++        double earliestFrequencyHz = 0., proposedFrequencyHz = 0.;
++        double earliestConfidence = 0., proposedConfidence = 0.;
++        double derivedShortPeriodSamples = 0.;
++        double firstReferenceAge = 0., lastReferenceAge = 0., maximumReadableAge = 0.;
++        VerifiedFamilyGuardDisposition disposition = VerifiedFamilyGuardDisposition::notProposed;
++        dsp_lab::runtime::experimental::PeriodResidualComparison residual{};
++    };
++    // Borrowed instance state: serialize with prepare/reset/tick and copy while
++    // owning the processing role. These queries allocate and synchronize nothing.
++    const VerifiedFamilyGuardDiagnostics& verifiedFamilyGuardDiagnostics() const noexcept {
++        return verifiedFamilyGuardDiagnostics_;
++    }
++    const VerifiedFamilyGuardObservation& verifiedFamilyGuardObservation() const noexcept {
++        return verifiedFamilyGuardObservation_;
++    }
++    // Prepared geometry only, not an additional readiness/availability gate.
++    // Reset retains the age grid/capacity while clearing all written samples.
++    std::size_t verifiedFamilyHistoryCapacity() const noexcept {
++        return verifiedFamilyHistory_.capacity();
++    }
++    const std::array<double, 32>& verifiedFamilyReferenceAges() const noexcept {
++        return verifiedFamilyReferenceAges_;
++    }
++    static constexpr double verifiedFamilyMinimumReferenceEnergy() noexcept { return 32. * 1.e-10; }
++    static constexpr double verifiedFamilyMinimumNormalizedShort() noexcept { return 1.e-6; }
++    static constexpr double verifiedFamilyScoreFactor() noexcept { return 4.; }
++#endif
++
+     void prepare(const AdaptiveVoiceSettings& settings = {}) {
+         if (!std::isfinite(settings.sampleRate) || settings.sampleRate < 8000. ||
+             settings.sampleRate > 192000. || !std::isfinite(settings.crossingHysteresis) ||
+@@ -240,6 +319,27 @@
+         y.estimateCadence = std::size_t(std::max(1., std::round(settings.sampleRate / 1500.)));
+         y.threshold = .15; y.silenceRms = 1.e-5;
+         fullRange_.prepare(y);
++#if VOXSHIFT_RESEARCH_VERIFIED_FAMILY_GUARD
++        const auto required = fullRange_.requiredHistorySamples();
++        if (required > std::numeric_limits<std::size_t>::max() - 2)
++            throw std::length_error("Verified family history capacity overflow");
++        // These endpoint checks precede subtraction/multiplication and require
++        //32 DISTINCT integer ages. No repeated samples stand in for support.
++        constexpr auto firstAge = VerifiedFamilyReader::leftSupport + 1;
++        if (y.windowSamples <= VerifiedFamilyReader::rightSupport + 1 ||
++            y.windowSamples - VerifiedFamilyReader::rightSupport - 1 < firstAge ||
++            y.windowSamples - VerifiedFamilyReader::rightSupport - 1 - firstAge < verifiedFamilyPairCount_ - 1)
++            throw std::invalid_argument("Verified family guard requires32 distinct supported ages");
++        const auto lastAge = y.windowSamples - VerifiedFamilyReader::rightSupport - 1;
++        const auto span = lastAge - firstAge;
++        if (span > std::numeric_limits<std::size_t>::max() / (verifiedFamilyPairCount_ - 1))
++            throw std::length_error("Verified family age grid overflow");
++        for (std::size_t i = 0; i < verifiedFamilyPairCount_; ++i)
++            verifiedFamilyReferenceAges_[i] = double(firstAge + i * span / (verifiedFamilyPairCount_ - 1));
++        verifiedFamilyHistory_.prepare(required + 2);
++        if (!verifiedFamilyReader_.prepareHeapStaged(1., dsp_lab::runtime::SincPhaseInterpolation::linear))
++            throw std::runtime_error("Verified family sinc preparation failed");
++#endif
+ #if VOXSHIFT_RESEARCH_NEGATIVE_DIFFERENCE_REPAIR
+         // Caller-owned fixed scratch is prepared outside processing. The
+         // shared operation rejects unchanged when 32 records are insufficient.
+@@ -272,6 +372,11 @@
+ #if VOXSHIFT_RESEARCH_YIN_REFINED_HARMONIC_EXTENSION
+         refinedHarmonicExtensionDiagnostics_ = {};
+ #endif
++#if VOXSHIFT_RESEARCH_VERIFIED_FAMILY_GUARD
++        verifiedFamilyHistory_.reset();
++        verifiedFamilyGuardDiagnostics_ = {};
++        verifiedFamilyGuardObservation_ = {};
++#endif
+         crossings_.reset(); fullRange_.reset();
+ #if VOXSHIFT_RESEARCH_NEGATIVE_DIFFERENCE_REPAIR
+         negativeDifferenceRepairStatistics_ = {};
+@@ -301,6 +406,11 @@
+         }
+         const auto previousSelected = result_.selected;
+         ++result_.samplesSeen;
++#if VOXSHIFT_RESEARCH_VERIFIED_FAMILY_GUARD
++        // Store exactly the same accepted filtered input before either detector
++        // advances. DelayLine age1 is this input, not the preceding sample.
++        verifiedFamilyHistory_.write(filteredMonoAnalysis);
++#endif
+ #if VOXSHIFT_RESEARCH_CROSSING_RESULT_SNAPSHOT
+         const auto& crossing = crossings_.push(filteredMonoAnalysis);
+         // Pinned CrossingPeriodHints changes other result fields only on an
+@@ -597,7 +707,122 @@
+     }
+ #endif
+ 
++#if VOXSHIFT_RESEARCH_VERIFIED_FAMILY_GUARD
++    void applyVerifiedFamilyGuard(const dsp_lab::runtime::RollingYinResult& earliest,
++            std::size_t earliestLag, std::size_t proposed71Lag) noexcept {
++        auto& observation = verifiedFamilyGuardObservation_;
++        auto& y = result_.fullRangeSelection;
++        observation.earliestLag = earliestLag;
++        observation.proposedLag = result_.yinSelectedLag;
++        observation.earliestPeriodSamples = earliest.periodSamples;
++        observation.proposedLongPeriodSamples = y.periodSamples;
++        observation.earliestFrequencyHz = earliest.frequencyHz;
++        observation.proposedFrequencyHz = y.frequencyHz;
++        observation.earliestConfidence = earliest.confidence;
++        observation.proposedConfidence = y.confidence;
++        if (result_.yinSelectedLag == earliestLag) return;
++        auto& diagnostics = verifiedFamilyGuardDiagnostics_;
++        ++diagnostics.proposedPublications;
++        observation.proposedBy71 = proposed71Lag != earliestLag;
++        if (observation.proposedBy71) ++diagnostics.proposed71Publications;
++        else ++diagnostics.proposed74Publications;
++        const auto restoreEarliest = [&]() noexcept {
++            y = earliest;
++            result_.yinSelectedLag = earliestLag;
++        };
++        const auto refuse = [&](VerifiedFamilyGuardDisposition disposition,
++                std::uint64_t& reasonCount) noexcept {
++            observation.disposition = disposition;
++            ++diagnostics.refusedPublications;
++            ++reasonCount;
++            restoreEarliest();
++        };
++        if (!earliest.voiced || !y.voiced || !std::isfinite(earliest.periodSamples) ||
++            !(earliest.periodSamples > 0.) || !std::isfinite(y.periodSamples) ||
++            !(y.periodSamples > earliest.periodSamples)) {
++            refuse(VerifiedFamilyGuardDisposition::refusedFamily, diagnostics.refusedFamilyPublications);
++            return;
++        }
++        const double multiple = std::round(y.periodSamples / earliest.periodSamples);
++        if (!std::isfinite(multiple) || multiple < 2. || multiple > 8.) {
++            refuse(VerifiedFamilyGuardDisposition::refusedFamily, diagnostics.refusedFamilyPublications);
++            return;
++        }
++        observation.periodMultiple = std::size_t(multiple);
++        ++diagnostics.periodMultipleProposals[observation.periodMultiple - 2];
++        observation.derivedShortPeriodSamples = y.periodSamples / multiple;
++        observation.referencePairs = verifiedFamilyPairCount_;
++        observation.firstReferenceAge = verifiedFamilyReferenceAges_.front();
++        observation.lastReferenceAge = verifiedFamilyReferenceAges_.back();
++        const auto maximumStoredAge = verifiedFamilyHistory_.capacity() - 2;
++        observation.writtenHistorySamples = result_.samplesSeen >= maximumStoredAge
++            ? maximumStoredAge : std::size_t(result_.samplesSeen);
++        if (observation.writtenHistorySamples <= VerifiedFamilyReader::rightSupport) {
++            refuse(VerifiedFamilyGuardDisposition::refusedSupport, diagnostics.refusedSupportPublications);
++            return;
++        }
++        observation.maximumReadableAge = double(observation.writtenHistorySamples - VerifiedFamilyReader::rightSupport);
++        // Conservative endpoint preflight: no padded/reset-unwritten samples,
++        // reader clamps, age rounding or extra readiness period are permitted.
++        if (observation.lastReferenceAge + y.periodSamples > observation.maximumReadableAge) {
++            refuse(VerifiedFamilyGuardDisposition::refusedSupport, diagnostics.refusedSupportPublications);
++            return;
++        }
++        const auto read = [&](double age, double& output) noexcept -> bool {
++            ++observation.readRequests;
++            ++diagnostics.readRequests;
++            if (!std::isfinite(age)) return false;
++            const double base = std::floor(age);
++            if (base < double(VerifiedFamilyReader::leftSupport + 1) ||
++                base + double(VerifiedFamilyReader::rightSupport) > double(observation.writtenHistorySamples))
++                return false;
++            if (!verifiedFamilyReader_.readHistory(verifiedFamilyHistory_, verifiedFamilyHistory_.capacity(), age, output))
++                return false;
++            const auto youngest = std::size_t(base) - VerifiedFamilyReader::leftSupport;
++            const auto oldest = std::size_t(base) + VerifiedFamilyReader::rightSupport;
++            if (!observation.successfulReads) observation.minimumTapAge = youngest;
++            else observation.minimumTapAge = std::min(observation.minimumTapAge, youngest);
++            observation.maximumTapAge = std::max(observation.maximumTapAge, oldest);
++            ++observation.successfulReads;
++            ++diagnostics.successfulReads;
++            return true;
++        };
++        observation.residual = dsp_lab::runtime::experimental::comparePeriodResiduals<verifiedFamilyPairCount_>(
++            read, verifiedFamilyReferenceAges_.data(), verifiedFamilyPairCount_,
++            observation.derivedShortPeriodSamples, y.periodSamples, observation.maximumReadableAge);
++        const auto& score = observation.residual;
++        if (!score.usable() || !std::isfinite(score.referenceEnergy) ||
++            !std::isfinite(score.normalizedShort) || !std::isfinite(score.normalizedLong)) {
++            refuse(VerifiedFamilyGuardDisposition::refusedScorer, diagnostics.refusedScorerPublications);
++            return;
++        }
++        // Same existing1e-5 analysis silence floor, measured on these32 common
++        // reference samples. This is not a fitted gain or calibrated probability.
++        if (!(score.referenceEnergy > verifiedFamilyMinimumReferenceEnergy())) {
++            refuse(VerifiedFamilyGuardDisposition::refusedReferenceEnergy, diagnostics.refusedReferenceEnergyPublications);
++            return;
++        }
++        // Fixed prospective VoxShift policy.1e-6 is an engineering evidence
++        // floor, NOT a mathematical interpolation/period-error certificate.
++        if (!(score.normalizedShort > verifiedFamilyMinimumNormalizedShort() &&
++            score.normalizedShort > verifiedFamilyScoreFactor() * score.normalizedLong)) {
++            observation.disposition = VerifiedFamilyGuardDisposition::vetoedResidual;
++            ++diagnostics.vetoedPublications;
++            restoreEarliest();
++            return;
++        }
++        observation.disposition = VerifiedFamilyGuardDisposition::accepted;
++        ++diagnostics.acceptedPublications;
++    }
++#endif
++
+     void selectFullCurve() noexcept {
++#if VOXSHIFT_RESEARCH_VERIFIED_FAMILY_GUARD
++        verifiedFamilyGuardObservation_ = {};
++        verifiedFamilyGuardObservation_.publication = true;
++        verifiedFamilyGuardObservation_.samplesSeen = result_.samplesSeen;
++        verifiedFamilyGuardObservation_.estimateSample = result_.fullRange.estimateSample;
++#endif
+         auto& y = result_.fullRangeSelection;
+         y = result_.fullRange;
+         result_.yinSelectedLag = result_.yinNearMinimumTroughs = 0;
+@@ -649,14 +874,24 @@
+             y.voiced = true;
+             result_.yinSelectedLag = lag;
+         }
++#if VOXSHIFT_RESEARCH_VERIFIED_FAMILY_GUARD
++        const auto earliest75 = y;
++        const auto earliest75Lag = result_.yinSelectedLag;
++#endif
+ #if VOXSHIFT_RESEARCH_YIN_REFINED_HARMONIC_EXTENSION
+         const auto before71 = harmonicDistinctivenessDiagnostics_;
+ #endif
+ #if VOXSHIFT_RESEARCH_YIN_HARMONIC_DISTINCTIVENESS
+         applyHarmonicDistinctiveness(first, last);
+ #endif
++#if VOXSHIFT_RESEARCH_VERIFIED_FAMILY_GUARD
++        const auto proposed71Lag = result_.yinSelectedLag;
++#endif
+ #if VOXSHIFT_RESEARCH_YIN_REFINED_HARMONIC_EXTENSION
+         applyRefinedHarmonicExtension(first, last, before71);
++#endif
++#if VOXSHIFT_RESEARCH_VERIFIED_FAMILY_GUARD
++        applyVerifiedFamilyGuard(earliest75, earliest75Lag, proposed71Lag);
+ #endif
+     }
+     bool close(double a, double b) const noexcept {
+@@ -722,6 +957,15 @@
+ #if VOXSHIFT_RESEARCH_YIN_REFINED_HARMONIC_EXTENSION
+     RefinedHarmonicExtensionDiagnostics refinedHarmonicExtensionDiagnostics_{};
+ #endif
++#if VOXSHIFT_RESEARCH_VERIFIED_FAMILY_GUARD
++    static constexpr std::size_t verifiedFamilyPairCount_ = 32;
++    using VerifiedFamilyReader = dsp_lab::runtime::WindowedSincReader<double, 16, 256>;
++    dsp_lab::runtime::DelayLine<double> verifiedFamilyHistory_{0.};
++    VerifiedFamilyReader verifiedFamilyReader_;
++    std::array<double, verifiedFamilyPairCount_> verifiedFamilyReferenceAges_{};
++    VerifiedFamilyGuardDiagnostics verifiedFamilyGuardDiagnostics_{};
++    VerifiedFamilyGuardObservation verifiedFamilyGuardObservation_{};
++#endif
+     AdaptiveVoiceResult result_{};
+     std::size_t window_ = 0, stable_ = 0;
+     std::uint64_t crossingEvidenceSample_ = 0;
