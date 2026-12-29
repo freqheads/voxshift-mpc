@@ -97,7 +97,6 @@ class Engine {
         float dcX=0,dcY=0;
     };
     std::array<Channel,2> ch_{};std::array<float,N> win_{};
-    unsigned processingChannels_=2;
     std::array<float,2> immediateDcX_{},immediateDcY_{};
     FFT fft_;Tracker tracker_;
 #if VOXSHIFT_PITCH_GUARD_PROFILE > 0
@@ -232,6 +231,9 @@ class Engine {
     int pos_=0,outPos_=0,hop_=0;
     float sr_=44100,coef_=0.01f,frameCoef_=0.5f,dcCoef_=0.999f;
     float pitch_=0,formant_=0,mix_=1,gain_=1,drive_=0,bypass_=0;bool first_=true;
+    // Keep the established FFT/tracker/state offsets for stereo numerical
+    // preservation. The validated 1/2 layout selector fits the tail padding.
+    std::uint8_t processingChannels_=2;
     static float sample(const std::array<float,B>& a,float x){
         x=bound(x,0,B-1);int i=int(x);return a[i]+(a[std::min(i+1,B-1)]-a[i])*(x-i);
     }
