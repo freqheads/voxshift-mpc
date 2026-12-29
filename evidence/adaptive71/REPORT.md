@@ -235,3 +235,10 @@ Reproduction uses a fresh prepare from maintained `research/adaptive71`
 source and baseline Git revision
 `d1b90b013ba8c431f11a0bb952126fcebc6a7c5c`, creating a new bound plan; direct
 re-execution of the historical frozen plans is not promised after cleanup.
+
+## Dependency-origin addendum
+
+The historical whole-tree runtime58 label above omits one additional header.
+[Fresh installation and origin verification](../adaptive75/HEADER_ORIGINS.md)
+identify the byte-exact parabolic helper as published tools316. Original
+source, result hashes, measurements and failed gates remain unchanged.

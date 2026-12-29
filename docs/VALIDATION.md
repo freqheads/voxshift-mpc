@@ -106,6 +106,13 @@ accuracy and pitch-evidence continuity. Their source and failed quality gates
 remain in the research archive. They do not change the shipping selector or
 establish fewer callback misses, lower monitoring delay or an audible repair.
 
+The later [proposal-verification experiment](../evidence/adaptive75/REPORT.md)
+reduces absolute pure-tone failure combinations from 160 to 16 in its fixed
+screen. No previously passing pure-tone combination newly fails. Strict
+transition and availability gates still fail, and complete-engine sound and
+concurrent-project callback deadlines remain unqualified; shipping DSP and
+defaults are unchanged.
+
 The current rolling source limits pitch analysis to **70 Hz–15 kHz** while
 preserving the audible signal's bandwidth. Its model re-entry correction starts
 from a newly captured model when the previous correction has fully released;

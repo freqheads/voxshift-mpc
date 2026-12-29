@@ -181,3 +181,10 @@ Adaptive71/Adaptive72 source and baseline Git revision
 two duplicate source freezes are removed after inventory verification;
 maintained source, patch, plans, tools and scalar evidence remain. Direct
 re-execution of the historical frozen plan is not promised after cleanup.
+
+## Dependency-origin addendum
+
+The historical whole-tree runtime58 label above omits one additional header.
+[Fresh installation and origin verification](../adaptive75/HEADER_ORIGINS.md)
+identify the byte-exact parabolic helper as published tools316. Original
+source, result hashes, measurements and failed gates remain unchanged.
