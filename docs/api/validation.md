@@ -66,14 +66,26 @@ the requested/observed state. Invalid input, controls or ABI raise an exception.
 `observation_callback`, when provided, is called at the adapter's suspended
 observation boundary; it is not a real-time audio callback.
 
-For a library exposing Studio's native latency-policy API version1, the manifest
+For a library exposing the native latency-policy API, the manifest
 also records `latency_policy.before_audio` after accepted controls, mains-on and
 `startProcess`, and `latency_policy.after_audio` after the final processing call.
 Each detached snapshot contains the accepted policy, adaptive capability,
 applied timeline latency and host-reported latency in samples. It also contains
-the appended Live parameter's index13 and normalized0/1 readback when present.
-Older API-version1 libraries with thirteen parameters report those Live fields
-as `None`; qualification of the current Live control must require fourteen.
+the appended Live parameter's index 13 and normalized 0/1 readback when present.
+Older libraries with thirteen parameters report those Live fields as `None`.
+Qualification of current adaptive Live processing requires fourteen parameters
+and vendor API version 2. Historical version 1 describes neutral-only direct
+monitoring, so its shifted recordings do not validate the adaptive engine.
+
+Version 2 snapshots additionally contain `engine_policy` with the value
+`fixed_studio_or_adaptive_rolling`, `active_engine_index` (`0` Studio, `1`
+rolling) and `active_engine` (`studio` or `rolling`). The selection receipt uses
+the corresponding `active_engine_index_at_selection` and
+`active_engine_at_selection` names, along with the same `engine_policy` tag.
+These fields come from vendor selector 5; they are absent from version 1 receipts.
+Before preparation the applied-engine query defaults to Studio; successful
+setup selection/reset establishes its requested engine. Use the before/after
+audio snapshots to check actual processing, not only the selection receipt.
 
 The thin helper is
 `latency_observation(dispatch, get_parameter, parameter_count, reported_samples)`.
@@ -83,6 +95,28 @@ It raises `ValueError` for an unavailable API, invalid policy/applied-latency
 value or nonboolean Live readback. These are metadata observations, not measured
 audio onset, callback cost or physical monitoring delay. Libraries without this
 API retain their existing `legacy_as_built` observation path.
+
+### Live engine routing checks
+
+[`tests/test_live_engine_switch.py`](../../tests/test_live_engine_switch.py)
+runs authored versioned-ABI controls during ordinary test discovery. To compile
+and execute its current native wrapper/core comparison, use the published
+runtime pin from the requirements and a fresh output directory:
+
+```sh
+python tests/test_live_engine_switch.py
+python tests/test_live_engine_switch.py --execute --output measurements/live-engine-001
+```
+
+The explicit run covers fixed and adaptive selection across rates, channel
+layouts, controls, state and block partitions under both FP policies. Its
+separate frozen-wrapper comparison retains exact Live-off output. It records
+source/shared-header/compiler identities and raw scalar results locally; DSP
+Lab owns and removes build/run scratch. Focused flags expose in-place handoffs,
+the controlled small-stack SDK load case or preservation alone; see `--help`
+before choosing one. Those are declared subsets, not full-suite substitutes.
+No recording, installed reference or MPC device is used. Route/oracle and
+loading checks do not establish tracking accuracy, audible response or deadlines.
 
 The ABI adapter is a low-level in-process interface. For a test that needs crash
 isolation, invoke it through the existing shared process/float32 transport in

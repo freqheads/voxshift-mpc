@@ -3,8 +3,9 @@
 Use this guide to build the MPC plugin, a native verification library, or the
 VST3 desktop plugin. For an existing package, start with [installation](INSTALL.md).
 Building does not install a plugin or restart your audio application.
-Ordinary builds select Studio; experimental rolling renderers require an
-explicit build choice.
+Ordinary builds contain fixed Studio and adaptive rolling engines. Live off
+selects Studio; Live on selects rolling with zero fixed output buffering.
+Rolling-only development builds require an explicit build choice.
 
 ## Set up the source and tools
 
@@ -42,7 +43,7 @@ the package, runs host and signal checks, and creates a preview and installable
 ZIP. The package is:
 
 ```text
-plugins/VoxShift/dist/voxshift-0.2.0-mpc.zip
+plugins/VoxShift/dist/voxshift-0.2.1-mpc.zip
 ```
 
 Keep the complete `FreqHeads - VST - VoxShift` folder together when installing.
@@ -75,7 +76,7 @@ output path. These are development previews, not a production-default change.
 
 | Build choice | Pitch analysis and stereo policy |
 | --- | --- |
-| `studio` (default) | Established Studio processing and its native neutral/fixed latency policy. |
+| `studio` (default) | Runtime Live switch: fixed Studio when off, common adaptive rolling when on. |
 | `rolling` | One phase-safe mono analysis feed for a stereo recording of the same voice; both audible channels remain stereo. |
 | `rolling-independent` | Guided composition with local trackers for different left/right notes; higher compute and storage costs. |
 
@@ -87,7 +88,8 @@ python BUILD_VOXSHIFT.py --native --renderer rolling-independent
 Both rolling builds have zero fixed output buffering. Pitch acquisition, past
 model history, transformed-feature response and host/device latency remain
 separate quantities. Current MPC callback measurements miss their deadline;
-neither rolling build is qualified as the production default. The common
+these records do not establish zero misses or universal sound quality for Live
+processing. Studio remains selected by default. The common
 tracker also cannot claim independent left/right-note tracking. Its original
 independent-note criterion remains recorded as false, outside the declared
 common-source contract.
@@ -134,7 +136,8 @@ provenance. Pre-existing ARM/MPC desktop files are not included. It is labeled *
 Use actual compiler macro, dependency and class/IR receipts when verifying the
 compiled backend or floating-point recipe. The selector adds no contraction or
 fast-math override. Ordinary builds without this option retain Studio/profile0
-and the original compiler definitions. All these rolling profiles remain opt-in:
+and the original compiler definitions for both runtime-selectable engines.
+All these additional rolling profiles remain opt-in:
 current 65Hz device workloads still fail the fixed44100Hz/128-frame deadline,
 and queue length does not establish acquisition, transformed-response or
 physical monitoring latency.

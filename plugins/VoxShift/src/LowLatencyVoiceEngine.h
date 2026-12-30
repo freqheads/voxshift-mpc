@@ -1241,7 +1241,7 @@ class RealtimeEngine {
         if(settings_.minimumPitchWindowPeriods>0.)
             pitchWindow_=std::max(pitchWindow_,int(std::ceil(rate_/65.*settings_.minimumPitchWindowPeriods/32.))*32);
         historyCapacity_=std::size_t(std::ceil(2.*rate_/65.))+2*Sinc::rightSupport+32;
-#if VOXSHIFT_RESEARCH_HEAP_STAGED_SETUP
+#if VOXSHIFT_RESEARCH_HEAP_STAGED_SETUP || (defined(VOXSHIFT_RUNTIME_LIVE_ENGINE) && VOXSHIFT_RUNTIME_LIVE_ENGINE)
 #if VOXSHIFT_RESEARCH_PREPARED_FLOAT_DELTAS
         if(!reader_.prepareHeapStaged(1.,dsp_lab::runtime::SincPhaseInterpolation::linear,
                 dsp_lab::runtime::SincFloatDeltaPolicy::roundToNearestLifetime))
@@ -1301,7 +1301,7 @@ class RealtimeEngine {
         for(unsigned channel=0;channel<processingChannels_;++channel)channels_[channel].raw.prepare(historyCapacity_);
 #endif
 #if VOXSHIFT_RUNTIME_PROFILE >= 3
-#if VOXSHIFT_RESEARCH_HEAP_STAGED_SETUP
+#if VOXSHIFT_RESEARCH_HEAP_STAGED_SETUP || (defined(VOXSHIFT_RUNTIME_LIVE_ENGINE) && VOXSHIFT_RUNTIME_LIVE_ENGINE)
         if(!cachedSource_.prepareHeapStaged(sourceHistories(),8.f,reader_))
             throw std::invalid_argument("Cannot prepare heap-staged cached source basis");
 #else

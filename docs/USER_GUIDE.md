@@ -4,7 +4,8 @@ VoxShift changes the pitch, character and texture of a vocal. Use it on a dry,
 single-note vocal before spacious effects. A clear vocal gives Transpose,
 Quantize and Robot the best chance of following the intended note.
 
-This guide describes the default Studio build. Experimental rolling builds
+This guide describes the normal build, with fixed Studio processing when Live
+is off and adaptive rolling processing when Live is on. Rolling-only builds
 are separate developer choices with remaining CPU and sound-quality limits;
 see [build options](BUILD.md#experimental-rolling-builds).
 
@@ -14,7 +15,7 @@ see [build options](BUILD.md#experimental-rolling-builds).
 
 Select **Neutral**. Pitch and Formant start at 0 st, Drive at 0%, Mix at 100%,
 and Output at 0 dB. Link and Bypass are off. New instances start with **Live off**, using the original delayed engine.
-Enable **Live** for adaptive monitoring in either the MPC or VST3 interface.
+Enable **Live** to select the adaptive engine in either the MPC or VST3 interface.
 
 Play a representative phrase, then change one control at a time. Match the
 output level when comparing a processed sound with Bypass.
@@ -139,21 +140,26 @@ but is not a limiter, and strong settings can add high-frequency aliasing.
 
 **Live off** is the default on MPC and VST3: all settings use the
 original **2,048-sample** delay. The on/off switch is saved with your project,
-independently of sound presets. Older projects open with Live off.
+independently of sound presets. Older projects without a saved Live value open
+with Live off.
 
-With **Live on**, a clean **Neutral** preset starts direct monitoring: **Transpose**,
-**Pitch 0** and **Formant 0** add no plugin buffering delay. Drive, Mix, Output
-and Bypass remain available. Older linked settings can retain a saved formant
-target, so choose Neutral to start clean.
+With **Live on**, the adaptive rolling engine has **zero fixed output buffering**
+at every Pitch/Formant setting and in Transpose, Quantize and Robot. Drive,
+Mix, Output, Link and Bypass remain available. Mono tracks use one processing
+lane; stereo tracks retain both audible channels.
 
-Moving Pitch or Formant away from zero, or choosing Quantize/Robot, uses the
-original **2,048-sample** processing path. Returning both knobs to zero in
-Transpose waits for a quiet gap before removing that delay, so it does not cut
-off a queued hit. Mute or stop the source briefly after a shifted setting to
-return to direct monitoring; continuous input or microphone noise can keep the
-delayed path active. Selecting Neutral gives a fresh start. Changing into a
-shift during sound uses a 5 ms transition between the two timings and may
-briefly color an attack.
+Pitch tracking still needs evidence from the voice. At startup, during uncertain
+notes or below its rendering range, the adaptive engine can temporarily use
+current full-band audio while correction acquires or releases. Zero buffering
+therefore does not promise an immediately correct shifted note or artifact-free
+tracking on every vocal.
+
+Choose Live before starting playback when possible. A change takes effect at
+the next processing block, resetting the incoming engine. It does not crossfade
+between old delayed audio and current audio; switching during a phrase can
+click or interrupt an attack. The setting is saved independently of sound presets.
+Projects saved by earlier version 4 builds with Live on now select this adaptive
+engine, rather than their former neutral-only immediate path.
 
 Live off keeps 2,048 samples in every mode, including dry Mix and Bypass.
 The 2,048-sample path has these delays:
@@ -169,7 +175,12 @@ audio interface and host buffers add separate monitoring delay, even when
 VoxShift adds none. Host compensation on other tracks or parallel buses is the
 host's responsibility; it does not remove physical monitoring delay.
 
-Pitch tracking is intended for monophonic material, approximately 65–1,000 Hz.
+Pitch analysis searches approximately 65–1,000 Hz on monophonic material.
+Live's adaptive correction additionally requires confirmed source-pitch evidence
+at or above 110 Hz. Lower notes, startup and uncertain evidence release toward
+current full-band audio; they do not add an output queue. The 110 Hz value is an
+estimated source-pitch gate, not a filter on the audible signal or a limit on
+the Pitch knob's target.
 Chords, very low notes, breathy material, reverb and opposite-phase stereo can
 produce uncertain targets. Use a clean vocal and move reverb/delay after VoxShift.
 There is no MIDI melody input, key selector, oversampling switch or automatic limiter.

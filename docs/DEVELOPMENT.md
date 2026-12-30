@@ -13,7 +13,7 @@ with the source; installing a skill is separate from installing the plugin.
 | Path | Responsibility |
 | --- | --- |
 | `plugins/VoxShift/src/VoiceEngine.h` | Shared vocal DSP, controls and tracking |
-| `plugins/VoxShift/src/VoxShiftRenderer.h` | Build-time Studio/common/guided selection and rolling setup policy |
+| `plugins/VoxShift/src/VoxShiftRenderer.h` | Build variants and shared rolling setup policy; normal wrapper selects its runtime engine with Live |
 | `plugins/VoxShift/src/PitchCorrectionGuard.h` | Opt-in automatic-correction trust policy and analysis composition |
 | `plugins/VoxShift/src/LowLatencyVoiceEngine.h` | Opt-in streaming cycle-spectrum renderer; experimental and not sound-qualified |
 | `plugins/VoxShift/src/GuidedStereoRealtimeEngine.h` | Optional guided independent-note stereo composition |
@@ -52,9 +52,9 @@ experiments keep their original pins and semantics. See [DSP Lab setup](DSP_LAB.
 
 Keep the engine's sample precision, arithmetic grouping, contraction policy,
 nonfinite/denormal behavior, FFT size/hop and control smoothing cadence. Preserve
-the original shifted/fixed path's 2,048-sample latency, stereo history and
-mono-sum tracker input. Native direct monitoring is a separate documented
-output policy, not a smaller-window substitute for the shifted algorithm.
+Live-off Studio's 2,048-sample latency, stereo history and
+mono-sum tracker input. Live-on rolling is a different processing algorithm,
+not a smaller-window substitution or a metadata-only latency change.
 Prepare/reset and ordinary control automation have different semantics.
 
 Channel layout is a serialized setup choice. VST3 prepares one processing lane
@@ -92,11 +92,12 @@ alongside core diagnostics. Disabling optional voice-band shaping is a separate
 quality/CPU experiment and does not disable mandatory downsampling protection.
 Do not describe faster control decisions as lower shifted-audio latency.
 
-The separate [streaming renderer](REALTIME_RENDERER.md) removes the fixed audio
-queue in an explicitly selected native/VST3 build. `--renderer rolling` uses one
+The [streaming renderer](REALTIME_RENDERER.md) removes the fixed audio
+queue and is selected by Live in normal native/VST3 builds. `--renderer rolling`
+also creates a rolling-only development build using one
 phase-safe analysis feed for a stereo recording of the same voice;
 `rolling-independent` retains the guided independent-note composition. Studio
-remains the default. The [selection API](api/renderers.md) documents definitions
+with Live off remains the default. The [selection API](api/renderers.md) documents definitions
 and the common tracker's unsupported independent-note criterion. It changes the algorithm and
 requires its own qualification; it does not inherit Studio sound acceptance.
 Retain the failed candidates and natural-vocal pitch flags. Keep all vocal
@@ -110,32 +111,33 @@ unqualified cases. Do not promote either rolling build from a successful
 compile, zero queue field or a kernel microbenchmark alone. See
 [current validation scope](VALIDATION.md#experimental-rolling-builds).
 
-## Preserve the Studio latency policy
+## Preserve Live engine selection
 
-This section applies to Studio builds. Rolling builds have their own zero-queue
-transport and omit the Studio latency-policy vendor extension and metadata
-worker; never force a 0/2,048-only selector onto another engine.
+This section applies to normal dual-engine builds. Explicit rolling-only builds
+retain their selected zero-queue transport and omit the runtime-selector vendor
+extension and metadata worker. Do not infer runtime selection from a zero
+latency field alone.
 
 MPC, VST3 and bare C++ wrapper instances default to `FixedStudio`.
 The appended non-automatable `live` control (native index 13, VST3 index 8)
-requests `AdaptiveNeutral` at the next callback. State v4 saves it; older states
-restore Live off. Presets preserve this workflow choice. A genuinely neutral Transpose reset starts direct with Live enabled. Nonzero effective Pitch/Formant, hidden linked
-legacy targets, Quantize and Robot retain the original shifted output. Do not
-classify tuning modes from a temporary voiced decision or visible knobs alone.
+requests `AdaptiveRolling` at the next callback. State v4 saves it; versions
+without Live restore off. Presets preserve this workflow choice. Live off runs
+the fixed Studio engine with 2,048 samples for every control setting. Live on
+runs canonical adaptive rolling with zero fixed output buffering, including
+nonzero Pitch/Formant, legacy linked targets, Quantize and Robot.
 
-Adaptive processing ticks the original engine once and then consumes its
-immediate output once per sample, keeping both independent DC histories warm.
-Reuse the already-updated controls; do not add another control smoother or run
-Drive twice on one signal. The optional Engine API leaves existing tick-only
-consumers valid. See [engine contracts](api/engine.md#optional-immediate-output).
+Construct and prepare both engines outside processing, with the same sample
+rate and mono/stereo layout. Only the selected engine ticks. Consume a changed
+Live value once per block and reset the incoming, already prepared owner. Do
+not create threads, allocate histories or run both engines as hidden callback
+work. Both engines receive the same accepted control snapshot; Drive, smoothing
+and output stages execute once in the selected engine.
 
-Entering shifted processing during audio uses a bounded 5 ms unity-sum fade.
-It can mix audio from different times and is not universally transparent.
-Return to direct requires settled neutral settings plus a long quiet input
-interval, quiet outputs and no significant queued work. Keep the actual
-sample-grid gates and experimental-grain readiness checks; a zero crossing or
-an instantaneous silent meter does not prove that an older hit is absent.
-The O(N) queued-state scan runs only at candidate hop boundaries.
+The switch is a direct timeline handoff, not a crossfade between 2,048-sample-old
+and current audio. It can click or interrupt an attack if changed during sound;
+recommend choosing it before playback. A stopped transport is not a requirement
+for accepting the parameter. No old quiet-gap or neutral-target gate determines
+whether shifted Live processing is enabled.
 
 Native host latency publication runs outside the audio callback and is
 asynchronous. Keep the applied route, SDK metadata and host notifications
@@ -173,8 +175,11 @@ presets. Exercise automation and state through the actual format adapter:
 a direct `Engine` render cannot validate host parameter delivery or notifications.
 The Live switch appends native ID `live` at index 13 and VST3 index 8.
 SDK envelope version 2 is unchanged; extra-state and VST3 XML versions are 4.
-Older states restore Live off. Restoring controls resets the route according to
-the saved switch; it does not serialize a partly completed fade.
+Older states restore Live off. Existing version 4 states with Live on now select
+adaptive rolling instead of the earlier neutral-only path. This deliberate
+semantic migration preserves the stored shape, IDs and accepted values.
+Restoring controls initializes the selected engine; private history and a
+partly completed transition are not serialized.
 
 ## Respect real-time boundaries
 
@@ -182,8 +187,9 @@ Each engine is owned by one processing caller. Current DSP runs on the host's
 audio callback thread; neither VoxShift nor the shared kernels automatically
 start multicore audio workers. UI/parameter synchronization is a separate
 concern from parallel processing. Native MPC's latency worker publishes only
-metadata after Studio audio has selected a route. It starts after the native host/effect
-are established and stops before close; VST3 fixed processing does not use it.
+metadata after audio has selected an engine. It starts after the native host/effect
+are established and stops before close; VST3 publishes applied latency through
+its message-thread timer.
 
 Do not allocate, lock, wait, log or perform file I/O in audio processing. Prepare
 buffers and immutable resources before the callback. Serialize lifecycle/state

@@ -51,6 +51,10 @@ jobs:
           python -I -B research/adaptive76/test_summary76.py -v
           python -I -B research/adaptive77/test_source77.py -v
           python -I -B research/reference76/test_reference76.py -v
+      - name: Actual Live engine routing and fixed Studio preservation
+        run: |
+          git fetch --depth=1 origin d1dd37ba9aded9ebf94f68e4d85a0dba3d7a391c
+          python -I -B tests/test_live_engine_switch.py --execute --output build/live-engine-switch
       - run: python -m unittest discover -s mpc-skin/tests -v
       - run: python -m dsp_lab check-no-audio --repo .
       - uses: actions/upload-artifact@v4
@@ -60,4 +64,5 @@ jobs:
             plugins/VoxShift/dist/*.zip
             plugins/VoxShift/build/verification/report.json
             plugins/VoxShift/build/preview/*.png
+            build/live-engine-switch/result.json
 

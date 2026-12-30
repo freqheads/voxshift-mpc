@@ -16,7 +16,7 @@ blocks come from the pinned [FreqHeads DSP Lab](DSP_LAB.md) headers.
 | Optional rolling pitch analysis | `RollingYin`, `NeumaierRollingYin`, experimental `BlockedRollingYin8`, `FirF64`, `biquadTransposed`, `DelayLine<double>` | Guard and rolling profiles own their analysis coefficients, cadence, trust/novelty policy and evidence clocks. |
 
 The [engine API](api/engine.md) documents controls, lifecycle and buffer rules.
-The [DSP Lab runtime reference](https://github.com/freqheads/dsp-lab/blob/a78841f89c93baeea496ae19b5ce8a5354c995ee/docs/RUNTIME_DSP.md)
+The [DSP Lab runtime reference](https://github.com/freqheads/dsp-lab/blob/58b0d3df78611089b80d910fad3a3295360c69d2/docs/RUNTIME_DSP.md)
 describes each shared block's arithmetic, ownership and preconditions.
 
 ## Mono processing
@@ -44,7 +44,16 @@ Layouts and source APIs are documented in [renderer selection](api/renderers.md)
 and the [engine guide](api/engine.md).
 
 Both current requirements select DSP Lab commit
-`a78841f89c93baeea496ae19b5ce8a5354c995ee` (`1.2.0.dev36`). It preserves the
+`58b0d3df78611089b80d910fad3a3295360c69d2` (`1.2.0.dev36`). Its heap-staged
+interpolation coefficient-bank and source-cache preparation supports safe setup
+of the Live engine without placing those temporaries on the device stack. Engine construction and
+preparation stay outside processing; Live switches reset a prepared owner.
+The current same-platform pin-preservation check matches all three Studio
+formant profiles under production and disabled contraction: 4,320,040 output
+bytes per profile and FP policy. Adaptive routing, sound and deadline qualification remain
+separate.
+
+The preceding `a78841f89c93baeea496ae19b5ce8a5354c995ee` pin preserved the
 paired-FFT's mirror indices with masks in place of four integer remainders.
 The [Opt40 report](ROLLING_OPT40.md) separates its exact kernel and complete
 consumer checks from the failed standalone ARM callback gate. The optional
@@ -183,7 +192,8 @@ equivalent rewrite can change rounding in a complete plugin.
 ## Renderer selection
 
 [`VoxShiftRenderer.h`](../plugins/VoxShift/src/VoxShiftRenderer.h) selects the
-same source-level engine for both plugin formats. Normal builds select Studio.
+same build variant for both plugin formats. Normal builds contain fixed Studio
+and common rolling engines, selected at runtime by Live. Live off is the default.
 The explicit `rolling` build uses `RealtimeEngine`: one phase-safe mono
 analysis reference with separate audible stereo models and output.
 `rolling-independent` selects `GuidedStereoRealtimeEngine`, which adds local
@@ -201,11 +211,13 @@ Each instance processes on the host's audio thread. Its left/right spectral
 work is sequential. Thread-safe parameter access does not create DSP workers;
 shared runtime blocks execute on their calling thread. Keep allocation, file
 I/O, locks and logging outside audio processing. The Studio shifted engine
-retains 2,048 samples through Mix and Bypass. Native MPC can select the separate
-immediate path only for genuinely neutral Transpose; VST3 remains fixed.
-The [adapter latency policy](api/parameters.md#latency-policies) describes route
-changes and host notifications. This does not provide zero-delay shifting at
-nonzero Pitch or Formant settings.
+retains 2,048 samples through Mix and Bypass with Live off. Live on selects
+adaptive rolling with zero fixed output buffering in both formats, including
+nonzero Pitch/Formant and tuning modes. Only the selected engine ticks; both
+are prepared for the same rate/layout outside audio. The
+[adapter selection policy](api/parameters.md#latency-policies) describes incoming
+engine reset, direct timeline handoff and host notifications. Pitch acquisition,
+transform response and physical monitoring latency remain separate.
 
 Neutral frames skip only scratch and synthesis work that would be overwritten.
 Tracking, phase/frequency history and overlap/add remain active for later
@@ -223,8 +235,9 @@ None of these choices reduces the shifted audio path's 2,048-sample delay.
 
 ## Experimental rolling composition
 
-The opt-in [rolling renderer](REALTIME_RENDERER.md) is a separate research engine,
-not a smaller-window setting of Studio. It uses these shared mechanisms:
+The [rolling renderer](REALTIME_RENDERER.md), used by Live and by explicit
+rolling-only builds, is a different algorithm, not a smaller-window setting of
+Studio. It uses these shared mechanisms:
 
 | Mechanism | Shared block | VoxShift policy |
 | --- | --- | --- |

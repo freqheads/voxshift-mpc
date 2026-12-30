@@ -1,4 +1,10 @@
-# Streaming renderer experiment
+# Streaming renderer and historical experiment
+
+Normal builds now select the maintained `RealtimeEngine` with Live on; Live off
+uses fixed Studio processing. See [runtime engine selection](api/renderers.md#runtime-live-selection)
+for that wrapper contract. This page retains the earlier R4 experiment and its
+failed sound/response gates. Runtime availability does not retroactively qualify
+those measurements or establish zero callback misses.
 
 R4 removes the fixed audio queue from an experimental pitch/formant renderer.
 It is **not the default or installed processor**, and it is not qualified as a
@@ -24,8 +30,8 @@ do not qualify this behavior change.
 
 The ongoing rolling campaign extends this experiment; the R4 results below
 remain historical evidence for their exact source and settings. Newer settings
-are not qualified by those earlier results. The production default and installed
-plugin remain unchanged.
+are not qualified by those earlier results. Live off still selects Studio by
+default; the current adaptive Live mode is not the frozen R4 binary.
 
 Optional adaptive pitch analysis publishes provisional crossing evidence
 separately from confirmed estimates, with a stable stereo reference that avoids
@@ -112,8 +118,9 @@ python comparison/realtime_native.py \
 
 The generator freezes the source and selects `RealtimeEngine` in a generated
 copy of the canonical native wrapper. The original 13 parameter IDs and
-appended Live control, programs, state and meter bindings retain their
-canonical meanings. Standard native latency
+appended Live field, programs, state and meter bindings retain their schema.
+This single-engine build does not provide the normal runtime Live selection.
+Standard native latency
 readback reports the engine's actual zero-sample output queue. The older native
 extension that enumerates only 0/2,048-sample policies is not advertised by the
 experimental library. The command does not install or restart anything.

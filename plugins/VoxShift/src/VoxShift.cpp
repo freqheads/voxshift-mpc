@@ -2,6 +2,7 @@
 // Original implementation by FreqHeads. SPDX-License-Identifier: MIT
 #include "mpc_plugin.h"
 #include "VoxShiftRenderer.h"
+#include "VoxShiftLiveEngine.h"
 #if VOXSHIFT_HOST_PROFILE
 #include "VoxShiftHostProfile.h"
 #endif
@@ -40,9 +41,12 @@ template<class Engine>float queuedPeak(const Engine& engine){
 
 class VoxShift:public mpc::Plugin {
 public:
-    enum class LatencyPolicy:int{FixedStudio=0,AdaptiveNeutral=1};
+    enum class LatencyPolicy:int{FixedStudio=0,AdaptiveRolling=1,AdaptiveNeutral=AdaptiveRolling};
     // effVendorSpecific/index='VxLt': value0 version,1 policy,2 set(opt0/1),
-    // 3 applied samples,4 capability. Policy changes require suspended audio.
+    // 3 applied samples,4 capability,5 applied engine (v2:0Studio/1rolling).
+    // API v1's selector1 meant neutral-only monitoring; v2 selects rolling DSP.
+    // Vendor policy changes require suspended audio; the Live UI is sampled
+    // at the next callback boundary without thread/setup work there.
     static constexpr int latencyPolicyMagic=MPC_FOURCC('V','x','L','t');
 #if VOXSHIFT_HOST_PROFILE
     static constexpr int hostProfileMagic=MPC_FOURCC('V','x','H','p');
@@ -61,6 +65,13 @@ public:
 #endif
 private:
     enum{Output,Pitch,Formant,Link,Mode,Drive,Mix,Bypass,MeterL,MeterR,Preset,ClipL,ClipR,Live};voxshift_detail::SelectedEngine engine_;
+#if VOXSHIFT_RUNTIME_LIVE_ENGINE
+    // Both large engines are heap-owned with the plugin, never a small local
+    // callback/setup object. Prepare both before audio; run only the selected
+    // engine. A Live gesture never constructs or prepares this owner.
+    std::unique_ptr<vox::RealtimeEngine> liveEngine_=std::make_unique<vox::RealtimeEngine>();
+    bool liveEngineActive_=false; // Single audio owner; setup/reset serialized.
+#endif
     // Serialized host setup, not a sound parameter or saved-state field.
     // Native MPC advertises stereo; explicit mono hosts prepare one DSP lane.
     unsigned processingChannels_=2;
@@ -113,6 +124,12 @@ private:
         return supportsAdaptiveLatency()&&latencyPolicy_.load(std::memory_order_acquire)==int(LatencyPolicy::AdaptiveNeutral);
     }
     void resetRoute(const vox::Controls& controls){
+#if VOXSHIFT_RUNTIME_LIVE_ENGINE
+        (void)controls;
+        liveEngineActive_=adaptivePolicy();
+        route_=Route::Studio;
+        appliedLatency_.store(liveEngineActive_?0:vox::N,std::memory_order_release);
+#else
         const bool direct=adaptivePolicy()&&voxshift_detail::neutralTargets<voxshift_detail::SelectedEngine>(controls);
         route_=direct?Route::Direct:Route::Studio;fadePosition_=0;
         inputQuiet_=outputsQuiet_=neutralSettledAge_=0;routeClock_=lastQuietScan_=0;
@@ -120,6 +137,7 @@ private:
         // latency. This wrapper must not overwrite their existing SDK value.
         const int delayed=supportsAdaptiveLatency()?vox::N:info().latencySamples;
         appliedLatency_.store(direct?0:delayed,std::memory_order_release);
+#endif
     }
     void synchronizeLatencyClaimed(){
         const int latency=appliedLatency_.load(std::memory_order_acquire);
@@ -277,7 +295,7 @@ private:
     }
     static mpc::PluginInfo makeInfo(){
         mpc::PluginInfo i;i.name="VoxShift";i.vendor="FreqHeads";i.uniqueId=MPC_FOURCC('F','z','h','R');
-        i.version=200;i.numInputs=2;i.numOutputs=2;i.latencySamples=voxshift_detail::initialLatencySamples;i.tailSamples=voxshift_detail::declaredTailSamples;return i;
+        i.version=201;i.numInputs=2;i.numOutputs=2;i.latencySamples=voxshift_detail::initialLatencySamples;i.tailSamples=voxshift_detail::declaredTailSamples;return i;
     }
 public:
     VoxShift():mpc::Plugin(makeInfo()){
@@ -466,7 +484,11 @@ public:
     }
 #endif
     static constexpr bool supportsAdaptiveLatency()noexcept{
+#if VOXSHIFT_RUNTIME_LIVE_ENGINE
+        return true;
+#else
         return voxshift_detail::HasImmediateOutput<voxshift_detail::SelectedEngine>::value;
+#endif
     }
     LatencyPolicy latencyPolicy()const noexcept{
         return LatencyPolicy(latencyPolicy_.load(std::memory_order_acquire));
@@ -527,13 +549,19 @@ public:
 #endif
         if(supportsAdaptiveLatency()&&opcode==effVendorSpecific&&index==latencyPolicyMagic){
             switch(value){
-                case 0:return 1;
+                case 0:return VOXSHIFT_RUNTIME_LIVE_ENGINE?2:1;
                 case 1:return int(plugin->latencyPolicy());
                 case 2:
                     if(opt!=0.f&&opt!=1.f)return 0;
                     return plugin->selectLatencyPolicy(LatencyPolicy(int(opt)))?1:0;
                 case 3:return plugin->appliedLatencySamples();
                 case 4:return supportsAdaptiveLatency()?1:0;
+                case 5:
+#if VOXSHIFT_RUNTIME_LIVE_ENGINE
+                    return plugin->appliedLatencySamples()==0?1:0;
+#else
+                    return 0;
+#endif
                 default:return 0;
             }
         }
@@ -596,6 +624,9 @@ public:
         }
 #endif
         voxshift_detail::prepareSelectedEngine(engine_,float(sr),channels);
+#if VOXSHIFT_RUNTIME_LIVE_ENGINE
+        liveEngine_->prepare(float(sr),voxshift_detail::rollingSettings(),channels);
+#endif
         processingChannels_=channels;
 #if !VOXSHIFT_STUDIO_RENDERER
         setLatency(engine_.latencySamples());
@@ -615,6 +646,9 @@ public:
     void reset()override{
         latencyPolicy_.store(int(supportsAdaptiveLatency()&&getBool(Live)?LatencyPolicy::AdaptiveNeutral:LatencyPolicy::FixedStudio),std::memory_order_release);
         const auto state=controls();engine_.reset(state);resetRoute(state);
+#if VOXSHIFT_RUNTIME_LIVE_ENGINE
+        liveEngine_->reset(state);
+#endif
         meterL_=meterR_=0;meterClipL_=meterClipR_=false;meterClock_=0;publishMeters();
     }
     void parameterChanged(int index,float value)override{
@@ -709,15 +743,31 @@ public:
             ~AudioScope(){active.store(false,std::memory_order_release);}
         } scope(processing_);
         auto c=controls();c.bypass=c.bypass||forceBypass;
-        // Apply the requested mode on the audio owner without resetting history.
+        // Apply requested engine selection on the single audio owner. Engines
+        // are already prepared; a handoff clears only the incoming history.
         latencyPolicy_.store(int(supportsAdaptiveLatency()&&getBool(Live)?LatencyPolicy::AdaptiveNeutral:LatencyPolicy::FixedStudio),std::memory_order_release);
         const bool adaptive=adaptivePolicy();
+#if VOXSHIFT_RUNTIME_LIVE_ENGINE
+        if(adaptive!=liveEngineActive_){
+            if(adaptive)liveEngine_->reset(c);
+            else engine_.reset(c);
+            liveEngineActive_=adaptive;
+            appliedLatency_.store(adaptive?0:vox::N,std::memory_order_release);
+        }
+#else
         if(supportsAdaptiveLatency())beginStudioIfRequested(c);
+#endif
         for(int i=0;i<ctx.numFrames;++i){
             const float l=ctx.inputs&&ctx.numInputs>0&&ctx.inputs[0]?ctx.inputs[0][i]:0;
             const float r=processingChannels_==1?l:
                 (ctx.inputs&&ctx.numInputs>1&&ctx.inputs[1]?ctx.inputs[1][i]:l);
-            float a,b;engine_.tick(l,r,a,b,c);
+            float a,b;
+#if VOXSHIFT_RUNTIME_LIVE_ENGINE
+            if(liveEngineActive_)liveEngine_->tick(l,r,a,b,c);
+            else engine_.tick(l,r,a,b,c);
+            if(processingChannels_==1)b=a;
+#else
+            engine_.tick(l,r,a,b,c);
             if(processingChannels_==1)b=a;
             float directL=0,directR=0;
             if(supportsAdaptiveLatency())voxshift_detail::immediate(engine_,directL,directR);
@@ -742,6 +792,7 @@ public:
                     }
                 }
             }
+#endif
             if(ctx.outputs&&ctx.numOutputs>0&&ctx.outputs[0])ctx.outputs[0][i]=a;
             if(ctx.outputs&&ctx.numOutputs>1&&ctx.outputs[1])ctx.outputs[1][i]=b;
             meterL_=std::max(std::fabs(a),meterL_*meterRelease_);
@@ -751,7 +802,9 @@ public:
             if(++meterClock_>=meterInterval_){meterClock_=0;publishMeters();}
             // The handoff grid follows processed samples, not host callback
             // sizes. A hit after this quiet hop gets the same route at1/511.
+#if !VOXSHIFT_RUNTIME_LIVE_ENGINE
             if(adaptive&&routeClock_%std::uint64_t(vox::H)==0)tryReturnToDirect(c);
+#endif
         }
     }
 };

@@ -1,10 +1,12 @@
 # Renderer selection and qualification
 
-VoxShift selects its renderer at build time in
+VoxShift defines build variants in
 [`VoxShiftRenderer.h`](../../plugins/VoxShift/src/VoxShiftRenderer.h).
-Studio remains the default for MPC, native verification and VST3. A renderer
-choice adds no plugin parameter, preset, saved-state field or runtime quality
-menu. The fourteen native IDs preserve the original thirteen-ID prefix and
+The normal build contains fixed Studio and canonical common rolling engines.
+The existing Live switch selects Studio when off, the default, and adaptive
+rolling when on. The explicit rolling-only variants below remain build-time
+choices; selecting one adds no parameter, preset or state field.
+The fourteen native IDs preserve the original thirteen-ID prefix and
 append `live` at index 13. VST3 retains its eight audio-control IDs plus `live`
 at index 8; renderer selection does not change this
 [compatibility contract](parameters.md).
@@ -13,7 +15,7 @@ at index 8; renderer selection does not change this
 
 | Renderer | Main build script | SDK definitions | VST3 CMake options |
 | --- | --- | --- | --- |
-| Studio | Omit `--renderer`, or `--renderer studio` | Defaults: Studio `1`, guided `0` | Defaults: Studio `ON`, guided `OFF` |
+| Normal dual-engine build | Omit `--renderer`, or `--renderer studio` | Defaults: Studio `1`, guided `0` | Defaults: Studio `ON`, guided `OFF` |
 | Common rolling | `--renderer rolling` | `VOXSHIFT_STUDIO_RENDERER=0` | `-DVOXSHIFT_STUDIO_RENDERER=OFF` |
 | Independent guided rolling | `--renderer rolling-independent` | Studio `0`, `VOXSHIFT_GUIDED_STEREO_RENDERER=1` | Studio `OFF`, `-DVOXSHIFT_GUIDED_STEREO_RENDERER=ON` |
 
@@ -63,14 +65,35 @@ composition; this remains opt-in. See [API and acceptance scope](../BLOCKED_PITC
 frozen research projects. Leaving it empty uses the canonical selected wrapper.
 See [desktop builds](../../desktop/README.md#experimental-processor-builds).
 
+## Runtime Live selection
+
+In a normal build, Live off runs `vox::Engine` with its fixed 2,048-sample
+timeline. Live on runs canonical `vox::RealtimeEngine` with zero fixed output
+buffering for all controls, including nonzero Pitch/Formant and Quantize/Robot.
+The wrapper prepares both for the same rate and channel layout before audio;
+only the selected engine processes frames. A change at a block boundary resets
+the incoming prepared engine and switches directly, so changing it while sound
+plays can click or interrupt an attack. No delayed/current-audio crossfade or
+neutral-only eligibility gate controls this selection.
+
+The native vendor API is version 2 for this meaning of Live. Historical version 1
+selected `AdaptiveNeutral`, whose shifted settings stayed in Studio. Saved
+version 4 Live-on values now select adaptive rolling; older states without Live
+restore off. See [parameters and state](parameters.md#latency-policies).
+
+Zero fixed buffering is distinct from pitch acquisition, transformed-feature
+response, callback execution and host/device monitoring latency. The rolling
+quality and deadline failures remain in the recorded studies. Runtime
+availability is not a zero-miss or universal sound-quality result.
+
 ## Source-level selector
 
 The internal `voxshift_detail` namespace supplies these setup-time facilities:
 
 | Name | Contract |
 | --- | --- |
-| `SelectedEngine` | Alias for `vox::Engine`, `vox::RealtimeEngine` or `vox::GuidedStereoRealtimeEngine`. |
-| `rendererName` | Compile-time `const char*` naming `studio`, `rolling` or `rolling-independent`. |
+| `SelectedEngine` | Core build alias for `vox::Engine`, `vox::RealtimeEngine` or `vox::GuidedStereoRealtimeEngine`; normal wrapper owns its additional Live engine separately. |
+| `rendererName` | Compile-time build name `studio`, `rolling` or `rolling-independent`; not a runtime Live-state observation. |
 | `initialLatencySamples` | Initial latency metadata in samples. |
 | `declaredTailSamples` | Tail metadata using the SDK convention described below. |
 | `prepareSelectedEngine(SelectedEngine&, float sampleRate, unsigned channels = 2)` | Setup-only preparation with rate in Hz and 1 or 2 processing lanes; returns `void`. An invalid count throws before changing setup. |
@@ -92,8 +115,8 @@ int main() {
 }
 ```
 
-This uses the engine's own timeline; Studio's optional native neutral-route
-policy is supplied by the full plugin wrapper, not by this minimal core call.
+This uses the core engine's own timeline. Normal wrapper ownership and runtime
+Live selection are supplied by the full plugin, not by this minimal core call.
 
 The names are source-level integration details, not a stable binary ABI.
 `prepareSelectedEngine` accepts the audio sample rate in Hz and delegates to
@@ -112,7 +135,8 @@ behavior. Re-prepare on a layout change; `reset()` keeps the chosen layout.
 The fixed native MPC declaration remains two inputs/two outputs. Layout does
 not add a parameter, preset or saved-state field.
 
-For rolling builds, `rollingSettings()` returns the canonical setup snapshot:
+For runtime Live and explicit common rolling builds, `rollingSettings()` returns
+the canonical setup snapshot:
 the natural source-line envelope, adaptive cycle transform and stable-energy
 analysis reference with provisional/stable-YIN policy, plus a 110 Hz confirmed
 estimated-fundamental rendering threshold. Analysis still searches 65–1,000 Hz;
@@ -124,9 +148,9 @@ a promise of 1 ms pitch acquisition or transformed output. Inspect the source
 when freezing all settings; partial generated-project settings otherwise retain
 `RealtimeSettings` defaults and do not implicitly copy this canonical profile.
 
-Both rolling engines return zero fixed queued samples. Studio's initial
-metadata is 2,048 samples; the native Studio wrapper can later select its
-documented immediate neutral route. A rolling tail metadata value of zero uses
+Both rolling engines return zero fixed queued samples. A normal wrapper starts
+with 2,048 samples for Live-off Studio, then reports 0 for Live-on rolling.
+A rolling tail metadata value of zero uses
 the SDK's unspecified-tail convention; it does not promise a zero-length tail.
 The desktop adapter retains its conservative tail estimate for that case.
 
@@ -196,8 +220,8 @@ estimator or confirmation rule.
 
 ## Native metadata and research observers
 
-Rolling builds omit the Studio-only `VxLt` latency-policy extension and its
-notification worker. Query capability before selecting a Studio policy; do not
+Explicit rolling-only builds omit the dual-engine `VxLt` extension and its
+notification worker. Query capability before selecting a runtime policy; do not
 replace real transport by changing reported latency. The native comparison
 adapter can observe a selector-less binary as built, recording
 `legacy_as_built` rather than claiming a policy was selected.
@@ -243,8 +267,8 @@ transformed-feature response, callback deadline and physical monitoring latency
 are separate claims. The rolling native/VST3 functional and preservation
 checks are useful evidence, but earlier MPC cohorts and the selector-4 screen
 retain deadline misses. Cold/note response and listening
-remain unqualified. Neither rolling
-selection is the production default. Use [current validation scope](../VALIDATION.md#experimental-rolling-builds)
+remain unqualified. Live off remains the default; the availability of adaptive
+processing does not erase those failures. Use [current validation scope](../VALIDATION.md#experimental-rolling-builds)
 and source-bound reports rather than inferring acceptance from an engine name
 or a zero latency field.
 

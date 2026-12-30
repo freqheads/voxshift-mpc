@@ -52,8 +52,8 @@ def latency_observation(dispatch, get_parameter, parameter_count, reported_sampl
     ``reported_samples`` is the host-facing value at the same observation.
     """
     version = int(dispatch(50, index=LATENCY_VENDOR_INDEX, value=0))
-    if version != 1:
-        raise ValueError('Latency observation requires the native policy API version 1')
+    if version not in (1, 2):
+        raise ValueError('Latency observation requires native policy API version 1 or 2')
     policy = int(dispatch(50, index=LATENCY_VENDOR_INDEX, value=1))
     applied = int(dispatch(50, index=LATENCY_VENDOR_INDEX, value=3))
     if policy not in LATENCY_POLICIES.values() or applied not in (0, 2048):
@@ -61,11 +61,19 @@ def latency_observation(dispatch, get_parameter, parameter_count, reported_sampl
     live = float(get_parameter(13)) if parameter_count > 13 else None
     if live is not None and (not np.isfinite(live) or live not in (0., 1.)):
         raise ValueError('Invalid native Live parameter observation')
-    return {'api_version': version, 'accepted_policy': policy,
+    result = {'api_version': version, 'accepted_policy': policy,
             'adaptive_capable': bool(dispatch(50, index=LATENCY_VENDOR_INDEX, value=4)),
             'applied_latency_samples': applied, 'reported_latency_samples': int(reported_samples),
             'live_parameter_index': 13 if parameter_count > 13 else None,
             'live_normalized': live}
+    if version == 2:
+        engine = int(dispatch(50, index=LATENCY_VENDOR_INDEX, value=5))
+        if engine not in (0, 1):
+            raise ValueError('Invalid native active-engine observation')
+        result.update(engine_policy='fixed_studio_or_adaptive_rolling',
+                      active_engine='rolling' if engine else 'studio',
+                      active_engine_index=engine)
+    return result
 
 
 def select_latency_policy(dispatch, policy='fixed'):
@@ -85,7 +93,7 @@ def select_latency_policy(dispatch, policy='fixed'):
             raise ValueError('Adaptive latency policy is unavailable in this library')
         return {'requested': policy, 'api_version': None,
                 'selection': 'unsupported', 'effective': 'legacy_as_built'}
-    if version != 1:
+    if version not in (1, 2):
         raise ValueError('Unsupported VoxShift latency policy API version: ' + str(version))
     capable = bool(dispatch(50, index=LATENCY_VENDOR_INDEX, value=4))
     if policy == 'adaptive' and not capable:
@@ -101,11 +109,19 @@ def select_latency_policy(dispatch, policy='fixed'):
         raise ValueError('Invalid native latency policy readback')
     if policy != 'native' and accepted_policy != LATENCY_POLICIES[policy]:
         raise ValueError('Native latency policy selection did not persist')
-    return {'requested': policy, 'api_version': version, 'adaptive_capable': capable,
+    result = {'requested': policy, 'api_version': version, 'adaptive_capable': capable,
             'selection': 'observed_default' if policy == 'native' else 'selected',
             'effective': next(name for name, value in LATENCY_POLICIES.items()
                               if value == accepted_policy),
             'applied_latency_samples_at_selection': applied}
+    if version == 2:
+        engine = int(dispatch(50, index=LATENCY_VENDOR_INDEX, value=5))
+        if engine not in (0, 1):
+            raise ValueError('Invalid native active-engine selection readback')
+        result.update(engine_policy='fixed_studio_or_adaptive_rolling',
+                      active_engine_at_selection='rolling' if engine else 'studio',
+                      active_engine_index_at_selection=engine)
+    return result
 
 
 class ControlStateUnavailable(ValueError):
@@ -256,7 +272,7 @@ def render(plugin, source, rate, block, controls, *, program=0, telemetry=False,
         dispatch(12, value=1)
         active = True
         dispatch(71)  # startProcess
-        if selected_latency['api_version'] == 1:
+        if selected_latency['api_version'] in (1, 2):
             selected_latency['before_audio'] = latency_observation(
                 dispatch, lambda index: e.getParameter(effect, index), e.numParams, e.initialDelay)
         output = np.empty_like(source)
@@ -288,7 +304,7 @@ def render(plugin, source, rate, block, controls, *, program=0, telemetry=False,
                         'plugin_sha256': sha256(plugin), 'dsp_lab': toolchain(),
                         'ui_snapshot': snapshot, 'meter_trace': meter_trace}
         manifest['latency_policy'] = selected_latency
-        if selected_latency['api_version'] == 1:
+        if selected_latency['api_version'] in (1, 2):
             manifest['latency_policy']['applied_latency_samples_after_render'] = int(
                 dispatch(50, index=LATENCY_VENDOR_INDEX, value=3))
             manifest['latency_policy']['after_audio'] = latency_observation(

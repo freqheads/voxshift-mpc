@@ -3,6 +3,8 @@
 Build both formats first. Unbuilt formats produce an explicit skip, not host
 acceptance. Native/export cohorts retain reset=False and compare complete
 float32 output bytes without gain/delay/polarity fitting or compensation.
+VOXSHIFT_TEST_VST3_BUNDLE and VOXSHIFT_TEST_NATIVE_LIBRARY may select explicit
+fresh artifacts; the repository defaults remain available when unset.
 Saved-state replay compares complete output after the same public reset=True
 initialization on each instance and reports that lifecycle separately.
 Successful transient audio is disposable; failure audio and scalar provenance
@@ -12,6 +14,7 @@ from datetime import datetime, timezone
 import hashlib
 import importlib.metadata
 import importlib.util
+import os
 from pathlib import Path
 import platform
 import shutil
@@ -33,8 +36,10 @@ sys.path.insert(0, str(ROOT / 'comparison'))
 from candidate_host import DEFAULTS, PARAMETERS, render as render_native
 
 SUFFIX = '.dylib' if sys.platform == 'darwin' else '.dll' if sys.platform == 'win32' else '.so'
-BUNDLE = ROOT / 'desktop/build/VoxShift_artefacts/Release/VST3/VoxShift.vst3'
-NATIVE = ROOT / 'plugins/VoxShift/build/native' / ('voxshift' + SUFFIX)
+BUNDLE = Path(os.environ.get('VOXSHIFT_TEST_VST3_BUNDLE',
+    str(ROOT / 'desktop/build/VoxShift_artefacts/Release/VST3/VoxShift.vst3'))).expanduser().resolve()
+NATIVE = Path(os.environ.get('VOXSHIFT_TEST_NATIVE_LIBRARY',
+    str(ROOT / 'plugins/VoxShift/build/native' / ('voxshift' + SUFFIX)))).expanduser().resolve()
 AUDIO_HOST_KEYS = ('output_db', 'pitch_st', 'formant_st', 'link', 'mode', 'drive', 'mix', 'bypass')
 HOST_KEYS = (*AUDIO_HOST_KEYS, 'live')
 # The native renderer keeps its original eight physical sound controls. Live
@@ -191,7 +196,7 @@ class VST3Host(unittest.TestCase):
                               'pedalboard': importlib.metadata.version('pedalboard')},
             'native_sha256': cls.native_identity, 'vst3_bundle_sha256': cls.bundle_identity,
             'source_sha256': {name: sha256(ROOT / name) for name in files},
-            'acceptance': 'Native/export reset=False cohorts require exact complete interleaved little-endian float32 output bytes without gain/delay/polarity fitting or compensation, finite samples and exact normalized Float readbacks including Live. Live off requires 2048-sample latency. Separate Live-on controls require zero for neutral Transpose and 2048 for shifted processing, with the same accepted policy in both formats. Saved-state replay separately requires exact complete output after the same public reset=True initialization; its actual callback delivery and reset policy are recorded in the state check.',
+            'acceptance': 'Native/export reset=False cohorts require exact complete interleaved little-endian float32 output bytes without gain/delay/polarity fitting or compensation, finite samples and exact normalized Float readbacks including Live. Live off requires Studio2048; Live on requires actual rolling DSP with zero fixed queue for both neutral and shifted processing, with the same accepted policy in both formats. Saved-state replay separately requires exact complete output after the same public reset=True initialization; its actual callback delivery and reset policy are recorded in the state check.',
             'input_policy': 'Locally generated synthetic asymmetric harmonic vocal-like stereo,4096 leading zero frames, half-second body,8192 chronological zero tail; no recordings/resampling/normalization',
             'link_policy': 'Link ON snaps visible Formant to exact normalized Pitch; a changed linked gesture makes both coordinates equal the primary control through full endpoints; Link OFF retains both positions. Bulk native/export cases use the explicitly recorded accepted equal-coordinate snapshot.',
             'live_policy': 'Default Off; appended native index 13/VST3 audio index 8. Every current host/state snapshot includes Live; the native renderer keeps its original eight-control API and delivers Live through its explicit fixed/adaptive selector with actual index 13 readback. Legacy 13-float state readers are unchanged.',
@@ -378,11 +383,11 @@ class VST3Host(unittest.TestCase):
             self.assertEqual(raw_bytes(live_dry), raw_bytes(source),
                              'Live-on neutral Bypass must have the exact unbuffered dry timeline')
             captured['live_shifted'] = self.compare_case('live-shifted-impulse', source, 48000, 128,
-                normalized_controls({**DEFAULTS, 'Live': 1, 'Pitch': 7, 'Formant': -3}), expected_latency=2048)
+                normalized_controls({**DEFAULTS, 'Live': 1, 'Pitch': 7, 'Formant': -3}), expected_latency=0)
             self.report['checks'].append({'case': 'actual-host-live-analytic-latency', 'exact': True,
                 'accepted_live': 1., 'neutral_reported_samples': 0, 'neutral_peak_frames': [0, 0],
                 'bypassed_dry_exact_unbuffered': True, 'analytic_dry_sha256': audio_hash(source),
-                'shifted_reported_samples': 2048,
+                'shifted_reported_samples': 0,
                 'native_comparison_policy': 'Explicit adaptive policy in native and accepted Live=1 in VST3; complete output bytes remain exact.'})
             self.save()
         except BaseException as error:

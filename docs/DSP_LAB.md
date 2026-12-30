@@ -26,13 +26,26 @@ Build dependencies select image support;
 development requirements add analysis and plugin hosting. The full commit,
 not only the development-version string, identifies the installed code.
 
-The current pin is `a78841f89c93baeea496ae19b5ce8a5354c995ee`
-(`1.2.0.dev36`). It replaces four paired-FFT mirror-index remainders with
-equivalent power-of-two masks; see [Opt40](ROLLING_OPT40.md). A fresh published
-Git installation matches all 64 qualified headers, passes the four native
-integration tests and preserves the three Studio formant profiles exactly
-under production and disabled contraction. The change does not enable the
-optional agreement cache or establish a callback-budget improvement.
+The current pin is `58b0d3df78611089b80d910fad3a3295360c69d2`
+(`1.2.0.dev36`). It supplies heap-staged preparation for the adaptive engine's
+interpolation coefficient banks and source-cache setup, so constructing a
+Live-capable instance does not put those setup temporaries on a small device stack. This is
+a setup mechanism, not a claim of smaller callback cost or instantaneous pitch
+acquisition. Both engines are prepared outside audio; selecting Live resets
+the incoming prepared owner without allocating.
+
+The preceding Opt40 pin `a78841f89c93baeea496ae19b5ce8a5354c995ee`
+replaced four paired-FFT mirror-index remainders with equivalent power-of-two
+masks. Its recorded fresh-install64-header, four-native-integration and three
+Studio-formant exact comparisons remain in [Opt40](ROLLING_OPT40.md). Those
+historical checks do not substitute for qualification of the new pin or the
+runtime engine switch. The optional agreement cache remains disabled.
+
+The current pin also passes the same-platform Studio preservation comparison
+for all three formant profiles under production and disabled contraction,
+matching 4,320,040 output bytes per profile and FP policy. This establishes the tested Studio
+arithmetic preservation, not adaptive sound, routing, device loading or callback
+performance.
 
 The preceding `3ef60db` pin added optional actual-thread observation and worker-only profiling metadata
 for the [installed callback diagnostic](ROLLING_HOST38.md). Ordinary defaults
@@ -41,7 +54,7 @@ are unchanged. The current pin retains the acceleration of the optional
 history contains exact zeros. The default estimate schedule stays unchanged.
 Two optional estimate grids change publication timing and need separate sound
 and response qualification. An optional
-[bounded worker API](https://github.com/freqheads/dsp-lab/blob/a78841f89c93baeea496ae19b5ce8a5354c995ee/docs/api/bounded-worker.md)
+[bounded worker API](https://github.com/freqheads/dsp-lab/blob/58b0d3df78611089b80d910fad3a3295360c69d2/docs/api/bounded-worker.md)
 provides nonblocking callback transport; it does not enable threaded VoxShift
 processing or promise a deadline. The blocked tracker's grouped accumulation
 still requires its own numerical qualification. This pin
@@ -98,7 +111,7 @@ python -m dsp_lab cpp --include-dir
 The resulting directory contains the FFT, smoothing, drive, filter and delay
 headers used by the engine. See [runtime integration](RUNTIME_DSP.md), the
 [engine API](api/engine.md) and the shared
-[runtime reference](https://github.com/freqheads/dsp-lab/blob/a78841f89c93baeea496ae19b5ce8a5354c995ee/docs/RUNTIME_DSP.md).
+[runtime reference](https://github.com/freqheads/dsp-lab/blob/58b0d3df78611089b80d910fad3a3295360c69d2/docs/RUNTIME_DSP.md).
 Compiled plugins embed this code and have no Python package dependency at run time.
 
 ## Validate audio and adapters

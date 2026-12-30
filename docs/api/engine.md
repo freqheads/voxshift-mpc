@@ -126,10 +126,12 @@ at a candidate quiet handoff, serialized with processing. Its pre-output units
 are not a universal audible-silence threshold. The caller owns the threshold,
 quiet duration, route and host latency policy.
 
-The native MPC adapter uses this output under `AdaptiveNeutral`; VST3 and bare
-C++ wrapper instances keep `FixedStudio`. Direct output has no added buffering
-delay, but switching between current and delayed audio is not transparent
-retiming. See [adapter latency policies](parameters.md#latency-policies).
+This optional output supported the historical `AdaptiveNeutral` policy. It is
+not the current Live-on renderer: the normal MPC and VST3 wrappers select a
+separate adaptive rolling engine for Live. The helper remains a source API
+for explicit consumers; it does not transpose its current input or establish
+zero-delay pitch/formant shifting. See
+[adapter engine selection](parameters.md#latency-policies).
 
 ## Experimental automatic-correction guard
 

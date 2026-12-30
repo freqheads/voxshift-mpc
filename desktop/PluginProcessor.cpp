@@ -364,7 +364,7 @@ public:
         addAndMakeVisible(link); addAndMakeVisible(bypass);
         live.setButtonText("LIVE");live.setClickingTogglesState(true);
         live.setEnabled(LatencyAdapter<VoxShift>::supported);
-        live.setTooltip("On: adaptive monitoring. Off: original delayed engine.");
+        live.setTooltip("On: adaptive rolling DSP, zero fixed buffering. Off: fixed-delay Studio DSP.");
         if (processor.getParameters().size() > 8) {
             addAndMakeVisible(live);
             liveAttachment = std::make_unique<juce::ButtonParameterAttachment>(processor.parameter(8), live, nullptr);
