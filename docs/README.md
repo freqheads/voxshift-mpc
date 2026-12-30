@@ -52,8 +52,9 @@ The [research archive](../research/README.md) holds historical studies,
 source-specific results and earlier engineering notes. Use the guides above
 for current behavior and setup.
 
-Studio remains the default. Rolling builds are development previews; a zero
-fixed output queue alone does not establish pitch-acquisition speed, callback
-headroom, listening acceptance or physical monitoring latency.
+Normal builds start in Studio with Live off; Live on selects adaptive rolling
+with zero fixed output buffering. Explicit rolling-only builds remain developer
+choices. A zero fixed output queue alone does not establish pitch-acquisition
+speed, callback headroom, listening acceptance or physical monitoring latency.
 
 Return to the [project overview](../README.md).

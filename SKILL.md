@@ -82,12 +82,30 @@ Studio verification library. The full build creates the MPC package;
 `--desktop` adds MPC desktop. VST3 uses `desktop/CMakeLists.txt` and the pinned
 JUCE version in the build guide. A native SDK library is not a VST3 bundle.
 
-Studio remains the ordinary default. Explicit `--renderer rolling` selects one
-phase-safe analysis feed with stereo audible output; `rolling-independent`
-selects guided independent-note stereo. Neither adds a runtime quality control
-or changes parameter IDs. Rolling has no fixed output queue, but current CPU,
-transformed-response and listening gates do not qualify production promotion.
-Read the current reports before changing that status.
+Normal builds contain fixed Studio and canonical common rolling engines.
+The existing non-automatable Live control selects Studio when off, the default,
+and adaptive rolling with zero fixed output buffering when on, including shifted
+Pitch/Formant and Quantize/Robot. Prepare both outside audio for the same rate
+and host channel layout; only the selected engine ticks. Consume a Live change
+once per block, reset the incoming prepared engine and make the direct timeline
+handoff. Do not add callback allocation, worker creation, hidden second-engine
+processing or a delayed/current-audio crossfade. Switching during sound can
+click or interrupt an attack; recommend choosing Live before playback.
+
+Vendor API2 identifies this engine selection. Historical API1 `AdaptiveNeutral`
+was neutral-only and is not evidence about shifted Live processing. Preserve
+native Live index 13/VST3 index 8 and state shapes: existing v4 Live-on sessions
+now select rolling; states without Live still restore off. This semantic
+change is intentional. Keep accepted state/control and actual engine observations
+alongside every new comparison.
+
+Explicit `--renderer rolling` selects a rolling-only build with one phase-safe
+analysis feed and stereo audible output; `rolling-independent` selects guided
+independent-note stereo. These build choices do not reinterpret Live or add
+parameter IDs. Preserve their historical qualification records. Rolling has no
+fixed output queue, but current CPU, transformed-response and listening failures
+remain unresolved. Runtime availability does not establish zero physical delay,
+zero misses or universal sound quality.
 
 The optional [blocked pitch tracker](docs/BLOCKED_PITCH_BACKEND.md) uses the
 distinct DSP Lab `BlockedRollingYin8` class through consumer selector 6. It

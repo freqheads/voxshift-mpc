@@ -7,6 +7,7 @@ import shutil
 import subprocess
 import sys
 import unittest
+from unittest import mock
 
 from dsp_lab.cpp import include_flags
 
@@ -16,6 +17,37 @@ import realtime_native
 
 
 class SelectedRendererTemplate(unittest.TestCase):
+    def test_runtime_live_engine_revision_keeps_exact_prior_wrapper(self):
+        current = (ROOT / 'plugins/VoxShift/src/VoxShift.cpp').read_text()
+        self.assertIn('AdaptiveRolling', current)
+        previous = (ROOT / 'comparison/templates/VoxShift.pre-live-switch.cpp').read_text()
+        self.assertEqual(hashlib.sha256(previous.encode()).hexdigest(),
+                         'a81fe4131b93f1e570716a04b01b122efbd1e913a63bf28eb67c313db1c76ae9')
+        self.assertEqual(realtime_native._research_pre_live_engine_wrapper_source(current), previous)
+        self.assertEqual(realtime_native._research_pre_live_engine_wrapper_source(previous), previous)
+        for project in (realtime_native._research_pre_mono_wrapper_source,
+                        realtime_native.research_host_macro0_wrapper_source,
+                        realtime_native.research_macro0_wrapper_source,
+                        realtime_native.research_wrapper_source):
+            with self.subTest(projection=project.__name__):
+                self.assertEqual(project(current), project(previous))
+
+    def test_unknown_runtime_live_engine_revision_is_rejected(self):
+        current = (ROOT / 'plugins/VoxShift/src/VoxShift.cpp').read_text()
+        self.assertIn('AdaptiveRolling', current)
+        for changed in (current + '\n// Unreviewed runtime-Live source change.\n',
+                        current.replace('AdaptiveRolling', 'UnreviewedAdaptiveRolling')):
+            with self.subTest(revision=changed[-80:]), self.assertRaisesRegex(
+                    ValueError, 'Unexpected runtime-Live engine wrapper revision'):
+                realtime_native.research_wrapper_source(changed)
+
+    def test_modified_pre_live_engine_freeze_is_rejected(self):
+        current = (ROOT / 'plugins/VoxShift/src/VoxShift.cpp').read_text()
+        self.assertIn('AdaptiveRolling', current)
+        with mock.patch.object(Path, 'read_bytes', return_value=b'changed historical wrapper'):
+            with self.assertRaisesRegex(ValueError, 'Pre-runtime-Live wrapper freeze changed'):
+                realtime_native._research_pre_live_engine_wrapper_source(current)
+
     def test_known_mono_layout_recovers_exact_live_stereo_revision(self):
         current = (ROOT / 'plugins/VoxShift/src/VoxShift.cpp').read_text()
         stereo = realtime_native._research_pre_mono_wrapper_source(current)

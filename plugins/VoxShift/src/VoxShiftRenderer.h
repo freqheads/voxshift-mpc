@@ -64,6 +64,7 @@ inline void prepareSelectedEngine(SelectedEngine& engine, float sampleRate, unsi
 #else
 #include "LowLatencyVoiceEngine.h"
 #endif
+#include "VoxShiftRollingSettings.h"
 namespace voxshift_detail {
 #if VOXSHIFT_GUIDED_STEREO_RENDERER
 using SelectedEngine = vox::GuidedStereoRealtimeEngine;
@@ -81,27 +82,7 @@ inline constexpr int declaredTailSamples = 0; // SDK convention: unknown, not no
 // measured natural-envelope profile. Common rolling uses one tracker;
 // optional independent rolling composes the guided stereo lanes with it.
 // This adds no parameter/state/quality menu.
-inline vox::RealtimeSettings rollingSettings() noexcept {
-    vox::RealtimeSettings settings;
-    settings.maxCaptureIntervalMs = 1.;
-    settings.modelGainTimeSeconds = .00035;
-    settings.minimumPitchWindowPeriods = 1.;
-    settings.maximumFormantSemitones = 24.;
-    settings.initializePitchFromFirstEstimate = true;
-    settings.invalidateModelOnUnvoiced = true;
-    settings.adaptivePitchAnalysis = true;
-    settings.allowProvisionalPitch = true;
-    settings.analysisReference = vox::VoiceAnalysisReferencePolicy::stableEnergyChannel;
-    settings.stabilizeTargetPhase = false;
-    settings.scaleSourcePhaseResiduals = false;
-    settings.envelopeProfile = vox::CycleEnvelopeProfile::sourceLineNaturalCubic;
-    settings.cycleTransformMode = vox::CycleTransformMode::adaptiveSourceOversampled;
-    settings.preferStableYinOnCrossingConflict = true;
-    // Analysis keeps 65..1000 Hz support. Rendering below this threshold, or
-    // before confirmation, releases to current-sample full-band audio.
-    settings.minimumRenderPitchHz = 110.;
-    return settings;
-}
+
 inline void prepareSelectedEngine(SelectedEngine& engine, float sampleRate, unsigned channels = 2) {
     engine.prepare(sampleRate, rollingSettings(), channels);
 }

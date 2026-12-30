@@ -25,14 +25,15 @@ The engine lives in [`VoiceEngine.h`](../plugins/VoxShift/src/VoiceEngine.h).
 The MPC adapter is [`VoxShift.cpp`](../plugins/VoxShift/src/VoxShift.cpp), using
 the bundled SDK. The VST3 adapter lives in [`desktop/`](../desktop/README.md)
 and uses JUCE around the canonical MPC processor. Both formats use the same
-selected engine, normalized control conversion and programs. Normal builds
-select Studio: its VST3 keeps a fixed 2,048-sample delay, while native MPC uses the documented
-[adaptive latency policy](api/parameters.md#latency-policies): genuinely neutral
-Transpose can start direct, while shifted or tuning processing retains the
-original delayed engine.
+normalized control conversion, programs and runtime engine selection. Normal
+builds contain both engines: Live off selects fixed Studio processing with
+2,048 samples; Live on selects adaptive rolling with zero fixed output buffering
+for shifted settings and tuning modes too. The
+[engine-selection API](api/parameters.md#latency-policies) documents switching,
+state migration and host latency publication.
 
 Explicit rolling builds select a different processing algorithm and report its
-actual zero fixed output queue. They do not advertise the Studio-only latency
+actual zero fixed output queue. They do not advertise the dual-engine runtime
 policy extension or start its notification worker. They retain the control IDs
 and state schema, but require separate CPU, sound, latency and listening
 qualification. See [renderer contracts](api/renderers.md).
@@ -44,7 +45,7 @@ MPC and VST3 state containers are format-specific and are not interchangeable.
 
 Generic signals, hosting support, file I/O, metrics, browser transport, temporary
 storage, provenance and CPU statistics belong in the pinned DSP Lab package.
-The [shared API reference](https://github.com/freqheads/dsp-lab/blob/a78841f89c93baeea496ae19b5ce8a5354c995ee/docs/API.md)
+The [shared API reference](https://github.com/freqheads/dsp-lab/blob/58b0d3df78611089b80d910fad3a3295360c69d2/docs/API.md)
 documents those mechanisms; VoxShift owns its control mappings, composition,
 fixtures and acceptance criteria.
 

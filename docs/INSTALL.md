@@ -11,7 +11,7 @@ Requires **MPC OS 3.10.1 or later** and External Plugin Support. ARM32 and ARM64
 binaries are included in an MPC build. Hardware verification currently covers
 MPC XL; other hardware needs its own check. See [platform status](VALIDATION.md).
 
-1. Extract the MPC package, such as `voxshift-0.2.0-mpc.zip`.
+1. Extract the MPC package, such as `voxshift-0.2.1-mpc.zip`.
 2. Copy the complete **FreqHeads - VST - VoxShift** folder into **VST2 Plugins**
    at the root of an MPC drive. Create that parent folder if needed.
 3. Keep `plugin.json`, `version.xml`, `VST` and `Plugin Skins` together. The path
@@ -104,7 +104,7 @@ folder. Rescan or restart the host. This does not remove your audio or projects.
 | Knobs work but artwork or buttons look stale | Check that the matching binary and complete `Plugin Skins` folder were updated together, then reload after saving your project. |
 | Link does not match the knobs | Enabling Link keeps Pitch in place and snaps Formant to it. Moving either knob then sets both to the same value. Disable Link to adjust them independently. Check that the current binary and skin were installed together and reloaded. |
 | Quantize or Robot follows poorly | Use a clean monophonic vocal and put reverb/delay after VoxShift. |
-| Live monitoring feels late | With the default Studio build on MPC, choose Neutral in Transpose for no added plugin delay. Studio shifting and tuning use 2,048 samples; returning to the immediate path requires quiet audio and tails. Default Studio VST3 uses 2,048 samples. Experimental rolling builds have no fixed output queue and remain unqualified for production; see the [renderer guide](api/renderers.md) and [monitoring limits](USER_GUIDE.md#latency-and-input-limits). |
+| Live monitoring feels late | Turn Live on to use adaptive rolling processing with zero fixed output buffering, including shifted settings. Live off uses Studio's fixed 2,048-sample path. Choose the mode before playback to avoid a discontinuity when engines switch. Pitch acquisition and host/interface buffers add separate response time; see [monitoring limits](USER_GUIDE.md#latency-and-input-limits). |
 | Output clips | Lower Output, Drive or the input level; VoxShift has no output limiter. |
 | Audio glitches under load | Increase the host buffer where available, reduce other processing or use fewer instances. CPU headroom depends on the whole project. |
 

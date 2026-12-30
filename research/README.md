@@ -25,6 +25,10 @@ for the content-free archive catalog and reproduction requirements.
 | Harmonic rejection and confirmation gaps | [Diagnostic API](adaptive73/README.md) · [Observed causes and limits](../evidence/adaptive73/REPORT.md) |
 | Refined harmonic-score extension | [Experiment and API](adaptive74/README.md) · [Rejection screen and retained failures](../evidence/adaptive74/REPORT.md) |
 | Verification of harmonic proposals | [Experiment and API](adaptive75/README.md) · [Accuracy gains and transition limits](../evidence/adaptive75/REPORT.md) |
+| Residual verification and mixed history | [Diagnostic and API](adaptive76/README.md) · [Exact replay and counterexamples](../evidence/adaptive76/REPORT.md) |
+| Nested residual rescue | [Rejected source candidate](adaptive77/STATUS.md) · [Prospective API](adaptive77/API.md) |
+| Recent-quarter rescue conjunction | [Rejected fixed hypothesis](adaptive78/STATUS.md) |
+| Studio Live continuity comparison | [Recipe and APIs](reference76/README.md) · [Measured differences and limits](../evidence/reference76/REPORT.md) |
 | Early formant work | [Study overview](legacy-docs/FORMANT_STUDY.md) |
 | First formant study | [Results](legacy-docs/FORMANT100_RESULTS.md) · [API](legacy-docs/FORMANT100_API.md) |
 | Second formant study | [Results](legacy-docs/FORMANT200_RESULTS.md) · [API](legacy-docs/FORMANT200_API.md) |

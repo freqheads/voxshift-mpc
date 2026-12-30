@@ -1,0 +1,331 @@
+{
+  "schema": "voxshift-live-engine-switch-public-v1",
+  "contract": {
+    "live_off": "Studio fixed-delay DSP",
+    "live_off_samples": 2048,
+    "live_on": "Adaptive rolling DSP",
+    "live_on_fixed_queue_samples": 0,
+    "default_live": false,
+    "native_live_index": 13,
+    "vst3_live_index": 8,
+    "native_latency_API": 2,
+    "state_version": 4,
+    "parameter_IDs_preserved": true,
+    "selection": "Once per callback, reset incoming prepared engine, tick only selected engine",
+    "history_handoff": "Hard timeline switch; no crossfade that mixes delayed audio into Live"
+  },
+  "tools": {
+    "package": "freqheads-dsp-lab",
+    "version": "1.2.0.dev36",
+    "source_commit": "58b0d3df78611089b80d910fad3a3295360c69d2"
+  },
+  "wrapper_sha256": "01f15d2810d9bc17762a897de3a9d81befcc88838357087fc112fbc74f6fc407",
+  "shared_pin_preservation": [
+    {
+      "FP": "default",
+      "profile": 0,
+      "equal": true,
+      "bytes_per_variant": 4320040
+    },
+    {
+      "FP": "default",
+      "profile": 1,
+      "equal": true,
+      "bytes_per_variant": 4320040
+    },
+    {
+      "FP": "default",
+      "profile": 2,
+      "equal": true,
+      "bytes_per_variant": 4320040
+    },
+    {
+      "FP": "fp-off",
+      "profile": 0,
+      "equal": true,
+      "bytes_per_variant": 4320040
+    },
+    {
+      "FP": "fp-off",
+      "profile": 1,
+      "equal": true,
+      "bytes_per_variant": 4320040
+    },
+    {
+      "FP": "fp-off",
+      "profile": 2,
+      "equal": true,
+      "bytes_per_variant": 4320040
+    }
+  ],
+  "native_routing": [
+    {
+      "FP": "production",
+      "schema": "voxshift-live-engine-switch-v1",
+      "cases": 96,
+      "blocks": 4896,
+      "sample_frames_per_case": 8192,
+      "studio_oracle_exact": true,
+      "rolling_oracle_exact": true,
+      "active_switch_reset_oracle_exact": true,
+      "no_callback_cpp_allocation": true,
+      "current_and_legacy_state": true,
+      "presets_preserve_live": true,
+      "zero_queue_all_live_states": true,
+      "hardware": false,
+      "CPU_timing": false,
+      "passed": true
+    },
+    {
+      "FP": "off",
+      "schema": "voxshift-live-engine-switch-v1",
+      "cases": 96,
+      "blocks": 4896,
+      "sample_frames_per_case": 8192,
+      "studio_oracle_exact": true,
+      "rolling_oracle_exact": true,
+      "active_switch_reset_oracle_exact": true,
+      "no_callback_cpp_allocation": true,
+      "current_and_legacy_state": true,
+      "presets_preserve_live": true,
+      "zero_queue_all_live_states": true,
+      "hardware": false,
+      "CPU_timing": false,
+      "passed": true
+    }
+  ],
+  "studio_wrapper_preservation": [
+    {
+      "FP": "production",
+      "equal": true,
+      "bytes_per_variant": 3145728
+    },
+    {
+      "FP": "off",
+      "equal": true,
+      "bytes_per_variant": 3145728
+    }
+  ],
+  "extra_native_contracts": [
+    {
+      "FP": "production",
+      "schema": "voxshift-live-engine-extra-contracts-v1",
+      "cases": 3,
+      "in_place_cases": 2,
+      "in_place_blocks_per_case": 96,
+      "small_stack_bytes": 262144,
+      "small_stack_actual_SDK_callbacks": 96,
+      "small_stack_load_prepare_process_close": true,
+      "in_place_exact_through_live_switches": true,
+      "no_callback_cpp_allocation": true,
+      "hardware": false,
+      "CPU_timing": false,
+      "passed": true
+    },
+    {
+      "FP": "off",
+      "schema": "voxshift-live-engine-extra-contracts-v1",
+      "cases": 3,
+      "in_place_cases": 2,
+      "in_place_blocks_per_case": 96,
+      "small_stack_bytes": 262144,
+      "small_stack_actual_SDK_callbacks": 96,
+      "small_stack_load_prepare_process_close": true,
+      "in_place_exact_through_live_switches": true,
+      "no_callback_cpp_allocation": true,
+      "hardware": false,
+      "CPU_timing": false,
+      "passed": true
+    }
+  ],
+  "steady_pitch_response": {
+    "captures": 2,
+    "passed": true,
+    "cases": [
+      {
+        "id": "pitch-minus12",
+        "passed": true,
+        "expected_hz": 110.0,
+        "observed_hz": [
+          109.99979995694915,
+          109.99979995606725
+        ],
+        "error_cents": [
+          -0.00314837868932389,
+          -0.0031483925690914184
+        ],
+        "late_nrms": [
+          1.414205659747181,
+          1.4142056495817783
+        ],
+        "whole_differs_dry": true,
+        "physical_controls_within_4e6": true,
+        "manifest_rate_block": [
+          44100,
+          128
+        ],
+        "output_sha256": "6cde260132c5c0ff3826271c74e9fccf7d89e72dfa8884ef9401ffc3ceae0ae6"
+      },
+      {
+        "id": "pitch-plus12",
+        "passed": true,
+        "expected_hz": 440.0,
+        "observed_hz": [
+          440.0198699352355,
+          440.0198699374206
+        ],
+        "error_cents": [
+          0.0781789357568401,
+          0.0781789443541923
+        ],
+        "late_nrms": [
+          1.4142032853284663,
+          1.4142032732333938
+        ],
+        "whole_differs_dry": true,
+        "physical_controls_within_4e6": true,
+        "manifest_rate_block": [
+          44100,
+          128
+        ],
+        "output_sha256": "0fa7fbd7b414ec7785ae6a952ef093159bf21c6737327be0c5e0f814a5d26251"
+      }
+    ],
+    "sample_rate": 44100,
+    "block_frames": 128,
+    "source_fundamental_hz": 220.0,
+    "late_window_seconds_after_voiced_onset": [
+      1.0,
+      1.5
+    ],
+    "limit_cents": 25.0,
+    "scope": "Two steady synthetic captures; not acquisition time or general vocal accuracy"
+  },
+  "formats": {
+    "native_compiled": true,
+    "ARM32_compiled": true,
+    "ARM64_compiled": true,
+    "ARM_executed": false,
+    "arm_binary_identities": {
+      "voxshift-arm32.so": {
+        "sha256": "e2b316181717d0187eb56ce7089716573b33effd58ea8617533c87f3e09a21ca",
+        "bytes": 320696
+      },
+      "voxshift-arm64.so": {
+        "sha256": "06c8b4b65df8ff66ae3f4f5c26ce58559303f239339dc691a5701a5b61263c18",
+        "bytes": 415592
+      }
+    },
+    "vst3_built": true,
+    "JUCE": "8.0.12",
+    "ctest_adapter_passed": true,
+    "actual_host_methods": [
+      {
+        "name": "test_01_static_actual_exported_vst3_matches_native",
+        "status": "passed"
+      },
+      {
+        "name": "test_02_actual_host_reports_and_preserves_latency",
+        "status": "passed"
+      },
+      {
+        "name": "test_03_actual_host_live_state_roundtrip",
+        "status": "passed"
+      },
+      {
+        "name": "test_04_actual_host_link_snap_static_states_and_zero_pitch",
+        "status": "passed"
+      },
+      {
+        "name": "test_05_actual_host_link_coordinates_and_edited_state_roundtrip",
+        "status": "passed"
+      },
+      {
+        "name": "test_06_actual_host_mono_negotiation_matches_duplicated_native_left",
+        "status": "passed"
+      }
+    ],
+    "actual_host_static_exact_pairs": 81,
+    "no_hardware_or_listening_claim": true
+  },
+  "unit_suite": {
+    "run": 323,
+    "skipped": 42,
+    "passed": 281,
+    "actual_host_tests": "Six methods separately executed in formats02; not counted from discovery skips"
+  },
+  "retained_setup_failure": {
+    "attempt": "formats01",
+    "stage": "JUCE juceaide CMake configuration",
+    "reason": "Local compiler could not locate algorithm; before VST3 build or audio tests",
+    "native_and_ARM_builds_had_passed": true,
+    "continuation": "formats02 supplies selected SDK libc++ path to nested CMake environment; only native rebuilt, ARM not repeated"
+  },
+  "cleanup": {
+    "all_workspaces_removed": true,
+    "all_workspaces_physically_absent": true,
+    "generated_audio_or_build_bulk_retained": false,
+    "retained": "Scalar reports/logs, exact executed source archives and reproducible source; environments/toolchains preserved"
+  },
+  "source_preservation_reference": "d1dd37ba9aded9ebf94f68e4d85a0dba3d7a391c",
+  "provenance": [
+    {
+      "path": "evidence/live-switch/native-routing01/result.json",
+      "sha256": "dac2c2b07ddbea353327ea8023fc9fff56ee1deff9bee8224f43427564e76990",
+      "bytes": 14133
+    },
+    {
+      "path": "evidence/live-switch/studio-wrapper-preservation01/result.json",
+      "sha256": "c409d1531ff02ee5623aebbf5e02cecc3b0470359e5bf2e4b6026194efa782e1",
+      "bytes": 44459
+    },
+    {
+      "path": "evidence/live-switch/native-routing02/result.json",
+      "sha256": "a5cc697e8a7dd3a13b3b457de153fee33e297e50d43f5d0438976f4f17e0eb47",
+      "bytes": 14099
+    },
+    {
+      "path": "evidence/live-switch/pitch-response01/summary.json",
+      "sha256": "520bb2b4f6ef63a0ceb6defd2fb7e986c77c50f0b2650a8b5d68e393f1d7bf05",
+      "bytes": 1671
+    },
+    {
+      "path": "evidence/live-engine-switch/formats01/result.json",
+      "sha256": "a557a06238bb8c97283bc6f5e3a73adfd424cdb47ea8e94016f331811407681c",
+      "bytes": 10366
+    },
+    {
+      "path": "evidence/live-engine-switch/formats02/result.json",
+      "sha256": "3cc0c283d533d551b7bcd85e813f6e92c678333c8606375b0b81e696bea388c1",
+      "bytes": 12166
+    },
+    {
+      "path": "evidence/live-engine-switch/unit-suite.log",
+      "sha256": "1d65782a74be7ddf06f7bd1898ee6018456ac9bb7b84aa664e26a531ca6aeda9",
+      "bytes": 58896
+    },
+    {
+      "path": "evidence/live-engine-switch/runtime-pin-default.json",
+      "sha256": "e140adf3d600a5f81e708f4bd15df6bbfc736138ea541aaa140097c5bf35fcf8",
+      "bytes": 26387
+    },
+    {
+      "path": "evidence/live-engine-switch/runtime-pin-fp-off.json",
+      "sha256": "158dce9844e8b250ec5881d4049e7080fc8777a617be796041b3c72a5f53923f",
+      "bytes": 26585
+    },
+    {
+      "path": "measurements/vst3-host/20261230T001049.928344Z/summary.json",
+      "sha256": "7dcfdfd703fb5a4d4cdeaaac7b005d3601560cb8361f55a92ac83eef08f545e1",
+      "bytes": 641329
+    }
+  ],
+  "limits": [
+    "Zero fixed audio queue is not zero pitch acquisition or physical monitoring latency",
+    "Native controlled-stack check is macOS, not proof of MPC loading at every host stack size",
+    "No MPC installation, ARM execution, user-project scheduler, callback deadline or zero-miss acceptance",
+    "Hard engine handoff may interrupt sound; use Live choice before performance",
+    "Current correction requires confirmed source pitch >=110Hz; startup/lower/uncertain input can release to current full-band audio",
+    "Existing adaptive tracking, pulsing and reference-difference failures remain unresolved"
+  ]
+}

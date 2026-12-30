@@ -47,6 +47,13 @@ Current published records include:
   [header-origin correction](../evidence/adaptive75/HEADER_ORIGINS.md) identifies
   the historical parabolic helper's published source without changing earlier
   measurements or raw records.
+- [Unchanged-tracker residual diagnosis](../evidence/adaptive76/REPORT.md),
+  which reproduces62 archived captures exactly and identifies mixed-history
+  counterexamples to two proposed rescue policies. Neither is promoted.
+- [Studio Live continuity comparison](../evidence/reference76/REPORT.md),
+  which records24 local captures, verifies accepted Live settings and retains
+  the remaining level/envelope differences. It does not qualify rolling,
+  listening or callback deadlines.
 
 Historical recipes and reports can refer to full local plans, source snapshots,
 captures or result files listed in the catalog. Those references establish

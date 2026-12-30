@@ -425,6 +425,32 @@ def validate_observation(value, observer_version=1):
     return value
 
 
+# This identity is updated only after review of the complete canonical bytes.
+# It is never read dynamically from the checkout: an edit cannot make itself
+# an implicitly accepted historical source input.
+LIVE_ENGINE_WRAPPER_SHA256 = '01f15d2810d9bc17762a897de3a9d81befcc88838357087fc112fbc74f6fc407'
+PRE_LIVE_ENGINE_WRAPPER_SHA256 = 'a81fe4131b93f1e570716a04b01b122efbd1e913a63bf28eb67c313db1c76ae9'
+
+
+def _research_pre_live_engine_wrapper_source(text):
+    """Recover the reviewed pre-runtime-engine wrapper by exact identities.
+
+    Runtime Live routing belongs to the current product. Historical generated
+    research plugins keep their original single-engine wrapper and output
+    decisions. Only one explicitly reviewed current source revision maps to the
+    unchanged previous wrapper; unknown revisions fail before any generation.
+    This does not reinterpret the current Live control or edit old captures.
+    """
+    if 'AdaptiveRolling' not in text:
+        return text
+    if hashlib.sha256(text.encode()).hexdigest() != LIVE_ENGINE_WRAPPER_SHA256:
+        raise ValueError('Unexpected runtime-Live engine wrapper revision')
+    frozen = (ROOT / 'comparison/templates/VoxShift.pre-live-switch.cpp').read_bytes()
+    if hashlib.sha256(frozen).hexdigest() != PRE_LIVE_ENGINE_WRAPPER_SHA256:
+        raise ValueError('Pre-runtime-Live wrapper freeze changed')
+    return frozen.decode()
+
+
 def _research_pre_mono_wrapper_source(text):
     """Recover the exact pre-mono Live wrapper from its one known revision.
 
@@ -433,6 +459,7 @@ def _research_pre_mono_wrapper_source(text):
     native ABI. This is an exact source projection, not a general C++ rewrite:
     both the input revision and the recovered Live wrapper are hash-checked.
     """
+    text = _research_pre_live_engine_wrapper_source(text)
     if 'void prepareForChannels(double sr,int maxFrames,unsigned channels){' not in text:
         return text
     if hashlib.sha256(text.encode()).hexdigest() != 'a81fe4131b93f1e570716a04b01b122efbd1e913a63bf28eb67c313db1c76ae9':

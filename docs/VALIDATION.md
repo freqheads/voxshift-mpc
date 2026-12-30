@@ -6,7 +6,7 @@ correctly, output stays finite and supported builds retain the expected signal
 path. Measurements describe specific inputs, builds and hosts; they do not
 predict how every recording or DAW will behave.
 
-The latest experimental [adaptive CPU follow-up](ROLLING_BUDGET36.md) completes
+The retained experimental [adaptive CPU follow-up](ROLLING_BUDGET36.md) completes
 100 investigator assignments and all 20 MPC output/control/FP pairs. All five
 versions still miss some standalone SDK callback deadlines; none qualifies for
 default promotion. Its exact-output changes pass the native and format checks,
@@ -15,8 +15,10 @@ separate sound, timing and coverage limits.
 
 ## Pitch, formant and latency
 
-This section describes the default Studio renderer. Explicit rolling builds
-have the separate scope and remaining gates below.
+Normal builds start in fixed Studio with Live off. Live on selects the adaptive
+rolling engine with zero fixed output buffering for every control setting and
+tuning mode. The engine switch and its sound/deadline qualification are separate
+questions: historical rolling misses and listening failures remain visible below.
 
 The signal checks cover neutral reconstruction, octave shifts, independent
 formant movement, chromatic snapping, the Robot target, dry/wet alignment,
@@ -32,7 +34,15 @@ most useful starting point.
 The original shifted engine retains **2,048 samples**: about 46.4 ms at
 44.1 kHz, 42.7 ms at 48 kHz and 21.3 ms at 96 kHz. All formats default to this fixed timeline (Live off), including dry Mix and Bypass.
 
-The opt-in Live switch selects `AdaptiveNeutral` on MPC and VST3. A reset in genuinely neutral
+### Historical neutral-only policy
+
+The following direct-route measurements and installation status describe the
+pre-0.2.1 `VxLt` API version 1 implementation. They are retained as historical
+evidence and do not validate the new adaptive Live engine or its transitions.
+Existing version 4 Live-on state now selects adaptive rolling; its state shape
+and IDs are unchanged.
+
+In that implementation, the opt-in Live switch selected `AdaptiveNeutral` on MPC and VST3. A reset in genuinely neutral
 Transpose starts with no added buffering delay. Shifted targets, Quantize,
 Robot and retained nonzero legacy formant targets use the original path.
 After shifting, direct output returns only once neutral settings have settled
@@ -112,6 +122,19 @@ screen. No previously passing pure-tone combination newly fails. Strict
 transition and availability gates still fail, and complete-engine sound and
 concurrent-project callback deadlines remain unqualified; shipping DSP and
 defaults are unchanged.
+
+The [unchanged-tracker follow-up](../evidence/adaptive76/REPORT.md) reproduces
+all62 archived captures in its declared subset and independently reconstructs
+48,488 comparisons. Denser sampling helps some noisy evidence but also accepts
+stale pitch after real source changes; two proposed rescue rules are rejected.
+This diagnosis adds no production algorithm or callback-deadline claim.
+
+The earlier [Studio Live comparison](../evidence/reference76/REPORT.md)
+completes 24 local vocal captures of the old API version 1 policy with accepted
+controls checked before and after audio. All six shifted Live off/on pairs are
+identical in that historical build; neutral timelines differ as intended. Level
+and envelope differences remain unresolved. Those captures do not test the new
+adaptive Live engine, concurrent MPC load or physical monitoring latency.
 
 The current rolling source limits pitch analysis to **70 Hz–15 kHz** while
 preserving the audible signal's bandwidth. Its model re-entry correction starts

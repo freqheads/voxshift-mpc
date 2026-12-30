@@ -53,19 +53,20 @@ SDK's stereo insert layout. See [audio routing](docs/USER_GUIDE.md#audio-routing
    character without changing the requested pitch.
 4. Lower Mix to blend with the original, then adjust Output to leave headroom.
 
-Normal builds use the **Studio** renderer with **Live off** by default:
-all settings use the original **2,048-sample** delay, about **42.7 ms at 48 kHz**.
-Enable **Live** in the MPC or VST3 UI for adaptive monitoring. Neutral Transpose
-can use immediate output; shifts, Quantize and Robot retain the delayed path.
-Returning to neutral waits for quiet audio and tails before removing the delay.
-The switch is saved with the project; older projects open with Live off.
+Normal builds start with **Live off**, using the fixed **Studio** engine and its
+**2,048-sample** delay, about **42.7 ms at 48 kHz**. Turn **Live on** in MPC or
+VST3 to use the adaptive rolling engine with **zero fixed output buffering**,
+including when Pitch or Formant is shifted or Quantize/Robot is selected.
+Choose the mode before playback: changing engines during sound resets the
+incoming engine and can interrupt an attack or click. The switch is saved with
+the project; older projects without it open with Live off.
 See [latency and input limits](docs/USER_GUIDE.md#latency-and-input-limits) before
 using shifts for live monitoring. Quantize is chromatic; there is no key/scale
 selector or MIDI melody input.
 
-Developers can explicitly build the experimental rolling renderers. Their zero
-fixed output queue does not establish zero pitch-acquisition or monitoring
-latency, and current MPC CPU results do not qualify them for production. See
+Zero fixed buffering does not mean instantaneous pitch acquisition or zero
+monitoring delay. Adaptive sound quality and callback headroom retain separate
+qualification limits. Developers can also build rolling-only variants; see
 [renderer build choices](docs/BUILD.md#experimental-rolling-builds).
 
 ## Guides

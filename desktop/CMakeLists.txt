@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.22)
-project(VoxShiftDesktop VERSION 0.2.0 LANGUAGES C CXX)
+project(VoxShiftDesktop VERSION 0.2.1 LANGUAGES C CXX)
 
-option(VOXSHIFT_STUDIO_RENDERER "Build the historical Studio renderer; OFF selects experimental rolling" ON)
+option(VOXSHIFT_STUDIO_RENDERER "Build Studio with the Live adaptive-engine switch; OFF selects rolling-only development" ON)
 option(VOXSHIFT_GUIDED_STEREO_RENDERER "Use independent guided stereo instead of the common rolling tracker" OFF)
 option(VOXSHIFT_HYBRID_ANALYSIS_WORKER "Experimental detached YIN worker; requires common rolling paired-session" OFF)
 if(VOXSHIFT_STUDIO_RENDERER AND VOXSHIFT_GUIDED_STEREO_RENDERER)

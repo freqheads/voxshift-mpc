@@ -295,6 +295,17 @@ int main(int argc, char** argv) {
             dispatchTimers();
 #if VOXSHIFT_STUDIO_RENDERER
             waitForLatency(0);
+#if VOXSHIFT_RUNTIME_LIVE_ENGINE
+            // Live is an engine selector at shifted targets too, rather than
+            // the historical neutral-only direct-monitoring special case.
+            for(float pitch:{0.f,1.f})for(float formant:{0.f,1.f})for(float mode:{0.f,.5f,1.f}){
+                liveProcessor->getParameters()[1]->setValueNotifyingHost(pitch);
+                liveProcessor->getParameters()[2]->setValueNotifyingHost(formant);
+                liveProcessor->getParameters()[4]->setValueNotifyingHost(mode);
+                quiet.clear();liveProcessor->processBlock(quiet,midi);
+                dispatchTimers();waitForLatency(0);
+            }
+#endif
 #endif
             juce::MemoryBlock liveState;liveProcessor->getStateInformation(liveState);
             liveProcessor->getParameters()[8]->setValueNotifyingHost(0);

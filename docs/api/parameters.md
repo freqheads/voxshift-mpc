@@ -122,54 +122,62 @@ host/message thread.
 
 ## Latency policies
 
-This section describes Studio builds. Explicit rolling builds use their actual
-zero fixed output queue, return unsupported for the Studio vendor selector and
-start no latency-notification worker. Their acquisition, model age and host
-monitoring latency remain separate. See [renderer selection](renderers.md).
+This section describes normal builds containing both engines. Explicit
+rolling-only builds retain their selected zero-queue engine, return unsupported
+for this runtime selector and start no latency-notification worker. Their
+acquisition, model age and host monitoring latency remain separate. See
+[renderer selection](renderers.md).
 
 `VoxShift::LatencyPolicy` is exposed by the saved, non-automatable **Live**
 switch (native index 13, VST3 index 8, ID `live`). Off selects `FixedStudio`;
-on requests `AdaptiveNeutral` at a callback boundary without resetting history.
-Older state versions load with Live off. Factory sound presets preserve the switch.
+on requests `AdaptiveRolling` at the next callback boundary. Older states
+without the switch load with Live off. Factory sound presets preserve it.
 
 | Policy | Value | Behavior |
 | --- | ---: | --- |
 | `FixedStudio` | 0 | Original 2,048-sample output for all settings, including neutral, dry Mix and Bypass. Default in all formats (Live off). |
-| `AdaptiveNeutral` | 1 | Opt-in Live monitoring. A reset with genuinely neutral Transpose targets starts with zero added buffering delay; shifted or tuning processing retains the original 2,048-sample path. |
+| `AdaptiveRolling` | 1 | Adaptive rolling engine with zero fixed output buffering at every Pitch/Formant setting and in all three modes. |
+
+The source name `AdaptiveNeutral` remains an alias for value 1 so existing C++
+call sites compile; under API version 2 it selects `AdaptiveRolling`, not the
+old neutral-only behavior. Use the vendor version and actual engine route when
+interpreting a capture.
 
 The canonical wrapper exposes `supportsAdaptiveLatency()`, `latencyPolicy()`,
 `selectLatencyPolicy(LatencyPolicy)` and `appliedLatencySamples()`.
 The vendor `selectLatencyPolicy` setup method requires suspended audio, no active processing call and a
-serialized lifecycle boundary; it resets history and returns false on an
-unsupported/busy request. Older tick-only research engines remain fixed rather
-than falsely claiming immediate-output support.
-If the native notification worker cannot start, the wrapper falls back to
-FixedStudio; read back the accepted policy and latency after setup.
+serialized lifecycle boundary; it returns false on an unsupported/busy request.
+Read back the accepted policy and latency after setup. Explicit single-engine
+research builds retain their declared processing instead of claiming this
+runtime capability.
 
-Neutral means exact zero Pitch and effective Formant with Mode=Transpose.
-An imported hidden linked offset can remain non-neutral even when visible
-knobs show zero. Quantize/Robot always use the shifted route, irrespective of
-temporary tracker voicing. Drive/Mix/Output/Bypass do not independently request
-a route change.
+Both engines are constructed and prepared outside processing for the same
+sample rate and mono/stereo layout. Only the selected engine runs. A Live
+parameter change is consumed once at the next block boundary and resets the
+incoming, already prepared engine; it creates no thread, allocation or wait in
+the callback. Controls, linked offsets, Mix and Bypass follow the selected
+engine. Nonzero Pitch/Formant and Quantize/Robot do not switch Live back to
+Studio. During pitch uncertainty, the rolling engine can acquire or release
+correction against current full-band audio; that is not a fixed output queue.
 
-On a non-neutral request, native processing enters the original route
-immediately if queued audio is quiet; otherwise a 5 ms unity-sum raised-cosine
-fade blends current and delayed audio. This mixes two different input times
-and can color or smear a transient; it is not transparent retiming. A started
-fade finishes before a quiet return is considered.
+The handoff changes timelines directly rather than mixing delayed and current
+audio in a crossfade. It can click or interrupt an attack when changed during
+playback. Choosing Live while transport is stopped avoids that particular
+transition, but stopped transport is not an API precondition for its parameter.
+No partial transition is serialized.
 
-Return to direct output requires settled neutral targets for at least `N+H`,
-input no greater than `1e-8` for `2N` samples, both outputs no greater than
-`1e-5` for `H` samples, and queued state no greater than `1e-8`. Here `N=2048`
-and `H=256`. Checks follow the processed-sample hop grid, with at most one
-queued-state scan per hop. Grain activity also blocks readiness in experimental
-profile 2. Low-level continuous input can therefore keep the delayed route.
+Version 4 states still store the same Live byte/attribute. A state saved by an
+earlier build with Live on now selects adaptive rolling, a deliberate semantic
+change from its former neutral-only immediate path. Earlier versions without
+Live continue to restore off. Parameter IDs, ordering and state shapes stay
+unchanged.
 
 Native latency changes are published outside the audio callback, through a
 metadata worker and `audioMasterIOChanged`. Publication is asynchronous; the
 host determines when to apply compensation. The applied-latency query and
-eventually published `AEffect::initialDelay` describe stable routes, not a
-single pure delay during the mixed handoff. VST3 publishes applied latency changes from its message-thread timer. Host buffers add separate delay.
+eventually published `AEffect::initialDelay` describe the selected engine, not
+physical monitoring delay. VST3 publishes applied latency changes from its
+message-thread timer. Host buffers and pitch-acquisition response are additional.
 
 The native worker starts once on the first `effOpen`, tolerates the SDK's
 duplicate open, pauses publication while suspended, and joins before `effClose`
@@ -185,15 +193,15 @@ Call the VST2 dispatcher with opcode `effVendorSpecific` (`50`),
 
 | Selector | Request / return |
 | --- | --- |
-| 0 | API version: `1`; unsupported legacy libraries return `0`. Check this first. |
-| 1 | Current policy: `0` FixedStudio, `1` AdaptiveNeutral. |
+| 0 | API version: `2`; unsupported libraries return `0`. Historical version 1 is the different neutral-only policy. Check this first. |
+| 1 | Current policy: `0` FixedStudio, `1` AdaptiveRolling. |
 | 2 | Select policy using `opt=0.f` or `1.f`; returns `1` if accepted, `0` otherwise. Requires the suspended lifecycle above. |
 | 3 | Applied latency samples: `0` or `2048` for the current production engine. |
 | 4 | Adaptive capability: `1` supported, `0` unavailable. |
+| 5 | API version 2 applied engine: `0` Studio, `1` rolling. Defaults to `0` before preparation; after a successful setup selection/reset it reflects that selection, and after processing it identifies the engine actually used. |
 
-Ordinary parameter and state APIs are unchanged. The choice is not serialized
-as a new parameter or state field; a restore resets the route using the
-instance's selected adapter policy.
+Ordinary parameter and state shapes are unchanged. No new field is added;
+restore initializes the engine selected by the saved Live value.
 
 ### Comparison adapter selection
 
@@ -203,6 +211,12 @@ capability required), and `native` (observe the compiled default without a
 setter). Its manifest records requested/effective policy, selection support,
 accepted controls, reported latency and applied latency after rendering.
 The worker CLI accepts the same `latency_policy` config key.
+Current captures additionally retain accepted Live and policy
+snapshots immediately before the first audio call and after the last, as
+described in the [native rendering API](validation.md#native-plugin-rendering).
+Require vendor API version 2 when claiming that Live selects adaptive rolling.
+Version 1 historical captures exercised `AdaptiveNeutral`; their shifted audio
+remained Studio and is not evidence about the new Live engine.
 
 For selector-less libraries, including rolling builds, `fixed`/`native` retain the library as built
 and record `effective: legacy_as_built`; they do not claim that a policy was
@@ -352,10 +366,11 @@ layouts. Ordinary SDK preparation retains the configured count, initially 2.
 The native MPC declaration remains two inputs/two outputs because its SDK
 exposes a fixed stereo insert. Frozen processor-source overrides without this
 optional API retain their original preparation behavior.
-The default Studio VST3 declares a fixed 2,048-sample latency, including during
-Bypass; native Studio MPC uses the adaptive policy described above. Explicit
-rolling builds report zero fixed queued samples in both formats and require
-their own qualification. Host buffering is additional in every build.
+The normal VST3 and native MPC adapters use the same Live-selected engine:
+2,048 fixed samples with Live off, zero fixed queued samples with Live on,
+including during Bypass. Explicit rolling-only builds always use their selected
+engine and require their own qualification. Host buffering is additional in
+every build.
 
 The adapter source and [desktop guide](../../desktop/README.md) are the authority
 for the current VST3 class, state validation and build identity. Validate real
