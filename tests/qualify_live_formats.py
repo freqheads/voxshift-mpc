@@ -31,7 +31,7 @@ def build_sdk(sdk, project, native_only=False):
         '--no-validate', '--verbose'])
 
 
-def execute(output, juce, native_only=False):
+def execute(output, juce, native_only=False, sdk_skin_only=False):
     require(not output.exists(), 'Use a fresh result path; failed attempts are retained')
     require(toolchain()['source_commit'] == PIN, 'Use the published Live setup dependency')
     require((juce/'CMakeLists.txt').is_file(), 'JUCE source checkout required')
@@ -46,6 +46,7 @@ def execute(output, juce, native_only=False):
             ('CMakeLists.txt','PluginProcessor.cpp','AdapterTests.cpp')},
         private_audio=False, device=False, installed=False, CPU_timing=False,
         sdk_targets='native_only' if native_only else 'native_arm32_arm64',
+        sdk_skin_only=sdk_skin_only,
         scope='Compile native/ARM and exercise actual VST3 adapter/host; no MPC execution, listening or deadline acceptance')
     save = lambda: write_json(output/'result.json', report)
     started = time.monotonic()
@@ -80,6 +81,13 @@ def execute(output, juce, native_only=False):
             report['arm_binaries'] = {p.name:dict(sha256=sha256(p),bytes=p.stat().st_size)
                 for p in project.rglob('voxshift-arm*.so')}
             require(len(report['arm_binaries']) == (0 if native_only else 2), 'Declared ARM build count differs')
+            if sdk_skin_only:
+                host_env = dict(os.environ, VOXSHIFT_TEST_NATIVE_LIBRARY=str(native))
+                command('mpc-skin-tests',[sys.executable,'-I','-B','-m','unittest','discover',
+                    '-s',str(ROOT/'mpc-skin/tests'),'-v'],180,host_env)
+                require(report['source'] == bundle_hashes(ROOT/'plugins/VoxShift/src'), 'Audio sources changed during qualification')
+                report.update(status='passed',passed=True)
+                return
             selected = command('sdk-path',['xcrun','--sdk','macosx','--show-sdk-path'],10).stdout.strip()
             # JUCE bootstraps juceaide in a separate CMake project, so it also
             # needs the selected SDK's libc++ headers in its inherited setup.
@@ -121,12 +129,13 @@ def main():
     sub = parser.add_subparsers(dest='action', required=True)
     run = sub.add_parser('execute');run.add_argument('--output',type=Path,required=True);run.add_argument('--juce',type=Path,required=True)
     run.add_argument('--native-only',action='store_true',help='ARM builds are qualified separately; do not repeat them')
+    run.add_argument('--sdk-skin-only',action='store_true',help='Build native and run the complete MPC skin/native suite; do not repeat ARM or VST3 qualification')
     build = sub.add_parser('build-sdk');build.add_argument('--sdk',type=Path,required=True);build.add_argument('--project',type=Path,required=True)
     build.add_argument('--native-only',action='store_true')
     args = parser.parse_args()
     if args.action == 'build-sdk':
         raise SystemExit(build_sdk(args.sdk,args.project,args.native_only))
-    execute(args.output.resolve(),args.juce.resolve(),args.native_only)
+    execute(args.output.resolve(),args.juce.resolve(),args.native_only or args.sdk_skin_only,args.sdk_skin_only)
 
 
 if __name__ == '__main__':

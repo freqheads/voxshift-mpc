@@ -1,0 +1,61 @@
+{
+  "schema": "voxshift-live-engine-ci-contract-repair-v1",
+  "failed_head": "bb275b049a43a46026afacf2b6114f8dccb60101",
+  "failed_jobs": [
+    {
+      "run": 52644858970,
+      "job": 162915436467,
+      "url": "https://github.com/freqheads/voxshift-mpc/actions/runs/52644858970/job/162915436467"
+    },
+    {
+      "run": 52644852525,
+      "job": 162915417007,
+      "url": "https://github.com/freqheads/voxshift-mpc/actions/runs/52644852525/job/162915417007"
+    }
+  ],
+  "failed_step": "python -m unittest discover -s mpc-skin/tests -v",
+  "observed_failure_per_job": "13 assertions stopped at the old API-version-1 precondition; current native correctly reports version 2",
+  "old_contract": "Live selected neutral-only direct monitoring and retained shifted Studio delay",
+  "required_current_contract": "Live selects fixed Studio when off and adaptive rolling with zero fixed queue when on",
+  "shipping_DSP_changed_by_repair": false,
+  "production_wrapper_sha256": "01f15d2810d9bc17762a897de3a9d81befcc88838357087fc112fbc74f6fc407",
+  "historical_test_source": {
+    "commit": "bb275b049a43a46026afacf2b6114f8dccb60101",
+    "path": "mpc-skin/tests/test_concept_ui.py"
+  },
+  "scope": "The original failures do not establish a Linux audio mismatch because they occurred before the affected audio assertions; updated tests must verify the API2 behavior and preserve applicable control, notification, state and block invariants",
+  "skin-contract03": {
+    "result_path": "evidence/live-engine-switch/skin-contract03/result.json",
+    "sha256": "d047e18c9472e22b20ddd68326ed75f0f9209a860c03143061c57d0c2e095a1c",
+    "status": "failed_or_incomplete_retained",
+    "workspace_removed": true,
+    "workspace_physically_absent": true,
+    "failure": "All API2 native checks passed; one existing generated asset inventory had the prior generator SHA. Stale inventory retained locally before regeneration."
+  },
+  "skin-contract04": {
+    "result_path": "evidence/live-engine-switch/skin-contract04/result.json",
+    "sha256": "98804bae3d58c6e8a2206b174517985baff3c617d8b1d84cd5072cebdd0a5c1c",
+    "status": "passed",
+    "workspace_removed": true,
+    "workspace_physically_absent": true,
+    "tests": 60,
+    "passed": 58,
+    "skipped": 2,
+    "failures": 0,
+    "skip_scope": [
+      "Pre-P100 native version100 concept reference is not the current version201 Studio preservation baseline; frozen d1dd wrapper preservation remains required",
+      "Original optional raster snapshot unavailable"
+    ]
+  },
+  "asset_regeneration": {
+    "generator": "mpc-skin/scripts/generate_skin.py",
+    "source_changed": false,
+    "concept_art_sha256": "04eb58d5f6aee01686e8c6643e353c994e0a0298c70aefbc668698ea9e9fb79f",
+    "source_artwork_or_device_files_changed": false
+  },
+  "replacement_test_sha256": "f6b8b1f1fd8fe12f1db310f257ccd47f8becae3dec3b271e25854586a9ca85f4",
+  "old_API1_class_fixture": {
+    "path": "mpc-skin/tests/fixtures/native_adaptive_neutral_api1.bb275b0.py.txt",
+    "sha256": "34d9f93254e0dcb1e18aef8696a0473271c248b40beb6685872999c9a7f461aa"
+  }
+}

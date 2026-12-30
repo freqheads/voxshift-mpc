@@ -94,6 +94,26 @@ separate outcomes and source/report identities.
 
 ## Local evidence and cleanup
 
+### MPC skin/native CI contract closure
+
+The initial hosted MPC jobs stopped at thirteen assertions requiring the old
+native policy API version1. Current DSP correctly exposes API2. The active MPC
+skin/native tests now strictly require API2 and its actual engine query, while
+the exact old API1 class remains a non-discoverable, hash-bound source fixture.
+State, quiescent selection, off-audio-thread latency notification, close/join,
+control, block-partition and dry/Drive/Mix/Bypass checks are retained with the
+new engine-selection semantics. No DSP source or numerical threshold changed.
+
+A fresh local native artifact passes the complete60-test MPC skin/native suite,
+with two explicit historical-reference skips. Its first local attempt passed
+the native checks but found a stale generated asset inventory. Regenerating
+from the unchanged committed skin generator resolved that inventory failure;
+the failed attempt and original inventory remain in the local archive. The
+pre-P100 version100 reference is explicitly outside current version201 Studio
+preservation; the exact frozen pre-Live Studio comparison above remains valid.
+See [the CI repair record](ci-contract-repair.json) for failed hosted job links,
+source identities, local outcomes and cleanup checks.
+
 The maintained source test entry point is
 [`tests/test_live_engine_switch.py`](../../tests/test_live_engine_switch.py).
 Its explicit execution records raw scalar evidence in a fresh local output
